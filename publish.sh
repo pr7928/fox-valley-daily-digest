@@ -106,23 +106,50 @@ def optimize_cover(src: Path) -> None:
 
 def main() -> None:
     ARCHIVE.mkdir(parents=True, exist_ok=True)
-    found = []
+    # Only PDFs in the reports root (not reports/superseded/ or other subfolders).
+    candidates = []
     for path in sorted(REPORTS.glob("fox-valley-digest-*.pdf")):
+        if not path.is_file():
+            continue
         m = PATTERN.match(path.name)
         if not m:
             continue
-        date, ver = m.group(1), int(m.group(2) or 1)
-        dest = ARCHIVE / path.name
-        shutil.copy2(path, dest)
-        found.append({
-            "date": date,
-            "version": ver,
+        candidates.append({
+            "date": m.group(1),
+            "version": int(m.group(2) or 1),
             "filename": path.name,
+            "src": path,
+        })
+
+    # One edition per date: the highest version wins (unversioned is v1, so -v2 beats it).
+    newest_by_date = {}
+    for rec in candidates:
+        prev = newest_by_date.get(rec["date"])
+        if prev is None or rec["version"] > prev["version"]:
+            newest_by_date[rec["date"]] = rec
+    skipped = [c["filename"] for c in candidates if newest_by_date.get(c["date"]) is not c]
+    for name in skipped:
+        print(f"publish.sh: skipping older edition for the same date: {name}")
+
+    found = []
+    for rec in newest_by_date.values():
+        dest = ARCHIVE / rec["filename"]
+        shutil.copy2(rec["src"], dest)
+        found.append({
+            "date": rec["date"],
+            "version": rec["version"],
+            "filename": rec["filename"],
             "path": dest,
         })
 
     if not found:
         sys.exit(f"publish.sh: no digest PDFs found in {REPORTS}")
+
+    keep = {rec["filename"] for rec in found}
+    for existing in ARCHIVE.glob("fox-valley-digest-*.pdf"):
+        if existing.name not in keep:
+            existing.unlink()
+            print(f"publish.sh: removed superseded archive copy: {existing.name}")
 
     found.sort(key=lambda r: (r["date"], r["version"]), reverse=True)
     latest = found[0]

@@ -19,7 +19,7 @@ After the pipeline writes a new PDF under `/workspace/fox-valley-digest/reports/
 /workspace/fox-valley-site/publish.sh
 ```
 
-The script copies every `fox-valley-digest-YYYY-MM-DD[-vN].pdf` into `archive/`, sets the newest (highest date, then highest version — so a `-v2` beats the unversioned file for the same day) as `latest.pdf`, regenerates `manifest.json`, and refreshes `images/edition-cover.jpg` when `reports/preview/cover.png` exists.
+The script publishes only the newest edition per date from the reports folder (highest version wins — so a `-v2` beats the unversioned file for the same day). Older same-date PDFs are skipped, and any leftover copies are removed from `archive/`. Superseded reports can be kept in `reports/superseded/` so they are not published. It copies the selected PDFs into `archive/`, sets the newest as `latest.pdf`, regenerates `manifest.json`, and refreshes `images/edition-cover.jpg` when `reports/preview/cover.png` exists.
 
 ## Comment form
 

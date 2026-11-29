@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T14:12:19-06:00",
+  "generated": "2026-11-29T15:48:00-06:00",
   "timezone": "America/Chicago",
   "latest": {
     "date": "2026-11-29",
@@ -23,17 +23,6 @@
       "sizeLabel": "1.2 MB",
       "edition": "v2",
       "isLatest": true
-    },
-    {
-      "date": "2026-11-29",
-      "dateLabel": "Sunday, November 29, 2026",
-      "filename": "fox-valley-digest-2026-11-29.pdf",
-      "url": "archive/fox-valley-digest-2026-11-29.pdf",
-      "pages": 14,
-      "bytes": 64892,
-      "sizeLabel": "63 KB",
-      "edition": "v1",
-      "isLatest": false
     }
   ]
 }
