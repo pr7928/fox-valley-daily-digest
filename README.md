@@ -30,11 +30,11 @@ Configured in `js/config.js`:
 
 The first real submission causes FormSubmit to email a one-time activation link to that inbox. Confirm it before comments will be delivered. This site does not submit the form for you.
 
-Open Graph, Twitter, and canonical URLs in `index.html` (and `SITE_URL` in `js/config.js`) are set to the live Hostinger address:
+Open Graph, Twitter, and canonical URLs in `index.html` (and `SITE_URL` in `js/config.js`) are set to the live custom domain:
 
-https://faithful-olivedrab-duck-36.hostingersite.com/
+https://foxvalleydailydigest.com/
 
-The GitHub Pages copy at https://pr7928.github.io/fox-valley-daily-digest/ is still running and stays in sync. The custom domain foxvalleydailydigest.com is in the Hostinger account but is still pending registration setup, so it is not used in these URLs yet.
+The site is hosted on Hostinger. The temporary address https://faithful-olivedrab-duck-36.hostingersite.com/ 301-redirects to the custom domain. The GitHub Pages copy at https://pr7928.github.io/fox-valley-daily-digest/ stays in sync and redirects visitors to the custom domain.
 
 ## Deploy command
 

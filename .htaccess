@@ -1,0 +1,10 @@
+# Host-based canonical redirects. Do not send the custom domain into a loop.
+RewriteEngine On
+
+# Temporary Hostinger subdomain → canonical domain
+RewriteCond %{HTTP_HOST} ^(www\.)?faithful-olivedrab-duck-36\.hostingersite\.com$ [NC]
+RewriteRule ^(.*)$ https://foxvalleydailydigest.com/$1 [R=301,L]
+
+# www → apex
+RewriteCond %{HTTP_HOST} ^www\.foxvalleydailydigest\.com$ [NC]
+RewriteRule ^(.*)$ https://foxvalleydailydigest.com/$1 [R=301,L]
