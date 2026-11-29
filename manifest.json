@@ -1,27 +1,27 @@
 {
-  "generated": "2026-11-29T15:48:00-06:00",
+  "generated": "2026-11-29T17:28:34-06:00",
   "timezone": "America/Chicago",
   "latest": {
     "date": "2026-11-29",
     "dateLabel": "Sunday, November 29, 2026",
-    "filename": "fox-valley-digest-2026-11-29-v2.pdf",
-    "url": "archive/fox-valley-digest-2026-11-29-v2.pdf",
+    "filename": "fox-valley-digest-2026-11-29-v3.pdf",
+    "url": "archive/fox-valley-digest-2026-11-29-v3.pdf",
     "pages": 30,
-    "bytes": 1258130,
+    "bytes": 1263830,
     "sizeLabel": "1.2 MB",
-    "edition": "v2",
+    "edition": "v3",
     "downloadUrl": "latest.pdf"
   },
   "editions": [
     {
       "date": "2026-11-29",
       "dateLabel": "Sunday, November 29, 2026",
-      "filename": "fox-valley-digest-2026-11-29-v2.pdf",
-      "url": "archive/fox-valley-digest-2026-11-29-v2.pdf",
+      "filename": "fox-valley-digest-2026-11-29-v3.pdf",
+      "url": "archive/fox-valley-digest-2026-11-29-v3.pdf",
       "pages": 30,
-      "bytes": 1258130,
+      "bytes": 1263830,
       "sizeLabel": "1.2 MB",
-      "edition": "v2",
+      "edition": "v3",
       "isLatest": true
     }
   ]
