@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# When you publish, add a Sitemap line with your real URL, for example:
+# Sitemap: https://YOUR-DOMAIN/sitemap.xml

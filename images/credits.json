@@ -1,0 +1,60 @@
+{
+  "batavia_dutch_mill_wide.jpg": {
+    "title": "Dutch Mill, Batavia",
+    "credit": "Usia999 / Wikimedia Commons, CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dutch_Mill_Batavia.jpg",
+    "use": "batavia",
+    "file": "/workspace/fox-valley-digest/assets/photos/batavia_dutch_mill_wide.jpg",
+    "variant": "wide"
+  },
+  "batavia_dutch_mill.jpg": {
+    "title": "Dutch Mill, Batavia",
+    "credit": "Usia999 / Wikimedia Commons, CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dutch_Mill_Batavia.jpg",
+    "use": "batavia",
+    "file": "/workspace/fox-valley-digest/assets/photos/batavia_dutch_mill.jpg"
+  },
+  "batavia_fox_river.jpg": {
+    "title": "Fox River in Batavia, 2016",
+    "credit": "Jacob Truedson Demitz for Ristesson / Wikimedia Commons, public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Fox_River_in_Batavia_IL_2016_(2).jpg",
+    "use": "cover",
+    "file": "/workspace/fox-valley-digest/assets/photos/batavia_fox_river.jpg"
+  },
+  "batavia_fox_river_trail.jpg": {
+    "title": "Fox River Trail at the Illinois Prairie Path Batavia Spur, November 2025",
+    "credit": "AlphaBeta135 / Wikimedia Commons, CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fox_River_Trail_at_IPP_Batavia_Spur_-_Batavia,_IL_-_November_2025.jpg",
+    "use": "bikepath",
+    "file": "/workspace/fox-valley-digest/assets/photos/batavia_fox_river_trail.jpg"
+  },
+  "geneva_courthouse.jpg": {
+    "title": "Kane County Courthouse, Geneva",
+    "credit": "Smallbones / Wikimedia Commons, public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Kane_Co_Courthouse.JPG",
+    "use": "geneva",
+    "file": "/workspace/fox-valley-digest/assets/photos/geneva_courthouse.jpg"
+  },
+  "stc_arcada.jpg": {
+    "title": "Arcada Theatre, St. Charles",
+    "credit": "G LeTourneau / Wikimedia Commons, CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Arcada_Theater_Building_(St._Charles,_IL)_01.JPG",
+    "use": "stcharles",
+    "file": "/workspace/fox-valley-digest/assets/photos/stc_arcada.jpg"
+  },
+  "stc_fox_river_wide.jpg": {
+    "title": "Fox River and Municipal Center, St. Charles, July 2007",
+    "credit": "Keybdn at English Wikipedia / Wikimedia Commons, CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fox_River_St_Charles_IL.jpg",
+    "use": "stcharles2",
+    "file": "/workspace/fox-valley-digest/assets/photos/stc_fox_river_wide.jpg",
+    "variant": "wide"
+  },
+  "stc_fox_river.jpg": {
+    "title": "Fox River and Municipal Center, St. Charles, July 2007",
+    "credit": "Keybdn at English Wikipedia / Wikimedia Commons, CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fox_River_St_Charles_IL.jpg",
+    "use": "stcharles2",
+    "file": "/workspace/fox-valley-digest/assets/photos/stc_fox_river.jpg"
+  }
+}

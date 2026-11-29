@@ -1,0 +1,174 @@
+#!/usr/bin/env bash
+# Publish the latest Fox Valley Daily Digest PDF into this splash site.
+#
+# Run this after the daily pipeline finishes building the PDF, e.g.:
+#   /workspace/fox-valley-site/publish.sh
+#
+# Optional environment:
+#   PIPELINE  Path to the digest pipeline (default: /workspace/fox-valley-digest)
+#   SITE      Path to this site (default: the directory containing this script)
+set -euo pipefail
+
+SITE="${SITE:-$(cd "$(dirname "$0")" && pwd)}"
+PIPELINE="${PIPELINE:-/workspace/fox-valley-digest}"
+REPORTS="${REPORTS:-$PIPELINE/reports}"
+
+if [[ ! -d "$REPORTS" ]]; then
+  echo "publish.sh: reports directory not found: $REPORTS" >&2
+  exit 1
+fi
+
+# Prefer the pipeline's Python if present; otherwise the system interpreter.
+if [[ -x "$PIPELINE/venv/bin/python" ]]; then
+  PYTHON="$PIPELINE/venv/bin/python"
+else
+  PYTHON="${PYTHON:-python3}"
+fi
+
+export SITE PIPELINE REPORTS
+exec "$PYTHON" - "$SITE" "$REPORTS" << 'PY'
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+try:
+    from zoneinfo import ZoneInfo
+    NOW_ZONE = ZoneInfo("America/Chicago")
+except Exception:
+    NOW_ZONE = timezone(datetime.now().astimezone().utcoffset() or timezone.utc.utcoffset)
+
+SITE = Path(sys.argv[1]).resolve()
+REPORTS = Path(sys.argv[2]).resolve()
+ARCHIVE = SITE / "archive"
+IMAGES = SITE / "images"
+LATEST = SITE / "latest.pdf"
+MANIFEST = SITE / "manifest.json"
+
+PATTERN = re.compile(r"^fox-valley-digest-(\d{4}-\d{2}-\d{2})(?:-v(\d+))?\.pdf$", re.I)
+
+
+def page_count(path: Path) -> int:
+    try:
+        out = subprocess.check_output(["pdfinfo", str(path)], text=True, stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.CalledProcessError):
+        out = ""
+    for line in out.splitlines():
+        if line.lower().startswith("pages:"):
+            try:
+                return int(line.split(":", 1)[1].strip())
+            except ValueError:
+                break
+    # Lightweight PDF page-count fallback
+    data = path.read_bytes()
+    return max(data.count(b"/Type /Page") - data.count(b"/Type /Pages"), 1)
+
+
+def size_label(n: int) -> str:
+    if n < 1024:
+        return f"{n} B"
+    kb = n / 1024
+    if kb < 1024:
+        value = f"{kb:.0f}" if kb >= 10 else f"{kb:.1f}".rstrip("0").rstrip(".")
+        return f"{value} KB"
+    mb = n / (1024 * 1024)
+    value = f"{mb:.1f}".rstrip("0").rstrip(".") if mb < 10 else f"{mb:.1f}"
+    if mb >= 10:
+        value = f"{mb:.0f}"
+    return f"{value} MB"
+
+
+def display_date(iso: str) -> str:
+    d = datetime.strptime(iso, "%Y-%m-%d")
+    return d.strftime("%A, %B %-d, %Y")
+
+
+def optimize_cover(src: Path) -> None:
+    try:
+        from PIL import Image
+    except ImportError:
+        print("publish.sh: Pillow not available; leaving existing cover thumbnail")
+        return
+    IMAGES.mkdir(parents=True, exist_ok=True)
+    im = Image.open(src).convert("RGB")
+    if im.width > 720:
+        h = int(im.height * (720 / im.width))
+        im = im.resize((720, h), Image.Resampling.LANCZOS)
+    im.save(IMAGES / "edition-cover.jpg", "JPEG", quality=86, optimize=True, progressive=True)
+    im.save(IMAGES / "edition-cover.webp", "WEBP", quality=82, method=6)
+    print(f"Updated edition cover thumbnail from {src}")
+
+
+def main() -> None:
+    ARCHIVE.mkdir(parents=True, exist_ok=True)
+    found = []
+    for path in sorted(REPORTS.glob("fox-valley-digest-*.pdf")):
+        m = PATTERN.match(path.name)
+        if not m:
+            continue
+        date, ver = m.group(1), int(m.group(2) or 1)
+        dest = ARCHIVE / path.name
+        shutil.copy2(path, dest)
+        found.append({
+            "date": date,
+            "version": ver,
+            "filename": path.name,
+            "path": dest,
+        })
+
+    if not found:
+        sys.exit(f"publish.sh: no digest PDFs found in {REPORTS}")
+
+    found.sort(key=lambda r: (r["date"], r["version"]), reverse=True)
+    latest = found[0]
+    shutil.copy2(latest["path"], LATEST)
+
+    editions = []
+    for i, rec in enumerate(found):
+        path = rec["path"]
+        pages = page_count(path)
+        nbytes = path.stat().st_size
+        editions.append({
+            "date": rec["date"],
+            "dateLabel": display_date(rec["date"]),
+            "filename": rec["filename"],
+            "url": f"archive/{rec['filename']}",
+            "pages": pages,
+            "bytes": nbytes,
+            "sizeLabel": size_label(nbytes),
+            "edition": f"v{rec['version']}",
+            "isLatest": i == 0,
+        })
+
+    now = datetime.now(NOW_ZONE)
+    manifest = {
+        "generated": now.isoformat(timespec="seconds"),
+        "timezone": "America/Chicago",
+        "latest": {
+            **{k: editions[0][k] for k in (
+                "date", "dateLabel", "filename", "url", "pages",
+                "bytes", "sizeLabel", "edition",
+            )},
+            "downloadUrl": "latest.pdf",
+        },
+        "editions": editions,
+    }
+    MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+    cover = REPORTS / "preview" / "cover.png"
+    if cover.exists():
+        optimize_cover(cover)
+
+    print(f"Latest: {latest['filename']} → {LATEST}")
+    print(f"Archive: {len(editions)} edition(s) in {ARCHIVE}")
+    print(f"Manifest: {MANIFEST}")
+
+
+if __name__ == "__main__":
+    main()
+PY

@@ -1,0 +1,300 @@
+(() => {
+  "use strict";
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const cfg = window.FV_CONFIG || {};
+
+  /* ---------- Header / nav ---------- */
+  const header = $(".site-header");
+  const nav = $(".nav");
+  const toggle = $(".nav-toggle");
+
+  const onScroll = () => {
+    if (!header) return;
+    header.classList.toggle("is-scrolled", window.scrollY > 24);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const closeNav = () => {
+    if (!nav || !toggle) return;
+    nav.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+  };
+
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!open));
+      nav.classList.toggle("is-open", !open);
+    });
+    nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeNav));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeNav();
+    });
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  const revealEls = $$(".reveal");
+  if (revealEls.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  /* ---------- Manifest: latest edition + archive ---------- */
+  const setText = (id, value) => {
+    const el = document.getElementById(id);
+    if (el && value != null) el.textContent = value;
+  };
+
+  function renderArchive(manifest) {
+    const list = document.getElementById("archive-list");
+    if (!list || !manifest || !Array.isArray(manifest.editions)) return;
+    const items = manifest.editions.slice();
+    if (!items.length) {
+      list.innerHTML = "<li class=\"edition-empty\">No editions have been published yet.</li>";
+      return;
+    }
+    list.innerHTML = items
+      .map((ed) => {
+        const current = ed.isLatest;
+        const href = current && manifest.latest?.downloadUrl ? manifest.latest.downloadUrl : ed.url;
+        const badge = current ? `<span class="edition__badge">Today</span>` : "";
+        const note = !current && ed.edition && ed.edition !== "v1"
+          ? `<p class="edition__note">${escapeHtml(ed.edition)} · earlier edition</p>`
+          : !current && items[0] && ed.date === items[0].date
+            ? `<p class="edition__note">Earlier edition</p>`
+            : "";
+        return `
+          <li>
+            <a class="edition${current ? " is-current" : ""}" href="${escapeAttr(href)}" download>
+              <div>
+                <h3 class="edition__title">${escapeHtml(ed.dateLabel || ed.date)}${badge}</h3>
+                ${note}
+              </div>
+              <p class="edition__meta">${ed.pages} pages · ${escapeHtml(ed.sizeLabel)}</p>
+              <p class="edition__cta">Download PDF <span aria-hidden="true">↓</span></p>
+            </a>
+          </li>`;
+      })
+      .join("");
+  }
+
+  function applyLatest(manifest) {
+    const latest = manifest.latest;
+    if (!latest) return;
+    const dateEl = document.getElementById("edition-date");
+    if (dateEl) {
+      dateEl.textContent = latest.dateLabel || latest.date;
+      if (latest.date) dateEl.setAttribute("datetime", latest.date);
+    }
+    const meta = [latest.pages != null ? `${latest.pages} pages` : null, latest.sizeLabel]
+      .filter(Boolean)
+      .join(" · ");
+    setText("edition-meta", meta);
+    $$('a[data-download="latest"]').forEach((a) => {
+      a.setAttribute("href", latest.downloadUrl || "latest.pdf");
+    });
+    const cover = document.getElementById("edition-cover");
+    if (cover && latest.dateLabel) {
+      cover.setAttribute("alt", `Cover of the Fox Valley Daily Digest for ${latest.dateLabel}`);
+    }
+  }
+
+  fetch("manifest.json", { cache: "no-store" })
+    .then((res) => {
+      if (!res.ok) throw new Error("manifest missing");
+      return res.json();
+    })
+    .then((manifest) => {
+      applyLatest(manifest);
+      renderArchive(manifest);
+    })
+    .catch(() => {
+      /* Hard-coded fallback in the HTML already describes the current edition. */
+    });
+
+  /* ---------- Comment form ---------- */
+  const form = document.getElementById("comment-form");
+  if (form) {
+    const status = document.getElementById("form-status");
+    const submitBtn = form.querySelector("[type='submit']");
+    const fields = {
+      name: form.querySelector("#name"),
+      email: form.querySelector("#email"),
+      message: form.querySelector("#message"),
+      honey: form.querySelector("[name='_honey']"),
+    };
+
+    const emailOk = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+    const isPlaceholderEmail = (value) =>
+      !value || /YOUR_EMAIL|example\.com|placeholder/i.test(value);
+
+    function showFieldError(input, message) {
+      const field = input.closest(".field");
+      const err = field && field.querySelector(".field-error");
+      if (field) field.classList.toggle("is-invalid", Boolean(message));
+      if (err) {
+        err.hidden = !message;
+        err.textContent = message || "";
+      }
+      input.setAttribute("aria-invalid", message ? "true" : "false");
+    }
+
+    function validate() {
+      let ok = true;
+      const name = fields.name.value.trim();
+      const email = fields.email.value.trim();
+      const message = fields.message.value.trim();
+
+      if (name.length < 2) {
+        showFieldError(fields.name, "Please enter your name.");
+        ok = false;
+      } else {
+        showFieldError(fields.name, "");
+      }
+
+      if (!emailOk(email)) {
+        showFieldError(fields.email, "Please enter a valid email address.");
+        ok = false;
+      } else {
+        showFieldError(fields.email, "");
+      }
+
+      if (message.length < 10) {
+        showFieldError(fields.message, "Please write a comment of at least 10 characters.");
+        ok = false;
+      } else if (message.length > 4000) {
+        showFieldError(fields.message, "Please keep your comment under 4,000 characters.");
+        ok = false;
+      } else {
+        showFieldError(fields.message, "");
+      }
+      return ok;
+    }
+
+    ["name", "email", "message"].forEach((key) => {
+      fields[key].addEventListener("input", () => {
+        if (fields[key].closest(".field")?.classList.contains("is-invalid")) validate();
+      });
+    });
+
+    function setStatus(type, text) {
+      if (!status) return;
+      status.className = "form-status" + (type ? ` is-${type}` : "");
+      status.textContent = text;
+    }
+
+    function mailtoFallback(payload) {
+      const to = (cfg.OWNER_EMAIL || "").trim();
+      if (isPlaceholderEmail(to)) return false;
+      const subject = encodeURIComponent(cfg.FORM_SUBJECT || "Fox Valley Daily Digest — reader comment");
+      const body = encodeURIComponent(
+        `Name: ${payload.name}\nEmail: ${payload.email}\n\n${payload.message}`
+      );
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+      return true;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setStatus("", "");
+
+      // Honeypot: fail quietly so bots think it worked.
+      if (fields.honey && fields.honey.value.trim()) {
+        setStatus("success", "Thank you. Your comment is on its way to Paul.");
+        form.reset();
+        return;
+      }
+      if (!validate()) {
+        setStatus("error", "Please fix the highlighted fields and try again.");
+        const firstInvalid = form.querySelector(".is-invalid input, .is-invalid textarea");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      const payload = {
+        name: fields.name.value.trim(),
+        email: fields.email.value.trim(),
+        message: fields.message.value.trim(),
+        _subject: cfg.FORM_SUBJECT || "Fox Valley Daily Digest — reader comment",
+        _template: "table",
+        _captcha: "false",
+        _honey: "",
+      };
+
+      const endpoint = (cfg.FORM_ENDPOINT || "").trim();
+      if (!endpoint) {
+        if (mailtoFallback(payload)) {
+          setStatus("success", "Opening your email app so you can send the comment.");
+        } else {
+          setStatus("error", "The comment form isn’t connected yet. Please check back soon.");
+        }
+        return;
+      }
+
+      submitBtn.disabled = true;
+      const prevLabel = submitBtn.textContent;
+      submitBtn.textContent = "Sending…";
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+        let data = {};
+        try {
+          data = await res.json();
+        } catch (_) {
+          data = {};
+        }
+        if (!res.ok || data.success === "false" || data.success === false) {
+          throw new Error(data.message || "Request failed");
+        }
+        setStatus("success", "Thank you. Your comment is on its way to Paul.");
+        form.reset();
+      } catch (err) {
+        if (mailtoFallback(payload)) {
+          setStatus(
+            "error",
+            "The form service couldn’t be reached, so your email app should open with the comment ready to send."
+          );
+        } else {
+          setStatus("error", "Something went wrong. Please try again in a moment.");
+        }
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = prevLabel;
+      }
+    });
+  }
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function escapeAttr(value) {
+    return escapeHtml(value).replace(/'/g, "&#39;");
+  }
+})();

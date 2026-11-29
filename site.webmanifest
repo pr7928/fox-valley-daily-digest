@@ -1,0 +1,15 @@
+{
+  "name": "Fox Valley Daily Digest",
+  "short_name": "FV Digest",
+  "description": "The daily briefing for Batavia, Geneva, and St. Charles, Illinois.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F3EB",
+  "theme_color": "#0B3D5C",
+  "icons": [
+    { "src": "images/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "images/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "images/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

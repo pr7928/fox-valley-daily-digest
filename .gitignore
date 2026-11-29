@@ -1,0 +1,5 @@
+screenshots/
+*.log
+.DS_Store
+__pycache__/
+.cache/
