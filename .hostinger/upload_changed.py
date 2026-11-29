@@ -231,7 +231,7 @@ def main(argv: list[str]) -> None:
 
     files: list[tuple[str, Path]] = []
     for rel in rels:
-        rel = rel.lstrip("./")
+        rel = rel[2:] if rel.startswith("./") else rel
         path = (SITE_ROOT / rel).resolve()
         try:
             path.relative_to(SITE_ROOT)
