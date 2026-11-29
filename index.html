@@ -41,7 +41,7 @@
   <link rel="preload" href="fonts/Fraunces-Display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/SourceSans3-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="images/hero-fox-river.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=4">
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
   <script src="js/config.js" defer></script>
   <script src="js/main.js?v=3" defer></script>
@@ -64,8 +64,8 @@
           <span class="visually-hidden">Menu</span>
         </button>
         <ul class="nav__links" id="nav-links">
-          <li><a href="#cities">Cities</a></li>
           <li><a href="#inside">Inside</a></li>
+          <li><a href="#cities">Cities</a></li>
           <li><a href="#archive">Archive</a></li>
           <li><a href="#comments">Comments</a></li>
         </ul>
@@ -115,7 +115,64 @@
       </p>
     </section>
 
-    <section class="section section--cream" id="cities" aria-labelledby="cities-title">
+    <section class="section section--cream" id="inside" aria-labelledby="inside-title">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <p class="section__kicker">What’s inside</p>
+          <h2 class="section__title" id="inside-title">Nine sections, every morning</h2>
+          <p class="section__lead">The PDF is organized so you can jump straight to the part of the day that matters — from closed roads to the forest preserve.</p>
+        </div>
+        <div class="inside-grid">
+          <article class="inside-card reveal" style="--accent:#0B3D5C">
+            <div class="inside-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 19V9l5-4 5 4v10M10 19v-5h4v5"/></svg></div>
+            <h3>Impacts to Daily Life</h3>
+            <p>Road construction, closed roads, school news, gas prices, weather, O’Hare and Midway delays, travel advisories, and bike path updates.</p>
+          </article>
+          <article class="inside-card reveal reveal-delay-1" style="--accent:#1A5F7A">
+            <div class="inside-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v4H7zM5 8h14v12H5zM9 12h6M9 16h4"/></svg></div>
+            <h3>City Business</h3>
+            <p>All city meetings, newly approved businesses and housing, and other projects that have started or are on the way.</p>
+          </article>
+          <article class="inside-card reveal reveal-delay-2" style="--accent:#9E5E12">
+            <div class="inside-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 8h16M5 8v11h14V8M9 13h.01M12 13h.01M15 13h.01"/></svg></div>
+            <h3>City Events</h3>
+            <p>Parties, festivals, parades, and events sponsored by the cities, local businesses, the military, police, and fire departments.</p>
+          </article>
+          <article class="inside-card reveal" style="--accent:#6B2D5B">
+            <div class="inside-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6h14v3H5zM5 12h9v3H5zM5 18h14M16.5 12.5 19 15l3-4"/></svg></div>
+            <h3>Trending News</h3>
+            <p>Official city news, plus Tri-City stories from newspapers, broadcast, and public social platforms.</p>
+          </article>
+          <article class="inside-card reveal reveal-delay-1" style="--accent:#B85C38">
+            <div class="inside-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10h16l-1 9H5l-1-9zM8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+            <h3>Local Business Happenings</h3>
+            <p>Sales, dining deals, and what’s on around town in music, comedy, and theater.</p>
+          </article>
+          <article class="inside-card reveal reveal-delay-2" style="--accent:#2E6B4F">
+            <div class="inside-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/></svg></div>
+            <h3>School Happenings</h3>
+            <p>Sports, band, theater, cheer, dance, clubs, trips, academic awards, and other extra-curricular news.</p>
+          </article>
+          <article class="inside-card reveal" style="--accent:#3D7A40">
+            <div class="inside-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M12 8c-3 0-6 1.5-6 4 2-1 4-1 6 0 2-1 4-1 6 0 0-2.5-3-4-6-4z"/></svg></div>
+            <h3>Park District Happenings</h3>
+            <p>News, programs, trips, and facilities from the Batavia, Geneva, and St. Charles park districts.</p>
+          </article>
+          <article class="inside-card reveal reveal-delay-1" style="--accent:#4A5C8A">
+            <div class="inside-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V5zM8 19v-3h10"/></svg></div>
+            <h3>Library Happenings</h3>
+            <p>News, programs, and facilities from the public libraries that serve the Tri-Cities.</p>
+          </article>
+          <article class="inside-card reveal reveal-delay-2" style="--accent:#2F5A3C">
+            <div class="inside-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M5 20 8 9l4 6 3-4 4 9M8.5 9 7 6h3l-1.5 3z"/></svg></div>
+            <h3>Forest Preserve Happenings</h3>
+            <p>News, programs, trips, and facilities from the Kane County Forest Preserve District.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper" id="cities" aria-labelledby="cities-title">
       <div class="wrap">
         <div class="section__head reveal">
           <p class="section__kicker">Choose a city to explore</p>
@@ -164,63 +221,6 @@
               <p class="city-card__blurb">The Arcada Theatre, the municipal riverfront, and a downtown that stays busy with shows, markets, and city news.</p>
               <a class="btn btn--city btn--stcharles" href="https://www.stcharlesil.gov/" rel="noopener noreferrer">Visit St. Charles’s city website</a>
             </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--paper" id="inside" aria-labelledby="inside-title">
-      <div class="wrap">
-        <div class="section__head reveal">
-          <p class="section__kicker">What’s inside</p>
-          <h2 class="section__title" id="inside-title">Nine sections, every morning</h2>
-          <p class="section__lead">The PDF is organized so you can jump straight to the part of the day that matters — from closed roads to the forest preserve.</p>
-        </div>
-        <div class="inside-grid">
-          <article class="inside-card reveal" style="--accent:#0B3D5C">
-            <div class="inside-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 19V9l5-4 5 4v10M10 19v-5h4v5"/></svg></div>
-            <h3>Impacts to Daily Life</h3>
-            <p>Road construction, closed roads, school news, gas prices, weather, O’Hare and Midway delays, travel advisories, and bike path updates.</p>
-          </article>
-          <article class="inside-card reveal reveal-delay-1" style="--accent:#1A5F7A">
-            <div class="inside-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v4H7zM5 8h14v12H5zM9 12h6M9 16h4"/></svg></div>
-            <h3>City Business</h3>
-            <p>All city meetings, newly approved businesses and housing, and other projects that have started or are on the way.</p>
-          </article>
-          <article class="inside-card reveal reveal-delay-2" style="--accent:#C47A1A">
-            <div class="inside-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 8h16M5 8v11h14V8M9 13h.01M12 13h.01M15 13h.01"/></svg></div>
-            <h3>City Events</h3>
-            <p>Parties, festivals, parades, and events sponsored by the cities, local businesses, the military, police, and fire departments.</p>
-          </article>
-          <article class="inside-card reveal" style="--accent:#6B2D5B">
-            <div class="inside-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6h14v3H5zM5 12h9v3H5zM5 18h14M16.5 12.5 19 15l3-4"/></svg></div>
-            <h3>Trending News</h3>
-            <p>Official city news, plus Tri-City stories from newspapers, broadcast, and public social platforms.</p>
-          </article>
-          <article class="inside-card reveal reveal-delay-1" style="--accent:#B85C38">
-            <div class="inside-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10h16l-1 9H5l-1-9zM8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-            <h3>Local Business Happenings</h3>
-            <p>Sales, dining deals, and what’s on around town in music, comedy, and theater.</p>
-          </article>
-          <article class="inside-card reveal reveal-delay-2" style="--accent:#2E6B4F">
-            <div class="inside-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/></svg></div>
-            <h3>School Happenings</h3>
-            <p>Sports, band, theater, cheer, dance, clubs, trips, academic awards, and other extra-curricular news.</p>
-          </article>
-          <article class="inside-card reveal" style="--accent:#3D7A40">
-            <div class="inside-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M12 8c-3 0-6 1.5-6 4 2-1 4-1 6 0 2-1 4-1 6 0 0-2.5-3-4-6-4z"/></svg></div>
-            <h3>Park District Happenings</h3>
-            <p>News, programs, trips, and facilities from the Batavia, Geneva, and St. Charles park districts.</p>
-          </article>
-          <article class="inside-card reveal reveal-delay-1" style="--accent:#4A5C8A">
-            <div class="inside-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V5zM8 19v-3h10"/></svg></div>
-            <h3>Library Happenings</h3>
-            <p>News, programs, and facilities from the public libraries that serve the Tri-Cities.</p>
-          </article>
-          <article class="inside-card reveal reveal-delay-2" style="--accent:#2F5A3C">
-            <div class="inside-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M5 20 8 9l4 6 3-4 4 9M8.5 9 7 6h3l-1.5 3z"/></svg></div>
-            <h3>Forest Preserve Happenings</h3>
-            <p>News, programs, trips, and facilities from the Kane County Forest Preserve District.</p>
           </article>
         </div>
       </div>
