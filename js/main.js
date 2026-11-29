@@ -71,7 +71,7 @@
     list.innerHTML = items
       .map((ed) => {
         const current = ed.isLatest;
-        const href = current && manifest.latest?.downloadUrl ? manifest.latest.downloadUrl : ed.url;
+        const href = ed.url || (current && manifest.latest?.downloadUrl) || "latest.pdf";
         const badge = current ? `<span class="edition__badge">Today</span>` : "";
         const note = !current && ed.edition && ed.edition !== "v1"
           ? `<p class="edition__note">${escapeHtml(ed.edition)} · earlier edition</p>`
@@ -106,7 +106,7 @@
       .join(" · ");
     setText("edition-meta", meta);
     $$('a[data-download="latest"]').forEach((a) => {
-      a.setAttribute("href", latest.downloadUrl || "latest.pdf");
+      a.setAttribute("href", latest.url || latest.downloadUrl || "latest.pdf");
     });
     const cover = document.getElementById("edition-cover");
     if (cover && latest.dateLabel) {
