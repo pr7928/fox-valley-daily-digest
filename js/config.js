@@ -10,8 +10,8 @@
  * OWNER_EMAIL. Leave FORM_ENDPOINT empty to fall back to a mailto: link.
  */
 window.FV_CONFIG = {
-  FORM_ENDPOINT: "https://formsubmit.co/ajax/foxvalleydailydigest@gmail.com",
-  OWNER_EMAIL: "foxvalleydailydigest@gmail.com",
+  FORM_ENDPOINT: "https://formsubmit.co/ajax/feedback@foxvalleydailydigest.com",
+  OWNER_EMAIL: "feedback@foxvalleydailydigest.com",
   FORM_SUBJECT: "Fox Valley Daily Digest — reader comment",
   /* Set this to your public site origin when you publish (used in docs / future meta). */
   SITE_URL: "https://foxvalleydailydigest.com/"
