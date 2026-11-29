@@ -8,3 +8,13 @@ RewriteRule ^(.*)$ https://foxvalleydailydigest.com/$1 [R=301,L]
 # www → apex
 RewriteCond %{HTTP_HOST} ^www\.foxvalleydailydigest\.com$ [NC]
 RewriteRule ^(.*)$ https://foxvalleydailydigest.com/$1 [R=301,L]
+
+# Always revalidate pages and data so visitors see each day's update immediately.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|json|js|css|pdf)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "^$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
