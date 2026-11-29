@@ -266,6 +266,10 @@
         } catch (_) {
           data = {};
         }
+        if (/activat/i.test(data.message || "")) {
+          setStatus("error", "The comment form is being set up and will be ready shortly. Please try again later.");
+          return;
+        }
         if (!res.ok || data.success === "false" || data.success === false) {
           throw new Error(data.message || "Request failed");
         }
