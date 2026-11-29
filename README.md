@@ -30,16 +30,23 @@ Configured in `js/config.js`:
 
 The first real submission causes FormSubmit to email a one-time activation link to that inbox. Confirm it before comments will be delivered. This site does not submit the form for you.
 
-Open Graph, Twitter, and canonical URLs in `index.html` (and `SITE_URL` in `js/config.js`) are set to the live GitHub Pages address:
+Open Graph, Twitter, and canonical URLs in `index.html` (and `SITE_URL` in `js/config.js`) are set to the live Hostinger address:
 
-https://pr7928.github.io/fox-valley-daily-digest/
+https://faithful-olivedrab-duck-36.hostingersite.com/
+
+The GitHub Pages copy at https://pr7928.github.io/fox-valley-daily-digest/ is still running and stays in sync. The custom domain foxvalleydailydigest.com is in the Hostinger account but is still pending registration setup, so it is not used in these URLs yet.
 
 ## Deploy command
 
-After `publish.sh` has updated `latest.pdf`, `archive/`, `manifest.json`, and the edition cover, push those changes to GitHub Pages:
+After `publish.sh` has updated `latest.pdf`, `archive/`, `manifest.json`, and the edition cover, run:
 
 ```bash
 /workspace/fox-valley-site/publish.sh && /workspace/fox-valley-site/deploy.sh
 ```
 
-`deploy.sh` commits only the files the daily publish step updates, then pushes to `main`. If nothing changed, it exits 0 and does nothing. It is safe to run unattended (no prompts, no force-push).
+`deploy.sh` is safe to run unattended (no prompts, no force-push, no printed tokens). If nothing changed, it exits 0 and does nothing. When there are changes it:
+
+1. Commits only the files the daily publish step updates, then pushes them to `main` (which updates GitHub Pages).
+2. Uploads only those changed files (`latest.pdf`, new files under `archive/`, `manifest.json`, and edition covers) to Hostinger over TUS, using `.hostinger/site.json` for the target site. If that upload fails, it falls back to a full static-archive redeploy of the public site.
+
+Hostinger Git auto-deploy from this repository is not enabled yet: there is no active Git installation on the hosting account. To turn it on, connect GitHub once in hPanel under Websites → Manage → Advanced → Git. Direct Hostinger uploads from `deploy.sh` already work without that step.

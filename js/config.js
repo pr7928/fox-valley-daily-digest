@@ -14,5 +14,5 @@ window.FV_CONFIG = {
   OWNER_EMAIL: "foxvalleydailydigest@gmail.com",
   FORM_SUBJECT: "Fox Valley Daily Digest — reader comment",
   /* Set this to your public site origin when you publish (used in docs / future meta). */
-  SITE_URL: "https://pr7928.github.io/fox-valley-daily-digest/"
+  SITE_URL: "https://faithful-olivedrab-duck-36.hostingersite.com/"
 };
