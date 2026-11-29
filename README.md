@@ -30,4 +30,16 @@ Configured in `js/config.js`:
 
 The first real submission causes FormSubmit to email a one-time activation link to that inbox. Confirm it before comments will be delivered. This site does not submit the form for you.
 
-When you publish, set Open Graph tags in `index.html` to absolute URLs (and optionally `SITE_URL` in `config.js`).
+Open Graph, Twitter, and canonical URLs in `index.html` (and `SITE_URL` in `js/config.js`) are set to the live GitHub Pages address:
+
+https://pr7928.github.io/fox-valley-daily-digest/
+
+## Deploy command
+
+After `publish.sh` has updated `latest.pdf`, `archive/`, `manifest.json`, and the edition cover, push those changes to GitHub Pages:
+
+```bash
+/workspace/fox-valley-site/publish.sh && /workspace/fox-valley-site/deploy.sh
+```
+
+`deploy.sh` commits only the files the daily publish step updates, then pushes to `main`. If nothing changed, it exits 0 and does nothing. It is safe to run unattended (no prompts, no force-push).

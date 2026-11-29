@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# When you publish, add a Sitemap line with your real URL, for example:
-# Sitemap: https://YOUR-DOMAIN/sitemap.xml
+Sitemap: https://pr7928.github.io/fox-valley-daily-digest/
