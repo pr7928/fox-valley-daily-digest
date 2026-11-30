@@ -25,6 +25,12 @@ data/alerts.json
 # Live Let's Connect feed is written on the server by api/connect.php; never upload or commit a local copy
 data/connect.json
 
+# School District Pulse live status: refreshed by alerts_check.py / school_pulse.refresh_live
+data/school_status.json
+
+# Daily Life Pulse live tiles: refreshed by alerts_check.py / impacts_pulse.refresh_live
+data/impacts_pulse.json
+
 # Live Local Jobs feed is written on the server by api/jobs.php; never upload or commit a local copy
 data/jobs.json
 
