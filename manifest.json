@@ -1,15 +1,15 @@
 {
-  "generated": "2026-11-29T18:52:15-06:00",
+  "generated": "2026-11-30T04:16:33-06:00",
   "timezone": "America/Chicago",
   "latest": {
-    "date": "2026-11-29",
-    "dateLabel": "Sunday, November 29, 2026",
-    "filename": "fox-valley-digest-2026-11-29-v4.pdf",
-    "url": "archive/fox-valley-digest-2026-11-29-v4.pdf",
-    "pages": 31,
-    "bytes": 1269285,
+    "date": "2026-11-30",
+    "dateLabel": "Monday, November 30, 2026",
+    "filename": "fox-valley-digest-2026-11-30.pdf",
+    "url": "archive/fox-valley-digest-2026-11-30.pdf",
+    "pages": 26,
+    "bytes": 1233608,
     "sizeLabel": "1.2 MB",
-    "edition": "v4",
+    "edition": "v1",
     "downloadUrl": "latest.pdf",
     "sections": {
       "impacts": {
@@ -18,7 +18,7 @@
         "cities": {
           "batavia": 7,
           "geneva": 14,
-          "stcharles": 24
+          "stcharles": 22
         }
       },
       "business": {
@@ -27,7 +27,7 @@
         "cities": {
           "batavia": 7,
           "geneva": 14,
-          "stcharles": 24
+          "stcharles": 22
         }
       },
       "events": {
@@ -35,8 +35,8 @@
         "page": 8,
         "cities": {
           "batavia": 8,
-          "geneva": 16,
-          "stcharles": 25
+          "geneva": 15,
+          "stcharles": 23
         }
       },
       "trending": {
@@ -44,8 +44,8 @@
         "page": 9,
         "cities": {
           "batavia": 9,
-          "geneva": 18,
-          "stcharles": 27
+          "geneva": 17,
+          "stcharles": 24
         }
       },
       "localbiz": {
@@ -53,17 +53,17 @@
         "page": 10,
         "cities": {
           "batavia": 10,
-          "geneva": 21,
-          "stcharles": 29
+          "geneva": 18,
+          "stcharles": 24
         }
       },
       "schools": {
         "title": "School Happenings",
-        "page": 11,
+        "page": 10,
         "cities": {
-          "batavia": 11,
-          "geneva": 21,
-          "stcharles": 30
+          "batavia": 10,
+          "geneva": 18,
+          "stcharles": 25
         }
       },
       "parks": {
@@ -71,17 +71,17 @@
         "page": 11,
         "cities": {
           "batavia": 11,
-          "geneva": 22,
-          "stcharles": 31
+          "geneva": 19,
+          "stcharles": 26
         }
       },
       "library": {
         "title": "Library Happenings",
-        "page": 12,
+        "page": 11,
         "cities": {
-          "batavia": 12,
-          "geneva": 22,
-          "stcharles": 31
+          "batavia": 11,
+          "geneva": 19,
+          "stcharles": 26
         }
       },
       "forest": {
@@ -93,37 +93,37 @@
       "impacts": {
         "title": "Impacts to Daily Life",
         "url": "sections/impacts.html",
-        "items": 10
+        "items": 7
       },
       "business": {
         "title": "City Business",
         "url": "sections/city-business.html",
-        "items": 21
+        "items": 18
       },
       "events": {
         "title": "City Events",
         "url": "sections/city-events.html",
-        "items": 20
+        "items": 18
       },
       "trending": {
         "title": "Trending News",
         "url": "sections/trending-news.html",
-        "items": 44
+        "items": 9
       },
       "localbiz": {
         "title": "Local Business Happenings",
         "url": "sections/local-business.html",
-        "items": 5
+        "items": 3
       },
       "schools": {
         "title": "School Happenings",
         "url": "sections/schools.html",
-        "items": 2
+        "items": 0
       },
       "parks": {
         "title": "Park District Happenings",
         "url": "sections/parks.html",
-        "items": 7
+        "items": 6
       },
       "library": {
         "title": "Library Happenings",
@@ -139,6 +139,17 @@
   },
   "editions": [
     {
+      "date": "2026-11-30",
+      "dateLabel": "Monday, November 30, 2026",
+      "filename": "fox-valley-digest-2026-11-30.pdf",
+      "url": "archive/fox-valley-digest-2026-11-30.pdf",
+      "pages": 26,
+      "bytes": 1233608,
+      "sizeLabel": "1.2 MB",
+      "edition": "v1",
+      "isLatest": true
+    },
+    {
       "date": "2026-11-29",
       "dateLabel": "Sunday, November 29, 2026",
       "filename": "fox-valley-digest-2026-11-29-v4.pdf",
@@ -147,7 +158,7 @@
       "bytes": 1269285,
       "sizeLabel": "1.2 MB",
       "edition": "v4",
-      "isLatest": true
+      "isLatest": false
     }
   ]
 }
