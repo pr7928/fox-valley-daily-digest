@@ -128,6 +128,11 @@
         "title": "Forest Preserve Happenings",
         "url": "sections/forest-preserve.html",
         "items": 7
+      },
+      "attractions": {
+        "title": "Attractions",
+        "url": "sections/attractions.html",
+        "items": 33
       }
     }
   },

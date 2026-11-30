@@ -2513,3 +2513,139 @@ a.edition:hover {
   .nav__links li:has(> a[href$="#cities"]),
   .nav__links li:has(> a[href$="#comments"]) { display: none; }
 }
+
+/* ---------- Attractions section (downtown places; built from attractions.yaml) ---------- */
+.city-tabs__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.attr-city { min-width: 0; max-width: 100%; }
+.attr-city .city-block__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.attr-city .city-block__count {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.attr-photo {
+  margin: 0 0 1.1rem;
+  min-width: 0;
+}
+.attr-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border-radius: var(--radius-sm, 8px);
+  background: #e8e4da;
+}
+.attr-photo figcaption {
+  margin: 0.45rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.attr-photo figcaption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--navy);
+}
+.attr-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  min-width: 0;
+}
+.attr-card {
+  min-width: 0;
+  background: #FBFBF8;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm, 8px);
+  padding: 0.85rem 0.95rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.attr-card__cat {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--city, var(--gold-text, #9E5E12));
+}
+.attr-card__name {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--navy);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.attr-card__desc,
+.attr-card__addr,
+.attr-card__note,
+.attr-card__hours,
+.attr-card__season {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--ink, #1a1a1a);
+  overflow-wrap: anywhere;
+}
+.attr-card__addr,
+.attr-card__note,
+.attr-card__hours,
+.attr-card__season { color: var(--muted); }
+.attr-card__hours span {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--navy);
+  margin-right: 0.3rem;
+}
+.attr-card__cta { margin: 0.15rem 0 0; }
+.attr-card__web {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.attr-card__web:hover { color: var(--gold-text, #9E5E12); }
+@media (max-width: 720px) {
+  .attr-grid { grid-template-columns: 1fr; }
+}
+
+/* 44px tap targets for homepage section-card city links */
+.inside-card__cities a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  box-sizing: border-box;
+}
