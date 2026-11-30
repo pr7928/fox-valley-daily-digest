@@ -32,9 +32,12 @@ fi
 # Files publish.sh / build_web.py are expected to update.
 paths=()
 # PDFs are no longer published (Paul, Nov 30 2026); latest.pdf / archive/ are not uploaded.
+# Feature pages (submit, games, jobs, ...) must stay in this list. If they
+# are omitted, a later archive redeploy can wipe them and the page returns 403.
 for p in manifest.json sections index.html newsletter.html newsletter sitemap.xml robots.txt \
          site.webmanifest favicon.ico data css js api polls photo \
-         images/city images/maps images/brand images/reader \
+         submit games trivia jobs real-estate ask building connect fonts vendor .htaccess \
+         images/city images/maps images/brand images/reader search \
          images/edition-cover.jpg images/edition-cover.webp \
          images/favicon.svg images/favicon-32.png images/favicon-48.png \
          images/apple-touch-icon.png images/icon-192.png images/icon-512.png; do
@@ -141,6 +144,13 @@ if [[ "$hostinger_ok" -eq 1 ]]; then
     else
       echo "deploy.sh: warning: Hostinger cache clear did not confirm (pages still revalidate via no-cache headers)." >&2
     fi
+  fi
+  # Fail the deploy if any page still points at a file that 404s on the live site.
+  if python3 .hostinger/upload_changed.py --verify-refs; then
+    echo "deploy.sh: referenced assets verified on the live site."
+  else
+    echo "deploy.sh: referenced-asset verification failed." >&2
+    exit 1
   fi
 fi
 
