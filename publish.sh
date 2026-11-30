@@ -37,6 +37,15 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+PIPELINE_DIR = Path(__import__("os").environ.get("PIPELINE", "/workspace/fox-valley-digest")).resolve()
+if str(PIPELINE_DIR) not in sys.path:
+    sys.path.insert(0, str(PIPELINE_DIR))
+
+try:
+    from section_pages import extract_section_map
+except ImportError:
+    extract_section_map = None
+
 try:
     from zoneinfo import ZoneInfo
     NOW_ZONE = ZoneInfo("America/Chicago")
@@ -172,6 +181,21 @@ def main() -> None:
             "isLatest": i == 0,
         })
 
+    sections = {}
+    if extract_section_map is None:
+        print("publish.sh: section_pages.py not found; homepage section links will fall back to the PDF start")
+    else:
+        try:
+            sections = extract_section_map(latest["path"])
+            missing = [hid for hid, rec in sections.items() if not rec.get("page")]
+            if missing:
+                print(f"publish.sh: warning: no start page for {', '.join(missing)}")
+            else:
+                print("publish.sh: recorded start pages for all 9 sections")
+        except Exception as e:
+            print(f"publish.sh: could not read section start pages from {latest['path'].name}: {e}")
+            sections = {}
+
     now = datetime.now(NOW_ZONE)
     manifest = {
         "generated": now.isoformat(timespec="seconds"),
@@ -182,6 +206,7 @@ def main() -> None:
                 "bytes", "sizeLabel", "edition",
             )},
             "downloadUrl": "latest.pdf",
+            **({"sections": sections} if sections else {}),
         },
         "editions": editions,
     }

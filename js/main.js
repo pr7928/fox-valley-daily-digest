@@ -110,8 +110,21 @@
         .join(" · ");
       if (meta) metaEl.textContent = meta;
     }
+    const latestUrl = latest.url || latest.downloadUrl || "latest.pdf";
     $$('a[data-download="latest"]').forEach((a) => {
-      a.setAttribute("href", latest.url || latest.downloadUrl || "latest.pdf");
+      a.setAttribute("href", latestUrl);
+    });
+    const sections = latest.sections || {};
+    $$("a[data-section]").forEach((a) => {
+      const rec = sections[a.getAttribute("data-section")];
+      const city = a.getAttribute("data-city");
+      let page = rec && rec.page;
+      if (city && rec && rec.cities && rec.cities[city]) {
+        page = rec.cities[city];
+      }
+      a.setAttribute("href", page ? `${latestUrl}#page=${page}` : latestUrl);
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener noreferrer");
     });
     const cover = document.getElementById("edition-cover");
     if (cover && latest.dateLabel) {

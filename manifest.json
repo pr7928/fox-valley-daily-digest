@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T17:28:34-06:00",
+  "generated": "2026-11-29T18:21:09-06:00",
   "timezone": "America/Chicago",
   "latest": {
     "date": "2026-11-29",
@@ -10,7 +10,85 @@
     "bytes": 1263830,
     "sizeLabel": "1.2 MB",
     "edition": "v3",
-    "downloadUrl": "latest.pdf"
+    "downloadUrl": "latest.pdf",
+    "sections": {
+      "impacts": {
+        "title": "Impacts to Daily Life",
+        "page": 6,
+        "cities": {
+          "batavia": 6,
+          "geneva": 13,
+          "stcharles": 23
+        }
+      },
+      "business": {
+        "title": "City Business",
+        "page": 6,
+        "cities": {
+          "batavia": 6,
+          "geneva": 13,
+          "stcharles": 23
+        }
+      },
+      "events": {
+        "title": "City Events",
+        "page": 7,
+        "cities": {
+          "batavia": 7,
+          "geneva": 15,
+          "stcharles": 24
+        }
+      },
+      "trending": {
+        "title": "Trending News",
+        "page": 8,
+        "cities": {
+          "batavia": 8,
+          "geneva": 17,
+          "stcharles": 26
+        }
+      },
+      "localbiz": {
+        "title": "Local Business Happenings",
+        "page": 9,
+        "cities": {
+          "batavia": 9,
+          "geneva": 20,
+          "stcharles": 28
+        }
+      },
+      "schools": {
+        "title": "School Happenings",
+        "page": 10,
+        "cities": {
+          "batavia": 10,
+          "geneva": 20,
+          "stcharles": 29
+        }
+      },
+      "parks": {
+        "title": "Park District Happenings",
+        "page": 10,
+        "cities": {
+          "batavia": 10,
+          "geneva": 21,
+          "stcharles": 30
+        }
+      },
+      "library": {
+        "title": "Library Happenings",
+        "page": 11,
+        "cities": {
+          "batavia": 11,
+          "geneva": 21,
+          "stcharles": 30
+        }
+      },
+      "forest": {
+        "title": "Forest Preserve Happenings",
+        "page": 3
+      }
+    }
   },
   "editions": [
     {

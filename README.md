@@ -21,6 +21,8 @@ After the pipeline writes a new PDF under `/workspace/fox-valley-digest/reports/
 
 The script publishes only the newest edition per date from the reports folder (highest version wins — so a `-v2` beats the unversioned file for the same day). Older same-date PDFs are skipped, and any leftover copies are removed from `archive/`. Superseded reports can be kept in `reports/superseded/` so they are not published. It copies the selected PDFs into `archive/`, sets the newest as `latest.pdf`, regenerates `manifest.json`, and refreshes `images/edition-cover.jpg` when `reports/preview/cover.png` exists.
 
+`manifest.json`'s `latest.sections` map lists the 1-based start page for each of the nine digest headings (and Batavia / Geneva / St. Charles jumps when those exist). The homepage cards read that map and link to `archive/…pdf#page=N`. The map is rebuilt from the PDF outline on every publish, so it stays current with each morning's edition.
+
 ## Comment form
 
 Configured in `js/config.js`:
