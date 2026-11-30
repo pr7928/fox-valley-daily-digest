@@ -8,11 +8,15 @@
                 geneva: { name: "Geneva", district: "d304", anchor: "geneva" },
                 stcharles: { name: "St. Charles", district: "d303", anchor: "st-charles" } };
   var DISTRICTS = { d101: "Batavia D101", d304: "Geneva D304", d303: "St. Charles D303" };
-  var COMMUTES = { upw: "Metra UP-W", i88: "I-88", randall: "Randall Rd", il38: "IL-38/Roosevelt",
-                   il64: "IL-64/Main St", il31: "IL-31", none: "No Commute / Work From Home" };
+  var COMMUTES = { upw: "Metra UP-W", i88: "I-88", i90: "I-90", i355: "I-355", randall: "Randall Rd", il25: "IL-25",
+                   il31: "IL-31", il38: "IL-38/Roosevelt", il47: "IL-47", il64: "IL-64/Main St", none: "No Commute / Work From Home" };
   var ROADS = { i88: /\bI[- ]?88\b|Reagan\s+(Memorial\s+)?Tollway/i,
+                i90: /\bI[- ]?90\b|Jane\s+Addams(\s+Memorial)?\s+Tollway/i,
+                i355: /\bI[- ]?355\b|Veterans\s+(Memorial\s+)?Tollway/i,
                 randall: /\bRandall\s+R(oa)?d\b/i,
+                il25: /\b(IL|Ill\.?|Route|Rt\.?)[- ]?25\b/i,
                 il38: /\b(IL|Ill\.?|Route|Rt\.?)[- ]?38\b|Roosevelt\s+R(oa)?d/i,
+                il47: /\b(IL|Ill\.?|Route|Rt\.?)[- ]?47\b/i,
                 il64: /\b(IL|Ill\.?|Route|Rt\.?)[- ]?64\b|North\s+Ave(nue)?\b/i,
                 il31: /\b(IL|Ill\.?|Route|Rt\.?)[- ]?31\b|\bBatavia\s+Ave(nue)?\b/i,
                 upw: /\bMetra\b|\bUP-?W\b|Union\s+Pacific\s+West/i };
@@ -115,7 +119,9 @@
     // Schools: the visitor's district card first.
     prioritize($all(".pulse-card[data-district]"), function (n) { return p.district && n.getAttribute("data-district") === p.district; });
     // Impacts: Metra tile first for UP-W riders; highlight stories naming the corridor.
-    prioritize($all(".pulse-card[data-tile]"), function (n) { return p.commute === "upw" && n.getAttribute("data-tile") === "metra"; });
+    prioritize($all(".pulse__grid:not(.pulse__grid--roads) > .pulse-card[data-tile]"), function (n) { return p.commute === "upw" && n.getAttribute("data-tile") === "metra"; });
+    // Interstate tiles (I-90 / I-88 / I-355): the visitor's road first.
+    prioritize($all(".pulse__grid--roads > .pulse-card[data-tile]"), function (n) { return n.getAttribute("data-tile") === p.commute; });
     var rx = ROADS[p.commute];
     $all(".section-page .story").forEach(function (li) {
       var hit = false;

@@ -86,7 +86,10 @@ html[data-myfv-town="stcharles"] .inside-card__cities a[data-city="stcharles"],
 html[data-myfv-district="d101"] .pulse-card[data-district="d101"],
 html[data-myfv-district="d304"] .pulse-card[data-district="d304"],
 html[data-myfv-district="d303"] .pulse-card[data-district="d303"],
-html[data-myfv-commute="upw"] .pulse-card[data-tile="metra"] { order: -1; }
+html[data-myfv-commute="upw"] .pulse-card[data-tile="metra"],
+html[data-myfv-commute="i88"] .pulse-card[data-tile="i88"],
+html[data-myfv-commute="i90"] .pulse-card[data-tile="i90"],
+html[data-myfv-commute="i355"] .pulse-card[data-tile="i355"] { order: -1; }
 html[data-myfv-town="batavia"] .ts-card[data-city="batavia"],
 html[data-myfv-town="geneva"] .ts-card[data-city="geneva"],
 html[data-myfv-town="stcharles"] .ts-card[data-city="stcharles"],
@@ -96,7 +99,10 @@ html[data-myfv-town="stcharles"] .city-card[data-city="stcharles"],
 html[data-myfv-district="d101"] .pulse-card[data-district="d101"],
 html[data-myfv-district="d304"] .pulse-card[data-district="d304"],
 html[data-myfv-district="d303"] .pulse-card[data-district="d303"],
-html[data-myfv-commute="upw"] .pulse-card[data-tile="metra"] { box-shadow: 0 0 0 2px var(--gold, #C9A227), 0 8px 22px rgba(11, 61, 92, 0.1); }
+html[data-myfv-commute="upw"] .pulse-card[data-tile="metra"],
+html[data-myfv-commute="i88"] .pulse-card[data-tile="i88"],
+html[data-myfv-commute="i90"] .pulse-card[data-tile="i90"],
+html[data-myfv-commute="i355"] .pulse-card[data-tile="i355"] { box-shadow: 0 0 0 2px var(--gold, #C9A227), 0 8px 22px rgba(11, 61, 92, 0.1); }
 html[data-myfv-town="batavia"] .ts-card[data-city="batavia"] .ts-card__city::after,
 html[data-myfv-town="geneva"] .ts-card[data-city="geneva"] .ts-card__city::after,
 html[data-myfv-town="stcharles"] .ts-card[data-city="stcharles"] .ts-card__city::after,
@@ -115,12 +121,18 @@ html[data-myfv-town="stcharles"] .city-block[data-city="stcharles"] .city-block_
 html[data-myfv-district="d101"] .pulse-card[data-district="d101"] .pulse-card__name::after,
 html[data-myfv-district="d304"] .pulse-card[data-district="d304"] .pulse-card__name::after,
 html[data-myfv-district="d303"] .pulse-card[data-district="d303"] .pulse-card__name::after,
-html[data-myfv-commute="upw"] .pulse-card[data-tile="metra"] .pulse-card__name::after {
+html[data-myfv-commute="upw"] .pulse-card[data-tile="metra"] .pulse-card__name::after,
+html[data-myfv-commute="i88"] .pulse-card[data-tile="i88"] .pulse-card__name::after,
+html[data-myfv-commute="i90"] .pulse-card[data-tile="i90"] .pulse-card__name::after,
+html[data-myfv-commute="i355"] .pulse-card[data-tile="i355"] .pulse-card__name::after {
   content: "Your District"; display: inline-block; margin-top: 0.25rem; padding: 0.1rem 0.5rem; border-radius: 999px;
   background: var(--gold, #C9A227); color: var(--navy-deep, #07283C);
   font: 800 0.6rem/1.3 var(--font-ui, system-ui, sans-serif); letter-spacing: 0.08em; text-transform: uppercase;
 }
-html[data-myfv-commute="upw"] .pulse-card[data-tile="metra"] .pulse-card__name::after { content: "Your Commute"; }
+html[data-myfv-commute="upw"] .pulse-card[data-tile="metra"] .pulse-card__name::after,
+html[data-myfv-commute="i88"] .pulse-card[data-tile="i88"] .pulse-card__name::after,
+html[data-myfv-commute="i90"] .pulse-card[data-tile="i90"] .pulse-card__name::after,
+html[data-myfv-commute="i355"] .pulse-card[data-tile="i355"] .pulse-card__name::after { content: "Your Commute"; }
 html[data-myfv-town="batavia"] .inside-card__cities a[data-city="batavia"],
 html[data-myfv-town="geneva"] .inside-card__cities a[data-city="geneva"],
 html[data-myfv-town="stcharles"] .inside-card__cities a[data-city="stcharles"] { background: rgba(201, 162, 39, 0.28); font-weight: 800; }
@@ -161,10 +173,14 @@ html[data-myfv-district="d304"] .mym-pane[data-district="d304"],
 html[data-myfv-district="d303"] .mym-pane[data-district="d303"],
 html[data-myfv-commute="upw"] .mym-pane[data-corridor="upw"],
 html[data-myfv-commute="i88"] .mym-pane[data-corridor="i88"],
+html[data-myfv-commute="i90"] .mym-pane[data-corridor="i90"],
+html[data-myfv-commute="i355"] .mym-pane[data-corridor="i355"],
 html[data-myfv-commute="randall"] .mym-pane[data-corridor="randall"],
-html[data-myfv-commute="il38"] .mym-pane[data-corridor="il38"],
-html[data-myfv-commute="il64"] .mym-pane[data-corridor="il64"],
+html[data-myfv-commute="il25"] .mym-pane[data-corridor="il25"],
 html[data-myfv-commute="il31"] .mym-pane[data-corridor="il31"],
+html[data-myfv-commute="il38"] .mym-pane[data-corridor="il38"],
+html[data-myfv-commute="il47"] .mym-pane[data-corridor="il47"],
+html[data-myfv-commute="il64"] .mym-pane[data-corridor="il64"],
 html[data-myfv-commute="none"] .mym-pane[data-corridor="none"],
 html[data-myfv-town]:not([data-myfv-commute]) .mym-pane--prompt,
 html[data-myfv-town]:not([data-myfv-district]) .mym-pane--prompt-d { display: flex; flex-direction: column; flex: 1 1 auto; }
@@ -204,15 +220,19 @@ html[data-myfv-town]:not([data-myfv-district]) .mym-pane--prompt-d { display: fl
 /* Impacts: "Your Commute" road row above Daily Life Pulse (shown only for a road corridor). */
 .myfvc { display: none; }
 html[data-myfv-commute="i88"] .myfvc,
+html[data-myfv-commute="i90"] .myfvc,
+html[data-myfv-commute="i355"] .myfvc,
 html[data-myfv-commute="randall"] .myfvc,
+html[data-myfv-commute="il25"] .myfvc,
+html[data-myfv-commute="il31"] .myfvc,
 html[data-myfv-commute="il38"] .myfvc,
-html[data-myfv-commute="il64"] .myfvc,
-html[data-myfv-commute="il31"] .myfvc {
+html[data-myfv-commute="il47"] .myfvc,
+html[data-myfv-commute="il64"] .myfvc {
   display: block; margin: 0 0 0.9rem; padding: 0.75rem 0.95rem; border: 1px solid var(--card-border, #E2DDD4);
   border-left: 5px solid var(--gold, #C9A227); border-radius: 12px; background: #fff;
 }
 .myfvc .mym-pane { gap: 0.15rem 1.2rem; }
-html[data-myfv-commute="i88"] .myfvc .mym-pane[data-corridor="i88"],html[data-myfv-commute="randall"] .myfvc .mym-pane[data-corridor="randall"],html[data-myfv-commute="il38"] .myfvc .mym-pane[data-corridor="il38"],html[data-myfv-commute="il64"] .myfvc .mym-pane[data-corridor="il64"],html[data-myfv-commute="il31"] .myfvc .mym-pane[data-corridor="il31"] {
+html[data-myfv-commute="i88"] .myfvc .mym-pane[data-corridor="i88"],html[data-myfv-commute="i90"] .myfvc .mym-pane[data-corridor="i90"],html[data-myfv-commute="i355"] .myfvc .mym-pane[data-corridor="i355"],html[data-myfv-commute="randall"] .myfvc .mym-pane[data-corridor="randall"],html[data-myfv-commute="il25"] .myfvc .mym-pane[data-corridor="il25"],html[data-myfv-commute="il31"] .myfvc .mym-pane[data-corridor="il31"],html[data-myfv-commute="il38"] .myfvc .mym-pane[data-corridor="il38"],html[data-myfv-commute="il47"] .myfvc .mym-pane[data-corridor="il47"],html[data-myfv-commute="il64"] .myfvc .mym-pane[data-corridor="il64"] {
   display: grid; grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr); align-items: start;
 }
 .myfvc__name { margin: 0; font: 800 1rem/1.25 var(--font-ui, system-ui, sans-serif); color: var(--navy, #0B3D5C); }
@@ -221,6 +241,6 @@ html[data-myfv-commute="i88"] .myfvc .mym-pane[data-corridor="i88"],html[data-my
 .myfvc__src { grid-column: 1 / -1; margin: 0.3rem 0 0; font-size: 0.74rem; color: var(--muted, #4E5359); }
 .myfvc__src a { color: var(--navy, #0B3D5C); }
 @media (max-width: 560px) {
-  html[data-myfv-commute="i88"] .myfvc .mym-pane[data-corridor="i88"],html[data-myfv-commute="randall"] .myfvc .mym-pane[data-corridor="randall"],html[data-myfv-commute="il38"] .myfvc .mym-pane[data-corridor="il38"],html[data-myfv-commute="il64"] .myfvc .mym-pane[data-corridor="il64"],html[data-myfv-commute="il31"] .myfvc .mym-pane[data-corridor="il31"] { grid-template-columns: minmax(0, 1fr); }
+  html[data-myfv-commute="i88"] .myfvc .mym-pane[data-corridor="i88"],html[data-myfv-commute="i90"] .myfvc .mym-pane[data-corridor="i90"],html[data-myfv-commute="i355"] .myfvc .mym-pane[data-corridor="i355"],html[data-myfv-commute="randall"] .myfvc .mym-pane[data-corridor="randall"],html[data-myfv-commute="il25"] .myfvc .mym-pane[data-corridor="il25"],html[data-myfv-commute="il31"] .myfvc .mym-pane[data-corridor="il31"],html[data-myfv-commute="il38"] .myfvc .mym-pane[data-corridor="il38"],html[data-myfv-commute="il47"] .myfvc .mym-pane[data-corridor="il47"],html[data-myfv-commute="il64"] .myfvc .mym-pane[data-corridor="il64"] { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .myfv__chev { transition: none; } }
