@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For Sale · Fox Valley Daily Digest</title>
+  <meta name="description" content="Free local classifieds and garage sales in Batavia, Geneva, and St. Charles. Post an item, filter by town and date, and find sales on the map.">
+  <link rel="canonical" href="https://foxvalleydailydigest.com/for-sale/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="For Sale · Fox Valley Daily Digest">
+  <meta property="og:description" content="Free local classifieds and garage sales in Batavia, Geneva, and St. Charles.">
+  <meta property="og:url" content="https://foxvalleydailydigest.com/for-sale/">
+  <meta property="og:image" content="https://foxvalleydailydigest.com/images/og/latest.jpg">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="../css/styles.css?v=40">
+  <link rel="stylesheet" href="../css/forsale.css?v=40">
+  <link rel="stylesheet" href="../vendor/leaflet/leaflet.css?v=1.9.4">
+  <link rel="stylesheet" href="../vendor/leaflet-markercluster/MarkerCluster.css?v=1.5.3">
+  <script src="../vendor/leaflet/leaflet.js?v=1.9.4" defer></script>
+  <script src="../vendor/leaflet-markercluster/leaflet.markercluster.js?v=1.5.3" defer></script>
+  <script src="../js/forsale.js?v=40" defer></script>
+  <script src="../js/main.js?v=40" defer></script>
+</head>
+<body class="fs-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="wrap site-header__inner">
+      <a class="logo" href="../" aria-label="Fox Valley Daily Digest — home">
+        <img class="logo__mark" src="../images/brand/river-fox-icon.svg" width="40" height="40" alt="">
+        <span class="logo__text">
+          <span class="logo__name">Fox Valley Daily Digest</span>
+          <span class="logo__tagline">Three towns. One river. Every morning.</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" id="nav-toggle">
+          <span></span><span></span><span></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+        <ul class="nav__links" id="nav-links">
+          <li><a href="../#inside">Home</a></li>
+          <li><a href="../polls/">Weekly Poll</a></li>
+          <li><a href="../ask/">Ask Question</a></li>
+          <li><a href="../submit/">Submit Events/Tips</a></li>
+          <li><a href="../photo/">Photos</a></li>
+          <li class="nav__games"><a href="../games/">Games</a></li>
+          <li><a href="../connect/">Let’s Connect</a></li>
+          <li><a href="../jobs/">Local Jobs</a></li>
+          <li><a href="../real-estate/">Real Estate</a></li>
+          <li><a href="./" aria-current="page">For Sale</a></li>
+          <li class="nav__building"><a href="../building/">Building Map</a></li>
+          <li class="nav__subscribe"><a href="../newsletter.html">Subscribe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section section--cream section--first">
+      <div class="wrap submit-wrap">
+        <p class="section__kicker">Batavia · Geneva · St. Charles</p>
+        <h1 class="today-title">For Sale</h1>
+        <p class="submit-lead">Free local classifieds and garage sales in the Tri-Cities. Browse what’s on the board, find sales on the map, or <a href="#post">post an item</a> of your own. Regular listings stay up for 30 days; garage sales come down the day after the sale.</p>
+      </div>
+    </section>
+    <section class="section section--paper" id="board" aria-labelledby="board-title">
+      <div class="wrap submit-wrap">
+        <p class="section__kicker">The Board</p>
+        <h2 class="today-title" id="board-title">Current Listings</h2>
+        <p class="submit-lead">Today first, then upcoming sales, then recent posts. Filter by town, category, and date.</p>
+        <div class="fs-filters" role="group" aria-label="Filter listings">
+          <div class="fs-filter">
+            <label for="fs-filter-city">Town</label>
+            <select id="fs-filter-city" data-fs-filter="city">
+              <option value="">All Towns</option>
+              <option value="batavia">Batavia</option>
+              <option value="geneva">Geneva</option>
+              <option value="st-charles">St. Charles</option>
+            </select>
+          </div>
+          <div class="fs-filter">
+            <label for="fs-filter-cat">Category</label>
+            <select id="fs-filter-cat" data-fs-filter="category">
+              <option value="">All Categories</option>
+              <option value="furniture">Furniture</option>
+              <option value="electronics">Electronics</option>
+              <option value="clothing-shoes">Clothing &amp; Shoes</option>
+              <option value="kids-baby">Kids &amp; Baby</option>
+              <option value="toys-games">Toys &amp; Games</option>
+              <option value="tools-garden">Tools &amp; Garden</option>
+              <option value="sports-outdoors">Sports &amp; Outdoors</option>
+              <option value="home-kitchen">Home &amp; Kitchen</option>
+              <option value="vehicles-parts">Vehicles &amp; Parts</option>
+              <option value="collectibles-antiques">Collectibles &amp; Antiques</option>
+              <option value="free-stuff">Free Stuff</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="fs-filter">
+            <label for="fs-filter-when">Date</label>
+            <select id="fs-filter-when" data-fs-filter="when">
+              <option value="">All Dates</option>
+              <option value="today">Today</option>
+              <option value="weekend">This Weekend</option>
+              <option value="week">This Week</option>
+              <option value="date">On a Date</option>
+            </select>
+          </div>
+          <div class="fs-filter" data-fs-on-date hidden>
+            <label for="fs-filter-date">Pick a Date</label>
+            <input id="fs-filter-date" type="date" data-fs-filter="date">
+          </div>
+        </div>
+<div class="fs-board" id="fs-board"><div class="fs-layout"><div class="fs-map-wrap"><div id="fs-map" class="fs-map" role="region" aria-label="Garage sale and listing map"></div><p class="fs-map-note">Garage sales are pinned at the address the seller shared. Other items are shown by town only — never at an exact home address. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors. Map display by <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a>.</p></div><div class="fs-list-wrap"><p class="fs-empty cn-empty">No listings are posted right now. Neighbors can add a free item or garage sale below.</p><div class="fs-list cn-list"></div></div></div></div>
+      </div>
+    </section>
+    <section class="section section--cream" id="post" aria-labelledby="post-title">
+      <div class="wrap submit-wrap">
+        <p class="section__kicker">Post a Listing</p>
+        <h2 class="today-title" id="post-title">Share an Item or Garage Sale</h2>
+        <p class="submit-lead">It’s free. We review listings with photos or a garage sale address before they go up. Your email stays private, and a home address is only published if you mark this as part of a garage sale.</p>
+        <form class="submit-form" id="fs-form" method="post" action="/api/forsale.php" enctype="multipart/form-data" novalidate>
+          <p class="submit-error" role="alert" hidden></p>
+          <div class="submit-grid">
+            <div class="sf sf--wide">
+              <label for="fs-title">Title</label>
+              <input id="fs-title" name="title" type="text" required minlength="3" maxlength="120" placeholder="Oak dining table, seats six">
+            </div>
+            <div class="sf">
+              <label for="fs-category">Category</label>
+              <select id="fs-category" name="category" required>
+                <option value="">Choose a Category</option>
+                <option value="furniture">Furniture</option>
+                <option value="electronics">Electronics</option>
+                <option value="clothing-shoes">Clothing &amp; Shoes</option>
+                <option value="kids-baby">Kids &amp; Baby</option>
+                <option value="toys-games">Toys &amp; Games</option>
+                <option value="tools-garden">Tools &amp; Garden</option>
+                <option value="sports-outdoors">Sports &amp; Outdoors</option>
+                <option value="home-kitchen">Home &amp; Kitchen</option>
+                <option value="vehicles-parts">Vehicles &amp; Parts</option>
+                <option value="collectibles-antiques">Collectibles &amp; Antiques</option>
+                <option value="free-stuff">Free Stuff</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="sf">
+              <label for="fs-city">Town</label>
+              <select id="fs-city" name="city" required>
+                <option value="">Choose a Town</option>
+                <option value="batavia">Batavia</option>
+                <option value="geneva">Geneva</option>
+                <option value="st-charles">St. Charles</option>
+              </select>
+            </div>
+            <div class="sf">
+              <label for="fs-price">Price</label>
+              <input id="fs-price" name="price" type="text" required maxlength="40" placeholder="$25 or Free">
+            </div>
+            <div class="sf sf--wide">
+              <label for="fs-description">Short Description</label>
+              <textarea id="fs-description" name="description" required maxlength="400" rows="4" placeholder="Condition, size, and when it can be picked up. No emails or phone numbers in this box."></textarea>
+              <p class="sf-count"><span data-desc-count>0</span>/400</p>
+            </div>
+            <div class="sf sf--wide">
+              <label for="fs-photos">Photos <span class="sf-opt">(optional, up to 3)</span></label>
+              <input id="fs-photos" name="photos[]" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif,.jpg,.jpeg,.png,.webp" multiple>
+              <p class="sf-hint">JPEG, PNG, HEIC, or WebP. 8 MB or smaller each. Location data is removed before a photo is stored. Listings with photos are reviewed before they go up.</p>
+              <ul class="fs-previews" data-fs-previews hidden></ul>
+            </div>
+            <div class="sf sf--wide">
+              <label class="re-check" for="fs-garage">
+                <input id="fs-garage" name="garage_sale" type="checkbox" value="1">
+                <span>This Is Part of a Garage Sale</span>
+              </label>
+              <p class="sf-hint">Checking this will publish the street address on the map so neighbors can find the sale. Leave it unchecked to show your item by town only.</p>
+            </div>
+            <div class="sf sf--wide" data-fs-garage hidden>
+              <div class="submit-grid">
+                <div class="sf sf--wide">
+                  <label for="fs-address">Street Address</label>
+                  <input id="fs-address" name="address" type="text" maxlength="160" autocomplete="street-address" placeholder="123 N River St.">
+                </div>
+                <div class="sf">
+                  <label for="fs-sale-start">Sale Start Date</label>
+                  <input id="fs-sale-start" name="sale_start" type="date">
+                </div>
+                <div class="sf">
+                  <label for="fs-sale-end">Sale End Date <span class="sf-opt">(optional)</span></label>
+                  <input id="fs-sale-end" name="sale_end" type="date">
+                </div>
+                <div class="sf sf--wide">
+                  <label for="fs-sale-hours">Hours <span class="sf-opt">(optional)</span></label>
+                  <input id="fs-sale-hours" name="sale_hours" type="text" maxlength="80" placeholder="8 AM – 2 PM">
+                </div>
+              </div>
+            </div>
+            <div class="sf">
+              <label for="fs-email">Your Email <span class="sf-opt">(private, required)</span></label>
+              <input id="fs-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email">
+            </div>
+            <div class="sf sf--wide">
+              <label for="fs-phone">Public Phone <span class="sf-opt">(optional)</span></label>
+              <input id="fs-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="(630) 555-0100">
+              <label class="re-check" for="fs-share-phone">
+                <input id="fs-share-phone" name="share_phone" type="checkbox" value="1">
+                <span>Show This Phone Number on the Listing</span>
+              </label>
+            </div>
+          </div>
+          <div class="ask-hp" aria-hidden="true">
+            <label for="fs-website">Leave this field blank</label>
+            <input type="text" id="fs-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="submit-privacy"><strong>Prohibited Items.</strong> Do not list weapons, alcohol, drugs, animals, or recalled items. Those posts will be held or removed.</p>
+          <p class="submit-privacy"><strong>Buy and Sell Safely.</strong> Meet in a public place when you can. Inspect an item before you pay. Never wire money, send gift cards, or pay a deposit to someone you have not met. The Digest never asks you to pay to list or to buy, and we don’t arrange pickups or payments.</p>
+          <p class="submit-privacy"><strong>A Note About These Listings.</strong> The Digest does not verify listings, prices, or availability. We don’t sell, rent, or share the personal information you give us. Your email is never published. A public phone number appears only when you explicitly choose to share one. A street address appears only for a garage sale you opt into.</p>
+          <button class="btn btn--gold submit-btn" type="submit">Post This Listing</button>
+        </form>
+        <div class="submit-thanks" hidden tabindex="-1">
+          <p class="submit-thanks__label" data-thanks-label>Posted</p>
+          <p data-thanks-message></p>
+          <p class="submit-thanks__links"><a class="btn btn--gold" data-thanks-link href="#board" hidden>See It on the Board</a> <a class="btn submit-again" href="./#post" data-thanks-again>Post Another</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        <a href="../">Home</a>
+        · <a href="../polls/">This week’s poll</a>
+        · <a href="../ask/">Ask the Digest</a>
+        · <a href="../submit/">Submit an event or tip</a>
+        · <a href="../photo/">Reader Photo of the Day</a>
+        · <a href="../games/">Games</a>
+        · <a href="../connect/">Let’s Connect</a>
+        · <a href="../jobs/">Local Jobs</a>
+        · <a href="../real-estate/">Real Estate</a>
+        · <a href="./">For Sale</a>
+        · <a href="../building/">What’s Being Built?</a>
+        · <a href="../newsletter.html">Weekend newsletter</a>
+      </p>
+      <div class="footer__legal">
+        <p>© 2026 Fox Valley Daily Digest · America/Chicago</p>
+        <p>Not an official publication of any city government. For Sale listings are posted by readers and are not verified by the Digest.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
