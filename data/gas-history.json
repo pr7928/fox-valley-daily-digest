@@ -1,0 +1,24 @@
+{
+ "note": "Daily gas prices for the Fox Valley Daily Digest. AAA averages are state/metro averages; 'cheapest' is the lowest crowd-reported Regular price within 5 miles of Randall Rd & Rt. 38 (GasBuddy).",
+ "days": {
+  "2026-11-23": {
+   "aaa_il": 3.877,
+   "backfilled": true,
+   "aaa_chicago": 3.928
+  },
+  "2026-11-29": {
+   "aaa_il": 3.686,
+   "backfilled": true,
+   "aaa_chicago": 3.733
+  },
+  "2026-11-30": {
+   "aaa_il": 3.669,
+   "aaa_chicago": 3.713,
+   "aaa_us": 3.507,
+   "cheapest": 2.89,
+   "cheapest_name": "Costco",
+   "cheapest_address": "221 S Randall Rd, St. Charles",
+   "avg_cheapest10": 3.184
+  }
+ }
+}

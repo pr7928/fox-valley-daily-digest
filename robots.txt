@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /screenshots/
 
-Sitemap: https://pr7928.github.io/fox-valley-daily-digest/
+Sitemap: https://foxvalleydailydigest.com/sitemap.xml
