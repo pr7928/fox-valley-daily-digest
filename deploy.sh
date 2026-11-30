@@ -5,7 +5,8 @@
 #
 # Two kinds of generated files:
 #   * committed to git + uploaded:  pages, manifest, css/js, robots.txt,
-#     sitemap.xml, data/, images/city, images/maps, images/brand, icons
+#     sitemap.xml, data/, images/city, images/maps, images/brand, icons,
+#     photo/ and images/reader/ (approved Reader Photos of the Day only)
 #   * uploaded only (gitignored, change daily, pruned after ~14 days):
 #     images/stories/ and images/og/  - tracked in .hostinger/uploaded-state.json
 set -euo pipefail
@@ -32,8 +33,8 @@ fi
 paths=()
 # PDFs are no longer published (Paul, Nov 30 2026); latest.pdf / archive/ are not uploaded.
 for p in manifest.json sections index.html newsletter.html newsletter sitemap.xml robots.txt \
-         site.webmanifest favicon.ico data css js api polls \
-         images/city images/maps images/brand \
+         site.webmanifest favicon.ico data css js api polls photo \
+         images/city images/maps images/brand images/reader \
          images/edition-cover.jpg images/edition-cover.webp \
          images/favicon.svg images/favicon-32.png images/favicon-48.png \
          images/apple-touch-icon.png images/icon-192.png images/icon-512.png; do
