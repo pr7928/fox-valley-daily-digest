@@ -141,3 +141,7 @@
   .wg-share { justify-content: center; }
   .gh-grid--2 { grid-template-columns: 1fr; }
 }
+
+/* Three hub cards: one even row on wide screens, one column on phones (no orphan card). */
+.gh-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .gh-grid--3 { grid-template-columns: 1fr; max-width: 30rem; margin-inline: auto; } }
