@@ -1,0 +1,183 @@
+/* Fox River & Trail Conditions panel on Impacts. Tokens match styles.css. */
+.viz--river { min-width: 0; overflow: hidden; }
+#daily-life-bikepath,
+#fox-river-trail-conditions {
+  scroll-margin-top: calc(var(--header-h, 4.25rem) + 4.5rem);
+}
+.river { display: grid; gap: 0.75rem; min-width: 0; }
+.river__block {
+  min-width: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: #fff;
+  container-type: inline-size;
+}
+.river__kicker {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.river-gauges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  min-width: 0;
+}
+@container (min-width: 40rem) {
+  .river-gauges { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.river-gauge {
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  background: var(--cream);
+}
+.river-gauge__name {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--navy);
+  line-height: 1.25;
+}
+.river-gauge__name a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+.river-gauge__name a:hover { text-decoration: underline; }
+.river-gauge__near {
+  margin: 0 0 0.45rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+.river-gauge__now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.7rem;
+  margin: 0 0 0.3rem;
+}
+.river-gauge__stage {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  line-height: 1;
+  color: var(--navy);
+}
+.river-gauge__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.7rem;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.82rem;
+  line-height: 1.2;
+}
+.river-gauge__badge--no-flooding { color: #0F5C2E; background: #E5F6EB; border-color: #B7DFC5; }
+.river-gauge__badge--action { color: #7A5C0E; background: #FFF4D6; border-color: #E8D08A; }
+.river-gauge__badge--minor { color: #8A3B00; background: #FBE8D2; border-color: #E7B78A; }
+.river-gauge__badge--moderate { color: #8A1F20; background: #FBEAEA; border-color: #E7B0B0; }
+.river-gauge__badge--major { color: #5B1020; background: #F8D6DE; border-color: #D89AA8; }
+.river-gauge__badge--unknown { color: var(--navy); background: var(--gold-soft); border-color: #E2DDD4; }
+.river-gauge__badge--alert { color: #8A1F20; background: #FBEAEA; border-color: #E7B0B0; }
+.river-gauge__meta,
+.river-gauge__trend,
+.river-gauge__flood,
+.river-gauge__when,
+.river-gauge__na {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.river-gauge__flow {
+  font-weight: 700;
+  color: var(--ink);
+  margin-right: 0.35rem;
+}
+.river-gauge__flow-src { color: var(--muted); }
+.river-gauge__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  margin: 0.35rem 0 0;
+}
+.river-gauge__links a,
+.river-guide a,
+.river-meta a,
+.viz--river .viz__note a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--navy);
+}
+.river-guide, .river-meta { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+.river-meta { font-size: 0.85rem; }
+.river-alerts,
+.river-notices,
+.river-policies {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.river-alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.7rem;
+  min-height: 44px;
+  padding: 0.35rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+.river-alert:hover { color: var(--navy); }
+.river-notice,
+.river-policies li {
+  min-width: 0;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  background: var(--cream);
+}
+.river-notice--caution { border-color: #E8D08A; background: #FFF9EA; }
+.river-notice__kicker {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.river-notice__title {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--ink);
+}
+.river-notice__sum,
+.river-policies p { margin: 0.25rem 0 0; font-size: 0.95rem; line-height: 1.45; }
+@media (max-width: 639px) {
+  .river__block { padding: 0.75rem 0.8rem; }
+}
