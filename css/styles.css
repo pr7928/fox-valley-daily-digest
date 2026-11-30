@@ -571,51 +571,6 @@ a:hover { color: var(--navy); }
   line-height: 1.4;
 }
 
-/* ---------- Photo band ---------- */
-.photo-band {
-  position: relative;
-  min-height: 22rem;
-  display: flex;
-  align-items: flex-end;
-  color: var(--cream);
-  isolation: isolate;
-  overflow: hidden;
-}
-.photo-band__media {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-}
-.photo-band__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-.photo-band__shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(7, 32, 48, 0.15) 0%, rgba(7, 32, 48, 0.72) 100%);
-}
-.photo-band__content {
-  padding: 4rem 0 1.8rem;
-  width: min(var(--content), calc(100% - 2.5rem));
-  margin-inline: auto;
-}
-.photo-band blockquote {
-  margin: 0 0 0.75rem;
-  max-width: 28rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2.6vw, 2rem);
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-  color: var(--paper);
-}
-.photo-band .credit { color: rgba(255, 255, 255, 0.82); }
-.photo-band .credit a { color: inherit; }
-
 /* ---------- Archive ---------- */
 .archive-list {
   list-style: none;
@@ -943,7 +898,7 @@ a.edition:hover {
 
 @media (max-width: 720px) {
   :root { --header-h: 3.85rem; }
-  .wrap, .photo-band__content { width: min(var(--content), calc(100% - 1.75rem)); }
+  .wrap { width: min(var(--content), calc(100% - 1.75rem)); }
   .nav-toggle { display: inline-flex; }
   .nav__links {
     position: fixed;
@@ -1685,6 +1640,88 @@ a.edition:hover {
 .apt--warn .apt__dot { background: #C98A12; box-shadow: 0 0 0 3px rgba(201, 138, 18, 0.2); }
 .apt--bad { border-color: #F0C2C2; background: #FFF4F4; }
 .apt--bad .apt__dot { background: #C0392B; box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.2); }
+
+.advisories { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+.viz--advisories { min-width: 0; overflow: hidden; }
+.adv__link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "country date" "level level";
+  gap: 0.3rem 0.65rem;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: var(--tap, 44px);
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  background: #FBFBF8;
+  text-decoration: none;
+  color: inherit;
+  box-sizing: border-box;
+}
+.adv__link:hover { border-color: var(--gold); background: #fff; color: inherit; }
+.adv__country {
+  grid-area: country;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--navy);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.adv__level {
+  grid-area: level;
+  justify-self: start;
+  display: inline;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 1.6rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.adv__level--1 { color: #0F5C2E; background: #E5F6EB; border-color: #B7DFC5; }
+.adv__level--2 { color: #7A5C0E; background: #FFF4D6; border-color: #E8D08A; }
+.adv__level--3 { color: #8A3B00; background: #FBE8D2; border-color: #E7B78A; }
+.adv__level--4 { color: #8A1F20; background: #FBEAEA; border-color: #E7B0B0; }
+.adv__date {
+  grid-area: date;
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+  text-align: right;
+}
+.viz--advisories .viz__note a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap, 44px);
+  box-sizing: border-box;
+}
+@media (min-width: 800px) {
+  .adv__link {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) auto;
+    grid-template-areas: "country level date";
+  }
+}
+
+.page-shell--section .city-block,
+.page-shell--section .sub,
+.page-shell--section .viz,
+.page-shell--section .sp-body {
+  min-width: 0;
+  max-width: 100%;
+}
+
 
 .footer__note { font-size: 0.82rem; opacity: 0.85; }
 
