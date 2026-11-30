@@ -1,6 +1,6 @@
 # Fox Valley Daily Digest — splash site
 
-A static download page for the daily Batavia, Geneva, and St. Charles digest.
+A static news site and PDF download page for the daily Batavia, Geneva, and St. Charles digest. Brand: the River Fox logo (`images/brand/`) and the tagline “Three towns. One river. Every morning.”
 
 ## Local preview
 
@@ -29,6 +29,16 @@ The homepage cards in `index.html` link to these pages with static hrefs; `js/ma
 
 `manifest.json` still records `latest.sections` (PDF start pages) and `latest.webPages` (page URL and item count per section). It is only rewritten when something other than its `generated` timestamp changes.
 
+### Generated homepage, photos, graphics and SEO
+
+`build_web.py` and its helpers (`web_media.py`, `web_graphics.py`, `web_seo.py` in the pipeline folder) also generate these files each morning:
+
+- `index.html` regions between `<!-- FV:HEAD -->`, `FV:TODAY`, `FV:CITIES`, `FV:CREDITS` markers. These cover the meta/OG/JSON-LD head, the "Today's top stories" strip, the city cards and the photo credits. Don't hand-edit inside the markers.
+- `images/stories/YYYY-MM-DD/` (credited source photos, 640/320 px WebP) and `images/og/` (1200×630 share images: `latest.jpg`, dated copies, `sections/<slug>.jpg`). Both are gitignored and pruned after about 14 days.
+- `images/city/` (licensed Wikimedia Commons city photos), `images/maps/gas-stations.webp` (OSM-based station map), `data/gas-history.json`, `robots.txt`, `sitemap.xml`.
+
+Favicons (`images/favicon.svg`, `favicon-32/48.png`, `apple-touch-icon.png`, `icon-192/512.png`, `/favicon.ico`) are the River Fox icon.
+
 ## Comment form
 
 Configured in `js/config.js`:
@@ -55,6 +65,10 @@ After `publish.sh` has updated `latest.pdf`, `archive/`, `manifest.json`, `secti
 `deploy.sh` is safe to run unattended (no prompts, no force-push, no printed tokens). If nothing changed, it exits 0 and does nothing. When there are changes it:
 
 1. Commits only the files the daily publish step updates, then pushes them to `main` (which updates GitHub Pages).
-2. Uploads only those changed files (`latest.pdf`, new files under `archive/`, `manifest.json`, `sections/*.html`, and edition covers) to Hostinger over TUS, using `.hostinger/site.json` for the target site. If that upload fails, it falls back to a full static-archive redeploy of the public site.
+2. Uploads only the changed files to Hostinger over TUS (using `.hostinger/site.json`), images first and pages last. That covers pages, `sections/`, `index.html`, PDFs, manifest, css/js, `data/`, `images/city|maps|brand`, icons, `sitemap.xml` and `robots.txt`. If that upload fails, it falls back to a full static-archive redeploy of the public site.
+3. Uploads new or changed files under the gitignored `images/stories/` and `images/og/`. `.hostinger/sync_state.py` tracks what has been uploaded in `.hostinger/uploaded-state.json`; delete that file to force a re-upload.
+4. Clears the Hostinger cache (non-fatal if it fails).
+
+Note: files pruned locally are not deleted from Hostinger.
 
 Hostinger Git auto-deploy from this repository is not enabled yet: there is no active Git installation on the hosting account. To turn it on, connect GitHub once in hPanel under Websites → Manage → Advanced → Git. Direct Hostinger uploads from `deploy.sh` already work without that step.
