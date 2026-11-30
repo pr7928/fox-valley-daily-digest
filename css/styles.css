@@ -218,6 +218,7 @@ a:hover { color: var(--navy); }
   font-weight: 600;
   font-size: 0.92rem;
   letter-spacing: 0.01em;
+  white-space: nowrap;
   padding: 0.25rem 0;
   position: relative;
 }
@@ -2370,6 +2371,143 @@ a.edition:hover {
   align-items: center;
 }
 
+
+/* ---------- Attractions section (downtown places; built from attractions.yaml) ---------- */
+.city-tabs__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.attr-city { min-width: 0; max-width: 100%; }
+.attr-city .city-block__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.attr-city .city-block__count {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.attr-photo {
+  margin: 0 0 1.1rem;
+  min-width: 0;
+}
+.attr-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border-radius: var(--radius-sm, 8px);
+  background: #e8e4da;
+}
+.attr-photo figcaption {
+  margin: 0.45rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.attr-photo figcaption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--navy);
+}
+.attr-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  min-width: 0;
+}
+.attr-card {
+  min-width: 0;
+  background: #FBFBF8;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm, 8px);
+  padding: 0.85rem 0.95rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.attr-card__cat {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--city, var(--gold-text, #9E5E12));
+}
+.attr-card__name {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--navy);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.attr-card__desc,
+.attr-card__addr,
+.attr-card__note,
+.attr-card__hours,
+.attr-card__season {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--ink, #1a1a1a);
+  overflow-wrap: anywhere;
+}
+.attr-card__addr,
+.attr-card__note,
+.attr-card__hours,
+.attr-card__season { color: var(--muted); }
+.attr-card__hours span {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--navy);
+  margin-right: 0.3rem;
+}
+.attr-card__cta { margin: 0.15rem 0 0; }
+.attr-card__web {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.attr-card__web:hover { color: var(--gold-text, #9E5E12); }
+@media (max-width: 720px) {
+  .attr-grid { grid-template-columns: 1fr; }
+}
+
+/* 44px tap targets for homepage section-card city links */
+.inside-card__cities a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
 /* ---------- Community submissions (/submit/ and section-page line items) ---------- */
 .submit-wrap { max-width: 46rem; }
 .submit-lead { margin: 0.4rem 0 1.2rem; color: var(--muted); font-size: 1.05rem; max-width: 38rem; }
@@ -2383,7 +2521,8 @@ a.edition:hover {
   box-shadow: 0 10px 26px rgba(11, 61, 92, 0.08);
 }
 .submit-form[hidden], .submit-thanks[hidden], .submit-error[hidden],
-.community-block [hidden], .submit-thanks [hidden] { display: none !important; }
+.community-block [hidden], .submit-thanks [hidden],
+.submit-form [hidden], .connect-page [hidden] { display: none !important; }
 .submit-kinds { border: 0; margin: 0 0 0.6rem; padding: 0; min-width: 0; }
 .submit-kinds legend,
 .sf label {
@@ -2550,153 +2689,38 @@ a.edition:hover {
   .community-block { padding: 0.9rem 1rem 1rem; }
   .kind-pill span { font-size: 0.9rem; }
 }
-/* Tablet header: room for the Submit nav link without crowding the logo */
-@media (min-width: 721px) and (max-width: 960px) {
-  .nav { gap: 0.9rem; }
-  .nav__links { gap: 0.8rem; }
-  .nav__links a { font-size: 0.88rem; }
-}
-@media (min-width: 721px) and (max-width: 900px) {
-  /* Homepage-anchor links drop out on narrow tablets so the logo never overlaps the menu */
-  .nav__links li:has(> a[href$="#cities"]),
-  .nav__links li:has(> a[href$="#comments"]) { display: none; }
-}
-
-/* ---------- Attractions section (downtown places; built from attractions.yaml) ---------- */
-.city-tabs__link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  box-sizing: border-box;
-}
-.attr-city { min-width: 0; max-width: 100%; }
-.attr-city .city-block__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-.attr-city .city-block__count {
-  margin: 0;
-  font-family: var(--font-ui);
-  font-weight: 700;
-  font-size: 0.82rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.attr-photo {
-  margin: 0 0 1.1rem;
-  min-width: 0;
-}
-.attr-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: center;
-  border-radius: var(--radius-sm, 8px);
-  background: #e8e4da;
-}
-.attr-photo figcaption {
-  margin: 0.45rem 0 0;
-  font-size: 0.8rem;
-  line-height: 1.4;
-  color: var(--muted);
-}
-.attr-photo figcaption a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--navy);
-}
-.attr-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.85rem;
-  min-width: 0;
-}
-.attr-card {
-  min-width: 0;
-  background: #FBFBF8;
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-sm, 8px);
-  padding: 0.85rem 0.95rem 0.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-.attr-card__cat {
-  margin: 0;
-  font-family: var(--font-ui);
-  font-weight: 700;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--city, var(--gold-text, #9E5E12));
-}
-.attr-card__name {
-  margin: 0;
-  font-family: var(--font-ui);
-  font-weight: 700;
-  font-size: 1.05rem;
-  color: var(--navy);
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-}
-.attr-card__desc,
-.attr-card__addr,
-.attr-card__note,
-.attr-card__hours,
-.attr-card__season {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.45;
-  color: var(--ink, #1a1a1a);
-  overflow-wrap: anywhere;
-}
-.attr-card__addr,
-.attr-card__note,
-.attr-card__hours,
-.attr-card__season { color: var(--muted); }
-.attr-card__hours span {
-  font-family: var(--font-ui);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  font-size: 0.72rem;
-  color: var(--navy);
-  margin-right: 0.3rem;
-}
-.attr-card__cta { margin: 0.15rem 0 0; }
-.attr-card__web {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  box-sizing: border-box;
-  font-family: var(--font-ui);
-  font-weight: 700;
-  font-size: 0.88rem;
-  color: var(--navy);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-}
-.attr-card__web:hover { color: var(--gold-text, #9E5E12); }
+/* Subscribe lives under the search box (and in the footer). The header copy is
+   only for the mobile menu, so keep it out of the desktop/tablet row. */
+.nav__subscribe { display: none; }
 @media (max-width: 720px) {
-  .attr-grid { grid-template-columns: 1fr; }
+  .nav__subscribe { display: list-item; }
 }
 
-/* 44px tap targets for homepage section-card city links */
-.inside-card__cities a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  box-sizing: border-box;
+/* Keep the River Fox logo at its full size on desktop/tablet. Nav links fold
+   instead of squeezing the mark, name, or tagline. */
+@media (min-width: 721px) {
+  .logo { flex-shrink: 0; min-width: auto; }
 }
+
+/* Header can use more width than the 72rem content column so longer nav labels
+   (Weekly Poll, Ask Question, Submit Events/Tips) stay on one line. */
+.site-header .wrap { width: min(90rem, calc(100% - 2.5rem)); }
+@media (max-width: 720px) {
+  .site-header .wrap { width: min(90rem, calc(100% - 1.75rem)); }
+}
+
+/* Tablet header: tighter type and gaps so more links stay visible without crowding the logo.
+   Cities and Archive are no longer in the header; Subscribe moved under Search.
+   Hide rules measured so the longest nav (Today + Photo + Comments) stays on one
+   line, with a gap from the logo, down to the hamburger at 720px. */
+/* Tighter type on all desktop/tablet widths so longer labels fit with a full logo. */
+@media (min-width: 721px) {
+  .nav { gap: 0.7rem; }
+  .nav__links { gap: 0.65rem; }
+  .nav__links a { font-size: 0.85rem; }
+}
+
+
 
 /* Air Quality & Pollen (Impacts page, directly under Weather) */
 .viz--aqi { min-width: 0; overflow: hidden; }
@@ -2797,11 +2821,267 @@ a.edition:hover {
   .aqi__block { padding: 0.75rem 0.8rem; }
 }
 
-/* What's Being Built? map (/building/): header link shows on wide screens and in the
-   mobile menu; hidden 721–1060px so the tablet header keeps its gap from the logo. */
-@media (min-width: 721px) and (max-width: 1060px) {
-  .nav__links li.nav__building { display: none; }
+/* ---------- Sidebar search box (sits directly above This week's poll; same column, so same left/right edges) ---------- */
+.sidebar-stack > .site-search,
+.sidebar-stack > .sidebar-search-block { width: 100%; margin: 0; grid-column: 1 / -1; } /* full row in the 2-col tablet stack, like the poll card */
+.sidebar-search-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 0;
 }
+.sidebar-subscribe {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  text-align: center;
+}
+.site-search {
+  display: block;
+  padding: 0.8rem 0.9rem 0.9rem;
+  border: 2px solid var(--gold);
+  box-sizing: border-box;
+}
+.site-search__label {
+  display: block;
+  margin: 0 0 0.45rem;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.site-search__row { display: flex; gap: 0.5rem; min-width: 0; }
+.site-search__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--tap, 44px);
+  padding: 0 0.75rem;
+  border: 1px solid var(--light-line);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 1rem;
+}
+.site-search__input:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+.site-search__btn {
+  flex: none;
+  min-height: var(--tap, 44px);
+  padding: 0 0.95rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--navy);
+  color: var(--paper);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.site-search__btn:hover { background: var(--navy-deep); }
+.search-status { margin: 0 0 1rem; color: var(--muted); }
+.search-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.search-result { background: var(--paper); border: 1px solid var(--card-border); border-radius: var(--radius-sm); padding: 0.85rem 1rem; min-width: 0; }
+.search-result__title { font-family: var(--font-display); font-weight: 600; font-size: 1.08rem; color: var(--navy); text-decoration: none; overflow-wrap: anywhere; }
+.search-result__title:hover { text-decoration: underline; }
+.search-result__meta { margin: 0.25rem 0 0; font-size: 0.8rem; color: var(--muted); font-family: var(--font-ui); }
+.search-result__summary { margin: 0.35rem 0 0; font-size: 0.92rem; overflow-wrap: anywhere; }
+
+/* ---------- Let's Connect (/connect/ form + public board) ---------- */
+.cn-safety { margin-top: 1rem; }
+.cn-board { margin-top: 0.4rem; }
+.cn-empty { margin: 0.4rem 0 0; color: var(--muted); font-size: 1.05rem; max-width: 38rem; }
+.cn-list { display: grid; gap: 0.9rem; margin-top: 1rem; }
+.cn-card {
+  background: var(--paper);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem 1.05rem;
+  box-shadow: 0 8px 20px rgba(11, 61, 92, 0.06);
+  min-width: 0;
+}
+.cn-card__chips { margin: 0 0 0.35rem; }
+.cn-card__title {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.22rem;
+  color: var(--navy-deep);
+  overflow-wrap: anywhere;
+}
+.cn-card__meta { margin: 0; color: var(--muted); font-size: 0.92rem; overflow-wrap: anywhere; }
+.cn-card__desc { margin: 0.5rem 0 0; overflow-wrap: anywhere; }
+.cn-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.1rem;
+  margin: 0.75rem 0 0;
+}
+.cn-join {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  color: var(--navy);
+}
+.cn-report { margin: 0; }
+.cn-report__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 0.2rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.cn-report__btn:hover, .cn-report__btn:focus-visible { color: var(--navy); }
+.cn-report__done { margin: 0.5rem 0 0; font-size: 0.92rem; color: var(--muted); }
+@media (max-width: 720px) {
+  .connect-page .submit-kinds__row { grid-template-columns: 1fr; }
+  .cn-card { padding: 0.9rem 0.95rem 1rem; }
+}
+
+/* ---------- Local Jobs (/jobs/ form, highlight, and board) ---------- */
+.job-apply-kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.job-card__employer {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  color: var(--navy);
+  overflow-wrap: anywhere;
+}
+.job-card__highlight {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.job-feature {
+  border-top: 6px solid var(--gold);
+  box-shadow: 0 10px 26px rgba(11, 61, 92, 0.08);
+}
+.job-inperson { font-size: 0.95rem; overflow-wrap: anywhere; }
+.job-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.8rem 0 1rem;
+}
+.job-filter__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 0.95rem;
+  border: 2px solid var(--card-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.job-filter__btn[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #FFFCF7;
+}
+.job-filter__btn:focus-visible { box-shadow: var(--focus); }
+@media (max-width: 720px) {
+  .jobs-page .submit-kinds__row { grid-template-columns: 1fr; }
+}
+
+/* ---------- Real Estate (/real-estate/ form + public board) ---------- */
+.re-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  margin: 0.2rem 0 0.4rem;
+}
+.re-filter { min-width: 0; display: grid; gap: 0.3rem; }
+.re-filter label { font-size: 0.88rem; font-weight: 600; }
+.re-filter select {
+  min-height: 44px;
+  width: 100%;
+  max-width: 100%;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line, #d8d0c4);
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+}
+.re-list { display: grid; gap: 0.9rem; margin-top: 1rem; }
+.re-card { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 0.9rem 1rem; align-items: start; }
+.re-card:not(:has(.re-card__media)) { grid-template-columns: minmax(0, 1fr); }
+.re-card__media { min-width: 0; }
+.re-card__photo { display: block; border-radius: 10px; overflow: hidden; min-height: 44px; }
+.re-card__photo img,
+.re-card__thumbs img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #ece6dc;
+}
+.re-card__thumbs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin: 0.35rem 0 0;
+}
+.re-card__thumbs a { display: block; border-radius: 8px; overflow: hidden; min-height: 44px; }
+.re-card__body { min-width: 0; }
+.re-card__price {
+  margin: 0.15rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.re-card__facts { margin: 0.25rem 0 0; font-size: 0.95rem; }
+.re-card .cn-card__actions { flex-wrap: wrap; gap: 0.5rem 0.85rem; align-items: center; }
+.re-contact, .re-phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.2rem 0;
+}
+.re-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0.55rem 0 0;
+  font-weight: 500;
+  cursor: pointer;
+}
+.re-check input { width: 1.15rem; height: 1.15rem; margin: 0.2rem 0 0; flex: none; }
+.re-check span { padding-top: 0.1rem; }
+.re-previews { margin: 0.45rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.9rem; }
+.sf-hint { margin: 0.35rem 0 0; font-size: 0.85rem; color: var(--muted); line-height: 1.45; }
+.re-fair { margin-top: 1rem; }
+@media (max-width: 720px) {
+  .re-filters { grid-template-columns: 1fr; }
+  .re-card { grid-template-columns: minmax(0, 1fr); }
+  .re-page .submit-kinds__row { grid-template-columns: 1fr 1fr; }
+}
+
+/* What's Being Built? map (/building/): header link shows on wide screens and in the
+   mobile menu. Fold point is set with the other nav hides below. */
 
 /* Homepage card for the map (FV:BUILDING, written by building.py under the photo card). */
 .bld-home { margin-top: 2.2rem; }
@@ -2879,17 +3159,40 @@ a.edition:hover {
   body .page-shell:not(.page-shell--section):has(> .main-col > .gm-home) > .sidebar { grid-row: 2 / 9; }
 }
 
-/* Header with "Games" (always visible on desktop and in the phone menu): measured 721–1440 so
-   the links stay on one line with a 16px+ gap from the logo. Less-used links fold into
-   the phone menu first: Comments ≤940px, Photo ≤880px, Let’s Connect ≤800px. */
-@media (min-width: 721px) and (max-width: 940px) {
+/* Subpage header folds, measured in Chromium, Firefox and WebKit after the longer
+   labels (Weekly Poll, Ask Question, Submit Events/Tips, Photos). Logo stays full
+   size; links stay on one line with a 16px+ gap. Building Map folds first, then
+   Comments, Let’s Connect, Photos, Games, then Local Jobs / Real Estate / For Sale
+   (the current page’s own link is kept). Homepage overrides these in listings.css. */
+@media (min-width: 721px) and (max-width: 1202px) {
+  .nav__links li.nav__building { display: none; }
+}
+@media (min-width: 721px) and (max-width: 1110px) {
   .nav__links li:has(> a[href$="#comments"]) { display: none; }
 }
-@media (min-width: 721px) and (max-width: 880px) {
+@media (min-width: 721px) and (max-width: 1094px) {
+  .nav__links li:has(> a[href$="connect/"]),
+  .nav__links li:has(> a[href*="/connect/"]) { display: none; }
+}
+@media (min-width: 721px) and (max-width: 998px) {
   .nav__links li:has(> a[href$="photo/"]),
   .nav__links li:has(> a[href*="/photo/"]) { display: none; }
 }
-@media (min-width: 721px) and (max-width: 800px) {
-  .nav__links li:has(> a[href$="connect/"]),
-  .nav__links li:has(> a[href*="/connect/"]) { display: none; }
+@media (min-width: 721px) and (max-width: 944px) {
+  .nav__links li.nav__games,
+  .nav__links li:has(> a[href$="games/"]),
+  .nav__links li:has(> a[href*="/games/"]) { display: none; }
+}
+@media (min-width: 721px) and (max-width: 889px) {
+  .nav__links li:has(> a[href$="jobs/"]:not([aria-current])),
+  .nav__links li:has(> a[href*="/jobs/"]:not([aria-current])),
+  .nav__links li:has(> a[href$="real-estate/"]:not([aria-current])),
+  .nav__links li:has(> a[href*="/real-estate/"]:not([aria-current])),
+  .nav__links li:has(> a[href$="for-sale/"]:not([aria-current])),
+  .nav__links li:has(> a[href*="/for-sale/"]:not([aria-current])) { display: none; }
+}
+@media (min-width: 721px) and (max-width: 740px) {
+  .nav { gap: 0.5rem; }
+  .nav__links { gap: 0.45rem; }
+  .nav__links a { font-size: 0.8rem; }
 }

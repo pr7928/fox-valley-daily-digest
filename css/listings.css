@@ -71,25 +71,40 @@
   }
 }
 
-/* With those two links out of the desktop bar, undo the shared mid-width hide
-   rules so Photo, Comments, Let's Connect and Building Map stay visible longer. */
+/* Undo the shared subpage mid-width hides so Games, Photos, Comments,
+   Let's Connect and Building Map can stay visible longer on the homepage
+   (Jobs, Real Estate and For Sale stay in the phone menu only). */
 @media (min-width: 721px) {
   .nav__links li:has(> a[href$="#comments"]),
   .nav__links li:has(> a[href$="photo/"]),
   .nav__links li:has(> a[href*="/photo/"]),
   .nav__links li:has(> a[href$="connect/"]),
   .nav__links li:has(> a[href*="/connect/"]),
-  .nav__links li.nav__building {
+  .nav__links li.nav__building,
+  .nav__links li.nav__games,
+  .nav__links li:has(> a[href$="games/"]),
+  .nav__links li:has(> a[href*="/games/"]) {
     display: list-item;
   }
 }
 
-/* Building Map is the longest remaining label, so it folds first. Measured in
-   Chromium, Firefox and WebKit: all eight desktop links fit with a 32px gap
-   at 821px. From 820px down, hide Building Map so the logo never shrinks and
-   Photo, Comments and Let's Connect stay visible until the hamburger at 720px. */
-@media (min-width: 721px) and (max-width: 820px) {
+/* Homepage folds, measured in Chromium, Firefox and WebKit with the longer
+   labels and a full-size logo: Building Map ≤996px, Comments ≤904px,
+   Let's Connect ≤825px, Photos ≤729px. Games stays in the bar until the
+   hamburger at 720px. */
+@media (min-width: 721px) and (max-width: 996px) {
   .nav__links li.nav__building { display: none; }
+}
+@media (min-width: 721px) and (max-width: 904px) {
+  .nav__links li:has(> a[href$="#comments"]) { display: none; }
+}
+@media (min-width: 721px) and (max-width: 825px) {
+  .nav__links li:has(> a[href$="connect/"]),
+  .nav__links li:has(> a[href*="/connect/"]) { display: none; }
+}
+@media (min-width: 721px) and (max-width: 729px) {
+  .nav__links li:has(> a[href$="photo/"]),
+  .nav__links li:has(> a[href*="/photo/"]) { display: none; }
 }
 
 /* In the tablet 2-column sidebar stack (768–1023px), span the full row like
