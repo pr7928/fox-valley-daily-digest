@@ -39,6 +39,7 @@ data/realestate.json
 
 # My Fox Valley commute corridors (IDOT incidents + work zones): refreshed by alerts_check.py / corridors.refresh_live
 data/corridors.json
+data/interstates.json
 
 # Municipal & Utility Alerts live tiles: refreshed by alerts_check.py / municipal_alerts.refresh_live
 data/municipal_alerts.json
