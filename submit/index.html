@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Submit an event or news tip · Fox Valley Daily Digest</title>
+  <meta name="description" content="Local nonprofits, schools, and businesses: post an event, fundraiser, or news tip for Batavia, Geneva, or St. Charles in about a minute.">
+  <meta name="theme-color" content="#0B3D5C">
+  <link rel="canonical" href="https://foxvalleydailydigest.com/submit/">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://foxvalleydailydigest.com/submit/">
+  <meta property="og:title" content="Submit an event or news tip · Fox Valley Daily Digest">
+  <meta property="og:description" content="Post your event, fundraiser, or news tip for Batavia, Geneva, or St. Charles.">
+  <meta property="og:image" content="https://foxvalleydailydigest.com/images/og-image.jpg">
+  <link rel="stylesheet" href="../css/styles.css?v=21">
+  <script src="../js/submit.js?v=21" defer></script>
+  <script src="../js/main.js?v=21" defer></script>
+</head>
+<body class="submit-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="wrap site-header__inner">
+      <a class="logo" href="../" aria-label="Fox Valley Daily Digest — home">
+        <img class="logo__mark" src="../images/brand/river-fox-icon.svg" width="40" height="40" alt="">
+        <span class="logo__text">
+          <span class="logo__name">Fox Valley Daily Digest</span>
+          <span class="logo__tagline">Three towns. One river. Every morning.</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" id="nav-toggle">
+          <span></span><span></span><span></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+        <ul class="nav__links" id="nav-links">
+          <li><a href="../#inside">Sections</a></li>
+          <li><a href="../polls/">Poll</a></li>
+          <li><a href="../ask/">Ask</a></li>
+          <li><a href="./" aria-current="page">Submit</a></li>
+          <li><a href="../newsletter/archive/">Archive</a></li>
+        </ul>
+        <a class="btn btn--gold btn--sm btn--nav" href="../newsletter.html">Subscribe</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section section--cream section--first">
+      <div class="wrap submit-wrap">
+        <p class="section__kicker">For nonprofits, schools &amp; local businesses</p>
+        <h1 class="today-title">Submit an event or news tip</h1>
+        <p class="submit-lead">Takes about a minute. Most posts appear on the section you pick right away; a few get a quick review first.</p>
+        <form class="submit-form" id="submit-form" method="post" action="/api/submit.php" novalidate>
+          <p class="submit-error" role="alert" hidden></p>
+          <fieldset class="submit-kinds">
+            <legend>What are you sending?</legend>
+            <div class="submit-kinds__row">
+              <label class="kind-pill"><input type="radio" name="kind" value="event" required checked><span>Event</span></label>
+              <label class="kind-pill"><input type="radio" name="kind" value="fundraiser"><span>Fundraiser</span></label>
+              <label class="kind-pill"><input type="radio" name="kind" value="tip"><span>News tip</span></label>
+            </div>
+          </fieldset>
+          <div class="submit-grid">
+            <div class="sf sf--wide">
+              <label for="sf-section">Where should this be posted?</label>
+              <select id="sf-section" name="section" required>
+                <option value="">Choose the best section</option>
+<option value="city-events">City Events — festivals, parades, city-sponsored events</option>
+<option value="local-business">Local Business Happenings — sales, dining, music, comedy, theater</option>
+<option value="schools">School Happenings — sports, band, theater, clubs, fundraisers</option>
+<option value="parks">Park District Happenings — programs, classes, trips</option>
+<option value="library">Library Happenings — programs, author visits, story times</option>
+<option value="forest-preserve">Forest Preserve Happenings — hikes, nature programs</option>
+<option value="trending-news">Trending News — news tips about the Tri-Cities</option>
+<option value="impacts">Impacts to Daily Life — road work, closures, outages</option>
+<option value="city-business">City Business — meetings, new businesses, developments</option>
+<option value="attractions">Attractions — downtown attractions</option>
+              </select>
+            </div>
+            <div class="sf">
+              <label for="sf-city">City</label>
+              <select id="sf-city" name="city" required>
+                <option value="">Choose a city</option>
+                <option value="batavia">Batavia</option>
+                <option value="geneva">Geneva</option>
+                <option value="st-charles">St. Charles</option>
+                <option value="all">All three cities</option>
+              </select>
+            </div>
+            <div class="sf">
+              <label for="sf-starts">Date &amp; time <span class="sf-opt" data-when-opt>(required for events and fundraisers)</span></label>
+              <input id="sf-starts" name="starts" type="datetime-local" required>
+            </div>
+            <div class="sf sf--wide">
+              <label for="sf-title">Title</label>
+              <input id="sf-title" name="title" type="text" required minlength="4" maxlength="120" placeholder="Holiday Pancake Breakfast">
+            </div>
+            <div class="sf sf--wide">
+              <label for="sf-location">Location or address <span class="sf-opt">(optional)</span></label>
+              <input id="sf-location" name="location" type="text" maxlength="150" autocomplete="street-address" placeholder="Batavia VFW, 645 S. River St.">
+            </div>
+            <div class="sf sf--wide">
+              <label for="sf-description">Short description</label>
+              <textarea id="sf-description" name="description" required maxlength="400" rows="4" placeholder="What is it, who is it for, and what does it cost?"></textarea>
+              <p class="sf-count"><span data-desc-count>0</span>/400</p>
+            </div>
+            <div class="sf sf--wide">
+              <label for="sf-link">Link for more info <span class="sf-opt">(optional)</span></label>
+              <input id="sf-link" name="link" type="text" inputmode="url" maxlength="400" autocomplete="url" placeholder="yourwebsite.org/event">
+            </div>
+            <div class="sf sf--wide">
+              <label for="sf-org">Organization, school, or business</label>
+              <input id="sf-org" name="org" type="text" required maxlength="100" autocomplete="organization">
+            </div>
+            <div class="sf">
+              <label for="sf-contact">Your name <span class="sf-opt">(private)</span></label>
+              <input id="sf-contact" name="contact_name" type="text" required maxlength="80" autocomplete="name">
+            </div>
+            <div class="sf">
+              <label for="sf-email">Your email <span class="sf-opt">(private)</span></label>
+              <input id="sf-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email">
+            </div>
+          </div>
+          <div class="ask-hp" aria-hidden="true">
+            <label for="sf-website">Leave this field blank</label>
+            <input type="text" id="sf-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="submit-privacy"><strong>Your privacy matters.</strong> Your name and email are never published. We only use them if we have a question about your post, and we never sell, rent, or share any personal information you give us.</p>
+          <button class="btn btn--gold submit-btn" type="submit">Post it</button>
+        </form>
+        <div class="submit-thanks" hidden tabindex="-1">
+          <p class="submit-thanks__label" data-thanks-label>Posted</p>
+          <p data-thanks-message></p>
+          <p class="submit-thanks__links"><a class="btn btn--gold" data-thanks-link href="../" hidden>See it</a> <a class="btn submit-again" href="./" data-thanks-again>Submit another</a></p>
+        </div>
+        <p class="submit-fine">Posts show on the section you choose until the event date passes (news tips stay up for two weeks). Text only, no photos. We may remove anything off-topic. Questions about how things work in town? Try <a href="../ask/">Ask the Digest</a>.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        <a href="../">Home</a>
+        · <a href="../polls/">This week’s poll</a>
+        · <a href="../ask/">Ask the Digest</a>
+        · <a href="./">Submit an event or tip</a>
+        · <a href="../newsletter.html">Weekend newsletter</a>
+      </p>
+      <div class="footer__legal">
+        <p>© 2026 Fox Valley Daily Digest · America/Chicago</p>
+        <p>Not an official publication of any city government. Community posts are submitted by local organizations.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

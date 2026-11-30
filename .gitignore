@@ -15,3 +15,6 @@ newsletter/*.pdf
 # Poll credentials never belong in git (they live outside public_html on the server)
 *polls-config.php
 .env
+
+# Live community submissions feed is written on the server by api/submit.php; never upload or commit a local copy
+data/community.json
