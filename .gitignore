@@ -3,3 +3,6 @@ screenshots/
 .DS_Store
 __pycache__/
 .cache/
+images/stories/
+images/og/
+.hostinger/uploaded-state.json

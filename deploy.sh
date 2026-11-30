@@ -1,7 +1,13 @@
 #!/usr/bin/env bash
-# Deploy published digest files to GitHub Pages and to Hostinger.
-# Safe to run unattended after publish.sh. Exits 0 when nothing changed.
-# Never prints tokens, auth keys, or upload credentials.
+# Deploy published digest files to Hostinger (foxvalleydailydigest.com) and
+# keep the GitHub copy in sync. Safe to run unattended after publish.sh.
+# Exits 0 when nothing changed. Never prints tokens, auth keys, or upload URLs.
+#
+# Two kinds of generated files:
+#   * committed to git + uploaded:  pages, manifest, PDFs, css/js, robots.txt,
+#     sitemap.xml, data/, images/city, images/maps, images/brand, icons
+#   * uploaded only (gitignored, change daily, pruned after ~14 days):
+#     images/stories/ and images/og/  - tracked in .hostinger/uploaded-state.json
 set -euo pipefail
 
 cd "$(dirname "$(readlink -f "$0")")"
@@ -22,44 +28,41 @@ if [[ "$in_git" -eq 1 ]]; then
   fi
 fi
 
-# Stage only the files publish.sh is expected to update
-# (sections/ holds the nine static section pages from build_web.py).
-paths=(latest.pdf archive manifest.json)
-if [[ -d sections ]]; then
-  paths+=(sections)
-fi
-for p in images/edition-cover.jpg images/edition-cover.webp; do
+# Files publish.sh / build_web.py are expected to update.
+paths=()
+for p in latest.pdf archive manifest.json sections index.html sitemap.xml robots.txt \
+         site.webmanifest favicon.ico data css js \
+         images/city images/maps images/brand \
+         images/edition-cover.jpg images/edition-cover.webp \
+         images/favicon.svg images/favicon-32.png images/favicon-48.png \
+         images/apple-touch-icon.png images/icon-192.png images/icon-512.png; do
   if [[ -e "$p" ]]; then
     paths+=("$p")
   fi
 done
+untracked_dirs=(images/stories images/og)
 
 changed=()
 if [[ "$in_git" -eq 1 ]]; then
-  git add -- "${paths[@]}"
-  if git diff --cached --quiet; then
-    echo "deploy.sh: nothing to commit."
-    exit 0
-  fi
-  # Deleted files are committed but not uploaded (upload needs a local file).
-  mapfile -t changed < <(git diff --cached --name-only --diff-filter=d -- "${paths[@]}")
-  if [[ ${#changed[@]} -eq 0 ]]; then
-    changed=(manifest.json)
+  git add -A -- "${paths[@]}"
+  if ! git diff --cached --quiet; then
+    # Deleted files are committed but not uploaded (upload needs a local file).
+    mapfile -t changed < <(git diff --cached --name-only --diff-filter=d -- "${paths[@]}")
   fi
 else
   for p in "${paths[@]}"; do
     if [[ -f "$p" ]]; then
       changed+=("$p")
     elif [[ -d "$p" ]]; then
-      while IFS= read -r -d '' f; do
-        changed+=("$f")
-      done < <(find "$p" -type f -print0 | sort -z)
+      while IFS= read -r -d '' f; do changed+=("$f"); done < <(find "$p" -type f -print0 | sort -z)
     fi
   done
-  if [[ ${#changed[@]} -eq 0 ]]; then
-    echo "deploy.sh: nothing to deploy."
-    exit 0
-  fi
+fi
+mapfile -t extra < <(python3 .hostinger/sync_state.py changed "${untracked_dirs[@]}")
+
+if [[ "$in_git" -eq 1 ]] && git diff --cached --quiet && [[ ${#extra[@]} -eq 0 ]]; then
+  echo "deploy.sh: nothing to deploy."
+  exit 0
 fi
 
 filename=""
@@ -67,20 +70,20 @@ if [[ -f manifest.json ]]; then
   filename="$(python3 -c "import json; print(json.load(open('manifest.json')).get('latest',{}).get('filename',''))" 2>/dev/null || true)"
 fi
 
-if [[ "$in_git" -eq 1 ]]; then
-  if [[ -n "$filename" ]]; then
-    msg="Publish ${filename}"
-  else
-    msg="Publish latest Fox Valley Daily Digest"
-  fi
-  git commit -m "$msg"
+committed=0
+if [[ "$in_git" -eq 1 ]] && ! git diff --cached --quiet; then
+  git commit -q -m "Publish ${filename:-latest Fox Valley Daily Digest}"
+  committed=1
 fi
 
-# Direct Hostinger upload of only the files that changed. This is the
-# unattended path and does not require Git integration in hPanel.
+# Upload images and data first and pages last, so a page never points at a missing file.
+mapfile -t upload < <(printf '%s\n' "${changed[@]}" "${extra[@]}" | awk 'NF' \
+  | awk '{print (/\.html$|manifest\.json$/ ? "2 " : "1 ") $0}' | sort -s -k1,1 | cut -d" " -f2-)
+
 hostinger_ok=0
-if [[ -f .hostinger/site.json && -f .hostinger/upload_changed.py ]]; then
-  if python3 .hostinger/upload_changed.py "${changed[@]}"; then
+if [[ ${#upload[@]} -gt 0 && -f .hostinger/site.json && -f .hostinger/upload_changed.py ]]; then
+  echo "deploy.sh: uploading ${#upload[@]} file(s) to Hostinger"
+  if python3 .hostinger/upload_changed.py "${upload[@]}"; then
     hostinger_ok=1
   else
     echo "deploy.sh: Hostinger changed-file upload failed; trying a full archive redeploy." >&2
@@ -92,7 +95,7 @@ import os, shutil, sys
 from pathlib import Path
 dest = Path(sys.argv[1])
 src = Path(".").resolve()
-skip_dirs = {".git", "screenshots", ".hostinger"}
+skip_dirs = {".git", "screenshots", ".hostinger", "__pycache__"}
 skip_files = {"deploy.sh", "publish.sh", "README.md", ".gitignore"}
 for dirpath, dirnames, filenames in os.walk(src):
     rel_dir = Path(dirpath).resolve().relative_to(src)
@@ -112,6 +115,7 @@ ENDSTAGE
       if /workspace/hmcp.sh hostinger-hosting-mcp hosting_deploy "$params" 90 | grep -q 'deployed'; then
         echo "deploy.sh: Hostinger full archive redeploy complete."
         hostinger_ok=1
+        mapfile -t extra < <(find "${untracked_dirs[@]}" -type f 2>/dev/null | sort)
       fi
     fi
     cleanup_stage
@@ -121,15 +125,28 @@ ENDSTAGE
       exit 1
     fi
   fi
-else
+elif [[ ! -f .hostinger/site.json ]]; then
   echo "deploy.sh: no .hostinger/site.json; skipping Hostinger upload."
 fi
 
-# Keep the GitHub Pages copy in sync. Never force-push.
-if [[ "$in_git" -eq 1 ]]; then
-  if ! git push origin HEAD:main; then
+if [[ "$hostinger_ok" -eq 1 ]]; then
+  python3 .hostinger/sync_state.py record "${extra[@]}"
+  # Purge Hostinger's page cache so visitors get today's files right away.
+  if [[ -x /workspace/hmcp.sh ]]; then
+    cparams="$(python3 -c "import json; s=json.load(open('.hostinger/site.json')); print(json.dumps({'username': s['username'], 'domain': s['domain']}))")"
+    if /workspace/hmcp.sh hostinger-hosting-mcp hosting_cache_clear "$cparams" 20 >/dev/null 2>&1; then
+      echo "deploy.sh: Hostinger cache cleared."
+    else
+      echo "deploy.sh: warning: Hostinger cache clear did not confirm (pages still revalidate via no-cache headers)." >&2
+    fi
+  fi
+fi
+
+# Keep the GitHub copy in sync (it redirects to the domain). Never force-push.
+if [[ "$in_git" -eq 1 && "$committed" -eq 1 ]]; then
+  if ! git push -q origin HEAD:main; then
     git pull --rebase --autostash origin main
-    git push origin HEAD:main
+    git push -q origin HEAD:main
   fi
   echo "deploy.sh: pushed to origin/main."
 fi
