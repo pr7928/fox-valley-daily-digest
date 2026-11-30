@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Jobs · Fox Valley Daily Digest</title>
+  <meta name="description" content="Free job highlights from employers in Batavia, Geneva, and St. Charles. A two-line look at notable new local openings.">
+  <link rel="canonical" href="https://foxvalleydailydigest.com/jobs/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Local Jobs · Fox Valley Daily Digest">
+  <meta property="og:description" content="Free job highlights from employers in Batavia, Geneva, and St. Charles.">
+  <meta property="og:url" content="https://foxvalleydailydigest.com/jobs/">
+  <meta property="og:image" content="https://foxvalleydailydigest.com/images/og/latest.jpg">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="../css/styles.css?v=28">
+  <script src="../js/jobs.js?v=28" defer></script>
+  <script src="../js/main.js?v=28" defer></script>
+</head>
+<body class="jobs-page connect-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="wrap site-header__inner">
+      <a class="logo" href="../" aria-label="Fox Valley Daily Digest — home">
+        <img class="logo__mark" src="../images/brand/river-fox-icon.svg" width="40" height="40" alt="">
+        <span class="logo__text">
+          <span class="logo__name">Fox Valley Daily Digest</span>
+          <span class="logo__tagline">Three towns. One river. Every morning.</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" id="nav-toggle">
+          <span></span><span></span><span></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+        <ul class="nav__links" id="nav-links">
+          <li><a href="../#inside">Today</a></li>
+          <li><a href="../polls/">Poll</a></li>
+          <li><a href="../ask/">Ask</a></li>
+          <li><a href="../submit/">Submit</a></li>
+          <li><a href="../photo/">Photo</a></li>
+          <li><a href="../connect/">Let’s Connect</a></li>
+          <li><a href="./" aria-current="page">Local Jobs</a></li>
+          <li><a href="../#cities">Cities</a></li>
+          <li><a href="../newsletter/archive/">Archive</a></li>
+        </ul>
+        <a class="btn btn--gold btn--sm btn--nav" href="../newsletter.html">Subscribe</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section section--cream section--first">
+      <div class="wrap submit-wrap">
+        <p class="section__kicker">Batavia · Geneva · St. Charles</p>
+        <h1 class="today-title">Local Jobs</h1>
+        <p class="submit-lead">A free place for local employers to share a notable new opening in Batavia, Geneva, or St. Charles. Keep it to a two-line highlight — just enough for a neighbor to know what the job is and how to apply.</p>
+        <form class="submit-form" id="jobs-form" method="post" action="/api/jobs.php" novalidate>
+          <p class="submit-error" role="alert" hidden></p>
+          <div class="submit-grid">
+            <div class="sf">
+              <label for="job-employer">Employer name</label>
+              <input id="job-employer" name="employer" type="text" required maxlength="100" autocomplete="organization" placeholder="River Street Bakery">
+            </div>
+            <div class="sf">
+              <label for="job-title">Job title</label>
+              <input id="job-title" name="title" type="text" required minlength="3" maxlength="120" placeholder="Morning baker">
+            </div>
+            <div class="sf">
+              <label for="job-city">Town</label>
+              <select id="job-city" name="city" required>
+                <option value="">Choose a town</option>
+                <option value="batavia">Batavia</option>
+                <option value="geneva">Geneva</option>
+                <option value="st-charles">St. Charles</option>
+              </select>
+            </div>
+            <div class="sf">
+              <label for="job-type">Job type</label>
+              <select id="job-type" name="job_type" required>
+                <option value="">Choose a type</option>
+                <option value="full-time">Full-time</option>
+                <option value="part-time">Part-time</option>
+                <option value="seasonal">Seasonal</option>
+                <option value="internship">Internship</option>
+              </select>
+            </div>
+            <div class="sf sf--wide">
+              <label for="job-pay">Pay range <span class="sf-opt">(optional)</span></label>
+              <input id="job-pay" name="pay" type="text" maxlength="60" placeholder="$18–$22 an hour">
+            </div>
+            <div class="sf sf--wide">
+              <label for="job-highlight">Two-line highlight</label>
+              <textarea id="job-highlight" name="highlight" required maxlength="160" rows="3" placeholder="What’s the job, and what makes this opening notable? About two short lines."></textarea>
+              <p class="sf-count"><span data-highlight-count>0</span>/160</p>
+            </div>
+            <fieldset class="submit-kinds sf--wide">
+              <legend>How to apply</legend>
+              <div class="submit-kinds__row job-apply-kinds">
+                <label class="kind-pill"><input type="radio" name="apply_kind" value="link" required checked><span>Apply online</span></label>
+                <label class="kind-pill"><input type="radio" name="apply_kind" value="in-person"><span>Apply in person</span></label>
+              </div>
+            </fieldset>
+            <div class="sf sf--wide" data-apply-link>
+              <label for="job-link">Apply link</label>
+              <input id="job-link" name="apply_link" type="text" inputmode="url" maxlength="400" autocomplete="url" placeholder="yourbusiness.com/jobs">
+            </div>
+            <div class="sf sf--wide" data-apply-address hidden>
+              <label for="job-address">Business address</label>
+              <input id="job-address" name="apply_address" type="text" maxlength="150" autocomplete="street-address" placeholder="12 S. First St., Geneva">
+            </div>
+            <div class="sf sf--wide">
+              <label for="job-email">Your email <span class="sf-opt">(private — never shown)</span></label>
+              <input id="job-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email">
+            </div>
+          </div>
+          <div class="ask-hp" aria-hidden="true">
+            <label for="job-website">Leave this field blank</label>
+            <input type="text" id="job-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="submit-privacy"><strong>A note for applicants and employers.</strong> The Digest does not vet employers or guarantee any opening. We will never ask you to pay to apply, and a real employer shouldn’t either. Your email is never published. We only use it if we need to follow up about your listing, and we never sell, rent, or share any personal information you give us.</p>
+          <button class="btn btn--gold submit-btn" type="submit">Post it — it’s free</button>
+        </form>
+        <div class="submit-thanks" hidden tabindex="-1">
+          <p class="submit-thanks__label" data-thanks-label>Posted</p>
+          <p data-thanks-message></p>
+          <p class="submit-thanks__links"><a class="btn btn--gold" data-thanks-link href="#board" hidden>See it on the board</a> <a class="btn submit-again" href="./" data-thanks-again>Post another</a></p>
+        </div>
+      </div>
+    </section>
+    <section class="section section--paper" id="today-job" aria-labelledby="today-job-title">
+      <div class="wrap submit-wrap">
+        <p class="section__kicker">Each morning</p>
+        <h2 class="today-title" id="today-job-title">Today’s highlighted job</h2>
+        <p class="submit-lead">One notable new opening, picked automatically from the newest clean posts. We rotate so the same listing isn’t featured two mornings in a row when others are available.</p>
+<p class="job-feature-empty cn-empty">No job has been highlighted yet. When local employers post an opening, one notable new listing will appear here each morning.</p>
+      </div>
+    </section>
+    <section class="section section--cream" id="board" aria-labelledby="board-title">
+      <div class="wrap submit-wrap">
+        <p class="section__kicker">The board</p>
+        <h2 class="today-title" id="board-title">Current openings</h2>
+        <p class="submit-lead">Newest first. Listings come down after 30 days.</p>
+        <div class="job-filter" role="group" aria-label="Filter by town">
+          <button type="button" class="job-filter__btn" data-city="all" aria-pressed="true">All towns</button>
+          <button type="button" class="job-filter__btn" data-city="batavia" aria-pressed="false">Batavia</button>
+          <button type="button" class="job-filter__btn" data-city="geneva" aria-pressed="false">Geneva</button>
+          <button type="button" class="job-filter__btn" data-city="st-charles" aria-pressed="false">St. Charles</button>
+        </div>
+<div class="cn-board job-board" id="jobs-board"><p class="job-empty cn-empty" data-global="1">No jobs are posted right now. Local employers can add a highlight above — it’s free.</p><p class="job-empty-filter cn-empty" hidden>No openings in that town right now. Try All towns, or post one above.</p><div class="job-list cn-list"></div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        <a href="../">Home</a>
+        · <a href="../polls/">This week’s poll</a>
+        · <a href="../ask/">Ask the Digest</a>
+        · <a href="../submit/">Submit an event or tip</a>
+        · <a href="../connect/">Let’s Connect</a>
+        · <a href="./">Local Jobs</a>
+        · <a href="../newsletter.html">Weekend newsletter</a>
+      </p>
+      <div class="footer__legal">
+        <p>© 2026 Fox Valley Daily Digest · America/Chicago</p>
+        <p>Not an official publication of any city government. Local Jobs listings are submitted by employers; the Digest does not vet them and never asks anyone to pay to apply.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
