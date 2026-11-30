@@ -96,15 +96,20 @@
   function applyLatest(manifest) {
     const latest = manifest.latest;
     if (!latest) return;
+    /* Hero fields are optional: the homepage may not render #edition-date,
+       #edition-meta, or #edition-cover. */
     const dateEl = document.getElementById("edition-date");
     if (dateEl) {
       dateEl.textContent = latest.dateLabel || latest.date;
       if (latest.date) dateEl.setAttribute("datetime", latest.date);
     }
-    const meta = [latest.pages != null ? `${latest.pages} pages` : null, latest.sizeLabel]
-      .filter(Boolean)
-      .join(" · ");
-    setText("edition-meta", meta);
+    const metaEl = document.getElementById("edition-meta");
+    if (metaEl) {
+      const meta = [latest.pages != null ? `${latest.pages} pages` : null, latest.sizeLabel]
+        .filter(Boolean)
+        .join(" · ");
+      if (meta) metaEl.textContent = meta;
+    }
     $$('a[data-download="latest"]').forEach((a) => {
       a.setAttribute("href", latest.url || latest.downloadUrl || "latest.pdf");
     });
