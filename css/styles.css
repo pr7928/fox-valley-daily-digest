@@ -2850,3 +2850,46 @@ a.edition:hover {
   body .page-shell:not(.page-shell--section) > .main-col > .bld-home { grid-column: 1; grid-row: 6; min-width: 0; align-self: start; }
   body .page-shell:not(.page-shell--section) > .sidebar { grid-row: 2 / 7; }
 }
+
+/* Games (games.py): homepage card (FV:GAMES, under the map card) — compact, same frame as the map card. */
+.gm-home { margin-top: 2.2rem; }
+.gm-home .gm-home__head { margin-bottom: 1rem; max-width: none; }
+.gm-home .section__title { font-size: clamp(1.55rem, 2.3vw, 2rem); margin-bottom: 0; }
+.gm-home__card {
+  display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: stretch;
+  background: var(--paper); border: 1px solid var(--card-border); border-radius: var(--radius); overflow: hidden;
+  box-shadow: 0 10px 26px rgba(11, 61, 92, 0.08);
+}
+.gm-home__art { position: relative; display: block; min-height: 200px; background: var(--navy); }
+.gm-home__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gm-home__badge { position: absolute; left: 0.75rem; top: 0.75rem; padding: 0.3rem 0.65rem; border-radius: 999px; background: rgba(7, 40, 60, 0.86); color: #fff; font: 700 0.78rem/1.2 var(--font-ui); }
+.gm-home__body { display: flex; flex-direction: column; justify-content: center; gap: 0.6rem; padding: 1.25rem 1.4rem; }
+.gm-home__pitch { margin: 0; font-size: 1rem; line-height: 1.5; }
+.gm-home__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.1rem; margin: 0.2rem 0 0; }
+.gm-home__btn { padding: 0.65rem 1.25rem; min-height: 44px; }
+.gm-home__all { display: inline-flex; align-items: center; min-height: 44px; font: 600 0.95rem/1.2 var(--font-ui); color: var(--navy); }
+@media (max-width: 640px) {
+  .gm-home__card { grid-template-columns: 1fr; }
+  .gm-home__art { min-height: 0; aspect-ratio: 4 / 3; }
+  .gm-home__body { padding: 0.9rem 1rem 1rem; }
+}
+@media (min-width: 1024px) {
+  body .page-shell:not(.page-shell--section):has(> .main-col > .gm-home) { grid-template-rows: auto auto auto auto auto auto auto 1fr; }
+  body .page-shell:not(.page-shell--section) > .main-col > .gm-home { grid-column: 1; grid-row: 7; min-width: 0; align-self: start; }
+  body .page-shell:not(.page-shell--section):has(> .main-col > .gm-home) > .sidebar { grid-row: 2 / 9; }
+}
+
+/* Header with "Games" (always visible on desktop and in the phone menu): measured 721–1440 so
+   the links stay on one line with a 16px+ gap from the logo. Less-used links fold into
+   the phone menu first: Comments ≤940px, Photo ≤880px, Let’s Connect ≤800px. */
+@media (min-width: 721px) and (max-width: 940px) {
+  .nav__links li:has(> a[href$="#comments"]) { display: none; }
+}
+@media (min-width: 721px) and (max-width: 880px) {
+  .nav__links li:has(> a[href$="photo/"]),
+  .nav__links li:has(> a[href*="/photo/"]) { display: none; }
+}
+@media (min-width: 721px) and (max-width: 800px) {
+  .nav__links li:has(> a[href$="connect/"]),
+  .nav__links li:has(> a[href*="/connect/"]) { display: none; }
+}

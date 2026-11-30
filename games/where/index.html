@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where in the Fox Valley? · Daily Photo Game · Fox Valley Daily Digest</title>
+  <meta name="description" content="A daily photo game for Batavia, Geneva, and St. Charles. Guess the landmark from a cropped photo on a map or from four choices, and keep your streak going.">
+  <link rel="canonical" href="https://foxvalleydailydigest.com/games/where/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Where in the Fox Valley? · Daily Photo Game · Fox Valley Daily Digest">
+  <meta property="og:description" content="A daily photo game for Batavia, Geneva, and St. Charles. Guess the landmark from a cropped photo on a map or from four choices, and keep your streak going.">
+  <meta property="og:url" content="https://foxvalleydailydigest.com/games/where/">
+  <meta property="og:image" content="https://foxvalleydailydigest.com/images/where/2028bc4c59524be08707.webp">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="../../css/styles.css?v=34">
+  <link rel="stylesheet" href="../../css/games.css?v=34">
+  <link rel="stylesheet" href="../../vendor/leaflet/leaflet.css?v=1.9.4">
+  <script src="../../vendor/leaflet/leaflet.js?v=1.9.4" defer></script>
+  <script src="../../js/where.js?v=34" defer></script>
+  <script src="../../js/main.js?v=34" defer></script>
+</head>
+<body class="games-page where-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="wrap site-header__inner">
+      <a class="logo" href="../../" aria-label="Fox Valley Daily Digest — home">
+        <img class="logo__mark" src="../../images/brand/river-fox-icon.svg" width="40" height="40" alt="">
+        <span class="logo__text">
+          <span class="logo__name">Fox Valley Daily Digest</span>
+          <span class="logo__tagline">Three towns. One river. Every morning.</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" id="nav-toggle">
+          <span></span><span></span><span></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+        <ul class="nav__links" id="nav-links">
+          <li><a href="../../#inside">Home</a></li>
+          <li><a href="../../polls/">Poll</a></li>
+          <li><a href="../../ask/">Ask</a></li>
+          <li><a href="../../submit/">Submit</a></li>
+          <li><a href="../../photo/">Photo</a></li>
+          <li class="nav__games"><a href="../../games/" aria-current="page">Games</a></li>
+          <li><a href="../../connect/">Let’s Connect</a></li>
+          <li><a href="../../jobs/">Local Jobs</a></li>
+          <li><a href="../../real-estate/">Real Estate</a></li>
+          <li class="nav__building"><a href="../../building/">Building Map</a></li>
+          <li class="nav__subscribe"><a href="../../newsletter.html">Subscribe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section section--cream section--first">
+      <div class="wrap wg-wrap">
+        <nav class="wg-crumbs" aria-label="Breadcrumb"><a href="../">Games</a> <span aria-hidden="true">›</span> <span>Where in the Fox Valley?</span></nav>
+        <div class="wg-head">
+          <div>
+            <p class="section__kicker">Puzzle #1 · <time datetime="2026-11-30">Monday, November 30, 2026</time></p>
+            <h1 class="today-title">Where in the Fox Valley?</h1>
+            <p class="wg-lead">One cropped photo from Batavia, Geneva, or St. Charles. Tap the spot on the map or pick from four choices. You get one guess a day.</p>
+          </div>
+          <dl class="wg-stats" id="wg-stats" aria-label="Your stats">
+            <div><dt>Played</dt><dd data-stat="played">0</dd></div>
+            <div><dt>Win %</dt><dd data-stat="pct">0</dd></div>
+            <div><dt>Streak</dt><dd data-stat="streak">0</dd></div>
+            <div><dt>Best Streak</dt><dd data-stat="best">0</dd></div>
+          </dl>
+        </div>
+        <div class="wg-grid">
+          <figure class="wg-photo" id="wg-photo">
+            <div class="wg-photo__frame"><img id="wg-img" src="../../images/where/2028bc4c59524be08707.webp" width="640" height="480" alt="Today’s mystery photo, cropped tight"></div>
+            <figcaption class="wg-photo__cap" id="wg-cap">Cropped on purpose. The full photo appears after you guess.</figcaption>
+          </figure>
+          <div class="wg-play" id="wg-play">
+            <div class="wg-tabs" role="tablist" aria-label="How to guess">
+              <button class="wg-tab" type="button" role="tab" id="wg-tab-choice" aria-controls="wg-panel-choice" aria-selected="true">Multiple Choice</button>
+              <button class="wg-tab" type="button" role="tab" id="wg-tab-map" aria-controls="wg-panel-map" aria-selected="false" tabindex="-1">Guess on the Map</button>
+            </div>
+            <div class="wg-panel" id="wg-panel-choice" role="tabpanel" aria-labelledby="wg-tab-choice">
+              <p class="wg-hint">Pick the place in the photo.</p>
+              <div class="wg-opts"><button class="wg-opt" type="button" data-choice="0"><span class="wg-opt__key" aria-hidden="true">A</span><span class="wg-opt__label">Fabyan Windmill</span></button><button class="wg-opt" type="button" data-choice="1"><span class="wg-opt__key" aria-hidden="true">B</span><span class="wg-opt__label">Pottawatomie Park</span></button><button class="wg-opt" type="button" data-choice="2"><span class="wg-opt__key" aria-hidden="true">C</span><span class="wg-opt__label">Fox River Dam in Downtown St. Charles</span></button><button class="wg-opt" type="button" data-choice="3"><span class="wg-opt__key" aria-hidden="true">D</span><span class="wg-opt__label">Windmills on the Batavia Riverwalk</span></button></div>
+            </div>
+            <div class="wg-panel" id="wg-panel-map" role="tabpanel" aria-labelledby="wg-tab-map" hidden>
+              <p class="wg-hint">Tap where the photo was taken. Within 0.5 mile counts as a win.</p>
+              <div class="wg-map" id="wg-map" aria-label="Map of Batavia, Geneva, and St. Charles"></div>
+              <button class="btn btn--gold wg-lock" type="button" id="wg-lock" disabled>Lock In Guess</button>
+            </div>
+            <p class="wg-msg" id="wg-msg" role="status" aria-live="polite"></p>
+            <noscript><p class="wg-msg">This game needs JavaScript. Past answers are listed below.</p></noscript>
+          </div>
+        </div>
+        <section class="wg-result" id="wg-result" hidden aria-labelledby="wg-verdict">
+          <div class="wg-result__top">
+            <p class="wg-verdict" id="wg-verdict"></p>
+            <button class="btn btn--gold wg-share" type="button" id="wg-share">Copy My Result</button>
+          </div>
+          <h2 class="wg-answer" id="wg-answer"></h2>
+          <p class="wg-detail" id="wg-detail"></p>
+          <p class="wg-fact" id="wg-fact"></p>
+          <p class="wg-crowd" id="wg-crowd"></p>
+          <p class="wg-next">A new puzzle posts every morning by 5 AM Central.</p>
+        </section>
+        <section class="wg-section" aria-labelledby="wg-past-title">
+          <h2 class="wg-section__title" id="wg-past-title">Past Puzzles</h2>
+          <p class="wg-empty">The archive starts tomorrow. Each morning, yesterday’s answer, full photo, and credit land here.</p>
+        </section>
+        <section class="wg-section wg-how" aria-labelledby="wg-how-title">
+          <h2 class="wg-section__title" id="wg-how-title">How to Play</h2>
+          <ul class="wg-how__list">
+            <li><strong>One guess a day.</strong> Choose a name from the list, or switch to the map, tap a spot, and lock it in.</li>
+            <li><strong>Win:</strong> the right name, or a map tap within 0.5 mile of the spot.</li>
+            <li><strong>Streak:</strong> wins on back-to-back days. Miss a day or a guess and it starts over. Your stats stay on this device.</li>
+          </ul>
+          <p class="wg-credits">Photos come from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> under free licenses or the public domain, with full credit after each guess. The bank has 35 local landmarks, and none repeats until all have been used. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script type="application/json" id="where-config">{"day": "2026-11-30", "n": 1, "options": ["Fabyan Windmill", "Pottawatomie Park", "Fox River Dam in Downtown St. Charles", "Windmills on the Batavia Riverwalk"], "api": "/api/where.php", "winMiles": 0.5, "bounds": [[41.8, -88.4], [41.97, -88.22]], "center": [41.882, -88.305], "share": "https://foxvalleydailydigest.com/games/where/"}</script>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        <a href="../../">Home</a>
+        · <a href="../../polls/">This week’s poll</a>
+        · <a href="../../ask/">Ask the Digest</a>
+        · <a href="../../submit/">Submit an event or tip</a>
+        · <a href="../../photo/">Reader Photo of the Day</a>
+        · <a href="../../games/">Games</a>
+        · <a href="../../connect/">Let’s Connect</a>
+        · <a href="../../jobs/">Local Jobs</a>
+        · <a href="../../real-estate/">Real Estate</a>
+        · <a href="../../building/">What’s Being Built?</a>
+        · <a href="../../newsletter.html">Weekend newsletter</a>
+      </p>
+      <div class="footer__legal">
+        <p>© 2026 Fox Valley Daily Digest · America/Chicago</p>
+        <p>Not an official publication of any city government. Game photos are credited Wikimedia Commons images.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
