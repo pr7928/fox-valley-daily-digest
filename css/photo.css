@@ -157,6 +157,88 @@ span.rp-handle { min-height: 0; }
   .page-shell:not(.page-shell--section) .inside-grid > .inside-card { min-height: 0; }
 }
 
+
+/* ---------- Picture of the Week + voting ---------- */
+.rp-week { margin: 0 0 1.6rem; }
+.rp-week__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+.rp-week__potw, .rp-week__leader {
+  background: var(--paper); border: 1px solid var(--card-border); border-radius: var(--radius);
+  padding: 0.9rem 1rem 1rem; box-shadow: 0 8px 20px rgba(11, 61, 92, 0.06); min-width: 0;
+}
+.rp-week .section__kicker { margin: 0 0 0.25rem; }
+.rp-week__title { margin: 0 0 0.55rem; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.25; color: var(--navy); }
+.rp-week__empty { margin: 0; color: var(--muted); font-size: 0.98rem; line-height: 1.5; }
+.rp-week__shot { display: grid; grid-template-columns: minmax(0, 7.6rem) minmax(0, 1fr); gap: 0.75rem 0.9rem; align-items: center; text-decoration: none; color: inherit; }
+.rp-week__shot:hover { color: inherit; }
+.rp-week__media { position: relative; display: block; margin: 0; border-radius: var(--radius-sm); overflow: hidden; background: var(--navy-deep); aspect-ratio: 3 / 2; }
+.rp-week__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rp-week__cap { margin: 0 0 0.2rem; font-family: var(--font-display); font-weight: 600; color: var(--navy); line-height: 1.3; }
+.rp-week__by, .rp-week__meta { margin: 0; font-size: 0.88rem; color: var(--muted); }
+.rp-week__howto { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+.rp-history { margin: 0.7rem 0 0; border-top: 1px solid var(--light-line); padding-top: 0.45rem; }
+.rp-history summary {
+  display: flex; align-items: center; min-height: 44px; cursor: pointer; font: 600 0.95rem var(--font-ui); color: var(--navy);
+  list-style: none;
+}
+.rp-history summary::-webkit-details-marker { display: none; }
+.rp-history summary::after { content: "▸"; margin-left: 0.45rem; color: var(--gold-text); }
+.rp-history[open] summary::after { content: "▾"; }
+.rp-history ol { margin: 0 0 0.4rem; padding: 0; list-style: none; }
+.rp-history li { display: grid; grid-template-columns: auto 1fr auto; gap: 0.4rem 0.8rem; align-items: baseline; padding: 0.35rem 0; border-top: 1px solid var(--light-line); }
+.rp-history li:first-child { border-top: 0; }
+.rp-history a { font-weight: 600; color: var(--navy); }
+.rp-history .rp-history__week { font: 600 0.75rem/1.3 var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-text); white-space: nowrap; }
+.rp-history .rp-history__votes { font-size: 0.88rem; color: var(--muted); white-space: nowrap; }
+
+.rp-crown {
+  display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.55rem 0.2rem 0.4rem;
+  border-radius: 999px; background: var(--navy); color: var(--gold-on-navy);
+  font: 600 0.68rem/1 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+}
+.rp-crown svg { display: block; width: 13px; height: 13px; color: var(--gold-on-navy, #E0C45A); }
+.rp-feature__media, .rp-thumb__media { position: relative; }
+.rp-crown--photo { position: absolute; top: 0.6rem; left: 0.6rem; z-index: 2; box-shadow: 0 4px 14px rgba(0,0,0,0.28); }
+
+.rp-vote-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.7rem; margin-top: 0.65rem; }
+.rp-vote { display: inline-flex; align-items: center; margin: 0; position: relative; }
+.rp-vote .rp-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.rp-vote__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  min-height: 44px; min-width: 44px; padding: 0 0.9rem 0 0.75rem;
+  border: 1px solid var(--card-border); border-radius: 999px; background: #fff; color: var(--navy);
+  font: 600 0.9rem var(--font-ui); cursor: pointer;
+}
+.rp-vote__btn:hover, .rp-vote__btn:focus-visible { border-color: var(--gold); }
+.rp-vote__btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.28); }
+.rp-vote__btn:disabled, .rp-vote__btn[aria-pressed="true"] { cursor: default; }
+.rp-vote__btn[aria-pressed="true"] { background: var(--navy); color: #FFFCF7; border-color: var(--navy); }
+.rp-vote__btn[aria-pressed="true"] .rp-vote__icon { color: #E0C45A; }
+.rp-vote__icon { display: block; flex: 0 0 auto; }
+.rp-vote__count {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 1.4rem;
+  font-variant-numeric: tabular-nums; color: var(--muted);
+}
+.rp-vote__btn[aria-pressed="true"] .rp-vote__count { color: #D9E4EA; }
+.rp-vote__status { font-size: 0.88rem; color: var(--river); font-weight: 600; }
+.rp-thumb { position: relative; } /* now an article, not only an anchor */
+a.rp-thumb { /* leftover if any remain */ }
+.rp-thumb { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--card-border); border-radius: var(--radius); overflow: hidden; color: inherit; box-shadow: 0 6px 18px rgba(11, 61, 92, 0.06); }
+.rp-thumb__link { display: flex; flex-direction: column; text-decoration: none; color: inherit; min-width: 0; }
+.rp-thumb__link:hover { color: inherit; }
+.rp-thumb__link:hover .rp-thumb__cap, .rp-thumb:hover { border-color: var(--gold); }
+.rp-thumb__media { display: block; }
+.rp-thumb__media img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--navy-deep); }
+.rp-thumb .rp-vote-row { margin: 0; padding: 0 0.75rem 0.75rem; }
+
+@media (max-width: 720px) {
+  .rp-week__grid { grid-template-columns: 1fr; }
+  .rp-week__shot { grid-template-columns: minmax(0, 6.2rem) minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .rp-history li { grid-template-columns: 1fr auto; }
+  .rp-history .rp-history__week { grid-column: 1 / -1; }
+}
+
 /* .btn carries no padding of its own in styles.css; give ours a comfortable size. */
 .rp-card__actions .btn, .rp-cta .btn, .rp-thanks .btn, .rp-result-actions .btn { padding: 0.65rem 1.25rem; min-height: 44px; }
 .rp-result-actions { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center; }
