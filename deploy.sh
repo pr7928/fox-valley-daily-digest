@@ -30,7 +30,7 @@ fi
 
 # Files publish.sh / build_web.py are expected to update.
 paths=()
-for p in latest.pdf archive manifest.json sections index.html sitemap.xml robots.txt \
+for p in latest.pdf archive manifest.json sections index.html newsletter.html newsletter sitemap.xml robots.txt \
          site.webmanifest favicon.ico data css js \
          images/city images/maps images/brand \
          images/edition-cover.jpg images/edition-cover.webp \
