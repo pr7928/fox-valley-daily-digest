@@ -655,14 +655,14 @@ a.edition:hover {
   gap: 3rem;
   align-items: start;
 }
-.comment-aside p { color: var(--gold-soft); }
+.comment-aside p { color: var(--muted); }
 .comment-card {
-  background: var(--paper);
+  background: #fff;
   color: var(--ink);
   border-radius: calc(var(--radius) + 4px);
   padding: 1.6rem 1.5rem 1.5rem;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(243, 231, 199, 0.25);
+  box-shadow: 0 8px 24px rgba(11, 61, 92, 0.08);
+  border: 1px solid var(--card-border);
 }
 .comment-form {
   display: grid;
@@ -847,6 +847,8 @@ a.edition:hover {
 /* Compact "Send a comment" — less vertical space, 44px taps kept */
 #comments.section {
   padding: 1.5rem 0 1.2rem;
+  background: var(--paper);
+  border-top: 1px solid var(--card-border);
 }
 #comments .section__kicker { margin: 0 0 0.2rem; }
 #comments .section__title {
@@ -855,7 +857,12 @@ a.edition:hover {
 }
 #comments .section__lead { font-size: 0.95rem; }
 #comments .comment-layout { gap: 1.15rem 1.5rem; }
-#comments .comment-card { padding: 0.8rem 0.95rem 0.75rem; }
+#comments .comment-card {
+  padding: 0.8rem 0.95rem 0.75rem;
+  background: #fff;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 8px 24px rgba(11, 61, 92, 0.08);
+}
 #comments .comment-form { gap: 0.5rem; }
 #comments .form-row { gap: 0.6rem; }
 #comments .field { gap: 0.18rem; }
