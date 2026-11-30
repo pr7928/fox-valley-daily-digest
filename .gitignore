@@ -27,3 +27,6 @@ data/connect.json
 
 # Live Local Jobs feed is written on the server by api/jobs.php; never upload or commit a local copy
 data/jobs.json
+
+# Live Real Estate feed is written on the server by api/realestate.php; never upload or commit a local copy
+data/realestate.json
