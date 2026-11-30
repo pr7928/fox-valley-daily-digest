@@ -96,4 +96,20 @@ if ($action === 'ask_purge_test') {
     poll_json(['ok' => true, 'removed' => $stmt->rowCount()]);
 }
 
+if ($action === 'ask_set_status') {
+    $id = (int)($body['id'] ?? 0);
+    $status = preg_replace('/[^A-Za-z0-9_-]/', '', (string)($body['status'] ?? ''));
+    if ($id <= 0 || !in_array($status, ['new', 'answered', 'rejected'], true)) {
+        poll_json(['ok' => false, 'error' => 'id and status (new|answered|rejected) required'], 400);
+    }
+    $exists = $pdo->prepare('SELECT id FROM ask_questions WHERE id = ? LIMIT 1');
+    $exists->execute([$id]);
+    if (!$exists->fetch()) {
+        poll_json(['ok' => false, 'error' => 'not found'], 404);
+    }
+    $stmt = $pdo->prepare('UPDATE ask_questions SET status = ? WHERE id = ?');
+    $stmt->execute([$status, $id]);
+    poll_json(['ok' => true, 'id' => $id, 'status' => $status]);
+}
+
 poll_json(['ok' => false, 'error' => 'Unknown action'], 400);

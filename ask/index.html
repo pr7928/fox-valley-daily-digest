@@ -10,7 +10,7 @@
   <link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="../css/styles.css?v=31">
+  <link rel="stylesheet" href="../css/styles.css?v=34">
   <style id="ask-page-layout">
 .ask-page .ask-tools { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
 @media (min-width: 1024px) {
@@ -41,9 +41,34 @@
   .ask-page .page-shell > .main-col { order: 2; }
   .ask-page .page-shell > .sidebar { order: 3; }
 }
+.ask-page .ask-qa { min-width: 0; }
+.ask-page .ask-qa__title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+}
+.ask-page .ask-qa__list { display: flex; flex-direction: column; gap: 0.85rem; }
+.ask-page .ask-qa__list > .ask-answer { margin: 0; }
+.ask-page .ask-answer__credit {
+  margin: 0 0 0.2rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.ask-page .ask-answer__dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.15rem;
+  margin: 0 0 0.7rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.ask-page .ask-empty { margin: 0; max-width: 38rem; color: var(--muted); }
 </style>
-  <script src="../js/ask.js?v=31" defer></script>
-  <script src="../js/main.js?v=31" defer></script>
+  <script src="../js/ask.js?v=34" defer></script>
+  <script src="../js/main.js?v=34" defer></script>
 </head>
 <body class="ask-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -63,12 +88,15 @@
         </button>
         <ul class="nav__links" id="nav-links">
           <li><a href="../#inside">Home</a></li>
-          <li><a href="../polls/">Poll</a></li>
-          <li><a href="./">Ask</a></li>
-          <li><a href="../submit/">Submit</a></li>
+          <li><a href="../polls/">Weekly Poll</a></li>
+          <li><a href="./" aria-current="page">Ask Question</a></li>
+          <li><a href="../submit/">Submit Events/Tips</a></li>
+          <li><a href="../photo/">Photos</a></li>
+          <li class="nav__games"><a href="../games/">Games</a></li>
           <li><a href="../connect/">Let’s Connect</a></li>
           <li><a href="../jobs/">Local Jobs</a></li>
           <li><a href="../real-estate/">Real Estate</a></li>
+          <li class="nav__building"><a href="../building/">Building Map</a></li>
           <li class="nav__subscribe"><a href="../newsletter.html">Subscribe</a></li>
         </ul>
       </nav>
@@ -123,7 +151,10 @@
           <h1 class="today-title" style="margin-bottom:0.7rem">Ask the Digest</h1>
           <p style="margin:0 0 1.5rem;color:var(--muted);max-width:38rem">Hyper-local questions from Batavia, Geneva, and St. Charles readers. We look up the public record and post a short, sourced answer. Nothing is published until it has been checked.</p>
           <div id="answers">
-          <p class="ask-empty">No questions have been answered yet. Use the Ask the Digest panel to send one — we read every question and publish answers here after we’ve checked the public record. Nothing is posted automatically.</p>
+          <section class="ask-qa" aria-labelledby="ask-qa-title">
+<h2 id="ask-qa-title" class="ask-qa__title">Questions &amp; Answers</h2>
+<p class="ask-empty">No questions have been answered yet. Use the Ask the Digest panel to send one — we read every question and publish answers here after we’ve checked the public record. Nothing is posted automatically.</p>
+</section>
           </div>
         </div>
         <aside class="sidebar" aria-label="Advertisements and classifieds"><div class="sidebar-stack"><div class="side-card side-card--ad" aria-label="Advertisement"><a class="ad-slot ad--rect" href="mailto:feedback@foxvalleydailydigest.com?subject=Advertisement%20inquiry" rel="noopener noreferrer" target="_blank" ><span class="ad-slot__label">Advertisement</span><span class="ad-slot__cta">Your ad here</span><p class="ad-slot__size">300 × 250 · Medium rectangle</p></a></div><section class="side-card classifieds" aria-labelledby="classifieds-title"><div class="classifieds__head"><h2 id="classifieds-title">Classifieds</h2><a href="mailto:feedback@foxvalleydailydigest.com?subject=Classified%20inquiry">Place a classified</a></div><div class="classifieds__empty"><p>Place a classified, coming soon.</p><p>Email <a href="mailto:feedback@foxvalleydailydigest.com">feedback@foxvalleydailydigest.com</a> to get on the list. Listings will appear here once they are reviewed.</p></div></section><div class="side-card side-card--ad" aria-label="Advertisement"><a class="ad-slot ad--half" href="mailto:feedback@foxvalleydailydigest.com?subject=Advertisement%20inquiry" rel="noopener noreferrer" target="_blank" ><span class="ad-slot__label">Advertisement</span><span class="ad-slot__cta">Your ad here</span><p class="ad-slot__size">300 × 600 · Half page</p></a></div></div></aside>
@@ -137,9 +168,11 @@
         · <a href="../polls/">This week’s poll</a>
         · <a href="./">Ask the Digest</a>
         · <a href="../submit/">Submit an event or tip</a>
+            · <a href="../games/">Games</a>
             · <a href="../connect/">Let’s Connect</a>
             · <a href="../jobs/">Local Jobs</a>
             · <a href="../real-estate/">Real Estate</a>
+            · <a href="../building/">What’s Being Built?</a>
         · <a href="../newsletter.html">Weekend newsletter</a>
       </p>
       <div class="footer__legal">
