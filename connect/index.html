@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Let’s Connect · Fox Valley Daily Digest</title>
+  <meta name="description" content="Suggest a get-together and meet like-minded neighbors in Batavia, Geneva, and St. Charles.">
+  <link rel="canonical" href="https://foxvalleydailydigest.com/connect/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Let’s Connect · Fox Valley Daily Digest">
+  <meta property="og:description" content="Suggest a get-together and meet like-minded neighbors in Batavia, Geneva, and St. Charles.">
+  <meta property="og:url" content="https://foxvalleydailydigest.com/connect/">
+  <meta property="og:image" content="https://foxvalleydailydigest.com/images/og/latest.jpg">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="../css/styles.css?v=26">
+  <script src="../js/connect.js?v=26" defer></script>
+  <script src="../js/main.js?v=26" defer></script>
+</head>
+<body class="connect-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="wrap site-header__inner">
+      <a class="logo" href="../" aria-label="Fox Valley Daily Digest — home">
+        <img class="logo__mark" src="../images/brand/river-fox-icon.svg" width="40" height="40" alt="">
+        <span class="logo__text">
+          <span class="logo__name">Fox Valley Daily Digest</span>
+          <span class="logo__tagline">Three towns. One river. Every morning.</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" id="nav-toggle">
+          <span></span><span></span><span></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+        <ul class="nav__links" id="nav-links">
+          <li><a href="../#inside">Today</a></li>
+          <li><a href="../polls/">Poll</a></li>
+          <li><a href="../ask/">Ask</a></li>
+          <li><a href="../submit/">Submit</a></li>
+          <li><a href="../photo/">Photo</a></li>
+          <li><a href="./" aria-current="page">Let’s Connect</a></li>
+          <li><a href="../#cities">Cities</a></li>
+          <li><a href="../newsletter/archive/">Archive</a></li>
+        </ul>
+        <a class="btn btn--gold btn--sm btn--nav" href="../newsletter.html">Subscribe</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section section--cream section--first">
+      <div class="wrap submit-wrap">
+        <p class="section__kicker">Batavia · Geneva · St. Charles</p>
+        <h1 class="today-title">Let’s Connect</h1>
+        <p class="submit-lead">Have an idea for a walk, a book club, coffee, or a volunteer morning? Suggest a get-together for like-minded neighbors in Batavia, Geneva, and St. Charles. It’s a simple way to put yourself out there and meet people nearby.</p>
+        <form class="submit-form" id="connect-form" method="post" action="/api/connect.php" novalidate>
+          <p class="submit-error" role="alert" hidden></p>
+          <div class="submit-grid">
+            <div class="sf sf--wide">
+              <label for="cn-title">Activity title</label>
+              <input id="cn-title" name="title" type="text" required minlength="4" maxlength="120" placeholder="Saturday morning riverwalk">
+            </div>
+            <div class="sf">
+              <label for="cn-category">Category</label>
+              <select id="cn-category" name="category" required>
+                <option value="">Choose a category</option>
+                <option value="walking-running">Walking &amp; running</option>
+                <option value="biking">Biking</option>
+                <option value="book-club">Book club</option>
+                <option value="games-trivia">Games &amp; trivia</option>
+                <option value="coffee">Coffee &amp; conversation</option>
+                <option value="volunteering">Volunteering</option>
+                <option value="arts-crafts">Arts &amp; crafts</option>
+                <option value="music">Music</option>
+                <option value="outdoors">Outdoors &amp; nature</option>
+                <option value="food">Food &amp; dining</option>
+                <option value="parents-kids">Parents &amp; kids</option>
+                <option value="seniors">Seniors</option>
+                <option value="fitness">Fitness</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="sf">
+              <label for="cn-city">Town</label>
+              <select id="cn-city" name="city" required>
+                <option value="">Choose a town</option>
+                <option value="batavia">Batavia</option>
+                <option value="geneva">Geneva</option>
+                <option value="st-charles">St. Charles</option>
+                <option value="all">All three towns</option>
+              </select>
+            </div>
+            <div class="sf sf--wide">
+              <label for="cn-place">Public meeting place</label>
+              <input id="cn-place" name="place" type="text" required maxlength="150" placeholder="Geneva Riverwalk, near the Peace Garden">
+            </div>
+            <fieldset class="submit-kinds sf--wide">
+              <legend>When</legend>
+              <div class="submit-kinds__row">
+                <label class="kind-pill"><input type="radio" name="when_kind" value="datetime" required checked><span>A specific date</span></label>
+                <label class="kind-pill"><input type="radio" name="when_kind" value="recurring"><span>Recurring</span></label>
+                <label class="kind-pill"><input type="radio" name="when_kind" value="flexible"><span>Flexible</span></label>
+              </div>
+            </fieldset>
+            <div class="sf" data-when-datetime>
+              <label for="cn-starts">Date &amp; time</label>
+              <input id="cn-starts" name="starts" type="datetime-local" required>
+            </div>
+            <div class="sf sf--wide" data-when-recurring hidden>
+              <label for="cn-when-note">How often? <span class="sf-opt">(optional)</span></label>
+              <input id="cn-when-note" name="when_note" type="text" maxlength="150" placeholder="Saturdays at 9 AM">
+            </div>
+            <div class="sf">
+              <label for="cn-size">Group size</label>
+              <select id="cn-size" name="group_size" required>
+                <option value="">Choose a size</option>
+                <option value="2-4">2–4 people</option>
+                <option value="5-10">5–10 people</option>
+                <option value="10-plus">10 or more</option>
+                <option value="any">Any size</option>
+              </select>
+            </div>
+            <div class="sf sf--wide">
+              <label for="cn-description">Short description</label>
+              <textarea id="cn-description" name="description" required maxlength="400" rows="4" placeholder="What you’ll do, who it’s for, and anything people should bring."></textarea>
+              <p class="sf-count"><span data-desc-count>0</span>/400</p>
+            </div>
+            <div class="sf">
+              <label for="cn-organizer">Your first name or nickname</label>
+              <input id="cn-organizer" name="organizer" type="text" required maxlength="80" autocomplete="nickname" placeholder="Alex">
+            </div>
+            <div class="sf">
+              <label for="cn-email">Your email <span class="sf-opt">(private)</span></label>
+              <input id="cn-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email">
+            </div>
+            <div class="sf sf--wide">
+              <label for="cn-link">A public way to join <span class="sf-opt">(optional)</span></label>
+              <input id="cn-link" name="join_link" type="text" inputmode="url" maxlength="400" autocomplete="url" placeholder="A group or event page you’re willing to share">
+            </div>
+          </div>
+          <div class="ask-hp" aria-hidden="true">
+            <label for="cn-website">Leave this field blank</label>
+            <input type="text" id="cn-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="submit-privacy cn-safety"><strong>Stay safe.</strong> Meet in a public place, and tell someone where you’re going. The Digest only lists suggestions — we don’t arrange or supervise get-togethers.</p>
+          <p class="submit-privacy"><strong>Your privacy matters.</strong> Your email is never published. We only use it if we need to follow up about your listing, and we never sell, rent, or share any personal information you give us.</p>
+          <button class="btn btn--gold submit-btn" type="submit">Post it</button>
+        </form>
+        <div class="submit-thanks" hidden tabindex="-1">
+          <p class="submit-thanks__label" data-thanks-label>Posted</p>
+          <p data-thanks-message></p>
+          <p class="submit-thanks__links"><a class="btn btn--gold" data-thanks-link href="#board" hidden>See it on the board</a> <a class="btn submit-again" href="./" data-thanks-again>Post another</a></p>
+        </div>
+      </div>
+    </section>
+    <section class="section section--paper" id="board" aria-labelledby="board-title">
+      <div class="wrap submit-wrap">
+        <p class="section__kicker">The board</p>
+        <h2 class="today-title" id="board-title">Upcoming get-togethers</h2>
+        <p class="submit-lead">Soonest first. Dated listings come down at the end of that day; recurring and flexible ones stay up for a few months.</p>
+<div class="cn-board" id="connect-board"><p class="cn-empty">No get-togethers are posted right now. If you have an idea, the form above is a great place to start.</p><div class="cn-list"></div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        <a href="../">Home</a>
+        · <a href="../polls/">This week’s poll</a>
+        · <a href="../ask/">Ask the Digest</a>
+        · <a href="../submit/">Submit an event or tip</a>
+        · <a href="./">Let’s Connect</a>
+        · <a href="../newsletter.html">Weekend newsletter</a>
+      </p>
+      <div class="footer__legal">
+        <p>© 2026 Fox Valley Daily Digest · America/Chicago</p>
+        <p>Not an official publication of any city government. Let’s Connect listings are suggestions from neighbors, not events hosted by the Digest.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

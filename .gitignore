@@ -21,3 +21,6 @@ data/community.json
 
 # Emergency ALERT banner data: refreshed every ~15 min by fox-valley-digest/alerts_check.py, uploaded only by that script
 data/alerts.json
+
+# Live Let's Connect feed is written on the server by api/connect.php; never upload or commit a local copy
+data/connect.json

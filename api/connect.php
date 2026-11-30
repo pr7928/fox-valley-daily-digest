@@ -1,0 +1,194 @@
+<?php
+/**
+ * Public "Let's Connect" endpoint.
+ * Clean listings publish on /connect/ at once; anything that trips the
+ * spam screen is held for review. No email is sent.
+ */
+declare(strict_types=1);
+require __DIR__ . '/connect-lib.php';
+
+function connect_h(string $s): string {
+    return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+/** Finish the request: JSON for the enhanced form, a small HTML page for no-JS posts. */
+function connect_done(bool $ok, string $state, string $message, int $code = 200): void {
+    if (poll_wants_json()) {
+        poll_json([
+            'ok' => $ok,
+            'state' => $state,
+            'message' => $message,
+        ], $ok ? 200 : $code);
+    }
+    http_response_code($ok ? 200 : $code);
+    header('Content-Type: text/html; charset=utf-8');
+    header('Cache-Control: no-store');
+    $title = $ok ? ($state === 'published' ? 'Posted — thank you!' : 'Received — thank you!') : 'Please check your listing';
+    $links = '<a class="btn btn--gold" href="/connect/">' . ($ok ? 'Post another' : 'Go back to the form') . '</a>';
+    if ($ok && $state === 'published') {
+        $links = '<a class="btn btn--gold" href="/connect/#board">See it on the board</a> ' . $links;
+    }
+    if ($ok && $state === 'reported') {
+        $title = 'Thanks — we’ll take a look';
+        $links = '<a class="btn btn--gold" href="/connect/#board">Back to Let’s Connect</a>';
+    }
+    $back = $ok ? '' : '<p class="submit-result__hint">Tip: use your browser’s Back button to keep what you typed.</p>';
+    echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+        . '<meta name="robots" content="noindex"><title>' . connect_h($title) . ' · Fox Valley Daily Digest</title>'
+        . '<link rel="icon" href="/images/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/styles.css?v=' . (int)@filemtime(dirname(__DIR__) . '/css/styles.css') . '"></head>'
+        . '<body class="submit-page"><main id="main" class="section section--cream section--first"><div class="wrap submit-result">'
+        . '<p class="section__kicker">Fox Valley Daily Digest</p><h1 class="today-title">' . connect_h($title) . '</h1>'
+        . '<p class="submit-result__msg">' . connect_h($message) . '</p>' . $back
+        . '<p class="submit-result__links">' . $links . ' <a href="/">Home</a></p></div></main></body></html>';
+    exit;
+}
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    if (poll_wants_json()) {
+        poll_json(['ok' => false, 'error' => 'POST required'], 405);
+    }
+    header('Location: /connect/', true, 303);
+    exit;
+}
+if (!poll_origin_ok()) {
+    connect_done(false, 'error', 'Invalid request.', 403);
+}
+
+$heldMsg = 'Thanks! We received your listing. It needs a quick review before it appears on the board.';
+
+// Report a listing (public). Always thank the reporter; never reveal whether it existed.
+$reportId = (int)($_POST['report_id'] ?? 0);
+if ($reportId > 0) {
+    try {
+        $pdo = poll_db();
+        connect_init_schema($pdo);
+        $ip = poll_client_ip();
+        if (!poll_rate_limit($pdo, poll_hmac($ip, 'connect-report'), 8, 3600)) {
+            connect_done(false, 'error', 'You’ve sent several reports in a short time. Please wait a bit and try again.', 429);
+        }
+        $stmt = $pdo->prepare("UPDATE connect_posts SET report_count = report_count + 1, status = 'held', hold_reason = 'reported by a reader' WHERE id = ? AND status = 'published'");
+        $stmt->execute([$reportId]);
+        try {
+            connect_write_json($pdo);
+        } catch (Throwable $e) {
+            error_log('connect.json write failed after report');
+        }
+    } catch (Throwable $e) {
+        error_log('connect report failed: ' . get_class($e));
+    }
+    connect_done(true, 'reported', 'Thanks. We’ll review this listing and take it down if it doesn’t belong.');
+}
+
+// Honeypot: pretend success, store nothing.
+if (trim((string)($_POST['website'] ?? '')) !== '') {
+    connect_done(true, 'held', $heldMsg);
+}
+
+$title = submit_clean((string)($_POST['title'] ?? ''), 200);
+$category = strtolower(trim((string)($_POST['category'] ?? '')));
+$city = strtolower(trim((string)($_POST['city'] ?? '')));
+$place = submit_clean((string)($_POST['place'] ?? ''), 200);
+$whenKind = strtolower(trim((string)($_POST['when_kind'] ?? '')));
+$rawWhen = trim((string)($_POST['starts'] ?? ''));
+$whenNote = submit_clean((string)($_POST['when_note'] ?? ''), 200);
+$groupSize = strtolower(trim((string)($_POST['group_size'] ?? '')));
+$desc = submit_clean((string)($_POST['description'] ?? ''), 2000);
+$organizer = submit_clean((string)($_POST['organizer'] ?? ''), 200);
+$link = trim((string)($_POST['join_link'] ?? ''));
+$email = trim((string)($_POST['email'] ?? ''));
+
+$err = function (string $m): void { connect_done(false, 'error', $m, 400); };
+if (mb_strlen($title) < 4 || mb_strlen($title) > 120) $err('Please enter a title between 4 and 120 characters.');
+if (!isset(CONNECT_CATEGORIES[$category])) $err('Please choose a category.');
+if (!isset(CONNECT_CITIES[$city])) $err('Please choose a town.');
+if ($place === '' || mb_strlen($place) > 150) $err('Please enter a public meeting place (150 characters or fewer).');
+if (!isset(CONNECT_WHEN[$whenKind])) $err('Please choose when this get-together happens.');
+if (!isset(CONNECT_SIZES[$groupSize])) $err('Please choose a group size.');
+if ($desc === '' || mb_strlen($desc) > CONNECT_DESC_MAX) $err('Please enter a short description of 400 characters or fewer.');
+if ($organizer === '' || mb_strlen($organizer) > 80) $err('Please enter a first name or nickname to show on the listing.');
+if ($email === '' || strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) $err('Please enter a valid email address. It stays private.');
+if (mb_strlen($whenNote) > 150) $err('Please keep the schedule note under 150 characters.');
+
+$startsAt = null;
+if ($whenKind === 'datetime') {
+    if ($rawWhen === '') $err('Please enter the date and time of this get-together.');
+    $tz = new DateTimeZone(POLL_TZ);
+    $startsAt = DateTimeImmutable::createFromFormat('!Y-m-d\TH:i', $rawWhen, $tz)
+        ?: DateTimeImmutable::createFromFormat('!Y-m-d\TH:i:s', $rawWhen, $tz)
+        ?: DateTimeImmutable::createFromFormat('!Y-m-d', $rawWhen, $tz);
+    if (!$startsAt) $err('Please enter the date and time like 2026-12-12 7:00 PM.');
+} else {
+    $startsAt = null;
+}
+
+if ($link !== '') {
+    if (!preg_match('~^https?://~i', $link)) {
+        $link = 'https://' . $link;
+    }
+    $scheme = strtolower((string)parse_url($link, PHP_URL_SCHEME));
+    $host = (string)parse_url($link, PHP_URL_HOST);
+    if (strlen($link) > 400 || !filter_var($link, FILTER_VALIDATE_URL) || !in_array($scheme, ['http', 'https'], true) || !str_contains($host, '.')) {
+        $err('That join link does not look like a web address. Leave it blank, or try again.');
+    }
+}
+
+$publicBlob = $title . ' ' . $place . ' ' . $desc . ' ' . $organizer . ' ' . $whenNote;
+$hadContact = connect_has_contact($publicBlob);
+$title = connect_strip_contacts($title);
+$place = connect_strip_contacts($place);
+$desc = connect_strip_contacts($desc);
+$organizer = connect_strip_contacts($organizer);
+$whenNote = connect_strip_contacts($whenNote);
+if (mb_strlen($title) < 4) $err('Please enter a title that does not include an email or phone number.');
+if ($place === '') $err('Please enter a public meeting place that does not include an email or phone number.');
+if ($desc === '') $err('Please enter a short description that does not include an email or phone number.');
+if ($organizer === '') $err('Please enter a first name or nickname, not an email or phone number.');
+
+$post = [
+    'title' => $title, 'title_key' => submit_title_key($title), 'category' => $category, 'city' => $city,
+    'place' => $place, 'when_kind' => $whenKind, 'starts_at' => $startsAt, 'when_note' => $whenNote,
+    'group_size' => $groupSize, 'description' => $desc, 'organizer' => $organizer,
+    'join_link' => $link, 'had_contact' => $hadContact,
+];
+
+try {
+    $pdo = poll_db();
+    connect_init_schema($pdo);
+    $ip = poll_client_ip();
+    $ipHash = poll_hmac($ip, 'connect');
+    if (!poll_rate_limit($pdo, poll_hmac($ip, 'connect-rate'), 5, 3600)) {
+        connect_done(false, 'error', 'You’ve sent several listings in a short time. Please wait a bit and try again.', 429);
+    }
+    $dup = $pdo->prepare('SELECT status FROM connect_posts WHERE ip_hash = ? AND title_key = ? AND created_at >= (NOW() - INTERVAL 7 DAY) LIMIT 1');
+    $dup->execute([$ipHash, $post['title_key']]);
+    $prev = $dup->fetchColumn();
+    if ($prev !== false) {
+        if ($prev === 'published') {
+            connect_done(true, 'published', 'Thanks! This one is already on the Let’s Connect board.');
+        }
+        connect_done(true, 'held', $heldMsg);
+    }
+    $now = poll_now();
+    $reasons = connect_screen($pdo, $post, $now);
+    $status = $reasons ? 'held' : 'published';
+    $stmt = $pdo->prepare('INSERT INTO connect_posts (title, title_key, category, city, place, when_kind, starts_at, when_note, group_size, description, organizer, join_link, email, ip_hash, status, hold_reason) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+    $stmt->execute([
+        $title, $post['title_key'], $category, $city, $place, $whenKind,
+        $startsAt ? $startsAt->format('Y-m-d H:i:s') : null,
+        $whenNote !== '' ? $whenNote : null,
+        $groupSize, $desc, $organizer, $link !== '' ? $link : null,
+        $email, $ipHash, $status, $reasons ? mb_substr(implode(', ', $reasons), 0, 250) : null,
+    ]);
+    if ($status === 'published') {
+        try {
+            connect_write_json($pdo);
+        } catch (Throwable $e) {
+            error_log('connect.json write failed');
+        }
+        connect_done(true, 'published', 'Thanks! Your get-together is now on the Let’s Connect board.');
+    }
+    connect_done(true, 'held', $heldMsg);
+} catch (Throwable $e) {
+    error_log('connect failed: ' . get_class($e));
+    connect_done(false, 'error', 'Your listing could not be saved just now. Please try again shortly.', 500);
+}
