@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T18:21:09-06:00",
+  "generated": "2026-11-29T18:32:18-06:00",
   "timezone": "America/Chicago",
   "latest": {
     "date": "2026-11-29",
@@ -87,6 +87,53 @@
       "forest": {
         "title": "Forest Preserve Happenings",
         "page": 3
+      }
+    },
+    "webPages": {
+      "impacts": {
+        "title": "Impacts to Daily Life",
+        "url": "sections/impacts.html",
+        "items": 10
+      },
+      "business": {
+        "title": "City Business",
+        "url": "sections/city-business.html",
+        "items": 21
+      },
+      "events": {
+        "title": "City Events",
+        "url": "sections/city-events.html",
+        "items": 20
+      },
+      "trending": {
+        "title": "Trending News",
+        "url": "sections/trending-news.html",
+        "items": 44
+      },
+      "localbiz": {
+        "title": "Local Business Happenings",
+        "url": "sections/local-business.html",
+        "items": 5
+      },
+      "schools": {
+        "title": "School Happenings",
+        "url": "sections/schools.html",
+        "items": 2
+      },
+      "parks": {
+        "title": "Park District Happenings",
+        "url": "sections/parks.html",
+        "items": 7
+      },
+      "library": {
+        "title": "Library Happenings",
+        "url": "sections/library.html",
+        "items": 1
+      },
+      "forest": {
+        "title": "Forest Preserve Happenings",
+        "url": "sections/forest-preserve.html",
+        "items": 7
       }
     }
   },

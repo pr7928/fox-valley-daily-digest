@@ -22,8 +22,12 @@ if [[ "$in_git" -eq 1 ]]; then
   fi
 fi
 
-# Stage only the files publish.sh is expected to update.
+# Stage only the files publish.sh is expected to update
+# (sections/ holds the nine static section pages from build_web.py).
 paths=(latest.pdf archive manifest.json)
+if [[ -d sections ]]; then
+  paths+=(sections)
+fi
 for p in images/edition-cover.jpg images/edition-cover.webp; do
   if [[ -e "$p" ]]; then
     paths+=("$p")
@@ -37,7 +41,11 @@ if [[ "$in_git" -eq 1 ]]; then
     echo "deploy.sh: nothing to commit."
     exit 0
   fi
-  mapfile -t changed < <(git diff --cached --name-only -- "${paths[@]}")
+  # Deleted files are committed but not uploaded (upload needs a local file).
+  mapfile -t changed < <(git diff --cached --name-only --diff-filter=d -- "${paths[@]}")
+  if [[ ${#changed[@]} -eq 0 ]]; then
+    changed=(manifest.json)
+  fi
 else
   for p in "${paths[@]}"; do
     if [[ -f "$p" ]]; then

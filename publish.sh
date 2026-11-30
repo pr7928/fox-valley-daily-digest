@@ -47,6 +47,12 @@ except ImportError:
     extract_section_map = None
 
 try:
+    from build_web import build_site_pages
+except ImportError as e:
+    build_site_pages = None
+    BUILD_WEB_ERROR = str(e)
+
+try:
     from zoneinfo import ZoneInfo
     NOW_ZONE = ZoneInfo("America/Chicago")
 except Exception:
@@ -196,6 +202,18 @@ def main() -> None:
             print(f"publish.sh: could not read section start pages from {latest['path'].name}: {e}")
             sections = {}
 
+    # Static HTML pages for the nine sections (sections/*.html), built from the
+    # same data/collected.json + data/live.json the PDF uses.
+    pages = {}
+    if build_site_pages is None:
+        print(f"publish.sh: build_web.py not importable ({BUILD_WEB_ERROR}); section pages not rebuilt")
+    else:
+        info = build_site_pages(SITE, editions[0]["url"])
+        pages = info["sections"]
+        if info["report_date"] != latest["date"]:
+            print(f"publish.sh: warning: section pages use data for {info['report_date']} but the newest PDF is {latest['date']}")
+        print("publish.sh: section pages: " + ", ".join(f"{r['url']} ({r['items']})" for r in pages.values()))
+
     now = datetime.now(NOW_ZONE)
     manifest = {
         "generated": now.isoformat(timespec="seconds"),
@@ -207,10 +225,22 @@ def main() -> None:
             )},
             "downloadUrl": "latest.pdf",
             **({"sections": sections} if sections else {}),
+            **({"webPages": pages} if pages else {}),
         },
         "editions": editions,
     }
-    MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    # Keep manifest.json byte-identical when only the timestamp would change,
+    # so a re-run with nothing new leaves deploy.sh with nothing to commit.
+    try:
+        old = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        old = None
+    if isinstance(old, dict) and {k: v for k, v in old.items() if k != "generated"} == {
+        k: v for k, v in manifest.items() if k != "generated"
+    }:
+        print("publish.sh: manifest unchanged")
+    else:
+        MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
     cover = REPORTS / "preview" / "cover.png"
     if cover.exists():

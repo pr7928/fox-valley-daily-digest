@@ -114,18 +114,8 @@
     $$('a[data-download="latest"]').forEach((a) => {
       a.setAttribute("href", latestUrl);
     });
-    const sections = latest.sections || {};
-    $$("a[data-section]").forEach((a) => {
-      const rec = sections[a.getAttribute("data-section")];
-      const city = a.getAttribute("data-city");
-      let page = rec && rec.page;
-      if (city && rec && rec.cities && rec.cities[city]) {
-        page = rec.cities[city];
-      }
-      a.setAttribute("href", page ? `${latestUrl}#page=${page}` : latestUrl);
-      a.setAttribute("target", "_blank");
-      a.setAttribute("rel", "noopener noreferrer");
-    });
+    /* Section cards link to static pages in sections/ (built by build_web.py);
+       they are plain hrefs in index.html and are not rewritten here. */
     const cover = document.getElementById("edition-cover");
     if (cover && latest.dateLabel) {
       cover.setAttribute("alt", `Cover of the Fox Valley Daily Digest for ${latest.dateLabel}`);
