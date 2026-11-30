@@ -194,6 +194,7 @@ html[data-myfv-town]:not([data-myfv-district]) .mym-pane--prompt-d { display: fl
   .mym__grid { grid-template-columns: minmax(0, 1fr); }
   .mym-col { border-left: 0; border-top: 1px solid #EEE7DC; padding: 0.6rem 0.9rem 0.65rem; }
   .mym-col:first-child { border-top: 0; }
+  .mym__picks { display: none; }
   .mym-list li:nth-child(n+3) { display: none; }
   .mym-list .mym-meta { display: none; }
   .mym-list { gap: 0.3rem; }
