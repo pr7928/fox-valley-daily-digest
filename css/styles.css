@@ -1721,6 +1721,54 @@ a.edition:hover {
   }
 }
 
+/* Metra UP-W panel (Impacts page): same card language as airport badges */
+.viz--metra { min-width: 0; overflow: hidden; }
+.viz--metra .apts { grid-template-columns: 1fr; }
+.viz--metra .apt__code {
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  min-width: 3.6rem;
+  text-align: center;
+}
+.metra-alerts {
+  list-style: none;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.metra-alert {
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  background: #FBFBF8;
+  min-width: 0;
+}
+.metra-alert__title {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--navy);
+  overflow-wrap: anywhere;
+}
+.metra-alert__text {
+  margin: 0.25rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.viz--metra .viz__note a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap, 44px);
+  box-sizing: border-box;
+}
+
 .page-shell--section .city-block,
 .page-shell--section .sub,
 .page-shell--section .viz,
