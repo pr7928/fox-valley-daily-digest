@@ -2796,3 +2796,57 @@ a.edition:hover {
   .aqi__pollen { grid-template-columns: 1fr; }
   .aqi__block { padding: 0.75rem 0.8rem; }
 }
+
+/* What's Being Built? map (/building/): header link shows on wide screens and in the
+   mobile menu; hidden 721–1060px so the tablet header keeps its gap from the logo. */
+@media (min-width: 721px) and (max-width: 1060px) {
+  .nav__links li.nav__building { display: none; }
+}
+
+/* Homepage card for the map (FV:BUILDING, written by building.py under the photo card). */
+.bld-home { margin-top: 2.2rem; }
+.bld-home .bld-home__head { margin-bottom: 1rem; max-width: none; }
+.bld-home .section__title { font-size: clamp(1.55rem, 2.3vw, 2rem); margin-bottom: 0; }
+.bld-home__card {
+  display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: stretch;
+  background: var(--paper); border: 1px solid var(--card-border); border-radius: var(--radius); overflow: hidden;
+  box-shadow: 0 10px 26px rgba(11, 61, 92, 0.08); color: var(--ink); text-decoration: none;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.bld-home__card:hover { color: var(--ink); box-shadow: 0 14px 32px rgba(11, 61, 92, 0.14); transform: translateY(-2px); }
+.bld-home__card:focus-visible { outline: none; box-shadow: var(--focus); }
+.bld-home__art {
+  position: relative; display: block; min-height: 200px; overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(0deg, rgba(255,255,255,0.07) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(160deg, #0B3D5C 0%, #1A6B7A 100%);
+}
+.bld-home__river { position: absolute; left: 44%; top: -10%; width: 18px; height: 120%; border-radius: 40%; background: rgba(147, 205, 214, 0.55); transform: rotate(14deg); }
+.bld-home__pin {
+  position: absolute; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin: -15px 0 0 -15px;
+  border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); border: 2px solid #fff; color: #fff;
+  font: 700 0.78rem/1 var(--font-ui); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+.bld-home__pin::after { content: none; }
+.bld-home__pin--construction { background: #B4531A; }
+.bld-home__pin--zoning { background: #5B3F8C; }
+.bld-home__pin--restaurant { background: #0E7468; }
+.bld-home__body { display: flex; flex-direction: column; justify-content: center; gap: 0.45rem; padding: 1.25rem 1.4rem; }
+.bld-home__count { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.3; color: var(--navy); }
+.bld-home__parts { font: 600 0.84rem/1.4 var(--font-ui); color: var(--muted); }
+.bld-home__n--construction { color: #8F3F12; }
+.bld-home__n--zoning { color: #4A3274; }
+.bld-home__n--restaurant { color: #0A5A51; }
+.bld-home__pitch { font-size: 1rem; line-height: 1.5; }
+.bld-home__btn { align-self: flex-start; padding: 0.65rem 1.25rem; min-height: 44px; margin-top: 0.3rem; }
+@media (max-width: 640px) {
+  .bld-home__card { grid-template-columns: 1fr; }
+  .bld-home__art { min-height: 140px; }
+  .bld-home__body { padding: 0.9rem 1rem 1rem; }
+}
+@media (min-width: 1024px) {
+  body .page-shell:not(.page-shell--section) { grid-template-rows: auto auto auto auto auto 1fr; }
+  body .page-shell:not(.page-shell--section) > .main-col > .bld-home { grid-column: 1; grid-row: 6; min-width: 0; align-self: start; }
+  body .page-shell:not(.page-shell--section) > .sidebar { grid-row: 2 / 7; }
+}
