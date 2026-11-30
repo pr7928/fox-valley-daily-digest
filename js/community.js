@@ -41,6 +41,12 @@
   function renderItem(it) {
     var li = el("li", "story story--community");
     li.id = "community-" + (parseInt(it.id, 10) || 0);
+    var start = String(it.starts || "").slice(0, 10);
+    var end = String(it.ends || it.event_end || "").slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(start)) {
+      li.setAttribute("data-date", start);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(end) && end !== start) li.setAttribute("data-date-end", end);
+    }
     var body = el("div", "story__body");
     var chips = el("p", "cm-chips");
     var kind = KINDS[it.kind] ? it.kind : "";
@@ -108,6 +114,9 @@
     if (n && location.hash && /^#community-\d+$/.test(location.hash)) {
       var target = document.getElementById(location.hash.slice(1));
       if (target) target.scrollIntoView({ block: "center" });
+    }
+    if (window.fvDateSort && typeof window.fvDateSort.sort === "function") {
+      window.fvDateSort.sort();
     }
   }
 
