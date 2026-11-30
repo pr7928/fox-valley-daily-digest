@@ -2697,3 +2697,102 @@ a.edition:hover {
   min-height: 44px;
   box-sizing: border-box;
 }
+
+/* Air Quality & Pollen (Impacts page, directly under Weather) */
+.viz--aqi { min-width: 0; overflow: hidden; }
+.aqi { display: grid; gap: 0.75rem; min-width: 0; }
+.aqi__block {
+  min-width: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: #fff;
+}
+.aqi__kicker {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.aqi__now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.75rem;
+  margin: 0 0 0.4rem;
+}
+.aqi__num {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  line-height: 1;
+  color: var(--navy);
+}
+.aqi__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.7rem;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.82rem;
+  line-height: 1.2;
+}
+.aqi__badge--good { color: #0F5C2E; background: #E5F6EB; border-color: #B7DFC5; }
+.aqi__badge--moderate { color: #7A5C0E; background: #FFF4D6; border-color: #E8D08A; }
+.aqi__badge--usg { color: #8A3B00; background: #FBE8D2; border-color: #E7B78A; }
+.aqi__badge--unhealthy { color: #8A1F20; background: #FBEAEA; border-color: #E7B0B0; }
+.aqi__badge--very-unhealthy { color: #4A1B6B; background: #F3E8FB; border-color: #D0B3E8; }
+.aqi__badge--hazardous { color: #5B1020; background: #F8D6DE; border-color: #D89AA8; }
+.aqi__badge--alert { color: #8A1F20; background: #FBEAEA; border-color: #E7B0B0; }
+.aqi__guide, .aqi__meta { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.92rem; }
+.aqi__meta { font-size: 0.85rem; }
+.aqi__pollen {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.35rem 0.7rem;
+  min-width: 0;
+}
+.aqi__pollen li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--card-border);
+  font-size: 0.92rem;
+}
+.aqi__pollen-name { color: var(--ink); }
+.aqi__pollen-level { font-weight: 700; color: var(--navy); }
+.aqi__alerts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.aqi__alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.7rem;
+  min-height: 44px;
+  padding: 0.35rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+.aqi__alert:hover { color: var(--navy); }
+.viz--aqi .viz__note a,
+.aqi__meta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--navy);
+}
+@media (max-width: 639px) {
+  .aqi__pollen { grid-template-columns: 1fr; }
+  .aqi__block { padding: 0.75rem 0.8rem; }
+}

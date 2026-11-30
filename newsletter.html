@@ -19,7 +19,7 @@
     .top{background:#07283C;padding:.8rem 1.25rem}
     .top a{color:#FFFCF7;text-decoration:none;font:600 1rem Outfit,system-ui,sans-serif;display:inline-flex;align-items:center;gap:.6rem;min-height:44px}
     .top img{width:36px;height:36px;background:#FFFCF7;border-radius:8px;padding:2px}
-    .hero{width:min(72rem,calc(100% - 2.5rem));margin:2.2rem auto 0;padding:0}
+    .hero{width:100%;max-width:none;margin:2.2rem auto 0;padding:0 1.25rem;box-sizing:border-box}
     .hero h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(2rem,4.5vw,3rem);line-height:1.1;margin:.2rem 0 .6rem;color:#0B3D5C}
     .hero .k{font:600 .78rem Outfit,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7A5C0E}
     .hero ul{padding-left:1.1rem;margin:.6rem 0 0} .hero li{margin:.2rem 0}
@@ -65,7 +65,7 @@
     .wk-signup{scroll-margin-top:4.5rem}
     .wk-signup .wk-msg{min-height:1.2em;font-weight:600;color:#0B3D5C;margin:.5rem 0 0}
     .wk-signup .hp{position:absolute;left:-9999px}
-    @media (max-width:720px){.hero,.sample,.wk-signup{width:min(72rem,calc(100% - 1.75rem))}}
+    @media (max-width:720px){.sample,.wk-signup{width:min(72rem,calc(100% - 1.75rem))}}
     @media (max-width:640px){.wk-signup .wk-card{grid-template-columns:1fr;text-align:left}.wk-signup img{width:64px;height:64px}}
   </style>
   <div class="wk-card">
