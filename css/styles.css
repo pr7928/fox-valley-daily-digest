@@ -1238,3 +1238,67 @@ a.edition:hover {
   .city-tabs__inner { gap: 0.35rem; }
   .city-tabs__link { font-size: 0.8rem; padding: 0.32rem 0.7rem; }
 }
+
+/* Gas Prices: most affordable stations nearby (Impacts page, Daily Life block) */
+.gas-stations {
+  margin-top: 0.75rem;
+  background: #fff;
+  border: 1px solid var(--card-border);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem 0.75rem;
+}
+.gas-stations__title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.12rem;
+  line-height: 1.3;
+  color: var(--navy);
+}
+.gas-stations__title span {
+  display: block;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.gas-stations__scroll { overflow-x: auto; }
+.gas-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.gas-table th {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-align: left;
+  color: #fff;
+  background: var(--navy);
+  padding: 0.45rem 0.6rem;
+}
+.gas-table th:first-child { border-top-left-radius: 6px; }
+.gas-table th:last-child { border-top-right-radius: 6px; }
+.gas-table td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--card-border); vertical-align: middle; }
+.gas-table tbody tr:nth-child(even) { background: var(--cream); }
+.gas-table tbody tr:first-child .gs-price { color: #1D6B34; }
+.gs-rank { width: 2rem; font-family: var(--font-ui); font-weight: 700; color: var(--muted); }
+.gs-station a { font-weight: 600; color: var(--navy); text-decoration: none; }
+.gs-station a:hover { color: var(--river); text-decoration: underline; }
+.gs-addr { display: block; font-size: 0.85rem; color: var(--muted); }
+.gs-price { font-family: var(--font-ui); font-weight: 700; font-size: 1.08rem; color: var(--navy); white-space: nowrap; }
+.gs-other { display: block; font-weight: 600; font-size: 0.74rem; color: var(--muted); }
+.gs-dist, .gs-when { white-space: nowrap; font-size: 0.88rem; color: var(--ink); }
+.gas-stations__note, .gas-stations__empty { margin: 0.6rem 0 0; font-family: var(--font-ui); font-size: 0.8rem; color: var(--muted); }
+.gas-stations__empty { font-size: 0.95rem; }
+@media (max-width: 560px) {
+  .gas-table thead { display: none; }
+  .gas-table, .gas-table tbody, .gas-table tr { display: block; width: 100%; }
+  .gas-table tr { display: grid; grid-template-columns: 1.6rem 1fr auto; gap: 0 0.5rem; padding: 0.55rem 0.2rem; border-bottom: 1px solid var(--card-border); }
+  .gas-table td { display: block; padding: 0; border: 0; }
+  .gs-rank { grid-row: 1 / span 2; }
+  .gs-station { grid-column: 2; }
+  .gs-price { grid-column: 3; grid-row: 1; text-align: right; }
+  .gs-dist, .gs-when { grid-column: 2 / span 2; display: inline; font-size: 0.8rem; color: var(--muted); }
+  .gs-dist { grid-row: 2; }
+  .gs-when { grid-row: 3; }
+}
