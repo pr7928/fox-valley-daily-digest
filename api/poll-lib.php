@@ -75,6 +75,18 @@ function poll_init_schema(PDO $pdo): void {
         hits INT UNSIGNED NOT NULL DEFAULT 1,
         PRIMARY KEY (ip_hash, window_start)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS ask_questions (
+        id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        question VARCHAR(320) NOT NULL,
+        city VARCHAR(32) NOT NULL,
+        display_name VARCHAR(80) NULL,
+        email VARCHAR(254) NULL,
+        ip_hash CHAR(64) NOT NULL,
+        status VARCHAR(20) NOT NULL DEFAULT 'new',
+        created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        KEY idx_ask_status (status, created_at),
+        KEY idx_ask_ip (ip_hash, created_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 }
 
 function poll_now(): DateTimeImmutable {

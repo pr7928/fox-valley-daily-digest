@@ -354,4 +354,64 @@
   function escapeAttr(value) {
     return escapeHtml(value).replace(/'/g, "&#39;");
   }
+
+  /* Equalize all nine "Your morning, section by section" cards to the
+     tallest card (same width already comes from the grid columns).
+     grid-auto-rows: 1fr alone cannot equalize implicit rows when the
+     grid's height is auto, so measure and set a pixel row height.
+     Without JS, cards still stretch evenly within each row. */
+  function equalizeInsideCards() {
+    var grid = document.querySelector(".inside-grid");
+    if (!grid) return;
+    var cards = grid.querySelectorAll(":scope > .inside-card");
+    if (!cards.length) return;
+    grid.style.gridAutoRows = "auto";
+    var i;
+    for (i = 0; i < cards.length; i++) {
+      cards[i].style.minHeight = "";
+      cards[i].style.height = "";
+    }
+    void grid.offsetHeight;
+    var max = 0;
+    for (i = 0; i < cards.length; i++) {
+      max = Math.max(max, cards[i].offsetHeight);
+    }
+    if (max > 0) {
+      var value = Math.round(max) + "px";
+      if (grid.style.gridAutoRows !== value) {
+        grid.style.gridAutoRows = value;
+      }
+    }
+  }
+
+  var insideEqTimer = 0;
+  function scheduleEqualizeInsideCards() {
+    if (insideEqTimer) window.clearTimeout(insideEqTimer);
+    insideEqTimer = window.setTimeout(function () {
+      insideEqTimer = 0;
+      equalizeInsideCards();
+    }, 80);
+  }
+
+  if (document.querySelector(".inside-grid")) {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", equalizeInsideCards);
+    } else {
+      equalizeInsideCards();
+    }
+    window.addEventListener("load", equalizeInsideCards);
+    window.addEventListener("resize", scheduleEqualizeInsideCards);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(scheduleEqualizeInsideCards).catch(function () {});
+    }
+    if (typeof ResizeObserver === "function") {
+      var roGrid = document.querySelector(".inside-grid");
+      if (roGrid) {
+        var ro = new ResizeObserver(function () { scheduleEqualizeInsideCards(); });
+        ro.observe(roGrid);
+        var roCards = roGrid.querySelectorAll(":scope > .inside-card");
+        for (var c = 0; c < roCards.length; c++) ro.observe(roCards[c]);
+      }
+    }
+  }
 })();

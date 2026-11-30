@@ -43,11 +43,12 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="fonts/Fraunces-Display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/SourceSans3-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=16">
+  <link rel="stylesheet" href="css/styles.css?v=17">
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
   <script src="js/config.js" defer></script>
-  <script src="js/main.js?v=16" defer></script>
-  <script src="js/poll.js?v=16" defer></script>
+  <script src="js/main.js?v=17" defer></script>
+  <script src="js/poll.js?v=17" defer></script>
+  <script src="js/ask.js?v=17" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -69,6 +70,7 @@
         <ul class="nav__links" id="nav-links">
           <li><a href="#inside">Today</a></li>
           <li><a href="polls/">Poll</a></li>
+          <li><a href="ask/">Ask</a></li>
           <li><a href="#cities">Cities</a></li>
           <li><a href="newsletter/archive/">Archive</a></li>
           <li><a href="#comments">Comments</a></li>
@@ -88,7 +90,43 @@
 <!-- /FV:TODAY -->
         </div>
         <!-- FV:SIDEBAR -->
-<aside class="sidebar" aria-label="Poll, advertisements, and classifieds"><div class="sidebar-stack"><aside class="side-card side-card--poll" aria-labelledby="poll-title"><div class="poll-card__head"><p class="poll-card__kicker">This week’s poll</p><h2 id="poll-title">Best coffee shop in Geneva?</h2><p class="poll-card__meta">First poll opens Monday, Dec. 7</p></div><div class="poll-card__body"><p class="poll-card__prompt">Our first weekly poll opens Monday morning. One tap to vote, and official results the following Monday.</p><p class="poll-choice poll-choice--quiet">Best coffee shop in Geneva?</p><p>Voting opens Monday, Dec. 7 at 5:00 AM CT and closes Sunday night. Percentages stay hidden until then.</p><p class="poll-card__links"><a href="polls/">All polls</a></p></div></aside><div class="side-card side-card--ad" aria-label="Advertisement"><a class="ad-slot ad--rect" href="mailto:feedback@foxvalleydailydigest.com?subject=Advertisement%20inquiry" rel="noopener noreferrer" target="_blank" ><span class="ad-slot__label">Advertisement</span><span class="ad-slot__cta">Your ad here</span><p class="ad-slot__size">300 × 250 · Medium rectangle</p></a></div><section class="side-card classifieds" aria-labelledby="classifieds-title"><div class="classifieds__head"><h2 id="classifieds-title">Classifieds</h2><a href="mailto:feedback@foxvalleydailydigest.com?subject=Classified%20inquiry">Place a classified</a></div><div class="classifieds__empty"><p>Place a classified, coming soon.</p><p>Email <a href="mailto:feedback@foxvalleydailydigest.com">feedback@foxvalleydailydigest.com</a> to get on the list. Listings will appear here once they are reviewed.</p></div></section><div class="side-card side-card--ad" aria-label="Advertisement"><a class="ad-slot ad--half" href="mailto:feedback@foxvalleydailydigest.com?subject=Advertisement%20inquiry" rel="noopener noreferrer" target="_blank" ><span class="ad-slot__label">Advertisement</span><span class="ad-slot__cta">Your ad here</span><p class="ad-slot__size">300 × 600 · Half page</p></a></div></div></aside>
+<aside class="sidebar" aria-label="Poll, Ask the Digest, advertisements, and classifieds"><div class="sidebar-stack"><aside class="side-card side-card--poll" aria-labelledby="poll-title"><div class="poll-card__head"><p class="poll-card__kicker">This week’s poll</p><h2 id="poll-title">Best coffee shop in Geneva?</h2><p class="poll-card__meta">First poll opens Monday, Dec. 7</p></div><div class="poll-card__body"><p class="poll-card__prompt">Our first weekly poll opens Monday morning. One tap to vote, and official results the following Monday.</p><p class="poll-choice poll-choice--quiet">Best coffee shop in Geneva?</p><p>Voting opens Monday, Dec. 7 at 5:00 AM CT and closes Sunday night. Percentages stay hidden until then.</p><p class="poll-card__links"><a href="polls/">All polls</a></p></div></aside><aside class="side-card side-card--ask" aria-labelledby="ask-title">
+<div class="ask-card__head">
+<p class="ask-card__kicker">Ask the Digest</p>
+<h2 id="ask-title">Have a hyper-local question?</h2>
+</div>
+<div class="ask-card__body">
+<p class="ask-card__pitch">Wondering what they’re building on Randall near Fabyan, or why the sirens are testing today? Send it in. We check the public record and publish the answer.</p>
+<form class="ask-form" method="post" action="/api/ask.php">
+<p class="ask-error" hidden role="alert"></p>
+<label for="ask-question">Your question</label>
+<textarea id="ask-question" name="question" required maxlength="300" rows="4" placeholder="What are they building on Randall near Fabyan?"></textarea>
+<p class="ask-count"><span data-ask-count>0</span>/300</p>
+<label for="ask-city">City</label>
+<select id="ask-city" name="city" required>
+<option value="">Choose a city</option>
+<option value="batavia">Batavia</option>
+<option value="geneva">Geneva</option>
+<option value="st-charles">St. Charles</option>
+</select>
+<label for="ask-name">Name or initials <span class="ask-optional">(optional, for credit)</span></label>
+<input id="ask-name" name="name" type="text" maxlength="80" autocomplete="nickname">
+<label for="ask-email">Email <span class="ask-optional">(optional, so we can tell you when it’s answered)</span></label>
+<input id="ask-email" name="email" type="email" maxlength="254" autocomplete="email">
+<p class="ask-privacy">Email is optional and covered by our privacy note: we never sell, rent, or share your information.</p>
+<div class="ask-hp" aria-hidden="true">
+<label for="ask-website">Leave this field blank</label>
+<input type="text" id="ask-website" name="website" tabindex="-1" autocomplete="off">
+</div>
+<button class="btn btn--gold" type="submit">Send your question</button>
+</form>
+<div class="ask-thanks" hidden>
+<p class="ask-thanks__label">Question received</p>
+<p data-ask-message>Thanks. We review questions and publish answers on the Ask the Digest page — nothing is posted automatically.</p>
+</div>
+<p class="ask-card__links"><a href="ask/">See answered questions</a></p>
+</div>
+</aside><div class="side-card side-card--ad" aria-label="Advertisement"><a class="ad-slot ad--rect" href="mailto:feedback@foxvalleydailydigest.com?subject=Advertisement%20inquiry" rel="noopener noreferrer" target="_blank" ><span class="ad-slot__label">Advertisement</span><span class="ad-slot__cta">Your ad here</span><p class="ad-slot__size">300 × 250 · Medium rectangle</p></a></div><section class="side-card classifieds" aria-labelledby="classifieds-title"><div class="classifieds__head"><h2 id="classifieds-title">Classifieds</h2><a href="mailto:feedback@foxvalleydailydigest.com?subject=Classified%20inquiry">Place a classified</a></div><div class="classifieds__empty"><p>Place a classified, coming soon.</p><p>Email <a href="mailto:feedback@foxvalleydailydigest.com">feedback@foxvalleydailydigest.com</a> to get on the list. Listings will appear here once they are reviewed.</p></div></section><div class="side-card side-card--ad" aria-label="Advertisement"><a class="ad-slot ad--half" href="mailto:feedback@foxvalleydailydigest.com?subject=Advertisement%20inquiry" rel="noopener noreferrer" target="_blank" ><span class="ad-slot__label">Advertisement</span><span class="ad-slot__cta">Your ad here</span><p class="ad-slot__size">300 × 600 · Half page</p></a></div></div></aside>
 <!-- /FV:SIDEBAR -->
       </div>
     </section>
@@ -125,7 +163,7 @@
         <div class="section__head reveal">
           <p class="section__kicker">Past Issues</p>
           <h2 class="section__title" id="archive-title">The newsletter archive</h2>
-          <p class="section__lead">Every weekend newsletter we send is kept on the site, newest first. The first issue goes out Friday, Dec. 4 at noon.</p>
+          <p class="section__lead">Stay informed and in the loop—sign up for the FoxValleyDailyDigest weekly newsletter where you will get the latest news delivered right to your inbox! Note: Every newsletter we send is kept on the site, newest first.</p>
           <p style="margin-top:1.2rem"><a class="btn btn--gold btn--lg" href="newsletter/archive/">Browse the newsletter archive</a></p>
         </div>
       </div>
@@ -143,7 +181,7 @@
         <div class="comment-aside reveal">
           <p class="section__kicker">Write to us</p>
           <h2 class="section__title" id="comments-title">Send a comment</h2>
-          <p class="section__lead">Have a tip, a correction, or a note about the digest? Use the form and it will be emailed to Paul, the editor.</p>
+          <p class="section__lead">A tip, a correction, or a note? It goes to Paul, the editor.</p>
         </div>
         <div class="comment-card reveal reveal-delay-1">
           <form class="comment-form" id="comment-form" action="#" method="post" novalidate>
@@ -165,10 +203,10 @@
             </div>
             <div class="field">
               <label for="message">Comment <span class="req" aria-hidden="true">*</span></label>
-              <textarea id="message" name="message" required maxlength="4000" rows="6" placeholder="What’s on your mind?"></textarea>
+              <textarea id="message" name="message" required maxlength="4000" rows="3" placeholder="What’s on your mind?"></textarea>
               <p class="field-error" hidden></p>
             </div>
-            <button class="btn btn--gold btn--lg" type="submit">Send comment</button>
+            <button class="btn btn--gold" type="submit">Send comment</button>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -181,7 +219,7 @@
      weekend-newsletter-signup. Styles scoped under .wk-signup. -->
 <section class="wk-signup" id="newsletter" aria-labelledby="wk-signup-title">
   <style>
-    .wk-signup{max-width:72rem;margin:0 auto;padding:2.5rem 1.25rem}
+    .wk-signup{width:100%;max-width:none;margin:0;padding:2.5rem 0}
     .wk-signup .wk-form{min-height:48px;max-width:34rem}
     .wk-signup .wk-card{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center;background:#0B3D5C;color:#FFFCF7;border-radius:14px;padding:1.6rem 1.8rem;border-bottom:5px solid #C9A227;box-shadow:0 10px 30px rgba(7,40,60,.18)}
     .wk-signup img{width:84px;height:84px;background:#FFFCF7;border-radius:14px;padding:6px}
@@ -202,6 +240,7 @@
     .wk-signup .hp{position:absolute;left:-9999px}
     @media (max-width:640px){.wk-signup .wk-card{grid-template-columns:1fr;text-align:left}.wk-signup img{width:64px;height:64px}}
   </style>
+  <div class="wrap">
   <div class="wk-card">
     <img src="images/brand/river-fox-icon.png" alt="" width="84" height="84">
     <div>
@@ -212,6 +251,7 @@
       <p class="wk-privacy"><strong>Your privacy matters.</strong> We only use your email to send the Fox Valley Daily Digest newsletter. We never sell, rent, or share any personal information you give us. You can unsubscribe anytime with one click at the bottom of any email.</p>
       <p class="wk-fine">Free. Unsubscribe anytime with one click. <a href="newsletter.html" style="color:#E0C45A">See a sample issue</a> · <a href="newsletter/archive/" style="color:#E0C45A">Past Issues</a></p>
     </div>
+  </div>
   </div>
   <script src="https://cdn-reach.hostinger.com/js/embed.js" defer></script>
 </section>
@@ -227,6 +267,7 @@
             <a href="#newsletter">Subscribe to the weekend newsletter</a>
             · <a href="newsletter/archive/">Newsletter archive</a>
             · <a href="polls/">This week’s poll</a>
+            · <a href="ask/">Ask the Digest</a>
             · <a href="#comments">Send a comment</a>
           </p>
         </div>

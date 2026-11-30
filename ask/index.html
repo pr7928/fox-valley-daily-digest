@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask the Digest · Fox Valley Daily Digest</title>
+  <meta name="description" content="Ask a hyper-local question about Batavia, Geneva, or St. Charles. We check the public record and publish the answer.">
+  <link rel="canonical" href="https://foxvalleydailydigest.com/ask/">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="../css/styles.css?v=17">
+  <script src="../js/ask.js?v=17" defer></script>
+  <script src="../js/poll.js?v=17" defer></script>
+  <script src="../js/main.js?v=17" defer></script>
+</head>
+<body class="ask-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="wrap site-header__inner">
+      <a class="logo" href="../" aria-label="Fox Valley Daily Digest — home">
+        <img class="logo__mark" src="../images/brand/river-fox-icon.svg" width="40" height="40" alt="">
+        <span class="logo__text">
+          <span class="logo__name">Fox Valley Daily Digest</span>
+          <span class="logo__tagline">Three towns. One river. Every morning.</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" id="nav-toggle">
+          <span></span><span></span><span></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+        <ul class="nav__links" id="nav-links">
+          <li><a href="../#inside">Today</a></li>
+          <li><a href="../polls/">Poll</a></li>
+          <li><a href="./">Ask</a></li>
+          <li><a href="../#cities">Cities</a></li>
+          <li><a href="../newsletter/archive/">Archive</a></li>
+        </ul>
+        <a class="btn btn--gold btn--sm btn--nav" href="../newsletter.html">Subscribe</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section section--cream section--first">
+      <div class="wrap page-shell">
+        <div class="main-col">
+          <p class="section__kicker">Community questions</p>
+          <h1 class="today-title" style="margin-bottom:0.7rem">Ask the Digest</h1>
+          <p style="margin:0 0 1.5rem;color:var(--muted);max-width:38rem">Hyper-local questions from Batavia, Geneva, and St. Charles readers. We look up the public record and post a short, sourced answer. Nothing is published until it has been checked.</p>
+          <p class="ask-empty">No questions have been answered yet. Use the Ask the Digest panel to send one — we read every question and publish answers here after we’ve checked the public record. Nothing is posted automatically.</p>
+        </div>
+        <aside class="sidebar" aria-label="Poll, Ask the Digest, advertisements, and classifieds"><div class="sidebar-stack"><aside class="side-card side-card--poll" aria-labelledby="poll-title"><div class="poll-card__head"><p class="poll-card__kicker">This week’s poll</p><h2 id="poll-title">Best coffee shop in Geneva?</h2><p class="poll-card__meta">First poll opens Monday, Dec. 7</p></div><div class="poll-card__body"><p class="poll-card__prompt">Our first weekly poll opens Monday morning. One tap to vote, and official results the following Monday.</p><p class="poll-choice poll-choice--quiet">Best coffee shop in Geneva?</p><p>Voting opens Monday, Dec. 7 at 5:00 AM CT and closes Sunday night. Percentages stay hidden until then.</p><p class="poll-card__links"><a href="../polls/">All polls</a></p></div></aside><aside class="side-card side-card--ask" aria-labelledby="ask-title">
+<div class="ask-card__head">
+<p class="ask-card__kicker">Ask the Digest</p>
+<h2 id="ask-title">Have a hyper-local question?</h2>
+</div>
+<div class="ask-card__body">
+<p class="ask-card__pitch">Wondering what they’re building on Randall near Fabyan, or why the sirens are testing today? Send it in. We check the public record and publish the answer.</p>
+<form class="ask-form" method="post" action="/api/ask.php">
+<p class="ask-error" hidden role="alert"></p>
+<label for="ask-question">Your question</label>
+<textarea id="ask-question" name="question" required maxlength="300" rows="4" placeholder="What are they building on Randall near Fabyan?"></textarea>
+<p class="ask-count"><span data-ask-count>0</span>/300</p>
+<label for="ask-city">City</label>
+<select id="ask-city" name="city" required>
+<option value="">Choose a city</option>
+<option value="batavia">Batavia</option>
+<option value="geneva">Geneva</option>
+<option value="st-charles">St. Charles</option>
+</select>
+<label for="ask-name">Name or initials <span class="ask-optional">(optional, for credit)</span></label>
+<input id="ask-name" name="name" type="text" maxlength="80" autocomplete="nickname">
+<label for="ask-email">Email <span class="ask-optional">(optional, so we can tell you when it’s answered)</span></label>
+<input id="ask-email" name="email" type="email" maxlength="254" autocomplete="email">
+<p class="ask-privacy">Email is optional and covered by our privacy note: we never sell, rent, or share your information.</p>
+<div class="ask-hp" aria-hidden="true">
+<label for="ask-website">Leave this field blank</label>
+<input type="text" id="ask-website" name="website" tabindex="-1" autocomplete="off">
+</div>
+<button class="btn btn--gold" type="submit">Send your question</button>
+</form>
+<div class="ask-thanks" hidden>
+<p class="ask-thanks__label">Question received</p>
+<p data-ask-message>Thanks. We review questions and publish answers on the Ask the Digest page — nothing is posted automatically.</p>
+</div>
+<p class="ask-card__links"><a href="../ask/">See answered questions</a></p>
+</div>
+</aside><div class="side-card side-card--ad" aria-label="Advertisement"><a class="ad-slot ad--rect" href="mailto:feedback@foxvalleydailydigest.com?subject=Advertisement%20inquiry" rel="noopener noreferrer" target="_blank" ><span class="ad-slot__label">Advertisement</span><span class="ad-slot__cta">Your ad here</span><p class="ad-slot__size">300 × 250 · Medium rectangle</p></a></div><section class="side-card classifieds" aria-labelledby="classifieds-title"><div class="classifieds__head"><h2 id="classifieds-title">Classifieds</h2><a href="mailto:feedback@foxvalleydailydigest.com?subject=Classified%20inquiry">Place a classified</a></div><div class="classifieds__empty"><p>Place a classified, coming soon.</p><p>Email <a href="mailto:feedback@foxvalleydailydigest.com">feedback@foxvalleydailydigest.com</a> to get on the list. Listings will appear here once they are reviewed.</p></div></section><div class="side-card side-card--ad" aria-label="Advertisement"><a class="ad-slot ad--half" href="mailto:feedback@foxvalleydailydigest.com?subject=Advertisement%20inquiry" rel="noopener noreferrer" target="_blank" ><span class="ad-slot__label">Advertisement</span><span class="ad-slot__cta">Your ad here</span><p class="ad-slot__size">300 × 600 · Half page</p></a></div></div></aside>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        <a href="../">Home</a>
+        · <a href="../polls/">This week’s poll</a>
+        · <a href="./">Ask the Digest</a>
+        · <a href="../newsletter.html">Weekend newsletter</a>
+      </p>
+      <div class="footer__legal">
+        <p>© 2026 Fox Valley Daily Digest · America/Chicago</p>
+        <p>Not an official publication of any city government. Every answer links to its original source.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

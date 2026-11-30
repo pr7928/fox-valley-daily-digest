@@ -63,4 +63,37 @@ if ($action === 'purge_test') {
     poll_json(['ok' => true, 'removed' => $removed]);
 }
 
+if ($action === 'ask_export') {
+    $status = preg_replace('/[^A-Za-z0-9_-]/', '', (string)($body['status'] ?? 'new')) ?: 'new';
+    if ($status === 'all') {
+        $stmt = $pdo->query('SELECT id, question, city, display_name, email, status, created_at FROM ask_questions ORDER BY created_at ASC');
+        $rows = $stmt->fetchAll();
+    } else {
+        $stmt = $pdo->prepare('SELECT id, question, city, display_name, email, status, created_at FROM ask_questions WHERE status = ? ORDER BY created_at ASC');
+        $stmt->execute([$status]);
+        $rows = $stmt->fetchAll();
+    }
+    $out = [];
+    foreach ($rows as $row) {
+        $email = (string)($row['email'] ?? '');
+        $out[] = [
+            'id' => (int)$row['id'],
+            'question' => (string)$row['question'],
+            'city' => (string)$row['city'],
+            'name' => (string)($row['display_name'] ?? ''),
+            'has_email' => $email !== '',
+            'email' => $email,
+            'status' => (string)$row['status'],
+            'created_at' => (string)$row['created_at'],
+        ];
+    }
+    poll_json(['ok' => true, 'count' => count($out), 'questions' => $out]);
+}
+
+if ($action === 'ask_purge_test') {
+    $stmt = $pdo->prepare("DELETE FROM ask_questions WHERE question LIKE ? OR question LIKE ?");
+    $stmt->execute(['TEST:%', '[test]%']);
+    poll_json(['ok' => true, 'removed' => $stmt->rowCount()]);
+}
+
 poll_json(['ok' => false, 'error' => 'Unknown action'], 400);
