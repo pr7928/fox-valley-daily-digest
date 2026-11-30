@@ -167,7 +167,7 @@
     }
   }
 
-  fetch("manifest.json", { cache: "no-store" })
+  fetch("/manifest.json", { cache: "no-store" })
     .then((res) => {
       if (!res.ok) throw new Error("manifest missing");
       return res.json();

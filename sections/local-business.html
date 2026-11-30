@@ -40,8 +40,9 @@
   <link rel="preload" as="image" href="../images/city/geneva-dodson-place-1600.webp" imagesrcset="../images/city/geneva-dodson-place-1600.webp 1600w, ../images/city/geneva-dodson-place-960.webp 960w, ../images/city/geneva-dodson-place-480.webp 480w" imagesizes="100vw" fetchpriority="high">
   <link rel="preload" href="../fonts/Fraunces-Display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/SourceSans3-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/styles.css?v=12">
-  <script src="../js/section.js?v=12" defer></script>
+  <link rel="stylesheet" href="../css/styles.css?v=14">
+  <script src="../js/section.js?v=14" defer></script>
+  <script src="../js/poll.js?v=14" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://foxvalleydailydigest.com/#organization","name":"Fox Valley Daily Digest","url":"https://foxvalleydailydigest.com/","logo":{"@type":"ImageObject","url":"https://foxvalleydailydigest.com/images/icon-512.png","width":512,"height":512},"email":"feedback@foxvalleydailydigest.com","areaServed":[{"@type":"City","name":"Batavia, Illinois"},{"@type":"City","name":"Geneva, Illinois"},{"@type":"City","name":"St. Charles, Illinois"}],"description":"An independent daily briefing for Batavia, Geneva, and St. Charles, Illinois."},{"@type":"WebSite","@id":"https://foxvalleydailydigest.com/#website","url":"https://foxvalleydailydigest.com/","name":"Fox Valley Daily Digest","publisher":{"@id":"https://foxvalleydailydigest.com/#organization"},"inLanguage":"en-US"},{"@type":"CollectionPage","@id":"https://foxvalleydailydigest.com/sections/local-business.html","url":"https://foxvalleydailydigest.com/sections/local-business.html","name":"Local Business Happenings — Monday, November 30, 2026","description":"Three towns. One river. Every morning. Monday, November 30, 2026 — top story: New weekly indoor market opens in St. Charles on Dec. 5. 3 local business…","isPartOf":{"@id":"https://foxvalleydailydigest.com/#website"},"publisher":{"@id":"https://foxvalleydailydigest.com/#organization"},"dateModified":"2026-11-30","primaryImageOfPage":"https://foxvalleydailydigest.com/images/og/sections/local-business.jpg","inLanguage":"en-US"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://foxvalleydailydigest.com/"},{"@type":"ListItem","position":2,"name":"Sections","item":"https://foxvalleydailydigest.com/#inside"},{"@type":"ListItem","position":3,"name":"Local Business Happenings","item":"https://foxvalleydailydigest.com/sections/local-business.html"}]},{"@type":"ItemList","name":"Local Business Happenings — Monday, November 30, 2026","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"name":"Water Street Studios to launch monthly makers market Dec. 5 in Batavia","url":"https://www.shawlocal.com/tags/batavia/"},{"@type":"ListItem","position":2,"name":"Tri-Cities live music, Nov. 30–Dec. 3","url":"https://www.tricitiescentral.com/p/tri-cities-live-music-events-november-30-december-3"},{"@type":"ListItem","position":3,"name":"New weekly indoor market opens in St. Charles on Dec. 5","url":"https://www.tricitiescentral.com/p/new-weekly-indoor-market-opens-in-st-charles-on-dec-5"}]}]}</script>
 </head>
 <body class="section-page" style="--accent:#B85C38">
@@ -63,6 +64,7 @@
         </button>
         <ul class="nav__links" id="nav-links">
           <li><a href="../#inside">Sections</a></li>
+          <li><a href="../polls/">Poll</a></li>
           <li><a href="../#cities">Cities</a></li>
           <li><a href="../newsletter/archive/">Archive</a></li>
           <li><a href="../#comments">Comments</a></li>
@@ -90,7 +92,8 @@
       <p class="sp-hero__credit">Dodson Place shops on Third Street, Geneva · Photo: <a href="https://commons.wikimedia.org/wiki/File:Geneva-DodsonPlace2_-_Wikivoyage_banner.jpg" rel="noopener noreferrer" target="_blank">Woodyhome / Wikimedia Commons, CC BY 3.0</a></p>
     </section>
     <nav class="city-tabs" aria-label="Jump to a city"><div class="wrap city-tabs__inner"><a class="city-tabs__link" style="--city:#0B6E6B" href="#batavia">Batavia</a><a class="city-tabs__link" style="--city:#8B3044" href="#geneva">Geneva</a><a class="city-tabs__link" style="--city:#1B4F91" href="#st-charles">St. Charles</a></div></nav>
-    <div class="wrap sp-body">
+    <div class="wrap page-shell page-shell--section">
+      <div class="main-col sp-body">
 <section class="city-block" id="batavia" style="--city:#0B6E6B" aria-labelledby="batavia-title">
 <header class="city-block__head city-block__head--photo">
 <img src="../images/city/batavia-path-fall-960.webp" srcset="../images/city/batavia-path-fall-1600.webp 1600w, ../images/city/batavia-path-fall-960.webp 960w, ../images/city/batavia-path-fall-480.webp 480w" sizes="(max-width: 900px) 100vw, 1152px" width="960" height="640" alt="A riverside path in Batavia in October" class="city-block__bg" loading="lazy" decoding="async">
@@ -147,6 +150,8 @@
 <p class="quiet-subs"><strong>Nothing new today in:</strong> Sales, Local Comedy, Local Theater.</p>
 <p class="to-top"><a href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
 </section>
+      </div>
+      <aside class="sidebar" aria-label="Poll, advertisements, and classifieds"><div class="sidebar-stack"><aside class="side-card side-card--poll" aria-labelledby="poll-title"><div class="poll-card__head"><p class="poll-card__kicker">This week’s poll</p><h2 id="poll-title">Best coffee shop in Geneva?</h2><p class="poll-card__meta">First poll opens Monday, Dec. 7</p></div><div class="poll-card__body"><p class="poll-card__prompt">Our first weekly poll opens Monday morning. One tap to vote, and official results the following Monday.</p><p class="poll-choice poll-choice--quiet">Best coffee shop in Geneva?</p><p>Voting opens Monday, Dec. 7 at 5:00 AM CT and closes Sunday night. Percentages stay hidden until then.</p><p class="poll-card__links"><a href="../polls/">All polls</a></p></div></aside><div class="side-card side-card--ad" aria-label="Advertisement"><a class="ad-slot ad--rect" href="mailto:feedback@foxvalleydailydigest.com?subject=Advertisement%20inquiry" rel="noopener noreferrer" target="_blank" ><span class="ad-slot__label">Advertisement</span><span class="ad-slot__cta">Your ad here</span><p class="ad-slot__size">300 × 250 · Medium rectangle</p></a></div><section class="side-card classifieds" aria-labelledby="classifieds-title"><div class="classifieds__head"><h2 id="classifieds-title">Classifieds</h2><a href="mailto:feedback@foxvalleydailydigest.com?subject=Classified%20inquiry">Place a classified</a></div><div class="classifieds__empty"><p>Place a classified, coming soon.</p><p>Email <a href="mailto:feedback@foxvalleydailydigest.com">feedback@foxvalleydailydigest.com</a> to get on the list. Listings will appear here once they are reviewed.</p></div></section><div class="side-card side-card--ad" aria-label="Advertisement"><a class="ad-slot ad--half" href="mailto:feedback@foxvalleydailydigest.com?subject=Advertisement%20inquiry" rel="noopener noreferrer" target="_blank" ><span class="ad-slot__label">Advertisement</span><span class="ad-slot__cta">Your ad here</span><p class="ad-slot__size">300 × 600 · Half page</p></a></div></div></aside>
     </div>
 
     <nav class="wrap sp-pager" aria-label="More sections">
@@ -172,6 +177,7 @@
             <a href="../">Home</a>
             · <a href="../newsletter.html">Weekend newsletter</a>
             · <a href="../newsletter/archive/">Newsletter archive</a>
+            · <a href="../polls/">This week’s poll</a>
             · <a href="../#comments">Send a comment</a>
           </p>
           <p class="footer__note">Story photos are the original publishers’ images, shown with credit and a link to the full story. Photos marked “File photo” are licensed Wikimedia Commons images of the town, not of the event.</p>

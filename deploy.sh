@@ -32,7 +32,7 @@ fi
 paths=()
 # PDFs are no longer published (Paul, Nov 30 2026); latest.pdf / archive/ are not uploaded.
 for p in manifest.json sections index.html newsletter.html newsletter sitemap.xml robots.txt \
-         site.webmanifest favicon.ico data css js \
+         site.webmanifest favicon.ico data css js api polls \
          images/city images/maps images/brand \
          images/edition-cover.jpg images/edition-cover.webp \
          images/favicon.svg images/favicon-32.png images/favicon-48.png \

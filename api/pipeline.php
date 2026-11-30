@@ -1,0 +1,66 @@
+<?php
+/**
+ * Token-protected hook for the 4:15 AM CT pipeline (counts, test cleanup).
+ * The token lives in the config file outside public_html.
+ */
+declare(strict_types=1);
+require __DIR__ . '/poll-lib.php';
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    poll_json(['ok' => false, 'error' => 'POST required'], 405);
+}
+
+$cfg = poll_config();
+$token = (string)($cfg['pipeline_token'] ?? '');
+$given = (string)($_SERVER['HTTP_X_PIPELINE_TOKEN'] ?? '');
+if ($token === '' || !hash_equals($token, $given)) {
+    poll_json(['ok' => false, 'error' => 'Unauthorized'], 403);
+}
+
+$raw = file_get_contents('php://input') ?: '';
+$body = json_decode($raw, true);
+if (!is_array($body)) {
+    $body = $_POST;
+}
+$action = (string)($body['action'] ?? '');
+$pollId = preg_replace('/[^A-Za-z0-9_-]/', '', (string)($body['poll'] ?? '')) ?? '';
+
+try {
+    $pdo = poll_db();
+} catch (Throwable $e) {
+    poll_json(['ok' => false, 'error' => 'Database unavailable'], 500);
+}
+
+if ($action === 'counts') {
+    $poll = poll_by_id($pollId);
+    if (!$poll) {
+        poll_json(['ok' => false, 'error' => 'Unknown poll'], 404);
+    }
+    $counts = poll_counts($pdo, $pollId, $poll);
+    poll_json(['ok' => true, 'poll' => $pollId, 'total' => $counts['total'], 'options' => $counts['options']]);
+}
+
+if ($action === 'init') {
+    poll_json(['ok' => true, 'message' => 'schema ready']);
+}
+
+if ($action === 'test_vote') {
+    // Temporary test poll: never shown on the public pages.
+    $pollId = 'internal-test';
+    $choice = preg_replace('/[^A-Za-z0-9_-]/', '', (string)($body['choice'] ?? 'yes')) ?: 'yes';
+    $ipHash = poll_hmac('test-' . bin2hex(random_bytes(8)), $pollId);
+    $stmt = $pdo->prepare('INSERT INTO votes (poll_id, choice_id, ip_hash, cookie_hash) VALUES (?, ?, ?, ?)');
+    $stmt->execute([$pollId, $choice, $ipHash, poll_hmac('test-cookie', $pollId)]);
+    $fake = ['id' => $pollId, 'options' => [['id' => 'yes', 'label' => 'Yes'], ['id' => 'no', 'label' => 'No']]];
+    $counts = poll_counts($pdo, $pollId, $fake);
+    poll_json(['ok' => true, 'poll' => $pollId, 'total' => $counts['total'], 'options' => $counts['options']]);
+}
+
+if ($action === 'purge_test') {
+    $stmt = $pdo->prepare('DELETE FROM votes WHERE poll_id = ?');
+    $stmt->execute(['internal-test']);
+    $removed = $stmt->rowCount();
+    poll_json(['ok' => true, 'removed' => $removed]);
+}
+
+poll_json(['ok' => false, 'error' => 'Unknown action'], 400);

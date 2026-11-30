@@ -1,0 +1,362 @@
+<?php
+/**
+ * Shared helpers for the Fox Valley Daily Digest poll API.
+ * Credentials are loaded from a config file outside public_html.
+ */
+declare(strict_types=1);
+
+const POLL_TZ = 'America/Chicago';
+const QUEUE_REL = '/data/polls-queue.yaml';
+
+function poll_config_paths(): array {
+    $doc = rtrim((string)($_SERVER['DOCUMENT_ROOT'] ?? ''), '/');
+    $paths = [];
+    if ($doc !== '') {
+        $paths[] = dirname($doc) . '/polls-config.php';
+        $paths[] = dirname($doc) . '/private/polls-config.php';
+    }
+    // Local fallback used only on the build box, never deployed.
+    $paths[] = '/home/box/.polls-secrets/polls-config.php';
+    return $paths;
+}
+
+function poll_config(): array {
+    static $cfg = null;
+    if ($cfg !== null) {
+        return $cfg;
+    }
+    foreach (poll_config_paths() as $path) {
+        if (is_readable($path)) {
+            $loaded = require $path;
+            if (is_array($loaded)) {
+                $cfg = $loaded;
+                return $cfg;
+            }
+        }
+    }
+    return [];
+}
+
+function poll_db(): PDO {
+    static $pdo = null;
+    if ($pdo instanceof PDO) {
+        return $pdo;
+    }
+    $cfg = poll_config();
+    if (empty($cfg['db_name']) || empty($cfg['db_user']) || !isset($cfg['db_pass'])) {
+        throw new RuntimeException('poll config missing');
+    }
+    $host = $cfg['db_host'] ?? 'localhost';
+    $dsn = "mysql:host={$host};dbname={$cfg['db_name']};charset=utf8mb4";
+    $pdo = new PDO($dsn, $cfg['db_user'], $cfg['db_pass'], [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES => false,
+    ]);
+    poll_init_schema($pdo);
+    return $pdo;
+}
+
+function poll_init_schema(PDO $pdo): void {
+    $pdo->exec("CREATE TABLE IF NOT EXISTS votes (
+        id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        poll_id VARCHAR(80) NOT NULL,
+        choice_id VARCHAR(80) NOT NULL,
+        ip_hash CHAR(64) NOT NULL,
+        cookie_hash CHAR(64) NULL,
+        created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        UNIQUE KEY uniq_poll_ip (poll_id, ip_hash),
+        KEY idx_poll_choice (poll_id, choice_id),
+        KEY idx_poll_cookie (poll_id, cookie_hash)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS vote_hits (
+        ip_hash CHAR(64) NOT NULL,
+        window_start INT UNSIGNED NOT NULL,
+        hits INT UNSIGNED NOT NULL DEFAULT 1,
+        PRIMARY KEY (ip_hash, window_start)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+}
+
+function poll_now(): DateTimeImmutable {
+    return new DateTimeImmutable('now', new DateTimeZone(POLL_TZ));
+}
+
+function poll_parse_time(string $value): DateTimeImmutable {
+    $tz = new DateTimeZone(POLL_TZ);
+    $raw = trim($value);
+    if ($raw === '') {
+        throw new RuntimeException('empty timestamp');
+    }
+    if (str_ends_with($raw, 'Z')) {
+        return (new DateTimeImmutable(substr($raw, 0, -1), new DateTimeZone('UTC')))->setTimezone($tz);
+    }
+    try {
+        $dt = new DateTimeImmutable($raw, $tz);
+    } catch (Exception $e) {
+        $dt = new DateTimeImmutable($raw);
+        $dt = $dt->setTimezone($tz);
+    }
+    return $dt;
+}
+
+function poll_ip_is_public(string $ip): bool {
+    return (bool)filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE);
+}
+
+function poll_client_ip(): string {
+    // Use REMOTE_ADDR when it is a public address. Do not trust the first
+    // X-Forwarded-For hop — clients can spoof that header to stuff votes.
+    $remote = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+    if (poll_ip_is_public($remote)) {
+        return $remote;
+    }
+    $forwarded = (string)($_SERVER['HTTP_X_FORWARDED_FOR'] ?? '');
+    if ($forwarded !== '') {
+        $parts = array_reverse(array_map('trim', explode(',', $forwarded)));
+        foreach ($parts as $part) {
+            if (poll_ip_is_public($part)) {
+                return $part;
+            }
+        }
+        foreach ($parts as $part) {
+            if (filter_var($part, FILTER_VALIDATE_IP)) {
+                return $part;
+            }
+        }
+    }
+    return $remote;
+}
+
+function poll_hmac(string $value, string $pollId): string {
+    $cfg = poll_config();
+    $secret = (string)($cfg['hmac_secret'] ?? '');
+    if ($secret === '') {
+        throw new RuntimeException('hmac secret missing');
+    }
+    return hash_hmac('sha256', $pollId . '|' . $value, $secret);
+}
+
+function poll_rate_limit(PDO $pdo, string $ipHash, int $maxHits = 20, int $window = 60): bool {
+    $start = intdiv(time(), $window) * $window;
+    $pdo->prepare('INSERT INTO vote_hits (ip_hash, window_start, hits) VALUES (?, ?, 1)
+                   ON DUPLICATE KEY UPDATE hits = hits + 1')
+        ->execute([$ipHash, $start]);
+    $stmt = $pdo->prepare('SELECT hits FROM vote_hits WHERE ip_hash = ? AND window_start = ?');
+    $stmt->execute([$ipHash, $start]);
+    $hits = (int)$stmt->fetchColumn();
+    if (random_int(1, 20) === 1) {
+        $pdo->prepare('DELETE FROM vote_hits WHERE window_start < ?')->execute([$start - 3600]);
+    }
+    return $hits <= $maxHits;
+}
+
+function poll_queue(): array {
+    $doc = rtrim((string)($_SERVER['DOCUMENT_ROOT'] ?? dirname(__DIR__)), '/');
+    $path = $doc . QUEUE_REL;
+    if (!is_readable($path)) {
+        return [];
+    }
+    $text = file_get_contents($path);
+    if ($text === false) {
+        return [];
+    }
+    if (function_exists('yaml_parse')) {
+        $data = yaml_parse($text);
+        return is_array($data) ? ($data['polls'] ?? []) : [];
+    }
+    // Minimal YAML subset: our queue file is indented lists of key: value and nested options.
+    return poll_parse_queue_yaml($text);
+}
+
+function poll_parse_queue_yaml(string $text): array {
+    $polls = [];
+    $current = null;
+    $option = null;
+    $inOptions = false;
+    foreach (preg_split("/\r\n|\n|\r/", $text) as $line) {
+        if (preg_match('/^\s*#/', $line) || trim($line) === '' || preg_match('/^polls:\s*$/', $line)) {
+            continue;
+        }
+        if (preg_match('/^  - id:\s*(.+)$/', $line, $m)) {
+            if ($current) {
+                if ($option) {
+                    $current['options'][] = $option;
+                    $option = null;
+                }
+                $polls[] = $current;
+            }
+            $current = ['id' => trim($m[1], " \t\"'"), 'options' => []];
+            $inOptions = false;
+            continue;
+        }
+        if ($current === null) {
+            continue;
+        }
+        if (preg_match('/^    options:\s*$/', $line)) {
+            $inOptions = true;
+            continue;
+        }
+        if ($inOptions && preg_match('/^      - id:\s*(.+)$/', $line, $m)) {
+            if ($option) {
+                $current['options'][] = $option;
+            }
+            $option = ['id' => trim($m[1], " \t\"'"), 'label' => ''];
+            continue;
+        }
+        if ($inOptions && $option && preg_match('/^        label:\s*(.+)$/', $line, $m)) {
+            $option['label'] = trim($m[1], " \t\"'");
+            continue;
+        }
+        if (preg_match('/^    ([a-z_]+):\s*(.*)$/', $line, $m)) {
+            if ($option) {
+                $current['options'][] = $option;
+                $option = null;
+            }
+            $inOptions = false;
+            $current[$m[1]] = trim($m[2], " \t\"'");
+        }
+    }
+    if ($option && $current) {
+        $current['options'][] = $option;
+    }
+    if ($current) {
+        $polls[] = $current;
+    }
+    return $polls;
+}
+
+function poll_by_id(string $id): ?array {
+    if ($id === 'internal-test') {
+        $cfg = poll_config();
+        if (!empty($cfg['allow_test'])) {
+            return [
+                'id' => 'internal-test',
+                'question' => 'Internal test poll',
+                'opens' => '2020-01-01T00:00:00',
+                'closes' => '2099-01-01T00:00:00',
+                'options' => [
+                    ['id' => 'yes', 'label' => 'Yes'],
+                    ['id' => 'no', 'label' => 'No'],
+                ],
+            ];
+        }
+        return null;
+    }
+    foreach (poll_queue() as $poll) {
+        if (($poll['id'] ?? '') === $id) {
+            return $poll;
+        }
+    }
+    return null;
+}
+
+function poll_window_status(array $poll): string {
+    $now = poll_now();
+    $opens = poll_parse_time((string)$poll['opens']);
+    $closes = poll_parse_time((string)$poll['closes']);
+    if ($now < $opens) {
+        return 'teaser';
+    }
+    if ($now <= $closes) {
+        return 'open';
+    }
+    return 'closed';
+}
+
+function poll_valid_choice(array $poll, string $choice): bool {
+    foreach ($poll['options'] as $opt) {
+        if (($opt['id'] ?? '') === $choice) {
+            return true;
+        }
+    }
+    return false;
+}
+
+function poll_cookie_name(string $pollId): string {
+    $safe = preg_replace('/[^A-Za-z0-9_-]/', '', $pollId) ?: 'poll';
+    return 'fvdd_poll_' . $safe;
+}
+
+function poll_set_cookie(string $pollId, string $choice): void {
+    $name = poll_cookie_name($pollId);
+    $expires = time() + 60 * 60 * 24 * 180;
+    $opts = [
+        'expires' => $expires,
+        'path' => '/',
+        'secure' => (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off'),
+        'httponly' => false, // so the thank-you script can read the choice
+        'samesite' => 'Lax',
+    ];
+    setcookie($name, $choice, $opts);
+    $_COOKIE[$name] = $choice;
+}
+
+function poll_json(array $payload, int $code = 200): void {
+    http_response_code($code);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo json_encode($payload, JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+function poll_wants_json(): bool {
+    $accept = (string)($_SERVER['HTTP_ACCEPT'] ?? '');
+    $xhr = (string)($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '');
+    return str_contains($accept, 'application/json') || strcasecmp($xhr, 'XMLHttpRequest') === 0;
+}
+
+function poll_origin_ok(): bool {
+    $host = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
+    $origin = strtolower((string)($_SERVER['HTTP_ORIGIN'] ?? ''));
+    $referer = strtolower((string)($_SERVER['HTTP_REFERER'] ?? ''));
+    $allowed = [
+        'foxvalleydailydigest.com',
+        'www.foxvalleydailydigest.com',
+        'faithful-olivedrab-duck-36.hostingersite.com',
+    ];
+    $okHost = false;
+    foreach ($allowed as $h) {
+        if ($host === $h || str_ends_with($host, '.' . $h)) {
+            $okHost = true;
+            break;
+        }
+    }
+    if (!$okHost) {
+        return false;
+    }
+    if ($origin === '' && $referer === '') {
+        // No-JS form posts sometimes omit Origin; same-site cookies still apply.
+        return true;
+    }
+    foreach ($allowed as $h) {
+        if ($origin !== '' && (str_contains($origin, '://' . $h) || str_contains($origin, '://www.' . $h))) {
+            return true;
+        }
+        if ($referer !== '' && (str_contains($referer, '://' . $h) || str_contains($referer, '://www.' . $h))) {
+            return true;
+        }
+    }
+    return false;
+}
+
+function poll_counts(PDO $pdo, string $pollId, array $poll): array {
+    $stmt = $pdo->prepare('SELECT choice_id, COUNT(*) AS c FROM votes WHERE poll_id = ? GROUP BY choice_id');
+    $stmt->execute([$pollId]);
+    $raw = [];
+    $total = 0;
+    foreach ($stmt as $row) {
+        $raw[(string)$row['choice_id']] = (int)$row['c'];
+        $total += (int)$row['c'];
+    }
+    $options = [];
+    foreach ($poll['options'] as $opt) {
+        $count = $raw[$opt['id']] ?? 0;
+        $options[] = [
+            'id' => $opt['id'],
+            'label' => $opt['label'],
+            'count' => $count,
+            'percent' => $total ? round(100.0 * $count / $total, 1) : 0,
+        ];
+    }
+    return ['total' => $total, 'options' => $options];
+}

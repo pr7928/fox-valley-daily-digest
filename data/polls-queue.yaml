@@ -1,0 +1,78 @@
+# Fox Valley Daily Digest — weekly poll queue.
+# Paul can add or change a question here, or tell the bot in chat.
+# Each poll opens Monday 5:00 AM CT and closes Sunday 11:59 PM CT.
+# Times are America/Chicago and have no timezone suffix on purpose.
+polls:
+  - id: coffee-geneva-2026-12-07
+    question: Best coffee shop in Geneva?
+    city: Geneva
+    opens: "2026-12-07T05:00:00"
+    closes: "2026-12-13T23:59:59"
+    options:
+      - id: five-hoek
+        label: Five & Hoek Coffee
+      - id: storybook
+        label: Storybook Café
+      - id: gun-barrel
+        label: Gun Barrel Coffee
+      - id: coffee-drop
+        label: Coffee Drop Shop
+      - id: savia
+        label: Savia Café
+    note: One vote per person. This is a fun community poll, not a scientific survey. Shops listed are real Geneva cafés.
+
+  - id: stcharles-dining-streets-2026-12-14
+    question: Should downtown St. Charles close more streets for outdoor dining?
+    city: St. Charles
+    opens: "2026-12-14T05:00:00"
+    closes: "2026-12-20T23:59:59"
+    options:
+      - id: yes-more
+        label: Yes, more often
+      - id: weekends
+        label: Yes, but only on weekends
+      - id: no-keep
+        label: No, keep it as it is
+    note: One vote per person. This is a fun community poll, not a scientific survey.
+
+  - id: batavia-weekend-walk-2026-12-21
+    question: Favorite place for a weekend walk in Batavia?
+    city: Batavia
+    opens: "2026-12-21T05:00:00"
+    closes: "2026-12-27T23:59:59"
+    options:
+      - id: riverwalk
+        label: Fox River Trail / Riverwalk
+      - id: depot-pond
+        label: Depot Pond
+      - id: downtown
+        label: Downtown State Street / the windmill
+    note: One vote per person. This is a fun community poll, not a scientific survey.
+
+  - id: fox-river-trail-stretch-2026-12-28
+    question: Which stretch of the Fox River Trail do you walk most?
+    city: Tri-Cities
+    opens: "2026-12-28T05:00:00"
+    closes: "2027-01-03T23:59:59"
+    options:
+      - id: batavia
+        label: Batavia
+      - id: geneva
+        label: Geneva
+      - id: stcharles
+        label: St. Charles
+    note: One vote per person. This is a fun community poll, not a scientific survey.
+
+  - id: holiday-event-city-2027-01-04
+    question: Which city’s holiday event are you most looking forward to this season?
+    city: Tri-Cities
+    opens: "2027-01-04T05:00:00"
+    closes: "2027-01-10T23:59:59"
+    options:
+      - id: batavia
+        label: Batavia
+      - id: geneva
+        label: Geneva
+      - id: stcharles
+        label: St. Charles
+    note: One vote per person. This is a fun community poll, not a scientific survey. Named official events can be swapped in the week this runs.

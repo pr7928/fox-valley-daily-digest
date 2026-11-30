@@ -11,3 +11,7 @@ images/og/
 latest.pdf
 archive/*.pdf
 newsletter/*.pdf
+
+# Poll credentials never belong in git (they live outside public_html on the server)
+*polls-config.php
+.env
