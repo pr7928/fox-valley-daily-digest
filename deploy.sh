@@ -4,7 +4,7 @@
 # Exits 0 when nothing changed. Never prints tokens, auth keys, or upload URLs.
 #
 # Two kinds of generated files:
-#   * committed to git + uploaded:  pages, manifest, PDFs, css/js, robots.txt,
+#   * committed to git + uploaded:  pages, manifest, css/js, robots.txt,
 #     sitemap.xml, data/, images/city, images/maps, images/brand, icons
 #   * uploaded only (gitignored, change daily, pruned after ~14 days):
 #     images/stories/ and images/og/  - tracked in .hostinger/uploaded-state.json
@@ -30,7 +30,8 @@ fi
 
 # Files publish.sh / build_web.py are expected to update.
 paths=()
-for p in latest.pdf archive manifest.json sections index.html newsletter.html newsletter sitemap.xml robots.txt \
+# PDFs are no longer published (Paul, Nov 30 2026); latest.pdf / archive/ are not uploaded.
+for p in manifest.json sections index.html newsletter.html newsletter sitemap.xml robots.txt \
          site.webmanifest favicon.ico data css js \
          images/city images/maps images/brand \
          images/edition-cover.jpg images/edition-cover.webp \

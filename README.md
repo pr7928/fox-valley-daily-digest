@@ -1,6 +1,6 @@
 # Fox Valley Daily Digest — splash site
 
-A static news site and PDF download page for the daily Batavia, Geneva, and St. Charles digest. Brand: the River Fox logo (`images/brand/`) and the tagline “Three towns. One river. Every morning.”
+A static news site for the daily Batavia, Geneva, and St. Charles digest, plus the weekend newsletter signup and archive (`newsletter.html`, `newsletter/archive/`). Since Nov 30, 2026 the site hosts no PDFs; the daily PDF stays in the pipeline's `reports/` and goes to Paul in chat. Brand: the River Fox logo (`images/brand/`) and the tagline “Three towns. One river. Every morning.”
 
 ## Local preview
 
@@ -19,7 +19,7 @@ After the pipeline writes a new PDF under `/workspace/fox-valley-digest/reports/
 /workspace/fox-valley-site/publish.sh
 ```
 
-The script publishes only the newest edition per date from the reports folder (highest version wins — so a `-v2` beats the unversioned file for the same day). Older same-date PDFs are skipped, and any leftover copies are removed from `archive/`. Superseded reports can be kept in `reports/superseded/` so they are not published. It copies the selected PDFs into `archive/`, sets the newest as `latest.pdf`, regenerates `manifest.json`, and refreshes `images/edition-cover.jpg` when `reports/preview/cover.png` exists.
+The script reads the newest edition per date from the reports folder (highest version wins) to build the section pages and `manifest.json`. It does **not** copy any PDF to the site, and it deletes any leftover local `latest.pdf` or `archive/*.pdf`.
 
 ### Section pages
 
@@ -56,7 +56,7 @@ The site is hosted on Hostinger. The temporary address https://faithful-olivedra
 
 ## Deploy command
 
-After `publish.sh` has updated `latest.pdf`, `archive/`, `manifest.json`, `sections/`, and the edition cover, run:
+After `publish.sh` has updated `manifest.json`, `sections/`, the homepage regions and the edition cover, run:
 
 ```bash
 /workspace/fox-valley-site/publish.sh && /workspace/fox-valley-site/deploy.sh
@@ -65,7 +65,7 @@ After `publish.sh` has updated `latest.pdf`, `archive/`, `manifest.json`, `secti
 `deploy.sh` is safe to run unattended (no prompts, no force-push, no printed tokens). If nothing changed, it exits 0 and does nothing. When there are changes it:
 
 1. Commits only the files the daily publish step updates, then pushes them to `main` (which updates GitHub Pages).
-2. Uploads only the changed files to Hostinger over TUS (using `.hostinger/site.json`), images first and pages last. That covers pages, `sections/`, `index.html`, PDFs, manifest, css/js, `data/`, `images/city|maps|brand`, icons, `sitemap.xml` and `robots.txt`. If that upload fails, it falls back to a full static-archive redeploy of the public site.
+2. Uploads only the changed files to Hostinger over TUS (using `.hostinger/site.json`), images first and pages last. That covers pages, `sections/`, `index.html`, `newsletter.html`, `newsletter/`, manifest, css/js, `data/`, `images/city|maps|brand`, icons, `sitemap.xml` and `robots.txt`. If that upload fails, it falls back to a full static-archive redeploy of the public site.
 3. Uploads new or changed files under the gitignored `images/stories/` and `images/og/`. `.hostinger/sync_state.py` tracks what has been uploaded in `.hostinger/uploaded-state.json`; delete that file to force a re-upload.
 4. Clears the Hostinger cache (non-fatal if it fails).
 

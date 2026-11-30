@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Publish the latest Fox Valley Daily Digest PDF into this splash site.
+# Rebuild the site pages from the latest Fox Valley Daily Digest build.
+# The daily PDF stays local (it is delivered to Paul in chat); it is NOT copied to the site.
 #
 # Run this after the daily pipeline finishes building the PDF, e.g.:
 #   /workspace/fox-valley-site/publish.sh
@@ -120,7 +121,6 @@ def optimize_cover(src: Path) -> None:
 
 
 def main() -> None:
-    ARCHIVE.mkdir(parents=True, exist_ok=True)
     # Only PDFs in the reports root (not reports/superseded/ or other subfolders).
     candidates = []
     for path in sorted(REPORTS.glob("fox-valley-digest-*.pdf")):
@@ -148,8 +148,7 @@ def main() -> None:
 
     found = []
     for rec in newest_by_date.values():
-        dest = ARCHIVE / rec["filename"]
-        shutil.copy2(rec["src"], dest)
+        dest = rec["src"]  # read in place from reports/; never copied to the site
         found.append({
             "date": rec["date"],
             "version": rec["version"],
@@ -160,15 +159,15 @@ def main() -> None:
     if not found:
         sys.exit(f"publish.sh: no digest PDFs found in {REPORTS}")
 
-    keep = {rec["filename"] for rec in found}
-    for existing in ARCHIVE.glob("fox-valley-digest-*.pdf"):
-        if existing.name not in keep:
-            existing.unlink()
-            print(f"publish.sh: removed superseded archive copy: {existing.name}")
+    # The website no longer hosts PDFs: remove any local copies left from before.
+    for old in [LATEST, *ARCHIVE.glob("*.pdf")]:
+        if old.exists():
+            old.unlink()
+            print(f"publish.sh: removed site PDF copy: {old.name}")
 
     found.sort(key=lambda r: (r["date"], r["version"]), reverse=True)
+    found = found[:1]  # only the newest build matters for the site
     latest = found[0]
-    shutil.copy2(latest["path"], LATEST)
 
     editions = []
     for i, rec in enumerate(found):
@@ -179,7 +178,6 @@ def main() -> None:
             "date": rec["date"],
             "dateLabel": display_date(rec["date"]),
             "filename": rec["filename"],
-            "url": f"archive/{rec['filename']}",
             "pages": pages,
             "bytes": nbytes,
             "sizeLabel": size_label(nbytes),
@@ -208,7 +206,7 @@ def main() -> None:
     if build_site_pages is None:
         print(f"publish.sh: build_web.py not importable ({BUILD_WEB_ERROR}); section pages not rebuilt")
     else:
-        info = build_site_pages(SITE, editions[0]["url"])
+        info = build_site_pages(SITE, None)
         pages = info["sections"]
         if info["report_date"] != latest["date"]:
             print(f"publish.sh: warning: section pages use data for {info['report_date']} but the newest PDF is {latest['date']}")
@@ -220,14 +218,13 @@ def main() -> None:
         "timezone": "America/Chicago",
         "latest": {
             **{k: editions[0][k] for k in (
-                "date", "dateLabel", "filename", "url", "pages",
-                "bytes", "sizeLabel", "edition",
+                "date", "dateLabel", "edition",
             )},
-            "downloadUrl": "latest.pdf",
             **({"sections": sections} if sections else {}),
             **({"webPages": pages} if pages else {}),
         },
-        "editions": editions,
+        "editions": [],
+        "newsletterArchive": "newsletter/archive/",
     }
     # Keep manifest.json byte-identical when only the timestamp would change,
     # so a re-run with nothing new leaves deploy.sh with nothing to commit.
@@ -246,8 +243,7 @@ def main() -> None:
     if cover.exists():
         optimize_cover(cover)
 
-    print(f"Latest: {latest['filename']} → {LATEST}")
-    print(f"Archive: {len(editions)} edition(s) in {ARCHIVE}")
+    print(f"Latest build: {latest['filename']} (kept local; not published)")
     print(f"Manifest: {MANIFEST}")
 
 

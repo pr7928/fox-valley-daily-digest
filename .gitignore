@@ -6,3 +6,8 @@ __pycache__/
 images/stories/
 images/og/
 .hostinger/uploaded-state.json
+
+# PDFs are not published on the site (kept local in the pipeline)
+latest.pdf
+archive/*.pdf
+newsletter/*.pdf
