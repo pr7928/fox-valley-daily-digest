@@ -34,7 +34,7 @@ The homepage cards in `index.html` link to these pages with static hrefs; `js/ma
 `build_web.py` and its helpers (`web_media.py`, `web_graphics.py`, `web_seo.py` in the pipeline folder) also generate these files each morning:
 
 - `index.html` regions between `<!-- FV:HEAD -->`, `FV:TODAY`, `FV:CITIES`, `FV:CREDITS` markers. These cover the meta/OG/JSON-LD head, the "Today's top stories" strip, the city cards and the photo credits. Don't hand-edit inside the markers.
-- `images/stories/YYYY-MM-DD/` (credited source photos, 640/320 px WebP) and `images/og/` (1200×630 share images: `latest.jpg`, dated copies, `sections/<slug>.jpg`). Both are gitignored and pruned after about 14 days.
+- `images/stories/YYYY-MM-DD/` (credited source photos, 640/320 px WebP) and `images/og/` (1200×630 share images: `latest.jpg`, dated copies, `sections/<slug>.jpg`). Both are gitignored and pruned after about 14 days. Photos from Tri-Cities Central (tricitiescentral.com and its subdomains) are never used, even with credit; those stories get a city file photo instead.
 - `images/city/` (licensed Wikimedia Commons city photos), `images/maps/gas-stations.webp` (OSM-based station map), `data/gas-history.json`, `robots.txt`, `sitemap.xml`.
 
 Favicons (`images/favicon.svg`, `favicon-32/48.png`, `apple-touch-icon.png`, `icon-192/512.png`, `/favicon.ico`) are the River Fox icon.
