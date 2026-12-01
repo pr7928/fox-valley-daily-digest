@@ -13,7 +13,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/motivation-lib.php';
 
 $method = $_SERVER['REQUEST_METHOD'] ?? '';
-if ($method !== 'POST' && $method !== 'GET') {
+if ($method !== 'POST') {
     poll_json(['ok' => false, 'error' => 'POST required'], 405);
 }
 
