@@ -208,6 +208,7 @@ if ($action === 'question') {
         aal_done(false, 'error', 'Your question could not be saved just now. Please try again shortly.', 500);
     }
     if ($status === 'published') {
+        aal_queue_question_webhook($pdo, $id);
         aal_done(true, 'published', 'Thanks. Your question is on the page.', 200, [
             'kind' => 'question', 'question' => aal_public_question($row),
         ]);

@@ -261,6 +261,9 @@ function aal_migrate(PDO $pdo): void {
         if (aal_has_column($pdo, 'askalocal_answers', 'official_of') && !aal_has_index($pdo, 'askalocal_answers', 'uniq_aal_official')) {
             $pdo->exec("ALTER TABLE askalocal_answers ADD UNIQUE KEY uniq_aal_official (official_of)");
         }
+        if (!aal_has_column($pdo, 'askalocal_questions', 'webhook_fired_at')) {
+            $pdo->exec("ALTER TABLE askalocal_questions ADD COLUMN webhook_fired_at DATETIME NULL DEFAULT NULL");
+        }
     } catch (Throwable $e) {
         error_log('askalocal migrate failed: ' . $e->getMessage());
     }
@@ -351,6 +354,227 @@ function aal_install_bot_key(string $key): array {
     }
     @chmod($target, 0600);
     return ['ok' => true, 'installed' => true];
+}
+
+function aal_outside_webroot_paths(string $filename): array {
+    $filename = basename($filename);
+    $doc = rtrim((string)($_SERVER['DOCUMENT_ROOT'] ?? ''), '/');
+    $paths = [];
+    if ($doc !== '') {
+        $parent = dirname($doc);
+        if ($parent !== '' && $parent !== '/' && $parent !== $doc) {
+            $paths[] = $parent . '/' . $filename;
+            $paths[] = $parent . '/private/' . $filename;
+        }
+    }
+    $paths[] = '/home/box/.polls-secrets/' . $filename;
+    return $paths;
+}
+
+/** Write a secret file next to polls-config.php, outside the web root. Never returns the value. */
+function aal_install_outside_webroot(string $filename, string $value, int $minLen = 16): array {
+    $filename = basename($filename);
+    $value = trim($value);
+    if (strlen($value) < $minLen) {
+        return ['ok' => false, 'error' => 'Value is too short.'];
+    }
+    $paths = aal_outside_webroot_paths($filename);
+    $target = $paths[0] ?? '';
+    if ($target === '' || str_contains($target, '/home/box/')) {
+        return ['ok' => false, 'error' => 'Could not resolve a path outside the web root.'];
+    }
+    $dir = dirname($target);
+    if (!is_dir($dir)) {
+        return ['ok' => false, 'error' => 'Config directory is not available.'];
+    }
+    $ok = @file_put_contents($target, $value . "\n", LOCK_EX);
+    if ($ok === false) {
+        $altDir = $dir . '/private';
+        if (!is_dir($altDir)) {
+            @mkdir($altDir, 0700, true);
+        }
+        $alt = $altDir . '/' . $filename;
+        $ok = @file_put_contents($alt, $value . "\n", LOCK_EX);
+        if ($ok === false) {
+            return ['ok' => false, 'error' => 'Could not write the secret file.'];
+        }
+        $target = $alt;
+    }
+    @chmod($target, 0600);
+    return ['ok' => true, 'installed' => true];
+}
+
+function aal_read_outside_webroot(string $filename, string $configKey = ''): string {
+    if ($configKey !== '') {
+        $cfg = poll_config();
+        $fromCfg = trim((string)($cfg[$configKey] ?? ''));
+        if ($fromCfg !== '') {
+            return $fromCfg;
+        }
+    }
+    foreach (aal_outside_webroot_paths($filename) as $path) {
+        if (is_readable($path)) {
+            $v = trim((string)file_get_contents($path));
+            if ($v !== '') {
+                return $v;
+            }
+        }
+    }
+    return '';
+}
+
+function aal_webhook_url(): string {
+    $url = aal_read_outside_webroot('askalocal-routine-webhook-url.txt', 'askalocal_webhook_url');
+    if ($url === '' || strlen($url) > 500 || preg_match('/\s/', $url)) {
+        return '';
+    }
+    if (!str_starts_with(strtolower($url), 'https://')) {
+        return '';
+    }
+    return $url;
+}
+
+function aal_webhook_secret(): string {
+    return aal_read_outside_webroot('askalocal-routine-webhook-secret.txt', 'askalocal_webhook_secret');
+}
+
+function aal_is_test_question(array $r): bool {
+    foreach (['display_name', 'visiting_from', 'body'] as $key) {
+        $v = mb_strtolower(ltrim((string)($r[$key] ?? '')));
+        if (str_starts_with($v, 'test:') || str_starts_with($v, 'test :') || str_starts_with($v, '[test]')) {
+            return true;
+        }
+    }
+    return false;
+}
+
+function aal_webhook_boot(): void {
+    static $booted = false;
+    if ($booted) {
+        return;
+    }
+    $booted = true;
+    register_shutdown_function('aal_flush_webhooks');
+}
+
+/**
+ * Queue a fire-and-forget wake for a newly published question.
+ * At most one POST per question. Never throws.
+ */
+function aal_queue_question_webhook(PDO $pdo, int $id): void {
+    try {
+        aal_webhook_boot();
+        if ($id <= 0) {
+            return;
+        }
+        $st = $pdo->prepare("SELECT * FROM askalocal_questions WHERE id = ? AND status = 'published'");
+        $st->execute([$id]);
+        $row = $st->fetch(PDO::FETCH_ASSOC);
+        if (!$row || aal_is_test_question($row)) {
+            return;
+        }
+        if (aal_has_column($pdo, 'askalocal_questions', 'webhook_fired_at')) {
+            $claim = $pdo->prepare("UPDATE askalocal_questions SET webhook_fired_at = ? WHERE id = ? AND status = 'published' AND webhook_fired_at IS NULL");
+            $claim->execute([poll_now()->format('Y-m-d H:i:s'), $id]);
+            if ($claim->rowCount() < 1) {
+                return;
+            }
+        } else {
+            // Debounce in this process only if the column is not in place yet.
+            static $fired = [];
+            if (isset($fired[$id])) {
+                return;
+            }
+            $fired[$id] = true;
+        }
+        if (!isset($GLOBALS['aal_pending_webhooks']) || !is_array($GLOBALS['aal_pending_webhooks'])) {
+            $GLOBALS['aal_pending_webhooks'] = [];
+        }
+        $GLOBALS['aal_pending_webhooks'][] = [
+            'event' => 'askalocal.question',
+            'id' => (int)$row['id'],
+            'town' => (string)$row['town'],
+        ];
+    } catch (Throwable $e) {
+        error_log('askalocal webhook queue failed');
+    }
+}
+
+function aal_flush_webhooks(): void {
+    $jobs = $GLOBALS['aal_pending_webhooks'] ?? [];
+    $GLOBALS['aal_pending_webhooks'] = [];
+    if (!is_array($jobs) || !$jobs) {
+        return;
+    }
+    try {
+        if (function_exists('fastcgi_finish_request')) {
+            @fastcgi_finish_request();
+        } elseif (function_exists('litespeed_finish_request')) {
+            @litespeed_finish_request();
+        }
+    } catch (Throwable $e) {
+        // The reader already has a response; keep going.
+    }
+    foreach ($jobs as $payload) {
+        if (is_array($payload)) {
+            aal_webhook_post($payload);
+        }
+    }
+}
+
+function aal_webhook_post(array $payload): void {
+    try {
+        $url = aal_webhook_url();
+        $secret = aal_webhook_secret();
+        if ($url === '' || $secret === '') {
+            return;
+        }
+        $json = json_encode($payload, JSON_UNESCAPED_UNICODE);
+        if (!is_string($json) || $json === '') {
+            return;
+        }
+        if (function_exists('curl_init')) {
+            $ch = curl_init($url);
+            if ($ch === false) {
+                return;
+            }
+            curl_setopt_array($ch, [
+                CURLOPT_POST => true,
+                CURLOPT_POSTFIELDS => $json,
+                CURLOPT_HTTPHEADER => [
+                    'Authorization: Bearer ' . $secret,
+                    'Content-Type: application/json',
+                    'Accept: application/json',
+                    'User-Agent: FVDD-askalocal-webhook/1',
+                ],
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_CONNECTTIMEOUT => 3,
+                CURLOPT_TIMEOUT => 3,
+                CURLOPT_PROTOCOLS => defined('CURLPROTO_HTTPS') ? CURLPROTO_HTTPS : 2,
+                CURLOPT_SSL_VERIFYPEER => true,
+                CURLOPT_SSL_VERIFYHOST => 2,
+            ]);
+            curl_exec($ch);
+            curl_close($ch);
+            return;
+        }
+        $ctx = stream_context_create([
+            'http' => [
+                'method' => 'POST',
+                'header' => "Authorization: Bearer {$secret}\r\nContent-Type: application/json\r\nAccept: application/json\r\nUser-Agent: FVDD-askalocal-webhook/1\r\n",
+                'content' => $json,
+                'timeout' => 3,
+                'ignore_errors' => true,
+            ],
+            'ssl' => [
+                'verify_peer' => true,
+                'verify_peer_name' => true,
+            ],
+        ]);
+        @file_get_contents($url, false, $ctx);
+    } catch (Throwable $e) {
+        error_log('askalocal webhook post failed');
+    }
 }
 
 function aal_safe_url(string $url): ?string {

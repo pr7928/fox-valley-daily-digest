@@ -2,7 +2,7 @@
 /**
  * Token-protected moderation hook for Ask a Local (/visit/).
  * Used by fox-valley-digest/askalocal_queue.py. Sends no email.
- * Actions: export, set_status, purge_test, published, unanswered, install_bot_key.
+ * Actions: export, set_status, purge_test, published, unanswered, install_bot_key, install_webhook.
  */
 declare(strict_types=1);
 require_once __DIR__ . '/askalocal-lib.php';
@@ -76,6 +76,22 @@ if ($action === 'install_bot_key') {
     poll_json(['ok' => true, 'installed' => true]);
 }
 
+if ($action === 'install_webhook') {
+    $url = trim((string)($body['url'] ?? ''));
+    $secret = trim((string)($body['secret'] ?? ''));
+    $urlOk = $url !== '' && strlen($url) <= 500 && !preg_match('/\s/', $url) && str_starts_with(strtolower($url), 'https://');
+    if (!$urlOk) {
+        poll_json(['ok' => false, 'error' => 'The webhook URL is invalid.'], 400);
+    }
+    $rUrl = aal_install_outside_webroot('askalocal-routine-webhook-url.txt', $url, 16);
+    $rSecret = aal_install_outside_webroot('askalocal-routine-webhook-secret.txt', $secret, 16);
+    if (empty($rUrl['ok']) || empty($rSecret['ok'])) {
+        $err = (string)(($rUrl['error'] ?? '') ?: ($rSecret['error'] ?? 'Install failed'));
+        poll_json(['ok' => false, 'error' => $err], 500);
+    }
+    poll_json(['ok' => true, 'installed' => true]);
+}
+
 if ($action === 'set_status') {
     $id = (int)($body['id'] ?? 0);
     $kind = (string)($body['kind'] ?? '');
@@ -91,6 +107,9 @@ if ($action === 'set_status') {
     }
     $pdo->prepare("UPDATE {$table} SET status = ?, hold_reason = IF(? = 'published', NULL, hold_reason) WHERE id = ?")
         ->execute([$status, $status, $id]);
+    if ($kind === 'question' && $status === 'published') {
+        aal_queue_question_webhook($pdo, $id);
+    }
     $liveQ = (int)$pdo->query("SELECT COUNT(*) FROM askalocal_questions WHERE status = 'published'")->fetchColumn();
     $liveA = (int)$pdo->query("SELECT COUNT(*) FROM askalocal_answers WHERE status = 'published'")->fetchColumn();
     poll_json(['ok' => true, 'id' => $id, 'kind' => $kind, 'status' => $status, 'live_questions' => $liveQ, 'live_answers' => $liveA]);
