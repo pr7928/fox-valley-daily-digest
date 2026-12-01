@@ -240,6 +240,32 @@
       return ok;
     }
 
+    // Branded card (Dec. 1, 2026): live character count + a thank-you panel.
+    const card = form.closest(".fvc-card");
+    const counter = form.querySelector("[data-fvc-count]");
+    const thanks = card && card.querySelector(".fvc-thanks");
+    if (counter) {
+      const upd = () => { counter.textContent = fields.message.value.length.toLocaleString(); };
+      fields.message.addEventListener("input", upd);
+      upd();
+    }
+    function showThanks() {
+      if (!card || !thanks) return;
+      form.hidden = true;
+      thanks.hidden = false;
+      thanks.focus();
+    }
+    const again = thanks && thanks.querySelector(".fvc-again");
+    if (again) {
+      again.addEventListener("click", () => {
+        thanks.hidden = true;
+        form.hidden = false;
+        setStatus("", "");
+        if (counter) counter.textContent = "0";
+        fields.name.focus();
+      });
+    }
+
     ["name", "email", "message"].forEach((key) => {
       fields[key].addEventListener("input", () => {
         if (fields[key].closest(".field")?.classList.contains("is-invalid")) validate();
@@ -328,6 +354,7 @@
         }
         setStatus("success", "Thank you. Your comment is on its way to Paul.");
         form.reset();
+        showThanks();
       } catch (err) {
         if (mailtoFallback(payload)) {
           setStatus(

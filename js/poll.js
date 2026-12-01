@@ -28,14 +28,13 @@
     if (!body) return;
     var meta = card.querySelector(".poll-card__meta");
     if (meta) meta.textContent = "You voted · Results Monday morning";
+    // Compact thanks (Dec. 1, 2026): same footprint as the compact card.
     body.innerHTML =
       '<div class="poll-thanks">' +
       '<p class="poll-thanks__label">Thanks for voting</p>' +
-      "<h3>We’ll publish the results Monday morning.</h3>" +
-      "<p>Your vote was recorded. Live percentages stay hidden until the poll closes Sunday at 11:59&nbsp;PM CT.</p>" +
       (choiceLabel ? '<p class="poll-choice">You chose ' + choiceLabel.replace(/</g, "&lt;") + "</p>" : "") +
-      "<p>Come back Monday for the official tally, a shareable graphic, and a recap in Friday’s weekend newsletter.</p>" +
-      '<p class="poll-card__links"><a href="' + (card.getAttribute("data-archive") || "/polls/") + '">Past polls</a></p>' +
+      "<p>Results publish Monday morning; percentages stay hidden until the poll closes Sunday at 11:59&nbsp;PM CT.</p>" +
+      '<p class="poll-card__foot"><span>See you Monday</span><a href="' + (card.getAttribute("data-archive") || "/polls/") + '">Past Polls <span aria-hidden="true">→</span></a></p>' +
       "</div>";
     card.setAttribute("data-poll-state", "voted");
   }

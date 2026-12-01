@@ -10,6 +10,7 @@
   <meta property="og:title" content="This weekend in the Fox Valley · Weekend Newsletter">
   <meta property="og:description" content="Free every Friday at noon: the weekend’s events, theater, and school happenings in Batavia, Geneva, and St. Charles.">
   <meta property="og:image" content="https://foxvalleydailydigest.com/images/brand/river-fox-lockup.png">
+  <link rel="stylesheet" href="css/styles.css?v=c473c27b55">
   <style>
     @font-face{font-family:Fraunces;src:url(fonts/Fraunces-Display.woff2) format("woff2");font-display:swap}
     @font-face{font-family:Outfit;font-weight:600 700;src:url(fonts/Outfit-Semibold.woff2) format("woff2");font-display:swap}
@@ -28,9 +29,37 @@
     .sample iframe{width:100%;max-width:700px;height:1100px;border:1px solid #E2DDD4;border-radius:14px;background:#fff;display:block}
     footer{text-align:center;color:#4E5359;font-size:.85rem;padding:1.5rem 1rem 2.5rem}
   </style>
+  <link rel="stylesheet" href="css/nav.css?v=d1471c8f18"><script src="js/nav-more.js?v=435afd8837" defer></script>
 </head>
 <body>
-  <div class="top"><a href="/"><img src="images/brand/river-fox-icon.png" alt="">Fox Valley Daily Digest</a> <a href="/polls/" style="margin-left:1.25rem">This week’s poll</a> <a href="/ask/" style="margin-left:1.25rem">Ask the Digest</a></div>
+  <header class="site-header" id="top">
+    <div class="wrap site-header__inner">
+      <a class="logo" href="./" aria-label="Fox Valley Daily Digest — home">
+        <img class="logo__mark" src="images/brand/river-fox-icon.svg" width="40" height="40" alt="">
+        <span class="logo__text">
+          <span class="logo__name">Fox Valley Daily Digest</span>
+          <span class="logo__tagline">Three towns. One river. Every morning.</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" id="nav-toggle" data-nav-standalone>
+          <span></span><span></span><span></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+        <ul class="nav__links nav__links--sub" id="nav-links" data-fv-nav="3">
+          <li class="nav__subscribe"><a href="newsletter.html">Free Weekly Newsletter</a></li>
+          <li class="nav__home"><a href="#inside">Home</a></li>
+          <li class="nav__poll nav__top"><a href="polls/">Weekly Poll</a></li>
+          <li class="nav__ask nav__top"><a href="ask/">Ask Question</a></li>
+          <li class="nav__community nav__top"><a href="community/">Community</a></li>
+          <li class="nav__submit nav__top"><a href="submit/">Submit Events/Tips</a></li>
+          <li class="nav__more"><button class="nav__more-btn" type="button" aria-expanded="false" aria-controls="nav-more-menu" aria-haspopup="true">More<svg class="nav__caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="nav__menu" id="nav-more-menu"><li class="nav__submit nav__dup"><a href="submit/">Submit Events/Tips</a></li><li class="nav__ask nav__dup"><a href="ask/">Ask Question</a></li><li class="nav__poll nav__dup"><a href="polls/">Weekly Poll</a></li><li class="nav__games nav__item"><a href="games/">Games</a></li><li class="nav__building nav__item"><a href="building/">Building Map</a></li><li class="nav__connect nav__item"><a href="connect/">Let’s Connect</a></li><li class="nav__comments nav__item"><a href="#comments">Comments</a></li><li class="nav__jobs nav__item"><a href="jobs/">Local Jobs</a></li><li class="nav__realestate nav__item"><a href="real-estate/">Local Real Estate</a></li><li class="nav__forsale nav__item"><a href="for-sale/">For Sale</a></li><li class="nav__correspondents nav__item"><a href="correspondents/">Correspondents</a></li></ul></li>
+          </ul>
+          <a class="nav__cta" href="newsletter.html" title="Every Friday. Free. Unsubscribe anytime." aria-label="Free Weekly Newsletter. Every Friday. Free. Unsubscribe anytime."><span class="nav__cta-long">Free Weekly Newsletter</span><span class="nav__cta-short" aria-hidden="true">Free Newsletter</span></a>
+      </nav>
+    </div>
+  </header>
+  <div class="site-header-spacer" aria-hidden="true"></div>
   <div class="hero">
     <div class="k">Three towns. One river. Every morning.</div>
     <h1>This weekend in the Fox Valley</h1>
@@ -72,7 +101,7 @@
     <img src="images/brand/river-fox-icon.png" alt="" width="84" height="84">
     <div>
       <div class="wk-k">Free · Fridays at noon</div>
-      <h2 id="wk-signup-title">Get the weekend newsletter</h2>
+      <h2 id="wk-signup-title">Get the Free Weekly Newsletter</h2>
       <p>One email, every Friday at noon: what’s happening Friday afternoon through Sunday in Batavia, Geneva, and St. Charles.</p>
       <div class="wk-form" data-reach-form="ec55867f-53f9-4af3-b317-850ac8a13933"></div>
       <p class="wk-privacy"><strong>Your privacy matters.</strong> We only use your email to send the Fox Valley Daily Digest newsletter. We never sell, rent, or share any personal information you give us. You can unsubscribe anytime with one click at the bottom of any email.</p>

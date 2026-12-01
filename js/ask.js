@@ -8,6 +8,17 @@
 
   function enhance(form) {
     var area = form.querySelector("[name='question']");
+    // Compact sidebar card: city / name / email stay tucked away until the reader
+    // focuses or types in the question. Without this script they always show.
+    var more = form.querySelector(".ask-more");
+    if (more && area && form.classList.contains("ask-form--compact")) {
+      form.classList.add("ask-form--js");
+      var open = function () { form.classList.add("is-open"); };
+      area.addEventListener("focus", open);
+      area.addEventListener("input", open);
+      if (area.value) open();
+      form.addEventListener("invalid", open, true);
+    }
     var count = form.querySelector("[data-ask-count]");
     if (area && count) {
       var update = function () {

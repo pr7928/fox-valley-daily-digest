@@ -1,0 +1,359 @@
+<?php
+/**
+ * Public Community Board endpoint (/community/).
+ * Posts: Shout-Outs and Milestones are held for review; clean Lost & Found Pets
+ * publish at once (photos held). Also handles reports, pet "Reunited" links,
+ * relay messages to a pet poster, and click-to-reveal email. Sends no email.
+ */
+declare(strict_types=1);
+require __DIR__ . '/neighbors-lib.php';
+
+function nb_h(string $s): string {
+    return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function nb_done(bool $ok, string $state, string $message, int $code = 200, array $extra = []): void {
+    if (poll_wants_json()) {
+        poll_json(['ok' => $ok, 'state' => $state, 'message' => $message] + $extra, $ok ? 200 : $code);
+    }
+    http_response_code($ok ? 200 : $code);
+    header('Content-Type: text/html; charset=utf-8');
+    header('Cache-Control: no-store');
+    $title = $ok ? ($state === 'published' ? 'Posted, Thank You!' : 'Received, Thank You!') : 'Please Check Your Post';
+    if ($ok && in_array($state, ['reported', 'relayed', 'reunited'], true)) {
+        $title = $state === 'reunited' ? 'Wonderful News!' : 'Thank You';
+    }
+    $links = '<a class="btn btn--gold" href="/community/">Back to the Community Board</a>';
+    $extraHtml = '';
+    if (!empty($extra['reunite_url'])) {
+        $extraHtml = '<p class="submit-result__msg">Save this private link. When your pet is home, open it to mark the post Reunited:<br><a href="'
+            . nb_h((string)$extra['reunite_url']) . '">' . nb_h((string)$extra['reunite_url']) . '</a></p>';
+    }
+    $back = $ok ? '' : '<p class="submit-result__hint">Tip: use your browser’s Back button to keep what you typed.</p>';
+    echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+        . '<meta name="robots" content="noindex"><title>' . nb_h($title) . ' · Fox Valley Daily Digest</title>'
+        . '<link rel="icon" href="/images/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/styles.css?v=' . (int)@filemtime(dirname(__DIR__) . '/css/styles.css') . '"></head>'
+        . '<body class="submit-page"><main id="main" class="section section--cream section--first"><div class="wrap submit-result">'
+        . '<p class="section__kicker">Fox Valley Daily Digest</p><h1 class="today-title">' . nb_h($title) . '</h1>'
+        . '<p class="submit-result__msg">' . nb_h($message) . '</p>' . $extraHtml . $back
+        . '<p class="submit-result__links">' . $links . ' <a href="/">Home</a></p></div></main></body></html>';
+    exit;
+}
+
+$method = $_SERVER['REQUEST_METHOD'] ?? '';
+$action = (string)($_POST['action'] ?? $_GET['action'] ?? 'post');
+
+/* Reunited link from the poster (GET shows a confirm button; POST marks it). */
+if ($action === 'reunite') {
+    $id = (int)($_REQUEST['id'] ?? 0);
+    $token = preg_replace('/[^a-f0-9]/', '', (string)($_REQUEST['t'] ?? '')) ?? '';
+    if ($method !== 'POST') {
+        header('Content-Type: text/html; charset=utf-8');
+        header('Cache-Control: no-store');
+        echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">'
+            . '<title>Mark Reunited · Fox Valley Daily Digest</title><link rel="stylesheet" href="/css/styles.css"></head><body class="submit-page">'
+            . '<main id="main" class="section section--cream section--first"><div class="wrap submit-result"><p class="section__kicker">Lost &amp; Found Pets</p>'
+            . '<h1 class="today-title">Is Your Pet Home?</h1><p class="submit-result__msg">Tap the button to mark your post Reunited. It stays on the board with a Reunited badge for a week, then comes down.</p>'
+            . '<form method="post" action="/api/neighbors.php"><input type="hidden" name="action" value="reunite"><input type="hidden" name="id" value="' . $id . '">'
+            . '<input type="hidden" name="t" value="' . nb_h($token) . '"><button class="btn btn--gold" type="submit">Mark Reunited</button></form>'
+            . '<p class="submit-result__links"><a href="/community/#pets">Back to Lost &amp; Found Pets</a></p></div></main></body></html>';
+        exit;
+    }
+    if (!poll_origin_ok()) {
+        nb_done(false, 'error', 'Invalid request.', 403);
+    }
+    try {
+        $pdo = poll_db();
+        nb_init_schema($pdo);
+        if (!poll_rate_limit($pdo, poll_hmac(poll_client_ip(), 'nb-reunite'), 10, 3600)) {
+            nb_done(false, 'error', 'Please wait a bit and try again.', 429);
+        }
+        $st = $pdo->prepare("SELECT owner_token FROM neighbors_posts WHERE id = ? AND board = 'pet'");
+        $st->execute([$id]);
+        $hash = (string)$st->fetchColumn();
+        if ($token === '' || $hash === '' || !hash_equals($hash, hash('sha256', $token))) {
+            nb_done(false, 'error', 'That Reunited link is not valid. Reply to the Digest and we’ll update the post for you.', 403);
+        }
+        $exp = poll_now()->modify('+' . NB_REUNITED_DAYS . ' days')->format('Y-m-d H:i:s');
+        $pdo->prepare('UPDATE neighbors_posts SET reunited_at = NOW(), expires_at = ? WHERE id = ?')->execute([$exp, $id]);
+        nb_write_json($pdo);
+    } catch (Throwable $e) {
+        error_log('neighbors reunite failed: ' . get_class($e));
+        nb_done(false, 'error', 'That could not be saved just now. Please try again shortly.', 500);
+    }
+    nb_done(true, 'reunited', 'Your post now shows Reunited. Thank you for letting your neighbors know!');
+}
+
+if ($method !== 'POST') {
+    if (poll_wants_json()) {
+        poll_json(['ok' => false, 'error' => 'POST required'], 405);
+    }
+    header('Location: /community/', true, 303);
+    exit;
+}
+if (!poll_origin_ok()) {
+    nb_done(false, 'error', 'Invalid request.', 403);
+}
+
+/* Report a post: it goes back on hold right away. */
+$reportId = (int)($_POST['report_id'] ?? 0);
+if ($reportId > 0) {
+    try {
+        $pdo = poll_db();
+        nb_init_schema($pdo);
+        if (!poll_rate_limit($pdo, poll_hmac(poll_client_ip(), 'nb-report'), 8, 3600)) {
+            nb_done(false, 'error', 'You’ve sent several reports in a short time. Please wait a bit and try again.', 429);
+        }
+        $st = $pdo->prepare("UPDATE neighbors_posts SET report_count = report_count + 1, status = 'held', hold_reason = 'reported by a reader' WHERE id = ? AND status = 'published'");
+        $st->execute([$reportId]);
+        if ($st->rowCount() > 0) {
+            nb_unpublish_photo($reportId);
+            $pdo->prepare("UPDATE neighbors_posts SET photo_status = IF(photo_status = 'published', 'held', photo_status) WHERE id = ?")->execute([$reportId]);
+        }
+        nb_write_json($pdo);
+    } catch (Throwable $e) {
+        error_log('neighbors report failed: ' . get_class($e));
+    }
+    nb_done(true, 'reported', 'Thanks. We’ll review this post and take it down if it doesn’t belong.');
+}
+
+/* Click-to-reveal email for a pet post whose owner chose to show it (JSON only). */
+$revealId = (int)($_POST['reveal_id'] ?? 0);
+if ($revealId > 0) {
+    try {
+        $pdo = poll_db();
+        nb_init_schema($pdo);
+        if (!poll_rate_limit($pdo, poll_hmac(poll_client_ip(), 'nb-reveal'), 15, 3600)) {
+            poll_json(['ok' => false, 'error' => 'Please wait a bit and try again.'], 429);
+        }
+        $st = $pdo->prepare("SELECT email FROM neighbors_posts WHERE id = ? AND board = 'pet' AND status = 'published' AND contact_mode = 'email' AND expires_at >= NOW()");
+        $st->execute([$revealId]);
+        $email = $st->fetchColumn();
+        if (!$email) {
+            poll_json(['ok' => false, 'error' => 'Not available.'], 404);
+        }
+        poll_json(['ok' => true, 'email' => (string)$email]);
+    } catch (Throwable $e) {
+        poll_json(['ok' => false, 'error' => 'Not available right now.'], 500);
+    }
+}
+
+/* Relay a message to a pet poster through the Digest (held in the private inbox). */
+$relayId = (int)($_POST['relay_id'] ?? 0);
+if ($relayId > 0) {
+    if (trim((string)($_POST['website'] ?? '')) !== '') {
+        nb_done(true, 'relayed', 'Thanks! Your message was received.');
+    }
+    $name = submit_clean((string)($_POST['name'] ?? ''), 80);
+    $contact = submit_clean((string)($_POST['contact'] ?? ''), 254);
+    $msg = submit_clean((string)($_POST['message'] ?? ''), NB_MSG_MAX);
+    if (mb_strlen($name) < 2) nb_done(false, 'error', 'Please enter your name.', 400);
+    if (mb_strlen($contact) < 7 || (!filter_var($contact, FILTER_VALIDATE_EMAIL) && nb_normalize_phone($contact) === null)) {
+        nb_done(false, 'error', 'Please enter an email address or 10-digit phone number so the owner can reach you.', 400);
+    }
+    if (mb_strlen($msg) < 5) nb_done(false, 'error', 'Please write a short message.', 400);
+    try {
+        $pdo = poll_db();
+        nb_init_schema($pdo);
+        $ipHash = poll_hmac(poll_client_ip(), 'nb-relay');
+        if (!poll_rate_limit($pdo, $ipHash, 6, 3600)) {
+            nb_done(false, 'error', 'You’ve sent several messages in a short time. Please wait a bit and try again.', 429);
+        }
+        $st = $pdo->prepare("SELECT id FROM neighbors_posts WHERE id = ? AND board = 'pet' AND status = 'published'");
+        $st->execute([$relayId]);
+        if (!$st->fetchColumn()) {
+            nb_done(false, 'error', 'That post is no longer on the board.', 404);
+        }
+        $pdo->prepare('INSERT INTO neighbors_messages (post_id, sender_name, sender_contact, message, ip_hash) VALUES (?,?,?,?,?)')
+            ->execute([$relayId, $name, $contact, $msg, $ipHash]);
+    } catch (Throwable $e) {
+        error_log('neighbors relay failed: ' . get_class($e));
+        nb_done(false, 'error', 'Your message could not be saved just now. Please try again shortly.', 500);
+    }
+    nb_done(true, 'relayed', 'Thanks! The Digest team passes messages to the pet’s owner, usually within a few hours during the day.');
+}
+
+/* ---------------- new post ---------------- */
+$heldMsg = 'Thanks! We received your post. It needs a quick review before it appears on the Community Board.';
+if (trim((string)($_POST['website'] ?? '')) !== '') {
+    nb_done(true, 'held', $heldMsg);
+}
+// Too-fast submissions (under 3 seconds after the form loaded) are almost always bots.
+$started = (int)($_POST['started'] ?? 0);
+$tooFast = $started > 0 && (time() * 1000 - $started) < 3000;
+
+$board = strtolower(trim((string)($_POST['board'] ?? '')));
+if (!isset(NB_BOARDS[$board])) {
+    nb_done(false, 'error', 'Please choose a board.', 400);
+}
+$city = strtolower(trim((string)($_POST['city'] ?? '')));
+$message = submit_clean((string)($_POST['message'] ?? ''), NB_MSG_MAX + 50);
+$from = submit_clean((string)($_POST['from_name'] ?? ''), 80);
+$email = trim((string)($_POST['email'] ?? ''));
+$err = function (string $m): void { nb_done(false, 'error', $m, 400); };
+
+if (!isset(NB_CITIES[$city])) $err('Please choose a town: Batavia, Geneva, or St. Charles.');
+if (mb_strlen($message) < 10 || mb_strlen($message) > NB_MSG_MAX) $err('Please write a message of 10 to 500 characters.');
+if ($email === '' || strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) $err('Please enter a valid email address. It stays private.');
+if (mb_strlen($from) > 60) $err('Please keep your name under 60 characters.');
+
+$kind = '';
+$species = null;
+$title = '';
+$seenPlace = '';
+$seenDate = null;
+$contactMode = 'relay';
+$phone = null;
+if ($board === 'shoutout') {
+    $title = submit_clean((string)($_POST['honoree'] ?? ''), 120);
+    if (mb_strlen($title) < 2 || mb_strlen($title) > 100) $err('Please name the person, team, or business you’re thanking.');
+} elseif ($board === 'milestone') {
+    $kind = strtolower(trim((string)($_POST['kind'] ?? '')));
+    if (!isset(NB_MILESTONES[$kind])) $err('Please choose the type of milestone.');
+    $title = submit_clean((string)($_POST['honoree'] ?? ''), 120);
+    if (mb_strlen($title) < 2 || mb_strlen($title) > 100) $err('Please enter who the milestone is for.');
+} else { // pet
+    $kind = strtolower(trim((string)($_POST['kind'] ?? '')));
+    if (!isset(NB_PET_KINDS[$kind])) $err('Please choose Lost or Found.');
+    $species = strtolower(trim((string)($_POST['species'] ?? '')));
+    if (!isset(NB_SPECIES[$species])) $err('Please choose the kind of animal.');
+    $title = submit_clean((string)($_POST['pet_name'] ?? ''), 60);
+    if ($title === '') {
+        $title = NB_PET_KINDS[$kind] . ' ' . NB_SPECIES[$species];
+    }
+    $seenPlace = submit_clean((string)($_POST['seen_place'] ?? ''), 160);
+    if (mb_strlen($seenPlace) < 3 || mb_strlen($seenPlace) > 140) $err('Please enter where the pet was last seen (a street corner or landmark is best).');
+    $seenDate = trim((string)($_POST['seen_date'] ?? ''));
+    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $seenDate)) $err('Please enter the date the pet was last seen.');
+    $today = poll_now()->format('Y-m-d');
+    if ($seenDate > $today) $err('The last-seen date can’t be in the future.');
+    if ($seenDate < poll_now()->modify('-60 days')->format('Y-m-d')) $err('Please use a last-seen date within the past 60 days.');
+    $contactMode = strtolower(trim((string)($_POST['contact_mode'] ?? 'relay')));
+    if (!in_array($contactMode, NB_CONTACT_MODES, true)) $contactMode = 'relay';
+    if ($contactMode === 'phone') {
+        $phone = nb_normalize_phone((string)($_POST['phone'] ?? ''));
+        if ($phone === null) $err('Please enter a 10-digit phone number to show, or choose another contact option.');
+    }
+}
+
+$publicBlob = $title . ' ' . $message . ' ' . $from . ' ' . $seenPlace;
+$hadContact = nb_has_contact($publicBlob);
+$title = nb_strip_contacts($title);
+$message = nb_strip_contacts($message);
+$from = nb_strip_contacts($from);
+$seenPlace = nb_strip_contacts($seenPlace);
+if (mb_strlen($title) < 2) $err('Please enter a name that doesn’t include an email or phone number.');
+if (mb_strlen($message) < 10) $err('Please write a message that doesn’t include an email or phone number.');
+if (nb_is_test($message) && !nb_is_test($title)) {
+    $title = 'TEST: ' . $title;
+}
+
+$incoming = nb_incoming_photo();
+$encoded = null;
+if ($incoming) {
+    $e = (int)$incoming['error'];
+    if ($e === UPLOAD_ERR_INI_SIZE || $e === UPLOAD_ERR_FORM_SIZE || $incoming['size'] > NB_PHOTO_MAX_BYTES) {
+        $err('The photo must be 8 MB or smaller.');
+    }
+    if ($e !== UPLOAD_ERR_OK || !is_uploaded_file($incoming['tmp_name'])) {
+        $err('The photo could not be uploaded. Please try a JPEG, PNG, HEIC, or WebP file.');
+    }
+    if ($board === 'shoutout') {
+        $err('Shout-Outs don’t take photos. Please remove the photo and try again.');
+    }
+    try {
+        $encoded = nb_reencode_upload($incoming['tmp_name'], $incoming['size']);
+    } catch (Throwable $ex) {
+        $m = $ex->getMessage();
+        if ($m === 'photo too small') $err('Please use a photo at least 400 pixels on the long edge.');
+        if ($m === 'heic unsupported') $err('This server could not read that HEIC photo. Please upload a JPEG, PNG, or WebP instead.');
+        if ($m === 'photo too large') $err('The photo must be 8 MB or smaller.');
+        $err('The photo could not be read. Please use a JPEG, PNG, HEIC, or WebP file.');
+    }
+}
+$cleanup = function () use (&$encoded): void {
+    if ($encoded) { @unlink($encoded[0]); @unlink($encoded[1]); }
+};
+
+try {
+    $pdo = poll_db();
+    nb_init_schema($pdo);
+    $ip = poll_client_ip();
+    $ipHash = poll_hmac($ip, 'neighbors');
+    if (!poll_rate_limit($pdo, poll_hmac($ip, 'neighbors-rate'), 5, 3600)) {
+        $cleanup();
+        nb_done(false, 'error', 'You’ve sent several posts in a short time. Please wait a bit and try again.', 429);
+    }
+    $titleKey = submit_title_key($board . ' ' . $title . ' ' . $city . ' ' . mb_substr($message, 0, 40));
+    $dup = $pdo->prepare('SELECT status FROM neighbors_posts WHERE ip_hash = ? AND title_key = ? AND created_at >= (NOW() - INTERVAL 7 DAY) LIMIT 1');
+    $dup->execute([$ipHash, $titleKey]);
+    $prev = $dup->fetchColumn();
+    if ($prev !== false) {
+        $cleanup();
+        nb_done(true, $prev === 'published' ? 'published' : 'held', $prev === 'published' ? 'Thanks! This one is already on the Community Board.' : $heldMsg);
+    }
+
+    $reasons = nb_screen($pdo, [
+        'board' => $board, 'title' => $title, 'title_key' => $titleKey, 'message' => $message,
+        'from_name' => $from, 'seen_place' => $seenPlace, 'had_contact' => $hadContact,
+    ]);
+    if ($tooFast) $reasons[] = 'sent too fast';
+    if ($board !== 'pet') {
+        $reasons[] = 'review before posting';
+    }
+    $status = $reasons ? 'held' : 'published';
+
+    $lat = null; $lng = null; $geo = null;
+    if ($board === 'pet') {
+        $hit = nb_geocode($pdo, $seenPlace, $city);
+        if ($hit) {
+            $lat = $hit['lat']; $lng = $hit['lng']; $geo = 'ok';
+        } else {
+            $geo = 'town-only';
+        }
+    }
+    $now = poll_now();
+    $expires = $board === 'pet' ? $now->modify('+' . NB_PET_DAYS . ' days') : $now->modify('+' . NB_POST_DAYS . ' days');
+    $token = $board === 'pet' ? bin2hex(random_bytes(16)) : null;
+    $photoStatus = $encoded ? 'held' : 'none';
+    $st = $pdo->prepare('INSERT INTO neighbors_posts (board, kind, species, title, title_key, city, message, from_name, seen_place, seen_date, lat, lng, geocode_status, contact_mode, phone, email, photo, photo_status, owner_token, ip_hash, status, hold_reason, expires_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+    $st->execute([
+        $board, $kind, $species, $title, $titleKey, $city, $message, $from !== '' ? $from : null,
+        $board === 'pet' ? $seenPlace : null, $board === 'pet' ? $seenDate : null, $lat, $lng, $geo,
+        $contactMode, $phone, $email,
+        $encoded ? json_encode(['w' => $encoded[2], 'h' => $encoded[3]]) : null, $photoStatus,
+        $token ? hash('sha256', $token) : null, $ipHash, $status,
+        $reasons ? mb_substr(implode(', ', array_unique($reasons)), 0, 250) : ($encoded ? 'photo for review' : null),
+        $expires->format('Y-m-d H:i:s'),
+    ]);
+    $id = (int)$pdo->lastInsertId();
+    if ($encoded) {
+        try {
+            nb_store_private($id, $encoded[0], $encoded[1]);
+        } catch (Throwable $ex) {
+            $cleanup();
+            $pdo->prepare("UPDATE neighbors_posts SET photo_status = 'none', photo = NULL WHERE id = ?")->execute([$id]);
+        }
+    }
+    $extra = [];
+    if ($token) {
+        $extra['reunite_url'] = 'https://foxvalleydailydigest.com/api/neighbors.php?action=reunite&id=' . $id . '&t=' . $token;
+    }
+    if ($status === 'published') {
+        try {
+            nb_write_json($pdo);
+        } catch (Throwable $ex) {
+            error_log('neighbors.json write failed');
+        }
+        $msg = 'Thanks! Your pet is now on the Lost & Found board and map. It stays up for 30 days.';
+        if ($encoded) {
+            $msg .= ' The photo appears after a quick review.';
+        }
+        nb_done(true, 'published', $msg, 200, $extra + ['id' => $id]);
+    }
+    nb_done(true, 'held', $heldMsg, 200, $extra);
+} catch (Throwable $e) {
+    $cleanup();
+    error_log('neighbors failed: ' . get_class($e) . ' ' . $e->getMessage());
+    nb_done(false, 'error', 'Your post could not be saved just now. Please try again shortly.', 500);
+}
