@@ -146,13 +146,17 @@ function aal_public_question(array $r): array {
 
 function aal_public_answer(array $r): array {
     $official = !empty($r['is_official']);
+    $body = (string)$r['body'];
+    if ($official) {
+        $body = aal_polish_official_html($body);
+    }
     return [
         'id' => (int)$r['id'],
         'question_id' => (int)$r['question_id'],
         'display_name' => (string)$r['display_name'],
         'town' => (string)$r['town'],
         'town_label' => aal_town_label((string)$r['town']),
-        'body' => (string)$r['body'],
+        'body' => $body,
         'body_format' => $official ? 'html' : 'text',
         'is_official' => $official,
         'upvotes' => (int)$r['upvotes'],
@@ -614,33 +618,66 @@ function aal_safe_url(string $url): ?string {
     return $scheme . '://' . $host . $port . $path . $query . $frag;
 }
 
+function aal_esc(string $s): string {
+    return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+/** Escape text, turning paired **bold** into <strong> and dropping unmatched **. */
+function aal_format_text(string $s): string {
+    $out = '';
+    $pos = 0;
+    if (preg_match_all('/\*\*(.+?)\*\*/us', $s, $matches, PREG_OFFSET_CAPTURE | PREG_SET_ORDER)) {
+        foreach ($matches as $hit) {
+            $start = (int)$hit[0][1];
+            $out .= aal_esc(str_replace('**', '', substr($s, $pos, $start - $pos)));
+            $out .= '<strong>' . aal_esc(str_replace('**', '', (string)$hit[1][0])) . '</strong>';
+            $pos = $start + strlen($hit[0][0]);
+        }
+    }
+    $out .= aal_esc(str_replace('**', '', substr($s, $pos)));
+    return $out;
+}
+
+function aal_anchor(string $url, string $innerHtml): string {
+    $safe = aal_safe_url($url);
+    if ($safe === null) {
+        return $innerHtml;
+    }
+    return '<a href="' . aal_esc($safe) . '" target="_blank" rel="noopener noreferrer">' . $innerHtml . '</a>';
+}
+
+/**
+ * Render a tight markdown subset. Both **[Name](url)** and [**Name**](url)
+ * become a bold link. Leftover unmatched ** is stripped, never shown.
+ */
 function aal_inline_md(string $s): string {
     $out = '';
     $pos = 0;
-    $re = '/\*\*(.+?)\*\*|\[([^\[\]]+)\]\(([^)\s]+)\)/us';
+    $re = '/\*\*\[([^\[\]]+)\]\(([^)\s]+)\)\*\*|\[([^\[\]]+)\]\(([^)\s]+)\)|\*\*(.+?)\*\*/us';
     if (preg_match_all($re, $s, $matches, PREG_OFFSET_CAPTURE | PREG_SET_ORDER)) {
         foreach ($matches as $hit) {
             $start = (int)$hit[0][1];
-            $out .= htmlspecialchars(substr($s, $pos, $start - $pos), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+            $out .= aal_format_text(substr($s, $pos, $start - $pos));
             $full = $hit[0][0];
-            if (str_starts_with($full, '**')) {
-                $inner = $hit[1][0] ?? '';
-                $out .= '<strong>' . aal_inline_md($inner) . '</strong>';
+            if (str_starts_with($full, '**[')) {
+                $label = str_replace('**', '', (string)($hit[1][0] ?? ''));
+                $out .= aal_anchor((string)($hit[2][0] ?? ''), '<strong>' . aal_esc($label) . '</strong>');
+            } elseif (str_starts_with($full, '[')) {
+                $out .= aal_anchor((string)($hit[4][0] ?? ''), aal_format_text((string)($hit[3][0] ?? '')));
             } else {
-                $label = htmlspecialchars((string)($hit[2][0] ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-                $url = aal_safe_url((string)($hit[3][0] ?? ''));
-                if ($url !== null) {
-                    $href = htmlspecialchars($url, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-                    $out .= '<a href="' . $href . '" target="_blank" rel="noopener noreferrer">' . $label . '</a>';
-                } else {
-                    $out .= $label;
-                }
+                $out .= '<strong>' . aal_inline_md((string)($hit[5][0] ?? '')) . '</strong>';
             }
             $pos = $start + strlen($full);
         }
     }
-    $out .= htmlspecialchars(substr($s, $pos), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $out .= aal_format_text(substr($s, $pos));
     return $out;
+}
+
+/** Fix already-stored official HTML that still contains markdown asterisks. */
+function aal_polish_official_html(string $html): string {
+    $html = preg_replace('/\*\*(.+?)\*\*/us', '<strong>$1</strong>', $html) ?? $html;
+    return str_replace('**', '', $html);
 }
 
 /**
@@ -694,7 +731,7 @@ function aal_official_html(string $md): string {
     }
     $flushPara();
     $flushList();
-    return implode('', $blocks);
+    return aal_polish_official_html(implode('', $blocks));
 }
 
 /** @return list<array{id:int,text:string,town:string,created:string}> */

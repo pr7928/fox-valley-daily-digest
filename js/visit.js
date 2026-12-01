@@ -23,9 +23,15 @@
     return !!(a && (a.is_official === true || a.is_official === 1 || a.is_official === "1"));
   }
 
+  function polishOfficialHtml(html) {
+    // Stored answers may still contain markdown ** around names inside links.
+    html = String(html || "").replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>");
+    return html.replace(/\*\*/g, "");
+  }
+
   function officialBody(a) {
-    // Server already sanitized official HTML (bold, links, short lists only).
-    if (a && (a.body_format === "html" || isOfficial(a))) return a.body || "";
+    // Server sanitizes official HTML (bold, links, short lists only).
+    if (a && (a.body_format === "html" || isOfficial(a))) return polishOfficialHtml(a.body || "");
     return esc(a && a.body);
   }
 
