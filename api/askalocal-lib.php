@@ -192,8 +192,11 @@ function aal_live_threads(PDO $pdo): array {
     }
     $ids = array_map(static fn($r) => (int)$r['id'], $qs);
     $in = implode(',', array_map('intval', $ids));
+    $order = aal_has_column($pdo, 'askalocal_answers', 'is_official')
+        ? 'is_official DESC, upvotes DESC, created_at DESC, id DESC'
+        : 'upvotes DESC, created_at DESC, id DESC';
     $ans = $pdo->query("SELECT * FROM askalocal_answers WHERE status = 'published' AND question_id IN ($in)
-        ORDER BY is_official DESC, upvotes DESC, created_at DESC, id DESC")->fetchAll(PDO::FETCH_ASSOC);
+        ORDER BY {$order}")->fetchAll(PDO::FETCH_ASSOC);
     $byQ = [];
     foreach ($ans as $a) {
         $byQ[(int)$a['question_id']][] = aal_public_answer($a);
@@ -219,9 +222,13 @@ function aal_has_column(PDO $pdo, string $table, string $col): bool {
 }
 
 function aal_has_index(PDO $pdo, string $table, string $name): bool {
-    $st = $pdo->prepare("SHOW INDEX FROM {$table} WHERE Key_name = ?");
-    $st->execute([$name]);
-    return (bool)$st->fetch();
+    $rows = $pdo->query("SHOW INDEX FROM {$table}")->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    foreach ($rows as $r) {
+        if (($r['Key_name'] ?? '') === $name) {
+            return true;
+        }
+    }
+    return false;
 }
 
 /** Add official-answer columns. Safe to call on every request. */
@@ -230,20 +237,23 @@ function aal_migrate(PDO $pdo): void {
     if ($done) {
         return;
     }
-    if (!aal_has_column($pdo, 'askalocal_answers', 'is_official')) {
-        $pdo->exec("ALTER TABLE askalocal_answers ADD COLUMN is_official TINYINT(1) NOT NULL DEFAULT 0");
-    }
-    $col = $pdo->query("SHOW COLUMNS FROM askalocal_answers LIKE 'body'")->fetch(PDO::FETCH_ASSOC);
-    $type = strtolower((string)($col['Type'] ?? ''));
-    if ($col && str_contains($type, 'varchar')) {
-        $pdo->exec("ALTER TABLE askalocal_answers MODIFY body TEXT NOT NULL");
-    }
-    if (!aal_has_column($pdo, 'askalocal_answers', 'official_of')) {
-        $pdo->exec("ALTER TABLE askalocal_answers ADD COLUMN official_of INT UNSIGNED
-            GENERATED ALWAYS AS (IF(is_official = 1 AND status = 'published', question_id, NULL)) STORED");
-    }
-    if (!aal_has_index($pdo, 'askalocal_answers', 'uniq_aal_official')) {
-        $pdo->exec("ALTER TABLE askalocal_answers ADD UNIQUE KEY uniq_aal_official (official_of)");
+    try {
+        if (!aal_has_column($pdo, 'askalocal_answers', 'is_official')) {
+            $pdo->exec("ALTER TABLE askalocal_answers ADD COLUMN is_official TINYINT(1) NOT NULL DEFAULT 0");
+        }
+        $col = $pdo->query("SHOW COLUMNS FROM askalocal_answers LIKE 'body'")->fetch(PDO::FETCH_ASSOC);
+        $type = strtolower((string)($col['Type'] ?? ''));
+        if ($col && str_contains($type, 'varchar')) {
+            $pdo->exec("ALTER TABLE askalocal_answers MODIFY body TEXT NOT NULL");
+        }
+        if (!aal_has_column($pdo, 'askalocal_answers', 'official_of')) {
+            $pdo->exec("ALTER TABLE askalocal_answers ADD COLUMN official_of INT UNSIGNED GENERATED ALWAYS AS (IF(is_official = 1 AND status = 'published', question_id, NULL)) STORED");
+        }
+        if (aal_has_column($pdo, 'askalocal_answers', 'official_of') && !aal_has_index($pdo, 'askalocal_answers', 'uniq_aal_official')) {
+            $pdo->exec("ALTER TABLE askalocal_answers ADD UNIQUE KEY uniq_aal_official (official_of)");
+        }
+    } catch (Throwable $e) {
+        error_log('askalocal migrate failed: ' . $e->getMessage());
     }
     $done = true;
 }
