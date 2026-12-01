@@ -3,11 +3,12 @@
  * Reader Photo of the Day upload endpoint (POST multipart/form-data).
  * Stores a re-encoded copy (no EXIF/GPS) outside public_html and a database row
  * with status "new". NOTHING is published from here, and no email is sent.
+ * After the row is saved, the screening routine is woken (event photo.submitted).
  */
 declare(strict_types=1);
 require __DIR__ . '/photo-lib.php';
 
-const PHOTO_THANKS = 'Thanks! Your photo is in our review queue. We pick one reader photo each day and always credit the photographer. Nothing is posted automatically.';
+const PHOTO_THANKS = 'Thanks! Your photo usually appears within minutes after a quick check, with full credit to you.';
 
 function photo_page(bool $ok, string $message, int $code): void {
     http_response_code($code);
@@ -164,6 +165,7 @@ try {
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
     $stmt->execute([$ref, $caption, $city, $spot !== '' ? $spot : null, $credit, $handle !== '' ? $handle : null,
         $email, $ipHash, $sha, $type, $w, $h, 'new', $isTest]);
+    photo_queue_webhook($pdo, (int)$pdo->lastInsertId());
     photo_done(true, PHOTO_THANKS);
 } catch (Throwable $e) {
     error_log('photo submit failed: ' . get_class($e));

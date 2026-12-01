@@ -11,7 +11,7 @@
  *
  * POST (JSON or form):
  *   {action:"tally", client?}
- *   {action:"vote", photo:"YYYY-MM-DD", client?, t? or t0?, website?}
+ *   {action:"vote", photo:"YYYY-MM-DD" or "YYYY-MM-DD-N" (a photo key), client?, t? or t0?, website?}
  * Token (X-Pipeline-Token) only:
  *   {action:"results", week:"YYYY-MM-DD"}
  *   {action:"purge_test"}
@@ -215,7 +215,7 @@ if ($action === 'vote') {
         poll_json($payload, 400);
     }
     $photo = (string)($in['photo'] ?? '');
-    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $photo) && !($isPipe && preg_match('/^test-[a-z0-9-]{1,19}$/', $photo))) {
+    if (!preg_match('/^\d{4}-\d{2}-\d{2}(-\d{1,3})?$/', $photo) && !($isPipe && preg_match('/^test-[a-z0-9-]{1,19}$/', $photo))) {
         $payload = ['ok' => false, 'error' => 'Unknown photo.'];
         if ($asForm) {
             pv_form_redirect($payload, 400);

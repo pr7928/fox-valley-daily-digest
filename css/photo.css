@@ -114,8 +114,10 @@ span.rp-handle { min-height: 0; }
 .rp-recent { margin-top: 2.6rem; }
 .rp-recent__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.8rem; }
 .rp-recent__head h2 { margin: 0; font-family: var(--font-display); color: var(--navy); font-size: 1.4rem; }
-.rp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
-.rp-grid--archive { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Flex rows (not grid) so a short last row stays centered under the full rows. */
+.rp-grid { --cols: 4; --gap: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+.rp-grid > .rp-thumb { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); min-width: 0; }
+.rp-grid--archive { --cols: 3; }
 .rp-thumb { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--card-border); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 6px 18px rgba(11, 61, 92, 0.06); }
 .rp-thumb:hover { border-color: var(--gold); color: inherit; }
 .rp-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--navy-deep); }
@@ -133,14 +135,13 @@ span.rp-handle { min-height: 0; }
 @media (max-width: 900px) {
   .rp-form-wrap { grid-template-columns: 1fr; }
   .rp-form, .rp-thanks, .rp-form-intro { grid-column: 1; grid-row: auto; }
-  .rp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rp-grid--archive { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rp-grid, .rp-grid--archive { --cols: 2; }
 }
 @media (max-width: 560px) {
   .rp-row { grid-template-columns: 1fr; }
   .rp-form, .rp-thanks { padding: 1rem; }
   .rp-feature__body { padding: 0.9rem 1rem 1rem; }
-  .rp-grid--archive { grid-template-columns: 1fr; }
+  .rp-grid--archive { --cols: 1; }
   .rp-pager { grid-template-columns: 1fr 1fr; }
   .rp-pager a:nth-child(2) { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
 }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ask the Digest · Fox Valley Daily Digest</title>
-  <meta name="description" content="Ask a hyper-local question about Batavia, Geneva, or St. Charles. We check the public record and publish the answer.">
+  <meta name="description" content="Ask a hyper-local question about Batavia, Geneva, or St. Charles. Answers usually arrive within minutes.">
   <link rel="canonical" href="https://foxvalleydailydigest.com/ask/">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
@@ -67,9 +67,9 @@
 }
 .ask-page .ask-empty { margin: 0; max-width: 38rem; color: var(--muted); }
 </style>
-  <script src="../js/ask.js?v=55" defer></script>
+  <script src="../js/ask.js?v=74" defer></script>
   <script src="../js/main.js?v=57" defer></script>
-  <link rel="stylesheet" href="../css/nav.css?v=10f4a6b184"><script src="../js/nav-more.js?v=435afd8837" defer></script>
+  <link rel="stylesheet" href="../css/ask.css?v=72">  <link rel="stylesheet" href="../css/nav.css?v=530c10c76b"><script src="../js/nav-more.js?v=435afd8837" defer></script>
 </head>
 <body class="ask-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -93,7 +93,7 @@
           <li class="nav__ask nav__top"><a href="../ask/" aria-current="page">Ask Question</a></li>
           <li class="nav__community nav__top"><a href="../community/">Community</a></li>
           <li class="nav__submit nav__top"><a href="../submit/">Submit Events/Tips</a></li>
-          <li class="nav__more nav__more--current"><button class="nav__more-btn" type="button" aria-expanded="false" aria-controls="nav-more-menu" aria-haspopup="true">More<svg class="nav__caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="nav__menu" id="nav-more-menu"><li class="nav__submit nav__dup"><a href="../submit/">Submit Events/Tips</a></li><li class="nav__ask nav__dup"><a href="../ask/" aria-current="page">Ask Question</a></li><li class="nav__poll nav__dup"><a href="../polls/">Weekly Poll</a></li><li class="nav__games nav__item"><a href="../games/">Games</a></li><li class="nav__building nav__item"><a href="../building/">Building Map</a></li><li class="nav__connect nav__item"><a href="../connect/">Let’s Connect</a></li><li class="nav__comments nav__item"><a href="../#comments">Comments</a></li><li class="nav__jobs nav__item"><a href="../jobs/">Local Jobs</a></li><li class="nav__realestate nav__item"><a href="../real-estate/">Local Real Estate</a></li><li class="nav__forsale nav__item"><a href="../for-sale/">For Sale</a></li><li class="nav__deals nav__item"><a href="../deals/">Local Deals</a></li><li class="nav__correspondents nav__item"><a href="../correspondents/">Correspondents</a></li><li class="nav__motivation nav__item"><a href="../motivation/">Message of the Day</a></li><li class="nav__visit nav__item"><a href="../visit/">Visitors</a></li></ul></li>
+          <li class="nav__more nav__more--current"><button class="nav__more-btn" type="button" aria-expanded="false" aria-controls="nav-more-menu" aria-haspopup="true">More<svg class="nav__caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="nav__menu" id="nav-more-menu"><li class="nav__submit nav__dup"><a href="../submit/">Submit Events/Tips</a></li><li class="nav__ask nav__dup"><a href="../ask/" aria-current="page">Ask Question</a></li><li class="nav__poll nav__dup"><a href="../polls/">Weekly Poll</a></li><li class="nav__games nav__item"><a href="../games/">Games</a></li><li class="nav__building nav__item"><a href="../building/">What’s Being Built</a></li><li class="nav__connect nav__item"><a href="../connect/">Let’s Connect</a></li><li class="nav__photos nav__item"><a href="../photos/">Photo Gallery</a></li><li class="nav__comments nav__item"><a href="../#comments">Comments</a></li><li class="nav__deals nav__item"><a href="../deals/">Local Deals</a></li><li class="nav__correspondents nav__item"><a href="../correspondents/">Correspondents</a></li><li class="nav__motivation nav__item"><a href="../motivation/">Message of the Day</a></li><li class="nav__visit nav__item"><a href="../visit/">Visiting the Fox Valley</a></li><li class="nav__jobs nav__item"><a href="../jobs/">Local Jobs</a></li><li class="nav__realestate nav__item"><a href="../real-estate/">Local Real Estate</a></li><li class="nav__forsale nav__item"><a href="../for-sale/">For Sale</a></li></ul></li>
           </ul>
       </nav>
     </div>
@@ -109,7 +109,7 @@
 <h2 id="ask-title">Have a hyper-local question?</h2>
 </div>
 <div class="ask-card__body">
-<p class="ask-card__pitch">Wondering what they’re building on Randall near Fabyan, or why the sirens are testing today? Send it in. We check the public record and publish the answer.</p>
+<p class="ask-card__pitch">Wondering what they’re building on Randall near Fabyan, or why the sirens are testing today? Send it in. Answers usually arrive within minutes.</p>
 <form class="ask-form" method="post" action="/api/ask.php">
 <p class="ask-error" hidden role="alert"></p>
 <label for="ask-question">Your question</label>
@@ -126,7 +126,7 @@
 <input id="ask-name" name="name" type="text" maxlength="80" autocomplete="nickname">
 <label for="ask-email">Email <span class="ask-optional">(optional, so we can tell you when it’s answered)</span></label>
 <input id="ask-email" name="email" type="email" maxlength="254" autocomplete="email">
-<p class="ask-privacy">Email is optional and covered by our privacy note: we never sell, rent, or share your information.</p>
+<p class="ask-privacy">We look up the public record and usually post an answer within minutes. Email is optional; we never sell, rent, or share your information.</p>
 <div class="ask-hp" aria-hidden="true">
 <label for="ask-website">Leave this field blank</label>
 <input type="text" id="ask-website" name="website" tabindex="-1" autocomplete="off">
@@ -135,7 +135,7 @@
 </form>
 <div class="ask-thanks" hidden>
 <p class="ask-thanks__label">Question received</p>
-<p data-ask-message>Thanks. We review questions and publish answers on the Ask the Digest page — nothing is posted automatically.</p>
+<p data-ask-message>Thanks. Your question is in. Answers usually arrive within minutes and appear on the Ask the Digest page.</p>
 </div>
 <p class="ask-card__links"><a href="#answers">See answered questions</a><a href="../submit/">Submit an event or tip</a></p>
 </div>
@@ -145,12 +145,13 @@
 
           <p class="section__kicker">Community questions</p>
           <h1 class="today-title" style="margin-bottom:0.7rem">Ask the Digest</h1>
-          <p style="margin:0 0 1.5rem;color:var(--muted);max-width:38rem">Hyper-local questions from Batavia, Geneva, and St. Charles readers. We look up the public record and post a short, sourced answer. Nothing is published until it has been checked.</p>
+          <p style="margin:0 0 1.5rem;color:var(--muted);max-width:38rem">Hyper-local questions from Batavia, Geneva, and St. Charles readers. We look up the public record and post a short, sourced answer. Answers usually arrive within minutes.</p>
           <div id="answers">
-          <section class="ask-qa" aria-labelledby="ask-qa-title">
+          <div id="ask-live" class="ask-live" hidden></div>
+<section class="ask-qa" aria-labelledby="ask-qa-title">
 <h2 id="ask-qa-title" class="ask-qa__title">Questions &amp; Answers</h2>
 <div class="ask-qa__list">
-<article class="ask-answer" id="ask-2"><h2>Where is the new Texas Roadhouse restaurant being built?</h2><p class="ask-answer__credit">Jenny, Batavia</p><p class="ask-answer__dates"><span>Asked: Nov 30, 2026</span><span>Answered: Dec 1, 2026</span></p><p class="ask-answer__body">Texas Roadhouse plans to build at 275 N. Randall Road in Batavia, in the Windpointe Retail Center on the northwest side of the Randall Road and McKee Street intersection. The restaurant will sit on a newly platted outlot, across the parking lot from Kohl's and near the Pickled! indoor pickleball facility. The planned restaurant is about 7,926 square feet. On Sept. 21, 2026, the Batavia City Council unanimously approved an economic development agreement for the project. The city says that agreement does not approve the site plan or design, which still go through Plan Commission and design review. In October, the city administrator reported that Texas Roadhouse had submitted building permits and plans and is aiming to start construction in spring 2027. No opening date has been announced.</p><p class="ask-answer__sources">Sources: <a href="https://bataviail.community.highbond.com/document/56bc50ea-944b-4b5f-998f-4339e27d3030/" rel="noopener noreferrer" target="_blank">City of Batavia agenda memo: Texas Roadhouse economic development agreement (Sept. 2026)</a>, <a href="https://www.dailyherald.com/2026/09/28/batavia-oks-sales-tax-rebate-for-proposed-texas-roadhouse/" rel="noopener noreferrer" target="_blank">Daily Herald: Batavia OKs sales tax rebate for proposed Texas Roadhouse</a>, <a href="https://www.shawlocal.com/kane-county-chronicle/2026/10/07/texas-roadhouse-gets-tax-assist-to-open-in-batavia/" rel="noopener noreferrer" target="_blank">Shaw Local: Texas Roadhouse gets tax assist to open in Batavia</a>, <a href="https://whatnow.com/chicago/restaurants/new-texas-roadhouse-planned-for-batavia-shopping-center/" rel="noopener noreferrer" target="_blank">WhatNow Chicago: New Texas Roadhouse planned for Batavia shopping center</a>, <a href="https://citizenportal.ai/articles/11303279/illinois/kane-county/batavia/city-administrator-outlines-texas-roadhouse-permit-new-tif-work-and-publicworks-updates" rel="noopener noreferrer" target="_blank">Citizen Portal: City administrator outlines Texas Roadhouse permit (Oct. 20, 2026)</a></p></article>
+<article class="ask-answer ask-answer--official" id="ask-2" data-question-id="2"><h2 class="ask-q"><span class="ask-q__label">Question:</span>&nbsp;<span class="ask-q__text">Where is the new Texas Roadhouse restaurant being built?</span></h2><p class="ask-answer__credit">Jenny, Batavia</p><p class="ask-answer__dates"><span>Asked: Nov 30, 2026</span><span>Answered: Dec 1, 2026</span></p><p class="ask-a__badge">Answered by the Digest</p><p class="ask-answer__body">Texas Roadhouse plans to build at 275 N. Randall Road in Batavia, in the Windpointe Retail Center on the northwest side of the Randall Road and McKee Street intersection. The restaurant will sit on a newly platted outlot, across the parking lot from Kohl's and near the Pickled! indoor pickleball facility. The planned restaurant is about 7,926 square feet. On Sept. 21, 2026, the Batavia City Council unanimously approved an economic development agreement for the project. The city says that agreement does not approve the site plan or design, which still go through Plan Commission and design review. In October, the city administrator reported that Texas Roadhouse had submitted building permits and plans and is aiming to start construction in spring 2027. No opening date has been announced.</p><p class="ask-a__disclaimer">Recommendations based on public ratings and reviews. Please verify hours before visiting.</p><p class="ask-answer__sources">Sources: <a href="https://bataviail.community.highbond.com/document/56bc50ea-944b-4b5f-998f-4339e27d3030/" rel="noopener noreferrer" target="_blank">City of Batavia agenda memo: Texas Roadhouse economic development agreement (Sept. 2026)</a>, <a href="https://www.dailyherald.com/2026/09/28/batavia-oks-sales-tax-rebate-for-proposed-texas-roadhouse/" rel="noopener noreferrer" target="_blank">Daily Herald: Batavia OKs sales tax rebate for proposed Texas Roadhouse</a>, <a href="https://www.shawlocal.com/kane-county-chronicle/2026/10/07/texas-roadhouse-gets-tax-assist-to-open-in-batavia/" rel="noopener noreferrer" target="_blank">Shaw Local: Texas Roadhouse gets tax assist to open in Batavia</a>, <a href="https://whatnow.com/chicago/restaurants/new-texas-roadhouse-planned-for-batavia-shopping-center/" rel="noopener noreferrer" target="_blank">WhatNow Chicago: New Texas Roadhouse planned for Batavia shopping center</a>, <a href="https://citizenportal.ai/articles/11303279/illinois/kane-county/batavia/city-administrator-outlines-texas-roadhouse-permit-new-tif-work-and-publicworks-updates" rel="noopener noreferrer" target="_blank">Citizen Portal: City administrator outlines Texas Roadhouse permit (Oct. 20, 2026)</a></p><p class="ask-invite">Live here? Add your local tip.</p><div class="ask-archive-replies" data-question-id="2"></div></article>
 </div>
 </section>
           </div>

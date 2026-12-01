@@ -1,8 +1,9 @@
 <?php
 /**
- * Token-protected Reader Photo review hook for the box pipeline.
+ * Token-protected Reader Photo screening hook for the box pipeline.
  * Same token as api/pipeline.php (config file outside public_html).
  * Actions: photo_caps, photo_export, photo_fetch, photo_status, photo_purge_test.
+ * Statuses: new (unscreened) -> published | rejected (reason; files deleted). Legacy: shortlisted, featured, declined.
  */
 declare(strict_types=1);
 require __DIR__ . '/photo-lib.php';
@@ -67,6 +68,7 @@ function photo_row(array $row, bool $withThumb): array {
         'status' => (string)$row['status'],
         'is_test' => (bool)$row['is_test'],
         'created_at' => (string)$row['created_at'],
+        'reject_reason' => (string)($row['reject_reason'] ?? ''),
     ];
     if ($withThumb) {
         [, $thumb] = photo_paths((string)$row['ref']);
@@ -109,12 +111,46 @@ if ($action === 'photo_fetch') {
 if ($action === 'photo_status') {
     $id = (int)($body['id'] ?? 0);
     $status = (string)($body['status'] ?? '');
-    if (!in_array($status, ['new', 'shortlisted', 'featured', 'declined'], true)) {
+    if (!in_array($status, ['new', 'shortlisted', 'featured', 'declined', 'published', 'rejected'], true)) {
         poll_json(['ok' => false, 'error' => 'Bad status'], 400);
+    }
+    $cur = $pdo->prepare('SELECT * FROM photo_submissions WHERE id = ?');
+    $cur->execute([$id]);
+    $row = $cur->fetch();
+    if (!$row) {
+        poll_json(['ok' => false, 'error' => 'Unknown photo'], 404);
+    }
+    $was = (string)$row['status'];
+    if ($status === 'rejected') {
+        $reason = (string)($body['reason'] ?? '');
+        if (!in_array($reason, ['nudity', 'sexual', 'violence', 'political', 'other'], true)) {
+            poll_json(['ok' => false, 'error' => 'Bad reason'], 400);
+        }
+        if ($was === 'published' || $was === 'featured') {
+            poll_json(['ok' => false, 'error' => 'Already published'], 409);
+        }
+        // Rejected photos are removed privately: delete both stored files, keep a metadata-only row.
+        $removed = 0;
+        foreach (photo_paths((string)$row['ref']) as $path) {
+            if (is_file($path) && @unlink($path)) {
+                $removed++;
+            }
+        }
+        $stmt = $pdo->prepare("UPDATE photo_submissions SET status = 'rejected', reject_reason = ? WHERE id = ?");
+        $stmt->execute([$reason, $id]);
+        poll_json(['ok' => true, 'updated' => $stmt->rowCount(), 'files_removed' => $removed, 'was' => $was]);
+    }
+    if ($status === 'published') {
+        if ($was === 'rejected') {
+            poll_json(['ok' => false, 'error' => 'Already rejected'], 409);
+        }
+        $stmt = $pdo->prepare("UPDATE photo_submissions SET status = 'published', published_at = COALESCE(published_at, ?) WHERE id = ?");
+        $stmt->execute([poll_now()->format('Y-m-d H:i:s'), $id]);
+        poll_json(['ok' => true, 'updated' => $stmt->rowCount(), 'was' => $was]);
     }
     $stmt = $pdo->prepare('UPDATE photo_submissions SET status = ? WHERE id = ?');
     $stmt->execute([$status, $id]);
-    poll_json(['ok' => true, 'updated' => $stmt->rowCount()]);
+    poll_json(['ok' => true, 'updated' => $stmt->rowCount(), 'was' => $was]);
 }
 
 if ($action === 'photo_purge_test') {

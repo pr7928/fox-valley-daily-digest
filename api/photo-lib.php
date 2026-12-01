@@ -1,12 +1,14 @@
 <?php
 /**
- * Reader Photo of the Day: shared helpers.
+ * Reader Photos: shared helpers.
  * Uploads are re-encoded (EXIF/GPS stripped) and stored OUTSIDE public_html.
- * Nothing here publishes anything; approved photos are published by the
- * daily pipeline after Paul approves them.
+ * Nothing here publishes anything. A new upload stays status "new" (private) and wakes the
+ * screening routine through the same webhook Ask a Local uses (event photo.submitted).
+ * The box screens it, then publishes or rejects it with photo_queue.py.
  */
 declare(strict_types=1);
 require_once __DIR__ . '/poll-lib.php';
+require_once __DIR__ . '/askalocal-lib.php'; // webhook plumbing (aal_webhook_boot, aal_webhook_post)
 
 const PHOTO_MAX_BYTES = 10485760;      // 10 MB
 const PHOTO_MAX_PIXELS = 60000000;     // 60 MP decode guard
@@ -37,6 +39,55 @@ function photo_init_schema(PDO $pdo): void {
         KEY idx_photo_ip (ip_hash, created_at),
         KEY idx_photo_sha (file_sha)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    static $migrated = false;
+    if ($migrated) {
+        return;
+    }
+    $migrated = true;
+    try {
+        foreach ([
+            'webhook_fired_at' => 'DATETIME NULL DEFAULT NULL',
+            'published_at' => 'DATETIME NULL DEFAULT NULL',
+            'reject_reason' => 'VARCHAR(20) NULL DEFAULT NULL',
+        ] as $col => $def) {
+            if (!aal_has_column($pdo, 'photo_submissions', $col)) {
+                $pdo->exec("ALTER TABLE photo_submissions ADD COLUMN {$col} {$def}");
+            }
+        }
+    } catch (Throwable $e) {
+        error_log('photo schema migration skipped');
+    }
+}
+
+/**
+ * Queue one fire-and-forget wake for a new, unscreened photo (event photo.submitted).
+ * At most one POST per photo (claimed in webhook_fired_at), never for TEST photos,
+ * sent after the reader's response is finished, 3 second timeout. Never throws.
+ */
+function photo_queue_webhook(PDO $pdo, int $id): void {
+    try {
+        aal_webhook_boot();
+        if ($id <= 0) {
+            return;
+        }
+        $st = $pdo->prepare("SELECT id, is_test FROM photo_submissions WHERE id = ? AND status = 'new'");
+        $st->execute([$id]);
+        $row = $st->fetch(PDO::FETCH_ASSOC);
+        if (!$row || (int)$row['is_test'] === 1) {
+            return;
+        }
+        $claim = $pdo->prepare("UPDATE photo_submissions SET webhook_fired_at = ? WHERE id = ? AND status = 'new' AND webhook_fired_at IS NULL");
+        $claim->execute([poll_now()->format('Y-m-d H:i:s'), $id]);
+        if ($claim->rowCount() < 1) {
+            return;
+        }
+        if (!isset($GLOBALS['aal_pending_webhooks']) || !is_array($GLOBALS['aal_pending_webhooks'])) {
+            $GLOBALS['aal_pending_webhooks'] = [];
+        }
+        $GLOBALS['aal_pending_webhooks'][] = ['event' => 'photo.submitted', 'id' => $id];
+    } catch (Throwable $e) {
+        error_log('photo webhook queue failed');
+    }
 }
 
 function photo_db(): PDO {
