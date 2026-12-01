@@ -106,9 +106,18 @@
     if (img.complete) { img.classList.add("is-ready"); }
     cap.textContent = g("caption");
     meta.textContent = "";
-    var bits = [];
-    if (g("town")) { bits.push(g("town")); }
-    meta.appendChild(document.createTextNode((g("town") ? g("town") + " · " : "") + "Photo by " + g("credit")));
+    var creditLabel = g("credit-label") || "Photo by";
+    var creditLead = (g("town") ? g("town") + " · " : "") + creditLabel + " ";
+    if (g("source-url")) {
+      meta.appendChild(document.createTextNode(creditLead));
+      var creditA = el("a", "", { href: g("source-url"), target: "_blank", rel: "noopener noreferrer" });
+      creditA.textContent = g("credit");
+      var srcSr = el("span", "visually-hidden"); srcSr.textContent = " (opens in a new tab)";
+      creditA.appendChild(srcSr);
+      meta.appendChild(creditA);
+    } else {
+      meta.appendChild(document.createTextNode(creditLead + g("credit")));
+    }
     if (g("handle")) {
       meta.appendChild(document.createTextNode(" "));
       if (g("handle-url")) {
