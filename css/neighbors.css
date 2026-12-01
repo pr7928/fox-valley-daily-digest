@@ -2,7 +2,7 @@
 .nb-hero { padding-bottom: 0.4rem; }
 .nb-lede { max-width: 46rem; margin: 0.4rem 0 1.1rem; font-size: 1.05rem; line-height: 1.55; color: var(--muted); }
 .nb-tabs {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem;
   margin: 0; padding: 0.35rem; background: var(--paper); border: 1px solid var(--card-border); border-radius: 999px;
 }
 .nb-tab {
@@ -104,17 +104,13 @@ html:not(.nb-js) .nb-panel { scroll-margin-top: calc(var(--header-h) + 1rem); }
 .nb-thanks__label { margin: 0 0 0.3rem; font: 700 0.8rem/1 var(--font-ui); letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-text, #8a6d10); }
 .nb-thanks a { overflow-wrap: anywhere; }
 
-/* Photos tab */
-.nb-photos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.1rem; align-items: stretch; }
-.nb-photos > div { min-width: 0; padding: 1.1rem 1.2rem; background: var(--paper); border: 1px solid var(--card-border); border-radius: var(--radius); }
-.nb-sub { margin: 0 0 0.7rem; font-family: var(--font-display); font-size: 1.3rem; color: var(--navy); }
-.nb-photos .nb-empty { margin: 0; }
-.nb-photo-today { display: block; color: inherit; text-decoration: none; }
-.nb-photo-today img { display: block; width: 100%; height: auto; border-radius: 10px; }
-.nb-photo-today__cap { display: block; margin-top: 0.5rem; font-weight: 600; }
-.nb-photo-today__cap small { display: block; font-weight: 500; color: var(--muted); }
-.nb-photos__how p { line-height: 1.55; }
-.nb-photos__btns { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+/* Link to the Photo Gallery under the lede (reader photos live on /photos/). */
+.nb-photos-link { margin: 0 0 0.15rem; font: 600 0.88rem/1.35 var(--font-ui); }
+.nb-photos-link a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--navy); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px;
+}
+.nb-photos-link a:hover { color: var(--navy-deep, var(--navy)); }
 
 @media (max-width: 860px) {
   .nb-pets { grid-template-columns: minmax(0, 1fr); }
@@ -122,8 +118,8 @@ html:not(.nb-js) .nb-panel { scroll-margin-top: calc(var(--header-h) + 1rem); }
   .nb-map { height: 320px; }
 }
 @media (max-width: 720px) {
-  .nb-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 18px; }
-  .nb-list, .nb-row, .nb-photos { grid-template-columns: minmax(0, 1fr); }
+  .nb-tabs { border-radius: 18px; }
+  .nb-list, .nb-row { grid-template-columns: minmax(0, 1fr); }
   .nb-card--pet { flex-direction: column; }
   .nb-card--pet .nb-card__photo { width: 100%; }
 }

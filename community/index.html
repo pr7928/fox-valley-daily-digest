@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Community Board · Fox Valley Daily Digest</title>
-  <meta name="description" content="Shout-Outs, Lost &amp; Found Pets, Milestones, and reader photos from neighbors in Batavia, Geneva, and St. Charles.">
+  <meta name="description" content="Shout-Outs, Lost &amp; Found Pets, and Milestones from neighbors in Batavia, Geneva, and St. Charles.">
   <link rel="canonical" href="https://foxvalleydailydigest.com/community/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Community Board · Fox Valley Daily Digest">
-  <meta property="og:description" content="Shout-Outs, Lost &amp; Found Pets, Milestones, and reader photos from your Fox Valley neighbors.">
+  <meta property="og:description" content="Shout-Outs, Lost &amp; Found Pets, and Milestones from your Fox Valley neighbors.">
   <meta property="og:url" content="https://foxvalleydailydigest.com/community/">
   <meta property="og:image" content="https://foxvalleydailydigest.com/images/og/latest.jpg">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
@@ -16,10 +16,10 @@
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
   <link rel="stylesheet" href="../css/styles.css?v=78">
-  <link rel="stylesheet" href="../css/neighbors.css?v=55">
+  <link rel="stylesheet" href="../css/neighbors.css?v=82">
   <link rel="stylesheet" href="../vendor/leaflet/leaflet.css?v=1.9.4">
   <script src="../vendor/leaflet/leaflet.js?v=1.9.4" defer></script>
-  <script src="../js/neighbors.js?v=55" defer></script>
+  <script src="../js/neighbors.js?v=82" defer></script>
   <script src="../js/main.js?v=57" defer></script>
   <link rel="stylesheet" href="../css/nav.css?v=530c10c76b"><script src="../js/nav-more.js?v=435afd8837" defer></script>
 </head>
@@ -55,9 +55,10 @@
       <div class="wrap">
         <p class="section__kicker">From Your Neighbors</p>
         <h1 class="today-title">Community Board</h1>
-        <p class="nb-lede">Thank a neighbor, help a lost pet get home, celebrate a milestone, and vote on reader photos from Batavia, Geneva, and St. Charles.</p>
+        <p class="nb-lede">Thank a neighbor, help a lost pet get home, or celebrate a milestone from Batavia, Geneva, and St. Charles.</p>
+        <p class="nb-photos-link"><a href="../photos/">See Reader Photos in the Photo Gallery</a></p>
         <p class="nb-corr"><a href="../correspondents/">Want to report what’s happening on your block? <strong>Become a Neighborhood Correspondent</strong> <span aria-hidden="true">→</span></a></p>
-        <nav class="nb-tabs" role="tablist" aria-label="Community Board sections"><a class="nb-tab" role="tab" id="tab-shout-outs" href="#shout-outs" aria-controls="panel-shout-outs" data-nb-tab="shout-outs">Shout-Outs</a><a class="nb-tab" role="tab" id="tab-pets" href="#pets" aria-controls="panel-pets" data-nb-tab="pets">Lost &amp; Found Pets</a><a class="nb-tab" role="tab" id="tab-milestones" href="#milestones" aria-controls="panel-milestones" data-nb-tab="milestones">Milestones</a><a class="nb-tab" role="tab" id="tab-photos" href="#photos" aria-controls="panel-photos" data-nb-tab="photos">Photos</a></nav>
+        <nav class="nb-tabs" role="tablist" aria-label="Community Board sections"><a class="nb-tab" role="tab" id="tab-shout-outs" href="#shout-outs" aria-controls="panel-shout-outs" data-nb-tab="shout-outs">Shout-Outs</a><a class="nb-tab" role="tab" id="tab-pets" href="#pets" aria-controls="panel-pets" data-nb-tab="pets">Lost &amp; Found Pets</a><a class="nb-tab" role="tab" id="tab-milestones" href="#milestones" aria-controls="panel-milestones" data-nb-tab="milestones">Milestones</a></nav>
       </div>
     </section>
     <section class="section nb-panels">
@@ -90,10 +91,6 @@
           <p class="nb-empty" data-nb-empty="milestone">No milestones yet. Share a birthday, anniversary, graduation, new baby, or Eagle Scout.</p><div class="nb-list" data-nb-list="milestone"></div>
           <details class="nb-form-wrap" id="post-milestone"><summary class="nb-form-toggle">Share a Milestone</summary><form class="nb-form" method="post" action="/api/neighbors.php" enctype="multipart/form-data" data-nb-form novalidate><p class="nb-form__intro">Birthdays, anniversaries, graduations, new babies, Eagle Scouts, and more. Milestones are reviewed before they appear.</p><div class="nb-row"><div class="field"><label for="nb-ms-kind">Milestone</label><select id="nb-ms-kind" name="kind" required><option value="">Choose one</option><option value="birthday">Birthday</option><option value="anniversary">Anniversary</option><option value="graduation">Graduation</option><option value="new-baby">New Baby</option><option value="eagle-scout">Eagle Scout</option><option value="other">Other</option></select></div><div class="field"><label for="nb-ms-city">Town</label><select id="nb-ms-city" name="city" required><option value="">Choose a town</option><option value="batavia">Batavia</option><option value="geneva">Geneva</option><option value="st-charles">St. Charles</option></select></div></div><div class="field"><label for="nb-ms-who">Who Is It For?</label><input id="nb-ms-who" name="honoree" maxlength="100" required placeholder="e.g., Grandma Ruth, the Nguyen family"></div><div class="field"><label for="nb-ms-msg">Your Message</label><textarea id="nb-ms-msg" name="message" rows="4" maxlength="500" required></textarea><p class="nb-hint">Up to 500 characters. Please leave out phone numbers, emails, and links.</p></div><div class="field"><label for="nb-ms-photo">Photo <span class="nb-opt">(optional)</span></label><input id="nb-ms-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"><p class="nb-hint">JPEG, PNG, HEIC, or WebP, up to 8 MB. Photos appear after a quick review; location data is removed.</p></div><div class="nb-row"><div class="field"><label for="nb-ms-from">Your Name <span class="nb-opt">(shown, optional)</span></label><input id="nb-ms-from" name="from_name" maxlength="60" autocomplete="name"></div><div class="field"><label for="nb-ms-email">Your Email <span class="nb-opt">(private)</span></label><input id="nb-ms-email" name="email" type="email" maxlength="254" required autocomplete="email"></div></div><div class="nb-hp" aria-hidden="true"><label for="nb-ms-website">Website</label><input id="nb-ms-website" name="website" tabindex="-1" autocomplete="off"></div><input type="hidden" name="board" value="milestone"><input type="hidden" name="started" value=""><p class="nb-form__error" role="alert" hidden></p><button class="btn btn--gold nb-submit" type="submit">Share Milestone</button></form></details>
         </div>
-        <div class="nb-panel" id="photos" role="tabpanel" aria-labelledby="tab-photos" data-nb-panel="photos">
-          <h2 class="nb-panel__title" id="panel-photos">Photos</h2>
-          <div class="nb-photos"><div class="nb-photos__today"><h3 class="nb-sub">Reader Photo of the Day</h3><p class="nb-empty">No reader photo has been featured yet. Send one in and it could be the Reader Photo of the Day, then crowned Picture of the Week.</p></div><div class="nb-photos__how"><h3 class="nb-sub">Picture of the Week</h3><p>Every day we feature one reader photo from Batavia, Geneva, or St. Charles. Vote for your favorites; the photo with the most votes is crowned Picture of the Week each Monday morning.</p><p class="nb-photos__btns"><a class="btn btn--gold" href="../photo/">See Photos &amp; Vote</a><a class="btn" href="../photo/#submit">Send a Photo</a></p></div></div>
-        </div>
         <div class="nb-thanks" hidden tabindex="-1" role="status">
           <p class="nb-thanks__label" data-nb-thanks-label>Received</p>
           <p data-nb-thanks-msg></p>
@@ -123,7 +120,8 @@
         · <a href="../ask/">Ask the Digest</a>
         · <a href="../submit/">Submit an event or tip</a>
         · <a href="./">Community Board</a>
-        · <a href="../photo/">Reader Photo of the Day</a>
+        · <a href="../photo/">Reader Photos</a>
+        · <a href="../photos/">Photo Gallery</a>
         · <a href="../games/">Games</a>
         · <a href="../for-sale/">For Sale</a>
         · <a href="../newsletter.html">Weekend newsletter</a>
