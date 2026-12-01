@@ -1,10 +1,10 @@
 /* Shared header nav (site_nav.py, Paul Dec. 1, 2026). Same header on every page;
    subpages add Home first. Fold widths measured in Chromium, Firefox and WebKit
    with a 20px allowance for a classic scrollbar (see community-work/measure_nav.py):
-     homepage: all links >= 1001px, Submit folds into More <= 1000px,
-               Ask <= 815px, Weekly Poll <= 702px
-     subpages: all links >= 1057px, Submit folds into More <= 1056px,
-               Ask <= 871px, Weekly Poll <= 770px
+     homepage: all links >= 820px, Submit folds into More <= 819px,
+               Ask <= 668px, Weekly Poll <= 567px
+     subpages: all links >= 876px, Submit folds into More <= 875px,
+               Ask <= 736px, Weekly Poll <= 623px
      hamburger (flat list of every link) <= 669px. */
 
 /* ---- Desktop / tablet row ---- */
@@ -113,29 +113,17 @@ html:not(.fv-nav-js) .nav__more:focus-within > .nav__menu { display: block; }
 .nav__links .nav__menu a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--gold); font-weight: 700; }
 
 /* ---- Folds: links move into More as the window narrows ---- */
-@media (min-width: 670px) and (max-width: 1000px) {
+@media (min-width: 670px) and (max-width: 819px) {
   .nav__links--home > .nav__top.nav__submit { display: none; }
   .nav__links--home .nav__menu > .nav__dup.nav__submit { display: block; }
 }
-@media (min-width: 670px) and (max-width: 815px) {
-  .nav__links--home > .nav__top.nav__ask { display: none; }
-  .nav__links--home .nav__menu > .nav__dup.nav__ask { display: block; }
-}
-@media (min-width: 670px) and (max-width: 702px) {
-  .nav__links--home > .nav__top.nav__poll { display: none; }
-  .nav__links--home .nav__menu > .nav__dup.nav__poll { display: block; }
-}
-@media (min-width: 670px) and (max-width: 1056px) {
+@media (min-width: 670px) and (max-width: 875px) {
   .nav__links--sub > .nav__top.nav__submit { display: none; }
   .nav__links--sub .nav__menu > .nav__dup.nav__submit { display: block; }
 }
-@media (min-width: 670px) and (max-width: 871px) {
+@media (min-width: 670px) and (max-width: 736px) {
   .nav__links--sub > .nav__top.nav__ask { display: none; }
   .nav__links--sub .nav__menu > .nav__dup.nav__ask { display: block; }
-}
-@media (min-width: 670px) and (max-width: 770px) {
-  .nav__links--sub > .nav__top.nav__poll { display: none; }
-  .nav__links--sub .nav__menu > .nav__dup.nav__poll { display: block; }
 }
 
 /* ---- Between the hamburger and 720px: keep the desktop row (overrides the old phone panel) ---- */
@@ -324,11 +312,11 @@ html:not(.fv-nav-js) .nav__more:focus-within > .nav__menu { display: block; }
   .nav__cta-long { display: none; }
   .nav__cta-short { display: inline; }
 }
-@media (min-width: 670px) and (max-width: 1000px) {
+@media (min-width: 670px) and (max-width: 819px) {
   .nav__links--home ~ .nav__cta .nav__cta-long { display: none; }
   .nav__links--home ~ .nav__cta .nav__cta-short { display: inline; }
 }
-@media (min-width: 670px) and (max-width: 1056px) {
+@media (min-width: 670px) and (max-width: 875px) {
   .nav__links--sub ~ .nav__cta .nav__cta-long { display: none; }
   .nav__links--sub ~ .nav__cta .nav__cta-short { display: inline; }
 }
@@ -489,3 +477,46 @@ html:not(.fv-nav-js) .nav__more:focus-within > .nav__menu { display: block; }
 .listings-card--fv .listings-card__link:hover .listings-card__go { transform: translateX(3px); }
 .listings-card--fv .listings-card__link:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
 @media (prefers-reduced-motion: reduce) { .listings-card--fv .listings-card__go { transition: none; } }
+/* ---- Free Weekly Newsletter sidebar card, under Search (site_search.newsletter_card_html, Dec. 1, 2026) ---- */
+.sidebar-search-block > .side-card--newsletter {
+  display: flex; align-items: center; gap: 0.7rem; margin-top: 0.5rem; padding: 0.7rem 0.8rem 0.7rem 0.75rem;
+  box-sizing: border-box; width: 100%; min-height: 64px; text-decoration: none; color: #FFFCF7;
+  background: var(--navy); border: 2px solid var(--gold); border-radius: var(--radius, 14px);
+  background-image: radial-gradient(120% 160% at 100% 0%, rgba(201, 162, 39, 0.22) 0%, transparent 55%);
+  box-shadow: 0 10px 26px rgba(11, 61, 92, 0.1); transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.side-card--newsletter .nl-card__mark { flex: none; width: 40px; height: 40px; padding: 4px; border-radius: 10px; background: #FFFCF7; }
+.side-card--newsletter .nl-card__text { display: flex; flex-direction: column; gap: 0.06rem; min-width: 0; flex: 1; }
+.side-card--newsletter .nl-card__kicker { font: 700 0.64rem/1.2 var(--font-ui); letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-on-navy, #E0C45A); }
+.side-card--newsletter .nl-card__title { font-family: var(--font-display); font-weight: 600; font-size: 1.08rem; line-height: 1.2; letter-spacing: -0.01em; color: #FFFCF7; }
+.side-card--newsletter .nl-card__note { font-size: 0.78rem; line-height: 1.25; color: rgba(255, 252, 247, 0.85); }
+.side-card--newsletter .nl-card__go {
+  flex: none; display: inline-flex; align-items: center; gap: 0.25rem; min-height: 36px; padding: 0 0.8rem;
+  border-radius: 999px; background: var(--gold); color: var(--navy-deep, #07283C); font: 700 0.84rem/1 var(--font-ui); white-space: nowrap;
+}
+.side-card--newsletter:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(11, 61, 92, 0.18); color: #FFFCF7; }
+.side-card--newsletter:hover .nl-card__go { background: #d9b43a; }
+.side-card--newsletter:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@media (pointer: coarse) { .side-card--newsletter .nl-card__go { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .side-card--newsletter { transition: none; } .side-card--newsletter:hover { transform: none; } }
+
+/* ---- Comment section: themed navy band (Paul, Dec. 1, 2026, 10 AM) ---- */
+#comments.fv-comments {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(160deg, #0B3D5C 0%, #07283C 100%);
+  border-top: 4px solid var(--gold); border-bottom: 4px solid var(--gold);
+}
+#comments.fv-comments::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.5;
+  background:
+    radial-gradient(60% 90% at 0% 0%, rgba(201, 162, 39, 0.18) 0%, transparent 60%),
+    radial-gradient(60% 90% at 100% 100%, rgba(26, 107, 122, 0.35) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='48' viewBox='0 0 240 48'%3E%3Cpath d='M0 24c30-14 60-14 90 0s60 14 90 0 40-10 60-6' fill='none' stroke='%23C9A227' stroke-opacity='.16' stroke-width='2'/%3E%3C/svg%3E") repeat;
+}
+#comments.fv-comments::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none; right: -40px; bottom: -60px; width: 320px; height: 320px;
+  background: url("../images/brand/river-fox-icon.svg") center / contain no-repeat; opacity: 0.06; filter: grayscale(1) brightness(3);
+}
+#comments.fv-comments .fvc-card { border-color: rgba(201, 162, 39, 0.55); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35); }
+#comments.fv-comments .fvc-body, #comments.fv-comments .fvc-form { background: #FBF6EC; }
+#comments.fv-comments .fvc-head { background-color: #0E4A6E; border-right: 1px solid rgba(201, 162, 39, 0.35); }
