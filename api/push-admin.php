@@ -10,6 +10,8 @@
  *   delete   endpoint      delete one subscription
  *   purge_test             delete every test subscription
  *   dispatch [dry=1]       run the new-item check now (same code the cron runs)
+ *   dispatch items=[...]   test mode: judge/send inline items (ids forced to e2e-*) to test subscriptions ONLY; optional now=ISO
+ *   purge_e2e_log          delete the e2e-* rows from the dedupe log
  */
 declare(strict_types=1);
 require_once __DIR__ . '/push-lib.php';
@@ -102,7 +104,12 @@ try {
             }
             $out(['ok' => $code >= 200 && $code < 300, 'http' => $code]);
         case 'dispatch':
-            $out(['ok' => true, 'result' => push_dispatch(null, !empty($in['dry']))]);
+            // Normal: check data/breaking.json (what the cron does). With "items": admin test mode, see push_dispatch().
+            $inline = isset($in['items']) && is_array($in['items']) ? $in['items'] : null;
+            $out(['ok' => true, 'result' => push_dispatch(null, !empty($in['dry']), $inline, isset($in['now']) ? (int)strtotime((string)$in['now']) : null)]);
+        case 'purge_e2e_log':
+            $n = $pdo->exec("DELETE FROM push_log WHERE item_id LIKE 'e2e-%'");
+            $out(['ok' => true, 'deleted' => $n]);
         default:
             $out(['ok' => false, 'error' => 'Unknown action.'], 400);
     }

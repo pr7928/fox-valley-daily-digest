@@ -354,10 +354,10 @@ function push_payload_for(array $it): array {
     ];
 }
 
-function push_counts_today(PDO $pdo): array {
-    $start = (new DateTimeImmutable('today', push_tz()))->getTimestamp();
+function push_counts_today(PDO $pdo, bool $e2e = false, ?int $nowTs = null): array {
+    $start = (new DateTimeImmutable('@' . ($nowTs ?? time())))->setTimezone(push_tz())->setTime(0, 0)->getTimestamp();
     $st = $pdo->prepare("SELECT COUNT(*) AS n, SUM(life_safety) AS ls, MAX(sent_at) AS last_at
-        FROM push_log WHERE status = 'sent' AND sent_at >= ?");
+        FROM push_log WHERE status = 'sent' AND sent_at >= ? AND item_id " . ($e2e ? '' : 'NOT ') . "LIKE 'e2e-%'");
     $st->execute([$start]);
     $r = $st->fetch() ?: [];
     return ['sent' => (int)($r['n'] ?? 0), 'life' => (int)($r['ls'] ?? 0), 'last_at' => (int)($r['last_at'] ?? 0)];
@@ -378,7 +378,7 @@ function push_log_row(PDO $pdo, array $it, string $status, bool $life, string $n
  * Returns a one-line summary. Safe to call from several places: it takes a lock and claims each item in push_log
  * before sending, so an item is never pushed twice, even across crashes, refreshes, or expiry.
  */
-function push_dispatch(?string $jsonPath = null, bool $dry = false): string {
+function push_dispatch(?string $jsonPath = null, bool $dry = false, ?array $inline = null, ?int $nowOverride = null): string {
     @set_time_limit(300);
     @ignore_user_abort(true);
     $jsonPath ??= dirname(__DIR__) . '/data/breaking.json';
@@ -394,11 +394,31 @@ function push_dispatch(?string $jsonPath = null, bool $dry = false): string {
         if ($pub === '' || $pem === '') {
             return 'push: no VAPID key yet';
         }
-        $raw = @file_get_contents($jsonPath);
-        $doc = $raw ? json_decode($raw, true) : null;
-        $items = is_array($doc) && isset($doc['items']) && is_array($doc['items']) ? $doc['items'] : [];
-        $now = time();
-        $nowDt = new DateTimeImmutable('now', push_tz());
+        // Inline items are the admin test mode: ids are forced to "e2e-...", they are counted apart from the real log,
+        // and they can only ever go to subscriptions marked is_test (never to a real subscriber).
+        $e2e = $inline !== null;
+        if ($e2e) {
+            $items = [];
+            foreach ($inline as $row) {
+                if (is_array($row) && !empty($row['id'])) {
+                    $row['id'] = 'e2e-' . preg_replace('/^e2e-/', '', (string)$row['id']);
+                    $items[] = $row;
+                }
+            }
+        } else {
+            $raw = @file_get_contents($jsonPath);
+            $doc = $raw ? json_decode($raw, true) : null;
+            $items = is_array($doc) && isset($doc['items']) && is_array($doc['items']) ? $doc['items'] : [];
+        }
+        $now = $e2e && $nowOverride ? $nowOverride : time();
+        $nowDt = (new DateTimeImmutable('@' . $now))->setTimezone(push_tz());
+        $lg = function (array $it, string $status, bool $life, string $note = '', int $recip = 0) use ($pdo, $dry, &$notes): bool {
+            if ($dry) {
+                $notes[] = $it['id'] . ' -> ' . $status . ($note !== '' ? ' (' . $note . ')' : '');
+                return true;
+            }
+            return push_log_row($pdo, $it, $status, $life, $note, $recip);
+        };
         usort($items, fn($a, $b) => ((int)($b['prio'] ?? 0)) <=> ((int)($a['prio'] ?? 0)));
         $sentThisRun = 0;
         foreach ($items as $it) {
@@ -416,34 +436,35 @@ function push_dispatch(?string $jsonPath = null, bool $dry = false): string {
                 continue; // already handled: sent, capped, stale... never resend
             }
             $text = ($it['headline'] ?? '') . ' ' . ($it['url'] ?? '') . ' ' . ($it['source'] ?? '');
-            if (preg_match('/^(demo|test)\b|demo only|^\s*test\b/i', $id . ' ' . ($it['headline'] ?? ''))
+            if (preg_match('/^(demo|test)\b/i', (string)preg_replace('/^e2e-/', '', $id))
+                || preg_match('/^\s*test\b|demo only/i', (string)($it['headline'] ?? ''))
                 || preg_match(PUSH_BLOCKED, $text)) {
-                push_log_row($pdo, $it, 'skipped', false, 'blocked or test item');
+                $lg($it, 'skipped', false, 'blocked or test item');
                 continue;
             }
             $life = push_life_safety($it);
             $key = (string)($it['key'] ?? '');
             if ($key !== '') {
-                $dup = $pdo->prepare("SELECT 1 FROM push_log WHERE item_key = ? AND status = 'sent' AND sent_at > ?");
+                $dup = $pdo->prepare("SELECT 1 FROM push_log WHERE item_key = ? AND status = 'sent' AND sent_at > ? AND item_id " . ($e2e ? '' : 'NOT ') . "LIKE 'e2e-%'");
                 $dup->execute([$key, $now - PUSH_KEY_WINDOW]);
                 if ($dup->fetchColumn()) {
-                    push_log_row($pdo, $it, 'duplicate', $life, 'same story key pushed within 12 hours');
+                    $lg($it, 'duplicate', $life, 'same story key pushed within 12 hours');
                     continue;
                 }
             }
             $posted = isset($it['posted']) ? strtotime((string)$it['posted']) : 0;
             if ($posted && $now - $posted > PUSH_STALE_AFTER) {
-                push_log_row($pdo, $it, 'stale', $life, 'posted more than 2 hours before it was seen');
+                $lg($it, 'stale', $life, 'posted more than 2 hours before it was seen');
                 continue;
             }
             if (!$life && push_in_quiet_hours($nowDt)) {
                 $notes[] = $id . ' held for quiet hours';
                 continue; // not logged: retried every run until 6 AM, or it expires
             }
-            $today = push_counts_today($pdo);
+            $today = push_counts_today($pdo, $e2e, $now);
             $cap = PUSH_DAILY_CAP + ($life ? PUSH_LIFE_EXTRA : 0);
             if ($today['sent'] >= $cap) {
-                push_log_row($pdo, $it, 'capped', $life, 'daily cap reached');
+                $lg($it, 'capped', $life, 'daily cap reached');
                 $notes[] = $id . ' capped';
                 continue;
             }
@@ -452,12 +473,13 @@ function push_dispatch(?string $jsonPath = null, bool $dry = false): string {
                 continue; // not logged: retried next run if still active
             }
             $towns = push_item_towns($it);
-            $subs = $pdo->query('SELECT id, endpoint, p256dh, auth, towns FROM push_subs WHERE is_test = 0')->fetchAll();
+            $subs = $pdo->query('SELECT id, endpoint, p256dh, auth, towns FROM push_subs WHERE is_test = ' . ($e2e ? '1' : '0'))->fetchAll();
             $subs = array_values(array_filter($subs, function ($s) use ($towns) {
                 return (bool)array_intersect(explode(',', (string)$s['towns']), $towns);
             }));
             if ($dry) {
-                $notes[] = $id . ' WOULD SEND to ' . count($subs);
+                $notes[] = $id . ' WOULD SEND to ' . count($subs) . ($life ? ' (life-safety)' : '');
+                $sentThisRun++;
                 continue;
             }
             if (!push_log_row($pdo, $it, 'sending', $life, '', count($subs))) {
