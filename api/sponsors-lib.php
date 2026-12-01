@@ -54,6 +54,7 @@ const SPONSOR_PLACEMENTS = [
     'event' => 'Event/Seasonal Sponsorship',
     'sidebar-square' => 'Sidebar Ad (Square)',
     'sidebar-tall' => 'Sidebar Ad (Tall)',
+    'visit' => 'Visitors Page',
 ];
 
 const SPONSOR_SECTIONS = [
