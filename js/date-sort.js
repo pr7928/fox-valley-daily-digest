@@ -1,5 +1,7 @@
 /* Date order for story lists: today first, then upcoming (soonest first),
    then past (most recent first), then undated. Uses America/Chicago.
+   Within the today bucket, items that start today come first; ongoing
+   items that started earlier follow. Same-date ties keep original order.
    Sorts within each list only — does not move .city-block sections or
    homepage .ts-card grids (My Fox Valley may put the reader's town first). */
 (function () {
@@ -24,9 +26,16 @@
   }
 
   function ymd(value) {
-    var s = String(value || "");
+    var s = String(value || "").trim();
     var m = /^(\d{4}-\d{2}-\d{2})/.exec(s);
-    return m ? m[1] : "";
+    if (m) {
+      return m[1];
+    }
+    m = /^(\d{4})[/-](\d{1,2})[/-](\d{1,2})/.exec(s);
+    if (m) {
+      return m[1] + "-" + (m[2].length < 2 ? "0" : "") + m[2] + "-" + (m[3].length < 2 ? "0" : "") + m[3];
+    }
+    return "";
   }
 
   function spanOf(el) {
@@ -45,23 +54,18 @@
     return { start: start, end: end || start };
   }
 
-  function titleOf(el) {
-    var n = el.querySelector && el.querySelector(".story__title, .ts-card__title, a");
-    return ((n && n.textContent) || el.textContent || "").replace(/\s+/g, " ").trim();
-  }
-
   function rank(el, today) {
     var s = spanOf(el);
     if (!s.start) {
-      return { bucket: 3, key: "0", title: titleOf(el) };
+      return { bucket: 3, key: "0" };
     }
     if (s.start <= today && today <= s.end) {
-      return { bucket: 0, key: s.start, title: titleOf(el) };
+      return { bucket: 0, key: s.start };
     }
     if (s.start > today) {
-      return { bucket: 1, key: s.start, title: titleOf(el) };
+      return { bucket: 1, key: s.start };
     }
-    return { bucket: 2, key: s.end, title: titleOf(el) };
+    return { bucket: 2, key: s.end };
   }
 
   function cmp(a, b, today) {
@@ -70,24 +74,23 @@
     if (ra.bucket !== rb.bucket) {
       return ra.bucket - rb.bucket;
     }
-    if (ra.bucket === 2) {
-      if (ra.key !== rb.key) {
-        return ra.key < rb.key ? 1 : -1;
-      }
-    } else if (ra.key !== rb.key) {
-      return ra.key < rb.key ? -1 : 1;
+    if (ra.key === rb.key) {
+      return 0;
     }
-    if (ra.title !== rb.title) {
-      return ra.title < rb.title ? -1 : 1;
+    // Today (0) and past (2): later date first. Upcoming (1): soonest first.
+    if (ra.bucket === 0 || ra.bucket === 2) {
+      return ra.key < rb.key ? 1 : -1;
     }
-    return 0;
+    return ra.key < rb.key ? -1 : 1;
   }
 
   function sortList(list, today) {
     var items = [];
     var child = list.firstElementChild;
+    var idx = 0;
     while (child) {
-      items.push(child);
+      items.push({ el: child, idx: idx });
+      idx += 1;
       child = child.nextElementSibling;
     }
     if (items.length < 2) {
@@ -95,12 +98,13 @@
     }
     var orig = items.slice();
     items.sort(function (a, b) {
-      return cmp(a, b, today);
+      var c = cmp(a.el, b.el, today);
+      return c !== 0 ? c : a.idx - b.idx;
     });
     var changed = false;
     var i;
     for (i = 0; i < items.length; i++) {
-      if (items[i] !== orig[i]) {
+      if (items[i].el !== orig[i].el) {
         changed = true;
         break;
       }
@@ -109,7 +113,7 @@
       return false;
     }
     for (i = 0; i < items.length; i++) {
-      list.appendChild(items[i]);
+      list.appendChild(items[i].el);
     }
     return true;
   }
