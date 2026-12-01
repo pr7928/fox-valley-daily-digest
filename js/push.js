@@ -1,7 +1,8 @@
 /* Breaking-news alerts: opt-in button, states, and town picker.
    Standard Web Push + VAPID, no outside service. Permission is asked ONLY when someone taps the button.
    Plain ES5 so it runs the same in Chrome, Edge, Firefox and Safari (macOS, and iOS 16.4+ as a home-screen app).
-   Works on any element with [data-push-card] (compact sidebar card) or [data-push-panel] (full /alerts/ page). */
+   Works on any element with [data-push-card] (compact sidebar card), [data-push-panel] (full /alerts/ page),
+   or [data-push-header] (the compact bell in the site header). */
 (function () {
   "use strict";
   var API = "/api/push.php";
@@ -9,6 +10,7 @@
   var TOWN_KEY = "fvdd-push-towns";
   var ALL = ["batavia", "geneva", "st-charles"];
   var roots = [];
+  var headers = [];
   var state = "loading";
   var busy = false;
   var errorText = "";
@@ -99,6 +101,22 @@
       if (howto) howto.hidden = !(state === "ios" && (root.getAttribute("data-howto-open") === "1" || root.hasAttribute("data-push-panel")));
       var towns = root.querySelector("[data-push-towns]");
       if (towns) towns.hidden = state === "unsupported" || state === "iosold" || state === "blocked" || state === "ios";
+    });
+    renderHeader();
+  }
+  function headerLabel() {
+    if (state === "on") return "Alerts Are On. Manage Breaking News Alerts";
+    if (state === "working") return "Turning Alerts On";
+    if (state === "blocked") return "Alerts Are Blocked. Open Breaking News Alerts";
+    if (state === "ios" || state === "iosold" || state === "unsupported") return "Breaking News Alerts";
+    return "Get Breaking News Alerts";
+  }
+  function renderHeader() {
+    headers.forEach(function (el) {
+      el.setAttribute("data-push-state", state);
+      el.setAttribute("aria-label", headerLabel());
+      if (state === "on") el.setAttribute("title", "Alerts Are On");
+      else el.removeAttribute("title");
     });
   }
   function setState(s, err) { state = s; errorText = err || ""; render(); }
@@ -196,9 +214,18 @@
     })["catch"](function () {});
   }
 
+  function onHeaderClick(ev) {
+    // Already on, or this browser can't subscribe here: go to /alerts/ to manage or read the how-to.
+    if (state === "on" || state === "ios" || state === "iosold" || state === "unsupported" || state === "blocked") return;
+    ev.preventDefault();
+    if (state === "loading" || state === "working") return;
+    if (state === "off" || state === "error") turnOn();
+  }
+
   ready(function () {
     roots = qsa("[data-push-card], [data-push-panel]");
-    if (!roots.length) return;
+    headers = qsa("[data-push-header]");
+    if (!roots.length && !headers.length) return;
     var saved = loadTowns();
     syncTownBoxes(saved);
     roots.forEach(function (root) {
@@ -206,6 +233,7 @@
       if (btn) btn.addEventListener("click", function () { onToggle(root); });
       qsa("input[data-push-town]", root).forEach(function (i) { i.addEventListener("change", onTownChange); });
     });
+    headers.forEach(function (el) { el.addEventListener("click", onHeaderClick); });
     render();
     detect();
   });
