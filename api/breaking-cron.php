@@ -158,4 +158,15 @@ if ($changed) {
         exit(1);
     }
 }
-echo 'breaking-cron ' . date('c') . ' nws=' . ($ok ? 'ok' : 'partial') . ' active=' . count($doc['items']) . ' added=' . $added . ' expired=' . $expired . "\n";
+// 4. Web push: one push per NEW item in data/breaking.json (written by this script or by the box poller).
+// Never lets a push problem break the cron; push_dispatch() dedupes, caps and spaces sends itself.
+$pushLine = '';
+try {
+    if (empty($_SERVER['DOCUMENT_ROOT'])) { $_SERVER['DOCUMENT_ROOT'] = $base; }
+    require_once __DIR__ . '/push-lib.php';
+    $pushLine = ' ' . push_dispatch($path);
+} catch (Throwable $e) {
+    error_log('breaking-cron push: ' . $e->getMessage());
+    $pushLine = ' push: error';
+}
+echo 'breaking-cron ' . date('c') . ' nws=' . ($ok ? 'ok' : 'partial') . ' active=' . count($doc['items']) . ' added=' . $added . ' expired=' . $expired . $pushLine . "\n";

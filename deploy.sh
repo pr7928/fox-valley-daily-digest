@@ -35,12 +35,12 @@ paths=()
 # Feature pages (submit, games, jobs, ...) must stay in this list. If they
 # are omitted, a later archive redeploy can wipe them and the page returns 403.
 for p in manifest.json sections index.html newsletter.html newsletter sitemap.xml robots.txt \
-         site.webmanifest favicon.ico data css js api polls photo \
+         site.webmanifest manifest.webmanifest sw.js alerts favicon.ico data css js api polls photo \
          submit games trivia jobs real-estate for-sale ask building connect correspondents community sponsor motivation deals visit fonts vendor .htaccess \
          images/city images/maps images/brand images/reader images/for-sale search \
          images/edition-cover.jpg images/edition-cover.webp \
          images/favicon.svg images/favicon-32.png images/favicon-48.png \
-         images/apple-touch-icon.png images/icon-192.png images/icon-512.png; do
+         images/apple-touch-icon.png images/icon-192.png images/icon-512.png images/push-badge-96.png; do
   if [[ -e "$p" ]]; then
     paths+=("$p")
   fi

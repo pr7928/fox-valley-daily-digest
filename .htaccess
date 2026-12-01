@@ -18,3 +18,6 @@ RewriteRule ^(.*)$ https://foxvalleydailydigest.com/$1 [R=301,L]
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
 </IfModule>
+
+# Web app manifest MIME type (breaking-news alerts / Add to Home Screen)
+AddType application/manifest+json .webmanifest

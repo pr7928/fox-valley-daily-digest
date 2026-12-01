@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Fox Valley Daily Digest",
+  "short_name": "FV Digest",
+  "description": "Three towns. One river. Every morning. The daily briefing for Batavia, Geneva, and St. Charles, Illinois.",
+  "lang": "en-US",
+  "start_url": "/?source=homescreen",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F7F3EB",
+  "theme_color": "#0B3D5C",
+  "categories": ["news", "weather", "lifestyle"],
+  "icons": [
+    { "src": "/images/icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "/images/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" },
+    { "src": "/images/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Breaking News Alerts", "short_name": "Alerts", "url": "/alerts/", "icons": [{ "src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}

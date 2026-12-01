@@ -226,6 +226,13 @@ def main() -> None:
         "editions": [],
         "newsletterArchive": "newsletter/archive/",
     }
+    # manifest.json is also the <link rel="manifest"> target on most inner pages, so it carries the web app
+    # manifest members (name, icons, display standalone...) next to the edition data. Browsers ignore the rest.
+    try:
+        pwa = json.loads((SITE / "manifest.webmanifest").read_text(encoding="utf-8"))
+        manifest.update({k: v for k, v in pwa.items() if k not in manifest})
+    except (OSError, ValueError):
+        pass
     # Keep manifest.json byte-identical when only the timestamp would change,
     # so a re-run with nothing new leaves deploy.sh with nothing to commit.
     try:
