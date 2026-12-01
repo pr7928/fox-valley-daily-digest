@@ -1,0 +1,489 @@
+{
+  "friday": "2026-12-04",
+  "range": "Dec. 4–6, 2026",
+  "generated": "",
+  "cutoff": false,
+  "sources": [
+    {
+      "source": "Batavia · downtownbatavia.com",
+      "events": 20,
+      "error": null
+    },
+    {
+      "source": "Batavia · Park District",
+      "events": 0,
+      "error": null
+    },
+    {
+      "source": "Batavia · Public Library",
+      "events": 1,
+      "error": null
+    },
+    {
+      "source": "Geneva · Park District",
+      "events": 4,
+      "error": null
+    },
+    {
+      "source": "Geneva · Public Library",
+      "events": 9,
+      "error": null
+    },
+    {
+      "source": "St. Charles · Arcada Theatre",
+      "events": 7,
+      "error": null
+    },
+    {
+      "source": "St. Charles · Public Library",
+      "events": 11,
+      "error": null
+    },
+    {
+      "source": "Batavia · Batavia Fine Arts Centre",
+      "events": 0,
+      "error": null
+    },
+    {
+      "source": "Batavia · The Comedy Vault",
+      "events": 4,
+      "error": null
+    },
+    {
+      "source": "St. Charles · Norris Cultural Arts Center",
+      "events": 2,
+      "error": null
+    },
+    {
+      "source": "Batavia · BPS 101 school calendars",
+      "events": 2,
+      "error": null
+    },
+    {
+      "source": "Geneva · Geneva 304 school calendars",
+      "events": 1,
+      "error": null
+    },
+    {
+      "source": "Geneva · St. Peter Catholic School",
+      "events": 0,
+      "error": null
+    },
+    {
+      "source": "St. Charles · D303 school calendars",
+      "events": 1,
+      "error": null
+    },
+    {
+      "source": "Collected (daily digest)",
+      "events": 7,
+      "error": null
+    },
+    {
+      "source": "Hand-verified extras",
+      "events": 16,
+      "error": null
+    }
+  ],
+  "available": {
+    "Batavia": {
+      "community": 15,
+      "theater": 2,
+      "school": 2
+    },
+    "Geneva": {
+      "community": 10,
+      "theater": 0,
+      "school": 0
+    },
+    "St. Charles": {
+      "community": 13,
+      "theater": 8,
+      "school": 1
+    }
+  },
+  "events": {
+    "Batavia": [
+      {
+        "kind": "community",
+        "when": "Fri & Sat Fri 9 AM–11 PM · Sat 9–11 PM",
+        "title": "Live Music 'Fireside'",
+        "venue": "Sidecar Supper Club & Beer Garden",
+        "url": "https://downtownbatavia.com/event/live-music-fireside-3/",
+        "source": "Downtown Batavia"
+      },
+      {
+        "kind": "community",
+        "when": "Fri 6–10 PM",
+        "title": "Swing Dancing with the Thomas Gunther Trio",
+        "venue": "Sturdy Shelter Brewing",
+        "url": "https://downtownbatavia.com/event/swing-dancing-with-the-thomas-gunther-trio/",
+        "source": "Downtown Batavia"
+      },
+      {
+        "kind": "community",
+        "when": "Fri 7:30–9 PM",
+        "title": "Reiki & Sound Healing",
+        "venue": "Light of the World Yoga",
+        "url": "https://downtownbatavia.com/event/reiki-sound-healing-5/",
+        "source": "Downtown Batavia"
+      },
+      {
+        "kind": "community",
+        "when": "Sat & Sun Sat 8 AM–3 PM · Sun 10 AM–2 PM",
+        "title": "Batavia Hardwoods Holiday Open House & Sale",
+        "venue": "330 McKee St.",
+        "url": "https://business.bataviachamber.org/events/details/batavia-hardwoods-holiday-open-house-sale-32983",
+        "source": "Batavia Chamber of Commerce"
+      },
+      {
+        "kind": "community",
+        "when": "Sat 9 AM–12 PM",
+        "title": "Indoor Market",
+        "venue": "Sturdy Shelter Brewing",
+        "url": "https://downtownbatavia.com/event/indoor-market-5/2026-12-05/",
+        "source": "Downtown Batavia"
+      },
+      {
+        "kind": "community",
+        "when": "Sat 10–11:30 AM",
+        "title": "Drop-In Crochet Club: Ages 6-14",
+        "venue": "Batavia Public Library",
+        "url": "https://www.bataviapl.org/event/drop-crochet-club-12446",
+        "source": "Batavia Public Library"
+      },
+      {
+        "kind": "community",
+        "when": "Sat 12–4 PM",
+        "title": "Water Street Makers Market",
+        "venue": "Water Street Studios, 160 S. Water St.",
+        "url": "https://www.waterstreetstudios.org/events",
+        "source": "Water Street Studios"
+      },
+      {
+        "kind": "community",
+        "when": "Sun 9–11:30 AM",
+        "title": "Photos with Santa at Wilson Street Mercantile",
+        "venue": "Wilson Street Mercantile",
+        "url": "https://downtownbatavia.com/event/photos-with-santa-at-wilson-street-mercantile/",
+        "source": "Downtown Batavia"
+      },
+      {
+        "kind": "community",
+        "when": "Sun 12–2 PM",
+        "title": "Sundays With Santa",
+        "venue": "Batavia Boardwalk Shops",
+        "url": "https://downtownbatavia.com/event/sundays-with-santa-5/2026-12-06/",
+        "source": "Downtown Batavia"
+      },
+      {
+        "kind": "community",
+        "when": "Sun 2–3:30 PM",
+        "title": "Art & Soul",
+        "venue": "Patrick J. Callahan Community Center",
+        "url": "https://downtownbatavia.com/event/art-soul/2026-12-06/",
+        "source": "Downtown Batavia"
+      },
+      {
+        "kind": "community",
+        "when": "Sun 4–5:30 PM",
+        "title": "Area Code: Batavia Live Show",
+        "venue": "Sturdy Shelter Brewing",
+        "url": "https://downtownbatavia.com/event/area-code-batavia-live-show/",
+        "source": "Downtown Batavia"
+      },
+      {
+        "kind": "community",
+        "when": "Sun 4–7 PM",
+        "title": "Bluegrass Sunday",
+        "venue": "Sidecar Supper Club & Beer Garden",
+        "url": "https://downtownbatavia.com/event/bluegrass-sunday-22/2026-12-06/",
+        "source": "Downtown Batavia"
+      },
+      {
+        "kind": "theater",
+        "when": "Fri & Sat 7–8:30 PM, 9:30–11 PM",
+        "title": "Stand-Up: Cristina Mariani",
+        "venue": "The Comedy Vault",
+        "url": "https://downtownbatavia.com/event/stand-up-cristina-mariani/2026-12-04/1/",
+        "source": "Downtown Batavia"
+      },
+      {
+        "kind": "theater",
+        "when": "Fri–Sun Fri 7:30–9 PM · Sat & Sun 2:30–4 PM",
+        "title": "Silver Belles: A Christmas Comedy",
+        "venue": "The Albright Community Theater",
+        "url": "https://downtownbatavia.com/event/silver-belles-a-christmas-comedy/2026-12-04/",
+        "source": "Downtown Batavia"
+      },
+      {
+        "kind": "school",
+        "when": "Sat 8:30 AM–2 PM",
+        "title": "7B Boys Basketball Tournament",
+        "venue": "Rotolo Middle School",
+        "url": "https://www.bps101.net/events/",
+        "source": "Batavia Public School District 101 · Rotolo Middle School"
+      },
+      {
+        "kind": "school",
+        "when": "Sat 9 AM–1 PM",
+        "title": "Winter Wonderland",
+        "venue": "Grace McWayne School",
+        "url": "https://www.bps101.net/events/",
+        "source": "Batavia Public School District 101 · Grace McWayne School"
+      }
+    ],
+    "Geneva": [
+      {
+        "kind": "community",
+        "when": "Fri–Sun Fri & Sat 10 AM–4 PM · Sun 12–4 PM",
+        "title": "Friends Christmas Walk Book Sale",
+        "venue": "Geneva Public Library",
+        "url": "https://gpld.org/event/17686590",
+        "source": "Geneva Public Library"
+      },
+      {
+        "kind": "community",
+        "when": "Fri & Sat Fri 10 AM–8 PM · Sat 10 AM–5 PM",
+        "title": "Holiday House Tour (self-guided, ticketed)",
+        "venue": "Homes around Geneva",
+        "url": "https://genevachamber.com/events/holiday-house-tour",
+        "source": "Geneva Chamber of Commerce"
+      },
+      {
+        "kind": "community",
+        "when": "Fri 3–5 PM",
+        "title": "Block Party: Building with LEGO®",
+        "venue": "Geneva Public Library",
+        "url": "https://gpld.org/event/17668407",
+        "source": "Geneva Public Library"
+      },
+      {
+        "kind": "community",
+        "when": "Fri 3:30–5 PM",
+        "title": "First Friday: Holiday Walk Pre-Party!",
+        "venue": "Geneva Public Library",
+        "url": "https://gpld.org/event/17492077",
+        "source": "Geneva Public Library"
+      },
+      {
+        "kind": "community",
+        "when": "Fri 6 PM",
+        "title": "Geneva Christmas Walk: Santa arrives, Great Tree lit",
+        "venue": "Downtown Geneva",
+        "url": "https://genevachamber.com/events/christmas-walk",
+        "source": "Geneva Chamber of Commerce"
+      },
+      {
+        "kind": "community",
+        "when": "Fri 6–9 PM",
+        "title": "Parents Night Out",
+        "venue": "Stephen D. Persinger Recreation Center",
+        "url": "https://www.genevaparks.org/event/parents-night-out-7/",
+        "source": "Geneva Park District"
+      },
+      {
+        "kind": "community",
+        "when": "Sat & Sun Sat 8 AM–5 PM · Sun 9 AM–4 PM",
+        "title": "The Polar Express Storytime Train",
+        "venue": "Geneva Park District",
+        "url": "https://www.genevaparks.org/special-events/polar-express-storytime-train/",
+        "source": "Geneva Park District"
+      },
+      {
+        "kind": "community",
+        "when": "Sat 9 AM–2 PM",
+        "title": "Saturday Stay and Play",
+        "venue": "Geneva Public Library",
+        "url": "https://gpld.org/event/17479439",
+        "source": "Geneva Public Library"
+      },
+      {
+        "kind": "community",
+        "when": "Sat 9–11 AM",
+        "title": "Trek with a Naturalist",
+        "venue": "Prairie Green Forest Preserve",
+        "url": "https://www.kaneforest.com/calendar/events/trek-with-a-naturalist",
+        "source": "Forest Preserve District of Kane County"
+      },
+      {
+        "kind": "community",
+        "when": "Sun 4–6 PM",
+        "title": "Gingerbread Barn Raising at Winter Wonder Lights",
+        "venue": "Peck Farm Park",
+        "url": "https://www.genevaparks.org/event/gingerbread-barn-raising-at-winter-wonder-lights/",
+        "source": "Geneva Park District"
+      }
+    ],
+    "St. Charles": [
+      {
+        "kind": "community",
+        "when": "Fri 3:30–5:30 PM",
+        "title": "New Year, New You",
+        "venue": "St. Charles Public Library",
+        "url": "https://scpld.libnet.info/event/17786913",
+        "source": "St. Charles Public Library"
+      },
+      {
+        "kind": "community",
+        "when": "Fri 4–5 PM",
+        "title": "First Chapter Friday (Grades 9-12)",
+        "venue": "St. Charles Public Library",
+        "url": "https://scpld.libnet.info/event/17124015",
+        "source": "St. Charles Public Library"
+      },
+      {
+        "kind": "community",
+        "when": "Fri 4–7 PM",
+        "title": "LEGO Club (Grades K-5)",
+        "venue": "St. Charles Public Library",
+        "url": "https://scpld.libnet.info/event/17313916",
+        "source": "St. Charles Public Library"
+      },
+      {
+        "kind": "community",
+        "when": "Fri 5:10–7:30 PM",
+        "title": "Mandalorian & Grogu Watch Party (Grades 4-8)",
+        "venue": "St. Charles Public Library",
+        "url": "https://scpld.libnet.info/event/17433816",
+        "source": "St. Charles Public Library"
+      },
+      {
+        "kind": "community",
+        "when": "Fri 5:30–7 PM",
+        "title": "Teen Open Mic (Grades 9-12)",
+        "venue": "St. Charles Public Library",
+        "url": "https://scpld.libnet.info/event/17497056",
+        "source": "St. Charles Public Library"
+      },
+      {
+        "kind": "community",
+        "when": "Sat 9:15 AM–12:15 PM",
+        "title": "St. Charles Writers Group",
+        "venue": "St. Charles Public Library",
+        "url": "https://scpld.libnet.info/event/17012182",
+        "source": "St. Charles Public Library"
+      },
+      {
+        "kind": "community",
+        "when": "Sat & Sun 10:15 AM",
+        "title": "Winter Wonderland Express holiday train (registration)",
+        "venue": "Departs LaFox",
+        "url": "https://www.stcparks.org/events/",
+        "source": "St. Charles Park District"
+      },
+      {
+        "kind": "community",
+        "when": "Sat 2–3:30 PM",
+        "title": "Needle Felted Holly Ball",
+        "venue": "St. Charles Public Library",
+        "url": "https://scpld.libnet.info/event/17470816",
+        "source": "St. Charles Public Library"
+      },
+      {
+        "kind": "community",
+        "when": "Sun 10–11:30 AM",
+        "title": "Woodland Santa Holiday Workshop (registration)",
+        "venue": "Hickory Knolls Discovery Center",
+        "url": "https://www.stcnature.org/events/",
+        "source": "St. Charles Park District"
+      },
+      {
+        "kind": "community",
+        "when": "Sun 12:30–4 PM",
+        "title": "Connect the Dots (Ages 0-5 with Caregiver)",
+        "venue": "St. Charles Public Library",
+        "url": "https://scpld.libnet.info/event/17343557",
+        "source": "St. Charles Public Library"
+      },
+      {
+        "kind": "community",
+        "when": "Sun 12:30–4:30 PM",
+        "title": "The Maker Table - Monochrome Coloring",
+        "venue": "St. Charles Public Library",
+        "url": "https://scpld.libnet.info/event/17487716",
+        "source": "St. Charles Public Library"
+      },
+      {
+        "kind": "community",
+        "when": "Fri–Sun 1–4 PM",
+        "title": "Visit Santa's Cottage (open through Dec. 20)",
+        "venue": "Downtown St. Charles",
+        "url": "https://www.stcholidayhomecoming.com/",
+        "source": "St. Charles Business Alliance"
+      },
+      {
+        "kind": "theater",
+        "when": "Fri–Sun Fri 7 PM · Sat & Sun 1 PM, 4:30 PM",
+        "title": "Rudolph the Red-Nosed Reindeer Jr. (youth musical; sold out)",
+        "venue": "Marquee Youth Stage, 220 N. Randall Rd.",
+        "url": "https://marqueeyouth.ludus.com/index.php?sections=events",
+        "source": "Marquee Youth Stage (Ludus box office)"
+      },
+      {
+        "kind": "theater",
+        "when": "Fri 7:30–9 PM",
+        "title": "Elgin Symphony Orchestra Holiday Brass Concert",
+        "venue": "Norris Cultural Arts Center",
+        "url": "https://norrisculturalarts.com/event/elgin-symphony-orchestra-holiday-brass-concert/",
+        "source": "Norris Cultural Arts Center"
+      },
+      {
+        "kind": "theater",
+        "when": "Fri 8 PM",
+        "title": "Luminare Christmas – a Symphonic Rock Experience!",
+        "venue": "Arcada Theatre",
+        "url": "https://www.arcadalive.com/event/luminare-christmas-a-symphonic-rock-experience/",
+        "source": "Arcada Theatre"
+      },
+      {
+        "kind": "theater",
+        "when": "Fri 8:30 PM",
+        "title": "Studio 64: Old School DJ Dance Party with DJ Kardiak",
+        "venue": "Arcada Theatre",
+        "url": "https://www.arcadalive.com/event/studio-64-old-school-dj-dance-party-with-dj-kardiak-76/",
+        "source": "Arcada Theatre"
+      },
+      {
+        "kind": "theater",
+        "when": "Sat 8 PM",
+        "title": "Stephen Pearcy of Ratt with Special Guest John Corabi",
+        "venue": "Arcada Theatre",
+        "url": "https://www.arcadalive.com/event/stephen-pearcy-of-ratt-with-special-guest-john-corabi/",
+        "source": "Arcada Theatre"
+      },
+      {
+        "kind": "theater",
+        "when": "Sat 8:30 PM",
+        "title": "Studio 64: Old School DJ Dance Party with Frankie “Hollywood” Rodriguez",
+        "venue": "Arcada Theatre",
+        "url": "https://www.arcadalive.com/event/studio-64-old-school-dj-dance-party-with-frankie-hollywood-rodriguez-71/",
+        "source": "Arcada Theatre"
+      },
+      {
+        "kind": "theater",
+        "when": "Sun 3–4:30 PM",
+        "title": "Fox Valley Concert Band – “Home for the Holidays”",
+        "venue": "Norris Cultural Arts Center",
+        "url": "https://norrisculturalarts.com/event/fox-valley-concert-band-home-for-the-holidays-2/",
+        "source": "Norris Cultural Arts Center"
+      },
+      {
+        "kind": "theater",
+        "when": "Sun 5 PM",
+        "title": "A Very Cher-y Christmas Starring Lisa McClowry as Cher",
+        "venue": "Arcada Theatre",
+        "url": "https://www.arcadalive.com/event/a-very-cher-y-christmas-starring-lisa-mcclowry-as-cher/",
+        "source": "Arcada Theatre"
+      },
+      {
+        "kind": "school",
+        "when": "Sat 8–11 AM",
+        "title": "Princess Superhero Breakfast",
+        "venue": "North High School",
+        "url": "https://district.d303.org/calendar",
+        "source": "St. Charles CUSD 303 · North High School"
+      }
+    ]
+  }
+}

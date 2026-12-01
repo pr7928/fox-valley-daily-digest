@@ -1,0 +1,120 @@
+<?php
+/**
+ * Token-protected moderation hook for Ask a Local (/visit/).
+ * Used by fox-valley-digest/askalocal_queue.py. Sends no email.
+ * Actions: export, set_status, purge_test, published.
+ */
+declare(strict_types=1);
+require_once __DIR__ . '/askalocal-lib.php';
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    poll_json(['ok' => false, 'error' => 'POST required'], 405);
+}
+$cfg = poll_config();
+$token = (string)($cfg['pipeline_token'] ?? '');
+$given = (string)($_SERVER['HTTP_X_PIPELINE_TOKEN'] ?? '');
+if ($token === '' || !hash_equals($token, $given)) {
+    poll_json(['ok' => false, 'error' => 'Unauthorized'], 403);
+}
+$body = json_decode(file_get_contents('php://input') ?: '', true);
+if (!is_array($body)) {
+    $body = $_POST;
+}
+$action = (string)($body['action'] ?? '');
+
+try {
+    $pdo = poll_db();
+    aal_init_schema($pdo);
+} catch (Throwable $e) {
+    poll_json(['ok' => false, 'error' => 'Database unavailable'], 500);
+}
+
+function aal_export_sql(PDO $pdo, string $table, string $kind, string $status, int $days): array {
+    if ($status === 'queue') {
+        $st = $pdo->prepare("SELECT * FROM {$table} WHERE status IN ('held','hidden') OR created_at >= (NOW() - INTERVAL ? DAY) ORDER BY created_at DESC LIMIT 500");
+        $st->execute([$days]);
+    } elseif ($status === 'all') {
+        $st = $pdo->query("SELECT * FROM {$table} ORDER BY created_at DESC LIMIT 2000");
+    } elseif ($status === 'held') {
+        $st = $pdo->query("SELECT * FROM {$table} WHERE status IN ('held','hidden') ORDER BY created_at DESC LIMIT 500");
+    } else {
+        $st = $pdo->prepare("SELECT * FROM {$table} WHERE status = ? ORDER BY created_at DESC LIMIT 1000");
+        $st->execute([$status]);
+    }
+    return array_map(static fn($r) => aal_admin_row($r, $kind), $st->fetchAll(PDO::FETCH_ASSOC));
+}
+
+if ($action === 'export') {
+    $status = preg_replace('/[^a-z-]/', '', (string)($body['status'] ?? 'queue')) ?: 'queue';
+    $days = max(1, min(365, (int)($body['days'] ?? 30)));
+    $kind = preg_replace('/[^a-z-]/', '', (string)($body['kind'] ?? 'all')) ?: 'all';
+    $items = [];
+    if ($kind === 'all' || $kind === 'question') {
+        $items = array_merge($items, aal_export_sql($pdo, 'askalocal_questions', 'question', $status, $days));
+    }
+    if ($kind === 'all' || $kind === 'answer') {
+        $items = array_merge($items, aal_export_sql($pdo, 'askalocal_answers', 'answer', $status, $days));
+    }
+    usort($items, static fn($a, $b) => strcmp((string)$b['created_at'], (string)$a['created_at']));
+    poll_json(['ok' => true, 'count' => count($items), 'items' => $items]);
+}
+
+if ($action === 'published') {
+    poll_json(['ok' => true, 'threads' => aal_live_threads($pdo)]);
+}
+
+if ($action === 'set_status') {
+    $id = (int)($body['id'] ?? 0);
+    $kind = (string)($body['kind'] ?? '');
+    $status = (string)($body['status'] ?? '');
+    $table = aal_table_for($kind);
+    if ($id <= 0 || !$table || !in_array($status, ['published', 'held', 'hidden', 'removed'], true)) {
+        poll_json(['ok' => false, 'error' => 'id, kind (question|answer) and status (published|held|hidden|removed) required'], 400);
+    }
+    $st = $pdo->prepare("SELECT id FROM {$table} WHERE id = ?");
+    $st->execute([$id]);
+    if (!$st->fetchColumn()) {
+        poll_json(['ok' => false, 'error' => 'not found', 'id' => $id, 'kind' => $kind], 404);
+    }
+    $pdo->prepare("UPDATE {$table} SET status = ?, hold_reason = IF(? = 'published', NULL, hold_reason) WHERE id = ?")
+        ->execute([$status, $status, $id]);
+    $liveQ = (int)$pdo->query("SELECT COUNT(*) FROM askalocal_questions WHERE status = 'published'")->fetchColumn();
+    $liveA = (int)$pdo->query("SELECT COUNT(*) FROM askalocal_answers WHERE status = 'published'")->fetchColumn();
+    poll_json(['ok' => true, 'id' => $id, 'kind' => $kind, 'status' => $status, 'live_questions' => $liveQ, 'live_answers' => $liveA]);
+}
+
+if ($action === 'purge_test') {
+    $qSql = "display_name LIKE 'TEST:%' OR display_name LIKE 'TEST :%'
+        OR body LIKE 'TEST:%' OR body LIKE 'TEST :%'
+        OR LOWER(display_name) LIKE 'test:%' OR LOWER(body) LIKE 'test:%'
+        OR LOWER(display_name) LIKE '[test]%' OR LOWER(body) LIKE '[test]%'
+        OR visiting_from LIKE 'TEST:%' OR LOWER(visiting_from) LIKE 'test:%' OR LOWER(visiting_from) LIKE '[test]%'";
+    $aSql = "display_name LIKE 'TEST:%' OR display_name LIKE 'TEST :%'
+        OR body LIKE 'TEST:%' OR body LIKE 'TEST :%'
+        OR LOWER(display_name) LIKE 'test:%' OR LOWER(body) LIKE 'test:%'
+        OR LOWER(display_name) LIKE '[test]%' OR LOWER(body) LIKE '[test]%'";
+    $qIds = $pdo->query("SELECT id FROM askalocal_questions WHERE $qSql")->fetchAll(PDO::FETCH_COLUMN) ?: [];
+    $aIds = $pdo->query("SELECT id FROM askalocal_answers WHERE $aSql")->fetchAll(PDO::FETCH_COLUMN) ?: [];
+    // Also drop answers that belong to test questions.
+    if ($qIds) {
+        $in = implode(',', array_map('intval', $qIds));
+        $extra = $pdo->query("SELECT id FROM askalocal_answers WHERE question_id IN ($in)")->fetchAll(PDO::FETCH_COLUMN) ?: [];
+        $aIds = array_values(array_unique(array_merge(array_map('intval', $aIds), array_map('intval', $extra))));
+    }
+    $removedA = 0;
+    $removedQ = 0;
+    if ($aIds) {
+        $in = implode(',', array_map('intval', $aIds));
+        $pdo->exec("DELETE FROM askalocal_votes WHERE answer_id IN ($in)");
+        $pdo->exec("DELETE FROM askalocal_reports WHERE target_type = 'answer' AND target_id IN ($in)");
+        $removedA = (int)$pdo->exec("DELETE FROM askalocal_answers WHERE id IN ($in)");
+    }
+    if ($qIds) {
+        $in = implode(',', array_map('intval', $qIds));
+        $pdo->exec("DELETE FROM askalocal_reports WHERE target_type = 'question' AND target_id IN ($in)");
+        $removedQ = (int)$pdo->exec("DELETE FROM askalocal_questions WHERE id IN ($in)");
+    }
+    poll_json(['ok' => true, 'removed' => $removedQ + $removedA, 'removed_questions' => $removedQ, 'removed_answers' => $removedA]);
+}
+
+poll_json(['ok' => false, 'error' => 'Unknown action'], 400);

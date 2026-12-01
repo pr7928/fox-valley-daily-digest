@@ -1,0 +1,293 @@
+/* Visiting the Fox Valley (/visit/) */
+.visit-page { background: var(--cream); }
+.visit-hero {
+  background:
+    radial-gradient(1200px 420px at 10% -10%, rgba(201,162,39,.18), transparent 60%),
+    linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 70%, #0a3550 100%);
+  color: var(--paper);
+  padding: 1.6rem 0 1.75rem;
+}
+.visit-hero .wrap { max-width: var(--content); }
+.visit-hero .section__kicker { color: var(--gold-on-navy); margin: 0 0 .35rem; }
+.visit-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.4vw, 2.6rem);
+  line-height: 1.15;
+  margin: 0 0 .5rem;
+  color: var(--paper);
+}
+.visit-lead {
+  max-width: 40rem;
+  margin: 0 0 1rem;
+  color: #F3EDE3;
+  font-size: 1.05rem;
+}
+.visit-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .55rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.visit-jump a {
+  display: inline-block;
+  border: 1px solid rgba(224,196,90,.45);
+  color: var(--gold-on-navy);
+  background: rgba(7,40,60,.35);
+  border-radius: 999px;
+  padding: .28rem .7rem;
+  font-size: .82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.visit-jump a:hover { background: rgba(201,162,39,.18); color: var(--paper); }
+
+.visit-page .page-shell { align-items: start; padding-top: 1.25rem; padding-bottom: 2rem; }
+.visit-main { display: flex; flex-direction: column; gap: 1.35rem; min-width: 0; }
+
+.visit-block {
+  background: var(--paper);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 1.05rem 1.1rem 1.15rem;
+}
+.visit-block__title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  margin: 0 0 .25rem;
+  color: var(--navy);
+}
+.visit-block__lead { margin: 0 0 .85rem; color: var(--muted); }
+
+.visit-shared { display: grid; gap: .75rem; margin-bottom: .9rem; }
+@media (min-width: 720px) {
+  .visit-shared { grid-template-columns: 1fr 1fr; }
+}
+.visit-note {
+  background: var(--cream);
+  border: 1px solid var(--light-line);
+  border-radius: var(--radius-sm);
+  padding: .75rem .85rem;
+}
+.visit-note h3 {
+  margin: 0 0 .3rem;
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+.visit-note p { margin: 0; font-size: .95rem; }
+.visit-sources, .visit-sources--inline { margin: .45rem 0 0; font-size: .8rem; color: var(--muted); }
+.visit-sources a, .visit-card__sources a { color: var(--navy); }
+.visit-sources a:hover, .visit-card__sources a:hover { color: var(--river); }
+
+.visit-towns {
+  display: grid;
+  gap: .85rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 860px) {
+  .visit-towns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.visit-town {
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.visit-town--batavia { --town: var(--batavia); --town-bg: var(--batavia-accent); }
+.visit-town--geneva { --town: var(--geneva); --town-bg: var(--geneva-accent); }
+.visit-town--st-charles { --town: var(--stcharles); --town-bg: var(--stcharles-accent); }
+.visit-town__photo { margin: 0; background: var(--town-bg); }
+.visit-town__photo img {
+  display: block;
+  width: 100%;
+  height: 10.5rem;
+  object-fit: cover;
+}
+.visit-town__photo figcaption {
+  font-size: .72rem;
+  color: var(--muted);
+  padding: .3rem .7rem .15rem;
+}
+.visit-town__body { padding: .55rem .8rem .85rem; display: flex; flex-direction: column; gap: .55rem; }
+.visit-town__kicker {
+  margin: 0;
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--town);
+}
+.visit-town__name { margin: 0; font-family: var(--font-display); font-size: 1.28rem; color: var(--navy); }
+.visit-town__lead { margin: 0; font-size: .95rem; }
+.visit-town h4 {
+  margin: 0 0 .2rem;
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+.visit-sight { margin: 0 0 .4rem; font-size: .92rem; }
+.visit-sight:last-child { margin-bottom: 0; }
+.visit-sight a { font-weight: 600; color: var(--navy); text-decoration: none; }
+.visit-sight a:hover { text-decoration: underline; }
+
+.visit-weekend { display: grid; gap: .75rem; grid-template-columns: 1fr; }
+@media (min-width: 860px) {
+  .visit-weekend { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.visit-wk {
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  padding: .7rem .75rem .8rem;
+  background: var(--cream);
+  min-width: 0;
+}
+.visit-wk h3 { margin: 0 0 .5rem; font-size: 1.05rem; color: var(--navy); }
+.visit-event { margin: 0 0 .55rem; padding-bottom: .5rem; border-bottom: 1px solid var(--light-line); }
+.visit-event:last-child { margin-bottom: 0; padding-bottom: 0; border: 0; }
+.visit-event__when { margin: 0; font-size: .75rem; color: var(--gold-text); font-weight: 600; }
+.visit-event__title { margin: .1rem 0 0; font-size: .95rem; }
+.visit-event__title a { color: var(--navy); text-decoration: none; }
+.visit-event__title a:hover { text-decoration: underline; }
+.visit-event__venue { margin: .1rem 0 0; font-size: .82rem; color: var(--muted); }
+.visit-empty { margin: 0; color: var(--muted); font-size: .92rem; }
+.visit-wk-note { margin: .7rem 0 0; font-size: .85rem; color: var(--muted); }
+
+.visit-featured {
+  border: 1px solid var(--gold);
+  background: linear-gradient(180deg, #FFF9EC, var(--paper));
+  border-radius: var(--radius-sm);
+  padding: .8rem .9rem;
+  margin-bottom: .85rem;
+}
+.visit-featured__label {
+  margin: 0 0 .2rem;
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--gold-text);
+}
+.visit-featured h3 { margin: 0 0 .25rem; font-size: 1.1rem; }
+.visit-featured p { margin: 0 0 .45rem; }
+.visit-featured .btn { margin-top: .15rem; }
+
+.visit-lists { display: grid; gap: .85rem; }
+@media (min-width: 720px) {
+  .visit-lists { grid-template-columns: 1.3fr .9fr; }
+}
+.visit-places { display: grid; gap: .55rem; }
+.visit-place {
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  padding: .6rem .7rem;
+  background: var(--cream);
+}
+.visit-place h4 { margin: 0 .4rem 0 0; font-size: 1rem; display: inline; }
+.visit-place__town, .visit-place__kind {
+  display: inline-block;
+  font-size: .7rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--paper);
+  border: 1px solid var(--light-line);
+  border-radius: 999px;
+  padding: .1rem .45rem;
+  vertical-align: middle;
+}
+.visit-place p { margin: .3rem 0 0; font-size: .9rem; }
+.visit-place a { color: var(--navy); font-weight: 600; text-decoration: none; }
+.visit-place a:hover { text-decoration: underline; }
+.visit-subhead { margin: 0 0 .5rem; font-size: 1.05rem; color: var(--navy); }
+
+.visit-ask { background: var(--paper); }
+.visit-forms { display: grid; gap: .75rem; }
+@media (min-width: 800px) {
+  .visit-forms { grid-template-columns: 1fr 1fr; }
+}
+.visit-form {
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  padding: .8rem .85rem;
+  background: var(--cream);
+}
+.visit-form h3 { margin: 0 0 .55rem; font-size: 1.05rem; }
+.visit-form label, .aal-ans label {
+  display: block;
+  font-size: .8rem;
+  font-weight: 600;
+  margin: 0 0 .2rem;
+  color: var(--navy);
+}
+.visit-form .row, .aal-ans .row { margin: 0 0 .55rem; }
+.visit-form input, .visit-form select, .visit-form textarea,
+.aal-ans input, .aal-ans select, .aal-ans textarea {
+  width: 100%;
+  border: 1px solid var(--light-line);
+  border-radius: 8px;
+  padding: .45rem .55rem;
+  font: inherit;
+  background: var(--paper);
+  color: var(--ink);
+}
+.visit-form textarea, .aal-ans textarea { min-height: 5.5rem; resize: vertical; }
+.visit-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.visit-form__meta, .aal-ans .visit-form__meta { margin: 0 0 .45rem; font-size: .75rem; color: var(--muted); }
+.visit-form__error, .visit-form__ok { margin: .3rem 0; font-size: .88rem; }
+.visit-form__error { color: #8B3044; }
+.visit-form__ok { color: var(--batavia); }
+
+.aal-thread {
+  border-top: 1px solid var(--light-line);
+  padding: .85rem 0 0;
+  margin: .85rem 0 0;
+}
+.aal-q__meta { margin: 0 0 .25rem; font-size: .8rem; color: var(--muted); }
+.aal-q__body { margin: 0 0 .4rem; font-size: 1.02rem; }
+.aal-tools { display: flex; flex-wrap: wrap; gap: .4rem .7rem; align-items: center; margin: 0 0 .55rem; }
+.aal-report, .aal-vote { display: inline; margin: 0; }
+.aal-report button, .aal-vote button, .aal-toggle {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.aal-vote button { text-decoration: none; font-weight: 600; color: var(--navy); }
+.aal-vote button[disabled] { color: var(--muted); cursor: default; }
+.aal-answers { list-style: none; margin: 0; padding: 0 0 0 .1rem; display: flex; flex-direction: column; gap: .55rem; }
+.aal-a {
+  background: var(--cream);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  padding: .55rem .7rem;
+}
+.aal-a--best { border-color: var(--gold); }
+.aal-a__best {
+  margin: 0 0 .2rem;
+  font-size: .7rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--gold-text);
+}
+.aal-a__meta { margin: 0 0 .2rem; font-size: .78rem; color: var(--muted); }
+.aal-a__body { margin: 0 0 .3rem; }
+.aal-ans { margin: .45rem 0 0; padding: .55rem .65rem; background: var(--paper); border-radius: var(--radius-sm); border: 1px solid var(--light-line); }
+.visit-count { margin: 0 0 .2rem; font-size: .9rem; color: var(--muted); }
+
+@media (max-width: 719px) {
+  .visit-town__photo img { height: 11.5rem; }
+  .visit-block { padding: .9rem .8rem 1rem; }
+}

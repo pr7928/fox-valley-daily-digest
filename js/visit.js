@@ -1,0 +1,310 @@
+/* Ask a Local on /visit/: instant questions, answers, upvotes, and reports. */
+(function () {
+  "use strict";
+  var API = "/api/askalocal.php";
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function when(iso) {
+    if (!iso) return "";
+    var d = new Date(iso.replace(" ", "T") + "Z");
+    if (isNaN(d.getTime())) d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    try {
+      return d.toLocaleString("en-US", { timeZone: "America/Chicago", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    } catch (e) { return iso; }
+  }
+
+  function answerHTML(a, isBest) {
+    var best = isBest ? ' aal-a--best' : "";
+    var badge = isBest ? '<p class="aal-a__best">Best Answer</p>' : "";
+    return (
+      '<li class="aal-a' + best + '" data-answer-id="' + esc(a.id) + '">' +
+      badge +
+      '<p class="aal-a__meta">' + esc(a.display_name) + " · " + esc(a.town_label || a.town) +
+      (a.created_at ? " · " + esc(when(a.created_at)) : "") + "</p>" +
+      '<p class="aal-a__body">' + esc(a.body) + "</p>" +
+      '<div class="aal-tools">' +
+      '<form class="aal-vote" method="post" action="' + API + '">' +
+      '<input type="hidden" name="action" value="upvote">' +
+      '<input type="hidden" name="id" value="' + esc(a.id) + '">' +
+      '<button type="submit">Helpful (' + esc(a.upvotes || 0) + ")</button></form>" +
+      '<form class="aal-report" method="post" action="' + API + '">' +
+      '<input type="hidden" name="action" value="report">' +
+      '<input type="hidden" name="target_type" value="answer">' +
+      '<input type="hidden" name="id" value="' + esc(a.id) + '">' +
+      '<button type="submit">Report</button></form>' +
+      "</div></li>"
+    );
+  }
+
+  function answerFormHTML(qid) {
+    return (
+      '<form class="aal-ans" method="post" action="' + API + '" data-question-id="' + esc(qid) + '">' +
+      '<input type="hidden" name="action" value="answer">' +
+      '<input type="hidden" name="question_id" value="' + esc(qid) + '">' +
+      '<input type="hidden" name="started" value="">' +
+      '<div class="visit-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>' +
+      '<div class="row"><label>Display Name <input name="display_name" maxlength="80" required></label></div>' +
+      '<div class="row"><label>Your Town <select name="town" required>' +
+      '<option value="">Choose one</option>' +
+      '<option value="batavia">Batavia</option><option value="geneva">Geneva</option>' +
+      '<option value="st-charles">St. Charles</option><option value="other">Other</option>' +
+      "</select></label></div>" +
+      '<div class="row"><label>Your Answer <textarea name="body" minlength="10" maxlength="800" required></textarea></label>' +
+      '<p class="visit-form__meta"><span data-count>0</span> / 800</p></div>' +
+      '<p class="visit-form__error" role="alert" hidden></p>' +
+      '<p class="visit-form__ok" role="status" hidden></p>' +
+      '<button class="btn btn--gold" type="submit">Post an Answer</button></form>'
+    );
+  }
+
+  function threadHTML(t) {
+    var q = t.question || {};
+    var answers = t.answers || [];
+    var lis = answers.map(function (a, i) { return answerHTML(a, i === 0 && (a.upvotes || 0) > 0); }).join("");
+    var from = q.visiting_from ? "visiting from " + q.visiting_from : "";
+    return (
+      '<article class="aal-thread" data-question-id="' + esc(q.id) + '" id="aal-q-' + esc(q.id) + '">' +
+      '<p class="aal-q__meta">' + esc(q.display_name || "") +
+      (from ? " · " + esc(from) : "") +
+      (q.town_label ? " · Asking about " + esc(q.town_label) : "") +
+      (q.created_at ? " · " + esc(when(q.created_at)) : "") + "</p>" +
+      '<p class="aal-q__body">' + esc(q.body || "") + "</p>" +
+      '<div class="aal-tools">' +
+      '<button type="button" class="aal-toggle">Answer this question</button>' +
+      '<form class="aal-report" method="post" action="' + API + '">' +
+      '<input type="hidden" name="action" value="report">' +
+      '<input type="hidden" name="target_type" value="question">' +
+      '<input type="hidden" name="id" value="' + esc(q.id) + '">' +
+      '<button type="submit">Report</button></form></div>' +
+      (answers.length ? '<ul class="aal-answers">' + lis + "</ul>" : '<p class="visit-empty">No answers yet. Be the first local to help.</p>') +
+      answerFormHTML(q.id) +
+      "</article>"
+    );
+  }
+
+  function setCount() {
+    var board = $("#aal-board");
+    var n = board ? $$(".aal-thread", board).length : 0;
+    var el = $("#aal-count");
+    if (el) el.textContent = n === 0 ? "No Questions Yet" : (n === 1 ? "1 Question" : n + " Questions");
+    var empty = $("#aal-empty");
+    if (empty) empty.hidden = n > 0;
+  }
+
+  function post(form) {
+    var fd = new FormData(form);
+    return fetch(form.getAttribute("action") || API, {
+      method: "POST",
+      body: fd,
+      credentials: "same-origin",
+      headers: { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" }
+    }).then(function (r) {
+      return r.json().then(function (j) { return { http: r.status, body: j }; });
+    });
+  }
+
+  function showMsg(form, ok, msg) {
+    var err = form.querySelector(".visit-form__error");
+    var good = form.querySelector(".visit-form__ok");
+    if (err) { err.hidden = !!ok || !msg; err.textContent = ok ? "" : (msg || ""); }
+    if (good) { good.hidden = !ok || !msg; good.textContent = ok ? (msg || "") : ""; }
+  }
+
+  function stamp(form) {
+    var started = form.querySelector('input[name="started"]');
+    if (started) started.value = String(Date.now());
+  }
+
+  function bindCounts(root) {
+    $$(root ? "textarea[name='body']" : ".visit-form textarea, .aal-ans textarea", root || document).forEach(function (ta) {
+      var meta = ta.parentNode && ta.parentNode.querySelector("[data-count]");
+      if (!meta || ta.getAttribute("data-count-bound")) return;
+      ta.setAttribute("data-count-bound", "1");
+      var max = ta.getAttribute("maxlength") || "500";
+      var upd = function () { meta.textContent = String((ta.value || "").length); };
+      ta.addEventListener("input", upd);
+      upd();
+      meta.parentNode && meta.parentNode.textContent === undefined;
+    });
+  }
+
+  function bindReports(root) {
+    $$(".aal-report", root || document).forEach(function (form) {
+      if (form.getAttribute("data-bound")) return;
+      form.setAttribute("data-bound", "1");
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        post(form).then(function (res) {
+          var data = res.body || {};
+          var btn = form.querySelector("button");
+          if (btn) { btn.disabled = true; btn.textContent = "Reported"; }
+          if (data.hidden) loadThreads();
+        }).catch(function () { form.submit(); });
+      });
+    });
+  }
+
+  function bindVotes(root) {
+    $$(".aal-vote", root || document).forEach(function (form) {
+      if (form.getAttribute("data-bound")) return;
+      form.setAttribute("data-bound", "1");
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        post(form).then(function (res) {
+          var data = res.body || {};
+          var btn = form.querySelector("button");
+          if (btn && data.ok) {
+            btn.textContent = "Helpful (" + (data.upvotes != null ? data.upvotes : "✓") + ")";
+            if (data.already || data.state === "voted") btn.disabled = true;
+          }
+        }).catch(function () { form.submit(); });
+      });
+    });
+  }
+
+  function bindAnswerForms(root) {
+    $$(".aal-ans", root || document).forEach(function (form) {
+      if (form.getAttribute("data-bound")) return;
+      form.setAttribute("data-bound", "1");
+      stamp(form);
+      form.hidden = true;
+      bindCounts(form);
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        showMsg(form, false, "");
+        var fd = new FormData(form);
+        var name = String(fd.get("display_name") || "").trim();
+        var town = String(fd.get("town") || "");
+        var text = String(fd.get("body") || "").trim();
+        if (name.length < 1) return showMsg(form, false, "Please enter a first name or display name.");
+        if (!town) return showMsg(form, false, "Please choose a town.");
+        if (text.length < 10 || text.length > 800) return showMsg(form, false, "Please write an answer of 10 to 800 characters.");
+        var btn = form.querySelector('button[type="submit"]');
+        if (btn) btn.disabled = true;
+        post(form).then(function (res) {
+          if (btn) btn.disabled = false;
+          var data = res.body || {};
+          if (!data.ok) return showMsg(form, false, data.message || data.error || "Please check your answer and try again.");
+          if (data.state === "published" && data.answer) {
+            var thread = form.closest(".aal-thread");
+            var list = thread && thread.querySelector(".aal-answers");
+            var empty = thread && thread.querySelector(".visit-empty");
+            if (!list && thread) {
+              list = document.createElement("ul");
+              list.className = "aal-answers";
+              thread.insertBefore(list, form);
+            }
+            if (empty) empty.remove();
+            if (list) {
+              list.insertAdjacentHTML("beforeend", answerHTML(data.answer, false));
+              bindVotes(list);
+              bindReports(list);
+            }
+            form.reset();
+            stamp(form);
+            bindCounts(form);
+            showMsg(form, true, "Thanks. Your answer is on the page.");
+          } else {
+            showMsg(form, true, data.message || "Thanks. We received your answer.");
+            form.reset();
+            stamp(form);
+          }
+        }).catch(function () { form.submit(); });
+      });
+    });
+    $$(".aal-toggle", root || document).forEach(function (btn) {
+      if (btn.getAttribute("data-bound")) return;
+      btn.setAttribute("data-bound", "1");
+      btn.addEventListener("click", function () {
+        var thread = btn.closest(".aal-thread");
+        var form = thread && thread.querySelector(".aal-ans");
+        if (!form) return;
+        form.hidden = !form.hidden;
+        if (!form.hidden) {
+          var field = form.querySelector("textarea, input");
+          if (field) field.focus();
+        }
+      });
+    });
+  }
+
+  function bindQuestionForm() {
+    var form = $("#aal-q-form");
+    if (!form) return;
+    stamp(form);
+    bindCounts(form);
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      showMsg(form, false, "");
+      var fd = new FormData(form);
+      var name = String(fd.get("display_name") || "").trim();
+      var from = String(fd.get("visiting_from") || "").trim();
+      var town = String(fd.get("town") || "");
+      var text = String(fd.get("body") || "").trim();
+      if (name.length < 1) return showMsg(form, false, "Please enter a first name or display name.");
+      if (from.length < 1) return showMsg(form, false, "Please tell us where you are visiting from.");
+      if (!town) return showMsg(form, false, "Please choose a town.");
+      if (text.length < 15 || text.length > 500) return showMsg(form, false, "Please write a question of 15 to 500 characters.");
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      post(form).then(function (res) {
+        if (btn) btn.disabled = false;
+        var data = res.body || {};
+        if (!data.ok) return showMsg(form, false, data.message || data.error || "Please check your question and try again.");
+        if (data.state === "published" && data.question) {
+          var board = $("#aal-board");
+          if (board) {
+            board.insertAdjacentHTML("afterbegin", threadHTML({ question: data.question, answers: [] }));
+            var art = board.querySelector(".aal-thread");
+            bindReports(art);
+            bindVotes(art);
+            bindAnswerForms(art);
+          }
+          form.reset();
+          stamp(form);
+          setCount();
+          showMsg(form, true, "Thanks. Your question is on the page.");
+        } else {
+          showMsg(form, true, data.message || "Thanks. We received your question.");
+          form.reset();
+          stamp(form);
+        }
+      }).catch(function () { form.submit(); });
+    });
+  }
+
+  function renderThreads(threads) {
+    var board = $("#aal-board");
+    if (!board) return;
+    board.innerHTML = (threads || []).map(threadHTML).join("");
+    bindReports(board);
+    bindVotes(board);
+    bindAnswerForms(board);
+    setCount();
+  }
+
+  function loadThreads() {
+    fetch(API, { credentials: "same-origin", headers: { Accept: "application/json" }, cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data && data.ok && data.threads) renderThreads(data.threads);
+      })
+      .catch(function () { /* keep baked-in threads */ });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    bindQuestionForm();
+    bindReports(document);
+    bindVotes(document);
+    bindAnswerForms(document);
+    bindCounts(document);
+    setCount();
+    loadThreads();
+  });
+})();
