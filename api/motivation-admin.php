@@ -296,8 +296,16 @@ if ($action === 'set_status') {
     if (!$st->fetchColumn()) {
         poll_json(['ok' => false, 'error' => 'not found', 'id' => $id], 404);
     }
-    $pdo->prepare("UPDATE motivation_posts SET status = ?, hold_reason = IF(? = 'published', NULL, hold_reason) WHERE id = ?")
-        ->execute([$status, $status, $id]);
+    try {
+        if ($status === 'published') {
+            $pdo->prepare('UPDATE motivation_posts SET status = ?, hold_reason = NULL WHERE id = ?')->execute([$status, $id]);
+        } else {
+            $pdo->prepare('UPDATE motivation_posts SET status = ? WHERE id = ?')->execute([$status, $id]);
+        }
+    } catch (Throwable $e) {
+        error_log('motivation set_status failed: ' . $e->getMessage());
+        poll_json(['ok' => false, 'error' => 'Could not update that note'], 500);
+    }
     $live = (int)$pdo->query("SELECT COUNT(*) FROM motivation_posts WHERE status = 'published'")->fetchColumn();
     poll_json(['ok' => true, 'id' => $id, 'status' => $status, 'live' => $live]);
 }
