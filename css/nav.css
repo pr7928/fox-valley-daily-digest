@@ -524,3 +524,28 @@ html:not(.fv-nav-js) .nav__more:focus-within > .nav__menu { display: block; }
 #comments .form-status.fvc-fallback { line-height: 1.45; }
 #comments .fvc-fallback .fvc-mailto { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
 #comments .fvc-fallback .fvc-mailto:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---- Newsletter band: red counterpart to the comments navy band (Paul, Dec. 1, 2026) ---- */
+.wk-signup {
+  position: relative; overflow: hidden; isolation: isolate;
+  width: 100%; max-width: none; margin: 0; padding: 2.5rem 0; box-sizing: border-box;
+  background: linear-gradient(160deg, #C62828 0%, #8A1717 100%);
+  border-top: 4px solid var(--gold, #C9A227); border-bottom: 4px solid var(--gold, #C9A227);
+  box-shadow: inset 0 1px 0 rgba(255, 252, 247, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+}
+.wk-signup::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.5;
+  background:
+    radial-gradient(60% 90% at 0% 0%, rgba(201, 162, 39, 0.22) 0%, transparent 60%),
+    radial-gradient(60% 90% at 100% 100%, rgba(60, 0, 0, 0.45) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='48' viewBox='0 0 240 48'%3E%3Cpath d='M0 24c30-14 60-14 90 0s60 14 90 0 40-10 60-6' fill='none' stroke='%23C9A227' stroke-opacity='.16' stroke-width='2'/%3E%3C/svg%3E") repeat;
+}
+.wk-signup::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none; right: -40px; bottom: -60px; width: 320px; height: 320px;
+  background: url("../images/brand/river-fox-icon.svg") center / contain no-repeat; opacity: 0.08; filter: grayscale(1) brightness(3);
+}
+main + .wk-signup, #comments.fv-comments + .wk-signup { border-top: 0; }
+.wk-signup .wk-card {
+  background: #FBF6EC; border-radius: 16px; border: 1px solid rgba(201, 162, 39, 0.55); border-top: 5px solid var(--gold, #C9A227);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}

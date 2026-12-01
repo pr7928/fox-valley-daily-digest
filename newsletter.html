@@ -29,7 +29,7 @@
     .sample iframe{width:100%;max-width:700px;height:1100px;border:1px solid #E2DDD4;border-radius:14px;background:#fff;display:block}
     footer{text-align:center;color:#4E5359;font-size:.85rem;padding:1.5rem 1rem 2.5rem}
   </style>
-  <link rel="stylesheet" href="css/nav.css?v=10f4a6b184"><script src="js/nav-more.js?v=435afd8837" defer></script>
+  <link rel="stylesheet" href="css/nav.css?v=745f00dbd4"><script src="js/nav-more.js?v=435afd8837" defer></script>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -73,9 +73,13 @@
 
 <section class="wk-signup" aria-labelledby="wk-signup-title">
   <style>
-    .wk-signup{width:min(72rem,calc(100% - 2.5rem));max-width:none;margin:0 auto;padding:2.5rem 0}
+    /* Newsletter band: red counterpart to the comments navy band (Paul, Dec. 1, 2026) */
+    .wk-signup{position:relative;overflow:hidden;isolation:isolate;width:100%;max-width:none;margin:0;padding:2.5rem 0;box-sizing:border-box;color:#1C1C1C;scroll-margin-top:4.5rem;background:linear-gradient(160deg,#C62828 0%,#8A1717 100%);border-top:4px solid #C9A227;border-bottom:4px solid #C9A227;box-shadow:inset 0 1px 0 rgba(255,252,247,.14),inset 0 -1px 0 rgba(0,0,0,.18)}
+    .wk-signup::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;background:radial-gradient(60% 90% at 0% 0%,rgba(201,162,39,.22) 0%,transparent 60%),radial-gradient(60% 90% at 100% 100%,rgba(60,0,0,.45) 0%,transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='48' viewBox='0 0 240 48'%3E%3Cpath d='M0 24c30-14 60-14 90 0s60 14 90 0 40-10 60-6' fill='none' stroke='%23C9A227' stroke-opacity='.16' stroke-width='2'/%3E%3C/svg%3E") repeat}
+    .wk-signup::after{content:"";position:absolute;z-index:-1;pointer-events:none;right:-40px;bottom:-60px;width:320px;height:320px;background:url("/images/brand/river-fox-icon.svg") center / contain no-repeat;opacity:.08;filter:grayscale(1) brightness(3)}
+    main + .wk-signup,#comments.fv-comments + .wk-signup{border-top:0}
+    .wk-signup .wk-card{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center;background:#FBF6EC;color:#1C1C1C;border-radius:16px;padding:1.6rem 1.8rem;border:1px solid rgba(201,162,39,.55);border-top:5px solid #C9A227;box-shadow:0 22px 48px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.7)}
     .wk-signup .wk-form{min-height:48px;max-width:34rem}
-    .wk-signup .wk-card{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center;background:#FFFCF7;color:#1C1C1C;border-radius:14px;padding:1.6rem 1.8rem;border:1px solid #E2DDD4;border-top:5px solid #C9A227;box-shadow:0 8px 24px rgba(11,61,92,.08)}
     .wk-signup img{width:84px;height:84px;background:#F7F3EB;border:1px solid #E2DDD4;border-radius:14px;padding:6px}
     .wk-signup .wk-k{font:600 .72rem/1 "Outfit",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7A5C0E}
     .wk-signup h2{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:clamp(1.5rem,2.6vw,2rem);margin:.35rem 0 .3rem;color:#0B3D5C}
@@ -89,12 +93,12 @@
     .wk-signup .wk-privacy{font-size:.8rem;line-height:1.5;color:#4E5359;margin:.7rem 0 0;max-width:38rem}
     .wk-signup .wk-privacy strong{font-weight:700;color:#0B3D5C}
     .wk-signup .wk-fine a{display:inline-block;padding:.8rem 0;line-height:1.3;min-height:44px;box-sizing:border-box;color:#0B3D5C}
-    .wk-signup{scroll-margin-top:4.5rem}
     .wk-signup .wk-msg{min-height:1.2em;font-weight:600;color:#0B3D5C;margin:.5rem 0 0}
     .wk-signup .hp{position:absolute;left:-9999px}
-    @media (max-width:720px){.sample,.wk-signup{width:min(72rem,calc(100% - 1.75rem))}}
     @media (max-width:640px){.wk-signup .wk-card{grid-template-columns:1fr;text-align:left}.wk-signup img{width:64px;height:64px}}
+    @media (max-width:720px){.sample{width:min(72rem,calc(100% - 1.75rem))}}
   </style>
+    <div class="wrap">
   <div class="wk-card">
     <img src="images/brand/river-fox-icon.png" alt="" width="84" height="84">
     <div>
@@ -106,6 +110,7 @@
       <p class="wk-fine">Free. Unsubscribe anytime with one click. <a href="newsletter.html" style="color:#0B3D5C">See a sample issue</a></p>
     </div>
   </div>
+    </div>
   <script src="https://cdn-reach.hostinger.com/js/embed.js" defer></script>
 </section>
 
