@@ -141,6 +141,7 @@
   function render(hits, rows) {
     var suggest = ensureSuggestBox();
     suggest.innerHTML = "";
+    suggest.hidden = true;
     if (hits.length) {
       status.textContent = hits.length + (hits.length === 1 ? " result" : " results") + " for “" + qRaw + "”";
       list.innerHTML = hits.map(function (h) {
@@ -160,6 +161,8 @@
     list.innerHTML = '<li class="search-empty"><p>Nothing in the Digest matched that search. Try a town name, a place, or a shorter word.</p></li>';
     var tips = suggestions(rows);
     if (tips.length) {
+      suggest.hidden = false;
+      suggest.removeAttribute("hidden");
       suggest.innerHTML = '<p class="search-suggestions__label">Try one of these:</p><ul class="search-suggestions__list">' +
         tips.map(function (t) {
           return '<li><a class="search-suggestions__chip" href="./?q=' + encodeURIComponent(t) + '">' + esc(t) + "</a></li>";
