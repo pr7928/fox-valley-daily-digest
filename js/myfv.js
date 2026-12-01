@@ -253,7 +253,186 @@
     })["catch"](function () {});
   }
 
+  /* ---------- Your Town alerts (NWS live + data/alerts.json fallback) ---------- */
+  var TOWN_POINTS = { batavia: "41.8500,-88.3126", geneva: "41.8875,-88.3054", stcharles: "41.9142,-88.3087" };
+  var TOWN_NAME = { batavia: "Batavia", geneva: "Geneva", stcharles: "St. Charles" };
+  var AREA_CITIES = { "kane county": 1, "fox valley": 1, "tri-cities": 1, "area-wide": 1, "illinois": 1, "kane": 1 };
+  var NWS_FALLBACK = "https://forecast.weather.gov/showsigwx.php?warnzone=ILZ012&warncounty=ILC089";
+  var LIVE_HOST = /foxvalleydailydigest\.com$/.test(location.hostname);
+  var ALERT_ICON = '<svg class="mym-alert__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<path d="M12 3 2 20h20L12 3z" fill="currentColor"/><path d="M12 9v5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>' +
+    '<circle cx="12" cy="17" r="1.25" fill="#fff"/></svg>';
+  var lastAlertSig = {};
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function safeHttps(u) { return /^https:\/\//i.test(u || "") ? u : ""; }
+  function untilLabel(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return "";
+    var t = d.toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" })
+      .replace("AM", "a.m.").replace("PM", "p.m.");
+    var today = ctToday();
+    var parts = {};
+    try {
+      new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" })
+        .formatToParts(d).forEach(function (x) { parts[x.type] = x.value; });
+    } catch (e) { return "Until " + t; }
+    var day = parts.year + "-" + parts.month + "-" + parts.day;
+    if (today && day === today) return "Until " + t;
+    var mon = d.toLocaleDateString("en-US", { timeZone: "America/Chicago", month: "short", day: "numeric" })
+      .replace(/^(\w{3})/, "$1.").replace("May.", "May");
+    return "Until " + mon + ", " + t;
+  }
+  function alertTitle(a) {
+    var h = String(a.headline || "").replace(/\s+/g, " ").trim();
+    var dtl = String(a.detail || "").replace(/\s+/g, " ").trim();
+    if (dtl && dtl.length <= 80 && h.length > 90) return dtl;
+    if (h.length > 90) {
+      var cut = h.slice(0, 89);
+      var sp = cut.lastIndexOf(" ");
+      return (sp > 40 ? cut.slice(0, sp) : cut).replace(/[,;:]+$/, "") + "\u2026";
+    }
+    return h;
+  }
+  function alertApplies(a, townId) {
+    var city = String(a.city || "").trim();
+    if (!city || AREA_CITIES[city.toLowerCase()]) return true;
+    var want = TOWN_NAME[townId];
+    if (!want) return false;
+    if (city === want) return true;
+    var names = Object.keys(TOWN_NAME).map(function (k) { return TOWN_NAME[k]; });
+    var named = names.filter(function (n) {
+      return new RegExp("\\b" + n.replace(/\./g, "\\.") + "\\b", "i").test(city);
+    });
+    if (named.indexOf(want) >= 0) return true;
+    return named.length === 0;
+  }
+  function isActiveAlert(a, now) {
+    if (!a || !a.id || !safeHttps(a.url)) return false;
+    if (LIVE_HOST && /^test-/.test(a.id)) return false;
+    var exp = Date.parse(a.expires);
+    if (exp && !(exp > now)) return false;
+    if (!exp) {
+      var posted = Date.parse(a.posted);
+      if (posted && now - posted > 12 * 60 * 60 * 1000) return false;
+      if (!posted) return false;
+    }
+    return true;
+  }
+  function fromNws(f) {
+    var p = f && f.properties;
+    if (!p || p.status !== "Actual" || p.messageType === "Cancel") return null;
+    var ev = p.event || "";
+    if (!/Warning|Watch|Advisory|Emergency/i.test(ev)) return null;
+    var ends = p.ends || p.expires;
+    if (!ends || !(Date.parse(ends) > Date.now())) return null;
+    var url = safeHttps(p.web) || NWS_FALLBACK;
+    var aid = String(p.id || f.id || ev + ends);
+    return {
+      id: "nws-" + aid.replace(/[^A-Za-z0-9]+/g, "-").slice(-64),
+      kind: "weather",
+      city: "Kane County",
+      headline: ev,
+      detail: p.headline || "",
+      posted: p.sent || p.effective || "",
+      expires: ends,
+      source: "National Weather Service",
+      url: url
+    };
+  }
+  function mergeAlerts(lists) {
+    var out = [], seen = {};
+    function add(a) {
+      if (!isActiveAlert(a, Date.now())) return;
+      var keys = [
+        a.id,
+        String(a.headline || "").toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 60) + "|" + String(a.expires || "").slice(0, 16)
+      ];
+      var i;
+      for (i = 0; i < keys.length; i++) if (keys[i] && seen[keys[i]]) return;
+      for (i = 0; i < keys.length; i++) if (keys[i]) seen[keys[i]] = 1;
+      out.push(a);
+    }
+    lists.forEach(function (list) { (list || []).forEach(add); });
+    out.sort(function (a, b) {
+      var rank = function (x) {
+        var h = (x.headline || "") + " " + (x.kind || "");
+        if (/Warning|Emergency/i.test(h) || x.level === "red") return 0;
+        if (/Watch/i.test(h)) return 1;
+        if (/Advisory/i.test(h)) return 2;
+        return 3;
+      };
+      var d = rank(a) - rank(b);
+      if (d) return d;
+      return (Date.parse(a.expires || "") || 0) - (Date.parse(b.expires || "") || 0);
+    });
+    return out;
+  }
+  function alertsHtml(list) {
+    if (!list.length) return "";
+    return '<ul class="mym-alerts" role="list">' + list.map(function (a) {
+      var until = untilLabel(a.expires);
+      return '<li class="mym-alert" data-id="' + esc(a.id) + '" data-expires="' + esc(a.expires || "") + '">' +
+        ALERT_ICON + '<p><a href="' + esc(safeHttps(a.url)) + '" target="_blank" rel="noopener noreferrer">' +
+        esc(alertTitle(a)) + '<span class="visually-hidden"> (opens in a new tab)</span></a>' +
+        (until ? '<time datetime="' + esc(a.expires) + '">' + esc(until) + "</time>" : "") +
+        "</p></li>";
+    }).join("") + "</ul>";
+  }
+  function paintTownAlerts(all) {
+    $all(".mym-town-alerts[data-city]").forEach(function (box) {
+      var town = box.getAttribute("data-city");
+      var keep = (all || []).filter(function (a) { return alertApplies(a, town); });
+      var sig = keep.map(function (a) { return a.id + "|" + a.headline + "|" + a.expires; }).join("\n");
+      if (sig === lastAlertSig[town]) return;
+      lastAlertSig[town] = sig;
+      box.innerHTML = alertsHtml(keep);
+    });
+  }
+  function pruneTownAlerts() {
+    var now = Date.now();
+    $all(".mym-town-alerts[data-city]").forEach(function (box) {
+      Array.prototype.forEach.call(box.querySelectorAll(".mym-alert"), function (li) {
+        var exp = Date.parse(li.getAttribute("data-expires"));
+        var id = li.getAttribute("data-id") || "";
+        if ((exp && !(exp > now)) || (LIVE_HOST && /^test-/.test(id))) {
+          if (li.parentNode) li.parentNode.removeChild(li);
+        }
+      });
+      var ul = box.querySelector(".mym-alerts");
+      if (ul && !ul.querySelector(".mym-alert")) box.removeChild(ul);
+      if (!box.querySelector(".mym-alert")) box.innerHTML = "";
+    });
+  }
+  var lastAlertLoad = 0;
+  function loadTownAlerts(force) {
+    var boxes = $all(".mym-town-alerts[data-city]");
+    if (!boxes.length) return;
+    if (!force && Date.now() - lastAlertLoad < 60000) return;
+    lastAlertLoad = Date.now();
+    pruneTownAlerts();
+    if (!window.fetch) return;
+    var pending = [getJSON("data/alerts.json").then(function (j) { return (j && j.alerts) || []; })["catch"](function () { return []; })];
+    Object.keys(TOWN_POINTS).forEach(function (id) {
+      var url = "https://api.weather.gov/alerts/active?point=" + TOWN_POINTS[id];
+      pending.push(
+        fetch(url, { cache: "no-store", headers: { "Accept": "application/geo+json" } })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) { return ((j && j.features) || []).map(fromNws).filter(Boolean); })
+          ["catch"](function () { return []; })
+      );
+    });
+    Promise.all(pending).then(function (lists) { paintTownAlerts(mergeAlerts(lists)); })["catch"](pruneTownAlerts);
+  }
+
   apply(state, true);
   if (noteText) { noteText.textContent = canStore ? "Saved in Your Browser" : "Not Saved: Storage Blocked"; note.classList.toggle("is-warn", !canStore); note.setAttribute("title", baseNote); }
   if (state.town || state.commute || state.district) refreshLive();
+  loadTownAlerts(true);
+  setInterval(function () { if (!document.hidden) loadTownAlerts(false); }, 5 * 60 * 1000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) loadTownAlerts(false); });
 })();

@@ -195,6 +195,25 @@ html[data-myfv-town]:not([data-myfv-district]) .mym-pane--prompt-d { display: fl
 .mym-d { display: inline-block; min-width: 4.6rem; margin-right: 0.35rem; font-weight: 700; color: var(--ink, #1C1C1C); }
 .mym-road { margin-top: 0.35rem; }
 .mym-road li { font-size: 0.85rem; line-height: 1.3; }
+
+/* Your Town alerts: compact red list at the top of the selected town pane.
+   The box is omitted (and :empty hides any leftover) when that town has none. */
+.mym-town-alerts { margin: 0 0 0.55rem; }
+.mym-town-alerts:empty { display: none; margin: 0; }
+.mym-alerts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.mym-alert {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.35rem 0.45rem; align-items: start;
+  color: #B3261E; font: 700 0.88rem/1.35 var(--font-ui, system-ui, sans-serif);
+}
+.mym-alert__icon { width: 1.1rem; height: 1.1rem; margin-top: 0.12rem; color: #B3261E; }
+.mym-alert p { margin: 0; min-width: 0; }
+.mym-alert a {
+  color: #B3261E; font-weight: 700; text-decoration: underline; text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+.mym-alert a:hover { color: #8F1A10; }
+.mym-alert a:focus-visible { outline: 3px solid #B3261E; outline-offset: 2px; }
+.mym-alert time { display: block; margin-top: 0.08rem; font-weight: 600; font-size: 0.76rem; color: #B3261E; }
 .mym-st { display: flex; align-items: center; gap: 0.45rem; margin: 0.1rem 0 0.15rem; font: 700 0.95rem/1.25 var(--font-ui, system-ui, sans-serif); }
 .mym-dot { flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #9e9e9e; }
 .mym-st--ok .mym-dot { background: #2e7d32; }
