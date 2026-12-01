@@ -1,6 +1,8 @@
 /* Sponsor strip ("Presented by") — GB-57. Markup from fox-valley-digest/sponsors.py.
-   One strip per page, directly under the header. Height is fixed per breakpoint so
-   the strip never shifts the layout (no CLS), with or without a logo. */
+   One strip per page, directly under the header, plus a matching full-width
+   banner at the bottom of the homepage (home-bottom, under Where in the Fox
+   Valley?). Height is fixed per breakpoint so the strip never shifts the
+   layout (no CLS), with or without a logo. */
 .fv-sponsor-wrap { margin-bottom: 1.1rem; }
 .fv-sponsor { margin: 0; }
 .fv-sponsor__link {
@@ -132,4 +134,31 @@
 @media (max-width: 720px) {
   .fv-sponsor__long { display: none; }
   .fv-sponsor__short { display: inline; }
+}
+
+/* Homepage bottom banner: same frame as the header strip, full content width
+   under Where in the Fox Valley?. On a two-column desktop grid it sits on the
+   last row, spanning both columns. On tablets and phones it follows the
+   Where box (order: 1, with the main column) before the sidebar. */
+.page-shell > .fv-sponsor-wrap--home-bottom {
+  margin-top: 1.1rem;
+  margin-bottom: 0;
+}
+@media (min-width: 1024px) {
+  body .page-shell:not(.page-shell--section):has(> .fv-sponsor-wrap--home-bottom) {
+    grid-template-rows: auto auto auto auto auto auto auto 1fr auto;
+  }
+  body .page-shell:not(.page-shell--section) > .fv-sponsor-wrap--home-bottom {
+    grid-column: 1 / -1;
+    grid-row: 9;
+  }
+}
+@media (max-width: 1023px) {
+  .page-shell > .fv-sponsor-wrap--home-bottom {
+    order: 1;
+    width: 100%;
+  }
+}
+@media (max-width: 720px) {
+  .page-shell > .fv-sponsor-wrap--home-bottom { margin-top: 0.9rem; }
 }
