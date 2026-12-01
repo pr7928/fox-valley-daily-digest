@@ -334,12 +334,45 @@ function mot_live_posts(PDO $pdo, string $day): array {
     return array_map('mot_public_post', $st->fetchAll(PDO::FETCH_ASSOC));
 }
 
+/**
+ * True when a reader post is a test note (display name or body starts with
+ * "TEST:", "TEST :", or "[test]"), matching purge_test in motivation-admin.php.
+ */
+function mot_is_test_post(array $r): bool {
+    $name = (string)($r['display_name'] ?? '');
+    $body = (string)($r['body'] ?? '');
+    foreach ([$name, $body] as $s) {
+        if (preg_match('/^TEST\s*:/i', $s) || preg_match('/^\[test\]/i', $s)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/**
+ * Browse the Archive: only past days that have at least one published,
+ * non-TEST reader response. Today's message stays on the page, not here.
+ * $days is kept for call-site compatibility and is unused; every qualifying
+ * past day is returned, newest first.
+ */
 function mot_archive(PDO $pdo, string $end, int $days = 30): array {
+    unset($days);
+    $st = $pdo->prepare("SELECT day, display_name, body FROM motivation_posts
+        WHERE status = 'published' AND day < ?
+        ORDER BY day DESC, id DESC");
+    $st->execute([$end]);
+    $seen = [];
+    foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $row) {
+        if (mot_is_test_post($row)) {
+            continue;
+        }
+        $d = (string)$row['day'];
+        if ($d !== '' && !isset($seen[$d])) {
+            $seen[$d] = true;
+        }
+    }
     $out = [];
-    $tz = new DateTimeZone(MOT_TZ);
-    $cursor = DateTimeImmutable::createFromFormat('Y-m-d', $end, $tz) ?: poll_now();
-    for ($i = 0; $i < $days; $i++) {
-        $d = $cursor->modify("-$i day")->format('Y-m-d');
+    foreach (array_keys($seen) as $d) {
         $q = mot_quote_for($pdo, $d, false);
         $out[] = [
             'day' => $d,

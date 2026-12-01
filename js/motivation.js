@@ -94,7 +94,17 @@
 
   function renderArchive(rows) {
     var ol = document.querySelector(".mot-arch__list");
-    if (!ol || !rows || !rows.length) return;
+    var empty = document.querySelector(".mot-arch__empty");
+    if (!ol) return;
+    rows = rows || [];
+    if (!rows.length) {
+      ol.innerHTML = "";
+      ol.hidden = true;
+      if (empty) empty.hidden = false;
+      return;
+    }
+    if (empty) empty.hidden = true;
+    ol.hidden = false;
     ol.innerHTML = rows.map(function (r) {
       var by = (r.author || "").trim() ? " — " + esc(r.author) : "";
       return '<li><a href="?day=' + esc(r.day) + '" data-mot-day="' + esc(r.day) + '">' +
