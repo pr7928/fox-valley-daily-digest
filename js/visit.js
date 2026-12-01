@@ -135,7 +135,7 @@
       (from ? " · " + esc(from) : "") +
       (q.town_label ? " · Asking about " + esc(q.town_label) : "") +
       (q.created_at ? " · " + esc(when(q.created_at)) : "") + "</p>" +
-      '<p class="aal-q__body">' + esc(q.body || "") + "</p>" +
+      '<p class="aal-q__body"><span class="aal-q__label">Question:</span>\u00A0<span class="aal-q__text">' + esc(q.body || "") + "</span></p>" +
       '<div class="aal-tools">' +
       '<button type="button" class="aal-toggle">' +
       (hasOfficial ? "Add your local tip" : "Answer this question") + "</button>" +

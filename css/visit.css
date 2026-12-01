@@ -256,6 +256,12 @@
   font-size: 1.02rem;
   color: var(--navy-deep);
   font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.aal-q__label {
+  font-weight: 700;
+  color: var(--navy-deep);
+  white-space: nowrap;
 }
 .aal-tools { display: flex; flex-wrap: wrap; gap: .4rem .7rem; align-items: center; margin: 0 0 .55rem; }
 .aal-report, .aal-vote { display: inline; margin: 0; }

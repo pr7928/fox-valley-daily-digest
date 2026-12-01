@@ -5,6 +5,7 @@
  */
 declare(strict_types=1);
 require __DIR__ . '/poll-lib.php';
+require_once __DIR__ . '/ask-lib.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     poll_json(['ok' => false, 'error' => 'POST required'], 405);
@@ -91,25 +92,42 @@ if ($action === 'ask_export') {
 }
 
 if ($action === 'ask_purge_test') {
-    $stmt = $pdo->prepare("DELETE FROM ask_questions WHERE question LIKE ? OR question LIKE ?");
-    $stmt->execute(['TEST:%', '[test]%']);
-    poll_json(['ok' => true, 'removed' => $stmt->rowCount()]);
+    try {
+        ask_init_schema($pdo);
+        $removed = ask_purge_test($pdo);
+    } catch (Throwable $e) {
+        error_log('ask_purge_test failed');
+        poll_json(['ok' => false, 'error' => 'Could not purge test questions just now.'], 500);
+    }
+    poll_json(['ok' => true, 'removed' => $removed]);
 }
 
 if ($action === 'ask_set_status') {
     $id = (int)($body['id'] ?? 0);
     $status = preg_replace('/[^A-Za-z0-9_-]/', '', (string)($body['status'] ?? ''));
-    if ($id <= 0 || !in_array($status, ['new', 'answered', 'rejected'], true)) {
-        poll_json(['ok' => false, 'error' => 'id and status (new|answered|rejected) required'], 400);
+    try {
+        $result = ask_set_status($pdo, $id, $status);
+    } catch (Throwable $e) {
+        error_log('ask_set_status failed');
+        poll_json(['ok' => false, 'error' => 'Could not update that question just now.'], 500);
     }
-    $exists = $pdo->prepare('SELECT id FROM ask_questions WHERE id = ? LIMIT 1');
-    $exists->execute([$id]);
-    if (!$exists->fetch()) {
-        poll_json(['ok' => false, 'error' => 'not found'], 404);
+    if (empty($result['ok'])) {
+        $err = (string)($result['error'] ?? 'Could not update that question.');
+        $code = str_contains(strtolower($err), 'not found') ? 404 : 400;
+        poll_json(['ok' => false, 'error' => $err], $code);
     }
-    $stmt = $pdo->prepare('UPDATE ask_questions SET status = ? WHERE id = ?');
-    $stmt->execute([$status, $id]);
-    poll_json(['ok' => true, 'id' => $id, 'status' => $status]);
+    poll_json(['ok' => true, 'id' => (int)$result['id'], 'status' => (string)$result['status']]);
+}
+
+if ($action === 'ask_unanswered') {
+    try {
+        ask_init_schema($pdo);
+        $rows = ask_unanswered($pdo);
+    } catch (Throwable $e) {
+        error_log('ask_unanswered failed: ' . $e->getMessage());
+        poll_json(['ok' => false, 'error' => 'Could not load unanswered questions just now.'], 500);
+    }
+    poll_json(['ok' => true, 'count' => count($rows), 'questions' => $rows]);
 }
 
 poll_json(['ok' => false, 'error' => 'Unknown action'], 400);
