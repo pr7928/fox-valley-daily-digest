@@ -278,15 +278,24 @@
       status.textContent = text;
     }
 
-    function mailtoFallback(payload) {
-      const to = (cfg.OWNER_EMAIL || "").trim();
-      if (isPlaceholderEmail(to)) return false;
+    // Mailto fallback the reader clicks (never opened automatically; Dec. 1, 2026).
+    const FALLBACK_TO = "feedback@foxvalleydailydigest.com";
+    function mailtoHref(payload) {
       const subject = encodeURIComponent(cfg.FORM_SUBJECT || "Fox Valley Daily Digest — reader comment");
-      const body = encodeURIComponent(
-        `Name: ${payload.name}\nEmail: ${payload.email}\n\n${payload.message}`
-      );
-      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
-      return true;
+      const body = encodeURIComponent(`Name: ${payload.name}\nEmail: ${payload.email}\n\n${payload.message}`);
+      return `mailto:${FALLBACK_TO}?subject=${subject}&body=${body}`;
+    }
+    function showFallback(payload, lead) {
+      if (!status) return;
+      status.className = "form-status is-error fvc-fallback";
+      status.textContent = "";
+      const p = document.createElement("span");
+      p.textContent = lead + " ";
+      const a = document.createElement("a");
+      a.href = mailtoHref(payload);
+      a.className = "fvc-mailto";
+      a.textContent = `Email your note to ${FALLBACK_TO}`;
+      status.append(p, a, document.createTextNode(" (it opens your email app with your note filled in)."));
     }
 
     form.addEventListener("submit", async (e) => {
@@ -318,11 +327,7 @@
 
       const endpoint = (cfg.FORM_ENDPOINT || "").trim();
       if (!endpoint) {
-        if (mailtoFallback(payload)) {
-          setStatus("success", "Opening your email app so you can send the comment.");
-        } else {
-          setStatus("error", "The comment form isn’t connected yet. Please check back soon.");
-        }
+        showFallback(payload, "Our comment form isn’t connected right now.");
         return;
       }
 
@@ -330,8 +335,12 @@
       const prevLabel = submitBtn.textContent;
       submitBtn.textContent = "Sending…";
 
+      // 15-second limit: if FormSubmit doesn't answer, offer the email fallback.
+      const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
       try {
         const res = await fetch(endpoint, {
+          signal: ctrl ? ctrl.signal : undefined,
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -356,15 +365,15 @@
         form.reset();
         showThanks();
       } catch (err) {
-        if (mailtoFallback(payload)) {
-          setStatus(
-            "error",
-            "The form service couldn’t be reached, so your email app should open with the comment ready to send."
-          );
-        } else {
-          setStatus("error", "Something went wrong. Please try again in a moment.");
-        }
+        const timedOut = err && err.name === "AbortError";
+        showFallback(
+          payload,
+          timedOut
+            ? "Sorry, our comment form is taking too long to answer. Your note is still here."
+            : "Sorry, our comment form couldn’t send your note just now. It’s still here."
+        );
       } finally {
+        if (timer) clearTimeout(timer);
         submitBtn.disabled = false;
         submitBtn.textContent = prevLabel;
       }

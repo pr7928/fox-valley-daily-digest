@@ -520,3 +520,7 @@ html:not(.fv-nav-js) .nav__more:focus-within > .nav__menu { display: block; }
 #comments.fv-comments .fvc-card { border-color: rgba(201, 162, 39, 0.55); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35); }
 #comments.fv-comments .fvc-body, #comments.fv-comments .fvc-form { background: #FBF6EC; }
 #comments.fv-comments .fvc-head { background-color: #0E4A6E; border-right: 1px solid rgba(201, 162, 39, 0.35); }
+/* Comment form email fallback link (shown after an error or the 15 s timeout) */
+#comments .form-status.fvc-fallback { line-height: 1.45; }
+#comments .fvc-fallback .fvc-mailto { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+#comments .fvc-fallback .fvc-mailto:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
