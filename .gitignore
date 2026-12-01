@@ -46,3 +46,6 @@ data/interstates.json
 
 # Municipal & Utility Alerts live tiles: refreshed by alerts_check.py / municipal_alerts.refresh_live
 data/municipal_alerts.json
+
+# Live Neighborhood Correspondents feed is written on the server by api/correspondents-admin.php; never upload or commit a local copy (GB-60)
+data/correspondents.json
