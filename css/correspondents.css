@@ -121,7 +121,12 @@
 .cr-chip--kid { background: var(--navy); color: var(--gold-on-navy); }
 .cr-card--kid { border-color: #E6D49A; }
 .cr-person--kid { border-color: #E6D49A; }
-.cr-person__body > .cr-chip--kid { margin-bottom: 0.3rem; }
+.cr-person__body > .cr-chip--role { margin-bottom: 0.3rem; }
+/* Adult/Kid Correspondent badges: one matched pair, same shape and width, inverse colors. */
+.cr-chip--role { justify-content: center; min-width: 11.8em; box-sizing: border-box; border: 1px solid transparent; }
+.cr-chip--adult { background: var(--gold); border-color: var(--gold-deep); color: var(--navy-deep); }
+.cr-chip--kid { border-color: var(--navy); }
+.cr-filter__btn--role { min-width: 5.6rem; justify-content: center; text-align: center; }
 .cr-form__group { margin: 0.4rem 0 -0.2rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--card-border); font: 700 0.8rem/1.2 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-text); }
 .cr-form__group:first-of-type { margin-top: 0; }
 .cr-row--3 { grid-template-columns: 2fr 1fr 1fr; }
@@ -142,4 +147,9 @@
   .cr-row--3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .cr-row--3 > .field:first-child { grid-column: 1 / -1; }
   .cr-half { max-width: none; }
+}
+/* Phones: even, symmetric filter rows. Towns 2x2; beats on one row, Adults | Kids as an equal pair below. */
+@media (max-width: 760px) {
+  .cr-filter__btn { flex: 1 1 auto; justify-content: center; text-align: center; padding-left: 0.7rem; padding-right: 0.7rem; }
+  .cr-filter__btn[data-cr-town], .cr-filter__btn--role { flex: 1 1 calc(50% - 0.2rem); min-width: 0; }
 }

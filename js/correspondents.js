@@ -12,6 +12,10 @@
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function roleChip(kid) {
+    return kid ? '<span class="cr-chip cr-chip--role cr-chip--kid">Kid Correspondent</span>'
+      : '<span class="cr-chip cr-chip--role cr-chip--adult">Adult Correspondent</span>';
+  }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -48,8 +52,8 @@
         esc(ph.w || 640) + '" height="' + esc(ph.h || 480) + '"></a>' + (cap ? "<figcaption>" + esc(cap) + "</figcaption>" : "") + "</figure>";
     }
     var kid = !!it.kid;
-    return '<article class="cr-card' + (kid ? " cr-card--kid" : "") + '" id="dispatch-' + esc(it.id) + '" data-town="' + esc(it.town) + '" data-beat="' + esc(it.beat_type) + '" data-kid="' + (kid ? "1" : "0") + '">' +
-      '<p class="cr-chips">' + (kid ? '<span class="cr-chip cr-chip--kid">Kid Correspondent</span>' : "") + '<span class="cr-chip cr-chip--' + esc(it.town) + '">' + esc(TOWNS[it.town] || "") + "</span>" +
+    return '<article class="cr-card ' + (kid ? "cr-card--kid" : "cr-card--adult") + '" id="dispatch-' + esc(it.id) + '" data-town="' + esc(it.town) + '" data-beat="' + esc(it.beat_type) + '" data-kid="' + (kid ? "1" : "0") + '">' +
+      '<p class="cr-chips">' + roleChip(kid) + '<span class="cr-chip cr-chip--' + esc(it.town) + '">' + esc(TOWNS[it.town] || "") + "</span>" +
       '<span class="cr-chip">' + esc(BEAT_SHORT[it.beat_type] || "") + "</span>" +
       '<time class="cr-card__date" datetime="' + esc(it.date) + '">' + esc(pretty(it.date)) + "</time></p>" +
       (it.headline ? '<h3 class="cr-card__title">' + esc(it.headline) + "</h3>" : "") + fig +
@@ -59,9 +63,9 @@
   function personCard(p) {
     var since = pretty(p.since), kid = !!p.kid;
     var beat = kid ? p.grade + " · " + p.beat + " · " + (TOWNS[p.town] || "") : p.beat + " · " + (TOWNS[p.town] || "");
-    return '<article class="cr-person' + (kid ? " cr-person--kid" : "") + '" data-town="' + esc(p.town) + '" data-beat="' + esc(p.beat_type) + '" data-kid="' + (kid ? "1" : "0") + '">' +
+    return '<article class="cr-person ' + (kid ? "cr-person--kid" : "cr-person--adult") + '" data-town="' + esc(p.town) + '" data-beat="' + esc(p.beat_type) + '" data-kid="' + (kid ? "1" : "0") + '">' +
       '<span class="cr-person__badge cr-person__badge--' + esc(p.town) + '" aria-hidden="true">' + esc(initials(p.name)) + "</span>" +
-      '<div class="cr-person__body">' + (kid ? '<span class="cr-chip cr-chip--kid">Kid Correspondent</span>' : "") +
+      '<div class="cr-person__body">' + roleChip(kid) +
       '<h3 class="cr-person__name">' + esc(p.name) + "</h3>" +
       '<p class="cr-person__beat">' + esc(beat) + "</p>" +
       (p.bio ? '<p class="cr-person__bio">' + esc(p.bio) + "</p>" : "") +
@@ -74,7 +78,7 @@
     var cards = $$(".cr-card", feed), shown = 0;
     cards.forEach(function (c) {
       var ok = (state.town === "all" || c.getAttribute("data-town") === state.town) &&
-        (state.beat === "all" || (state.beat === "kids" ? c.getAttribute("data-kid") === "1" : c.getAttribute("data-beat") === state.beat));
+        (state.beat === "all" || (state.beat === "kids" ? c.getAttribute("data-kid") === "1" : state.beat === "adults" ? c.getAttribute("data-kid") === "0" : c.getAttribute("data-beat") === state.beat));
       c.hidden = !ok;
       if (ok) shown++;
     });
@@ -152,8 +156,8 @@
       if (pr) pr.hidden = !kid;
       if (ph) ph.hidden = !kid;
       minWords = known ? (kid ? 25 : 50) : 25;
-      if (rg) rg.textContent = !known ? "About 50 to 200 words (25 to 200 for Kid Correspondents)." :
-        (kid ? "25 to 200 words. Write it your way; your grown-up reads it first." : "About 50 to 200 words.");
+      if (rg) rg.textContent = !known ? "Adult Correspondents: 50 to 200 words. Kid Correspondents: 25 to 200 words." :
+        (kid ? "25 to 200 words. Write it your way; your grown-up reads it first." : "Adult Correspondent: about 50 to 200 words.");
       if (ta) ta.dispatchEvent(new Event("input"));
     }
     function checkCode() {
