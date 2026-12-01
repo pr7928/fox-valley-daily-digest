@@ -1,0 +1,135 @@
+/* Sponsor strip ("Presented by") — GB-57. Markup from fox-valley-digest/sponsors.py.
+   One strip per page, directly under the header. Height is fixed per breakpoint so
+   the strip never shifts the layout (no CLS), with or without a logo. */
+.fv-sponsor-wrap { margin-bottom: 1.1rem; }
+.fv-sponsor { margin: 0; }
+.fv-sponsor__link {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto auto auto minmax(0, 1fr) auto;
+  grid-template-areas: "tag by logo msg cta";
+  align-items: center;
+  column-gap: 0.9rem;
+  height: 4rem;
+  padding: 0 0.6rem 0 1rem;
+  overflow: hidden;
+  border: 1px solid var(--card-border, #E2DDD4);
+  border-radius: var(--radius-sm, 10px);
+  background:
+    linear-gradient(90deg, rgba(201, 162, 39, 0.10) 0%, rgba(201, 162, 39, 0) 22%, rgba(201, 162, 39, 0) 78%, rgba(201, 162, 39, 0.10) 100%),
+    var(--paper, #FFFCF7);
+  box-shadow: 0 4px 14px rgba(11, 61, 92, 0.06);
+  color: var(--navy, #0B3D5C);
+  text-decoration: none;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.fv-sponsor__link:hover { border-color: var(--gold, #C9A227); box-shadow: 0 6px 18px rgba(11, 61, 92, 0.1); color: var(--navy, #0B3D5C); }
+.fv-sponsor__link:focus-visible { outline: 3px solid var(--gold, #C9A227); outline-offset: 2px; }
+.fv-sponsor__tag {
+  grid-area: tag;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--gold-text, #7A5C0E);
+  border-radius: 999px;
+  font: 700 0.64rem/1 var(--font-ui, system-ui, sans-serif);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-text, #7A5C0E);
+  white-space: nowrap;
+}
+.fv-sponsor__by {
+  grid-area: by;
+  font: italic 400 0.88rem/1 var(--font-body, system-ui, sans-serif);
+  color: var(--muted, #4E5359);
+  white-space: nowrap;
+}
+.fv-sponsor__logo {
+  grid-area: logo;
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+  max-width: 9rem;
+  min-width: 0;
+}
+.fv-sponsor__logo img { display: block; width: auto; height: 2.5rem; max-width: 9rem; object-fit: contain; }
+.fv-sponsor__logo--text {
+  font: 700 1.05rem/1.1 var(--font-display, Georgia, serif);
+  color: var(--navy, #0B3D5C);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fv-sponsor__logo--house img {
+  width: 2rem; height: 2rem;
+  border-radius: 50%;
+  background: var(--paper, #FFFCF7);
+  box-shadow: 0 0 0 2px var(--gold, #C9A227);
+}
+.fv-sponsor__msg {
+  grid-area: msg;
+  min-width: 0;
+  text-align: center;
+  font: 400 0.98rem/1.3 var(--font-body, system-ui, sans-serif);
+  color: var(--ink, #1C1C1C);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fv-sponsor__msg strong { font-weight: 700; color: var(--navy, #0B3D5C); }
+.fv-sponsor--open .fv-sponsor__msg { color: var(--muted, #4E5359); }
+.fv-sponsor__cta {
+  grid-area: cta;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 2.5rem;
+  padding: 0 1.05rem;
+  border-radius: 999px;
+  background: var(--navy, #0B3D5C);
+  color: var(--paper, #FFFCF7);
+  font: 700 0.85rem/1 var(--font-ui, system-ui, sans-serif);
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.fv-sponsor__link:hover .fv-sponsor__cta,
+.fv-sponsor__link:focus-visible .fv-sponsor__cta { background: var(--gold, #C9A227); color: var(--navy-deep, #07283C); }
+
+/* Section pages: the strip sits in a cream band above the hero, so the hero
+   drops the header offset it would otherwise carry. */
+.fv-sponsor-band {
+  background: var(--cream, #F7F3EB);
+  padding: calc(var(--header-h, 4.25rem) + 0.7rem) 0 0.7rem;
+}
+.fv-sponsor-band .fv-sponsor-wrap { margin-bottom: 0; }
+.fv-sponsor-band + .sp-hero { padding-top: 1.6rem; }
+
+@media (max-width: 960px) {
+  .fv-sponsor__by { display: none; }
+  .fv-sponsor__link { grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: "tag logo msg cta"; }
+}
+@media (max-width: 720px) {
+  .fv-sponsor-wrap { margin-bottom: 0.9rem; }
+  .fv-sponsor__link {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: 2.25rem 1.5rem;
+    grid-template-areas: "tag logo cta" "msg msg msg";
+    row-gap: 0.15rem;
+    column-gap: 0.6rem;
+    height: 4.9rem;
+    padding: 0.45rem 0.6rem 0.5rem 0.75rem;
+  }
+  .fv-sponsor__logo { justify-self: center; height: 2.25rem; max-width: 100%; }
+  .fv-sponsor__logo img { height: 2.1rem; max-width: 8rem; }
+  .fv-sponsor__cta { height: 2.1rem; padding: 0 0.85rem; font-size: 0.8rem; }
+  .fv-sponsor__msg { font-size: 0.9rem; }
+  .fv-sponsor-band { padding: calc(var(--header-h, 3.85rem) + 0.55rem) 0 0.55rem; }
+  .fv-sponsor-band + .sp-hero { padding-top: 1.1rem; }
+  .fv-sponsor-band + .sp-hero--photo { padding-top: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fv-sponsor__link, .fv-sponsor__cta { transition: none; }
+}
+.fv-sponsor__short { display: none; }
+@media (max-width: 720px) {
+  .fv-sponsor__long { display: none; }
+  .fv-sponsor__short { display: inline; }
+}
