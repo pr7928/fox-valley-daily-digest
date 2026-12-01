@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="Fire Emergency">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B3D5C"/><stop offset="1" stop-color="#06263a"/></linearGradient></defs>
+<rect width="960" height="600" fill="url(#g)"/>
+<rect width="960" height="14" fill="#C8102E"/><rect y="586" width="960" height="14" fill="#C8102E"/>
+<circle cx="480" cy="250" r="168" fill="none" stroke="#C8102E" stroke-width="10"/>
+<circle cx="480" cy="250" r="190" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="3"/>
+<g transform="translate(370 140) scale(2.2)"><path d="M50 5 C58 26 80 36 80 62 A30 30 0 0 1 20 62 C20 48 28 40 34 32 C36 42 42 46 46 46 C42 30 44 16 50 5 Z" fill="#fff"/><path d="M50 92 C38 92 30 84 30 74 C30 66 38 60 50 50 C62 60 70 66 70 74 C70 84 62 92 50 92 Z" fill="#C8102E"/></g>
+<text x="480" y="510" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="46" font-weight="700" fill="#fff">Fire Emergency</text>
+<text x="480" y="552" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="22" letter-spacing="3" fill="#F3E3B0">FOX VALLEY DAILY DIGEST</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="Severe Weather Alert">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B3D5C"/><stop offset="1" stop-color="#06263a"/></linearGradient></defs>
+<rect width="960" height="600" fill="url(#g)"/>
+<rect width="960" height="14" fill="#C8102E"/><rect y="586" width="960" height="14" fill="#C8102E"/>
+<circle cx="480" cy="250" r="168" fill="none" stroke="#C8102E" stroke-width="10"/>
+<circle cx="480" cy="250" r="190" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="3"/>
+<g transform="translate(370 140) scale(2.2)"><path d="M26 66 A18 18 0 0 1 28 30 A24 24 0 0 1 74 34 A16 16 0 0 1 74 66 Z" fill="#fff"/><path d="M54 52 L38 78 H50 L44 98 L68 68 H55 L62 52 Z" fill="#C8102E" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g>
+<text x="480" y="510" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="46" font-weight="700" fill="#fff">Severe Weather Alert</text>
+<text x="480" y="552" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="22" letter-spacing="3" fill="#F3E3B0">FOX VALLEY DAILY DIGEST</text>
+</svg>
