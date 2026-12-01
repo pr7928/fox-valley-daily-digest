@@ -7,6 +7,7 @@
   var BEAT_SHORT = { neighborhood: "Neighborhood", school: "School" };
   var MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
   var state = { town: "all", beat: "all" };
+  var minWords = 25; // until the code is checked; the server enforces 50 for adults, 25 for kids
   var data = { dispatches: [], correspondents: [] };
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -31,8 +32,9 @@
     return (w.slice(0, 2).map(function (x) { return x[0]; }).join("") || "FV").toUpperCase();
   }
 
-  function beatLine(beat, town) {
+  function beatLine(beat, town, grade) {
     beat = String(beat || "").trim();
+    if (grade) return beat ? grade + ", " + beat : grade;
     if (town && beat.toLowerCase().indexOf(town.toLowerCase()) < 0) return beat ? beat + ", " + town : town;
     return beat;
   }
@@ -45,21 +47,24 @@
         '<img src="' + esc(safePhoto(ph.thumb)) + '" alt="' + esc(cap || ("Photo from " + (it.beat || "the neighborhood"))) + '" loading="lazy" width="' +
         esc(ph.w || 640) + '" height="' + esc(ph.h || 480) + '"></a>' + (cap ? "<figcaption>" + esc(cap) + "</figcaption>" : "") + "</figure>";
     }
-    return '<article class="cr-card" id="dispatch-' + esc(it.id) + '" data-town="' + esc(it.town) + '" data-beat="' + esc(it.beat_type) + '">' +
-      '<p class="cr-chips"><span class="cr-chip cr-chip--' + esc(it.town) + '">' + esc(TOWNS[it.town] || "") + "</span>" +
+    var kid = !!it.kid;
+    return '<article class="cr-card' + (kid ? " cr-card--kid" : "") + '" id="dispatch-' + esc(it.id) + '" data-town="' + esc(it.town) + '" data-beat="' + esc(it.beat_type) + '" data-kid="' + (kid ? "1" : "0") + '">' +
+      '<p class="cr-chips">' + (kid ? '<span class="cr-chip cr-chip--kid">Kid Correspondent</span>' : "") + '<span class="cr-chip cr-chip--' + esc(it.town) + '">' + esc(TOWNS[it.town] || "") + "</span>" +
       '<span class="cr-chip">' + esc(BEAT_SHORT[it.beat_type] || "") + "</span>" +
       '<time class="cr-card__date" datetime="' + esc(it.date) + '">' + esc(pretty(it.date)) + "</time></p>" +
       (it.headline ? '<h3 class="cr-card__title">' + esc(it.headline) + "</h3>" : "") + fig +
       '<div class="cr-card__text">' + paras(it.text) + "</div>" +
-      '<p class="cr-byline">By <strong>' + esc(it.name) + "</strong>, " + esc(beatLine(it.beat, TOWNS[it.town] || "")) + "</p></article>";
+      '<p class="cr-byline">By <strong>' + esc(it.name) + "</strong>, " + esc(beatLine(it.beat, TOWNS[it.town] || "", kid ? it.grade : "")) + "</p></article>";
   }
   function personCard(p) {
-    var since = pretty(p.since);
-    return '<article class="cr-person" data-town="' + esc(p.town) + '" data-beat="' + esc(p.beat_type) + '">' +
+    var since = pretty(p.since), kid = !!p.kid;
+    var beat = kid ? p.grade + " · " + p.beat + " · " + (TOWNS[p.town] || "") : p.beat + " · " + (TOWNS[p.town] || "");
+    return '<article class="cr-person' + (kid ? " cr-person--kid" : "") + '" data-town="' + esc(p.town) + '" data-beat="' + esc(p.beat_type) + '" data-kid="' + (kid ? "1" : "0") + '">' +
       '<span class="cr-person__badge cr-person__badge--' + esc(p.town) + '" aria-hidden="true">' + esc(initials(p.name)) + "</span>" +
-      '<div class="cr-person__body"><h3 class="cr-person__name">' + esc(p.name) + "</h3>" +
-      '<p class="cr-person__beat">' + esc(p.beat) + " · " + esc(TOWNS[p.town] || "") + "</p>" +
-      '<p class="cr-person__bio">' + esc(p.bio) + "</p>" +
+      '<div class="cr-person__body">' + (kid ? '<span class="cr-chip cr-chip--kid">Kid Correspondent</span>' : "") +
+      '<h3 class="cr-person__name">' + esc(p.name) + "</h3>" +
+      '<p class="cr-person__beat">' + esc(beat) + "</p>" +
+      (p.bio ? '<p class="cr-person__bio">' + esc(p.bio) + "</p>" : "") +
       '<p class="cr-person__meta">' + esc(BEATS[p.beat_type] || "") + (since ? " · Since " + esc(since) : "") + "</p></div></article>";
   }
 
@@ -69,7 +74,7 @@
     var cards = $$(".cr-card", feed), shown = 0;
     cards.forEach(function (c) {
       var ok = (state.town === "all" || c.getAttribute("data-town") === state.town) &&
-        (state.beat === "all" || c.getAttribute("data-beat") === state.beat);
+        (state.beat === "all" || (state.beat === "kids" ? c.getAttribute("data-kid") === "1" : c.getAttribute("data-beat") === state.beat));
       c.hidden = !ok;
       if (ok) shown++;
     });
@@ -130,7 +135,7 @@
       var sync = function () {
         var n = words(ta.value);
         count.textContent = n + (n === 1 ? " word" : " words");
-        count.classList.toggle("is-off", n > 0 && (n < 50 || n > 200));
+        count.classList.toggle("is-off", n > 0 && (n < minWords || n > 200));
       };
       ta.addEventListener("input", sync); sync();
     }
@@ -141,11 +146,52 @@
         name.placeholder = r.value === "school" ? "e.g., Batavia High School" : "e.g., Mill Creek";
       });
     });
-    var code = $("[data-cr-code]");
-    if (code) code.addEventListener("blur", function () {
+    var code = $("[data-cr-code]"), lastChecked = "";
+    function setKid(kid, known) {
+      var pr = $("[data-cr-kid-prompts]"), ph = $("[data-cr-kid-photo]"), rg = $("[data-cr-range]");
+      if (pr) pr.hidden = !kid;
+      if (ph) ph.hidden = !kid;
+      minWords = known ? (kid ? 25 : 50) : 25;
+      if (rg) rg.textContent = !known ? "About 50 to 200 words (25 to 200 for Kid Correspondents)." :
+        (kid ? "25 to 200 words. Write it your way; your grown-up reads it first." : "About 50 to 200 words.");
+      if (ta) ta.dispatchEvent(new Event("input"));
+    }
+    function checkCode() {
       var c = code.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
       if (c.indexOf("FVDD") === 0) c = c.slice(4);
-      if (c.length === 8) code.value = "FVDD-" + c.slice(0, 4) + "-" + c.slice(4);
+      if (c.length !== 8) { setKid(false, false); return; }
+      code.value = "FVDD-" + c.slice(0, 4) + "-" + c.slice(4);
+      if (c === lastChecked || !window.fetch) return;
+      lastChecked = c;
+      var fd = new FormData(); fd.set("action", "check_code"); fd.set("code", c);
+      fetch("/api/correspondents.php", { method: "POST", body: fd, credentials: "same-origin", headers: { Accept: "application/json" } })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { if (d && d.ok) setKid(!!d.kid, !!d.valid); })
+        .catch(function () {});
+    }
+    if (code) {
+      code.addEventListener("blur", checkCode);
+      code.addEventListener("input", function () {
+        var c = code.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+        if ((c.indexOf("FVDD") === 0 ? c.length - 4 : c.length) === 8) checkCode();
+      });
+    }
+    $$("[data-cr-prompt]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var h = $("#crd-headline");
+        if (h && !h.value.trim()) h.value = b.textContent;
+        if (ta) ta.focus();
+      });
+    });
+    var kidBeatName = $("[data-cr-kid-beat-name]"), kidBeatLabel = $("[data-cr-kid-beat-label]");
+    $$("[data-cr-kid-beat]").forEach(function (r) {
+      r.addEventListener("change", function () {
+        if (!r.checked || !kidBeatName) return;
+        var school = r.value === "school";
+        if (kidBeatLabel) kidBeatLabel.textContent = school ? "School" : "Neighborhood";
+        if (school) kidBeatName.setAttribute("list", "cr-schools"); else kidBeatName.removeAttribute("list");
+        kidBeatName.placeholder = school ? "Start typing a Batavia, Geneva, or St. Charles school" : "e.g., Mill Creek";
+      });
     });
 
     $$("[data-cr-form]").forEach(function (form) {
@@ -159,7 +205,7 @@
         if (form.checkValidity && !form.checkValidity()) { form.reportValidity && form.reportValidity(); return; }
         if (ta && form.contains(ta)) {
           var n = words(ta.value);
-          if (n < 50 || n > 200) { err.textContent = "Please write a dispatch of 50 to 200 words. Yours has " + n + "."; err.hidden = false; return; }
+          if (n < minWords || n > 200) { err.textContent = "Please write a dispatch of " + minWords + " to 200 words. Yours has " + n + "."; err.hidden = false; return; }
         }
         var btn = $(".cr-submit", form), label = btn ? btn.textContent : "";
         if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
@@ -175,6 +221,7 @@
           $("[data-cr-thanks-msg]", t).textContent = d.message || "Thank you!";
           form.reset();
           if (started) started.value = String(Date.now());
+          if (code && form.contains(code)) { lastChecked = ""; setKid(false, false); }
           if (ta) ta.dispatchEvent(new Event("input"));
           form.parentNode.appendChild(t);
           t.hidden = false; t.focus();

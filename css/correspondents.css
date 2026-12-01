@@ -116,3 +116,30 @@
   .cr-hero__btns .btn { flex: 1 1 100%; }
   .cr-submit { justify-self: stretch; }
 }
+
+/* Kid Correspondents (ages 8-17, signed up by a parent or guardian). */
+.cr-chip--kid { background: var(--navy); color: var(--gold-on-navy); }
+.cr-card--kid { border-color: #E6D49A; }
+.cr-person--kid { border-color: #E6D49A; }
+.cr-person__body > .cr-chip--kid { margin-bottom: 0.3rem; }
+.cr-form__group { margin: 0.4rem 0 -0.2rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--card-border); font: 700 0.8rem/1.2 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-text); }
+.cr-form__group:first-of-type { margin-top: 0; }
+.cr-row--3 { grid-template-columns: 2fr 1fr 1fr; }
+.cr-half { max-width: calc(50% - 0.5rem); }
+.cr-guide-box--kid { background: #E3ECF1; border-color: #B9D3DB; }
+.cr-privacy { padding: 0.9rem 1.05rem; border-radius: var(--radius-sm); background: var(--cream); border: 1px dashed var(--light-line); font-size: 0.88rem; line-height: 1.5; color: var(--muted); }
+.cr-privacy p { margin: 0; }
+.cr-privacy__title { margin-bottom: 0.25rem !important; font: 700 0.9rem/1.2 var(--font-ui); color: var(--navy); }
+.cr-prompts { margin: 0.2rem 0 0.1rem; padding: 0.85rem 1rem; border-radius: var(--radius-sm); background: var(--gold-soft); border: 1px solid #E6D49A; }
+.cr-prompts[hidden], .cr-hint[hidden] { display: none; }
+.cr-prompts__title { margin: 0 0 0.45rem; font: 700 0.9rem/1.2 var(--font-ui); color: var(--navy); }
+.cr-prompts ul { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.45rem; padding: 0; list-style: none; }
+.cr-prompt { min-height: 40px; padding: 0.35rem 0.85rem; border: 1.5px solid var(--navy); border-radius: 999px; background: #fff; color: var(--navy); font: 600 0.88rem/1.2 var(--font-ui); cursor: pointer; }
+.cr-prompt:hover, .cr-prompt:focus-visible { background: var(--navy); color: #FFFCF7; outline: none; }
+.cr-hint--kid { color: var(--gold-text); font-weight: 600; }
+#kids { scroll-margin-top: calc(var(--header-h) + 0.75rem); }
+@media (max-width: 760px) {
+  .cr-row--3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cr-row--3 > .field:first-child { grid-column: 1 / -1; }
+  .cr-half { max-width: none; }
+}

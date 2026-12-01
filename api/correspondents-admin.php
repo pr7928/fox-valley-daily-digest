@@ -43,6 +43,8 @@ function cr_admin_vol(array $r): array {
         'has_code' => !empty($r['code_hash']), 'code_issued_at' => (string)($r['code_issued_at'] ?? ''),
         'approved_at' => (string)($r['approved_at'] ?? ''), 'retired_at' => (string)($r['retired_at'] ?? ''),
         'created_at' => (string)$r['created_at'],
+        'is_kid' => !empty($r['is_kid']), 'grade' => cr_grade_label($r['grade'] ?? null),
+        'parent_name' => (string)($r['parent_name'] ?? ''), 'relationship' => (string)($r['relationship'] ?? ''),
     ];
 }
 
@@ -53,6 +55,8 @@ function cr_admin_dispatch(array $r): array {
         'headline' => (string)($r['headline'] ?? ''), 'text' => (string)$r['body'], 'caption' => (string)($r['caption'] ?? ''),
         'photo_status' => (string)$r['photo_status'], 'status' => (string)$r['status'], 'flags' => (string)($r['flags'] ?? ''),
         'edited' => (bool)$r['edited'], 'words' => cr_word_count((string)$r['body']),
+        'is_kid' => !empty($r['is_kid']), 'grade' => cr_grade_label($r['grade'] ?? null),
+        'parent_email' => !empty($r['is_kid']) ? (string)($r['email'] ?? '') : '',
         'published_at' => (string)($r['published_at'] ?? ''), 'created_at' => (string)$r['created_at'],
     ];
 }
@@ -83,21 +87,24 @@ $nowLocal = poll_now()->format('Y-m-d H:i:s');  // America/Chicago (the DB clock
 if ($action === 'export') {
     $what = (string)($body['what'] ?? 'volunteers');
     $status = preg_replace('/[^a-z]/', '', (string)($body['status'] ?? '')) ?? '';
+    $kidsOnly = !empty($body['kids']);
     if ($what === 'dispatches') {
-        $sql = 'SELECT d.*, v.byline, v.beat_name, v.town FROM corr_dispatches d LEFT JOIN corr_volunteers v ON v.id = d.volunteer_id';
+        $sql = 'SELECT d.*, v.byline, v.beat_name, v.town, v.is_kid, v.grade, v.email FROM corr_dispatches d LEFT JOIN corr_volunteers v ON v.id = d.volunteer_id';
+        $kidSql = $kidsOnly ? ' AND v.is_kid = 1' : '';
         if ($status !== '' && $status !== 'all') {
-            $st = $pdo->prepare("$sql WHERE d.status = ? ORDER BY d.created_at DESC LIMIT 1000");
+            $st = $pdo->prepare("$sql WHERE d.status = ?$kidSql ORDER BY d.created_at DESC LIMIT 1000");
             $st->execute([$status]);
         } else {
-            $st = $pdo->query("$sql ORDER BY d.created_at DESC LIMIT 1000");
+            $st = $pdo->query("$sql WHERE 1=1$kidSql ORDER BY d.created_at DESC LIMIT 1000");
         }
         $rows = array_map('cr_admin_dispatch', $st->fetchAll(PDO::FETCH_ASSOC));
     } else {
+        $kidSql = $kidsOnly ? ' AND is_kid = 1' : '';
         if ($status !== '' && $status !== 'all') {
-            $st = $pdo->prepare('SELECT * FROM corr_volunteers WHERE status = ? ORDER BY created_at DESC LIMIT 1000');
+            $st = $pdo->prepare("SELECT * FROM corr_volunteers WHERE status = ?$kidSql ORDER BY created_at DESC LIMIT 1000");
             $st->execute([$status]);
         } else {
-            $st = $pdo->query('SELECT * FROM corr_volunteers ORDER BY created_at DESC LIMIT 1000');
+            $st = $pdo->query("SELECT * FROM corr_volunteers WHERE 1=1$kidSql ORDER BY created_at DESC LIMIT 1000");
         }
         $rows = array_map('cr_admin_vol', $st->fetchAll(PDO::FETCH_ASSOC));
     }
@@ -135,7 +142,9 @@ if ($action === 'vol_status' || $action === 'issue_code' || $action === 'retire'
         }
     }
     poll_json(['ok' => true, 'id' => $id, 'status' => $status, 'byline' => (string)$vol['byline'],
-        'email' => (string)$vol['email'], 'code' => $code, 'live' => cr_write_json($pdo)]);
+        'email' => (string)$vol['email'], 'code' => $code, 'is_kid' => !empty($vol['is_kid']),
+        'parent_name' => (string)($vol['parent_name'] ?? ''), 'grade' => cr_grade_label($vol['grade'] ?? null),
+        'live' => cr_write_json($pdo)]);
 }
 
 if ($action === 'dispatch_status') {

@@ -11,6 +11,13 @@
  *   3. The correspondent pastes the code into the dispatch form. Every dispatch
  *      (and its optional photo) is held until the editor approves it.
  *   4. Each publish/hold rewrites /data/correspondents.json (public fields only).
+ *
+ * Kid Correspondents (ages 8-17): a parent or guardian signs the child up and
+ * consents. We store only the child's FIRST name, grade, school/neighborhood and
+ * town, plus the parent's name, relationship and email (private). The child never
+ * enters contact details. The access code goes to the PARENT. Bylines read
+ * "Emma, 4th Grade, Heartland Elementary"; no last names, ever. Kid dispatches
+ * (and photos) are always held for an editing pass.
  */
 declare(strict_types=1);
 require_once __DIR__ . '/submit-lib.php';
@@ -22,6 +29,13 @@ const CR_FREQ = ['weekly' => 'Weekly', 'biweekly' => 'Every Other Week'];
 const CR_BIO_MAX = 300;
 const CR_WHY_MAX = 600;
 const CR_TEXT_MIN_WORDS = 50;
+const CR_KID_MIN_WORDS = 25;
+const CR_KID_AGE_MIN = 8;
+const CR_KID_AGE_MAX = 17;
+const CR_KID_BIO_MAX = 200;
+const CR_GRADES = ['2' => '2nd Grade', '3' => '3rd Grade', '4' => '4th Grade', '5' => '5th Grade', '6' => '6th Grade',
+    '7' => '7th Grade', '8' => '8th Grade', '9' => '9th Grade', '10' => '10th Grade', '11' => '11th Grade', '12' => '12th Grade'];
+const CR_RELATIONSHIPS = ['parent' => 'Parent', 'guardian' => 'Legal Guardian', 'grandparent' => 'Grandparent (Guardian)', 'other' => 'Other Guardian'];
 const CR_TEXT_MAX_WORDS = 200;
 const CR_TEXT_MAX_CHARS = 1600;
 const CR_CAPTION_MAX = 160;
@@ -76,6 +90,30 @@ function cr_init_schema(PDO $pdo): void {
         KEY idx_crd_status (status, published_at),
         KEY idx_crd_vol (volunteer_id, created_at)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    // Kid Correspondents columns (added Dec. 1, 2026). Minimal data: no age, no child contact info.
+    $have = array_map('strtolower', $pdo->query('SHOW COLUMNS FROM corr_volunteers')->fetchAll(PDO::FETCH_COLUMN));
+    $add = [
+        'is_kid' => 'ADD COLUMN is_kid TINYINT(1) NOT NULL DEFAULT 0',
+        'grade' => 'ADD COLUMN grade VARCHAR(4) NULL',
+        'parent_name' => 'ADD COLUMN parent_name VARCHAR(80) NULL',
+        'relationship' => 'ADD COLUMN relationship VARCHAR(16) NULL',
+    ];
+    $missing = array_values(array_diff_key($add, array_flip($have)));
+    if ($missing) {
+        $pdo->exec('ALTER TABLE corr_volunteers ' . implode(', ', $missing));
+    }
+}
+
+function cr_grade_label(?string $g): string {
+    return CR_GRADES[(string)$g] ?? '';
+}
+
+/** A kid's byline name: the first word only, never a last name. */
+function cr_first_name(string $s): string {
+    $s = trim(cr_strip_contacts($s));
+    $s = preg_replace('/^\s*(test:|\[test\])\s*/i', '', $s, 1, $hadTest) ?? $s;
+    $first = preg_split('/[\s,.]+/u', trim($s), 2, PREG_SPLIT_NO_EMPTY)[0] ?? '';
+    return ($hadTest ? 'TEST: ' : '') . mb_substr($first, 0, 20);
 }
 
 function cr_is_test(string $s): bool {
@@ -208,11 +246,14 @@ function cr_public_dispatch(array $r): array {
         }
     }
     $when = (string)($r['published_at'] ?: $r['created_at']);
+    $kid = !empty($r['is_kid']);
     return [
         'id' => (int)$r['id'],
         'headline' => cr_strip_contacts((string)($r['headline'] ?? '')),
         'text' => cr_strip_contacts((string)$r['body']),
-        'name' => cr_strip_contacts((string)$r['byline']),
+        'name' => $kid ? cr_first_name((string)$r['byline']) : cr_strip_contacts((string)$r['byline']),
+        'kid' => $kid,
+        'grade' => $kid ? cr_grade_label($r['grade'] ?? null) : '',
         'beat' => cr_strip_contacts((string)$r['beat_name']),
         'beat_type' => (string)$r['beat_type'],
         'town' => (string)$r['town'],
@@ -224,9 +265,12 @@ function cr_public_dispatch(array $r): array {
 }
 
 function cr_public_correspondent(array $r): array {
+    $kid = !empty($r['is_kid']);
     return [
         'id' => (int)$r['id'],
-        'name' => cr_strip_contacts((string)$r['byline']),
+        'name' => $kid ? cr_first_name((string)$r['byline']) : cr_strip_contacts((string)$r['byline']),
+        'kid' => $kid,
+        'grade' => $kid ? cr_grade_label($r['grade'] ?? null) : '',
         'beat' => cr_strip_contacts((string)$r['beat_name']),
         'beat_type' => (string)$r['beat_type'],
         'town' => (string)$r['town'],
@@ -237,7 +281,7 @@ function cr_public_correspondent(array $r): array {
 }
 
 function cr_live(PDO $pdo): array {
-    $d = $pdo->query("SELECT d.*, v.byline, v.beat_name, v.beat_type, v.town FROM corr_dispatches d
+    $d = $pdo->query("SELECT d.*, v.byline, v.beat_name, v.beat_type, v.town, v.is_kid, v.grade FROM corr_dispatches d
         JOIN corr_volunteers v ON v.id = d.volunteer_id
         WHERE d.status = 'published' ORDER BY COALESCE(d.published_at, d.created_at) DESC, d.id DESC LIMIT 200")->fetchAll(PDO::FETCH_ASSOC);
     $v = $pdo->query("SELECT * FROM corr_volunteers WHERE status = 'approved' ORDER BY approved_at ASC, id ASC LIMIT 300")->fetchAll(PDO::FETCH_ASSOC);

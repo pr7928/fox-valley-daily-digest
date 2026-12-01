@@ -3,6 +3,8 @@
  * Public Neighborhood Correspondents endpoint (/correspondents/), GB-60.
  *   action=volunteer  sign-up (always held as pending for the editor)
  *   action=dispatch   a dispatch from an approved correspondent's access code (always held)
+ *   action=kid_signup a parent/guardian signs up a Kid Correspondent (8-17; always pending)
+ *   action=check_code JSON only: is this code a kid's? (shows kid prompts; rate-limited)
  * Honeypot, too-fast check, hashed-IP rate limits, spam flags. Sends no email.
  */
 declare(strict_types=1);
@@ -110,6 +112,98 @@ if ($action === 'volunteer') {
     cr_done(true, 'held', $okMsg);
 }
 
+/* ---------------- Kid Correspondent sign-up (parent or guardian) ---------------- */
+if ($action === 'kid_signup') {
+    $okMsg = 'Thank you! The editor reads every Kid Correspondent sign-up. If approved, the access code goes to you, the parent or guardian, so you can review each dispatch before it’s sent.';
+    if (trim((string)($_POST['website'] ?? '')) !== '') {
+        cr_done(true, 'held', $okMsg);
+    }
+    $parent = submit_clean((string)($_POST['parent_name'] ?? ''), 100);
+    $email = trim((string)($_POST['email'] ?? ''));
+    $rel = strtolower(trim((string)($_POST['relationship'] ?? '')));
+    $kidRaw = submit_clean((string)($_POST['kid_name'] ?? ''), 40);
+    $grade = trim((string)($_POST['grade'] ?? ''));
+    $town = strtolower(trim((string)($_POST['town'] ?? '')));
+    $beatType = strtolower(trim((string)($_POST['beat_type'] ?? '')));
+    $beatName = submit_clean((string)($_POST['beat_name'] ?? ''), 120);
+    $age = (string)($_POST['age'] ?? '');
+    $bio = submit_clean((string)($_POST['bio'] ?? ''), CR_KID_BIO_MAX + 40);
+    $freq = strtolower(trim((string)($_POST['frequency'] ?? 'weekly')));
+    $consent = (string)($_POST['consent'] ?? '') !== '';
+
+    if (mb_strlen($parent) < 2 || mb_strlen($parent) > 80) $err('Please enter your name (the parent or guardian).');
+    if ($email === '' || strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) $err('Please enter your email address (the parent’s). It stays private.');
+    if (!isset(CR_RELATIONSHIPS[$rel])) $err('Please choose your relationship to the child.');
+    $kidNoTest = preg_replace('/^\s*(test:|\[test\])\s*/i', '', $kidRaw) ?? $kidRaw;
+    if (!preg_match("/^[\p{L}][\p{L}'’\-]{0,19}$/u", $kidNoTest)) $err('Please enter the child’s first name only (one word, letters only). We never publish last names.');
+    if (!isset(CR_GRADES[$grade])) $err('Please choose the child’s grade.');
+    if (!preg_match('/^\d{1,2}$/', $age) || (int)$age < CR_KID_AGE_MIN || (int)$age > CR_KID_AGE_MAX) $err('Kid Correspondents must be 8 to 17 years old. Adults 18 and up can sign up with the adult form.');
+    if (!isset(CR_TOWNS[$town])) $err('Please choose a town: Batavia, Geneva, or St. Charles.');
+    if (!isset(CR_BEATS[$beatType])) $err('Please choose School or Neighborhood.');
+    if (mb_strlen($beatName) < 2 || mb_strlen($beatName) > 100) $err('Please name the child’s school or neighborhood.');
+    if (mb_strlen($bio) > CR_KID_BIO_MAX) $err('Please keep the bio under 200 characters.');
+    if (!isset(CR_FREQ[$freq])) $freq = 'weekly';
+    if (!$consent) $err('Please check the parent or guardian consent box.');
+
+    $hadContact = cr_has_contact($kidRaw . ' ' . $beatName . ' ' . $bio);
+    $kidName = cr_first_name($kidRaw);
+    $beatName = cr_strip_contacts($beatName);
+    $bio = cr_strip_contacts($bio);
+    if (cr_is_test($bio . ' ' . $parent) && !cr_is_test($kidName)) {
+        $kidName = 'TEST: ' . $kidName;
+    }
+    $flags = cr_screen($kidName . ' ' . $beatName . ' ' . $bio, $hadContact);
+    $flags[] = 'kid';
+    // Rough age/grade check (grade ~ age - 6); a mismatch is flagged for the editor, not rejected.
+    if (abs(((int)$age - 6) - (int)$grade) > 2) $flags[] = 'age/grade mismatch (age ' . (int)$age . ')';
+    if ($tooFast) $flags[] = 'sent too fast';
+
+    try {
+        $pdo = poll_db();
+        cr_init_schema($pdo);
+        $ip = poll_client_ip();
+        $ipHash = poll_hmac($ip, 'correspondents');
+        if (!poll_rate_limit($pdo, poll_hmac($ip, 'corr-vol-rate'), 4, 3600)) {
+            cr_done(false, 'error', 'You’ve sent several sign-ups in a short time. Please wait a bit and try again.', 429);
+        }
+        $dup = $pdo->prepare("SELECT id FROM corr_volunteers WHERE email = ? AND is_kid = 1 AND byline = ? AND status IN ('pending','approved') LIMIT 1");
+        $dup->execute([$email, $kidName]);
+        if ($dup->fetchColumn()) {
+            cr_done(true, 'held', 'Thanks! We already have this sign-up, and the editor will be in touch with you.');
+        }
+        // Age itself is only validated, not stored (minimal data).
+        $pdo->prepare('INSERT INTO corr_volunteers (byline, email, town, beat_type, beat_name, bio, why, frequency, adult, consent, ip_hash, status, flags, is_kid, grade, parent_name, relationship) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+            ->execute([$kidName, $email, $town, $beatType, $beatName, $bio, '', $freq, 0, 1, $ipHash, 'pending',
+                mb_substr(implode(', ', array_unique($flags)), 0, 250), 1, $grade, $parent, $rel]);
+    } catch (Throwable $e) {
+        error_log('correspondents kid signup failed: ' . get_class($e));
+        cr_done(false, 'error', 'Your sign-up could not be saved just now. Please try again shortly.', 500);
+    }
+    cr_done(true, 'held', $okMsg);
+}
+
+/* ---------------- Does this code belong to a kid? (JSON; shows kid prompts) ---------------- */
+if ($action === 'check_code') {
+    $code = (string)($_POST['code'] ?? '');
+    if (strlen(cr_normalize_code($code)) !== 8) {
+        poll_json(['ok' => true, 'valid' => false]);
+    }
+    try {
+        $pdo = poll_db();
+        cr_init_schema($pdo);
+        if (!poll_rate_limit($pdo, poll_hmac(poll_client_ip(), 'corr-check-rate'), 15, 3600)) {
+            poll_json(['ok' => false, 'valid' => false], 429);
+        }
+        $st = $pdo->prepare("SELECT is_kid FROM corr_volunteers WHERE code_hash = ? AND status = 'approved' LIMIT 1");
+        $st->execute([cr_code_hash($code)]);
+        $k = $st->fetchColumn();
+        poll_json(['ok' => true, 'valid' => $k !== false, 'kid' => $k !== false && (int)$k === 1,
+            'min_words' => ($k !== false && (int)$k === 1) ? CR_KID_MIN_WORDS : CR_TEXT_MIN_WORDS]);
+    } catch (Throwable $e) {
+        poll_json(['ok' => false, 'valid' => false], 500);
+    }
+}
+
 /* ---------------- dispatch from an approved correspondent ---------------- */
 if ($action === 'dispatch') {
     $okMsg = 'Thanks! Your dispatch is in. The editor reviews every dispatch (and photo) before it appears under your byline.';
@@ -124,8 +218,8 @@ if ($action === 'dispatch') {
     if (strlen(cr_normalize_code($code)) !== 8) $err('Please paste the access code the editor gave you (it looks like FVDD-XXXX-XXXX).');
     if (mb_strlen($headline) > 100) $err('Please keep the headline under 100 characters.');
     $words = cr_word_count($body);
-    if ($words < CR_TEXT_MIN_WORDS || $words > CR_TEXT_MAX_WORDS || mb_strlen($body) > CR_TEXT_MAX_CHARS) {
-        $err('Please write a dispatch of 50 to 200 words. Yours has ' . $words . '.');
+    if ($words < CR_KID_MIN_WORDS || $words > CR_TEXT_MAX_WORDS || mb_strlen($body) > CR_TEXT_MAX_CHARS) {
+        $err('Please write a dispatch of 25 to 200 words for Kid Correspondents, or 50 to 200 words for adults. Yours has ' . $words . '.');
     }
     if (mb_strlen($caption) > CR_CAPTION_MAX) $err('Please keep the photo caption under 160 characters.');
 
@@ -147,6 +241,10 @@ if ($action === 'dispatch') {
             cr_done(false, 'error', 'That access code didn’t match an active correspondent. Please check it, or reply to the editor for help.', 403);
         }
         $vid = (int)$vol['id'];
+        $isKid = !empty($vol['is_kid']);
+        if (!$isKid && $words < CR_TEXT_MIN_WORDS) {
+            cr_done(false, 'error', 'Please write a dispatch of 50 to 200 words. Yours has ' . $words . '.', 400);
+        }
         if (!poll_rate_limit($pdo, poll_hmac('vol' . $vid, 'corr-dispatch-rate'), 3, 86400)) {
             cr_done(false, 'error', 'You’ve sent several dispatches today. Please wait until tomorrow to send another.', 429);
         }
@@ -186,7 +284,8 @@ if ($action === 'dispatch') {
     }
     $flags = cr_screen($headline . ' ' . $body . ' ' . $caption, $hadContact);
     if ($tooFast) $flags[] = 'sent too fast';
-    if ($encoded) $flags[] = 'photo for review';
+    if ($encoded) $flags[] = $isKid ? 'kid photo: check for other kids’ faces' : 'photo for review';
+    if ($isKid) $flags[] = 'kid: editing pass';
 
     try {
         $dup = $pdo->prepare("SELECT id FROM corr_dispatches WHERE volunteer_id = ? AND body = ? AND status IN ('held','published') LIMIT 1");
@@ -213,7 +312,10 @@ if ($action === 'dispatch') {
         error_log('correspondents dispatch failed: ' . get_class($e));
         cr_done(false, 'error', 'Your dispatch could not be saved just now. Please try again shortly.', 500);
     }
-    cr_done(true, 'held', $okMsg, 200, ['byline' => (string)$vol['byline']]);
+    if ($isKid) {
+        $okMsg = 'Thanks! Your dispatch is in. The editor will give it a quick read for spelling and clarity (keeping your voice!) before it appears with your first name, grade, and school.';
+    }
+    cr_done(true, 'held', $okMsg, 200, ['byline' => $isKid ? cr_first_name((string)$vol['byline']) : (string)$vol['byline']]);
 }
 
 cr_done(false, 'error', 'Please use the form on the Neighborhood Correspondents page.', 400);
