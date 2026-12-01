@@ -132,7 +132,7 @@
     }
     if (g("page")) {
       var more = el("a", "gl-lb__link", { href: g("page") });
-      more.textContent = "Photo Page & Voting";
+      more.textContent = g("page-label") || "Photo Page & Voting";
       meta.appendChild(more);
     }
     count.textContent = (i + 1) + " of " + links.length;
