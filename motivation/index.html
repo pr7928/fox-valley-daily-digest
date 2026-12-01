@@ -15,11 +15,11 @@
   <link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="../css/styles.css?v=59">
-  <link rel="stylesheet" href="../css/motivation.css?v=59">
-  <script src="../js/motivation.js?v=59" defer></script>
-  <script src="../js/main.js?v=59" defer></script>
-  <link rel="stylesheet" href="../css/nav.css?v=10f4a6b184"><script src="../js/nav-more.js?v=435afd8837" defer></script>
+  <link rel="stylesheet" href="../css/styles.css?v=67">
+  <link rel="stylesheet" href="../css/motivation.css?v=67">
+  <script src="../js/motivation.js?v=67" defer></script>
+  <script src="../js/main.js?v=67" defer></script>
+  <link rel="stylesheet" href="../css/nav.css?v=745f00dbd4"><script src="../js/nav-more.js?v=435afd8837" defer></script>
 </head>
 <body class="mot-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -43,7 +43,7 @@
           <li class="nav__ask nav__top"><a href="../ask/">Ask Question</a></li>
           <li class="nav__community nav__top"><a href="../community/">Community</a></li>
           <li class="nav__submit nav__top"><a href="../submit/">Submit Events/Tips</a></li>
-          <li class="nav__more nav__more--current"><button class="nav__more-btn" type="button" aria-expanded="false" aria-controls="nav-more-menu" aria-haspopup="true">More<svg class="nav__caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="nav__menu" id="nav-more-menu"><li class="nav__submit nav__dup"><a href="../submit/">Submit Events/Tips</a></li><li class="nav__ask nav__dup"><a href="../ask/">Ask Question</a></li><li class="nav__poll nav__dup"><a href="../polls/">Weekly Poll</a></li><li class="nav__games nav__item"><a href="../games/">Games</a></li><li class="nav__building nav__item"><a href="../building/">Building Map</a></li><li class="nav__connect nav__item"><a href="../connect/">Let’s Connect</a></li><li class="nav__comments nav__item"><a href="../#comments">Comments</a></li><li class="nav__jobs nav__item"><a href="../jobs/">Local Jobs</a></li><li class="nav__realestate nav__item"><a href="../real-estate/">Local Real Estate</a></li><li class="nav__forsale nav__item"><a href="../for-sale/">For Sale</a></li><li class="nav__deals nav__item"><a href="../deals/">Local Deals</a></li><li class="nav__correspondents nav__item"><a href="../correspondents/">Correspondents</a></li><li class="nav__motivation nav__item"><a href="../motivation/" aria-current="page">Message of the Day</a></li><li class="nav__visit nav__item"><a href="../visit/">Visitors</a></li></ul></li>
+          <li class="nav__more nav__more--current"><button class="nav__more-btn" type="button" aria-expanded="false" aria-controls="nav-more-menu" aria-haspopup="true">More<svg class="nav__caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="nav__menu" id="nav-more-menu"><li class="nav__submit nav__dup"><a href="../submit/">Submit Events/Tips</a></li><li class="nav__ask nav__dup"><a href="../ask/">Ask Question</a></li><li class="nav__poll nav__dup"><a href="../polls/">Weekly Poll</a></li><li class="nav__games nav__item"><a href="../games/">Games</a></li><li class="nav__building nav__item"><a href="../building/">What’s Being Built</a></li><li class="nav__connect nav__item"><a href="../connect/">Let’s Connect</a></li><li class="nav__comments nav__item"><a href="../#comments">Comments</a></li><li class="nav__jobs nav__item"><a href="../jobs/">Local Jobs</a></li><li class="nav__realestate nav__item"><a href="../real-estate/">Local Real Estate</a></li><li class="nav__forsale nav__item"><a href="../for-sale/">For Sale</a></li><li class="nav__deals nav__item"><a href="../deals/">Local Deals</a></li><li class="nav__correspondents nav__item"><a href="../correspondents/">Correspondents</a></li><li class="nav__motivation nav__item"><a href="../motivation/" aria-current="page">Message of the Day</a></li><li class="nav__visit nav__item"><a href="../visit/">Visiting the Fox Valley</a></li></ul></li>
           </ul>
       </nav>
     </div>
@@ -63,10 +63,11 @@
         </div>
       </div>
     </section>
-    <section class="section section--cream mot-share" aria-labelledby="mot-share-title">
+    <section class="section mot-band mot-share" aria-labelledby="mot-share-title">
       <div class="wrap mot-share__wrap">
-        <h2 class="mot-share__title" id="mot-share-title">What Do These Words Mean to You?</h2>
-        
+        <div class="mot-panel">
+          <h2 class="mot-share__title" id="mot-share-title">What Do These Words Mean to You?</h2>
+          
         <form class="mot-form" id="mot-form" method="post" action="/api/motivation.php" novalidate>
           <input type="hidden" name="action" value="post">
           <input type="hidden" name="day" id="mot-day" value="2026-12-01">
@@ -98,23 +99,26 @@
           <p class="mot-form__ok" role="status" hidden></p>
           <button class="btn btn--gold mot-submit" type="submit">Share Your Thoughts</button>
         </form>
-      </div>
-    </section>
-    <section class="section section--paper mot-board" aria-labelledby="mot-board-title">
-      <div class="wrap">
-        <div class="mot-board__head">
-          <h2 class="mot-board__title" id="mot-board-title">From Your Neighbors</h2>
-          <p class="mot-board__count" id="mot-board-count">1 Neighbor Note</p>
-        </div>
-        <p class="mot-empty" id="mot-empty" hidden>No notes for this day yet. Be the first to share what the words mean to you.</p>
-        <div class="mot-list" id="mot-list">
-          <article class="mot-post" id="mot-post-6" data-id="6"><header class="mot-post__head"><span class="mot-post__name">Tina</span><span class="mot-post__town">St. Charles</span><time class="mot-post__when" datetime="2026-12-01T17:53:16">Just now</time></header><p class="mot-post__body">pain, hardship, and struggle are real, but people endure, adapt, and rise above those difficulties.</p><form class="mot-report" method="post" action="/api/motivation.php"><input type="hidden" name="action" value="report"><input type="hidden" name="id" value="6"><button class="mot-report__btn" type="submit">Report</button></form></article>
         </div>
       </div>
     </section>
-    <section class="section section--cream">
+    <section class="section mot-band mot-board" aria-labelledby="mot-board-title">
       <div class="wrap">
-        <section class="mot-archive" id="archive" aria-labelledby="mot-arch-title"><h2 class="mot-arch__title" id="mot-arch-title">Browse the Archive</h2><p class="mot-arch__lead">A day is saved here once a neighbor shares what the words meant to them.</p><p class="mot-arch__empty">Reader Reflections Will Appear Here</p><ol class="mot-arch__list" hidden></ol></section>
+        <div class="mot-panel">
+          <div class="mot-board__head">
+            <h2 class="mot-board__title" id="mot-board-title">From Your Neighbors</h2>
+            <p class="mot-board__count" id="mot-board-count">1 Neighbor Note</p>
+          </div>
+          <p class="mot-empty" id="mot-empty" hidden>No notes for this day yet. Be the first to share what the words mean to you.</p>
+          <div class="mot-list" id="mot-list">
+            <article class="mot-post" id="mot-post-6" data-id="6"><header class="mot-post__head"><span class="mot-post__name">Tina</span><span class="mot-post__town">St. Charles</span><time class="mot-post__when" datetime="2026-12-01T17:53:16">Just now</time></header><p class="mot-post__body">pain, hardship, and struggle are real, but people endure, adapt, and rise above those difficulties.</p><form class="mot-report" method="post" action="/api/motivation.php"><input type="hidden" name="action" value="report"><input type="hidden" name="id" value="6"><button class="mot-report__btn" type="submit">Report</button></form></article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section mot-band mot-arch-section">
+      <div class="wrap">
+        <section class="mot-archive mot-panel" id="archive" aria-labelledby="mot-arch-title"><h2 class="mot-arch__title" id="mot-arch-title">Browse the Archive</h2><p class="mot-arch__lead">A day is saved here once a neighbor shares what the words meant to them.</p><p class="mot-arch__empty">Reader Reflections Will Appear Here</p><ol class="mot-arch__list" hidden></ol></section>
       </div>
     </section>
   </main>
