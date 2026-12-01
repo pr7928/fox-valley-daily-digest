@@ -216,9 +216,18 @@ function aal_table_for(string $kind): ?string {
 }
 
 function aal_has_column(PDO $pdo, string $table, string $col): bool {
-    $st = $pdo->prepare("SHOW COLUMNS FROM {$table} LIKE ?");
-    $st->execute([$col]);
-    return (bool)$st->fetch();
+    $table = preg_replace('/[^a-z0-9_]/i', '', $table) ?? '';
+    $col = preg_replace('/[^a-z0-9_]/i', '', $col) ?? '';
+    if ($table === '' || $col === '') {
+        return false;
+    }
+    $rows = $pdo->query("SHOW COLUMNS FROM {$table}")->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    foreach ($rows as $r) {
+        if (strcasecmp((string)($r['Field'] ?? ''), $col) === 0) {
+            return true;
+        }
+    }
+    return false;
 }
 
 function aal_has_index(PDO $pdo, string $table, string $name): bool {
