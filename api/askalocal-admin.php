@@ -2,7 +2,7 @@
 /**
  * Token-protected moderation hook for Ask a Local (/visit/).
  * Used by fox-valley-digest/askalocal_queue.py. Sends no email.
- * Actions: export, set_status, purge_test, published.
+ * Actions: export, set_status, purge_test, published, unanswered, install_bot_key.
  */
 declare(strict_types=1);
 require_once __DIR__ . '/askalocal-lib.php';
@@ -61,6 +61,19 @@ if ($action === 'export') {
 
 if ($action === 'published') {
     poll_json(['ok' => true, 'threads' => aal_live_threads($pdo)]);
+}
+
+if ($action === 'unanswered') {
+    poll_json(['ok' => true, 'questions' => aal_unanswered($pdo)]);
+}
+
+if ($action === 'install_bot_key') {
+    $key = (string)($body['key'] ?? '');
+    $result = aal_install_bot_key($key);
+    if (empty($result['ok'])) {
+        poll_json(['ok' => false, 'error' => (string)($result['error'] ?? 'Install failed')], 500);
+    }
+    poll_json(['ok' => true, 'installed' => true]);
 }
 
 if ($action === 'set_status') {

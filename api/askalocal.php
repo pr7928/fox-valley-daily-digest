@@ -128,9 +128,17 @@ if ($action === 'report') {
         $pdo->prepare("UPDATE {$table} SET report_count = report_count + 1 WHERE id = ?")->execute([$id]);
         $count = (int)$row['report_count'] + 1;
         if ($count >= AAL_REPORTS_TO_HIDE) {
-            $pdo->prepare("UPDATE {$table} SET status = 'hidden', hold_reason = 'reported by readers' WHERE id = ? AND status = 'published'")
-                ->execute([$id]);
-            $hidden = true;
+            $isOfficial = false;
+            if ($kind === 'answer' && aal_has_column($pdo, 'askalocal_answers', 'is_official')) {
+                $off = $pdo->prepare('SELECT is_official FROM askalocal_answers WHERE id = ?');
+                $off->execute([$id]);
+                $isOfficial = (int)$off->fetchColumn() === 1;
+            }
+            if (!$isOfficial) {
+                $pdo->prepare("UPDATE {$table} SET status = 'hidden', hold_reason = 'reported by readers' WHERE id = ? AND status = 'published'")
+                    ->execute([$id]);
+                $hidden = true;
+            }
         }
     } catch (Throwable $e) {
         error_log('askalocal report failed: ' . $e->getMessage());

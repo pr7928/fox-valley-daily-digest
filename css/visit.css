@@ -291,3 +291,55 @@
   .visit-town__photo img { height: 11.5rem; }
   .visit-block { padding: .9rem .8rem 1rem; }
 }
+
+.aal-a--official {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, #FFF9EC, var(--paper));
+}
+.aal-a__badge {
+  display: inline-block;
+  margin: 0 0 .4rem;
+  font-size: .7rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--gold-text);
+  background: #FFF3D1;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: .12rem .55rem;
+}
+.aal-a__disclaimer {
+  margin: .35rem 0 .2rem;
+  font-size: .78rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.aal-invite {
+  margin: .6rem 0 .15rem;
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.aal-a__body--official { margin: 0 0 .15rem; overflow-wrap: anywhere; }
+.aal-a__body--official p { margin: 0 0 .45rem; }
+.aal-a__body--official p:last-child { margin-bottom: 0; }
+.aal-a__body--official ul {
+  margin: 0 0 .45rem;
+  padding: 0 0 0 1.15rem;
+}
+.aal-a__body--official li { margin: 0 0 .25rem; }
+.aal-a__body--official a {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.aal-a__body--official a:hover { color: var(--river); }
+.aal-thread--official .aal-ans { margin-top: .35rem; }
+
+@media (max-width: 719px) {
+  .aal-a--official { padding: .6rem .65rem .7rem; }
+  .aal-a__badge { font-size: .68rem; }
+  .aal-invite { font-size: .9rem; }
+}

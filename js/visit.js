@@ -19,7 +19,49 @@
     } catch (e) { return iso; }
   }
 
+  function isOfficial(a) {
+    return !!(a && (a.is_official === true || a.is_official === 1 || a.is_official === "1"));
+  }
+
+  function officialBody(a) {
+    // Server already sanitized official HTML (bold, links, short lists only).
+    if (a && (a.body_format === "html" || isOfficial(a))) return a.body || "";
+    return esc(a && a.body);
+  }
+
+  function sortAnswers(answers) {
+    var list = (answers || []).slice();
+    list.sort(function (a, b) {
+      var ao = isOfficial(a) ? 1 : 0;
+      var bo = isOfficial(b) ? 1 : 0;
+      if (ao !== bo) return bo - ao;
+      var uv = (b.upvotes || 0) - (a.upvotes || 0);
+      if (uv) return uv;
+      return String(b.created_at || "").localeCompare(String(a.created_at || ""));
+    });
+    return list;
+  }
+
   function answerHTML(a, isBest) {
+    if (isOfficial(a)) {
+      return (
+        '<li class="aal-a aal-a--official" data-answer-id="' + esc(a.id) + '" data-official="1">' +
+        '<p class="aal-a__badge">Answered by the Digest</p>' +
+        '<div class="aal-a__body aal-a__body--official">' + officialBody(a) + "</div>" +
+        '<p class="aal-a__disclaimer">Recommendations based on public ratings and reviews. Please verify hours before visiting.</p>' +
+        '<div class="aal-tools">' +
+        '<form class="aal-vote" method="post" action="' + API + '">' +
+        '<input type="hidden" name="action" value="upvote">' +
+        '<input type="hidden" name="id" value="' + esc(a.id) + '">' +
+        '<button type="submit">Helpful (' + esc(a.upvotes || 0) + ")</button></form>" +
+        '<form class="aal-report" method="post" action="' + API + '">' +
+        '<input type="hidden" name="action" value="report">' +
+        '<input type="hidden" name="target_type" value="answer">' +
+        '<input type="hidden" name="id" value="' + esc(a.id) + '">' +
+        '<button type="submit">Report</button></form>' +
+        "</div></li>"
+      );
+    }
     var best = isBest ? ' aal-a--best' : "";
     var badge = isBest ? '<p class="aal-a__best">Best Answer</p>' : "";
     return (
@@ -65,24 +107,38 @@
 
   function threadHTML(t) {
     var q = t.question || {};
-    var answers = t.answers || [];
-    var lis = answers.map(function (a, i) { return answerHTML(a, i === 0 && (a.upvotes || 0) > 0); }).join("");
+    var answers = sortAnswers(t.answers || []);
+    var hasOfficial = answers.some(isOfficial);
+    var bestId = 0;
+    answers.forEach(function (a) {
+      if (!isOfficial(a) && (a.upvotes || 0) > 0 && !bestId) bestId = a.id;
+    });
+    var lis = answers.map(function (a) { return answerHTML(a, a.id === bestId); }).join("");
     var from = q.visiting_from ? "visiting from " + q.visiting_from : "";
+    var invite = hasOfficial
+      ? '<p class="aal-invite">Live here? Add your local tip.</p>'
+      : "";
+    var empty = answers.length
+      ? '<ul class="aal-answers">' + lis + "</ul>"
+      : '<p class="visit-empty">No answers yet. Be the first local to help.</p>';
     return (
-      '<article class="aal-thread" data-question-id="' + esc(q.id) + '" id="aal-q-' + esc(q.id) + '">' +
+      '<article class="aal-thread' + (hasOfficial ? " aal-thread--official" : "") +
+      '" data-question-id="' + esc(q.id) + '" id="aal-q-' + esc(q.id) + '"' +
+      (hasOfficial ? ' data-open-form="1"' : "") + ">" +
       '<p class="aal-q__meta">' + esc(q.display_name || "") +
       (from ? " · " + esc(from) : "") +
       (q.town_label ? " · Asking about " + esc(q.town_label) : "") +
       (q.created_at ? " · " + esc(when(q.created_at)) : "") + "</p>" +
       '<p class="aal-q__body">' + esc(q.body || "") + "</p>" +
       '<div class="aal-tools">' +
-      '<button type="button" class="aal-toggle">Answer this question</button>' +
+      '<button type="button" class="aal-toggle">' +
+      (hasOfficial ? "Add your local tip" : "Answer this question") + "</button>" +
       '<form class="aal-report" method="post" action="' + API + '">' +
       '<input type="hidden" name="action" value="report">' +
       '<input type="hidden" name="target_type" value="question">' +
       '<input type="hidden" name="id" value="' + esc(q.id) + '">' +
       '<button type="submit">Report</button></form></div>' +
-      (answers.length ? '<ul class="aal-answers">' + lis + "</ul>" : '<p class="visit-empty">No answers yet. Be the first local to help.</p>') +
+      empty + invite +
       answerFormHTML(q.id) +
       "</article>"
     );
@@ -173,7 +229,10 @@
       if (form.getAttribute("data-bound")) return;
       form.setAttribute("data-bound", "1");
       stamp(form);
-      form.hidden = true;
+      var thread = form.closest(".aal-thread");
+      // Threads with an official Digest answer stay open: the form is visible
+      // so neighbors can still add a local tip.
+      form.hidden = !(thread && thread.getAttribute("data-open-form") === "1");
       bindCounts(form);
       form.addEventListener("submit", function (ev) {
         ev.preventDefault();
@@ -205,6 +264,9 @@
               list.insertAdjacentHTML("beforeend", answerHTML(data.answer, false));
               bindVotes(list);
               bindReports(list);
+            }
+            if (thread && thread.getAttribute("data-open-form") === "1") {
+              form.hidden = false;
             }
             form.reset();
             stamp(form);
