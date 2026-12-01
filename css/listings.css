@@ -1,7 +1,7 @@
 /* Homepage-only: Local Listings sidebar box and header adjustments.
    Loaded only on index.html so subpage headers and footers stay unchanged. */
 
-/* ---------- Local Listings box (under Subscribe, above This Week's Poll) ---------- */
+/* ---------- Local Listings box (under This Week's Poll, Dec. 1, 2026) ---------- */
 .side-card--listings {
   padding: 0.8rem 0.9rem 0.85rem;
   box-sizing: border-box;

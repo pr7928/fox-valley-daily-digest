@@ -1,0 +1,200 @@
+/* Shared header nav (site_nav.py, Paul Dec. 1, 2026). Same header on every page;
+   subpages add Home first. Fold widths measured in Chromium, Firefox and WebKit
+   with a 20px allowance for a classic scrollbar (see community-work/measure_nav.py):
+     homepage: all links >= 820px, Submit folds into More <= 819px,
+               Ask <= 668px, Weekly Poll <= 567px
+     subpages: all links >= 876px, Submit folds into More <= 875px,
+               Ask <= 736px, Weekly Poll <= 623px
+     hamburger (flat list of every link) <= 534px. */
+
+/* ---- Desktop / tablet row ---- */
+@media (min-width: 535px) {
+  .nav__links { --nav-gap: 1.15rem; gap: var(--nav-gap); }
+  .nav__links > li { position: relative; }
+  .nav__links > li > a, .nav__more-btn { font-size: 0.86rem; }
+  /* Subtle dot between links (not text in the link, so it is never read or copied). */
+  .nav__links > li + li > a::before,
+  .nav__links > li + li > .nav__more-btn::before {
+    content: "\2022";
+    position: absolute;
+    left: calc(var(--nav-gap) / -2);
+    top: 50%;
+    transform: translate(-50%, -52%);
+    font-size: 0.72em;
+    line-height: 1;
+    color: var(--muted, #5b6770);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .nav__links > .nav__subscribe { display: none; }
+  /* Old per-link fold rules hid these; the shared nav always shows the top row. */
+  .nav__links > li.nav__top, .nav__links > li.nav__home, .nav__links > li.nav__more { display: list-item; }
+  .nav__links > li.nav__top, .nav__links > li.nav__home, .nav__links > li.nav__more { list-style: none; }
+}
+
+.nav__more-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  margin: 0;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav__more-btn::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 6px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+.nav__more-btn:hover::after,
+.nav__more-btn:focus-visible::after,
+.nav__more.is-open > .nav__more-btn::after,
+.nav__more--current > .nav__more-btn::after { transform: scaleX(1); }
+.nav__more-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+.nav__caret { flex: none; transition: transform 0.2s ease; }
+.nav__more.is-open .nav__caret { transform: rotate(180deg); }
+
+.nav__menu {
+  position: absolute;
+  top: calc(100% - 2px);
+  right: -0.6rem;
+  z-index: 80;
+  display: none;
+  min-width: 13.5rem;
+  margin: 0;
+  padding: 0.4rem 0;
+  list-style: none;
+  background: var(--paper, #fffcf7);
+  color: var(--navy);
+  border: 1px solid var(--card-border);
+  border-top: 3px solid var(--gold);
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 18px 36px rgba(11, 61, 92, 0.16);
+}
+.nav__more.is-open > .nav__menu { display: block; }
+html:not(.fv-nav-js) .nav__more:hover > .nav__menu,
+html:not(.fv-nav-js) .nav__more:focus-within > .nav__menu { display: block; }
+/* Beat the old per-link fold rules (styles.css / listings.css) inside the menu. */
+.nav__links .nav__menu > li.nav__item { display: block; }
+.nav__links .nav__menu > li.nav__dup { display: none; }
+.nav__links .nav__menu > li { position: static; }
+.nav__links .nav__menu a {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.9rem;
+  color: var(--navy);
+  white-space: nowrap;
+}
+.nav__links .nav__menu a::before,
+.nav__links .nav__menu a::after { content: none; display: none; }
+.nav__links .nav__menu a:hover,
+.nav__links .nav__menu a:focus-visible { background: var(--cream, #f7f3eb); outline: none; }
+.nav__links .nav__menu a:focus-visible { box-shadow: inset 3px 0 0 var(--gold); }
+.nav__links .nav__menu a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--gold); font-weight: 700; }
+
+/* ---- Folds: links move into More as the window narrows ---- */
+@media (min-width: 535px) and (max-width: 819px) {
+  .nav__links--home > .nav__top.nav__submit { display: none; }
+  .nav__links--home .nav__menu > .nav__dup.nav__submit { display: block; }
+}
+@media (min-width: 535px) and (max-width: 668px) {
+  .nav__links--home > .nav__top.nav__ask { display: none; }
+  .nav__links--home .nav__menu > .nav__dup.nav__ask { display: block; }
+}
+@media (min-width: 535px) and (max-width: 567px) {
+  .nav__links--home > .nav__top.nav__poll { display: none; }
+  .nav__links--home .nav__menu > .nav__dup.nav__poll { display: block; }
+}
+@media (min-width: 535px) and (max-width: 875px) {
+  .nav__links--sub > .nav__top.nav__submit { display: none; }
+  .nav__links--sub .nav__menu > .nav__dup.nav__submit { display: block; }
+}
+@media (min-width: 535px) and (max-width: 736px) {
+  .nav__links--sub > .nav__top.nav__ask { display: none; }
+  .nav__links--sub .nav__menu > .nav__dup.nav__ask { display: block; }
+}
+@media (min-width: 535px) and (max-width: 623px) {
+  .nav__links--sub > .nav__top.nav__poll { display: none; }
+  .nav__links--sub .nav__menu > .nav__dup.nav__poll { display: block; }
+}
+
+/* ---- Between the hamburger and 720px: keep the desktop row (overrides the old phone panel) ---- */
+@media (min-width: 535px) and (max-width: 720px) {
+  .nav-toggle { display: none; }
+  .logo { flex-shrink: 0; min-width: auto; }
+  .nav__links {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    color: inherit;
+  }
+  .nav__links > li > a { padding: 0.25rem 0; }
+  .nav__links > li > a::after { display: block; }
+}
+
+/* ---- Phone hamburger: one flat list of every link ---- */
+@media (max-width: 534px) {
+  .nav-toggle { display: inline-flex; }
+  .nav__links {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: calc(100vh - var(--header-h));
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.5rem 0 1rem;
+    background: rgba(247, 243, 235, 0.98);
+    color: var(--navy);
+    border-bottom: 1px solid var(--card-border);
+    box-shadow: 0 16px 32px rgba(11, 61, 92, 0.12);
+  }
+  .nav.is-open .nav__links { display: flex; }
+  .nav__links li { display: block; }
+  .nav__links a { padding: 0.85rem 1.25rem; }
+  .nav__links a::after, .nav__links a::before { display: none; content: none; }
+  .nav__more-btn { display: none; }
+  .nav__links .nav__menu {
+    position: static;
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .nav__links .nav__menu > li.nav__dup { display: none; }
+  .nav__links .nav__menu a { min-height: 44px; padding: 0.85rem 1.25rem; font-size: 0.92rem; }
+  .nav__links .nav__menu a:hover { background: none; }
+  .nav__links > li.nav__subscribe { display: block; }
+}
