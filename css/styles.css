@@ -3163,7 +3163,9 @@ a.edition:hover {
    labels (Weekly Poll, Ask Question, Submit Events/Tips, Photos). Logo stays full
    size; links stay on one line with a 16px+ gap. Building Map folds first, then
    Comments, Let’s Connect, Photos, Games, then Local Jobs / Real Estate / For Sale
-   (the current page’s own link is kept). Homepage overrides these in listings.css. */
+   (the current page’s own link is kept). More-menu copies of Local Jobs, Local Real
+   Estate and For Sale stay visible; these rules only hide top-bar links.
+   Homepage overrides these in listings.css. */
 @media (min-width: 721px) and (max-width: 1202px) {
   .nav__links li.nav__building { display: none; }
 }
@@ -3184,12 +3186,12 @@ a.edition:hover {
   .nav__links li:has(> a[href*="/games/"]) { display: none; }
 }
 @media (min-width: 721px) and (max-width: 889px) {
-  .nav__links li:has(> a[href$="jobs/"]:not([aria-current])),
-  .nav__links li:has(> a[href*="/jobs/"]:not([aria-current])),
-  .nav__links li:has(> a[href$="real-estate/"]:not([aria-current])),
-  .nav__links li:has(> a[href*="/real-estate/"]:not([aria-current])),
-  .nav__links li:has(> a[href$="for-sale/"]:not([aria-current])),
-  .nav__links li:has(> a[href*="/for-sale/"]:not([aria-current])) { display: none; }
+  .nav__links > li:has(> a[href$="jobs/"]:not([aria-current])),
+  .nav__links > li:has(> a[href*="/jobs/"]:not([aria-current])),
+  .nav__links > li:has(> a[href$="real-estate/"]:not([aria-current])),
+  .nav__links > li:has(> a[href*="/real-estate/"]:not([aria-current])),
+  .nav__links > li:has(> a[href$="for-sale/"]:not([aria-current])),
+  .nav__links > li:has(> a[href*="/for-sale/"]:not([aria-current])) { display: none; }
 }
 @media (min-width: 721px) and (max-width: 740px) {
   .nav { gap: 0.5rem; }

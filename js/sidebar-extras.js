@@ -1,8 +1,9 @@
 /* Sidebar boxes under the last "Advertise Here" box (sidebar_extras.py).
    The page already carries a complete baked version of every box; this file
-   refreshes the live parts (quote, weekend list, deals, visitor question), turns
-   the poll buttons into a one-tap vote, and sizes or pins the stack. If any
-   request fails, the baked box stays as it is. No prices are shown. */
+   refreshes the live parts (quote, weekend list, deals, visitor question) and
+   sizes or pins the stack. If any request fails, the baked box stays as it is.
+   No prices are shown. Today's Poll is not in this stack; it stays at the top
+   of the sidebar. */
 (function () {
   "use strict";
   var root = document.querySelector("[data-sx-root]");
@@ -21,14 +22,6 @@
   function today() {
     try { return new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" }); }
     catch (e) { return new Date().toISOString().slice(0, 10); }
-  }
-  function cookie(name) {
-    var parts = document.cookie.split(";");
-    for (var i = 0; i < parts.length; i++) {
-      var p = parts[i].replace(/^\s+/, "");
-      if (p.indexOf(name + "=") === 0) return decodeURIComponent(p.slice(name.length + 1));
-    }
-    return "";
   }
   function more(href, label) {
     return '<a class="sx-more" href="' + href + '">' + label + ' <span aria-hidden="true">→</span></a>';
@@ -50,46 +43,6 @@
     }).catch(function () {});
   }
 
-  /* ---- Today's Poll: one tap, no page reload ---- */
-  function wirePoll() {
-    var card = $('[data-sx="poll"]');
-    if (!card || card.getAttribute("data-sx-poll-state") !== "open") return;
-    var id = card.getAttribute("data-sx-poll-id");
-    var form = $(".sx-vote", card);
-    if (!form || !id) return;
-    function thanks(label) {
-      var body = $(".sx-body", card);
-      body.innerHTML = '<h3 class="sx-q">' + esc($(".sx-q", card).textContent) + "</h3>" +
-        '<p class="sx-thanks" role="status">Thanks for voting' + (label ? " · You chose " + esc(label) : "") + "</p>" +
-        '<p class="sx-meta">Results publish Monday morning.</p>';
-    }
-    function labelFor(choice) {
-      var b = form.querySelectorAll("button[name='choice']");
-      for (var i = 0; i < b.length; i++) if (b[i].value === choice) return b[i].textContent.trim();
-      return "";
-    }
-    var prior = cookie("fvdd_poll_" + id);
-    if (prior) { thanks(labelFor(prior)); return; }
-    form.addEventListener("submit", function (ev) {
-      var sub = ev.submitter;
-      if (!sub || sub.name !== "choice" || !window.fetch) return;
-      ev.preventDefault();
-      var data = new FormData(form); data.set("choice", sub.value);
-      var btns = form.querySelectorAll("button");
-      for (var i = 0; i < btns.length; i++) btns[i].disabled = true;
-      fetch(form.getAttribute("action") || "/api/vote.php", {
-        method: "POST", body: data, credentials: "same-origin",
-        headers: { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" }
-      }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j && j.ok, j: j }; }); })
-        .then(function (res) {
-          if (res.ok) { thanks(labelFor((res.j && res.j.choice) || sub.value)); schedule(); return; }
-          for (var k = 0; k < btns.length; k++) btns[k].disabled = false;
-          var m = $("[data-sx-poll-meta]", card);
-          if (m) m.textContent = (res.j && res.j.message) || "The vote could not be saved. Please try again.";
-        }).catch(function () { form.submit(); });
-    });
-  }
-
   /* ---- This Weekend ---- */
   var SHORT = /^(?:Fri|Sat|Sun)(?:\s*[&–-]\s*(?:Fri|Sat|Sun))*\s+(?=(?:Fri|Sat|Sun)\b)/;
   function shortWhen(w) {
@@ -107,7 +60,7 @@
         var seen = {}, picked = [];
         rows.forEach(function (e) {
           var k = String(e.title || "").trim().toLowerCase();
-          if (!k || seen[k] || picked.length >= 2) return;
+          if (!k || seen[k] || picked.length >= 3) return;
           seen[k] = 1; picked.push(e);
         });
         var lis = picked.map(function (e) {
@@ -197,12 +150,14 @@
 
     var room = mainBottom() - root.getBoundingClientRect().top;   // space beside the main column
     var need = stick.getBoundingClientRect().height;               // what the boxes need
-    if (room < need - 60) {
-      // A short page: keep only the whole boxes that fit, and let them fill the rest.
+    if (room < need - 160) {
+      // A clearly short page: keep only the whole boxes that fit, and let them fill the rest.
+      // A small overflow (up to ~160px) is left as-is so a late-loading deal or question
+      // is not dropped from the homepage.
       var used = 0, keep = 0;
       for (i = 0; i < cards.length; i++) {
         var h = cards[i].getBoundingClientRect().height + (i ? 16 : 0);
-        if (used + h > room + 60) break;
+        if (used + h > room + 160) break;
         used += h; keep++;
       }
       for (i = keep; i < cards.length; i++) cards[i].hidden = true;
@@ -238,7 +193,6 @@
     timer = setTimeout(layout, 120);
   }
 
-  wirePoll();
   layout();
   window.addEventListener("resize", schedule);
   window.addEventListener("load", function () { schedule(); setTimeout(layout, 900); setTimeout(layout, 2500); });

@@ -58,22 +58,23 @@
   font-weight: 500;
 }
 
-/* Desktop/tablet: Local Jobs, Real Estate, and For Sale live in the Local Listings box.
-   Keep the three links in the phone menu (max-width 720px) so they're one tap away. */
+/* Desktop/tablet: Local Jobs, Real Estate, and For Sale also live in the Local
+   Listings box. Hide only top-bar copies at 721px+; keep the three links at the
+   bottom of the More dropdown and in the phone menu (max-width 720px). */
 @media (min-width: 721px) {
-  .nav__links li:has(> a[href$="jobs/"]),
-  .nav__links li:has(> a[href*="/jobs/"]),
-  .nav__links li:has(> a[href$="real-estate/"]),
-  .nav__links li:has(> a[href*="/real-estate/"]),
-  .nav__links li:has(> a[href$="for-sale/"]),
-  .nav__links li:has(> a[href*="/for-sale/"]) {
+  .nav__links > li:has(> a[href$="jobs/"]),
+  .nav__links > li:has(> a[href*="/jobs/"]),
+  .nav__links > li:has(> a[href$="real-estate/"]),
+  .nav__links > li:has(> a[href*="/real-estate/"]),
+  .nav__links > li:has(> a[href$="for-sale/"]),
+  .nav__links > li:has(> a[href*="/for-sale/"]) {
     display: none;
   }
 }
 
 /* Undo the shared subpage mid-width hides so Games, Photos, Comments,
    Let's Connect and Building Map can stay visible longer on the homepage
-   (Jobs, Real Estate and For Sale stay in the phone menu only). */
+   (Jobs, Real Estate and For Sale stay in the More menu and the phone menu). */
 @media (min-width: 721px) {
   .nav__links li:has(> a[href$="#comments"]),
   .nav__links li:has(> a[href$="photo/"]),

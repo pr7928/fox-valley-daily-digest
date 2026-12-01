@@ -1,7 +1,8 @@
-/* Five boxes under the last "Advertise Here" box (sidebar_extras.py, Dec. 1, 2026):
-   Message of the Day, Today's Poll, This Weekend, Local Deals, Ask a Local.
-   Same look as Local Listings and the comments card: paper card, gold border,
-   navy head with a gold rule, River Fox mark. */
+/* Four boxes under the last "Advertise Here" box (sidebar_extras.py, Dec. 1, 2026):
+   Message of the Day, This Weekend, Local Deals, Ask a Local.
+   Today's Poll stays only at the top of the sidebar. Same look as Local Listings
+   and the comments card: paper card, gold border, navy head with a gold rule,
+   River Fox mark. */
 
 /* Wide screens: the sidebar column runs the full height of the page, the last
    block grows to the bottom, and js/sidebar-extras.js sizes or pins the stack. */
@@ -55,29 +56,16 @@
 .sx-quote p { margin: 0; font-family: var(--font-display); font-weight: 400; font-style: italic; font-size: 1.02rem; line-height: 1.4; color: var(--navy); }
 .sx-quote__by { margin: 0; padding-left: 0.75rem; font: 600 0.84rem/1.3 var(--font-ui); color: var(--gold-text); }
 
-/* Today's Poll */
-.sx-q { margin: 0; font: 700 1rem/1.3 var(--font-ui); color: var(--navy); }
-.sx-meta { margin: 0; font: 500 0.78rem/1.35 var(--font-ui); color: var(--muted); }
-.sx-win { margin: 0; font: 700 0.86rem/1.3 var(--font-ui); color: var(--gold-text); }
-.sx-card--poll .poll-options { gap: 0.3rem; }
-.sx-card--poll .poll-options--2col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem; }
-.sx-card--poll .poll-options button { min-height: 40px; padding: 0.3rem 0.5rem; font-size: 0.84rem; line-height: 1.15; border-radius: 8px; justify-content: center; text-align: center; }
-.sx-card--poll .poll-bar { margin: 0 0 0.35rem; }
-.sx-card--poll .poll-bar__name { font-size: 0.84rem; }
-.sx-card--poll .poll-results__total { margin: 0; font: 500 0.74rem/1.3 var(--font-ui); color: var(--muted); }
-.sx-thanks { margin: 0; padding: 0.45rem 0.6rem; border-radius: 8px; background: var(--gold-soft); color: var(--navy-deep); font: 600 0.88rem/1.35 var(--font-ui); }
-
 /* This Weekend */
 .sx-body--list { justify-content: space-between; gap: 0.5rem; }
 .sx-town { min-width: 0; }
+.sx-town + .sx-town { margin-top: 0.5rem; }
 .sx-town__name {
-  display: flex; align-items: center; gap: 0.45rem; margin: 0 0 0.2rem; font: 700 0.7rem/1.2 var(--font-ui);
-  letter-spacing: 0.1em; text-transform: uppercase; color: var(--navy);
+  display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.3rem; padding: 0;
+  font: 700 0.88rem/1.2 var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--navy); text-align: left;
 }
-.sx-town__name::after { content: ""; flex: 1; height: 1px; background: var(--card-border); }
-.sx-town:nth-child(1) .sx-town__name { color: var(--batavia); }
-.sx-town:nth-child(2) .sx-town__name { color: var(--geneva); }
-.sx-town:nth-child(3) .sx-town__name { color: var(--stcharles); }
+.sx-town__name::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--gold); opacity: 0.9; }
 .sx-ev { list-style: none; margin: 0; padding: 0; }
 .sx-ev li { display: flex; flex-direction: column; padding: 0.22rem 0; }
 .sx-ev li + li { border-top: 1px dotted var(--light-line); }
@@ -91,7 +79,7 @@
 .sx-ev--none { font: 500 0.8rem/1.3 var(--font-ui); color: var(--muted); }
 
 /* Local Deals and Ask a Local */
-.sx-empty { margin: 0; font: 500 0.88rem/1.4 var(--font-ui); color: var(--navy); text-align: center; text-wrap: balance; }
+.sx-empty { margin: 0; font: 500 0.88rem/1.4 var(--font-ui); color: var(--navy); text-align: left; }
 .sx-deal { padding: 0.28rem 0; min-width: 0; }
 .sx-deal + .sx-deal { border-top: 1px dotted var(--light-line); }
 .sx-deal__kicker { display: block; font: 700 0.64rem/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-text); }
@@ -99,15 +87,16 @@
 .sx-deal__biz { display: block; font: 500 0.78rem/1.3 var(--font-ui); color: var(--muted); }
 .sx-deal a { color: inherit; text-decoration: none; }
 .sx-deal a:hover .sx-deal__offer { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 2px; }
-.sx-ask__q { margin: 0; padding: 0 0 0 0.75rem; border-left: 3px solid var(--gold); font: 600 0.95rem/1.4 var(--font-ui); color: var(--navy);
+.sx-ask__q { margin: 0; padding: 0; font: 600 0.95rem/1.4 var(--font-ui); color: var(--navy); text-align: left;
   display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
-.sx-ask__by { margin: 0; padding-left: 0.75rem; font: 500 0.78rem/1.3 var(--font-ui); color: var(--muted); }
+.sx-ask__by { margin: 0; padding: 0; font: 500 0.78rem/1.3 var(--font-ui); color: var(--muted); text-align: left; }
 
 @media (prefers-reduced-motion: reduce) { .sx-more span { transition: none; } }
 
 /* Tablets: pair the short boxes so the stack stays compact and even. */
 @media (min-width: 700px) and (max-width: 1023px) {
   .side-extras__stick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+  .side-extras__stick > .sx-card--motd,
   .side-extras__stick > .sx-card--weekend { grid-column: 1 / -1; }
 }
 .sx-card[hidden] { display: none; }
