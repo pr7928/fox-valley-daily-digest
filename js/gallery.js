@@ -2,11 +2,17 @@
    Without JavaScript each tile is a plain link to the full photo. */
 (function () {
   "use strict";
-  var links = Array.prototype.slice.call(document.querySelectorAll(".gl-link"));
+  // One entry per photo, in page order: a photo shown in the winner banner, the contest and the grid opens the same slide.
+  var anchors = Array.prototype.slice.call(document.querySelectorAll(".gl-link"));
+  var links = [], indexOf = {};
+  anchors.forEach(function (a) {
+    var k = a.getAttribute("data-key");
+    if (k && !Object.prototype.hasOwnProperty.call(indexOf, k)) { indexOf[k] = links.length; links.push(a); }
+  });
   if (!links.length) { return; }
 
   var root = document.documentElement;
-  var lb, stage, figure, imgBox, info, cap, meta, count, closeBtn, prevBtn, nextBtn, live;
+  var lb, stage, figure, imgBox, info, cap, meta, count, closeBtn, prevBtn, nextBtn, live, voteHost;
   var current = -1, opener = null, hidden = [], touch = null;
 
   var ICONS = {
@@ -43,7 +49,8 @@
     info = el("div", "gl-lb__info");
     cap = el("p", "gl-lb__cap");
     meta = el("p", "gl-lb__meta");
-    info.appendChild(cap); info.appendChild(meta);
+    voteHost = el("div", "gl-lb__vote");
+    info.appendChild(cap); info.appendChild(meta); info.appendChild(voteHost);
     live = el("p", "visually-hidden", { "aria-live": "polite", role: "status" });
     lb.appendChild(bar); lb.appendChild(stage); lb.appendChild(info); lb.appendChild(live);
     document.body.appendChild(lb);
@@ -135,13 +142,14 @@
       more.textContent = g("page-label") || "Photo Page & Voting";
       meta.appendChild(more);
     }
+    if (window.FVContest && window.FVContest.mount) { window.FVContest.mount(g("key"), voteHost, a.hasAttribute("data-vote"), g("caption")); }
     count.textContent = (i + 1) + " of " + links.length;
     live.textContent = "Photo " + (i + 1) + " of " + links.length + ": " + g("caption");
     prevBtn.disabled = links.length < 2; nextBtn.disabled = links.length < 2;
     prevBtn.style.visibility = nextBtn.style.visibility = links.length < 2 ? "hidden" : "visible";
     preload(i + 1); preload(i - 1);
     if (window.history && history.replaceState) {
-      try { history.replaceState(null, "", "#" + g("key")); } catch (err) { /* ignore */ }
+      try { history.replaceState(null, "", location.pathname + location.search + "#photo-" + g("key")); } catch (err) { /* ignore */ }
     }
   }
 
@@ -156,6 +164,14 @@
     if (current < 0 || links.length < 2) { return; }
     show((current + step + links.length) % links.length);
   }
+
+  // Keys still work when focus is somewhere else on the page (a deep link opens the viewer before focus settles).
+  document.addEventListener("keydown", function (e) {
+    if (lb && lb.classList.contains("is-open") && !lb.contains(e.target)) {
+      var k = e.key || e.keyCode;
+      if (k === "Escape" || k === "Esc" || k === 27 || k === "ArrowLeft" || k === "Left" || k === 37 || k === "ArrowRight" || k === "Right" || k === 39) { onKey(e); }
+    }
+  });
 
   function open(i, from) {
     build();
@@ -172,6 +188,7 @@
     lb.classList.add("is-open");
     show(i);
     closeBtn.focus();
+    window.setTimeout(function () { if (lb.classList.contains("is-open") && !lb.contains(document.activeElement)) { closeBtn.focus(); } }, 120);
   }
 
   function close() {
@@ -183,25 +200,38 @@
     imgBox.innerHTML = "";
     current = -1;
     if (window.history && history.replaceState) {
-      try { history.replaceState(null, "", location.pathname + location.search); } catch (err) { /* ignore */ }
+      try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])open=[^&]*&?/, "$1").replace(/[?&]$/, "")); } catch (err) { /* ignore */ }
     }
     if (opener && document.body.contains(opener)) { opener.focus(); }
     opener = null;
   }
 
-  links.forEach(function (a, i) {
+  anchors.forEach(function (a) {
     a.addEventListener("click", function (e) {
       // Let modified clicks (new tab, etc.) behave like normal links.
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) { return; }
       e.preventDefault();
-      open(i, a);
+      open(indexOf[a.getAttribute("data-key")], a);
     });
   });
 
-  var key = (location.hash || "").replace(/^#/, "");
-  if (key) {
-    for (var i = 0; i < links.length; i++) {
-      if (links[i].getAttribute("data-key") === key) { open(i, links[i]); break; }
+  // Buttons elsewhere on the page (the contest list) open a photo by key.
+  Array.prototype.forEach.call(document.querySelectorAll("[data-gl-open]"), function (b) {
+    b.addEventListener("click", function () {
+      var k = b.getAttribute("data-gl-open");
+      if (Object.prototype.hasOwnProperty.call(indexOf, k)) { open(indexOf[k], b); }
+    });
+  });
+
+  // Deep links: /photos/#photo-KEY, /photos/#KEY and /photos/?open=KEY scroll to the photo and open it.
+  var key = (location.hash || "").replace(/^#/, "").replace(/^photo-/, "");
+  var qm = /[?&]open=([^&#]+)/.exec(location.search || "");
+  if (!key && qm) { try { key = decodeURIComponent(qm[1]).replace(/^photo-/, ""); } catch (err) { key = ""; } }
+  if (key && Object.prototype.hasOwnProperty.call(indexOf, key)) {
+    var tile = document.getElementById("photo-" + key);
+    if (tile && tile.scrollIntoView) {
+      try { tile.scrollIntoView({ block: "center" }); } catch (err) { tile.scrollIntoView(); }
     }
+    open(indexOf[key], (tile && tile.querySelector(".gl-link")) || links[indexOf[key]]);
   }
 })();
