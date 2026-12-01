@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" id="top" tabindex="-1">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,16 +11,16 @@
   <link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="../css/styles.css?v=55">
-  <script src="../js/search.js?v=55" defer></script>
-  <script src="../js/poll.js?v=55" defer></script>
-  <script src="../js/ask.js?v=55" defer></script>
-  <script src="../js/main.js?v=57" defer></script>
-  <link rel="stylesheet" href="../css/nav.css?v=10f4a6b184"><script src="../js/nav-more.js?v=435afd8837" defer></script>
+  <link rel="stylesheet" href="../css/styles.css?v=79">
+  <link rel="stylesheet" href="../css/search.css?v=79">
+  <script src="../js/search.js?v=79" defer></script>
+  <script src="../js/poll.js?v=79" defer></script>
+  <script src="../js/ask.js?v=79" defer></script>
+  <link rel="stylesheet" href="../css/nav.css?v=00d67f6936"><link rel="stylesheet" href="../css/push.css?v=86"><script src="../js/nav-more.js?v=435afd8837" defer></script><script src="../js/push.js?v=86" defer></script>
 </head>
 <body class="search-page">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="logo" href="../" aria-label="Fox Valley Daily Digest — home">
         <img class="logo__mark" src="../images/brand/river-fox-icon.svg" width="40" height="40" alt="">
@@ -29,7 +29,9 @@
           <span class="logo__tagline">Three towns. One river. Every morning.</span>
         </span>
       </a>
-      <nav class="nav" aria-label="Primary">
+      <div class="site-header__end">
+        <a class="nav-alerts" data-push-header href="../alerts/" aria-label="Breaking News Alerts"><svg class="nav-alerts__icon nav-alerts__icon--off" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6.2 9.4a5.8 5.8 0 0 1 11.6 0c0 3.2 1.15 4.55 1.8 5.7.3.5 0 1.15-.55 1.15H4.95c-.55 0-.85-.65-.55-1.15.65-1.15 1.8-2.5 1.8-5.7z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M10 17.6a2 2 0 0 0 4 0"/></svg><svg class="nav-alerts__icon nav-alerts__icon--on" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.7a6.3 6.3 0 0 0-6.3 6.3c0 3.15-1.15 4.5-1.8 5.65-.35.6.05 1.45.9 1.45h14.4c.85 0 1.25-.85.9-1.45-.65-1.15-1.8-2.5-1.8-5.65A6.3 6.3 0 0 0 12 2.7zm-2.15 15.7a2.15 2.15 0 0 0 4.3 0z"/></svg><span class="nav-alerts__label">Alerts</span></a>
+        <nav class="nav" aria-label="Primary">
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" id="nav-toggle">
           <span></span><span></span><span></span>
           <span class="visually-hidden">Menu</span>
@@ -40,10 +42,10 @@
           <li class="nav__ask nav__top"><a href="../ask/">Ask Question</a></li>
           <li class="nav__community nav__top"><a href="../community/">Community</a></li>
           <li class="nav__submit nav__top"><a href="../submit/">Submit Events/Tips</a></li>
-          <li class="nav__more"><button class="nav__more-btn" type="button" aria-expanded="false" aria-controls="nav-more-menu" aria-haspopup="true">More<svg class="nav__caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="nav__menu" id="nav-more-menu"><li class="nav__submit nav__dup"><a href="../submit/">Submit Events/Tips</a></li><li class="nav__ask nav__dup"><a href="../ask/">Ask Question</a></li><li class="nav__poll nav__dup"><a href="../polls/">Weekly Poll</a></li><li class="nav__games nav__item"><a href="../games/">Games</a></li><li class="nav__building nav__item"><a href="../building/">Building Map</a></li><li class="nav__connect nav__item"><a href="../connect/">Let’s Connect</a></li><li class="nav__comments nav__item"><a href="../#comments">Comments</a></li><li class="nav__jobs nav__item"><a href="../jobs/">Local Jobs</a></li><li class="nav__realestate nav__item"><a href="../real-estate/">Local Real Estate</a></li><li class="nav__forsale nav__item"><a href="../for-sale/">For Sale</a></li><li class="nav__deals nav__item"><a href="../deals/">Local Deals</a></li><li class="nav__correspondents nav__item"><a href="../correspondents/">Correspondents</a></li><li class="nav__motivation nav__item"><a href="../motivation/">Message of the Day</a></li><li class="nav__visit nav__item"><a href="../visit/">Visitors</a></li></ul></li>
+          <li class="nav__more"><button class="nav__more-btn" type="button" aria-expanded="false" aria-controls="nav-more-menu" aria-haspopup="true">More<svg class="nav__caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="nav__menu" id="nav-more-menu"><li class="nav__submit nav__dup"><a href="../submit/">Submit Events/Tips</a></li><li class="nav__ask nav__dup"><a href="../ask/">Ask Question</a></li><li class="nav__poll nav__dup"><a href="../polls/">Weekly Poll</a></li><li class="nav__games nav__item"><a href="../games/">Games</a></li><li class="nav__building nav__item"><a href="../building/">What’s Being Built</a></li><li class="nav__connect nav__item"><a href="../connect/">Let’s Connect</a></li><li class="nav__photos nav__item"><a href="../photos/">Photo Gallery</a></li><li class="nav__events nav__item"><a href="../events/">Events Map &amp; Calendar</a></li><li class="nav__comments nav__item"><a href="../#comments">Comments</a></li><li class="nav__deals nav__item"><a href="../deals/">Local Deals</a></li><li class="nav__spotlight nav__item"><a href="../spotlight/">Business Spotlight</a></li><li class="nav__correspondents nav__item"><a href="../correspondents/">Correspondents</a></li><li class="nav__motivation nav__item"><a href="../motivation/">Message of the Day</a></li><li class="nav__visit nav__item"><a href="../visit/">Visiting the Fox Valley</a></li><li class="nav__jobs nav__item"><a href="../jobs/">Local Jobs</a></li><li class="nav__realestate nav__item"><a href="../real-estate/">Local Real Estate</a></li><li class="nav__forsale nav__item"><a href="../for-sale/">For Sale</a></li></ul></li>
           </ul>
       </nav>
-    </div>
+      </div>
   </header>
   <main id="main">
     <section class="section section--cream section--first">
@@ -59,57 +61,21 @@
             </div>
           </form>
           <p class="search-status" id="search-status" aria-live="polite">Type a word above, like “parade”, “library” or “Geneva”.</p>
-          <ol class="search-results" id="search-results"></ol>
+          <ol class="search-results" id="search-results" data-index="/data/search-index.json?v=79"></ol>
+          <div class="search-suggestions" id="search-suggestions" hidden></div>
           <noscript><p>Search needs JavaScript. You can browse every section from the <a href="../#inside">homepage</a>.</p></noscript>
         </div>
-        <aside class="sidebar" aria-label="Search, poll, Ask the Digest, and advertisements"><div class="sidebar-stack"><div class="sidebar-search-block"><form class="side-card side-card--search site-search" role="search" action="../search/" method="get"><label class="site-search__label" for="site-search-q">Search the Digest</label><div class="site-search__row"><input class="site-search__input" id="site-search-q" name="q" type="search" placeholder="Search stories, events, places" autocomplete="off" enterkeyhint="search" maxlength="80" required><button class="site-search__btn" type="submit">Search</button></div></form><a class="side-card side-card--newsletter" href="../newsletter.html" aria-label="Free Weekly Newsletter. Every Friday. Free. Unsubscribe anytime."><img class="nl-card__mark" src="../images/brand/river-fox-icon.svg" width="40" height="40" alt=""><span class="nl-card__text"><span class="nl-card__kicker">Every Friday · Free</span><span class="nl-card__title">Free Weekly Newsletter</span><span class="nl-card__note">Unsubscribe anytime.</span></span><span class="nl-card__go" aria-hidden="true">Sign Up <span>→</span></span></a></div><aside class="side-card side-card--poll poll-card--compact nb-combo nb-combo--empty" aria-labelledby="poll-title" data-nb-box data-src="../data/neighbors.json" data-prefix="../"><div class="nb-combo__tabs" role="tablist" aria-label="Poll and neighbors"><button type="button" role="tab" class="nb-combo__tab" id="nbx-tab-poll" aria-controls="nbx-pane-poll" aria-selected="true">This Week’s Poll</button><button type="button" role="tab" class="nb-combo__tab" id="nbx-tab-nb" aria-controls="nbx-pane-nb" aria-selected="false">From Your Neighbors</button></div><div class="nb-combo__stack"><div class="nb-combo__pane" id="nbx-pane-poll" role="tabpanel" aria-labelledby="nbx-tab-poll"><div class="poll-card__head"><p class="poll-card__kicker">This week’s poll</p><h2 id="poll-title">Best coffee shop in Geneva?</h2></div><div class="poll-card__body"><p class="poll-card__foot"><span>Voting opens Mon., Dec. 7, 5 AM CT</span><a href="../polls/">All Polls <span aria-hidden="true">→</span></a></p></div></div><div class="nb-combo__pane nb-combo__pane--nb" id="nbx-pane-nb" role="tabpanel" aria-labelledby="nbx-tab-nb" data-nb-off><div class="nb-combo__slides" aria-live="polite"></div><div class="nb-combo__foot"></div></div></div></aside><script src="../js/nb-box.js?v=cf9ed5e355" defer></script><aside class="side-card side-card--ask ask-card--compact" aria-labelledby="ask-title">
-<div class="ask-card__head">
-<h2 id="ask-title">Have a Hyper-Local Question?</h2>
-</div>
-<div class="ask-card__body">
-<form class="ask-form ask-form--compact" method="post" action="/api/ask.php">
-<p class="ask-error" hidden role="alert"></p>
-<label class="visually-hidden" for="ask-question">Your question</label>
-<div class="ask-row">
-<textarea id="ask-question" name="question" required maxlength="300" rows="2" placeholder="What are they building on Randall?" aria-describedby="ask-more-note"></textarea>
-<button class="btn btn--gold ask-go" type="submit">Ask</button>
-</div>
-<div class="ask-more" id="ask-more">
-<p class="ask-count"><span data-ask-count>0</span>/300</p>
-<label for="ask-city">City</label>
-<select id="ask-city" name="city" required>
-<option value="">Choose a city</option>
-<option value="batavia">Batavia</option>
-<option value="geneva">Geneva</option>
-<option value="st-charles">St. Charles</option>
-</select>
-<label for="ask-name">Name or initials <span class="ask-optional">(optional, for credit)</span></label>
-<input id="ask-name" name="name" type="text" maxlength="80" autocomplete="nickname">
-<label for="ask-email">Email <span class="ask-optional">(optional, so we can tell you when it’s answered)</span></label>
-<input id="ask-email" name="email" type="email" maxlength="254" autocomplete="email">
-<p class="ask-privacy" id="ask-more-note">We check the public record and publish the answer. Email is optional; we never sell, rent, or share your information.</p>
-<div class="ask-hp" aria-hidden="true">
-<label for="ask-website">Leave this field blank</label>
-<input type="text" id="ask-website" name="website" tabindex="-1" autocomplete="off">
-</div>
-</div>
-</form>
-<div class="ask-thanks" hidden>
-<p class="ask-thanks__label">Question received</p>
-<p data-ask-message>Thanks. We review questions and publish answers on the Ask the Digest page — nothing is posted automatically.</p>
-</div>
-<p class="ask-card__links ask-card__links--compact"><a href="../ask/">See Answered Questions <span aria-hidden="true">→</span></a></p>
-</div>
-</aside><div class="side-card side-card--ad side-card--house-ad"><a class="ad-slot house-ad ad--rect" href="/sponsor/" aria-label="Advertise Here: reach Batavia, Geneva and St. Charles every morning. Become a sponsor."><img class="house-ad__mark" src="../images/brand/river-fox-icon.svg" width="44" height="44" alt=""><span class="house-ad__kicker">Fox Valley Daily Digest</span><span class="house-ad__title">Advertise Here</span><span class="house-ad__lede">Reach Batavia, Geneva &amp; St. Charles Every Morning</span><span class="house-ad__btn">Advertise With Us <span aria-hidden="true">→</span></span><svg class="house-ad__wave" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 22 C40 8 80 8 120 22 S200 36 240 22 S290 10 300 14 V40 H0z" fill="currentColor" opacity=".18"/><path d="M0 30 C50 18 90 18 140 30 S230 42 300 26 V40 H0z" fill="currentColor" opacity=".32"/></svg></a></div><div class="side-card side-card--ad side-card--house-ad"><a class="ad-slot house-ad ad--half" href="/sponsor/" aria-label="Advertise Here: reach Batavia, Geneva and St. Charles every morning. Become a sponsor."><img class="house-ad__mark" src="../images/brand/river-fox-icon.svg" width="44" height="44" alt=""><span class="house-ad__kicker">Fox Valley Daily Digest</span><span class="house-ad__title">Advertise Here</span><span class="house-ad__lede">Reach Batavia, Geneva &amp; St. Charles Every Morning</span><ul class="house-ad__list"><li>Homepage &amp; Section Pages</li><li>Batavia, Geneva &amp; St. Charles Readers</li><li>Local Businesses, Events &amp; Nonprofits</li></ul><span class="house-ad__btn">Advertise With Us <span aria-hidden="true">→</span></span><svg class="house-ad__wave" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 22 C40 8 80 8 120 22 S200 36 240 22 S290 10 300 14 V40 H0z" fill="currentColor" opacity=".18"/><path d="M0 30 C50 18 90 18 140 30 S230 42 300 26 V40 H0z" fill="currentColor" opacity=".32"/></svg></a></div></div></aside>
+        
       </div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <p><a href="../">Home</a> · <a href="../polls/">This week’s poll</a> · <a href="../ask/">Ask the Digest</a> · <a href="../newsletter.html">Weekend newsletter</a></p>
+      <p><a href="../">Home</a> · <a href="../polls/">This week’s poll</a> · <a href="../ask/">Ask the Digest</a> · <a href="../photo/">Reader Photos</a> · <a href="../photos/">Photo Gallery</a>
+        · <a href="../events/">Events Map &amp; Calendar</a> · <a href="../visit/">Visiting the Fox Valley</a> · <a href="../newsletter.html">Weekend newsletter</a></p>
+      <p class="footer__note"><a href="../building/">What’s Being Built?</a> · <a href="../deals/">Local Deals</a>
+            · <a href="../spotlight/">Business Spotlight</a> · <a href="../motivation/">Message of the Day</a> · <a href="../games/">Games</a></p>
       <div class="footer__legal"><p>© 2026 Fox Valley Daily Digest · America/Chicago</p></div>
-    <p class="footer__note"><a href="../building/">What’s Being Built?</a>
-            · <a href="../games/">Games</a></p>
     </div>
   </footer>
 </body>

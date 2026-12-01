@@ -1,0 +1,546 @@
+/* Events Map & Calendar (/events/): filters, Leaflet map, month grid, list view, Add to My Calendar.
+   Plain ES5 so it runs the same in Chrome, Safari (iOS too), Edge and Firefox. All times are America/Chicago wall time. */
+(function () {
+  "use strict";
+
+  var DATA_URL = "../data/events.json";
+  var ICS_URL = "../api/event-ics.php?id=";
+  var TOWN_SLUG = { "Batavia": "batavia", "Geneva": "geneva", "St. Charles": "st-charles" };
+  var SLUG_TOWN = { "batavia": "Batavia", "geneva": "Geneva", "st-charles": "St. Charles" };
+  var TOWN_COLOR = { "Batavia": "#0B6E6B", "Geneva": "#8B3044", "St. Charles": "#1B4F91" };
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var LIST_PAGE = 50;
+
+  var root = document.getElementById("ev-app");
+  if (!root) return;
+
+  function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag), k;
+    if (attrs) for (k in attrs) {
+      if (!Object.prototype.hasOwnProperty.call(attrs, k) || attrs[k] == null || attrs[k] === false) continue;
+      if (k === "text") n.textContent = attrs[k];
+      else if (k === "class") n.className = attrs[k];
+      else n.setAttribute(k, attrs[k] === true ? "" : attrs[k]);
+    }
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function slug(s) { return String(s).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+
+  /* ---------- Chicago clock and date math (strings "YYYY-MM-DD") ---------- */
+  function chicagoNow() {
+    var out = { date: "", min: 0 };
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+      var p = {};
+      parts.forEach(function (x) { p[x.type] = x.value; });
+      out.date = p.year + "-" + p.month + "-" + p.day;
+      out.min = (parseInt(p.hour, 10) % 24) * 60 + parseInt(p.minute, 10);
+    } catch (e) {
+      var d = new Date();
+      out.date = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+      out.min = d.getHours() * 60 + d.getMinutes();
+    }
+    return out;
+  }
+  function toD(s) { var m = s.split("-"); return new Date(Date.UTC(+m[0], +m[1] - 1, +m[2])); }
+  function fromD(d) { return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()); }
+  function addDays(s, n) { var d = toD(s); d.setUTCDate(d.getUTCDate() + n); return fromD(d); }
+  function dow(s) { return toD(s).getUTCDay(); }
+  function endOfMonth(s) { var d = toD(s); return fromD(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0))); }
+  function validDate(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s || "") && fromD(toD(s)) === s; }
+  function longDay(s) { var d = toD(s); return DAYS[d.getUTCDay()] + ", " + MONTHS[d.getUTCMonth()] + " " + d.getUTCDate(); }
+  function shortDay(s) { var d = toD(s); return MONTHS[d.getUTCMonth()].slice(0, 3) + " " + d.getUTCDate(); }
+  function fmtMin(m) {
+    var h = Math.floor(m / 60) % 24, mi = m % 60, ap = h >= 12 ? "p.m." : "a.m.";
+    var h12 = h % 12 === 0 ? 12 : h % 12;
+    return h12 + (mi ? ":" + pad(mi) : "") + " " + ap;
+  }
+
+  var NOW = chicagoNow();
+  var TODAY = NOW.date;
+
+  /* ---------- Data prep ---------- */
+  var ALL = [], BY_ID = {}, GEN = "";
+  function prep(e) {
+    e.d1 = e.start.slice(0, 10);
+    e.d2 = (e.end || e.start).slice(0, 10);
+    e.m1 = e.all_day ? null : (+e.start.slice(11, 13)) * 60 + (+e.start.slice(14, 16));
+    e.m2 = (!e.all_day && e.end && e.d2 === e.d1) ? (+e.end.slice(11, 13)) * 60 + (+e.end.slice(14, 16)) : null;
+    e.hay = (e.title + " " + e.venue + " " + e.description).toLowerCase();
+    return e;
+  }
+  function ended(e) {
+    if (e.d2 < TODAY) return true;
+    if (e.d2 === TODAY && e.d1 === TODAY && e.m1 !== null) {
+      var end = e.m2 !== null ? e.m2 : e.m1 + 120;
+      return end < NOW.min;
+    }
+    return false;
+  }
+
+  /* ---------- State and URL ---------- */
+  var S = { town: "", when: "", date: "", fam: false, free: false, cat: "", view: "", month: "", day: "" };
+  var CATS = {};   // slug -> label
+  var isPhone = window.matchMedia ? window.matchMedia("(max-width: 700px)").matches : false;
+
+  function readURL() {
+    var q = {}, s = (location.search || "").replace(/^\?/, "");
+    s.split("&").forEach(function (kv) {
+      if (!kv) return;
+      var i = kv.indexOf("="), k = decodeURIComponent(kv.slice(0, i < 0 ? kv.length : i)), v = i < 0 ? "" : decodeURIComponent(kv.slice(i + 1).replace(/\+/g, " "));
+      q[k] = v;
+    });
+    S.town = SLUG_TOWN[q.town] ? q.town : "";
+    S.when = /^(today|weekend|week|month)$/.test(q.when || "") ? q.when : "";
+    S.date = validDate(q.date) ? q.date : "";
+    if (S.date) S.when = "";
+    S.fam = q.family === "1";
+    S.free = q.free === "1";
+    S.cat = q.cat && CATS[q.cat] ? q.cat : "";
+    S.view = /^(month|list)$/.test(q.view || "") ? q.view : "";
+    S.month = /^\d{4}-\d{2}$/.test(q.month || "") ? q.month : "";
+    S.day = validDate(q.day) ? q.day : "";
+  }
+  function writeURL() {
+    var p = [];
+    if (S.town) p.push("town=" + S.town);
+    if (S.when) p.push("when=" + S.when);
+    if (S.date) p.push("date=" + S.date);
+    if (S.fam) p.push("family=1");
+    if (S.free) p.push("free=1");
+    if (S.cat) p.push("cat=" + S.cat);
+    if (S.view) p.push("view=" + S.view);
+    if (S.month && S.view !== "list") p.push("month=" + S.month);
+    if (S.day) p.push("day=" + S.day);
+    var url = location.pathname + (p.length ? "?" + p.join("&") : "") + (location.hash || "");
+    try { history.replaceState(null, "", url); } catch (e) { /* file:// and old webviews */ }
+  }
+
+  /* ---------- Filtering ---------- */
+  function range() {
+    var from = TODAY, to = "9999-12-31", dw = dow(TODAY);
+    if (S.date) { from = to = S.date; }
+    else if (S.when === "today") { to = TODAY; }
+    else if (S.when === "weekend") {
+      if (dw >= 1 && dw <= 4) from = addDays(TODAY, 5 - dw);
+      to = addDays(TODAY, dw === 0 ? 0 : 7 - dw);
+    }
+    else if (S.when === "week") { to = addDays(TODAY, 6); }
+    else if (S.when === "month") { to = endOfMonth(TODAY); }
+    return { from: from, to: to };
+  }
+  function matches(e, r) {
+    if (ended(e)) return false;
+    if (S.town && TOWN_SLUG[e.town] !== S.town) return false;
+    if (S.fam && !e.family_friendly) return false;
+    if (S.free && !e.free) return false;
+    if (S.cat && slug(e.category) !== S.cat) return false;
+    return e.d1 <= r.to && e.d2 >= r.from;
+  }
+  var FILTERED = [];
+  function applyFilters() {
+    var r = range();
+    FILTERED = ALL.filter(function (e) { return matches(e, r); });
+    return r;
+  }
+
+  /* ---------- Event text and Add to My Calendar ---------- */
+  function whenText(e) {
+    var day = e.d1 === e.d2 ? shortDay(e.d1) : shortDay(e.d1) + " – " + shortDay(e.d2);
+    if (e.all_day) return day + " · " + (e.time_listed === false && e.d1 === e.d2 ? "Time Not Listed" : "All Day");
+    var t = fmtMin(e.m1);
+    if (e.m2 !== null && e.m2 > e.m1) t += " – " + fmtMin(e.m2);
+    return day + " · " + t;
+  }
+  function compact(s) { return s.replace(/[-:]/g, ""); }
+  function wall(e, which) {   // wall-clock "YYYYMMDDTHHMMSS" for start or end (end defaults to +1 hour)
+    if (which === "s") return compact(e.start.slice(0, 19));
+    if (e.end) return compact(e.end.slice(0, 19));
+    var d = toD(e.d1); d.setUTCHours(Math.floor(e.m1 / 60) + 1, e.m1 % 60, 0, 0);
+    return fromD(d).replace(/-/g, "") + "T" + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + "00";
+  }
+  function wallISO(e, which) { var w = wall(e, which); return w.slice(0, 4) + "-" + w.slice(4, 6) + "-" + w.slice(6, 8) + "T" + w.slice(9, 11) + ":" + w.slice(11, 13) + ":" + w.slice(13, 15); }
+  function loc(e) { return e.venue + (e.address ? ", " + e.address : ""); }
+  function body(e) { return (e.description ? e.description + "\n\n" : "") + (e.url ? "Details: " + e.url + "\n" : "") + "Listed by the Fox Valley Daily Digest."; }
+  function googleURL(e) {
+    var dates = e.all_day ? e.d1.replace(/-/g, "") + "/" + addDays(e.d2, 1).replace(/-/g, "") : wall(e, "s") + "/" + wall(e, "e");
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(e.title) + "&dates=" + dates +
+      "&ctz=America%2FChicago&details=" + encodeURIComponent(body(e)) + "&location=" + encodeURIComponent(loc(e));
+  }
+  function outlookURL(e) {
+    var s = e.all_day ? e.d1 + "T00:00:00" : wallISO(e, "s"), n = e.all_day ? addDays(e.d2, 1) + "T00:00:00" : wallISO(e, "e");
+    return "https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=" + encodeURIComponent(e.title) +
+      "&startdt=" + encodeURIComponent(s) + "&enddt=" + encodeURIComponent(n) + "&allday=" + (e.all_day ? "true" : "false") +
+      "&location=" + encodeURIComponent(loc(e)) + "&body=" + encodeURIComponent(body(e));
+  }
+  function calMenu(e) {
+    var d = el("details", { "class": "ev-cal" });
+    d.appendChild(el("summary", { "class": "ev-btn ev-btn--gold", text: "Add to My Calendar", "aria-label": "Add " + e.title + " to my calendar" }));
+    var menu = el("div", { "class": "ev-cal__menu", role: "group", "aria-label": "Calendar choices" });
+    menu.appendChild(el("a", { href: ICS_URL + encodeURIComponent(e.id), download: "fox-valley-event.ics", text: "Apple Calendar or Outlook (.ics File)" }));
+    menu.appendChild(el("a", { href: googleURL(e), target: "_blank", rel: "noopener noreferrer", text: "Google Calendar" }, [el("span", { "class": "visually-hidden", text: " (opens in a new tab)" })]));
+    menu.appendChild(el("a", { href: outlookURL(e), target: "_blank", rel: "noopener noreferrer", text: "Outlook.com" }, [el("span", { "class": "visually-hidden", text: " (opens in a new tab)" })]));
+    d.appendChild(menu);
+    // One menu open at a time.
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      $$("details.ev-cal[open]").forEach(function (o) { if (o !== d) o.removeAttribute("open"); });
+    });
+    return d;
+  }
+  function tags(e) {
+    var ul = el("ul", { "class": "ev-tags", "aria-label": "Event details" });
+    ul.appendChild(el("li", { "class": "ev-tag ev-tag--town ev-tag--" + TOWN_SLUG[e.town], text: e.town }));
+    if (e.free) ul.appendChild(el("li", { "class": "ev-tag ev-tag--free", text: "Free" }));
+    if (e.family_friendly) ul.appendChild(el("li", { "class": "ev-tag ev-tag--family", text: "Family Friendly" }));
+    ul.appendChild(el("li", { "class": "ev-tag", text: e.category }));
+    return ul;
+  }
+  function detailsLink(e) {
+    if (!e.url) return null;
+    return el("a", { "class": "ev-btn ev-btn--line", href: e.url, target: "_blank", rel: "noopener noreferrer" },
+      ["Details", el("span", { "class": "visually-hidden", text: " for " + e.title + " (opens in a new tab)" })]);
+  }
+  function card(e, opts) {
+    opts = opts || {};
+    var a = el("article", { "class": "ev-card" + (opts.popup ? " ev-card--pop" : ""), id: opts.popup ? null : "ev-" + e.id });
+    a.appendChild(el("h4", { "class": "ev-card__title", text: e.title }));
+    a.appendChild(el("p", { "class": "ev-card__when", text: whenText(e) }));
+    var v = e.venue + (e.address && e.address.indexOf(e.venue) !== 0 ? " · " + e.address : "");
+    if (v) a.appendChild(el("p", { "class": "ev-card__venue", text: v + (e.approx ? " (approximate pin)" : "") }));
+    a.appendChild(tags(e));
+    if (e.description && !opts.popup) a.appendChild(el("p", { "class": "ev-card__desc", text: e.description }));
+    var act = el("div", { "class": "ev-card__actions" });
+    var dl = detailsLink(e); if (dl) act.appendChild(dl);
+    if (!opts.popup && e.lat != null) {
+      var b = el("button", { "class": "ev-btn ev-btn--line", type: "button", text: "Show on Map", "aria-label": "Show " + e.title + " on the map" });
+      b.addEventListener("click", function () { showOnMap(e); });
+      act.appendChild(b);
+    }
+    act.appendChild(calMenu(e));
+    a.appendChild(act);
+    return a;
+  }
+
+  /* ---------- Filter bar ---------- */
+  function syncControls() {
+    $$("[data-town]").forEach(function (b) { b.setAttribute("aria-pressed", String((b.getAttribute("data-town") || "") === S.town)); });
+    $$("[data-when]").forEach(function (b) {
+      var w = b.getAttribute("data-when");
+      b.setAttribute("aria-pressed", String(w === (S.date ? "__none" : (S.when || "any"))));
+    });
+    $("#ev-family").setAttribute("aria-pressed", String(S.fam));
+    $("#ev-free").setAttribute("aria-pressed", String(S.free));
+    $("#ev-date").value = S.date || "";
+    $("#ev-cat").value = S.cat;
+  }
+  function rangeLabel(r) {
+    if (S.date) return longDay(S.date);
+    if (!S.when) return "Every upcoming date";
+    if (r.from === r.to) return longDay(r.from);
+    return shortDay(r.from) + " – " + shortDay(r.to);
+  }
+
+  /* ---------- Map ---------- */
+  var map, cluster, markers = {}, mapReady = false;
+  var coarse = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || ("ontouchstart" in window && navigator.maxTouchPoints > 0);
+
+  function pinIcon(town, n) {
+    var html = '<span class="ev-pin ev-pin--' + TOWN_SLUG[town] + '"><b>' + (n > 1 ? n : "") + '</b></span>';
+    return L.divIcon({ html: html, className: "ev-pin-wrap", iconSize: [38, 44], iconAnchor: [19, 40], popupAnchor: [0, -36] });
+  }
+  function groupByVenue(list) {
+    var g = {}, order = [];
+    list.forEach(function (e) {
+      if (e.lat == null) return;
+      var k = e.lat.toFixed(5) + "," + e.lng.toFixed(5);
+      if (!g[k]) { g[k] = { key: k, lat: e.lat, lng: e.lng, town: e.town, events: [] }; order.push(k); }
+      g[k].events.push(e);
+    });
+    return order.map(function (k) { return g[k]; });
+  }
+  function popupNode(group, idx) {
+    var wrap = el("div", { "class": "ev-pop" });
+    var e = group.events[idx];
+    if (group.events.length > 1) {
+      var nav = el("div", { "class": "ev-pop__nav" });
+      var prev = el("button", { type: "button", "class": "ev-pop__step", "aria-label": "Previous event at this venue", text: "‹" });
+      var next = el("button", { type: "button", "class": "ev-pop__step", "aria-label": "Next event at this venue", text: "›" });
+      var count = el("span", { "class": "ev-pop__count", "aria-live": "polite", text: (idx + 1) + " of " + group.events.length + " Events Here" });
+      prev.addEventListener("click", function () { swap((idx + group.events.length - 1) % group.events.length); });
+      next.addEventListener("click", function () { swap((idx + 1) % group.events.length); });
+      nav.appendChild(prev); nav.appendChild(count); nav.appendChild(next);
+      wrap.appendChild(nav);
+    }
+    wrap.appendChild(card(e, { popup: true }));
+    function swap(i) {
+      var m = markers[group.key];
+      m.getPopup().setContent(popupNode(group, i));
+      var f = m.getPopup().getElement(); var b = f && f.querySelector(".ev-pop__step"); if (b) b.focus();
+    }
+    return wrap;
+  }
+  function renderMap() {
+    if (!mapReady) return;
+    cluster.clearLayers();
+    markers = {};
+    var groups = groupByVenue(FILTERED), bounds = [];
+    groups.forEach(function (g) {
+      var m = L.marker([g.lat, g.lng], { icon: pinIcon(g.town, g.events.length), keyboard: true, title: g.events[0].venue + " · " + g.events.length + (g.events.length === 1 ? " event" : " events"), alt: g.events[0].venue, riseOnHover: true });
+      m.bindPopup(function () { return popupNode(g, 0); }, { maxWidth: 320, minWidth: 240, autoPanPadding: [24, 24], className: "ev-popup" });
+      markers[g.key] = m; m._g = g;
+      cluster.addLayer(m);
+      bounds.push([g.lat, g.lng]);
+    });
+    var note = $("#ev-map-note");
+    var onMap = groups.reduce(function (n, g) { return n + g.events.length; }, 0);
+    var off = FILTERED.length - onMap;
+    note.textContent = FILTERED.length ? (onMap + " of " + FILTERED.length + " events are pinned on the map" + (off ? ". " + off + " more " + (off === 1 ? "has" : "have") + " no street address and appear" + (off === 1 ? "s" : "") + " only in the calendar and list below." : ".")) : "";
+    $("#ev-map-empty").hidden = groups.length > 0;
+    if (bounds.length) {
+      try { map.fitBounds(bounds, { padding: [36, 36], maxZoom: 15, animate: false }); } catch (e) { /* hidden map */ }
+    } else {
+      map.setView([41.8886, -88.3094], 12, { animate: false });
+    }
+  }
+  function showOnMap(e) {
+    var k = e.lat.toFixed(5) + "," + e.lng.toFixed(5), m = markers[k];
+    var sec = $(".ev-map-wrap");
+    if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!m) return;
+    unlockMap();
+    setTimeout(function () {
+      cluster.zoomToShowLayer(m, function () {
+        m._g.events.forEach(function (x, i) { if (x.id === e.id) m.getPopup().setContent(popupNode(m._g, i)); });
+        m.openPopup();
+      });
+    }, 350);
+  }
+
+  var lockBtn, overlay, hintEl, unlocked = false, hintTimer;
+  function lockMap() {
+    unlocked = false;
+    if (!coarse) return;
+    map.dragging.disable();
+    overlay.hidden = false;
+    lockBtn.hidden = true;
+  }
+  function unlockMap() {
+    if (!coarse) return;
+    unlocked = true;
+    map.dragging.enable();
+    overlay.hidden = true;
+    lockBtn.hidden = false;
+  }
+  function initMap() {
+    if (typeof L === "undefined") { $("#ev-map-fail").hidden = false; return; }
+    var el0 = $("#ev-map");
+    map = L.map(el0, { scrollWheelZoom: false, zoomSnap: 0.5, attributionControl: true, tap: false, keyboard: true });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    cluster = L.markerClusterGroup({
+      showCoverageOnHover: false, maxClusterRadius: 48, spiderfyOnMaxZoom: true, zoomToBoundsOnClick: true,
+      iconCreateFunction: function (c) {
+        var n = c.getChildCount(), total = c.getAllChildMarkers().reduce(function (s, m) { return s + m._g.events.length; }, 0);
+        return L.divIcon({ html: "<span><b>" + total + "</b></span>", className: "ev-cluster", iconSize: [44, 44] });
+      }
+    });
+    map.addLayer(cluster);
+    map.setView([41.8886, -88.3094], 12);
+    mapReady = true;
+
+    if (!coarse) {
+      // Mouse: wheel-zoom only after a click, so page scrolling is never hijacked.
+      hintEl = el("div", { "class": "ev-map__hint", "aria-hidden": "true", text: "Click the map to zoom with your scroll wheel" });
+      el0.appendChild(hintEl);
+      el0.addEventListener("wheel", function () {
+        if (map.scrollWheelZoom.enabled()) return;
+        hintEl.classList.add("is-on"); clearTimeout(hintTimer);
+        hintTimer = setTimeout(function () { hintEl.classList.remove("is-on"); }, 1400);
+      }, { passive: true });
+      map.on("click focus", function () { map.scrollWheelZoom.enable(); hintEl.classList.remove("is-on"); });
+      el0.addEventListener("mouseleave", function () { map.scrollWheelZoom.disable(); });
+    } else {
+      // Touch: the map starts locked so a thumb swipe scrolls the page. Tap to use it; tap Done to give scrolling back.
+      overlay = el("button", { type: "button", "class": "ev-map__lock", "aria-label": "Tap to use the map. Until then, swiping scrolls the page." }, [el("span", { "class": "ev-map__pill", text: "Tap to Use the Map" })]);
+      lockBtn = el("button", { type: "button", "class": "ev-map__done", text: "Done", hidden: true, "aria-label": "Done with the map. Swiping scrolls the page again." });
+      el0.appendChild(overlay); el0.appendChild(lockBtn);
+      overlay.addEventListener("click", unlockMap);
+      lockBtn.addEventListener("click", lockMap);
+      document.addEventListener("touchstart", function (ev) {
+        if (unlocked && !el0.contains(ev.target)) lockMap();
+      }, { passive: true });
+      lockMap();
+    }
+    map.on("popupopen", function (ev) {
+      var n = ev.popup.getElement();
+      if (n) $$("details.ev-cal", n).forEach(function (d) { d.addEventListener("toggle", function () { if (d.open) setTimeout(function () { ev.popup._adjustPan && ev.popup._adjustPan(); }, 30); }); });
+    });
+    window.addEventListener("resize", function () { map.invalidateSize(); });
+  }
+
+  /* ---------- Calendar ---------- */
+  var listShown = LIST_PAGE;
+  function eventsOn(dateStr) {
+    return FILTERED.filter(function (e) { return e.d1 <= dateStr && e.d2 >= dateStr; });
+  }
+  function setView(v) {
+    S.view = v;
+    $("#ev-view-month").setAttribute("aria-pressed", String(v === "month"));
+    $("#ev-view-list").setAttribute("aria-pressed", String(v === "list"));
+    $("#ev-month-wrap").hidden = v !== "month";
+    $("#ev-list-wrap").hidden = v !== "list";
+  }
+  function renderMonth() {
+    var grid = $("#ev-grid"), ym = S.month || TODAY.slice(0, 7);
+    var y = +ym.slice(0, 4), m = +ym.slice(5, 7);
+    $("#ev-month-label").textContent = MONTHS[m - 1] + " " + y;
+    var first = ym + "-01", lead = dow(first), days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    grid.innerHTML = "";
+    var i, cells = [];
+    for (i = 0; i < lead; i++) cells.push(null);
+    for (i = 1; i <= days; i++) cells.push(ym + "-" + pad(i));
+    while (cells.length % 7) cells.push(null);
+    var r = range();
+    cells.forEach(function (ds) {
+      if (!ds) { grid.appendChild(el("div", { "class": "ev-day ev-day--blank", "aria-hidden": "true" })); return; }
+      var evs = eventsOn(ds), n = evs.length;
+      var b = el("button", { type: "button", "class": "ev-day" + (ds === TODAY ? " is-today" : "") + (n ? " has-events" : "") + (ds === S.day ? " is-selected" : ""), "data-date": ds,
+        "aria-pressed": String(ds === S.day), "aria-label": longDay(ds) + ", " + (n ? n + (n === 1 ? " event" : " events") : "no events") + (ds === TODAY ? ", today" : "") });
+      b.appendChild(el("span", { "class": "ev-day__num", text: String(+ds.slice(8)) }));
+      if (n) {
+        b.appendChild(el("span", { "class": "ev-day__count", text: String(n) }));
+        var pv = el("span", { "class": "ev-day__preview", "aria-hidden": "true" });
+        evs.slice(0, 2).forEach(function (e) { pv.appendChild(el("span", { "class": "ev-day__item ev-day__item--" + TOWN_SLUG[e.town], text: e.title })); });
+        if (n > 2) pv.appendChild(el("span", { "class": "ev-day__more", text: "+" + (n - 2) + " more" }));
+        b.appendChild(pv);
+        var dots = el("span", { "class": "ev-day__dots", "aria-hidden": "true" });
+        var seen = {};
+        evs.forEach(function (e) { if (!seen[e.town]) { seen[e.town] = 1; dots.appendChild(el("i", { "class": "ev-dot ev-dot--" + TOWN_SLUG[e.town] })); } });
+        b.appendChild(dots);
+      }
+      b.addEventListener("click", function () { S.day = (S.day === ds ? "" : ds); render(false); var p = $("#ev-day-panel"); if (S.day && p && p.scrollIntoView && window.matchMedia && window.matchMedia("(max-width: 900px)").matches) p.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+      grid.appendChild(b);
+    });
+    // prev / next month
+    var prev = addMonth(ym, -1), next = addMonth(ym, 1);
+    $("#ev-prev").setAttribute("aria-label", "Previous month, " + monthName(prev));
+    $("#ev-next").setAttribute("aria-label", "Next month, " + monthName(next));
+    $("#ev-prev").disabled = prev < TODAY.slice(0, 7);
+    var panel = $("#ev-day-panel");
+    panel.innerHTML = "";
+    if (S.day && S.day.slice(0, 7) === ym) {
+      var evs = eventsOn(S.day);
+      panel.appendChild(el("h3", { "class": "ev-day-panel__title", text: longDay(S.day) }));
+      if (!evs.length) panel.appendChild(el("p", { "class": "ev-muted", text: "No events match your filters on this day." }));
+      evs.forEach(function (e) { panel.appendChild(card(e)); });
+    } else {
+      panel.appendChild(el("p", { "class": "ev-muted", text: "Select a day to see its events." }));
+    }
+  }
+  function addMonth(ym, n) { var d = new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7) - 1 + n, 1)); return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1); }
+  function monthName(ym) { return MONTHS[+ym.slice(5, 7) - 1] + " " + ym.slice(0, 4); }
+
+  function renderList() {
+    var box = $("#ev-list"); box.innerHTML = "";
+    var shown = FILTERED.slice(0, listShown), cur = "", sec;
+    shown.forEach(function (e) {
+      var key = e.d1 < TODAY ? TODAY : e.d1;   // multi-day events already under way list under today
+      if (key !== cur) { cur = key; sec = el("section", { "class": "ev-list__day", "aria-label": longDay(key) }); sec.appendChild(el("h3", { "class": "ev-list__date", text: longDay(key) + (key === TODAY ? " · Today" : "") })); box.appendChild(sec); }
+      sec.appendChild(card(e));
+    });
+    var more = $("#ev-more");
+    more.hidden = FILTERED.length <= listShown;
+    more.textContent = "Show More Events (" + (FILTERED.length - listShown) + " Left)";
+  }
+
+  /* ---------- Render everything ---------- */
+  function render(recenter) {
+    var r = applyFilters();
+    syncControls();
+    var n = FILTERED.length;
+    $("#ev-results").textContent = n === 0 ? "No events match those filters" : n + (n === 1 ? " event" : " events") + " · " + rangeLabel(r);
+    $("#ev-empty").hidden = n > 0;
+    $("#ev-cal-body").hidden = n === 0;
+    // month: keep it on a month that has something when the filter moves
+    if (recenter !== false) {
+      if (FILTERED.length) {
+        var f = FILTERED[0].d1 < TODAY ? TODAY : FILTERED[0].d1;
+        if (!S.month || (S.when || S.date)) S.month = f.slice(0, 7);
+      } else if (!S.month) S.month = TODAY.slice(0, 7);
+      if (S.day && eventsOn(S.day).length === 0) S.day = "";
+    }
+    if (!S.month) S.month = TODAY.slice(0, 7);
+    if (recenter !== false) renderMap();
+    if (n) { renderMonth(); renderList(); }
+    setView(S.view || (isPhone ? "list" : "month"));
+    writeURL();
+  }
+  function resetAll() {
+    S.town = ""; S.when = ""; S.date = ""; S.fam = false; S.free = false; S.cat = ""; S.day = ""; S.month = "";
+    listShown = LIST_PAGE;
+    render(true);
+  }
+  function bind() {
+    $$("[data-town]").forEach(function (b) { b.addEventListener("click", function () { S.town = b.getAttribute("data-town"); S.day = ""; listShown = LIST_PAGE; render(true); }); });
+    $$("[data-when]").forEach(function (b) { b.addEventListener("click", function () { var w = b.getAttribute("data-when"); S.when = w === "any" ? "" : w; S.date = ""; S.day = ""; S.month = ""; listShown = LIST_PAGE; render(true); }); });
+    $("#ev-family").addEventListener("click", function () { S.fam = !S.fam; S.day = ""; listShown = LIST_PAGE; render(true); });
+    $("#ev-free").addEventListener("click", function () { S.free = !S.free; S.day = ""; listShown = LIST_PAGE; render(true); });
+    $("#ev-cat").addEventListener("change", function (ev) { S.cat = ev.target.value; S.day = ""; listShown = LIST_PAGE; render(true); });
+    $("#ev-date").addEventListener("change", function (ev) {
+      var v = ev.target.value;
+      if (validDate(v)) { S.date = v; S.when = ""; S.day = ""; S.month = v.slice(0, 7); } else { S.date = ""; }
+      listShown = LIST_PAGE; render(true);
+    });
+    $("#ev-date").setAttribute("min", TODAY);
+    $$(".ev-reset").forEach(function (b) { b.addEventListener("click", resetAll); });
+    $("#ev-view-month").addEventListener("click", function () { S.view = "month"; render(false); });
+    $("#ev-view-list").addEventListener("click", function () { S.view = "list"; render(false); });
+    $("#ev-prev").addEventListener("click", function () { S.month = addMonth(S.month, -1); S.day = ""; render(false); });
+    $("#ev-next").addEventListener("click", function () { S.month = addMonth(S.month, 1); S.day = ""; render(false); });
+    $("#ev-more").addEventListener("click", function () { listShown += LIST_PAGE; renderList(); });
+    window.addEventListener("popstate", function () { readURL(); render(true); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") $$("details.ev-cal[open]").forEach(function (d) { d.removeAttribute("open"); }); });
+  }
+
+  function start(data) {
+    ALL = (data.events || []).map(prep).filter(function (e) { return TOWN_SLUG[e.town]; });
+    ALL.forEach(function (e) { BY_ID[e.id] = e; CATS[slug(e.category)] = e.category; });
+    // Town stat cards: upcoming events that have not ended yet.
+    ["Batavia", "Geneva", "St. Charles"].forEach(function (t) {
+      var n = ALL.filter(function (e) { return e.town === t && !ended(e); }).length, c = $('[data-stat="' + TOWN_SLUG[t] + '"]');
+      if (c) c.textContent = String(n);
+    });
+    var sel = $("#ev-cat");
+    Object.keys(CATS).sort().forEach(function (k) { sel.appendChild(el("option", { value: k, text: CATS[k] })); });
+    readURL();
+    initMap();
+    bind();
+    $("#ev-loading").hidden = true;
+    $("#ev-ui").hidden = false;
+    if (mapReady) map.invalidateSize();
+    render(true);
+    if (mapReady) setTimeout(function () { map.invalidateSize(); renderMap(); }, 60);
+    var src = $("#ev-updated");
+    if (src && data.generated_at) src.textContent = "List updated " + data.generated_at.slice(0, 10) + " (America/Chicago).";
+  }
+
+  function load() {
+    var x = new XMLHttpRequest();
+    x.open("GET", DATA_URL + "?v=" + (root.getAttribute("data-v") || "1"));
+    x.onload = function () {
+      if (x.status !== 200) return fail();
+      try { start(JSON.parse(x.responseText)); } catch (e) { if (window.console) console.error(e); fail(); }
+    };
+    x.onerror = fail;
+    x.send();
+  }
+  function fail() { $("#ev-loading").hidden = true; $("#ev-error").hidden = false; }
+  load();
+})();
