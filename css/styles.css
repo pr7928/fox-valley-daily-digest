@@ -135,6 +135,10 @@ a:hover { color: var(--navy); }
 }
 .skip-link:focus { top: 1rem; }
 
+/* id=top lives on <html> so Back to top can reach scrollY=0. Don't ring the whole page. */
+html#top:focus,
+html#top:focus-visible { outline: none; }
+
 .wrap {
   width: min(var(--content), calc(100% - 2.5rem));
   margin-inline: auto;
@@ -348,7 +352,8 @@ a:hover { color: var(--navy); }
 #inside,
 #cities,
 #archive,
-#comments {
+#comments,
+#main {
   scroll-margin-top: var(--header-h);
 }
 
@@ -1068,7 +1073,7 @@ a.edition:hover {
   border-radius: var(--radius);
   padding: 1.3rem 1.5rem 0.9rem;
   box-shadow: 0 8px 22px rgba(11, 61, 92, 0.06);
-  scroll-margin-top: calc(var(--header-h) + 3.6rem);
+  scroll-margin-top: calc(var(--header-h) + 4.5rem);
 }
 .city-block__head {
   display: flex;
@@ -1113,7 +1118,7 @@ a.edition:hover {
 }
 .city-block__photo figcaption a { color: inherit; }
 
-.sub { padding-top: 0.9rem; scroll-margin-top: calc(var(--header-h) + 3.6rem); }
+.sub { padding-top: 0.9rem; scroll-margin-top: calc(var(--header-h) + 4.5rem); }
 .sub__title {
   margin: 0 0 0.55rem;
   font-family: var(--font-ui);
@@ -2637,7 +2642,7 @@ a.edition:hover {
   padding: 1rem 1.5rem 1.1rem;
   margin: 0 0 1.4rem;
   box-shadow: 0 8px 22px rgba(11, 61, 92, 0.06);
-  scroll-margin-top: calc(var(--header-h) + 3.6rem);
+  scroll-margin-top: calc(var(--header-h) + 4.5rem);
 }
 .community-block--empty { padding-bottom: 0.7rem; }
 .community-block__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; }
