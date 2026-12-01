@@ -1,13 +1,13 @@
 {
   "ads": {
     "rect_300x250": {
-      "href": "mailto:feedback@foxvalleydailydigest.com?subject=Advertisement%20inquiry",
+      "href": "/sponsor/",
       "label": "Advertisement",
       "cta": "Your ad here",
       "size": "300 × 250 · Medium rectangle"
     },
     "half_300x600": {
-      "href": "mailto:feedback@foxvalleydailydigest.com?subject=Advertisement%20inquiry",
+      "href": "/sponsor/",
       "label": "Advertisement",
       "cta": "Your ad here",
       "size": "300 × 600 · Half page"

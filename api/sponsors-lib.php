@@ -52,6 +52,8 @@ const SPONSOR_PLACEMENTS = [
     'newsletter' => 'Weekly Newsletter',
     'sections' => 'Specific Section Page(s)',
     'event' => 'Event/Seasonal Sponsorship',
+    'sidebar-square' => 'Sidebar Ad (Square)',
+    'sidebar-tall' => 'Sidebar Ad (Tall)',
 ];
 
 const SPONSOR_SECTIONS = [
