@@ -162,3 +162,106 @@
 @media (max-width: 720px) {
   .page-shell > .fv-sponsor-wrap--home-bottom { margin-top: 0.9rem; }
 }
+
+/* Taller home-bottom banner (Paul, Dec. 1, 2026). About twice the header
+   strip (8rem / 128px on desktop, 9.25rem / 148px on phones). Scoped so the
+   header Presented By strip stays 4rem / 4.9rem. Extra height goes into a
+   larger fox mark, a display headline, the full message (including tablets
+   and phones), and a more present CTA — not into empty padding. */
+.fv-sponsor-wrap--home-bottom .fv-sponsor__link {
+  height: 8rem;
+  column-gap: 1.05rem;
+  padding: 0.85rem 1.15rem 0.85rem 1.3rem;
+}
+.fv-sponsor-wrap--home-bottom .fv-sponsor__tag {
+  padding: 0.28rem 0.7rem;
+  font-size: 0.72rem;
+}
+.fv-sponsor-wrap--home-bottom .fv-sponsor__by {
+  font-size: 1rem;
+}
+.fv-sponsor-wrap--home-bottom .fv-sponsor__logo {
+  height: 3.75rem;
+  max-width: 13rem;
+}
+.fv-sponsor-wrap--home-bottom .fv-sponsor__logo img {
+  height: 3.75rem;
+  max-width: 13rem;
+}
+.fv-sponsor-wrap--home-bottom .fv-sponsor__logo--house img {
+  width: 3.75rem;
+  height: 3.75rem;
+  box-shadow: 0 0 0 3px var(--gold, #C9A227);
+}
+.fv-sponsor-wrap--home-bottom .fv-sponsor__logo--text {
+  font-size: 1.35rem;
+}
+.fv-sponsor-wrap--home-bottom .fv-sponsor__msg {
+  white-space: normal;
+  overflow: hidden;
+  text-align: left;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+.fv-sponsor-wrap--home-bottom .fv-sponsor__msg strong {
+  display: block;
+  margin: 0 0 0.2rem;
+  font: 700 1.35rem/1.15 var(--font-display, Georgia, serif);
+  letter-spacing: -0.02em;
+  color: var(--navy, #0B3D5C);
+}
+.fv-sponsor-wrap--home-bottom .fv-sponsor__long {
+  display: block;
+}
+.fv-sponsor-wrap--home-bottom .fv-sponsor__short {
+  display: none;
+}
+.fv-sponsor-wrap--home-bottom .fv-sponsor__cta {
+  height: 3.15rem;
+  padding: 0 1.4rem;
+  font-size: 0.98rem;
+  gap: 0.4rem;
+}
+
+@media (max-width: 720px) {
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__link {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    grid-template-areas: "tag logo cta" "msg msg msg";
+    row-gap: 0.45rem;
+    column-gap: 0.65rem;
+    height: 9.25rem;
+    padding: 0.7rem 0.75rem 0.75rem 0.85rem;
+  }
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__by { display: none; }
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__logo {
+    justify-self: center;
+    height: 3.15rem;
+    max-width: 100%;
+  }
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__logo img {
+    height: 3.15rem;
+    width: auto;
+    max-width: 9rem;
+  }
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__logo--house img {
+    width: 3.15rem;
+    height: 3.15rem;
+  }
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__cta {
+    height: 2.85rem;
+    padding: 0 1.1rem;
+    font-size: 0.9rem;
+  }
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__msg {
+    font-size: 0.95rem;
+    line-height: 1.35;
+    text-align: left;
+  }
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__msg strong {
+    font-size: 1.18rem;
+    margin-bottom: 0.12rem;
+  }
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__long { display: block; }
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__short { display: none; }
+}
