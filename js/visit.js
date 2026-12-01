@@ -376,3 +376,195 @@
     loadThreads();
   });
 })();
+
+
+/* Visitor Guest Book on /visit/: submit a story, show published cards, load more. */
+(function () {
+  "use strict";
+  var API = "/api/guestbook.php";
+  var PAGE = 6;
+  var all = [];
+  var shown = 0;
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function when(iso) {
+    if (!iso) return "";
+    var d = new Date(String(iso).replace(" ", "T") + "Z");
+    if (isNaN(d.getTime())) d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    try {
+      return d.toLocaleString("en-US", { timeZone: "America/Chicago", month: "short", day: "numeric", year: "numeric" });
+    } catch (e) { return iso; }
+  }
+  function nl(s) {
+    return esc(s).replace(/\n/g, "<br>");
+  }
+  function stars(n) {
+    n = parseInt(n, 10);
+    if (!n || n < 1) return "";
+    if (n > 5) n = 5;
+    var filled = "", i;
+    for (i = 1; i <= 5; i++) filled += i <= n ? "★" : "☆";
+    return '<p class="gb-card__stars" aria-label="' + n + ' out of 5 stars">' + filled + '</p>';
+  }
+  function tags(labels, slugs) {
+    labels = labels || [];
+    slugs = slugs || [];
+    if (!labels.length && slugs.length) labels = slugs;
+    var html = "";
+    for (var i = 0; i < labels.length; i++) {
+      var slug = slugs[i] || String(labels[i] || "").toLowerCase().replace(/\s+/g, "-");
+      html += '<li class="gb-tag gb-tag--' + esc(slug) + '">' + esc(labels[i]) + "</li>";
+    }
+    return html ? '<ul class="gb-tags">' + html + "</ul>" : "";
+  }
+  function cardHTML(e) {
+    var from = e.hometown ? " · " + e.hometown : "";
+    var month = e.visit_month_label ? " · Visited " + e.visit_month_label : "";
+    var date = e.created_at ? when(e.created_at) : "";
+    return (
+      '<article class="gb-card" id="gb-' + esc(e.id) + '">' +
+      tags(e.town_labels, e.towns) +
+      stars(e.rating) +
+      "<h3 class=\"gb-card__title\">" + esc(e.title || "") + "</h3>" +
+      '<p class="gb-card__meta">' + esc(e.name || "A visitor") + esc(from) + esc(month) +
+      (date ? " · " + esc(date) : "") + "</p>" +
+      '<p class="gb-card__body">' + nl(e.body || "") + "</p>" +
+      "</article>"
+    );
+  }
+  function setCount(n) {
+    var el = $("#gb-count");
+    if (el) el.textContent = n === 0 ? "No Stories Yet" : (n === 1 ? "1 Story" : n + " Stories");
+    var empty = $("#gb-empty");
+    if (empty) empty.hidden = n > 0;
+  }
+  function setMore() {
+    var wrap = $("#gb-more-wrap");
+    if (wrap) wrap.hidden = shown >= all.length;
+  }
+  function renderMore() {
+    var board = $("#gb-board");
+    if (!board) return;
+    var next = all.slice(shown, shown + PAGE);
+    board.insertAdjacentHTML("beforeend", next.map(cardHTML).join(""));
+    shown += next.length;
+    setCount(all.length);
+    setMore();
+  }
+  function showMsg(form, ok, msg) {
+    var err = form.querySelector(".visit-form__error");
+    var good = form.querySelector(".visit-form__ok");
+    if (err) { err.hidden = !!ok || !msg; err.textContent = ok ? "" : (msg || ""); }
+    if (good) { good.hidden = !ok || !msg; good.textContent = ok ? (msg || "") : ""; }
+  }
+  function stamp(form) {
+    var started = form.querySelector('input[name="started"]');
+    if (started) started.value = String(Date.now());
+  }
+  function bindStars() {
+    var row = $(".gb-stars__row");
+    if (!row) return;
+    function sync() {
+      var checked = row.querySelector("input:checked");
+      row.setAttribute("data-rating", checked ? checked.value : "0");
+    }
+    row.addEventListener("change", sync);
+    sync();
+  }
+  function bindForm() {
+    var form = $("#gb-form");
+    if (!form) return;
+    stamp(form);
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      showMsg(form, false, "");
+      var fd = new FormData(form);
+      var name = String(fd.get("display_name") || "").trim();
+      var title = String(fd.get("title") || "").trim();
+      var text = String(fd.get("body") || "").trim();
+      var towns = fd.getAll("towns[]");
+      var month = String(fd.get("visit_month") || "");
+      var year = String(fd.get("visit_year") || "");
+      if (name.length < 1) return showMsg(form, false, "Please enter your name or initials.");
+      if (!towns.length) return showMsg(form, false, "Please choose at least one town you visited.");
+      if ((month && !year) || (!month && year)) return showMsg(form, false, "Please choose both a month and a year, or leave both blank.");
+      if (title.length < 5 || title.length > 80) return showMsg(form, false, "Please add a title of 5 to 80 characters.");
+      if (text.length < 50 || text.length > 1500) return showMsg(form, false, "Please write a story or review of 50 to 1,500 characters.");
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      fetch(form.getAttribute("action") || API, {
+        method: "POST",
+        body: fd,
+        credentials: "same-origin",
+        headers: { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" }
+      }).then(function (r) {
+        return r.json().then(function (j) { return { http: r.status, body: j }; });
+      }).then(function (res) {
+        if (btn) btn.disabled = false;
+        var data = res.body || {};
+        if (!data.ok) return showMsg(form, false, data.message || data.error || "Please check your story and try again.");
+        showMsg(form, true, data.message || "Thanks! Your story usually appears within minutes after a quick check.");
+        form.reset();
+        stamp(form);
+        bindStars();
+        var meta = form.querySelector("[data-count]");
+        if (meta) meta.textContent = "0";
+      }).catch(function () {
+        if (btn) btn.disabled = false;
+        form.submit();
+      });
+    });
+  }
+  function bindMore() {
+    var btn = $("#gb-more");
+    if (!btn) return;
+    btn.addEventListener("click", function () { renderMore(); });
+  }
+  function revealHash() {
+    var id = (location.hash || "").replace(/^#/, "");
+    if (!id) return;
+    if (id.indexOf("gb-") === 0) {
+      while (shown < all.length && !document.getElementById(id)) renderMore();
+    }
+    var el = document.getElementById(id);
+    if (el && (id === "guest-book" || id.indexOf("gb-") === 0)) {
+      el.scrollIntoView({ block: "start", behavior: "auto" });
+    }
+  }
+  function loadEntries() {
+    fetch(API, { credentials: "same-origin", headers: { Accept: "application/json" }, cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (!data || !data.ok) return;
+        all = data.entries || [];
+        shown = 0;
+        var board = $("#gb-board");
+        if (board) board.innerHTML = "";
+        renderMore();
+        revealHash();
+      })
+      .catch(function () { revealHash(); });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    bindStars();
+    bindForm();
+    bindMore();
+    loadEntries();
+    window.addEventListener("hashchange", revealHash);
+    document.querySelectorAll('a[href="#guest-book"]').forEach(function (a) {
+      a.addEventListener("click", function () {
+        setTimeout(revealHash, 50);
+        setTimeout(revealHash, 600);
+      });
+    });
+    // Ask a Local threads can grow the page after the first hash scroll.
+    setTimeout(revealHash, 800);
+    setTimeout(revealHash, 2000);
+  });
+})();
