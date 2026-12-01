@@ -8,13 +8,7 @@
   <url><loc>https://foxvalleydailydigest.com/submit/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/connect/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://foxvalleydailydigest.com/correspondents/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url>
-    <loc>https://foxvalleydailydigest.com/sponsor/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
+  <url><loc>https://foxvalleydailydigest.com/sponsor/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/jobs/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://foxvalleydailydigest.com/real-estate/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://foxvalleydailydigest.com/for-sale/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -36,4 +30,5 @@
   <url><loc>https://foxvalleydailydigest.com/sections/attractions.html</loc><lastmod>2026-12-01</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://foxvalleydailydigest.com/sections/kane-county.html</loc><lastmod>2026-12-01</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://foxvalleydailydigest.com/sections/new-illinois-laws.html</loc><lastmod>2026-12-01</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/motivation/</loc><lastmod>2026-12-01</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
 </urlset>

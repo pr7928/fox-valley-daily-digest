@@ -1,0 +1,995 @@
+{
+  "start": "2026-12-01",
+  "quotes": [
+    {
+      "id": "thousand-miles",
+      "text": "The journey of a thousand miles begins with a single step.",
+      "author": "Lao Tzu"
+    },
+    {
+      "id": "nature-hurry",
+      "text": "Nature does not hurry, yet everything is accomplished.",
+      "author": "Lao Tzu"
+    },
+    {
+      "id": "good-traveler",
+      "text": "A good traveler has no fixed plans and is not intent on arriving.",
+      "author": "Lao Tzu"
+    },
+    {
+      "id": "let-go",
+      "text": "When I let go of what I am, I become what I might be.",
+      "author": "Lao Tzu"
+    },
+    {
+      "id": "still-mind",
+      "text": "To the mind that is still, the whole universe surrenders.",
+      "author": "Lao Tzu"
+    },
+    {
+      "id": "conquer-self",
+      "text": "He who conquers others is strong; he who conquers himself is mighty.",
+      "author": "Lao Tzu"
+    },
+    {
+      "id": "know-enough",
+      "text": "He who knows that enough is enough will always have enough.",
+      "author": "Lao Tzu"
+    },
+    {
+      "id": "careful-end",
+      "text": "Care at the end is as vital as care at the beginning.",
+      "author": "Lao Tzu"
+    },
+    {
+      "id": "knowing-others",
+      "text": "Knowing others is intelligence; knowing yourself is true wisdom.",
+      "author": "Lao Tzu"
+    },
+    {
+      "id": "go-with-heart",
+      "text": "Wheresoever you go, go with all your heart.",
+      "author": "Confucius"
+    },
+    {
+      "id": "slow-not-stop",
+      "text": "It does not matter how slowly you go so long as you do not stop.",
+      "author": "Confucius"
+    },
+    {
+      "id": "review-yourself",
+      "text": "When you see a worthy person, endeavor to equal him. When you see an unworthy person, then look within and examine yourself.",
+      "author": "Confucius"
+    },
+    {
+      "id": "real-knowledge",
+      "text": "Real knowledge is to know the extent of one’s ignorance.",
+      "author": "Confucius"
+    },
+    {
+      "id": "three-methods",
+      "text": "By three methods we may learn wisdom: first, by reflection, which is noblest; second, by imitation, which is easiest; and third by experience, which is the bitterest.",
+      "author": "Confucius"
+    },
+    {
+      "id": "unexamined-life",
+      "text": "The unexamined life is not worth living.",
+      "author": "Socrates"
+    },
+    {
+      "id": "know-nothing",
+      "text": "I know that I know nothing.",
+      "author": "Socrates"
+    },
+    {
+      "id": "happiness-ourselves",
+      "text": "Happiness depends upon ourselves.",
+      "author": "Aristotle"
+    },
+    {
+      "id": "friends-one-soul",
+      "text": "A friend is a single soul dwelling in two bodies.",
+      "author": "Aristotle"
+    },
+    {
+      "id": "good-habits",
+      "text": "Good habits formed at youth make all the difference.",
+      "author": "Aristotle"
+    },
+    {
+      "id": "well-begun",
+      "text": "Well begun is half done.",
+      "author": "Aristotle"
+    },
+    {
+      "id": "little-needed",
+      "text": "Very little is needed to make a happy life; it is all within yourself, in your way of thinking.",
+      "author": "Marcus Aurelius"
+    },
+    {
+      "id": "if-not-right",
+      "text": "If it is not right, do not do it; if it is not true, do not say it.",
+      "author": "Marcus Aurelius"
+    },
+    {
+      "id": "stands-in-way",
+      "text": "What stands in the way becomes the way.",
+      "author": "Marcus Aurelius"
+    },
+    {
+      "id": "waste-no-time",
+      "text": "Waste no more time arguing about what a good man should be. Be one.",
+      "author": "Marcus Aurelius"
+    },
+    {
+      "id": "power-over-mind",
+      "text": "You have power over your mind — not outside events. Realize this, and you will find strength.",
+      "author": "Marcus Aurelius"
+    },
+    {
+      "id": "privilege-alive",
+      "text": "When you arise in the morning, think of what a privilege it is to be alive, to think, to enjoy, to love.",
+      "author": "Marcus Aurelius"
+    },
+    {
+      "id": "short-time",
+      "text": "It is not that we have a short time to live, but that we waste a lot of it.",
+      "author": "Seneca"
+    },
+    {
+      "id": "imagination-suffer",
+      "text": "We suffer more often in imagination than in reality.",
+      "author": "Seneca"
+    },
+    {
+      "id": "which-port",
+      "text": "If a man does not know to which port he is steering, no wind is favorable to him.",
+      "author": "Seneca"
+    },
+    {
+      "id": "difficulties-strengthen",
+      "text": "Difficulties strengthen the mind, as labor does the body.",
+      "author": "Seneca"
+    },
+    {
+      "id": "life-we-live",
+      "text": "The part of life we really live is small. All the rest of existence is not life, but merely time.",
+      "author": "Seneca"
+    },
+    {
+      "id": "keep-learning",
+      "text": "As long as you live, keep learning how to live.",
+      "author": "Seneca"
+    },
+    {
+      "id": "first-say",
+      "text": "First say to yourself what you would be; and then do what you have to do.",
+      "author": "Epictetus"
+    },
+    {
+      "id": "few-wants",
+      "text": "Wealth consists not in having great possessions, but in having few wants.",
+      "author": "Epictetus"
+    },
+    {
+      "id": "how-you-react",
+      "text": "It’s not what happens to you, but how you react to it that matters.",
+      "author": "Epictetus"
+    },
+    {
+      "id": "master-himself",
+      "text": "No man is free who is not master of himself.",
+      "author": "Epictetus"
+    },
+    {
+      "id": "one-way-happiness",
+      "text": "There is only one way to happiness, and that is to cease worrying about things which are beyond the power of our will.",
+      "author": "Epictetus"
+    },
+    {
+      "id": "nothing-endures",
+      "text": "Nothing endures but change.",
+      "author": "Heraclitus"
+    },
+    {
+      "id": "same-river",
+      "text": "No man ever steps in the same river twice, for it’s not the same river and he’s not the same man.",
+      "author": "Heraclitus"
+    },
+    {
+      "id": "character-destiny",
+      "text": "Character is destiny.",
+      "author": "Heraclitus"
+    },
+    {
+      "id": "to-thine",
+      "text": "This above all: to thine own self be true.",
+      "author": "William Shakespeare"
+    },
+    {
+      "id": "cowards-die",
+      "text": "Cowards die many times before their deaths; the valiant never taste of death but once.",
+      "author": "William Shakespeare"
+    },
+    {
+      "id": "our-doubts",
+      "text": "Our doubts are traitors, and make us lose the good we oft might win, by fearing to attempt.",
+      "author": "William Shakespeare"
+    },
+    {
+      "id": "sweet-adversity",
+      "text": "Sweet are the uses of adversity.",
+      "author": "William Shakespeare"
+    },
+    {
+      "id": "thinking-makes",
+      "text": "There is nothing either good or bad, but thinking makes it so.",
+      "author": "William Shakespeare"
+    },
+    {
+      "id": "give-every-man",
+      "text": "Give every man thy ear, but few thy voice.",
+      "author": "William Shakespeare"
+    },
+    {
+      "id": "not-in-stars",
+      "text": "The fault, dear Brutus, is not in our stars, but in ourselves.",
+      "author": "William Shakespeare"
+    },
+    {
+      "id": "well-done",
+      "text": "Well done is better than well said.",
+      "author": "Benjamin Franklin"
+    },
+    {
+      "id": "early-to-bed",
+      "text": "Early to bed and early to rise, makes a man healthy, wealthy, and wise.",
+      "author": "Benjamin Franklin"
+    },
+    {
+      "id": "little-strokes",
+      "text": "Little strokes fell great oaks.",
+      "author": "Benjamin Franklin"
+    },
+    {
+      "id": "lost-time",
+      "text": "Lost time is never found again.",
+      "author": "Benjamin Franklin"
+    },
+    {
+      "id": "hide-not-talents",
+      "text": "Hide not your talents. They for use were made. What’s a sundial in the shade?",
+      "author": "Benjamin Franklin"
+    },
+    {
+      "id": "diligence-luck",
+      "text": "Diligence is the mother of good luck.",
+      "author": "Benjamin Franklin"
+    },
+    {
+      "id": "energy-persistence",
+      "text": "Energy and persistence conquer all things.",
+      "author": "Benjamin Franklin"
+    },
+    {
+      "id": "self-reliance",
+      "text": "To be yourself in a world that is constantly trying to make you something else is the greatest accomplishment.",
+      "author": "Ralph Waldo Emerson"
+    },
+    {
+      "id": "hitch-wagon",
+      "text": "Hitch your wagon to a star.",
+      "author": "Ralph Waldo Emerson"
+    },
+    {
+      "id": "do-the-thing",
+      "text": "Do the thing and you will have the power.",
+      "author": "Ralph Waldo Emerson"
+    },
+    {
+      "id": "be-a-friend",
+      "text": "The only way to have a friend is to be one.",
+      "author": "Ralph Waldo Emerson"
+    },
+    {
+      "id": "finish-day",
+      "text": "Finish every day and be done with it. You have done what you could.",
+      "author": "Ralph Waldo Emerson"
+    },
+    {
+      "id": "simplify",
+      "text": "Simplify, simplify.",
+      "author": "Henry David Thoreau"
+    },
+    {
+      "id": "suck-out-marrow",
+      "text": "I wanted to live deep and suck out all the marrow of life.",
+      "author": "Henry David Thoreau"
+    },
+    {
+      "id": "if-one-advances",
+      "text": "If one advances confidently in the direction of his dreams, and endeavors to live the life which he has imagined, he will meet with a success unexpected in common hours.",
+      "author": "Henry David Thoreau"
+    },
+    {
+      "id": "different-drum",
+      "text": "If a man does not keep pace with his companions, perhaps it is because he hears a different drummer.",
+      "author": "Henry David Thoreau"
+    },
+    {
+      "id": "psalm-of-life",
+      "text": "Let us, then, be up and doing, with a heart for any fate; still achieving, still pursuing, learn to labor and to wait.",
+      "author": "Henry Wadsworth Longfellow"
+    },
+    {
+      "id": "footprints",
+      "text": "Lives of great men all remind us we can make our lives sublime, and, departing, leave behind us footprints on the sands of time.",
+      "author": "Henry Wadsworth Longfellow"
+    },
+    {
+      "id": "rainy-day",
+      "text": "Be still, sad heart! and cease repining; behind the clouds is the sun still shining.",
+      "author": "Henry Wadsworth Longfellow"
+    },
+    {
+      "id": "heights-by-great",
+      "text": "The heights by great men reached and kept were not attained by sudden flight, but they, while their companions slept, were toiling upward in the night.",
+      "author": "Henry Wadsworth Longfellow"
+    },
+    {
+      "id": "secret-history",
+      "text": "If we could read the secret history of our enemies, we should find in each man’s life sorrow and suffering enough to disarm all hostility.",
+      "author": "Henry Wadsworth Longfellow"
+    },
+    {
+      "id": "kindness-twain",
+      "text": "Kindness is the language which the deaf can hear and the blind can see.",
+      "author": "Mark Twain"
+    },
+    {
+      "id": "great-make-you",
+      "text": "Keep away from people who try to belittle your ambitions. Small people always do that, but the really great make you feel that you, too, can become great.",
+      "author": "Mark Twain"
+    },
+    {
+      "id": "age-is-mind",
+      "text": "Age is an issue of mind over matter. If you don’t mind, it doesn’t matter.",
+      "author": "Mark Twain"
+    },
+    {
+      "id": "secret-of-getting",
+      "text": "The secret of getting ahead is getting started.",
+      "author": "Mark Twain"
+    },
+    {
+      "id": "always-do-right",
+      "text": "Always do right. This will gratify some people and astonish the rest.",
+      "author": "Mark Twain"
+    },
+    {
+      "id": "work-love",
+      "text": "The only way to do great work is to love what you do.",
+      "author": "Steve Jobs"
+    },
+    {
+      "id": "stay-hungry",
+      "text": "Stay hungry. Stay foolish.",
+      "author": "Steve Jobs"
+    },
+    {
+      "id": "connecting-dots",
+      "text": "You can’t connect the dots looking forward; you can only connect them looking backwards.",
+      "author": "Steve Jobs"
+    },
+    {
+      "id": "bicycle-balance",
+      "text": "Life is like riding a bicycle. To keep your balance, you must keep moving.",
+      "author": "Albert Einstein"
+    },
+    {
+      "id": "imagination",
+      "text": "Imagination is more important than knowledge. For knowledge is limited, whereas imagination embraces the entire world.",
+      "author": "Albert Einstein"
+    },
+    {
+      "id": "man-of-value",
+      "text": "Try not to become a man of success, but rather try to become a man of value.",
+      "author": "Albert Einstein"
+    },
+    {
+      "id": "example-only",
+      "text": "Setting an example is not the main means of influencing others; it is the only means.",
+      "author": "Albert Einstein"
+    },
+    {
+      "id": "future-belongs",
+      "text": "The future belongs to those who believe in the beauty of their dreams.",
+      "author": "Eleanor Roosevelt"
+    },
+    {
+      "id": "no-one-can",
+      "text": "No one can make you feel inferior without your consent.",
+      "author": "Eleanor Roosevelt"
+    },
+    {
+      "id": "do-what-you-feel",
+      "text": "Do what you feel in your heart to be right — for you’ll be criticized anyway.",
+      "author": "Eleanor Roosevelt"
+    },
+    {
+      "id": "you-must-do",
+      "text": "You must do the things you think you cannot do.",
+      "author": "Eleanor Roosevelt"
+    },
+    {
+      "id": "overcoming",
+      "text": "The world is full of suffering, but it is also full of the overcoming of it.",
+      "author": "Helen Keller"
+    },
+    {
+      "id": "alone-together",
+      "text": "Alone we can do so little; together we can do so much.",
+      "author": "Helen Keller"
+    },
+    {
+      "id": "daring-adventure",
+      "text": "Life is either a daring adventure or nothing at all.",
+      "author": "Helen Keller"
+    },
+    {
+      "id": "hold-head-high",
+      "text": "Never bend your head. Always hold it high. Look the world straight in the eye.",
+      "author": "Helen Keller"
+    },
+    {
+      "id": "character-trial",
+      "text": "Character cannot be developed in ease and quiet. Only through experience of trial and suffering can the soul be strengthened, ambition inspired, and success achieved.",
+      "author": "Helen Keller"
+    },
+    {
+      "id": "people-forget",
+      "text": "I’ve learned that people will forget what you said, people will forget what you did, but people will never forget how you made them feel.",
+      "author": "Maya Angelou"
+    },
+    {
+      "id": "not-defeated",
+      "text": "We may encounter many defeats, but we must not be defeated.",
+      "author": "Maya Angelou"
+    },
+    {
+      "id": "light-within",
+      "text": "Nothing can dim the light which shines from within.",
+      "author": "Maya Angelou"
+    },
+    {
+      "id": "know-better",
+      "text": "Do the best you can until you know better. Then when you know better, do better.",
+      "author": "Maya Angelou"
+    },
+    {
+      "id": "success-liking",
+      "text": "Success is liking yourself, liking what you do, and liking how you do it.",
+      "author": "Maya Angelou"
+    },
+    {
+      "id": "change-attitude",
+      "text": "If you don’t like something, change it. If you can’t change it, change your attitude.",
+      "author": "Maya Angelou"
+    },
+    {
+      "id": "not-reduced",
+      "text": "You may not control all the events that happen to you, but you can decide not to be reduced by them.",
+      "author": "Maya Angelou"
+    },
+    {
+      "id": "shot-not-taken",
+      "text": "You miss 100 percent of the shots you don’t take.",
+      "author": "Wayne Gretzky"
+    },
+    {
+      "id": "why-i-succeed",
+      "text": "I’ve missed more than 9,000 shots in my career. I’ve lost almost 300 games. Twenty-six times I’ve been trusted to take the game-winning shot and missed. I’ve failed over and over and over again in my life. And that is why I succeed.",
+      "author": "Michael Jordan"
+    },
+    {
+      "id": "talent-teamwork",
+      "text": "Talent wins games, but teamwork and intelligence win championships.",
+      "author": "Michael Jordan"
+    },
+    {
+      "id": "hard-work-talent",
+      "text": "Hard work beats talent when talent doesn’t work hard.",
+      "author": "Tim Notke"
+    },
+    {
+      "id": "possible-determination",
+      "text": "The difference between the impossible and the possible lies in a person’s determination.",
+      "author": "Tommy Lasorda"
+    },
+    {
+      "id": "keep-moving-rocky",
+      "text": "It ain’t about how hard you hit. It’s about how hard you can get hit and keep moving forward.",
+      "author": "Rocky Balboa (Sylvester Stallone)"
+    },
+    {
+      "id": "wander-not-lost",
+      "text": "Not all those who wander are lost.",
+      "author": "J. R. R. Tolkien"
+    },
+    {
+      "id": "courage-found",
+      "text": "Courage is found in unlikely places.",
+      "author": "J. R. R. Tolkien"
+    },
+    {
+      "id": "good-in-world",
+      "text": "There is some good in this world, and it’s worth fighting for.",
+      "author": "J. R. R. Tolkien"
+    },
+    {
+      "id": "step-onto-road",
+      "text": "It’s a dangerous business, Frodo, going out your door. You step onto the road, and if you don’t keep your feet, there’s no knowing where you might be swept off to.",
+      "author": "J. R. R. Tolkien"
+    },
+    {
+      "id": "road-not-taken",
+      "text": "Two roads diverged in a wood, and I — I took the one less traveled by, and that has made all the difference.",
+      "author": "Robert Frost"
+    },
+    {
+      "id": "miles-to-go",
+      "text": "The woods are lovely, dark and deep, but I have promises to keep, and miles to go before I sleep.",
+      "author": "Robert Frost"
+    },
+    {
+      "id": "way-out",
+      "text": "The best way out is always through.",
+      "author": "Robert Frost"
+    },
+    {
+      "id": "freedom-bold",
+      "text": "Freedom lies in being bold.",
+      "author": "Robert Frost"
+    },
+    {
+      "id": "nothing-gold",
+      "text": "Nothing gold can stay.",
+      "author": "Robert Frost"
+    },
+    {
+      "id": "do-what-you-can",
+      "text": "Do what you can, with what you have, where you are.",
+      "author": "Theodore Roosevelt"
+    },
+    {
+      "id": "believe-halfway",
+      "text": "Believe you can and you’re halfway there.",
+      "author": "Theodore Roosevelt"
+    },
+    {
+      "id": "hard-to-fail",
+      "text": "It is hard to fail, but it is worse never to have tried to succeed.",
+      "author": "Theodore Roosevelt"
+    },
+    {
+      "id": "man-in-arena",
+      "text": "The credit belongs to the man who is actually in the arena, whose face is marred by dust and sweat and blood.",
+      "author": "Theodore Roosevelt"
+    },
+    {
+      "id": "eyes-on-stars",
+      "text": "Keep your eyes on the stars, and your feet on the ground.",
+      "author": "Theodore Roosevelt"
+    },
+    {
+      "id": "dare-mighty",
+      "text": "Far better is it to dare mighty things, to win glorious triumphs, even though checkered by failure, than to rank with those poor spirits who neither enjoy nor suffer much, because they live in the gray twilight that knows neither victory nor defeat.",
+      "author": "Theodore Roosevelt"
+    },
+    {
+      "id": "think-you-can",
+      "text": "Whether you think you can, or you think you can’t — you’re right.",
+      "author": "Henry Ford"
+    },
+    {
+      "id": "working-together",
+      "text": "Coming together is a beginning; keeping together is progress; working together is success.",
+      "author": "Henry Ford"
+    },
+    {
+      "id": "against-the-wind",
+      "text": "When everything seems to be going against you, remember that the airplane takes off against the wind, not with it.",
+      "author": "Henry Ford"
+    },
+    {
+      "id": "begin-again",
+      "text": "Failure is simply the opportunity to begin again, this time more intelligently.",
+      "author": "Henry Ford"
+    },
+    {
+      "id": "small-jobs",
+      "text": "Nothing is particularly hard if you divide it into small jobs.",
+      "author": "Henry Ford"
+    },
+    {
+      "id": "fall-seven",
+      "text": "Fall seven times, stand up eight.",
+      "author": "Japanese proverb"
+    },
+    {
+      "id": "plant-a-tree",
+      "text": "The best time to plant a tree was twenty years ago. The second-best time is now.",
+      "author": "Chinese proverb"
+    },
+    {
+      "id": "no-hurry-river",
+      "text": "Rivers know this: there is no hurry. We shall get there some day.",
+      "author": "A. A. Milne"
+    },
+    {
+      "id": "braver-than",
+      "text": "You are braver than you believe, stronger than you seem, and smarter than you think.",
+      "author": "A. A. Milne"
+    },
+    {
+      "id": "little-consideration",
+      "text": "A little consideration, a little thought for others, makes all the difference.",
+      "author": "A. A. Milne"
+    },
+    {
+      "id": "today-you-are",
+      "text": "Today you are You, that is truer than true. There is no one alive who is Youer than You.",
+      "author": "Dr. Seuss"
+    },
+    {
+      "id": "steer-yourself",
+      "text": "You have brains in your head. You have feet in your shoes. You can steer yourself any direction you choose.",
+      "author": "Dr. Seuss"
+    },
+    {
+      "id": "a-persons-a-person",
+      "text": "A person’s a person, no matter how small.",
+      "author": "Dr. Seuss"
+    },
+    {
+      "id": "unless-someone",
+      "text": "Unless someone like you cares a whole awful lot, nothing is going to get better. It’s not.",
+      "author": "Dr. Seuss"
+    },
+    {
+      "id": "thinks-you-can",
+      "text": "Think left and think right and think low and think high. Oh, the thinks you can think up if only you try.",
+      "author": "Dr. Seuss"
+    },
+    {
+      "id": "done-better-perfect",
+      "text": "Done is better than perfect.",
+      "author": "Sheryl Sandberg"
+    },
+    {
+      "id": "kind-of-difference",
+      "text": "What you do makes a difference, and you have to decide what kind of difference you want to make.",
+      "author": "Jane Goodall"
+    },
+    {
+      "id": "what-you-become",
+      "text": "What you get by achieving your goals is not as important as what you become by achieving your goals.",
+      "author": "Zig Ziglar"
+    },
+    {
+      "id": "attitude-altitude",
+      "text": "Your attitude, not your aptitude, will determine your altitude.",
+      "author": "Zig Ziglar"
+    },
+    {
+      "id": "start-to-be-great",
+      "text": "You don’t have to be great to start, but you have to start to be great.",
+      "author": "Zig Ziglar"
+    },
+    {
+      "id": "all-our-dreams",
+      "text": "All our dreams can come true, if we have the courage to pursue them.",
+      "author": "Walt Disney"
+    },
+    {
+      "id": "quit-talking",
+      "text": "The way to get started is to quit talking and begin doing.",
+      "author": "Walt Disney"
+    },
+    {
+      "id": "keep-moving-forward",
+      "text": "Keep moving forward.",
+      "author": "Walt Disney"
+    },
+    {
+      "id": "do-or-do-not",
+      "text": "Do, or do not. There is no try.",
+      "author": "Yoda (George Lucas)"
+    },
+    {
+      "id": "if-this-isnt-nice",
+      "text": "I urge you to please notice when you are happy, and exclaim or murmur or think at some point, “If this isn’t nice, I don’t know what is.”",
+      "author": "Kurt Vonnegut"
+    },
+    {
+      "id": "careful-pretend",
+      "text": "We are what we pretend to be, so we must be careful about what we pretend to be.",
+      "author": "Kurt Vonnegut"
+    },
+    {
+      "id": "first-rate-version",
+      "text": "Always be a first-rate version of yourself, instead of a second-rate version of somebody else.",
+      "author": "Judy Garland"
+    },
+    {
+      "id": "never-too-late",
+      "text": "It is never too late to be what you might have been.",
+      "author": "George Eliot"
+    },
+    {
+      "id": "our-deeds",
+      "text": "Our deeds determine us, as much as we determine our deeds.",
+      "author": "George Eliot"
+    },
+    {
+      "id": "less-difficult",
+      "text": "What do we live for, if it is not to make life less difficult for each other?",
+      "author": "George Eliot"
+    },
+    {
+      "id": "stop-playing",
+      "text": "We don’t stop playing because we grow old; we grow old because we stop playing.",
+      "author": "George Bernard Shaw"
+    },
+    {
+      "id": "creating-yourself",
+      "text": "Life isn’t about finding yourself. Life is about creating yourself.",
+      "author": "George Bernard Shaw"
+    },
+    {
+      "id": "why-not",
+      "text": "You see things; and you say “Why?” But I dream things that never were; and I say “Why not?”",
+      "author": "George Bernard Shaw"
+    },
+    {
+      "id": "progress-change",
+      "text": "Progress is impossible without change, and those who cannot change their minds cannot change anything.",
+      "author": "George Bernard Shaw"
+    },
+    {
+      "id": "not-afraid-storms",
+      "text": "I am not afraid of storms, for I am learning how to sail my ship.",
+      "author": "Louisa May Alcott"
+    },
+    {
+      "id": "far-away-sunshine",
+      "text": "Far away there in the sunshine are my highest aspirations. I may not reach them, but I can look up and see their beauty, believe in them, and try to follow where they lead.",
+      "author": "Louisa May Alcott"
+    },
+    {
+      "id": "worth-of-time",
+      "text": "Have regular hours for work and play; make each day both useful and pleasant, and prove that you understand the worth of time by employing it well.",
+      "author": "Louisa May Alcott"
+    },
+    {
+      "id": "hope-feathers",
+      "text": "Hope is the thing with feathers that perches in the soul, and sings the tune without the words, and never stops at all.",
+      "author": "Emily Dickinson"
+    },
+    {
+      "id": "dwell-possibility",
+      "text": "I dwell in possibility.",
+      "author": "Emily Dickinson"
+    },
+    {
+      "id": "above-your-nerve",
+      "text": "If your Nerve, deny you — go above your Nerve.",
+      "author": "Emily Dickinson"
+    },
+    {
+      "id": "to-live-is-startling",
+      "text": "To live is so startling it leaves little time for anything else.",
+      "author": "Emily Dickinson"
+    },
+    {
+      "id": "resist-much",
+      "text": "Resist much, obey little.",
+      "author": "Walt Whitman"
+    },
+    {
+      "id": "i-am-good-fortune",
+      "text": "Henceforth I ask not good-fortune, I myself am good-fortune.",
+      "author": "Walt Whitman"
+    },
+    {
+      "id": "the-wound",
+      "text": "The wound is the place where the Light enters you.",
+      "author": "Rumi"
+    },
+    {
+      "id": "silently-drawn",
+      "text": "Let yourself be silently drawn by the strange pull of what you really love. It will not lead you astray.",
+      "author": "Rumi"
+    },
+    {
+      "id": "changing-myself",
+      "text": "Yesterday I was clever, so I wanted to change the world. Today I am wise, so I am changing myself.",
+      "author": "Rumi"
+    },
+    {
+      "id": "raise-your-words",
+      "text": "Raise your words, not your voice. It is rain that grows flowers, not thunder.",
+      "author": "Rumi"
+    },
+    {
+      "id": "what-you-seek",
+      "text": "What you seek is seeking you.",
+      "author": "Rumi"
+    },
+    {
+      "id": "beauty-of-what",
+      "text": "Let the beauty of what you love be what you do.",
+      "author": "Rumi"
+    },
+    {
+      "id": "cave-you-fear",
+      "text": "The cave you fear to enter holds the treasure you seek.",
+      "author": "Joseph Campbell"
+    },
+    {
+      "id": "follow-your-bliss",
+      "text": "Follow your bliss and the universe will open doors where there were only walls.",
+      "author": "Joseph Campbell"
+    },
+    {
+      "id": "let-go-planned",
+      "text": "We must be willing to let go of the life we planned so as to have the life that is waiting for us.",
+      "author": "Joseph Campbell"
+    },
+    {
+      "id": "nobody-need-wait",
+      "text": "How wonderful it is that nobody need wait a single moment before starting to improve the world.",
+      "author": "Anne Frank"
+    },
+    {
+      "id": "beauty-still-left",
+      "text": "Think of all the beauty still left around you and be happy.",
+      "author": "Anne Frank"
+    },
+    {
+      "id": "whoever-is-happy",
+      "text": "Whoever is happy will make others happy too.",
+      "author": "Anne Frank"
+    },
+    {
+      "id": "good-at-heart",
+      "text": "In spite of everything, I still believe that people are really good at heart.",
+      "author": "Anne Frank"
+    },
+    {
+      "id": "hold-fast-dreams",
+      "text": "Hold fast to dreams, for if dreams die, life is a broken-winged bird that cannot fly.",
+      "author": "Langston Hughes"
+    },
+    {
+      "id": "still-climbin",
+      "text": "Life for me ain’t been no crystal stair.",
+      "author": "Langston Hughes"
+    },
+    {
+      "id": "success-obstacles",
+      "text": "I have learned that success is to be measured not so much by the position that one has reached in life as by the obstacles which he has overcome while trying to succeed.",
+      "author": "Booker T. Washington"
+    },
+    {
+      "id": "worth-having",
+      "text": "Nothing ever comes to one, that is worth having, except as a result of hard work.",
+      "author": "Booker T. Washington"
+    },
+    {
+      "id": "no-struggle",
+      "text": "If there is no struggle, there is no progress.",
+      "author": "Frederick Douglass"
+    },
+    {
+      "id": "build-children",
+      "text": "It is easier to build strong children than to repair broken men.",
+      "author": "Frederick Douglass"
+    },
+    {
+      "id": "give-light",
+      "text": "Give light, and the darkness will disappear of itself.",
+      "author": "Desiderius Erasmus"
+    },
+    {
+      "id": "prevention",
+      "text": "Prevention is better than cure.",
+      "author": "Desiderius Erasmus"
+    },
+    {
+      "id": "invincible-summer",
+      "text": "In the midst of winter, I found there was, within me, an invincible summer.",
+      "author": "Albert Camus"
+    },
+    {
+      "id": "new-horizons",
+      "text": "You cannot swim for new horizons until you have courage to lose sight of the shore.",
+      "author": "William Faulkner"
+    },
+    {
+      "id": "goal-without-plan",
+      "text": "A goal without a plan is just a wish.",
+      "author": "Antoine de Saint-Exupéry"
+    },
+    {
+      "id": "desert-well",
+      "text": "What makes the desert beautiful is that somewhere it hides a well.",
+      "author": "Antoine de Saint-Exupéry"
+    },
+    {
+      "id": "see-with-heart",
+      "text": "It is only with the heart that one can see rightly; what is essential is invisible to the eye.",
+      "author": "Antoine de Saint-Exupéry"
+    },
+    {
+      "id": "responsible-forever",
+      "text": "You become responsible, forever, for what you have tamed.",
+      "author": "Antoine de Saint-Exupéry"
+    },
+    {
+      "id": "nothing-happens-dream",
+      "text": "Nothing happens unless first a dream.",
+      "author": "Carl Sandburg"
+    },
+    {
+      "id": "time-is-the-coin",
+      "text": "Time is the coin of your life. It is the only coin you have, and only you can determine how it will be spent.",
+      "author": "Carl Sandburg"
+    },
+    {
+      "id": "feet-stand-firm",
+      "text": "Be sure you put your feet in the right place, then stand firm.",
+      "author": "Abraham Lincoln"
+    },
+    {
+      "id": "future-one-day",
+      "text": "The best thing about the future is that it comes one day at a time.",
+      "author": "Abraham Lincoln"
+    },
+    {
+      "id": "happy-as-they",
+      "text": "Most folks are as happy as they make up their minds to be.",
+      "author": "Abraham Lincoln"
+    },
+    {
+      "id": "very-best-i-can",
+      "text": "I do the very best I know how — the very best I can; and I mean to keep doing so until the end.",
+      "author": "Abraham Lincoln"
+    },
+    {
+      "id": "resolution-to-succeed",
+      "text": "Always bear in mind that your own resolution to succeed is more important than any other one thing.",
+      "author": "Abraham Lincoln"
+    },
+    {
+      "id": "spread-love",
+      "text": "Spread love everywhere you go. Let no one ever come to you without leaving happier.",
+      "author": "Mother Teresa"
+    },
+    {
+      "id": "only-today",
+      "text": "Yesterday is gone. Tomorrow has not yet come. We have only today. Let us begin.",
+      "author": "Mother Teresa"
+    },
+    {
+      "id": "lombardi-price",
+      "text": "The price of success is hard work, dedication to the job at hand, and the determination that whether we win or lose, we have applied the best of ourselves to the task at hand.",
+      "author": "Vince Lombardi"
+    },
+    {
+      "id": "butterfly-changes",
+      "text": "We delight in the beauty of the butterfly, but rarely admit the changes it has gone through to achieve that beauty.",
+      "author": "Maya Angelou"
+    }
+  ]
+}
