@@ -251,7 +251,12 @@
   margin: .85rem 0 0;
 }
 .aal-q__meta { margin: 0 0 .25rem; font-size: .8rem; color: var(--muted); }
-.aal-q__body { margin: 0 0 .4rem; font-size: 1.02rem; }
+.aal-q__body {
+  margin: 0 0 .4rem;
+  font-size: 1.02rem;
+  color: var(--navy-deep);
+  font-weight: 600;
+}
 .aal-tools { display: flex; flex-wrap: wrap; gap: .4rem .7rem; align-items: center; margin: 0 0 .55rem; }
 .aal-report, .aal-vote { display: inline; margin: 0; }
 .aal-report button, .aal-vote button, .aal-toggle {
@@ -283,7 +288,7 @@
   color: var(--gold-text);
 }
 .aal-a__meta { margin: 0 0 .2rem; font-size: .78rem; color: var(--muted); }
-.aal-a__body { margin: 0 0 .3rem; }
+.aal-a__body { margin: 0 0 .3rem; color: var(--ink); font-weight: 400; }
 .aal-ans { margin: .45rem 0 0; padding: .55rem .65rem; background: var(--paper); border-radius: var(--radius-sm); border: 1px solid var(--light-line); }
 .visit-count { margin: 0 0 .2rem; font-size: .9rem; color: var(--muted); }
 
