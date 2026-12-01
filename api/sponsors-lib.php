@@ -56,6 +56,7 @@ const SPONSOR_PLACEMENTS = [
     'sidebar-tall' => 'Sidebar Ad (Tall)',
     'visit' => 'Visitors Page',
     'home-bottom' => 'Homepage Bottom Banner',
+    'connect' => 'Let’s Connect Page Banner',
 ];
 
 const SPONSOR_SECTIONS = [

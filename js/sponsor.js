@@ -33,6 +33,35 @@
     for (var s = 0; s < sectionBoxes.length; s++) sectionBoxes[s].addEventListener("change", syncSections);
     syncSections();
 
+    /* Pre-check placement boxes from ?placement=connect or ?placement=event,connect */
+    (function preselectPlacements() {
+      var params = new URLSearchParams(window.location.search);
+      var values = [];
+      params.getAll("placement").forEach(function (raw) {
+        String(raw).split(",").forEach(function (v) {
+          v = (v || "").trim();
+          if (v) values.push(v);
+        });
+      });
+      if (!values.length) return;
+      var boxes = form.querySelectorAll("[name='placements[]']");
+      var any = false;
+      values.forEach(function (v) {
+        for (var i = 0; i < boxes.length; i++) {
+          if (boxes[i].value === v) {
+            boxes[i].checked = true;
+            any = true;
+          }
+        }
+      });
+      if (!any) return;
+      syncSections();
+      var field = boxes[0] && boxes[0].closest("fieldset");
+      if (field && field.scrollIntoView) {
+        field.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    })();
+
     if (msg && count) {
       var upd = function () { count.textContent = String((msg.value || "").length); };
       msg.addEventListener("input", upd);

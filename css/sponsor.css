@@ -168,55 +168,67 @@
    header Presented By strip stays 4rem / 4.9rem. Extra height goes into a
    larger fox mark, a display headline, the full message (including tablets
    and phones), and a more present CTA — not into empty padding. */
-.fv-sponsor-wrap--home-bottom .fv-sponsor__link {
+.fv-sponsor-wrap--home-bottom .fv-sponsor__link,
+.fv-sponsor-wrap--tall .fv-sponsor__link {
   height: 8rem;
   column-gap: 1.05rem;
   padding: 0.85rem 1.15rem 0.85rem 1.3rem;
 }
-.fv-sponsor-wrap--home-bottom .fv-sponsor__tag {
+.fv-sponsor-wrap--home-bottom .fv-sponsor__tag,
+.fv-sponsor-wrap--tall .fv-sponsor__tag {
   padding: 0.28rem 0.7rem;
   font-size: 0.72rem;
 }
-.fv-sponsor-wrap--home-bottom .fv-sponsor__by {
+.fv-sponsor-wrap--home-bottom .fv-sponsor__by,
+.fv-sponsor-wrap--tall .fv-sponsor__by {
   font-size: 1rem;
 }
-.fv-sponsor-wrap--home-bottom .fv-sponsor__logo {
+.fv-sponsor-wrap--home-bottom .fv-sponsor__logo,
+.fv-sponsor-wrap--tall .fv-sponsor__logo {
   height: 3.75rem;
   max-width: 13rem;
 }
-.fv-sponsor-wrap--home-bottom .fv-sponsor__logo img {
+.fv-sponsor-wrap--home-bottom .fv-sponsor__logo img,
+.fv-sponsor-wrap--tall .fv-sponsor__logo img {
   height: 3.75rem;
   max-width: 13rem;
 }
-.fv-sponsor-wrap--home-bottom .fv-sponsor__logo--house img {
+.fv-sponsor-wrap--home-bottom .fv-sponsor__logo--house img,
+.fv-sponsor-wrap--tall .fv-sponsor__logo--house img {
   width: 3.75rem;
   height: 3.75rem;
   box-shadow: 0 0 0 3px var(--gold, #C9A227);
 }
-.fv-sponsor-wrap--home-bottom .fv-sponsor__logo--text {
+.fv-sponsor-wrap--home-bottom .fv-sponsor__logo--text,
+.fv-sponsor-wrap--tall .fv-sponsor__logo--text {
   font-size: 1.35rem;
 }
-.fv-sponsor-wrap--home-bottom .fv-sponsor__msg {
+.fv-sponsor-wrap--home-bottom .fv-sponsor__msg,
+.fv-sponsor-wrap--tall .fv-sponsor__msg {
   white-space: normal;
   overflow: hidden;
   text-align: left;
   font-size: 1.05rem;
   line-height: 1.35;
 }
-.fv-sponsor-wrap--home-bottom .fv-sponsor__msg strong {
+.fv-sponsor-wrap--home-bottom .fv-sponsor__msg strong,
+.fv-sponsor-wrap--tall .fv-sponsor__msg strong {
   display: block;
   margin: 0 0 0.2rem;
   font: 700 1.35rem/1.15 var(--font-display, Georgia, serif);
   letter-spacing: -0.02em;
   color: var(--navy, #0B3D5C);
 }
-.fv-sponsor-wrap--home-bottom .fv-sponsor__long {
+.fv-sponsor-wrap--home-bottom .fv-sponsor__long,
+.fv-sponsor-wrap--tall .fv-sponsor__long {
   display: block;
 }
-.fv-sponsor-wrap--home-bottom .fv-sponsor__short {
+.fv-sponsor-wrap--home-bottom .fv-sponsor__short,
+.fv-sponsor-wrap--tall .fv-sponsor__short {
   display: none;
 }
-.fv-sponsor-wrap--home-bottom .fv-sponsor__cta {
+.fv-sponsor-wrap--home-bottom .fv-sponsor__cta,
+.fv-sponsor-wrap--tall .fv-sponsor__cta {
   height: 3.15rem;
   padding: 0 1.4rem;
   font-size: 0.98rem;
@@ -224,7 +236,8 @@
 }
 
 @media (max-width: 720px) {
-  .fv-sponsor-wrap--home-bottom .fv-sponsor__link {
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__link,
+.fv-sponsor-wrap--tall .fv-sponsor__link {
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-rows: auto auto;
     grid-template-areas: "tag logo cta" "msg msg msg";
@@ -233,35 +246,85 @@
     height: 9.25rem;
     padding: 0.7rem 0.75rem 0.75rem 0.85rem;
   }
-  .fv-sponsor-wrap--home-bottom .fv-sponsor__by { display: none; }
-  .fv-sponsor-wrap--home-bottom .fv-sponsor__logo {
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__by,
+.fv-sponsor-wrap--tall .fv-sponsor__by { display: none; }
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__logo,
+.fv-sponsor-wrap--tall .fv-sponsor__logo {
     justify-self: center;
     height: 3.15rem;
     max-width: 100%;
   }
-  .fv-sponsor-wrap--home-bottom .fv-sponsor__logo img {
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__logo img,
+.fv-sponsor-wrap--tall .fv-sponsor__logo img {
     height: 3.15rem;
     width: auto;
     max-width: 9rem;
   }
-  .fv-sponsor-wrap--home-bottom .fv-sponsor__logo--house img {
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__logo--house img,
+.fv-sponsor-wrap--tall .fv-sponsor__logo--house img {
     width: 3.15rem;
     height: 3.15rem;
   }
-  .fv-sponsor-wrap--home-bottom .fv-sponsor__cta {
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__cta,
+.fv-sponsor-wrap--tall .fv-sponsor__cta {
     height: 2.85rem;
     padding: 0 1.1rem;
     font-size: 0.9rem;
   }
-  .fv-sponsor-wrap--home-bottom .fv-sponsor__msg {
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__msg,
+.fv-sponsor-wrap--tall .fv-sponsor__msg {
     font-size: 0.95rem;
     line-height: 1.35;
     text-align: left;
   }
-  .fv-sponsor-wrap--home-bottom .fv-sponsor__msg strong {
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__msg strong,
+.fv-sponsor-wrap--tall .fv-sponsor__msg strong {
     font-size: 1.18rem;
     margin-bottom: 0.12rem;
   }
-  .fv-sponsor-wrap--home-bottom .fv-sponsor__long { display: block; }
-  .fv-sponsor-wrap--home-bottom .fv-sponsor__short { display: none; }
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__long,
+.fv-sponsor-wrap--tall .fv-sponsor__long { display: block; }
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__short,
+.fv-sponsor-wrap--tall .fv-sponsor__short { display: none; }
+}
+
+
+/* Let's Connect: slim strip under the intro, tall banner under the board.
+   Same width as the page intro and form (.submit-wrap, 46rem). The column
+   is already as narrow as a mid-size tablet, so hide Presented By at every
+   viewport (same 4-column strip used at 960px on the homepage) and always
+   use the short line on the top strip so the message does not ellipsize. */
+.connect-page .fv-sponsor-wrap--connect-top {
+  margin: 1.1rem 0 1.25rem;
+}
+.connect-page .fv-sponsor-wrap--connect-bottom {
+  margin: 1.6rem 0 0;
+}
+.connect-page .fv-sponsor-wrap--connect-top .fv-sponsor__by,
+.connect-page .fv-sponsor-wrap--connect-bottom .fv-sponsor__by {
+  display: none;
+}
+.connect-page .fv-sponsor-wrap--connect-top .fv-sponsor__long { display: none; }
+.connect-page .fv-sponsor-wrap--connect-top .fv-sponsor__short { display: inline; }
+.connect-page .fv-sponsor-wrap--connect-top .fv-sponsor__msg {
+  white-space: normal;
+  text-align: left;
+  line-height: 1.3;
+}
+@media (min-width: 721px) {
+  .connect-page .fv-sponsor-wrap--connect-top .fv-sponsor__link,
+  .connect-page .fv-sponsor-wrap--connect-bottom .fv-sponsor__link {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: "tag logo msg cta";
+  }
+  .connect-page .fv-sponsor-wrap--connect-top .fv-sponsor__link {
+    height: auto;
+    min-height: 4rem;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+}
+@media (max-width: 720px) {
+  .connect-page .fv-sponsor-wrap--connect-top { margin: 0.9rem 0 1.1rem; }
+  .connect-page .fv-sponsor-wrap--connect-bottom { margin: 1.25rem 0 0; }
 }
