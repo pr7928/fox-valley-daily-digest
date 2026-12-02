@@ -1,18 +1,22 @@
 /* Shared header nav (site_nav.py, Paul Dec. 1, 2026). Same header on every page;
    subpages add Home first. Fold widths measured in Chromium, Firefox and WebKit
    with a 20px allowance for a classic scrollbar:
-     Priority top links (Events Map, Let's Connect, Games, Photo Gallery) stay
-     visible at 1024px and up. Weekly Poll, Ask Question and Community fold into
-     More first as the window narrows. Hamburger (flat list) <= 669px.
+     Priority top links (Events Map, Let's Connect, Local Deals, Games, Photo
+     Gallery) stay visible at 1024px and up. Weekly Poll, Ask Question and
+     Community fold into More first as the window narrows. Hamburger (flat list)
+     <= 669px.
    Widths include the header Alerts control and the homepage header search
    field (inline >= 1024px). Gap/font are slightly tighter so the longer row
    stays even and on one line. */
 
 /* ---- Desktop / tablet row ---- */
 @media (min-width: 670px) {
-  .nav__links { --nav-gap: 0.9rem; gap: var(--nav-gap); }
+  .nav__links.nav__links--home,
+  .nav__links.nav__links--sub { --nav-gap: 0.75rem; gap: var(--nav-gap); }
   .nav__links > li { position: relative; }
-  .nav__links > li > a, .nav__more-btn { font-size: 0.82rem; }
+  .nav__links.nav__links--home > li > a,
+  .nav__links.nav__links--sub > li > a,
+  .nav__more-btn { font-size: 0.8rem; }
   /* Subtle dot between links (not text in the link, so it is never read or copied). */
   .nav__links > li + li > a::before,
   .nav__links > li + li > .nav__more-btn::before {
@@ -35,11 +39,14 @@
   .nav__links > li.nav__top, .nav__links > li.nav__home, .nav__links > li.nav__more { display: list-item; }
   .nav__links > li.nav__top, .nav__links > li.nav__home, .nav__links > li.nav__more { list-style: none; }
   .nav__links > li.nav__top.nav__connect,
+  .nav__links > li.nav__top.nav__deals,
   .nav__links > li.nav__top.nav__games,
   .nav__links > li.nav__top.nav__photos,
   .nav__links > li.nav__top.nav__events,
   .nav__links > li.nav__top:has(> a[href$="connect/"]),
   .nav__links > li.nav__top:has(> a[href*="/connect/"]),
+  .nav__links > li.nav__top:has(> a[href$="deals/"]),
+  .nav__links > li.nav__top:has(> a[href*="/deals/"]),
   .nav__links > li.nav__top:has(> a[href$="games/"]),
   .nav__links > li.nav__top:has(> a[href*="/games/"]),
   .nav__links > li.nav__top:has(> a[href$="photos/"]),
@@ -137,30 +144,30 @@ html:not(.fv-nav-js) .nav__more:focus-within > .nav__menu { display: block; }
 
 /* ---- Folds: lower-priority links move into More as the window narrows.
    Measured in Chromium, Firefox and WebKit with a 20px classic-scrollbar allowance.
-   Events Map, Let's Connect, Games and Photo Gallery stay in the top row at 1024px+.
-   Homepage (inline search >= 1024px):
-     all links >= 1246px; Weekly Poll <= 1245px; Ask <= 1162px; Community <= 1067px;
-     Photo Gallery <= 789px; Games <= 779px.
+   Events Map, Let's Connect, Local Deals, Games and Photo Gallery stay in the top row at 1024px+.
+   Homepage (inline search 14rem at 1024–1279px, 16.5rem at 1280px+):
+     all links >= 1321px; Weekly Poll <= 1320px; Ask <= 1200px; Community <= 1120px;
+     Photo Gallery <= 849px; Games <= 779px; Local Deals <= 689px.
    Subpages (Home, no Alerts pill):
-     all links >= 1041px; Weekly Poll <= 1040px; Ask <= 960px; Community <= 870px;
-     Photo Gallery <= 785px; Games <= 700px.
+     all links >= 1100px; Weekly Poll <= 1099px; Ask <= 1019px; Community <= 919px;
+     Photo Gallery <= 839px; Games <= 749px.
    Hamburger <= 669px. */
-@media (min-width: 670px) and (max-width: 1245px) {
+@media (min-width: 670px) and (max-width: 1320px) {
   .nav__links.nav__links--home > li.nav__top.nav__poll { display: none; }
   .nav__links.nav__links--home .nav__menu > li.nav__dup.nav__poll { display: block; }
   .nav__links.nav__links--home:has(> li.nav__poll a[aria-current="page"]) > .nav__more > .nav__more-btn::after { transform: scaleX(1); }
 }
-@media (min-width: 670px) and (max-width: 1162px) {
+@media (min-width: 670px) and (max-width: 1200px) {
   .nav__links.nav__links--home > li.nav__top.nav__ask { display: none; }
   .nav__links.nav__links--home .nav__menu > li.nav__dup.nav__ask { display: block; }
   .nav__links.nav__links--home:has(> li.nav__ask a[aria-current="page"]) > .nav__more > .nav__more-btn::after { transform: scaleX(1); }
 }
-@media (min-width: 670px) and (max-width: 1067px) {
+@media (min-width: 670px) and (max-width: 1120px) {
   .nav__links.nav__links--home > li.nav__top.nav__community { display: none; }
   .nav__links.nav__links--home .nav__menu > li.nav__dup.nav__community { display: block; }
   .nav__links.nav__links--home:has(> li.nav__community a[aria-current="page"]) > .nav__more > .nav__more-btn::after { transform: scaleX(1); }
 }
-@media (min-width: 670px) and (max-width: 789px) {
+@media (min-width: 670px) and (max-width: 849px) {
   .nav__links.nav__links--home > li.nav__top.nav__photos { display: none; }
   .nav__links.nav__links--home .nav__menu > li.nav__dup.nav__photos { display: block; }
   .nav__links.nav__links--home:has(> li.nav__photos a[aria-current="page"]) > .nav__more > .nav__more-btn::after { transform: scaleX(1); }
@@ -170,27 +177,32 @@ html:not(.fv-nav-js) .nav__more:focus-within > .nav__menu { display: block; }
   .nav__links.nav__links--home .nav__menu > li.nav__dup.nav__games { display: block; }
   .nav__links.nav__links--home:has(> li.nav__games a[aria-current="page"]) > .nav__more > .nav__more-btn::after { transform: scaleX(1); }
 }
-@media (min-width: 670px) and (max-width: 1040px) {
+@media (min-width: 670px) and (max-width: 689px) {
+  .nav__links.nav__links--home > li.nav__top.nav__deals { display: none; }
+  .nav__links.nav__links--home .nav__menu > li.nav__dup.nav__deals { display: block; }
+  .nav__links.nav__links--home:has(> li.nav__deals a[aria-current="page"]) > .nav__more > .nav__more-btn::after { transform: scaleX(1); }
+}
+@media (min-width: 670px) and (max-width: 1099px) {
   .nav__links.nav__links--sub > li.nav__top.nav__poll { display: none; }
   .nav__links.nav__links--sub .nav__menu > li.nav__dup.nav__poll { display: block; }
   .nav__links.nav__links--sub:has(> li.nav__poll a[aria-current="page"]) > .nav__more > .nav__more-btn::after { transform: scaleX(1); }
 }
-@media (min-width: 670px) and (max-width: 960px) {
+@media (min-width: 670px) and (max-width: 1019px) {
   .nav__links.nav__links--sub > li.nav__top.nav__ask { display: none; }
   .nav__links.nav__links--sub .nav__menu > li.nav__dup.nav__ask { display: block; }
   .nav__links.nav__links--sub:has(> li.nav__ask a[aria-current="page"]) > .nav__more > .nav__more-btn::after { transform: scaleX(1); }
 }
-@media (min-width: 670px) and (max-width: 870px) {
+@media (min-width: 670px) and (max-width: 919px) {
   .nav__links.nav__links--sub > li.nav__top.nav__community { display: none; }
   .nav__links.nav__links--sub .nav__menu > li.nav__dup.nav__community { display: block; }
   .nav__links.nav__links--sub:has(> li.nav__community a[aria-current="page"]) > .nav__more > .nav__more-btn::after { transform: scaleX(1); }
 }
-@media (min-width: 670px) and (max-width: 785px) {
+@media (min-width: 670px) and (max-width: 839px) {
   .nav__links.nav__links--sub > li.nav__top.nav__photos { display: none; }
   .nav__links.nav__links--sub .nav__menu > li.nav__dup.nav__photos { display: block; }
   .nav__links.nav__links--sub:has(> li.nav__photos a[aria-current="page"]) > .nav__more > .nav__more-btn::after { transform: scaleX(1); }
 }
-@media (min-width: 670px) and (max-width: 700px) {
+@media (min-width: 670px) and (max-width: 749px) {
   .nav__links.nav__links--sub > li.nav__top.nav__games { display: none; }
   .nav__links.nav__links--sub .nav__menu > li.nav__dup.nav__games { display: block; }
   .nav__links.nav__links--sub:has(> li.nav__games a[aria-current="page"]) > .nav__more > .nav__more-btn::after { transform: scaleX(1); }
@@ -395,8 +407,8 @@ html:not(.fv-nav-js) .nav__more:focus-within > .nav__menu { display: block; }
     align-items: center;
     gap: 0.3rem;
     box-sizing: border-box;
-    width: 16.5rem;
-    max-width: 16.5rem;
+    width: 14rem;
+    max-width: 14rem;
     height: 44px;
     padding: 0 0.25rem 0 0.85rem;
     border: 1.5px solid var(--gold, #C9A227);
@@ -430,6 +442,11 @@ html:not(.fv-nav-js) .nav__more:focus-within > .nav__menu { display: block; }
     white-space: nowrap;
   }
   .nav-search__submit:hover { background: #0e4d73; }
+}
+
+/* Wide screens can afford the fuller search field. */
+@media (min-width: 1280px) {
+  .nav-search__panel { width: 16.5rem; max-width: 16.5rem; }
 }
 
 /* Phones and tablets: icon that expands to a bar under the fixed header */
