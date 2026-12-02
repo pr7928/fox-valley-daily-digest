@@ -41,11 +41,15 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 /* ---------- GET: quote + posts for a day ---------- */
 if ($method === 'GET') {
+    $today = mot_today();
     $day = mot_day_string((string)($_GET['day'] ?? ''));
+    if ($day > $today) {
+        $day = $today;
+    }
     try {
         $pdo = poll_db();
         mot_init_schema($pdo);
-        $assign = ($day === mot_today());
+        $assign = ($day === $today);
         $quote = mot_quote_for($pdo, $day, $assign);
         $posts = mot_live_posts($pdo, $day);
         $out = ['ok' => true, 'day' => $day, 'today' => mot_today(), 'quote' => $quote, 'posts' => $posts];
@@ -123,13 +127,14 @@ if (!legal_consent_accepted()) {
 }
 
 $day = mot_day_string((string)($_POST['day'] ?? ''));
-// Readers can comment on today or a past/future day that's on the page, but
-// we cap the window to a year either way so the form can't be used as a dump.
+// Readers can comment on today or a past day that's on the page, but
+// we cap the window to about a year back so the form can't be used as a dump.
+// Future days are never accepted — tomorrow's message stays unpublished.
 $today = mot_today();
 $todayDt = new DateTimeImmutable($today, new DateTimeZone(MOT_TZ));
 $dayDt = new DateTimeImmutable($day, new DateTimeZone(MOT_TZ));
 $diff = (int)$todayDt->diff($dayDt)->format('%r%a');
-if ($diff < -400 || $diff > 7) {
+if ($diff < -400 || $diff > 0) {
     mot_done(false, 'error', 'Please choose a day that is on the Message of the Day page.', 400);
 }
 

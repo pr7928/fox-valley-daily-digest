@@ -379,7 +379,11 @@ function mot_archive(PDO $pdo, string $end, int $days = 30): array {
         }
     }
     $out = [];
+    $today = mot_today();
     foreach (array_keys($seen) as $d) {
+        if ($d >= $end || $d > $today) {
+            continue;
+        }
         $q = mot_quote_for($pdo, $d, false);
         $out[] = [
             'day' => $d,

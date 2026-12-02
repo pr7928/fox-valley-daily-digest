@@ -13,6 +13,11 @@
     var d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + delta));
     return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
   }
+  function clampDay(day) {
+    var today = todayISO();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day || "")) return today;
+    return day > today ? today : day;
+  }
   function pretty(iso) {
     var p = iso.split("-").map(Number);
     var d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
@@ -96,7 +101,8 @@
     var ol = document.querySelector(".mot-arch__list");
     var empty = document.querySelector(".mot-arch__empty");
     if (!ol) return;
-    rows = rows || [];
+    var today = todayISO();
+    rows = (rows || []).filter(function (r) { return r && r.day && r.day <= today; });
     if (!rows.length) {
       ol.innerHTML = "";
       ol.hidden = true;
@@ -115,13 +121,8 @@
 
   function navFor(day) {
     var prev = $("#mot-prev");
-    var next = $("#mot-next");
     var tod = $("#mot-today");
     if (prev) { prev.href = "?day=" + shiftDay(day, -1); prev.classList.remove("is-off"); }
-    if (next) {
-      next.href = "?day=" + shiftDay(day, 1);
-      // Allow one future week of browsing (matches the form window).
-    }
     if (tod) {
       tod.href = "./";
       if (day === todayISO()) tod.setAttribute("aria-current", "date");
@@ -137,13 +138,24 @@
   var currentDay = boot.day || todayISO();
 
   function loadDay(day, push) {
+    var requested = day;
+    day = clampDay(day);
     currentDay = day;
     navFor(day);
     var dayInput = $("#mot-day");
     if (dayInput) dayInput.value = day;
-    if (push && window.history && history.pushState) {
+    if (window.history) {
       var url = day === todayISO() ? "./" : ("?day=" + day);
-      history.pushState({ day: day }, "", url);
+      var qsDay = (function () {
+        var m = /[?&]day=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+        return m ? m[1] : "";
+      })();
+      if (push && history.pushState) {
+        history.pushState({ day: day }, "", url);
+      } else if (history.replaceState && ((requested && requested !== day) || (qsDay && qsDay !== day))) {
+        // A future ?day= (or other URL trick) is rewritten so it cannot linger.
+        history.replaceState({ day: day }, "", url);
+      }
     }
     fetch("/api/motivation.php?day=" + encodeURIComponent(day) + (day === todayISO() ? "&archive=1" : ""), {
       credentials: "same-origin",
@@ -273,28 +285,27 @@
 
   function bindNav() {
     document.addEventListener("click", function (ev) {
-      var a = ev.target.closest("a[data-mot-day], #mot-prev, #mot-next, #mot-today");
+      var a = ev.target.closest("a[data-mot-day], #mot-prev, #mot-today");
       if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
       ev.preventDefault();
       var day = a.getAttribute("data-mot-day");
       if (!day) {
         if (a.id === "mot-today") day = todayISO();
         else if (a.id === "mot-prev") day = shiftDay(currentDay, -1);
-        else if (a.id === "mot-next") day = shiftDay(currentDay, 1);
       }
       if (day) loadDay(day, true);
     });
     window.addEventListener("popstate", function (ev) {
       var day = (ev.state && ev.state.day) || (function () {
         var m = /[?&]day=(\d{4}-\d{2}-\d{2})/.exec(location.search);
-        return m ? m[1] : todayISO();
+        return m ? clampDay(m[1]) : todayISO();
       })();
       loadDay(day, false);
     });
   }
 
   var qs = /[?&]day=(\d{4}-\d{2}-\d{2})/.exec(location.search);
-  if (qs && qs[1] !== currentDay) currentDay = qs[1];
+  if (qs && qs[1] !== currentDay) currentDay = clampDay(qs[1]);
   bindForm();
   bindReports(document);
   bindNav();
