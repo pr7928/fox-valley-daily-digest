@@ -8,6 +8,7 @@
  */
 declare(strict_types=1);
 require_once __DIR__ . '/motivation-lib.php';
+require_once __DIR__ . '/legal-consent.php';
 
 function mot_h(string $s): string {
     return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -117,6 +118,9 @@ $started = (int)($_POST['started'] ?? 0);
 if ($started > 0 && (time() * 1000 - $started) < 3000) {
     mot_done(true, 'held', $heldMsg);
 }
+if (!legal_consent_accepted()) {
+    mot_done(false, 'error', LEGAL_AGREE_ERROR, 400);
+}
 
 $day = mot_day_string((string)($_POST['day'] ?? ''));
 // Readers can comment on today or a past/future day that's on the page, but
@@ -164,6 +168,7 @@ try {
     $st = $pdo->prepare('INSERT INTO motivation_posts (day, display_name, town, body, ip_hash, status, hold_reason) VALUES (?,?,?,?,?,?,?)');
     $st->execute([$day, $name, $town, $body, $ipHash, $status, $reason]);
     $id = (int)$pdo->lastInsertId();
+    legal_consent_record($pdo, 'motivation', (string)$id, $ipHash);
     $row = [
         'id' => $id, 'day' => $day, 'display_name' => $name, 'town' => $town,
         'body' => $body, 'created_at' => poll_now()->format('Y-m-d H:i:s'), 'status' => $status,

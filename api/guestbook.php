@@ -8,6 +8,7 @@
  */
 declare(strict_types=1);
 require_once __DIR__ . '/guestbook-lib.php';
+require_once __DIR__ . '/legal-consent.php';
 
 function gb_h(string $s): string {
     return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -70,6 +71,9 @@ if (trim((string)($_POST['website'] ?? $_POST['_honey'] ?? '')) !== '') {
 $started = (int)($_POST['started'] ?? 0);
 if ($started > 0 && (time() * 1000 - $started) < 3000) {
     gb_done(true, 'received', GB_THANKS);
+}
+if (!legal_consent_accepted()) {
+    gb_done(false, 'error', LEGAL_AGREE_ERROR, 400);
 }
 
 $name = gb_clean((string)($_POST['display_name'] ?? $_POST['name'] ?? ''), GB_NAME_MAX);
@@ -140,6 +144,7 @@ try {
         $isTest,
     ]);
     $id = (int)$pdo->lastInsertId();
+    legal_consent_record($pdo, 'guestbook', (string)$id, $ipHash);
     gb_queue_webhook($pdo, $id);
 } catch (Throwable $e) {
     error_log('guestbook submit failed: ' . $e->getMessage());

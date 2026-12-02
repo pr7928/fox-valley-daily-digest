@@ -15,14 +15,14 @@
   <link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="../css/styles.css?v=89">
+  <link rel="stylesheet" href="../css/styles.css?v=99">
   <link rel="stylesheet" href="../vendor/leaflet/leaflet.css?v=1.9.4">
   <link rel="stylesheet" href="../vendor/leaflet-markercluster/MarkerCluster.css?v=1.5.3">
   <link rel="stylesheet" href="../css/building.css?v=55">
   <script src="../vendor/leaflet/leaflet.js?v=1.9.4" defer></script>
   <script src="../vendor/leaflet-markercluster/leaflet.markercluster.js?v=1.5.3" defer></script>
   <script src="../js/building.js?v=55" defer></script>
-  <script src="../js/main.js?v=57" defer></script>
+  <script src="../js/main.js?v=99" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "What’s Being Built? · Fox Valley Daily Digest", "url": "https://foxvalleydailydigest.com/building/", "description": "Interactive map of 36 construction projects, zoning proposals, and incoming restaurants in Batavia, Geneva, and St. Charles, with sources and reader photos from the field.", "about": [{"@type": "City", "name": "Batavia, Illinois"}, {"@type": "City", "name": "Geneva, Illinois"}, {"@type": "City", "name": "St. Charles, Illinois"}]}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
@@ -31,7 +31,7 @@
     gtag('js', new Date());
     gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
   </script>
-  <link rel="stylesheet" href="../css/nav.css?v=5dcbea2d1e"><link rel="stylesheet" href="../css/push.css?v=98"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=98" defer></script>
+  <link rel="stylesheet" href="../css/nav.css?v=5dcbea2d1e"><link rel="stylesheet" href="../css/push.css?v=99"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=99" defer></script><script src="../js/legal-consent.js?v=99" defer></script>
 </head>
 <body class="bld-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -145,7 +145,14 @@
               <label class="bld-consent"><input type="checkbox" name="consent" value="yes" required> I took this photo or saw this myself, and the Digest may publish it with my name or initials after review.</label>
               <div class="bld-hp" aria-hidden="true"><label for="bld-website">Leave this field blank</label><input id="bld-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
               <input type="hidden" name="started" value="">
-              <button class="btn btn--gold bld-submit" type="submit">Send for Review</button>
+              <div class="legal-agree">
+  <label class="legal-agree__label" for="legal-agree-form-1">
+    <input class="legal-agree__input" type="checkbox" id="legal-agree-form-1" name="legal_agree" value="1" required aria-describedby="legal-agree-form-1-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
+  </label>
+  <p class="legal-agree__error" id="legal-agree-form-1-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
+<button class="btn btn--gold bld-submit" type="submit">Send for Review</button>
               <p class="bld-fine">Nothing posts automatically. We review every submission, usually within a day, and may crop a photo to protect privacy. We never sell, rent, or share your information.</p>
             </form>
             <div class="bld-done" role="status" hidden>
@@ -184,7 +191,7 @@
         · <a href="../newsletter.html">Weekend newsletter</a>
       </p>
       <div class="footer__legal">
-        <p>© 2026 Fox Valley Daily Digest · America/Chicago</p>
+        <p>© 2026 Fox Valley Daily Digest · America/Chicago · <a href="../legal/">Legal</a></p>
         <p>Not an official publication of any city government. Project details come from the linked public sources; reader photos are reviewed before they appear.</p>
       </div>
     </div>

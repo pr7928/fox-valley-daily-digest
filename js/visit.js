@@ -90,7 +90,19 @@
     );
   }
 
-  function answerFormHTML(qid) {
+    function legalAgreeBox(id) {
+    return (
+      '<div class="legal-agree">' +
+      '<label class="legal-agree__label" for="legal-agree-' + id + '">' +
+      '<input class="legal-agree__input" type="checkbox" id="legal-agree-' + id + '" name="legal_agree" value="1" required aria-describedby="legal-agree-' + id + '-error">' +
+      '<span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>' +
+      "</label>" +
+      '<p class="legal-agree__error" id="legal-agree-' + id + '-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>' +
+      "</div>"
+    );
+  }
+
+function answerFormHTML(qid) {
     return (
       '<form class="aal-ans" method="post" action="' + API + '" data-question-id="' + esc(qid) + '">' +
       '<input type="hidden" name="action" value="answer">' +
@@ -107,6 +119,7 @@
       '<p class="visit-form__meta"><span data-count>0</span> / 800</p></div>' +
       '<p class="visit-form__error" role="alert" hidden></p>' +
       '<p class="visit-form__ok" role="status" hidden></p>' +
+      legalAgreeBox("aal-ans-" + esc(qid)) +
       '<button class="btn btn--gold" type="submit">Post an Answer</button></form>'
     );
   }

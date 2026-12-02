@@ -6,6 +6,7 @@
  */
 declare(strict_types=1);
 require __DIR__ . '/submit-lib.php';
+require_once __DIR__ . '/legal-consent.php';
 
 function submit_h(string $s): string {
     return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -74,6 +75,7 @@ $contact = submit_clean((string)($_POST['contact_name'] ?? ''), 200);
 $email = trim((string)($_POST['email'] ?? ''));
 
 $err = function (string $m) use ($section): void { submit_done(false, 'error', $m, $section, 400); };
+if (!legal_consent_accepted()) $err(LEGAL_AGREE_ERROR);
 if (!isset(SUBMIT_KINDS[$kind])) $err('Please choose Event, Fundraiser, or News tip.');
 if (!isset(SUBMIT_SECTIONS[$section])) $err('Please choose where this should be posted.');
 if (!isset(SUBMIT_CITIES[$city])) $err('Please choose a city.');
@@ -138,6 +140,7 @@ try {
         $location !== '' ? $location : null, $desc, $link !== '' ? $link : null,
         $org, $contact, $email, $ipHash, $status, $reasons ? mb_substr(implode(', ', $reasons), 0, 250) : null,
     ]);
+    legal_consent_record($pdo, 'submit', (string)$pdo->lastInsertId(), $ipHash);
     if ($status === 'published') {
         try {
             submit_write_json($pdo);

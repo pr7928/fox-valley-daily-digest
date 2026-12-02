@@ -7,6 +7,7 @@
  */
 declare(strict_types=1);
 require __DIR__ . '/neighbors-lib.php';
+require_once __DIR__ . '/legal-consent.php';
 
 function nb_h(string $s): string {
     return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -144,6 +145,9 @@ if ($relayId > 0) {
     if (trim((string)($_POST['website'] ?? '')) !== '') {
         nb_done(true, 'relayed', 'Thanks! Your message was received.');
     }
+    if (!legal_consent_accepted()) {
+        nb_done(false, 'error', LEGAL_AGREE_ERROR, 400);
+    }
     $name = submit_clean((string)($_POST['name'] ?? ''), 80);
     $contact = submit_clean((string)($_POST['contact'] ?? ''), 254);
     $msg = submit_clean((string)($_POST['message'] ?? ''), NB_MSG_MAX);
@@ -166,6 +170,7 @@ if ($relayId > 0) {
         }
         $pdo->prepare('INSERT INTO neighbors_messages (post_id, sender_name, sender_contact, message, ip_hash) VALUES (?,?,?,?,?)')
             ->execute([$relayId, $name, $contact, $msg, $ipHash]);
+        legal_consent_record($pdo, 'neighbors_relay', (string)$pdo->lastInsertId(), $ipHash);
     } catch (Throwable $e) {
         error_log('neighbors relay failed: ' . get_class($e));
         nb_done(false, 'error', 'Your message could not be saved just now. Please try again shortly.', 500);
@@ -177,6 +182,9 @@ if ($relayId > 0) {
 $heldMsg = 'Thanks! We received your post. It needs a quick review before it appears on the Community Board.';
 if (trim((string)($_POST['website'] ?? '')) !== '') {
     nb_done(true, 'held', $heldMsg);
+}
+if (!legal_consent_accepted()) {
+    nb_done(false, 'error', LEGAL_AGREE_ERROR, 400);
 }
 // Too-fast submissions (under 3 seconds after the form loaded) are almost always bots.
 $started = (int)($_POST['started'] ?? 0);
@@ -327,6 +335,7 @@ try {
         $expires->format('Y-m-d H:i:s'),
     ]);
     $id = (int)$pdo->lastInsertId();
+    legal_consent_record($pdo, 'neighbors', (string)$id, $ipHash);
     if ($encoded) {
         try {
             nb_store_private($id, $encoded[0], $encoded[1]);

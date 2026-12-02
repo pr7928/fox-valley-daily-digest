@@ -7,6 +7,7 @@
  */
 declare(strict_types=1);
 require __DIR__ . '/forsale-lib.php';
+require_once __DIR__ . '/legal-consent.php';
 
 function fs_h(string $s): string {
     return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -87,6 +88,9 @@ if ($reportId > 0) {
 
 if (trim((string)($_POST['website'] ?? '')) !== '') {
     fs_done(true, 'held', $heldMsg);
+}
+if (!legal_consent_accepted()) {
+    fs_done(false, 'error', LEGAL_AGREE_ERROR, 400);
 }
 
 $title = submit_clean((string)($_POST['title'] ?? ''), 200);
@@ -289,6 +293,7 @@ try {
         $expires->format('Y-m-d H:i:s'),
     ]);
     $id = (int)$pdo->lastInsertId();
+    legal_consent_record($pdo, 'forsale', (string)$id, $ipHash);
     $photoMeta = [];
     try {
         foreach ($encoded as $i => $enc) {

@@ -6,6 +6,7 @@
  */
 declare(strict_types=1);
 require __DIR__ . '/realestate-lib.php';
+require_once __DIR__ . '/legal-consent.php';
 
 function re_h(string $s): string {
     return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -89,6 +90,9 @@ if ($reportId > 0) {
 // Honeypot: pretend success, store nothing.
 if (trim((string)($_POST['website'] ?? '')) !== '') {
     re_done(true, 'held', $heldMsg);
+}
+if (!legal_consent_accepted()) {
+    re_done(false, 'error', LEGAL_AGREE_ERROR, 400);
 }
 
 $kind = strtolower(trim((string)($_POST['listing_kind'] ?? '')));
@@ -288,6 +292,7 @@ try {
         $expires->format('Y-m-d H:i:s'),
     ]);
     $id = (int)$pdo->lastInsertId();
+    legal_consent_record($pdo, 'realestate', (string)$id, $ipHash);
     $photoMeta = [];
     try {
         foreach ($encoded as $i => $enc) {

@@ -40,11 +40,11 @@
   <link rel="preload" as="image" href="../images/city/stcharles-randall-aerial-1600.webp" imagesrcset="../images/city/stcharles-randall-aerial-1600.webp 1600w, ../images/city/stcharles-randall-aerial-960.webp 960w, ../images/city/stcharles-randall-aerial-480.webp 480w" imagesizes="100vw" fetchpriority="high">
   <link rel="preload" href="../fonts/Fraunces-Display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/SourceSans3-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/styles.css?v=89">
+  <link rel="stylesheet" href="../css/styles.css?v=99">
   <link rel="stylesheet" href="../css/sponsor.css?v=75">
   <script src="../js/section.js?v=75" defer></script>
   <script src="../js/poll.js?v=75" defer></script>
-  <script src="../js/ask.js?v=75" defer></script>
+  <script src="../js/ask.js?v=99" defer></script>
   <script src="../js/community.js?v=75" defer></script>
   <link rel="stylesheet" href="../css/river-trails.css?v=75">
   <script src="../js/river.js?v=75" defer></script>
@@ -62,7 +62,7 @@
     gtag('js', new Date());
     gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
   </script>
-  <link rel="stylesheet" href="../css/nav.css?v=5dcbea2d1e"><link rel="stylesheet" href="../css/push.css?v=98"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=98" defer></script>
+  <link rel="stylesheet" href="../css/nav.css?v=5dcbea2d1e"><link rel="stylesheet" href="../css/push.css?v=99"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=99" defer></script><script src="../js/legal-consent.js?v=99" defer></script>
 </head>
 <body class="section-page" style="--accent:#0B3D5C">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -329,6 +329,13 @@
 <label class="visually-hidden" for="ask-question">Your question</label>
 <div class="ask-row">
 <textarea id="ask-question" name="question" required maxlength="300" rows="2" placeholder="What are they building on Randall?" aria-describedby="ask-more-note"></textarea>
+<div class="legal-agree">
+  <label class="legal-agree__label" for="legal-agree-form-1">
+    <input class="legal-agree__input" type="checkbox" id="legal-agree-form-1" name="legal_agree" value="1" required aria-describedby="legal-agree-form-1-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
+  </label>
+  <p class="legal-agree__error" id="legal-agree-form-1-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
 <button class="btn btn--gold ask-go" type="submit">Ask</button>
 </div>
 <div class="ask-more" id="ask-more">
@@ -410,7 +417,7 @@
         </div>
       </div>
       <div class="footer__legal">
-        <p>© 2026 Fox Valley Daily Digest · America/Chicago</p>
+        <p>© 2026 Fox Valley Daily Digest · America/Chicago · <a href="../legal/">Legal</a></p>
         <p>Not an official publication of any city government. Every story links to its original source.</p>
       </div>
     </div>

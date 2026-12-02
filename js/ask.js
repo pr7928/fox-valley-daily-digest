@@ -89,6 +89,19 @@
     );
   }
 
+
+  function legalAgreeBox(id) {
+    return (
+      '<div class="legal-agree">' +
+      '<label class="legal-agree__label" for="legal-agree-' + id + '">' +
+      '<input class="legal-agree__input" type="checkbox" id="legal-agree-' + id + '" name="legal_agree" value="1" required aria-describedby="legal-agree-' + id + '-error">' +
+      '<span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>' +
+      "</label>" +
+      '<p class="legal-agree__error" id="legal-agree-' + id + '-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>' +
+      "</div>"
+    );
+  }
+
   function answerFormHTML(qid) {
     return (
       '<form class="ask-ans" method="post" action="' + API + '">' +
@@ -105,6 +118,7 @@
       '<option value="geneva">Geneva</option>' +
       '<option value="st-charles">St. Charles</option>' +
       "</select>" +
+      legalAgreeBox("ask-ans-" + esc(qid)) +
       '<button class="btn btn--gold" type="submit">Post tip</button>' +
       '<p class="ask-error" hidden role="alert"></p>' +
       "</form>"

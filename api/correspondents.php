@@ -9,6 +9,7 @@
  */
 declare(strict_types=1);
 require __DIR__ . '/correspondents-lib.php';
+require_once __DIR__ . '/legal-consent.php';
 
 function cr_h(string $s): string {
     return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -55,6 +56,9 @@ if ($action === 'volunteer') {
     $okMsg = 'Thanks for volunteering! The editor reads every sign-up. If you’re a good fit, the editor will reach out with your personal access code for sending dispatches.';
     if (trim((string)($_POST['website'] ?? '')) !== '') {
         cr_done(true, 'held', $okMsg);
+    }
+    if (!legal_consent_accepted()) {
+        cr_done(false, 'error', LEGAL_AGREE_ERROR, 400);
     }
     $byline = submit_clean((string)($_POST['byline'] ?? ''), 80);
     $email = trim((string)($_POST['email'] ?? ''));
@@ -105,6 +109,7 @@ if ($action === 'volunteer') {
         $pdo->prepare('INSERT INTO corr_volunteers (byline, email, town, beat_type, beat_name, bio, why, frequency, adult, consent, ip_hash, status, flags) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)')
             ->execute([$byline, $email, $town, $beatType, $beatName, $bio, $why, $freq, 1, 1, $ipHash, 'pending',
                 $flags ? mb_substr(implode(', ', $flags), 0, 250) : null]);
+        legal_consent_record($pdo, 'correspondent_volunteer', (string)$pdo->lastInsertId(), $ipHash);
     } catch (Throwable $e) {
         error_log('correspondents volunteer failed: ' . get_class($e));
         cr_done(false, 'error', 'Your sign-up could not be saved just now. Please try again shortly.', 500);
@@ -117,6 +122,9 @@ if ($action === 'kid_signup') {
     $okMsg = 'Thank you! The editor reads every Kid Correspondent sign-up. If approved, the access code goes to you, the parent or guardian, so you can review each dispatch before it’s sent.';
     if (trim((string)($_POST['website'] ?? '')) !== '') {
         cr_done(true, 'held', $okMsg);
+    }
+    if (!legal_consent_accepted()) {
+        cr_done(false, 'error', LEGAL_AGREE_ERROR, 400);
     }
     $parent = submit_clean((string)($_POST['parent_name'] ?? ''), 100);
     $email = trim((string)($_POST['email'] ?? ''));
@@ -175,6 +183,7 @@ if ($action === 'kid_signup') {
         $pdo->prepare('INSERT INTO corr_volunteers (byline, email, town, beat_type, beat_name, bio, why, frequency, adult, consent, ip_hash, status, flags, is_kid, grade, parent_name, relationship) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
             ->execute([$kidName, $email, $town, $beatType, $beatName, $bio, '', $freq, 0, 1, $ipHash, 'pending',
                 mb_substr(implode(', ', array_unique($flags)), 0, 250), 1, $grade, $parent, $rel]);
+        legal_consent_record($pdo, 'correspondent_kid', (string)$pdo->lastInsertId(), $ipHash);
     } catch (Throwable $e) {
         error_log('correspondents kid signup failed: ' . get_class($e));
         cr_done(false, 'error', 'Your sign-up could not be saved just now. Please try again shortly.', 500);
@@ -209,6 +218,9 @@ if ($action === 'dispatch') {
     $okMsg = 'Thanks! Your dispatch is in. The editor reviews every dispatch (and photo) before it appears under your byline.';
     if (trim((string)($_POST['website'] ?? '')) !== '') {
         cr_done(true, 'held', $okMsg);
+    }
+    if (!legal_consent_accepted()) {
+        cr_done(false, 'error', LEGAL_AGREE_ERROR, 400);
     }
     $code = (string)($_POST['code'] ?? '');
     $headline = submit_clean((string)($_POST['headline'] ?? ''), 140);
@@ -299,6 +311,7 @@ if ($action === 'dispatch') {
                 $encoded ? json_encode(['w' => $encoded[2], 'h' => $encoded[3]]) : null, $encoded ? 'held' : 'none',
                 $ipHash, 'held', $flags ? mb_substr(implode(', ', $flags), 0, 250) : null]);
         $id = (int)$pdo->lastInsertId();
+        legal_consent_record($pdo, 'correspondent_dispatch', (string)$id, $ipHash);
         if ($encoded) {
             try {
                 cr_store_private($id, $encoded[0], $encoded[1]);

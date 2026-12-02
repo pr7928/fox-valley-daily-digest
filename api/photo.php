@@ -7,6 +7,7 @@
  */
 declare(strict_types=1);
 require __DIR__ . '/photo-lib.php';
+require_once __DIR__ . '/legal-consent.php';
 
 const PHOTO_THANKS = 'Thanks! Your photo usually appears within minutes after a quick check, with full credit to you.';
 
@@ -94,6 +95,9 @@ if ($email === '' || strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE
 if (!$tookIt || !$permission) {
     photo_done(false, 'Please confirm you took the photo and give us permission to feature it.', 400);
 }
+if (!legal_consent_accepted()) {
+    photo_done(false, LEGAL_AGREE_ERROR, 400);
+}
 if ($handle !== '' && preg_match('/[<>"\'\s]/', $handle) && !preg_match('#^https://#i', $handle)) {
     $handle = str_replace([' ', '<', '>', '"', "'"], '', $handle);
 }
@@ -165,7 +169,9 @@ try {
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
     $stmt->execute([$ref, $caption, $city, $spot !== '' ? $spot : null, $credit, $handle !== '' ? $handle : null,
         $email, $ipHash, $sha, $type, $w, $h, 'new', $isTest]);
-    photo_queue_webhook($pdo, (int)$pdo->lastInsertId());
+    $id = (int)$pdo->lastInsertId();
+    legal_consent_record($pdo, 'photo', (string)$id, $ipHash);
+    photo_queue_webhook($pdo, $id);
     photo_done(true, PHOTO_THANKS);
 } catch (Throwable $e) {
     error_log('photo submit failed: ' . get_class($e));

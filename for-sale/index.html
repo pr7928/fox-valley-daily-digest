@@ -15,14 +15,14 @@
   <link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="../css/styles.css?v=89">
+  <link rel="stylesheet" href="../css/styles.css?v=99">
   <link rel="stylesheet" href="../css/forsale.css?v=55">
   <link rel="stylesheet" href="../vendor/leaflet/leaflet.css?v=1.9.4">
   <link rel="stylesheet" href="../vendor/leaflet-markercluster/MarkerCluster.css?v=1.5.3">
   <script src="../vendor/leaflet/leaflet.js?v=1.9.4" defer></script>
   <script src="../vendor/leaflet-markercluster/leaflet.markercluster.js?v=1.5.3" defer></script>
   <script src="../js/forsale.js?v=55" defer></script>
-  <script src="../js/main.js?v=57" defer></script>
+  <script src="../js/main.js?v=99" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -30,7 +30,7 @@
     gtag('js', new Date());
     gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
   </script>
-  <link rel="stylesheet" href="../css/nav.css?v=5dcbea2d1e"><link rel="stylesheet" href="../css/push.css?v=98"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=98" defer></script>
+  <link rel="stylesheet" href="../css/nav.css?v=5dcbea2d1e"><link rel="stylesheet" href="../css/push.css?v=99"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=99" defer></script><script src="../js/legal-consent.js?v=99" defer></script>
 </head>
 <body class="fs-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -225,7 +225,14 @@
           <p class="submit-privacy"><strong>Prohibited Items.</strong> Do not list weapons, alcohol, drugs, animals, or recalled items. Those posts will be held or removed.</p>
           <p class="submit-privacy"><strong>Buy and Sell Safely.</strong> Meet in a public place when you can. Inspect an item before you pay. Never wire money, send gift cards, or pay a deposit to someone you have not met. The Digest never asks you to pay to list or to buy, and we don’t arrange pickups or payments.</p>
           <p class="submit-privacy"><strong>A Note About These Listings.</strong> The Digest does not verify listings, prices, or availability. We don’t sell, rent, or share the personal information you give us. Your email is never published. A public phone number appears only when you explicitly choose to share one. A street address appears only for a garage sale you opt into.</p>
-          <button class="btn btn--gold submit-btn" type="submit">Post This Listing</button>
+          <div class="legal-agree">
+  <label class="legal-agree__label" for="legal-agree-fs-form-1">
+    <input class="legal-agree__input" type="checkbox" id="legal-agree-fs-form-1" name="legal_agree" value="1" required aria-describedby="legal-agree-fs-form-1-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
+  </label>
+  <p class="legal-agree__error" id="legal-agree-fs-form-1-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
+<button class="btn btn--gold submit-btn" type="submit">Post This Listing</button>
         </form>
         <div class="submit-thanks" hidden tabindex="-1">
           <p class="submit-thanks__label" data-thanks-label>Posted</p>
@@ -255,7 +262,7 @@
         · <a href="../newsletter.html">Weekend newsletter</a>
       </p>
       <div class="footer__legal">
-        <p>© 2026 Fox Valley Daily Digest · America/Chicago</p>
+        <p>© 2026 Fox Valley Daily Digest · America/Chicago · <a href="../legal/">Legal</a></p>
         <p>Not an official publication of any city government. For Sale listings are posted by readers and are not verified by the Digest.</p>
       </div>
     </div>

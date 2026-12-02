@@ -10,6 +10,7 @@
  */
 declare(strict_types=1);
 require_once __DIR__ . '/askalocal-lib.php';
+require_once __DIR__ . '/legal-consent.php';
 
 function aal_h(string $s): string {
     return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -159,6 +160,9 @@ if ($started > 0 && (time() * 1000 - $started) < 3000) {
 
 /* ---------- new question ---------- */
 if ($action === 'question') {
+    if (!legal_consent_accepted()) {
+        aal_done(false, 'error', LEGAL_AGREE_ERROR, 400);
+    }
     $name = submit_clean((string)($_POST['display_name'] ?? ''), AAL_NAME_MAX + 10);
     $from = submit_clean((string)($_POST['visiting_from'] ?? ''), AAL_FROM_MAX + 10);
     $town = strtolower(trim((string)($_POST['town'] ?? '')));
@@ -199,6 +203,7 @@ if ($action === 'question') {
         $st = $pdo->prepare('INSERT INTO askalocal_questions (display_name, visiting_from, town, body, ip_hash, status, hold_reason) VALUES (?,?,?,?,?,?,?)');
         $st->execute([$name, $from, $town, $body, $ipHash, $status, $reason]);
         $id = (int)$pdo->lastInsertId();
+        legal_consent_record($pdo, 'askalocal_question', (string)$id, $ipHash);
         $row = [
             'id' => $id, 'display_name' => $name, 'visiting_from' => $from, 'town' => $town,
             'body' => $body, 'created_at' => poll_now()->format('Y-m-d H:i:s'), 'status' => $status,
@@ -218,6 +223,9 @@ if ($action === 'question') {
 
 /* ---------- new answer ---------- */
 if ($action === 'answer') {
+    if (!legal_consent_accepted()) {
+        aal_done(false, 'error', LEGAL_AGREE_ERROR, 400);
+    }
     $qid = (int)($_POST['question_id'] ?? 0);
     $name = submit_clean((string)($_POST['display_name'] ?? ''), AAL_NAME_MAX + 10);
     $town = strtolower(trim((string)($_POST['town'] ?? '')));
@@ -260,6 +268,7 @@ if ($action === 'answer') {
         $st = $pdo->prepare('INSERT INTO askalocal_answers (question_id, display_name, town, body, ip_hash, status, hold_reason) VALUES (?,?,?,?,?,?,?)');
         $st->execute([$qid, $name, $town, $body, $ipHash, $status, $reason]);
         $id = (int)$pdo->lastInsertId();
+        legal_consent_record($pdo, 'askalocal_answer', (string)$id, $ipHash);
         $row = [
             'id' => $id, 'question_id' => $qid, 'display_name' => $name, 'town' => $town,
             'body' => $body, 'upvotes' => 0, 'created_at' => poll_now()->format('Y-m-d H:i:s'), 'status' => $status,

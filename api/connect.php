@@ -6,6 +6,7 @@
  */
 declare(strict_types=1);
 require __DIR__ . '/connect-lib.php';
+require_once __DIR__ . '/legal-consent.php';
 
 function connect_h(string $s): string {
     return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -82,6 +83,9 @@ if ($reportId > 0) {
 // Honeypot: pretend success, store nothing.
 if (trim((string)($_POST['website'] ?? '')) !== '') {
     connect_done(true, 'held', $heldMsg);
+}
+if (!legal_consent_accepted()) {
+    connect_done(false, 'error', LEGAL_AGREE_ERROR, 400);
 }
 
 $title = submit_clean((string)($_POST['title'] ?? ''), 200);
@@ -179,6 +183,7 @@ try {
         $groupSize, $desc, $organizer, $link !== '' ? $link : null,
         $email, $ipHash, $status, $reasons ? mb_substr(implode(', ', $reasons), 0, 250) : null,
     ]);
+    legal_consent_record($pdo, 'connect', (string)$pdo->lastInsertId(), $ipHash);
     if ($status === 'published') {
         try {
             connect_write_json($pdo);

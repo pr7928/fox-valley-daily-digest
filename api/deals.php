@@ -7,6 +7,7 @@
  */
 declare(strict_types=1);
 require __DIR__ . '/deals-lib.php';
+require_once __DIR__ . '/legal-consent.php';
 
 function deal_h(string $s): string {
     return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -217,6 +218,9 @@ if (!$guidelines) {
 if (!$postingAck) {
     $err('Please confirm that you understand your deal posts right away if it meets the family-friendly guidelines.');
 }
+if (!legal_consent_accepted()) {
+    $err(LEGAL_AGREE_ERROR);
+}
 
 // Family-friendly text guard over every free-text field, including the logo file name.
 $guardFields = [
@@ -310,6 +314,8 @@ try {
         $ipHash,
         $status,
     ]);
+    $dealId = (int)$pdo->lastInsertId();
+    legal_consent_record($pdo, 'deals', (string)$dealId, $ipHash);
     if ($status === 'declined') {
         deal_done(false, 'declined', $declinedMsg, 422);
     }

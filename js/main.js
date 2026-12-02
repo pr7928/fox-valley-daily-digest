@@ -237,6 +237,20 @@
       } else {
         showFieldError(fields.message, "");
       }
+
+      const agree = form.querySelector('.legal-agree__input[name="legal_agree"]');
+      const agreeWrap = form.querySelector(".legal-agree");
+      const agreeErr = agreeWrap && agreeWrap.querySelector(".legal-agree__error");
+      if (agree && !agree.checked) {
+        if (agreeWrap) agreeWrap.classList.add("is-error");
+        if (agreeErr) agreeErr.hidden = false;
+        agree.setAttribute("aria-invalid", "true");
+        ok = false;
+      } else if (agree) {
+        if (agreeWrap) agreeWrap.classList.remove("is-error");
+        if (agreeErr) agreeErr.hidden = true;
+        agree.removeAttribute("aria-invalid");
+      }
       return ok;
     }
 
@@ -315,10 +329,14 @@
         return;
       }
 
+      const now = new Date();
       const payload = {
         name: fields.name.value.trim(),
         email: fields.email.value.trim(),
         message: fields.message.value.trim(),
+        legal_agree: "1",
+        legal_agreed_at: now.toISOString(),
+        legal_effective: "2026-12-01",
         _subject: cfg.FORM_SUBJECT || "Fox Valley Daily Digest — reader comment",
         _template: "table",
         _captcha: "false",

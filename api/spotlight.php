@@ -7,6 +7,7 @@
  */
 declare(strict_types=1);
 require_once __DIR__ . '/spotlight-lib.php';
+require_once __DIR__ . '/legal-consent.php';
 
 function spl_h(string $s): string {
     return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -53,6 +54,9 @@ if (trim((string)($_POST['fax'] ?? $_POST['website_url'] ?? $_POST['_honey'] ?? 
 $started = (int)($_POST['started'] ?? 0);
 if ($started > 0 && (time() * 1000 - $started) < 3000) {
     spl_done(true, SPL_THANKS);
+}
+if (!legal_consent_accepted()) {
+    spl_done(false, LEGAL_AGREE_ERROR, 400);
 }
 
 $name = spl_clean((string)($_POST['business_name'] ?? ''), SPL_NAME_MAX);
@@ -107,6 +111,7 @@ try {
         'new',
         $isTest,
     ]);
+    legal_consent_record($pdo, 'spotlight', (string)$pdo->lastInsertId(), $ipHash);
 } catch (Throwable $e) {
     error_log('spotlight nominate failed: ' . $e->getMessage());
     spl_done(false, 'Your nomination could not be saved just now. Please try again shortly.', 500);

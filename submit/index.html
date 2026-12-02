@@ -16,9 +16,9 @@
   <meta property="og:title" content="Submit an event or news tip · Fox Valley Daily Digest">
   <meta property="og:description" content="Post your event, fundraiser, or news tip for Batavia, Geneva, or St. Charles.">
   <meta property="og:image" content="https://foxvalleydailydigest.com/images/og-image.jpg">
-  <link rel="stylesheet" href="../css/styles.css?v=89">
+  <link rel="stylesheet" href="../css/styles.css?v=99">
   <script src="../js/submit.js?v=55" defer></script>
-  <script src="../js/main.js?v=57" defer></script>
+  <script src="../js/main.js?v=99" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -26,7 +26,7 @@
     gtag('js', new Date());
     gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
   </script>
-  <link rel="stylesheet" href="../css/nav.css?v=5dcbea2d1e"><link rel="stylesheet" href="../css/push.css?v=98"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=98" defer></script>
+  <link rel="stylesheet" href="../css/nav.css?v=5dcbea2d1e"><link rel="stylesheet" href="../css/push.css?v=99"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=99" defer></script><script src="../js/legal-consent.js?v=99" defer></script>
 </head>
 <body class="submit-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -143,7 +143,14 @@
             <input type="text" id="sf-website" name="website" tabindex="-1" autocomplete="off">
           </div>
           <p class="submit-privacy"><strong>Your privacy matters.</strong> Your name and email are never published. We only use them if we have a question about your post, and we never sell, rent, or share any personal information you give us.</p>
-          <button class="btn btn--gold submit-btn" type="submit">Post it</button>
+          <div class="legal-agree">
+  <label class="legal-agree__label" for="legal-agree-submit-form-1">
+    <input class="legal-agree__input" type="checkbox" id="legal-agree-submit-form-1" name="legal_agree" value="1" required aria-describedby="legal-agree-submit-form-1-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
+  </label>
+  <p class="legal-agree__error" id="legal-agree-submit-form-1-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
+<button class="btn btn--gold submit-btn" type="submit">Post it</button>
         </form>
         <div class="submit-thanks" hidden tabindex="-1">
           <p class="submit-thanks__label" data-thanks-label>Posted</p>
@@ -169,7 +176,7 @@
         · <a href="../newsletter.html">Weekend newsletter</a>
       </p>
       <div class="footer__legal">
-        <p>© 2026 Fox Valley Daily Digest · America/Chicago</p>
+        <p>© 2026 Fox Valley Daily Digest · America/Chicago · <a href="../legal/">Legal</a></p>
         <p>Not an official publication of any city government. Community posts are submitted by local organizations.</p>
       </div>
     <p class="footer__note"><a href="../building/">What’s Being Built?</a>

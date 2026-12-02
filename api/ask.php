@@ -7,6 +7,7 @@
  */
 declare(strict_types=1);
 require_once __DIR__ . '/ask-lib.php';
+require_once __DIR__ . '/legal-consent.php';
 
 function ask_done(bool $ok, string $message, int $code = 200, array $extra = []): void {
     if (poll_wants_json()) {
@@ -74,6 +75,9 @@ $honey = trim((string)($_POST['website'] ?? $_POST['_honey'] ?? ''));
 if ($honey !== '') {
     ask_done(true, ASK_THANKS_PUBLISHED);
 }
+if (!legal_consent_accepted()) {
+    ask_done(false, LEGAL_AGREE_ERROR, 400);
+}
 
 $question = trim(preg_replace('/\s+/u', ' ', (string)($_POST['question'] ?? '')) ?? '');
 $question = strip_tags($question);
@@ -137,6 +141,7 @@ try {
         $status,
     ]);
     $id = (int)$pdo->lastInsertId();
+    legal_consent_record($pdo, 'ask_question', (string)$id, $ipHash);
     if ($status === 'published') {
         ask_queue_question_webhook($pdo, $id);
     }
@@ -199,6 +204,9 @@ function ask_handle_reader_action(string $action): void {
 }
 
 function ask_post_reader(PDO $pdo): void {
+    if (!legal_consent_accepted()) {
+        ask_done(false, LEGAL_AGREE_ERROR, 400);
+    }
     $questionId = (int)($_POST['question_id'] ?? $_POST['id'] ?? 0);
     $body = trim(preg_replace('/\s+/u', ' ', (string)($_POST['body'] ?? $_POST['answer'] ?? '')) ?? '');
     $body = strip_tags($body);
@@ -253,6 +261,7 @@ function ask_post_reader(PDO $pdo): void {
         $status === 'held' ? 'screened' : null,
     ]);
     $id = (int)$pdo->lastInsertId();
+    legal_consent_record($pdo, 'ask_answer', (string)$id, $ipHash);
     if ($status !== 'published') {
         ask_done(true, 'Thanks. We received your tip. It needs a quick review before it appears.', 200, ['id' => $id, 'status' => $status]);
     }

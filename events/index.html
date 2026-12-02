@@ -16,7 +16,7 @@
   <link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="../css/styles.css?v=89">
+  <link rel="stylesheet" href="../css/styles.css?v=99">
   <link rel="stylesheet" href="../css/sponsor.css?v=93">
   <link rel="stylesheet" href="../vendor/leaflet/leaflet.css?v=1.9.4">
   <link rel="stylesheet" href="../vendor/leaflet-markercluster/MarkerCluster.css?v=1.5.3">
@@ -25,7 +25,7 @@
   <script src="../vendor/leaflet-markercluster/leaflet.markercluster.js?v=1.5.3" defer></script>
   <script src="../js/events.js?v=95" defer></script>
   <script src="../js/submit.js?v=93" defer></script>
-  <script src="../js/main.js?v=85" defer></script>
+  <script src="../js/main.js?v=99" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Events Map & Calendar · Fox Valley Daily Digest", "url": "https://foxvalleydailydigest.com/events/", "description": "Interactive map and calendar of upcoming events in Batavia, Geneva, and St. Charles, Illinois. Filter by town, date, family friendly, or free, and add any event to your own calendar.", "about": [{"@type": "City", "name": "Batavia, Illinois"}, {"@type": "City", "name": "Geneva, Illinois"}, {"@type": "City", "name": "St. Charles, Illinois"}]}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
@@ -34,7 +34,7 @@
     gtag('js', new Date());
     gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
   </script>
-  <link rel="stylesheet" href="../css/nav.css?v=5dcbea2d1e"><link rel="stylesheet" href="../css/push.css?v=98"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=98" defer></script>
+  <link rel="stylesheet" href="../css/nav.css?v=5dcbea2d1e"><link rel="stylesheet" href="../css/push.css?v=99"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=99" defer></script><script src="../js/legal-consent.js?v=99" defer></script>
 </head>
 <body class="ev-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -243,7 +243,14 @@
                   <input type="text" id="sf-website" name="website" tabindex="-1" autocomplete="off">
                 </div>
                 <p class="submit-privacy"><strong>Your privacy matters.</strong> Your name and email are never published. We only use them if we have a question about your post, and we never sell, rent, or share any personal information you give us.</p>
-                <button class="btn btn--gold submit-btn" type="submit">Post It</button>
+                <div class="legal-agree">
+  <label class="legal-agree__label" for="legal-agree-submit-form-1">
+    <input class="legal-agree__input" type="checkbox" id="legal-agree-submit-form-1" name="legal_agree" value="1" required aria-describedby="legal-agree-submit-form-1-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
+  </label>
+  <p class="legal-agree__error" id="legal-agree-submit-form-1-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
+<button class="btn btn--gold submit-btn" type="submit">Post It</button>
               </form>
               <div class="submit-thanks" hidden tabindex="-1">
                 <p class="submit-thanks__label" data-thanks-label>Posted</p>
@@ -287,11 +294,12 @@
         · <a href="../jobs/">Local Jobs</a>
         · <a href="../real-estate/">Real Estate</a>
         · <a href="../building/">What’s Being Built?</a>
+            · <a href="../spotlight/">Business Spotlight</a>
         · <a href="../visit/">Visitors</a>
         · <a href="../newsletter.html">Weekend newsletter</a>
       </p>
       <div class="footer__legal">
-        <p>© 2026 Fox Valley Daily Digest · America/Chicago</p>
+        <p>© 2026 Fox Valley Daily Digest · America/Chicago · <a href="../legal/">Legal</a></p>
         <p>Not an official publication of any city government. Event details come from the linked public sources and can change; confirm with the organizer before you go.</p>
       </div>
     </div>

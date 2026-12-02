@@ -6,6 +6,7 @@
  */
 declare(strict_types=1);
 require __DIR__ . '/jobs-lib.php';
+require_once __DIR__ . '/legal-consent.php';
 
 function jobs_h(string $s): string {
     return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -79,6 +80,9 @@ if ($reportId > 0) {
 
 if (trim((string)($_POST['website'] ?? '')) !== '') {
     jobs_done(true, 'held', $heldMsg);
+}
+if (!legal_consent_accepted()) {
+    jobs_done(false, 'error', LEGAL_AGREE_ERROR, 400);
 }
 
 $employer = submit_clean((string)($_POST['employer'] ?? ''), 200);
@@ -164,6 +168,7 @@ try {
         $link !== '' ? $link : null, $address !== '' ? $address : null,
         $email, $ipHash, $status, $reasons ? mb_substr(implode(', ', $reasons), 0, 250) : null,
     ]);
+    legal_consent_record($pdo, 'jobs', (string)$pdo->lastInsertId(), $ipHash);
     if ($status === 'published') {
         try {
             jobs_write_json($pdo);

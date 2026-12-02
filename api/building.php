@@ -6,6 +6,7 @@
  */
 declare(strict_types=1);
 require __DIR__ . '/building-lib.php';
+require_once __DIR__ . '/legal-consent.php';
 
 const BLD_THANKS = 'Thanks! Your update is in our review queue. We check every photo and note before it appears on the map, and we never publish your email.';
 
@@ -67,6 +68,9 @@ if (trim((string)($_POST['website'] ?? '')) !== '') {
 $started = (int)($_POST['started'] ?? 0);
 if ($started > 0 && (time() * 1000 - $started) < 3000) {
     bld_done(true, BLD_THANKS);
+}
+if (!legal_consent_accepted()) {
+    bld_done(false, LEGAL_AGREE_ERROR, 400);
 }
 
 $projectId = (string)($_POST['project_id'] ?? '');
@@ -168,6 +172,7 @@ try {
     $stmt = $pdo->prepare('INSERT INTO building_updates (project_id, note, display_name, email, ip_hash, photo_ref, file_sha, width, height, status, hold_reason, is_test)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
     $stmt->execute([$projectId, $note, $name, $email, $ipHash, $ref, $sha, $w, $h, 'held', mb_substr($reason, 0, 255), $isTest]);
+    legal_consent_record($pdo, 'building', (string)$pdo->lastInsertId(), $ipHash);
     bld_done(true, BLD_THANKS);
 } catch (Throwable $e) {
     error_log('building submit failed: ' . get_class($e));

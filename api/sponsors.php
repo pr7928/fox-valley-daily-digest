@@ -5,6 +5,7 @@
  */
 declare(strict_types=1);
 require __DIR__ . '/sponsors-lib.php';
+require_once __DIR__ . '/legal-consent.php';
 
 function sponsor_h(string $s): string {
     return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -52,6 +53,9 @@ if (!poll_origin_ok()) {
 // Honeypot: pretend success, store nothing.
 if (trim((string)($_POST['fax'] ?? '')) !== '') {
     sponsor_done(true, 'received', $thanks);
+}
+if (!legal_consent_accepted()) {
+    sponsor_done(false, 'error', LEGAL_AGREE_ERROR, 400);
 }
 
 $len = (int)($_SERVER['CONTENT_LENGTH'] ?? 0);
@@ -264,6 +268,7 @@ try {
         $reasons ? mb_substr(implode(', ', $reasons), 0, 250) : null,
         $ipHash,
     ]);
+    legal_consent_record($pdo, 'sponsor', (string)$pdo->lastInsertId(), $ipHash);
     sponsor_done(true, 'received', $thanks);
 } catch (Throwable $e) {
     if ($logo) {

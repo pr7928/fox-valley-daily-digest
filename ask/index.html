@@ -10,7 +10,7 @@
   <link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="../css/styles.css?v=89">
+  <link rel="stylesheet" href="../css/styles.css?v=99">
   <style id="ask-page-layout">
 .ask-page .ask-tools { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
 @media (min-width: 1024px) {
@@ -67,8 +67,8 @@
 }
 .ask-page .ask-empty { margin: 0; max-width: 38rem; color: var(--muted); }
 </style>
-  <script src="../js/ask.js?v=74" defer></script>
-  <script src="../js/main.js?v=57" defer></script>
+  <script src="../js/ask.js?v=99" defer></script>
+  <script src="../js/main.js?v=99" defer></script>
   <link rel="stylesheet" href="../css/ask.css?v=88">  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -76,7 +76,7 @@
     gtag('js', new Date());
     gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
   </script>
-  <link rel="stylesheet" href="../css/nav.css?v=5dcbea2d1e"><link rel="stylesheet" href="../css/push.css?v=98"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=98" defer></script>
+  <link rel="stylesheet" href="../css/nav.css?v=5dcbea2d1e"><link rel="stylesheet" href="../css/push.css?v=99"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=99" defer></script><script src="../js/legal-consent.js?v=99" defer></script>
 </head>
 <body class="ask-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -144,6 +144,13 @@
 <label for="ask-website">Leave this field blank</label>
 <input type="text" id="ask-website" name="website" tabindex="-1" autocomplete="off">
 </div>
+<div class="legal-agree">
+  <label class="legal-agree__label" for="legal-agree-form-1">
+    <input class="legal-agree__input" type="checkbox" id="legal-agree-form-1" name="legal_agree" value="1" required aria-describedby="legal-agree-form-1-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
+  </label>
+  <p class="legal-agree__error" id="legal-agree-form-1-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
 <button class="btn btn--gold" type="submit">Send your question</button>
 </form>
 <div class="ask-thanks" hidden>
@@ -191,7 +198,7 @@
         · <a href="../newsletter.html">Weekend newsletter</a>
       </p>
       <div class="footer__legal">
-        <p>© 2026 Fox Valley Daily Digest · America/Chicago</p>
+        <p>© 2026 Fox Valley Daily Digest · America/Chicago · <a href="../legal/">Legal</a></p>
         <p>Not an official publication of any city government. Every answer links to its original source.</p>
       </div>
     </div>

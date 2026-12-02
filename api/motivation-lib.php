@@ -331,7 +331,14 @@ function mot_public_post(array $r): array {
 function mot_live_posts(PDO $pdo, string $day): array {
     $st = $pdo->prepare("SELECT * FROM motivation_posts WHERE day = ? AND status = 'published' ORDER BY created_at DESC, id DESC LIMIT 500");
     $st->execute([$day]);
-    return array_map('mot_public_post', $st->fetchAll(PDO::FETCH_ASSOC));
+    $rows = [];
+    foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $row) {
+        if (mot_is_test_post($row)) {
+            continue;
+        }
+        $rows[] = mot_public_post($row);
+    }
+    return $rows;
 }
 
 /**

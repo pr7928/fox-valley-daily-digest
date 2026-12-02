@@ -404,6 +404,9 @@ function deals_live_rows(PDO $pdo): array {
         ORDER BY featured DESC, start_date DESC, id DESC");
     $stmt->execute([$day, $day]);
     $rows = $stmt->fetchAll();
+    $rows = array_values(array_filter($rows, static function ($r) {
+        return !deals_is_test_row($r);
+    }));
     usort($rows, static function ($a, $b) use ($today) {
         $fa = !empty($a['featured']) ? 0 : 1;
         $fb = !empty($b['featured']) ? 0 : 1;

@@ -43,25 +43,25 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="fonts/Fraunces-Display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/SourceSans3-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=89">
+  <link rel="stylesheet" href="css/styles.css?v=99">
   <link rel="stylesheet" href="css/sponsor.css?v=73">
   <link rel="stylesheet" href="css/listings.css?v=55">
   <link rel="stylesheet" href="css/breaking.css?v=79">
   <link rel="stylesheet" href="css/photo.css?v=55">
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
   <script src="js/config.js" defer></script>
-  <script src="js/main.js?v=57" defer></script>
+  <script src="js/main.js?v=99" defer></script>
   <script src="js/photo.js?v=91" defer></script>
   <script src="js/poll.js?v=55" defer></script>
   <script src="js/breaking.js?v=79" defer></script>
-  <script src="js/ask.js?v=55" defer></script>
+  <script src="js/ask.js?v=99" defer></script>
 <!-- FV:MYFV-HEAD -->
   <script>(function(d){var e=d.documentElement;e.className+=(e.className?' ':'')+'myfv-js';try{var p=JSON.parse(window.localStorage.getItem('fvdd.my')||'null');if(p&&p.v===1){['town','district','commute'].forEach(function(k){var x=p[k];if(typeof x==='string'&&/^[a-z0-9]{2,10}$/.test(x))e.setAttribute('data-myfv-'+k,x);});}}catch(x){}})(document);</script>
   <link rel="stylesheet" href="css/myfv.css?v=77">
   <script src="js/myfv.js?v=77" defer></script>
   <script src="js/date-sort.js?v=76" defer></script>
 <!-- /FV:MYFV-HEAD -->
-      <link rel="stylesheet" href="css/spotlight.css?v=84">
+  <link rel="stylesheet" href="css/spotlight.css?v=98">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -69,7 +69,7 @@
     gtag('js', new Date());
     gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
   </script>
-  <link rel="stylesheet" href="css/nav.css?v=5dcbea2d1e"><link rel="stylesheet" href="css/push.css?v=98"><script src="js/nav-more.js?v=0f4075f126" defer></script><script src="js/push.js?v=98" defer></script>
+  <link rel="stylesheet" href="css/nav.css?v=5dcbea2d1e"><link rel="stylesheet" href="css/push.css?v=99"><script src="js/nav-more.js?v=0f4075f126" defer></script><script src="js/push.js?v=99" defer></script><script src="js/legal-consent.js?v=99" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -203,6 +203,13 @@
               <p class="field-error" hidden></p>
               <p class="fvc-count" id="fvc-count"><span data-fvc-count>0</span> / 4,000</p>
             </div>
+<div class="legal-agree">
+  <label class="legal-agree__label" for="legal-agree-comment">
+    <input class="legal-agree__input" type="checkbox" id="legal-agree-comment" name="legal_agree" value="1" required aria-describedby="legal-agree-comment-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
+  </label>
+  <p class="legal-agree__error" id="legal-agree-comment-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
             <div class="fvc-foot">
               <p class="fvc-privacy">We never sell, rent, or share your email.</p>
               <button class="btn btn--gold fvc-send" type="submit">Send Your Note</button>
@@ -243,6 +250,8 @@
     .wk-signup button:hover{background:#07283C;color:#FFFCF7}
     .wk-signup .wk-fine{font-size:.8rem;color:#4E5359;margin:.6rem 0 0}
     .wk-signup .wk-privacy{font-size:.8rem;line-height:1.5;color:#4E5359;margin:.7rem 0 0;max-width:38rem}
+    .wk-signup .legal-agree-note{font-size:.8rem;line-height:1.5;color:#4E5359;margin:.6rem 0 0;max-width:38rem}
+    .wk-signup .legal-agree-note a{color:#0B3D5C}
     .wk-signup .wk-privacy strong{font-weight:700;color:#0B3D5C}
     .wk-signup .wk-fine a{display:inline-block;padding:.8rem 0;line-height:1.3;min-height:44px;box-sizing:border-box;color:#0B3D5C}
     .wk-signup .wk-msg{min-height:1.2em;font-weight:600;color:#0B3D5C;margin:.5rem 0 0}
@@ -257,6 +266,7 @@
       <h2 id="wk-signup-title">Get the Free Weekly Newsletter</h2>
       <p>One email, every Friday at noon: what’s happening Friday afternoon through Sunday in Batavia, Geneva, and St. Charles.</p>
       <div class="wk-form" data-reach-form="ec55867f-53f9-4af3-b317-850ac8a13933"></div>
+      <p class="legal-agree-note">By subscribing, you agree to our <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</p>
       <p class="wk-privacy"><strong>Your privacy matters.</strong> We only use your email to send the Fox Valley Daily Digest newsletter. We never sell, rent, or share any personal information you give us. You can unsubscribe anytime with one click at the bottom of any email.</p>
       <p class="wk-fine">Free. Unsubscribe anytime with one click. <a href="newsletter.html#sample" style="color:#0B3D5C">See a Sample Issue</a> · <a href="newsletter/archive/" style="color:#0B3D5C">Past Issues</a></p>
     </div>
@@ -300,7 +310,7 @@
         </div>
       </div>
       <div class="footer__legal">
-        <p>© 2026 Fox Valley Daily Digest · America/Chicago</p>
+        <p>© 2026 Fox Valley Daily Digest · America/Chicago · <a href="legal/">Legal</a></p>
         <p>Not an official publication of any city government.</p>
       </div>
     </div>
