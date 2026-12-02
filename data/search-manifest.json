@@ -1,12 +1,12 @@
 {
   "ok": true,
-  "built_at": "2026-12-01T20:53:06-06:00",
+  "built_at": "2026-12-01T21:10:53-06:00",
   "timezone": "America/Chicago",
-  "asset_v": "97",
-  "index_version": "97",
-  "index_url": "/data/search-index.json?v=97",
-  "entries": 923,
-  "pages": 91,
+  "asset_v": "98",
+  "index_version": "98",
+  "index_url": "/data/search-index.json?v=98",
+  "entries": 924,
+  "pages": 92,
   "urls": [
     "/",
     "about/",
@@ -98,6 +98,7 @@
     "spotlight/",
     "submit/",
     "trivia/",
-    "visit/"
+    "visit/",
+    "welcome/"
   ]
 }
