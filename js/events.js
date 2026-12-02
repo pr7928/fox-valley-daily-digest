@@ -264,25 +264,87 @@
     });
     return order.map(function (k) { return g[k]; });
   }
-  function popupNode(group, idx) {
-    var wrap = el("div", { "class": "ev-pop" });
-    var e = group.events[idx];
-    if (group.events.length > 1) {
+  // Keep the popup node in the document while paging. Leaflet treats a click as a
+  // map click (and closes the popup) if setContent detaches the event target, because
+  // _isClickDisabled then cannot walk up to the popup's _leaflet_disable_click flag.
+  function stopMapEvent(ev, alsoPrevent) {
+    if (!ev) return;
+    if (ev.stopPropagation) ev.stopPropagation();
+    if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+    if (alsoPrevent && ev.preventDefault) ev.preventDefault();
+    if (window.L && L.DomEvent) {
+      L.DomEvent.stopPropagation(ev);
+      if (alsoPrevent) L.DomEvent.preventDefault(ev);
+    }
+  }
+  function shield(node) {
+    if (!node) return;
+    node._leaflet_disable_click = true;
+    if (window.L && L.DomEvent) {
+      L.DomEvent.disableClickPropagation(node);
+      L.DomEvent.disableScrollPropagation(node);
+    }
+  }
+  function popupNode(group, startIdx) {
+    var wrap = el("div", { "class": "ev-pop", tabindex: "0", role: "dialog", "aria-label": "Events at this venue" });
+    var idx = startIdx || 0;
+    var n = group.events.length;
+    var count, body, prev, next;
+    if (n > 1) {
       var nav = el("div", { "class": "ev-pop__nav" });
-      var prev = el("button", { type: "button", "class": "ev-pop__step", "aria-label": "Previous event at this venue", text: "‹" });
-      var next = el("button", { type: "button", "class": "ev-pop__step", "aria-label": "Next event at this venue", text: "›" });
-      var count = el("span", { "class": "ev-pop__count", "aria-live": "polite", text: (idx + 1) + " of " + group.events.length + " Events Here" });
-      prev.addEventListener("click", function () { swap((idx + group.events.length - 1) % group.events.length); });
-      next.addEventListener("click", function () { swap((idx + 1) % group.events.length); });
+      prev = el("button", { type: "button", "class": "ev-pop__step ev-pop__step--prev", "aria-label": "Previous event at this venue", text: "‹" });
+      next = el("button", { type: "button", "class": "ev-pop__step ev-pop__step--next", "aria-label": "Next event at this venue", text: "›" });
+      count = el("span", { "class": "ev-pop__count", "aria-live": "polite" });
       nav.appendChild(prev); nav.appendChild(count); nav.appendChild(next);
       wrap.appendChild(nav);
+      function go(delta, ev) {
+        stopMapEvent(ev, true);
+        idx = (idx + delta + n) % n;
+        paint();
+        var stay = delta < 0 ? prev : next;
+        if (stay && stay.focus) {
+          try { stay.focus({ preventScroll: true }); } catch (err) { stay.focus(); }
+        }
+      }
+      function bindArrow(btn, delta) {
+        btn.addEventListener("click", function (ev) { go(delta, ev); });
+        ["mousedown", "pointerdown", "touchstart", "dblclick"].forEach(function (type) {
+          btn.addEventListener(type, function (ev) { stopMapEvent(ev, false); }, type === "touchstart" ? { passive: true } : false);
+        });
+        shield(btn);
+      }
+      bindArrow(prev, -1);
+      bindArrow(next, 1);
+      shield(nav);
+      wrap.addEventListener("keydown", function (ev) {
+        var k = ev.key || ev.keyCode;
+        if (k === "ArrowLeft" || k === "Left" || k === 37) go(-1, ev);
+        else if (k === "ArrowRight" || k === "Right" || k === 39) go(1, ev);
+      });
     }
-    wrap.appendChild(card(e, { popup: true }));
-    function swap(i) {
+    body = el("div", { "class": "ev-pop__body" });
+    wrap.appendChild(body);
+    shield(wrap);
+    function paint() {
+      var e = group.events[idx];
+      if (count) count.textContent = (idx + 1) + " of " + n + " Events Here";
+      if (prev) prev.setAttribute("aria-label", "Previous event at this venue, " + (idx + 1) + " of " + n);
+      if (next) next.setAttribute("aria-label", "Next event at this venue, " + (idx + 1) + " of " + n);
+      wrap.setAttribute("aria-label", (e.title || "Event") + " at this venue" + (n > 1 ? ", " + (idx + 1) + " of " + n : ""));
+      body.innerHTML = "";
+      body.appendChild(card(e, { popup: true }));
       var m = markers[group.key];
-      m.getPopup().setContent(popupNode(group, i));
-      var f = m.getPopup().getElement(); var b = f && f.querySelector(".ev-pop__step"); if (b) b.focus();
+      var pop = m && m.getPopup && m.getPopup();
+      if (pop && pop._map && pop.isOpen && pop.isOpen()) {
+        setTimeout(function () {
+          if (!pop._map || (pop.isOpen && !pop.isOpen())) return;
+          if (pop._updateLayout) pop._updateLayout();
+          if (pop._updatePosition) pop._updatePosition();
+          if (pop._adjustPan) pop._adjustPan();
+        }, 0);
+      }
     }
+    paint();
     return wrap;
   }
   function renderMap() {
@@ -380,7 +442,12 @@
     }
     map.on("popupopen", function (ev) {
       var n = ev.popup.getElement();
-      if (n) $$("details.ev-cal", n).forEach(function (d) { d.addEventListener("toggle", function () { if (d.open) setTimeout(function () { ev.popup._adjustPan && ev.popup._adjustPan(); }, 30); }); });
+      if (!n) return;
+      $$("details.ev-cal", n).forEach(function (d) { d.addEventListener("toggle", function () { if (d.open) setTimeout(function () { ev.popup._adjustPan && ev.popup._adjustPan(); }, 30); }); });
+      var wrap = n.querySelector(".ev-pop");
+      if (wrap && wrap.focus) {
+        try { wrap.focus({ preventScroll: true }); } catch (err) { wrap.focus(); }
+      }
     });
     window.addEventListener("resize", function () { map.invalidateSize(); });
   }

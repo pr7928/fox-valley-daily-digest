@@ -24,7 +24,7 @@
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; -webkit-appearance: none; appearance: none;
 }
 .ev-chip:hover { border-color: var(--navy); }
-.ev-chip:focus-visible, .ev-btn:focus-visible, .ev-day:focus-visible, .ev-field:focus-visible, .ev-cal > summary:focus-visible { outline: none; box-shadow: var(--focus); }
+.ev-chip:focus-visible, .ev-btn:focus-visible, .ev-day:focus-visible, .ev-field:focus-visible, .ev-cal > summary:focus-visible, .ev-pop__step:focus-visible, .ev-pop:focus-visible { outline: none; box-shadow: var(--focus); }
 .ev-chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--paper); }
 .ev-chip--batavia[aria-pressed="true"] { background: var(--ev-batavia); border-color: var(--ev-batavia); }
 .ev-chip--geneva[aria-pressed="true"] { background: var(--ev-geneva); border-color: var(--ev-geneva); }
@@ -85,7 +85,9 @@
 .ev-popup .leaflet-popup-content p { margin: 0; }
 .ev-popup .leaflet-popup-close-button { width: 44px; height: 44px; font-size: 1.6rem; line-height: 44px; padding: 0; color: var(--navy); }
 .ev-pop__nav { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; margin: 0 1.6rem 0.4rem 0; }
-.ev-pop__step { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--card-border); background: var(--paper); color: var(--navy); font: 700 1.3rem/1 var(--font-ui); cursor: pointer; }
+.ev-pop { touch-action: manipulation; }
+.ev-pop__step { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--card-border); background: var(--paper); color: var(--navy); font: 700 1.3rem/1 var(--font-ui); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.ev-pop__step:hover { border-color: var(--navy); }
 .ev-pop__count { font: 700 0.76rem/1.2 var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-text); text-align: center; }
 
 /* Cards */
