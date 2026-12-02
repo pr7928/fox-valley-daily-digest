@@ -281,6 +281,182 @@ html:not(.fv-nav-js) .nav__more:focus-within > .nav__menu { display: block; }
   .site-header__end > .nav { order: 1; }
 }
 
+/* ---- Homepage header Search the Digest (HOMEPAGE_HEADER_MODE = "search") ----
+   Large screens: gold-outlined pill with a field and a Search button, in the
+   same slot the Alerts pill used. Phones and tablets: a 44px icon that opens a
+   bar under the header so it never crowds the logo or hamburger. */
+.nav-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  min-width: 0;
+}
+.nav-search__label {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+.nav-search__icon { display: block; }
+.nav-search__toggle,
+.nav-search__close,
+.nav-search__submit {
+  margin: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: var(--font-ui, system-ui, sans-serif);
+  font-weight: 700;
+}
+.nav-search__toggle:focus-visible,
+.nav-search__submit:focus-visible,
+.nav-search__close:focus-visible,
+.nav-search__input:focus-visible {
+  outline: 3px solid var(--gold, #C9A227);
+  outline-offset: 2px;
+}
+
+/* Desktop / large screens: inline field */
+@media (min-width: 1024px) {
+  .nav-search { order: 1; }
+  .site-header__end > .nav { order: 0; }
+  .nav-search__toggle,
+  .nav-search__close { display: none; }
+  .nav-search__panel {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    box-sizing: border-box;
+    width: 16.5rem;
+    max-width: 16.5rem;
+    height: 44px;
+    padding: 0 0.25rem 0 0.85rem;
+    border: 1.5px solid var(--gold, #C9A227);
+    border-radius: 999px;
+    background: #fff;
+  }
+  .nav-search__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--navy, #0B3D5C);
+    font: 500 0.86rem/1.2 var(--font-ui, system-ui, sans-serif);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .nav-search__input::-webkit-search-cancel-button { -webkit-appearance: none; }
+  .nav-search__submit {
+    flex: none;
+    height: 36px;
+    padding: 0 0.9rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--navy, #0B3D5C);
+    color: #FFFCF7;
+    font-size: 0.8rem;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .nav-search__submit:hover { background: #0e4d73; }
+  /* Extra homepage fold only while the wider search field is in the header. */
+  @media (max-width: 1140px) {
+    .site-header:has(.nav-search) .nav__links--home > .nav__top.nav__submit { display: none; }
+    .site-header:has(.nav-search) .nav__links--home .nav__menu > .nav__dup.nav__submit { display: block; }
+  }
+}
+
+/* Phones and tablets: icon that expands to a bar under the fixed header */
+@media (max-width: 1023px) {
+  .nav-search { order: 1; }
+  .site-header__end > .nav { order: 0; }
+  .nav-search__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1.5px solid var(--gold, #C9A227);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--navy, #0B3D5C);
+  }
+  .nav-search__toggle:hover,
+  .nav-search.is-open .nav-search__toggle {
+    background: var(--navy, #0B3D5C);
+    color: #FFFCF7;
+    border-color: var(--navy, #0B3D5C);
+  }
+  .nav-search__panel {
+    display: none;
+    position: fixed;
+    top: var(--header-h, 4.25rem);
+    left: 0;
+    right: 0;
+    z-index: 99;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.65rem 1rem 0.7rem;
+    background: rgba(247, 243, 235, 0.98);
+    border-bottom: 1px solid var(--card-border, #E2DDD4);
+    box-shadow: 0 12px 24px rgba(11, 61, 92, 0.12);
+  }
+  .nav-search.is-open .nav-search__panel { display: flex; }
+  .nav-search__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 0.8rem;
+    border: 1px solid var(--light-line, #d9d2c3);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--navy, #0B3D5C);
+    font: 500 1rem/1.2 var(--font-ui, system-ui, sans-serif);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .nav-search__submit {
+    flex: none;
+    min-height: 44px;
+    padding: 0 0.95rem;
+    border: 0;
+    border-radius: 10px;
+    background: var(--navy, #0B3D5C);
+    color: #FFFCF7;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  .nav-search__submit:hover { background: #0e4d73; }
+  .nav-search__close {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--card-border, #E2DDD4);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--navy, #0B3D5C);
+  }
+}
+@media (max-width: 669px) {
+  .nav-search { order: 0; }
+  .site-header__end > .nav { order: 1; }
+}
+
 /* ---- "From Your Neighbors": second tab inside the This Week's Poll card (neighbors.py) ----
    Both panes share one grid cell, so the card is as tall as the poll and the sidebar
    gets no longer. Hidden entirely until there is an approved post. */

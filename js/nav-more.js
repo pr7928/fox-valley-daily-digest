@@ -91,7 +91,49 @@
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   }
-  function boot() { init(); standaloneToggle(); }
+  function initHeaderSearch() {
+    var form = document.querySelector("[data-nav-search]");
+    if (!form) return;
+    var toggle = form.querySelector(".nav-search__toggle");
+    var closeBtn = form.querySelector(".nav-search__close");
+    var input = form.querySelector("input[name='q']");
+    var ham = document.querySelector("#nav-toggle");
+    function isIconMode() {
+      return !!(toggle && toggle.offsetParent !== null);
+    }
+    function setOpen(open) {
+      form.classList.toggle("is-open", open);
+      if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open && input) {
+        try { input.focus(); } catch (e) {}
+      }
+    }
+    if (toggle) {
+      toggle.addEventListener("click", function (e) {
+        e.preventDefault();
+        setOpen(!form.classList.contains("is-open"));
+      });
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        setOpen(false);
+        if (toggle) toggle.focus();
+      });
+    }
+    document.addEventListener("keydown", function (e) {
+      if ((e.key === "Escape" || e.key === "Esc") && form.classList.contains("is-open")) {
+        setOpen(false);
+        if (toggle && isIconMode()) toggle.focus();
+      }
+    });
+    document.addEventListener("click", function (e) {
+      if (isIconMode() && form.classList.contains("is-open") && !form.contains(e.target)) setOpen(false);
+    });
+    if (ham) ham.addEventListener("click", function () { setOpen(false); });
+    window.addEventListener("resize", function () { if (!isIconMode()) setOpen(false); });
+  }
+  function boot() { init(); standaloneToggle(); initHeaderSearch(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
