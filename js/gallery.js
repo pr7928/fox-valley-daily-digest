@@ -224,7 +224,10 @@
   });
 
   // Deep links: /photos/#photo-KEY, /photos/#KEY and /photos/?open=KEY scroll to the photo and open it.
-  var key = (location.hash || "").replace(/^#/, "").replace(/^photo-/, "");
+  // Month anchors (#2026-12), the contest, and the winner banner are ordinary page jumps.
+  var rawHash = (location.hash || "").replace(/^#/, "");
+  var pageJump = /^\d{4}-\d{2}$/.test(rawHash) || rawHash === "contest" || rawHash === "photo-of-the-month";
+  var key = pageJump ? "" : rawHash.replace(/^photo-/, "");
   var qm = /[?&]open=([^&#]+)/.exec(location.search || "");
   if (!key && qm) { try { key = decodeURIComponent(qm[1]).replace(/^photo-/, ""); } catch (err) { key = ""; } }
   if (key && Object.prototype.hasOwnProperty.call(indexOf, key)) {

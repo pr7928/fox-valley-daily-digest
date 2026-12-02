@@ -37,6 +37,18 @@
   .gl-badge { top: 0.4rem; left: 0.4rem; padding: 0.2rem 0.5rem; font-size: 0.64rem; }
 }
 
+/* Month headers and jump list (submission month, America/Chicago) */
+.gl-month, .gl-item, .gl-contest, #photo-of-the-month { scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem); }
+.gl-month .gl-section__head { justify-content: center; text-align: center; }
+.gl-month .gl-section__head h2 { font-size: 1.55rem; letter-spacing: 0.01em; }
+.gl-jump { margin: 0 auto 0.4rem; text-align: center; }
+.gl-jump__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem 0.5rem; }
+.gl-jump a { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0.3rem 0.9rem; border: 1px solid var(--card-border); border-radius: 999px; background: var(--paper); color: var(--navy); font: 600 0.88rem var(--font-ui); text-decoration: none; box-shadow: 0 2px 8px rgba(11, 61, 92, 0.06); }
+.gl-jump a:hover { border-color: var(--gold); color: var(--navy); }
+.gl-jump a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@media (pointer: coarse) { .gl-jump a { min-height: 44px; } }
+@media (max-width: 620px) { .gl-month .gl-section__head h2 { font-size: 1.25rem; } }
+
 /* Lightbox */
 html.gl-lock, html.gl-lock body { overflow: hidden; }
 .gl-lb { position: fixed; inset: 0; z-index: 9999; display: none; flex-direction: column; background: #04141e; color: #fff; -webkit-tap-highlight-color: transparent; }
