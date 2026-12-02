@@ -1,20 +1,18 @@
 /* Shared header nav (site_nav.py, Paul Dec. 1, 2026). Same header on every page;
    subpages add Home first. Fold widths measured in Chromium, Firefox and WebKit
    with a 20px allowance for a classic scrollbar:
-     homepage: all links >= 910px, Events Map & Calendar folds into More <= 909px,
-               Ask <= 756px (below hamburger it never applies).
-     subpages: all links >= 990px, Events Map & Calendar folds into More <= 989px,
-               Ask <= 825px, Weekly Poll <= 739px.
-     hamburger (flat list of every link) <= 669px.
-   Widths include the header Alerts control (~88px with the label; icon only
-   on phones) and the homepage header search field (inline >= 1024px).
-   With the inline search, Events Map & Calendar folds earlier (see the 1140px rule). */
+     Priority top links (Events Map, Let's Connect, Games, Photo Gallery) stay
+     visible at 1024px and up. Weekly Poll, Ask Question and Community fold into
+     More first as the window narrows. Hamburger (flat list) <= 669px.
+   Widths include the header Alerts control and the homepage header search
+   field (inline >= 1024px). Gap/font are slightly tighter so the longer row
+   stays even and on one line. */
 
 /* ---- Desktop / tablet row ---- */
 @media (min-width: 670px) {
-  .nav__links { --nav-gap: 1.15rem; gap: var(--nav-gap); }
+  .nav__links { --nav-gap: 0.9rem; gap: var(--nav-gap); }
   .nav__links > li { position: relative; }
-  .nav__links > li > a, .nav__more-btn { font-size: 0.86rem; }
+  .nav__links > li > a, .nav__more-btn { font-size: 0.82rem; }
   /* Subtle dot between links (not text in the link, so it is never read or copied). */
   .nav__links > li + li > a::before,
   .nav__links > li + li > .nav__more-btn::before {
@@ -31,9 +29,25 @@
   }
   .nav__links > .nav__subscribe { display: none; }
   .nav__links > li.nav__subscribe + li > a::before { content: none; }
-  /* Old per-link fold rules hid these; the shared nav always shows the top row. */
+  /* Old per-link fold rules in styles.css / listings.css hid these; the shared
+     nav always shows the top row. Selectors are specific enough to beat those
+     leftover :has() hides (Connect, Games, Photos, etc.). */
   .nav__links > li.nav__top, .nav__links > li.nav__home, .nav__links > li.nav__more { display: list-item; }
   .nav__links > li.nav__top, .nav__links > li.nav__home, .nav__links > li.nav__more { list-style: none; }
+  .nav__links > li.nav__top.nav__connect,
+  .nav__links > li.nav__top.nav__games,
+  .nav__links > li.nav__top.nav__photos,
+  .nav__links > li.nav__top.nav__events,
+  .nav__links > li.nav__top:has(> a[href$="connect/"]),
+  .nav__links > li.nav__top:has(> a[href*="/connect/"]),
+  .nav__links > li.nav__top:has(> a[href$="games/"]),
+  .nav__links > li.nav__top:has(> a[href*="/games/"]),
+  .nav__links > li.nav__top:has(> a[href$="photos/"]),
+  .nav__links > li.nav__top:has(> a[href*="/photos/"]),
+  .nav__links > li.nav__top:has(> a[href$="photo/"]),
+  .nav__links > li.nav__top:has(> a[href*="/photo/"]),
+  .nav__links > li.nav__top:has(> a[href$="events/"]),
+  .nav__links > li.nav__top:has(> a[href*="/events/"]) { display: list-item; }
 }
 
 .nav__more-btn {
@@ -115,26 +129,59 @@ html:not(.fv-nav-js) .nav__more:focus-within > .nav__menu { display: block; }
 .nav__links .nav__menu a:focus-visible { box-shadow: inset 3px 0 0 var(--gold); }
 .nav__links .nav__menu a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--gold); font-weight: 700; }
 
-/* ---- Folds: links move into More as the window narrows ---- */
-@media (min-width: 670px) and (max-width: 909px) {
-  .nav__links--home > .nav__top.nav__events { display: none; }
-  .nav__links--home .nav__menu > .nav__dup.nav__events { display: block; }
+/* ---- Folds: lower-priority links move into More as the window narrows.
+   Measured in Chromium, Firefox and WebKit with a 20px classic-scrollbar allowance.
+   Events Map, Let's Connect, Games and Photo Gallery stay in the top row at 1024px+.
+   Homepage (inline search >= 1024px):
+     all links >= 1246px; Weekly Poll <= 1245px; Ask <= 1162px; Community <= 1067px;
+     Photo Gallery <= 789px; Games <= 779px.
+   Subpages (Home + Alerts):
+     all links >= 1119px; Weekly Poll <= 1118px; Ask <= 1040px; Community <= 949px;
+     Photo Gallery <= 862px; Games <= 779px; Let's Connect <= 706px.
+   Hamburger <= 669px. */
+@media (min-width: 670px) and (max-width: 1245px) {
+  .nav__links.nav__links--home > li.nav__top.nav__poll { display: none; }
+  .nav__links.nav__links--home .nav__menu > li.nav__dup.nav__poll { display: block; }
 }
-@media (min-width: 670px) and (max-width: 989px) {
-  .nav__links--sub > .nav__top.nav__events { display: none; }
-  .nav__links--sub .nav__menu > .nav__dup.nav__events { display: block; }
+@media (min-width: 670px) and (max-width: 1162px) {
+  .nav__links.nav__links--home > li.nav__top.nav__ask { display: none; }
+  .nav__links.nav__links--home .nav__menu > li.nav__dup.nav__ask { display: block; }
 }
-@media (min-width: 670px) and (max-width: 825px) {
-  .nav__links--sub > .nav__top.nav__ask { display: none; }
-  .nav__links--sub .nav__menu > .nav__dup.nav__ask { display: block; }
+@media (min-width: 670px) and (max-width: 1067px) {
+  .nav__links.nav__links--home > li.nav__top.nav__community { display: none; }
+  .nav__links.nav__links--home .nav__menu > li.nav__dup.nav__community { display: block; }
 }
-@media (min-width: 670px) and (max-width: 756px) {
-  .nav__links--home > .nav__top.nav__ask { display: none; }
-  .nav__links--home .nav__menu > .nav__dup.nav__ask { display: block; }
+@media (min-width: 670px) and (max-width: 789px) {
+  .nav__links.nav__links--home > li.nav__top.nav__photos { display: none; }
+  .nav__links.nav__links--home .nav__menu > li.nav__dup.nav__photos { display: block; }
 }
-@media (min-width: 670px) and (max-width: 739px) {
-  .nav__links--sub > .nav__top.nav__poll { display: none; }
-  .nav__links--sub .nav__menu > .nav__dup.nav__poll { display: block; }
+@media (min-width: 670px) and (max-width: 779px) {
+  .nav__links.nav__links--home > li.nav__top.nav__games { display: none; }
+  .nav__links.nav__links--home .nav__menu > li.nav__dup.nav__games { display: block; }
+}
+@media (min-width: 670px) and (max-width: 1118px) {
+  .nav__links.nav__links--sub > li.nav__top.nav__poll { display: none; }
+  .nav__links.nav__links--sub .nav__menu > li.nav__dup.nav__poll { display: block; }
+}
+@media (min-width: 670px) and (max-width: 1040px) {
+  .nav__links.nav__links--sub > li.nav__top.nav__ask { display: none; }
+  .nav__links.nav__links--sub .nav__menu > li.nav__dup.nav__ask { display: block; }
+}
+@media (min-width: 670px) and (max-width: 949px) {
+  .nav__links.nav__links--sub > li.nav__top.nav__community { display: none; }
+  .nav__links.nav__links--sub .nav__menu > li.nav__dup.nav__community { display: block; }
+}
+@media (min-width: 670px) and (max-width: 862px) {
+  .nav__links.nav__links--sub > li.nav__top.nav__photos { display: none; }
+  .nav__links.nav__links--sub .nav__menu > li.nav__dup.nav__photos { display: block; }
+}
+@media (min-width: 670px) and (max-width: 779px) {
+  .nav__links.nav__links--sub > li.nav__top.nav__games { display: none; }
+  .nav__links.nav__links--sub .nav__menu > li.nav__dup.nav__games { display: block; }
+}
+@media (min-width: 670px) and (max-width: 706px) {
+  .nav__links.nav__links--sub > li.nav__top.nav__connect { display: none; }
+  .nav__links.nav__links--sub .nav__menu > li.nav__dup.nav__connect { display: block; }
 }
 
 /* ---- Between the hamburger and 720px: keep the desktop row (overrides the old phone panel) ---- */
@@ -371,11 +418,6 @@ html:not(.fv-nav-js) .nav__more:focus-within > .nav__menu { display: block; }
     white-space: nowrap;
   }
   .nav-search__submit:hover { background: #0e4d73; }
-  /* Extra homepage fold only while the wider search field is in the header. */
-  @media (max-width: 1140px) {
-    .site-header:has(.nav-search) .nav__links--home > .nav__top.nav__events { display: none; }
-    .site-header:has(.nav-search) .nav__links--home .nav__menu > .nav__dup.nav__events { display: block; }
-  }
 }
 
 /* Phones and tablets: icon that expands to a bar under the fixed header */
