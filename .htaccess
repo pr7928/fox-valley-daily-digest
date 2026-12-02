@@ -1,6 +1,13 @@
 # Host-based canonical redirects. Do not send the custom domain into a loop.
 RewriteEngine On
 
+# Retired Picture of the Week URLs → Photo Gallery (Photo of the Month)
+RewriteRule ^picture-of-the-week/?$ /photos/ [R=301,L]
+RewriteRule ^photo/week/?$ /photos/ [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)utm_campaign=picture-of-the-week(&|$)
+RewriteRule ^photo/?$ /photos/? [R=301,L,QSD]
+
+
 # Temporary Hostinger subdomain → canonical domain
 RewriteCond %{HTTP_HOST} ^(www\.)?faithful-olivedrab-duck-36\.hostingersite\.com$ [NC]
 RewriteRule ^(.*)$ https://foxvalleydailydigest.com/$1 [R=301,L]
