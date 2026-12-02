@@ -1,0 +1,73 @@
+/* Non-linked social platform icons in the site footer. Decorative only. */
+.footer__social {
+  margin-top: 1.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(243, 231, 199, 0.18);
+  text-align: center;
+}
+.footer__social-label {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display, Fraunces, Georgia, serif);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  color: var(--gold-on-navy, #E0C45A);
+}
+.footer__social-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.7rem 1.05rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer__social-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.35rem;
+  min-width: 3.6rem;
+  color: var(--gold-soft, #F3E7C7);
+  cursor: default;
+  pointer-events: none;
+  text-decoration: none;
+}
+.footer__social-icon svg {
+  display: block;
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: currentColor;
+}
+.footer__social-name {
+  font-family: var(--font-ui, Outfit, "Source Sans 3", sans-serif);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--gold-on-navy, #E0C45A);
+}
+
+/* Compact / light footers (newsletter and archive). */
+footer:not(.site-footer) .footer__social {
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top-color: #D9D3C8;
+}
+footer:not(.site-footer) .footer__social-label,
+footer:not(.site-footer) .footer__social-name {
+  color: var(--navy, #0B3D5C);
+}
+footer:not(.site-footer) .footer__social-icon {
+  color: var(--navy, #0B3D5C);
+}
+
+@media (max-width: 400px) {
+  .footer__social-list { gap: 0.55rem 0.55rem; }
+  .footer__social-icon { min-width: 0; }
+  .footer__social-icon svg { width: 1.2rem; height: 1.2rem; }
+  .footer__social-name { font-size: 0.62rem; }
+}
