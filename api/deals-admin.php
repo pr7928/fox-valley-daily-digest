@@ -3,6 +3,7 @@
  * Token-protected moderation hook for Local Deals.
  * Used by fox-valley-digest/deals_queue.py. Sends no email.
  * Actions: export, show, set_status, set_featured, set_dates, expire, logo, stats, purge_test,
+ * delete (one deal by id + matching confirm_business; optional dry), 
  * guard_scan (text recheck), logo_queue + logo_set (held logo review).
  */
 declare(strict_types=1);
@@ -344,6 +345,62 @@ if ($action === 'stats') {
         'items' => $rows,
         'by_business' => array_values($byBiz),
     ]);
+}
+
+
+if ($action === 'delete') {
+    // Delete one deal by id. confirm_business must match business_name exactly.
+    // dry=true returns the deal, deal_events, and any legal_agreements rows without deleting.
+    // legal_agreements rows are included in the payload but are never deleted here.
+    $id = (int)($body['id'] ?? 0);
+    $confirm = trim((string)($body['confirm_business'] ?? ''));
+    $dry = !empty($body['dry']);
+    if ($id <= 0 || $confirm === '') {
+        poll_json(['ok' => false, 'error' => 'id and confirm_business required'], 400);
+    }
+    $stmt = $pdo->prepare('SELECT * FROM deals WHERE id = ?');
+    $stmt->execute([$id]);
+    $row = $stmt->fetch();
+    if (!$row) {
+        poll_json(['ok' => false, 'error' => 'not found'], 404);
+    }
+    if ((string)$row['business_name'] !== $confirm) {
+        poll_json(['ok' => false, 'error' => 'confirm_business does not match'], 409);
+    }
+    $evStmt = $pdo->prepare('SELECT * FROM deal_events WHERE deal_id = ? ORDER BY id');
+    $evStmt->execute([$id]);
+    $events = $evStmt->fetchAll();
+    $agreements = [];
+    try {
+        $agStmt = $pdo->prepare("SELECT * FROM legal_agreements WHERE source = 'deals' AND record_id = ? ORDER BY id");
+        $agStmt->execute([(string)$id]);
+        $agreements = $agStmt->fetchAll();
+    } catch (Throwable $e) {
+        $agreements = [];
+    }
+    $payload = [
+        'ok' => true,
+        'dry' => $dry,
+        'id' => $id,
+        'item' => deals_admin_row($row),
+        'events' => $events,
+        'legal_agreements' => $agreements,
+        'legal_agreements_kept' => true,
+    ];
+    if ($dry) {
+        poll_json($payload);
+    }
+    deals_delete_logo((string)($row['logo_ref'] ?? ''), (string)($row['logo_type'] ?? ''));
+    $delEv = $pdo->prepare('DELETE FROM deal_events WHERE deal_id = ?');
+    $delEv->execute([$id]);
+    $del = $pdo->prepare('DELETE FROM deals WHERE id = ? AND business_name = ?');
+    $del->execute([$id, $confirm]);
+    $payload['removed'] = $del->rowCount();
+    $payload['events_removed'] = $delEv->rowCount();
+    if ((int)$payload['removed'] < 1) {
+        poll_json(['ok' => false, 'error' => 'delete failed', 'id' => $id] + $payload, 500);
+    }
+    poll_json($payload);
 }
 
 if ($action === 'purge_test') {
