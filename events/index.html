@@ -19,10 +19,11 @@
   <link rel="stylesheet" href="../css/styles.css?v=89">
   <link rel="stylesheet" href="../vendor/leaflet/leaflet.css?v=1.9.4">
   <link rel="stylesheet" href="../vendor/leaflet-markercluster/MarkerCluster.css?v=1.5.3">
-  <link rel="stylesheet" href="../css/events.css?v=90">
+  <link rel="stylesheet" href="../css/events.css?v=92">
   <script src="../vendor/leaflet/leaflet.js?v=1.9.4" defer></script>
   <script src="../vendor/leaflet-markercluster/leaflet.markercluster.js?v=1.5.3" defer></script>
-  <script src="../js/events.js?v=90" defer></script>
+  <script src="../js/events.js?v=92" defer></script>
+  <script src="../js/submit.js?v=92" defer></script>
   <script src="../js/main.js?v=85" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Events Map & Calendar · Fox Valley Daily Digest", "url": "https://foxvalleydailydigest.com/events/", "description": "Interactive map and calendar of upcoming events in Batavia, Geneva, and St. Charles, Illinois. Filter by town, date, family friendly, or free, and add any event to your own calendar.", "about": [{"@type": "City", "name": "Batavia, Illinois"}, {"@type": "City", "name": "Geneva, Illinois"}, {"@type": "City", "name": "St. Charles, Illinois"}]}</script>
   <link rel="stylesheet" href="../css/nav.css?v=900e5e2894"><link rel="stylesheet" href="../css/push.css?v=86"><script src="../js/nav-more.js?v=435afd8837" defer></script><script src="../js/push.js?v=86" defer></script>
@@ -77,7 +78,8 @@
       </div>
     </section>
     <section class="section section--paper ev-map-section" id="ev-map-section" aria-labelledby="ev-map-title">
-      <div class="wrap" id="ev-app" data-v="85">
+      <div class="wrap ev-shell page-shell page-shell--section" id="ev-app" data-v="92">
+        <div class="main-col ev-main">
         <h2 class="visually-hidden" id="ev-map-title">Filters and Map</h2>
         <a class="ev-skip" href="#ev-calendar">Skip the map and go to the calendar and list</a>
         <p class="ev-status" id="ev-loading" role="status">Loading events…</p>
@@ -117,10 +119,7 @@
           </ul>
           <p class="ev-map-note" id="ev-map-note"></p>
         </div>
-      </div>
-    </section>
-    <section class="section section--cream ev-cal-section" id="ev-calendar" aria-labelledby="ev-cal-title">
-      <div class="wrap">
+        <section class="ev-cal-section" id="ev-calendar" aria-labelledby="ev-cal-title">
         <div class="ev-cal-head">
           <h2 class="today-title" id="ev-cal-title">Calendar</h2>
           <div class="ev-toggle" role="group" aria-label="Calendar view">
@@ -149,12 +148,115 @@
             <button type="button" class="ev-btn ev-more" id="ev-more" hidden></button>
           </div>
         </div>
+        </section>
+        </div>
+      <aside class="sidebar ev-sidebar" id="submit-event" aria-label="Submit Events and Tips">
+        <div class="sidebar-stack">
+          <div class="side-card ev-submit-card">
+            <div class="ev-submit-card__head">
+              <p class="ev-submit-card__kicker">For Nonprofits, Schools &amp; Local Businesses</p>
+              <h2 class="ev-submit-card__title">Submit Events &amp; Tips</h2>
+            </div>
+            <div class="ev-submit-card__body">
+              <p class="submit-lead ev-submit-card__lead">Takes about a minute. Most posts appear on the section you pick right away; a few get a quick review first.</p>
+              <form class="submit-form ev-submit-form" id="submit-form" method="post" action="/api/submit.php" novalidate>
+                <p class="submit-error" role="alert" hidden></p>
+                <fieldset class="submit-kinds">
+                  <legend>What are you sending?</legend>
+                  <div class="submit-kinds__row">
+                    <label class="kind-pill"><input type="radio" name="kind" value="event" required checked><span>Event</span></label>
+                    <label class="kind-pill"><input type="radio" name="kind" value="fundraiser"><span>Fundraiser</span></label>
+                    <label class="kind-pill"><input type="radio" name="kind" value="tip"><span>News tip</span></label>
+                  </div>
+                </fieldset>
+                <div class="submit-grid">
+                  <div class="sf sf--wide">
+                    <label for="sf-section">Where should this be posted?</label>
+                    <select id="sf-section" name="section" required>
+                      <option value="">Choose the best section</option>
+                      <option value="city-events">City Events — festivals, parades, city-sponsored events</option>
+                      <option value="local-business">Local Business Happenings — sales, dining, music, comedy, theater</option>
+                      <option value="schools">School Happenings — sports, band, theater, clubs, fundraisers</option>
+                      <option value="parks">Park District Happenings — programs, classes, trips</option>
+                      <option value="library">Library Happenings — programs, author visits, story times</option>
+                      <option value="forest-preserve">Forest Preserve Happenings — hikes, nature programs</option>
+                      <option value="trending-news">Trending News — news tips about the Tri-Cities</option>
+                      <option value="impacts">Impacts to Daily Life — road work, closures, outages</option>
+                      <option value="city-business">City Business — meetings, new businesses, developments</option>
+                      <option value="attractions">Attractions — downtown attractions</option>
+                    </select>
+                  </div>
+                  <div class="sf">
+                    <label for="sf-city">City</label>
+                    <select id="sf-city" name="city" required>
+                      <option value="">Choose a city</option>
+                      <option value="batavia">Batavia</option>
+                      <option value="geneva">Geneva</option>
+                      <option value="st-charles">St. Charles</option>
+                      <option value="all">All three cities</option>
+                    </select>
+                  </div>
+                  <div class="sf">
+                    <label for="sf-starts">Date &amp; time <span class="sf-opt" data-when-opt>(required for events and fundraisers)</span></label>
+                    <input id="sf-starts" name="starts" type="datetime-local" required>
+                  </div>
+                  <div class="sf sf--wide">
+                    <label for="sf-title">Title</label>
+                    <input id="sf-title" name="title" type="text" required minlength="4" maxlength="120" placeholder="Holiday Pancake Breakfast">
+                  </div>
+                  <div class="sf sf--wide">
+                    <label for="sf-location">Location or address <span class="sf-opt">(optional)</span></label>
+                    <input id="sf-location" name="location" type="text" maxlength="150" autocomplete="street-address" placeholder="Batavia VFW, 645 S. River St.">
+                  </div>
+                  <div class="sf sf--wide">
+                    <label for="sf-description">Short description</label>
+                    <textarea id="sf-description" name="description" required maxlength="400" rows="4" placeholder="What is it, who is it for, and what does it cost?"></textarea>
+                    <p class="sf-count"><span data-desc-count>0</span>/400</p>
+                  </div>
+                  <div class="sf sf--wide">
+                    <label for="sf-link">Link for more info <span class="sf-opt">(optional)</span></label>
+                    <input id="sf-link" name="link" type="text" inputmode="url" maxlength="400" autocomplete="url" placeholder="yourwebsite.org/event">
+                  </div>
+                  <div class="sf sf--wide">
+                    <label for="sf-org">Organization, school, or business</label>
+                    <input id="sf-org" name="org" type="text" required maxlength="100" autocomplete="organization">
+                  </div>
+                  <div class="sf">
+                    <label for="sf-contact">Your name <span class="sf-opt">(private)</span></label>
+                    <input id="sf-contact" name="contact_name" type="text" required maxlength="80" autocomplete="name">
+                  </div>
+                  <div class="sf">
+                    <label for="sf-email">Your email <span class="sf-opt">(private)</span></label>
+                    <input id="sf-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email">
+                  </div>
+                </div>
+                <div class="ask-hp" aria-hidden="true">
+                  <label for="sf-website">Leave this field blank</label>
+                  <input type="text" id="sf-website" name="website" tabindex="-1" autocomplete="off">
+                </div>
+                <p class="submit-privacy"><strong>Your privacy matters.</strong> Your name and email are never published. We only use them if we have a question about your post, and we never sell, rent, or share any personal information you give us.</p>
+                <button class="btn btn--gold submit-btn" type="submit">Post It</button>
+              </form>
+              <div class="submit-thanks" hidden tabindex="-1">
+                <p class="submit-thanks__label" data-thanks-label>Posted</p>
+                <p data-thanks-message></p>
+                <p class="submit-thanks__links"><a class="btn btn--gold" data-thanks-link href="../" hidden>See It</a> <a class="btn submit-again" href="#submit-event" data-thanks-again>Submit Another</a></p>
+              </div>
+              <p class="submit-fine">Posts show on the section you choose until the event date passes (news tips stay up for two weeks). Text only, no photos. We may remove anything off-topic. Questions about how things work in town? Try <a href="../ask/">Ask the Digest</a>.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
       </div>
     </section>
     <section class="section section--paper ev-about" aria-labelledby="ev-about-title">
       <div class="wrap">
         <h2 class="section__title" id="ev-about-title">Where This Comes From</h2>
-        <p>Events come from the public calendars of the three libraries, the cities, school districts, park districts, chambers of commerce, and the Kane County Forest Preserve District. Each listing links to its source, so check there for the latest times and any changes. We tag an event Free or Family Friendly only when its source says so; if a listing does not say, it carries no tag. Pins marked approximate sit at the middle of the area the source names. Know about an event that is missing? <a href="../submit/">Submit an event</a>.</p>
+        <p>Events come from the public calendars of the three libraries, the cities, school districts, park districts, chambers of commerce, and the Kane County Forest Preserve District. Each listing links to its source, so check there for the latest times and any changes. We tag an event Free or Family Friendly only when its source says so; if a listing does not say, it carries no tag. Pins marked approximate sit at the middle of the area the source names.</p>
+        <div class="ev-about__cta">
+          <p>Know about an event that is missing?</p>
+          <a class="btn btn--gold ev-submit-jump" href="#submit-event">Submit an Event</a>
+        </div>
         <p class="ev-fine" id="ev-updated"></p>
         <p class="ev-fine">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors. Map display by <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a>. Event times are America/Chicago.</p>
       </div>

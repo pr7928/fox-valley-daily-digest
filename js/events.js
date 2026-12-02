@@ -464,6 +464,21 @@
     $("#ev-month-wrap").hidden = v !== "month";
     $("#ev-list-wrap").hidden = v !== "list";
   }
+  function revealDayPanel() {
+    var p = $("#ev-day-panel");
+    if (!S.day || !p || !p.scrollIntoView) return;
+    p.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function showDay(ds) {
+    S.day = ds;
+    render(false);
+    revealDayPanel();
+  }
+  function toggleDay(ds) {
+    S.day = (S.day === ds ? "" : ds);
+    render(false);
+    if (S.day) revealDayPanel();
+  }
   function renderMonth() {
     var grid = $("#ev-grid"), ym = S.month || TODAY.slice(0, 7);
     var y = +ym.slice(0, 4), m = +ym.slice(5, 7);
@@ -478,23 +493,47 @@
     cells.forEach(function (ds) {
       if (!ds) { grid.appendChild(el("div", { "class": "ev-day ev-day--blank", "aria-hidden": "true" })); return; }
       var evs = eventsOn(ds), n = evs.length;
-      var b = el("button", { type: "button", "class": "ev-day" + (ds === TODAY ? " is-today" : "") + (n ? " has-events" : "") + (ds === S.day ? " is-selected" : ""), "data-date": ds,
-        "aria-pressed": String(ds === S.day), "aria-label": longDay(ds) + ", " + (n ? n + (n === 1 ? " event" : " events") : "no events") + (ds === TODAY ? ", today" : "") });
-      b.appendChild(el("span", { "class": "ev-day__num", text: String(+ds.slice(8)) }));
+      var cell = el("div", { "class": "ev-day" + (ds === TODAY ? " is-today" : "") + (n ? " has-events" : "") + (ds === S.day ? " is-selected" : ""), "data-date": ds, role: "group", "aria-label": longDay(ds) });
+      var pick = el("button", { type: "button", "class": "ev-day__pick",
+        "aria-pressed": String(ds === S.day), "aria-label": longDay(ds) + ", " + (n ? n + (n === 1 ? " event" : " events") : "no events") + (ds === TODAY ? ", today" : "") + ". Show this day's events." });
+      pick.appendChild(el("span", { "class": "ev-day__num", text: String(+ds.slice(8)) }));
+      if (n) pick.appendChild(el("span", { "class": "ev-day__count", text: String(n) }));
       if (n) {
-        b.appendChild(el("span", { "class": "ev-day__count", text: String(n) }));
-        var pv = el("span", { "class": "ev-day__preview", "aria-hidden": "true" });
-        evs.slice(0, 2).forEach(function (e) { pv.appendChild(el("span", { "class": "ev-day__item ev-day__item--" + TOWN_SLUG[e.town], text: e.title })); });
-        if (n > 2) pv.appendChild(el("span", { "class": "ev-day__more", text: "+" + (n - 2) + " more" }));
-        b.appendChild(pv);
         var dots = el("span", { "class": "ev-day__dots", "aria-hidden": "true" });
         var seen = {};
         evs.forEach(function (e) { if (!seen[e.town]) { seen[e.town] = 1; dots.appendChild(el("i", { "class": "ev-dot ev-dot--" + TOWN_SLUG[e.town] })); } });
-        b.appendChild(dots);
+        pick.appendChild(dots);
       }
-      b.addEventListener("click", function () { S.day = (S.day === ds ? "" : ds); render(false); var p = $("#ev-day-panel"); if (S.day && p && p.scrollIntoView && window.matchMedia && window.matchMedia("(max-width: 900px)").matches) p.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
-      grid.appendChild(b);
+      pick.addEventListener("click", function (ev) { ev.stopPropagation(); toggleDay(ds); });
+      cell.appendChild(pick);
+      if (n) {
+        var pv = el("div", { "class": "ev-day__preview" });
+        evs.slice(0, 2).forEach(function (e) {
+          if (e.url) {
+            var a = el("a", { "class": "ev-day__item ev-day__item--" + TOWN_SLUG[e.town], href: e.url, target: "_blank", rel: "noopener noreferrer", title: e.title },
+              [e.title, el("span", { "class": "visually-hidden", text: " (opens in a new tab)" })]);
+            a.addEventListener("click", function (ev) { ev.stopPropagation(); });
+            pv.appendChild(a);
+          } else {
+            var stub = el("button", { type: "button", "class": "ev-day__item ev-day__item--" + TOWN_SLUG[e.town], title: e.title, text: e.title });
+            stub.addEventListener("click", function (ev) { ev.stopPropagation(); showDay(ds); });
+            pv.appendChild(stub);
+          }
+        });
+        if (n > 2) {
+          var more = el("button", { type: "button", "class": "ev-day__more", text: "+" + (n - 2) + " More", "aria-label": "Show all " + n + " events on " + longDay(ds) });
+          more.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); showDay(ds); });
+          pv.appendChild(more);
+        }
+        cell.appendChild(pv);
+      }
+      cell.addEventListener("click", function (ev) {
+        if (ev.target.closest("a, button")) return;
+        toggleDay(ds);
+      });
+      grid.appendChild(cell);
     });
+
     // prev / next month
     var prev = addMonth(ym, -1), next = addMonth(ym, 1);
     $("#ev-prev").setAttribute("aria-label", "Previous month, " + monthName(prev));
@@ -574,6 +613,45 @@
     $("#ev-more").addEventListener("click", function () { listShown += LIST_PAGE; renderList(); });
     window.addEventListener("popstate", function () { readURL(); render(true); });
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") $$("details.ev-cal[open]").forEach(function (d) { d.removeAttribute("open"); }); });
+    bindSubmitJump();
+  }
+  function firstSubmitField() {
+    var box = document.getElementById("submit-event");
+    if (!box) return null;
+    return box.querySelector("#sf-section") || box.querySelector("input:not([tabindex='-1']):not([type='hidden']), select, textarea");
+  }
+  function jumpToSubmit(ev) {
+    var box = document.getElementById("submit-event");
+    if (!box) return;
+    if (ev) ev.preventDefault();
+    if (history.replaceState) history.replaceState(null, "", "#submit-event");
+    box.scrollIntoView({ behavior: "smooth", block: "start" });
+    var first = firstSubmitField();
+    setTimeout(function () { if (first && first.focus) first.focus(); }, 400);
+  }
+  function bindSubmitJump() {
+    $$('a[href="#submit-event"], .ev-submit-jump').forEach(function (a) {
+      a.addEventListener("click", jumpToSubmit);
+    });
+    var again = document.querySelector("[data-thanks-again]");
+    if (again) {
+      again.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        var form = document.getElementById("submit-form");
+        var thanks = document.querySelector(".submit-thanks");
+        if (thanks) thanks.hidden = true;
+        if (form) {
+          form.hidden = false;
+          form.reset();
+          var evRadio = form.querySelector("[name='kind'][value='event']");
+          if (evRadio) evRadio.checked = true;
+          var count = form.querySelector("[data-desc-count]");
+          if (count) count.textContent = "0";
+        }
+        jumpToSubmit();
+      });
+    }
+    if (location.hash === "#submit-event") setTimeout(function () { jumpToSubmit(); }, 80);
   }
 
   function start(data) {
