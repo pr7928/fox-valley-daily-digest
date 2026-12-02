@@ -27,7 +27,8 @@
     .hero p{margin:0 0 .8rem}
     .hero ul{padding-left:1.2rem;margin:.2rem 0 0}
     .hero li{margin:.25rem 0}
-    .sample{margin-top:2.4rem;margin-bottom:3rem;scroll-margin-top:5rem}
+    html{scroll-padding-top:calc(var(--header-h, 4.25rem) + 1.25rem)}
+    .sample{margin-top:2.4rem;margin-bottom:3rem;scroll-margin-top:calc(var(--header-h, 4.25rem) + 1.25rem)}
     .sample h2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(1.5rem,2.6vw,2rem);color:#0B3D5C;margin:0 0 .8rem}
     .sample iframe{width:100%;max-width:100%;min-height:1100px;border:1px solid #E2DDD4;border-radius:14px;background:#FFFCF7;display:block;margin:0 auto 1.2rem}
     .sample p{margin:0 0 .8rem;color:#4E5359}
@@ -140,15 +141,29 @@
   <script>
     (function () {
       var frame = document.getElementById("nl-sample");
-      if (!frame) return;
-      function fit() {
-        try {
-          var doc = frame.contentDocument || frame.contentWindow.document;
-          var h = Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight, 800);
-          frame.style.height = h + "px";
-        } catch (e) {}
+      var sample = document.getElementById("sample");
+      function reveal() {
+        if (!sample || location.hash !== "#sample") return;
+        var header = document.querySelector(".site-header");
+        var top = sample.getBoundingClientRect().top;
+        var hb = header ? header.getBoundingClientRect().bottom : 0;
+        if (top < hb + 16) window.scrollBy(0, top - hb - 16);
       }
-      frame.addEventListener("load", fit);
+      function fit() {
+        if (frame) {
+          try {
+            var doc = frame.contentDocument || frame.contentWindow.document;
+            var h = Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight, 800);
+            frame.style.height = h + "px";
+          } catch (e) {}
+        }
+        reveal();
+      }
+      if (frame) frame.addEventListener("load", fit);
+      window.addEventListener("load", reveal);
+      window.addEventListener("hashchange", reveal);
+      if (document.readyState === "complete") reveal();
+      else document.addEventListener("DOMContentLoaded", reveal);
     })();
   </script>
   </main>
