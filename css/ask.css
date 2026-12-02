@@ -130,11 +130,13 @@
   .ask-thread { padding: .9rem .85rem .95rem; }
 }
 
-/* Your Question label: slow red pulse on the Ask sidebar form.
-   Color only (no layout shift). Static red when the reader prefers reduced motion. */
+/* Ask Your Question label: slow red pulse on the Ask sidebar form.
+   Color only (no layout shift). Keep the words on one line.
+   Static red when the reader prefers reduced motion. */
 .ask-page .ask-form > label[for="ask-question"]:not(.visually-hidden),
 .ask-page .ask-form > label.ask-question-label:not(.visually-hidden) {
   color: #07283C;
+  white-space: nowrap;
   animation: ask-question-pulse 2.8s ease-in-out infinite;
 }
 @keyframes ask-question-pulse {
