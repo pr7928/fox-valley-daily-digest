@@ -129,3 +129,29 @@
   .ask-invite { font-size: .9rem; }
   .ask-thread { padding: .9rem .85rem .95rem; }
 }
+
+/* Your Question label: slow red pulse on the Ask sidebar form.
+   Color only (no layout shift). Static red when the reader prefers reduced motion. */
+.ask-page .ask-form > label[for="ask-question"]:not(.visually-hidden),
+.ask-page .ask-form > label.ask-question-label:not(.visually-hidden) {
+  color: #07283C;
+  animation: ask-question-pulse 2.8s ease-in-out infinite;
+}
+@keyframes ask-question-pulse {
+  0%, 100% {
+    color: #07283C;
+    text-shadow: 0 0 0 transparent;
+  }
+  50% {
+    color: #c62828;
+    text-shadow: 0 0 0.4em rgba(198, 40, 40, 0.4);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ask-page .ask-form > label[for="ask-question"]:not(.visually-hidden),
+  .ask-page .ask-form > label.ask-question-label:not(.visually-hidden) {
+    animation: none;
+    color: #c62828;
+    text-shadow: none;
+  }
+}
