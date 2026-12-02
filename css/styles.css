@@ -1160,6 +1160,25 @@ a.edition:hover {
 .story__title a { color: inherit; text-decoration: none; }
 .story__title a:hover { color: var(--river); text-decoration: underline; }
 .story__summary { margin: 0 0 0.4rem; font-size: 1rem; line-height: 1.55; color: var(--ink); }
+.story__dek {
+  margin: 0 0 0.5rem;
+  font-size: 1.02rem;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--navy);
+}
+.story__reminders {
+  margin: 0.15rem 0 0.55rem;
+  padding: 0 0 0 1.2rem;
+}
+.story__reminders li {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.story__reminders li:last-child { margin-bottom: 0; }
+.story--article { padding: 0.95rem 1.05rem 0.85rem; }
 .story__meta {
   margin: 0;
   font-family: var(--font-ui);

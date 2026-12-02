@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-02T04:25:46-06:00",
+ "fetched_at": "2026-12-02T04:17:28-06:00",
  "stale": false,
  "gauges": [
   {
@@ -18,16 +18,16 @@
   },
   {
    "usgs": "05551540",
-   "stage_ft": 11.38,
-   "flow_cfs": 894,
+   "stage_ft": 11.37,
+   "flow_cfs": 879,
    "trend": "Rising slightly",
-   "change_ft": 0.07,
+   "change_ft": 0.06,
    "hours": 24,
    "category": "no_flooding",
    "category_label": "No flooding",
-   "below_action_ft": 1.62,
+   "below_action_ft": 1.63,
    "action_ft": 13,
-   "stage_label": "4:00 AM CT Dec. 2, 2026",
+   "stage_label": "3:00 AM CT Dec. 2, 2026",
    "flow_source": "USGS"
   },
   {
