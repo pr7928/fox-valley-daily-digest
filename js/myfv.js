@@ -109,12 +109,16 @@
       prioritize($all("a", nav), function (n) { return town && n.getAttribute("data-city") === town; });
     });
     // Section pages: the visitor's town block first among the town blocks, and its tab first.
+    // Attractions stays Batavia, Geneva, St. Charles at all times (Paul, Dec. 1, 2026).
+    var isAttractionsPage = !!(doc.querySelector(".attr-city, .attr-grid") || /\/sections\/attractions\.html$/.test(location.pathname));
     var blocks = $all(".city-block[data-city], .city-block#batavia, .city-block#geneva, .city-block#st-charles");
     var seen = [];
     blocks = blocks.filter(function (b) { if (seen.indexOf(b) > -1) return false; seen.push(b); return true; });
-    prioritize(blocks, function (n) { return anchor && n.id === anchor; });
     var tabs = $all(".city-tabs__link").filter(function (a) { return /#(batavia|geneva|st-charles)$/.test(a.getAttribute("href") || ""); });
-    prioritize(tabs, function (a) { return anchor && a.getAttribute("href") === "#" + anchor; });
+    if (!isAttractionsPage) {
+      prioritize(blocks, function (n) { return anchor && n.id === anchor; });
+      prioritize(tabs, function (a) { return anchor && a.getAttribute("href") === "#" + anchor; });
+    }
     tabs.forEach(function (a) { a.classList.toggle("is-myfv", !!anchor && a.getAttribute("href") === "#" + anchor); });
     // Schools: the visitor's district card first.
     prioritize($all(".pulse-card[data-district]"), function (n) { return p.district && n.getAttribute("data-district") === p.district; });
