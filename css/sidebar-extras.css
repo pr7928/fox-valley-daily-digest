@@ -12,7 +12,7 @@
   .sidebar-stack > .side-extras { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
 }
 .side-extras { margin: 0; min-width: 0; grid-column: 1 / -1; }
-.side-extras__stick { display: flex; flex-direction: column; gap: 1rem; flex: 0 0 auto; }
+.side-extras__stick { display: flex; flex-direction: column; gap: var(--sidebar-gap, 14px); flex: 0 0 auto; width: 100%; box-sizing: border-box; }
 @media (min-width: 1024px) {
   .side-extras__stick.is-filled { flex: 1 1 auto; }
   .side-extras__stick.is-filled > .sx-card { flex: 1 1 auto; }
@@ -93,10 +93,14 @@
 
 @media (prefers-reduced-motion: reduce) { .sx-more span { transition: none; } }
 
-/* Tablets: pair the short boxes so the stack stays compact and even. */
+/* Tablets: keep one column so every box is the same width as the one above and below. */
 @media (min-width: 700px) and (max-width: 1023px) {
-  .side-extras__stick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
-  .side-extras__stick > .sx-card--motd,
-  .side-extras__stick > .sx-card--weekend { grid-column: 1 / -1; }
+  .side-extras__stick { display: flex; flex-direction: column; gap: var(--sidebar-gap, 14px); }
 }
 .sx-card[hidden] { display: none; }
+
+/* sidebar-rhythm-extras: fill the column; use the shared gap (Dec. 1, 2026). */
+.side-extras, .side-extras__stick { width: 100%; max-width: none; box-sizing: border-box; }
+.side-extras__stick > .sx-card, .side-extras__stick > .side-card {
+  width: 100%; max-width: none; box-sizing: border-box; margin: 0;
+}

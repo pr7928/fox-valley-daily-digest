@@ -741,7 +741,7 @@ html:not(.fv-nav-js) .nav__more:focus-within > .nav__menu { display: block; }
 @media (prefers-reduced-motion: reduce) { .listings-card--fv .listings-card__go { transition: none; } }
 /* ---- Free Weekly Newsletter sidebar card, under Search (site_search.newsletter_card_html, Dec. 1, 2026) ---- */
 .sidebar-search-block > .side-card--newsletter {
-  display: flex; align-items: center; gap: 0.7rem; margin-top: 0.5rem; padding: 0.7rem 0.8rem 0.7rem 0.75rem;
+  display: flex; align-items: center; gap: 0.7rem; margin: 0; padding: 0.7rem 0.8rem 0.7rem 0.75rem;
   box-sizing: border-box; width: 100%; min-height: 64px; text-decoration: none; color: #FFFCF7;
   background: var(--navy); border: 2px solid var(--gold); border-radius: var(--radius, 14px);
   background-image: radial-gradient(120% 160% at 100% 0%, rgba(201, 162, 39, 0.22) 0%, transparent 55%);
@@ -811,3 +811,7 @@ main + .wk-signup, #comments.fv-comments + .wk-signup { border-top: 0; }
   background: #FBF6EC; border-radius: 16px; border: 1px solid rgba(201, 162, 39, 0.55); border-top: 5px solid var(--gold, #C9A227);
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
+
+/* sidebar-rhythm-nav: keep newsletter/listings flush in the shared sidebar gap (Dec. 1, 2026). */
+.sidebar-search-block > .side-card--newsletter { margin: 0; width: 100%; max-width: none; box-sizing: border-box; }
+.sidebar-stack > .side-card--listings.listings-card--fv { width: 100%; max-width: none; margin: 0; box-sizing: border-box; }

@@ -1879,7 +1879,7 @@ a.edition:hover {
 }
 
 /* ---------- Weekly poll sidebar (homepage + section pages) ---------- */
-:root { --sidebar-w: 19.5rem; --tap: 44px; }
+:root { --sidebar-w: 19.5rem; --tap: 44px; --sidebar-gap: 14px; }
 
 .page-shell {
   display: grid;
@@ -1945,7 +1945,7 @@ a.edition:hover {
 }
 
 
-.sidebar-stack { display: flex; flex-direction: column; gap: 1rem; }
+.sidebar-stack { display: flex; flex-direction: column; gap: var(--sidebar-gap, 14px); align-items: stretch; }
 .side-card {
   background: var(--paper);
   border: 1px solid var(--card-border);
@@ -2325,22 +2325,24 @@ a.edition:hover {
   .page-shell > .sp-body { order: 1; }
   .side-card--poll { position: static; box-shadow: 0 10px 26px rgba(11, 61, 92, 0.08); }
   .ad--half { display: none; }
+  .sidebar-stack > .side-card--ad:has(.ad--half) { display: none; }
   .sidebar-stack {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 1rem;
-    align-items: start;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sidebar-gap, 14px);
+    align-items: stretch;
   }
   .side-card--poll,
   .side-card--ask { grid-column: 1 / -1; }
 }
 @media (max-width: 767px) {
+  :root { --sidebar-gap: 12px; }
   .page-shell .top-stories {
     grid-template-columns: 1fr;
     grid-template-rows: none;
   }
   .page-shell .inside-grid { grid-template-columns: 1fr; }
-  .sidebar-stack { grid-template-columns: 1fr; }
+  .sidebar-stack { display: flex; flex-direction: column; gap: var(--sidebar-gap, 12px); }
   .ad--rect {
     height: auto;
     min-height: 0;
@@ -2832,7 +2834,7 @@ a.edition:hover {
 .sidebar-search-block {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--sidebar-gap, 14px);
   width: 100%;
   min-width: 0;
 }
@@ -3314,4 +3316,63 @@ a.edition:hover {
 @media (prefers-reduced-motion: reduce) {
   .ad-slot.house-ad { transition: none; }
   .ad-slot.house-ad:hover, .ad-slot.house-ad:focus-visible { transform: none; }
+}
+
+/* ---------- Sidebar rhythm: even, tighter gaps and equal card widths (Dec. 1, 2026) ----------
+   One shared --sidebar-gap (14px desktop, 12px at 767px and below). The stack is a
+   single column at every width so each box matches the one above and below.
+   Cards fill the column; ad slots drop the 300px cap and centering when they
+   sit in the sidebar. Do not change a card's internal padding. */
+.sidebar,
+.sidebar-stack,
+.sidebar-search-block,
+.side-extras,
+.side-extras__stick {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+.sidebar-stack > *,
+.sidebar-search-block > *,
+.side-extras__stick > * {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  margin-top: 0;
+  margin-bottom: 0;
+  min-width: 0;
+}
+.sidebar-stack .side-card,
+.sidebar-stack .sx-card,
+.sidebar-stack .site-search,
+.sidebar-stack .ad-slot,
+.sidebar-search-block > .side-card {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  margin-left: 0;
+  margin-right: 0;
+}
+/* The inner house-ad is the visible box; the wrapper should not add a frame or inset. */
+.sidebar-stack > .side-card--ad {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  overflow: hidden;
+}
+.sidebar-stack > .side-card--ad .ad-slot,
+.sidebar-stack > .side-card--ad .ad--rect,
+.sidebar-stack > .side-card--ad .ad--half {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+}
+@media (min-width: 700px) and (max-width: 1023px) {
+  .side-extras__stick {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sidebar-gap, 14px);
+  }
 }
