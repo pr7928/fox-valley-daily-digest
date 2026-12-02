@@ -16,8 +16,16 @@
   <meta property="og:title" content="New Here? Start Here · Fox Valley Daily Digest">
   <meta property="og:description" content="A short guide for new readers of Fox Valley Daily Digest: the daily sections, the Friday newsletter, alerts, My Day, events, local deals, and how to send us a tip or a photo.">
   <meta property="og:image" content="https://foxvalleydailydigest.com/images/og/latest.jpg">
-  <link rel="stylesheet" href="../css/styles.css?v=98">
-  <script src="../js/main.js?v=98" defer></script>
+  <link rel="stylesheet" href="../css/styles.css?v=100">
+  <script src="../js/main.js?v=100" defer></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
+  </script>
+  <link rel="stylesheet" href="../css/nav.css?v=5dcbea2d1e"><link rel="stylesheet" href="../css/push.css?v=100"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=100" defer></script><script src="../js/legal-consent.js?v=100" defer></script>
   <style>
     .welcome-page .wl-wrap { width: min(60rem, calc(100% - 2.5rem)); margin-inline: auto; padding-bottom: 3.2rem; }
     .welcome-page .wl-hero { text-align: center; margin: 0 auto 2rem; max-width: 42rem; }
@@ -46,7 +54,14 @@
       background: var(--paper); border: 1px solid var(--card-border); border-top: 3px solid #C9A227; border-radius: 10px; color: var(--navy); font-weight: 700; text-decoration: none; line-height: 1.25; }
     .welcome-page .wl-secs a:hover { background: #F7F3EB; }
     .welcome-page .wl-series { text-align: center; max-width: 44rem; margin: 0 auto 1.4rem; }
-    .welcome-page .wl-series p { margin: 0; font-size: 1.05rem; line-height: 1.7; color: var(--ink); }
+    .welcome-page .wl-series p { margin: 0 0 1rem; font-size: 1.05rem; line-height: 1.7; color: var(--ink); }
+    .welcome-page .wl-timing { width: 100%; border-collapse: collapse; text-align: left; font-size: .98rem; line-height: 1.45;
+      background: var(--paper); border: 1px solid var(--card-border); border-radius: 12px; overflow: hidden; }
+    .welcome-page .wl-timing th, .welcome-page .wl-timing td { padding: .65rem .8rem; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    .welcome-page .wl-timing thead th { font: 600 .72rem/1 "Outfit", system-ui, sans-serif; letter-spacing: .12em;
+      text-transform: uppercase; color: #7A5C0E; background: #F7F3EB; border-bottom: 2px solid #C9A227; }
+    .welcome-page .wl-timing tbody th { color: var(--navy); font-weight: 700; width: 3.2rem; }
+    .welcome-page .wl-timing tbody tr:last-child th, .welcome-page .wl-timing tbody tr:last-child td { border-bottom: 0; }
     .welcome-page .wl-sub { max-width: 40rem; margin: 0 auto; text-align: center; background: #FBF6EC; border: 1px solid rgba(201,162,39,.55); border-top: 5px solid #C9A227;
       border-radius: 16px; padding: 1.6rem 1.6rem 1.4rem; box-sizing: border-box; scroll-margin-top: 6rem; }
     .welcome-page .wl-sub img { width: 72px; height: 72px; background: #F7F3EB; border: 1px solid #E2DDD4; border-radius: 14px; padding: 6px; margin: 0 auto .6rem; display: block; }
@@ -65,14 +80,6 @@
       .welcome-page .wl-sub { padding: 1.3rem 1.1rem 1.2rem; }
     }
   </style>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
-  </script>
-  <link rel="stylesheet" href="../css/nav.css?v=5dcbea2d1e"><link rel="stylesheet" href="../css/push.css?v=98"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=98" defer></script>
 </head>
 <body class="welcome-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -125,7 +132,8 @@
         <ul class="wl-secs"><li><a href="../sections/impacts.html">Impacts to Daily Life</a></li><li><a href="../sections/schools.html">School Happenings</a></li><li><a href="../sections/city-business.html">City Business</a></li><li><a href="../sections/city-events.html">City Events</a></li><li><a href="../sections/trending-news.html">Trending News</a></li><li><a href="../sections/local-business.html">Local Business Happenings</a></li><li><a href="../sections/parks.html">Park District Happenings</a></li><li><a href="../sections/library.html">Library Happenings</a></li><li><a href="../sections/forest-preserve.html">Forest Preserve Happenings</a></li><li><a href="../sections/attractions.html">Attractions</a></li><li><a href="../sections/kane-county.html">Kane County Happenings</a></li><li><a href="../sections/new-illinois-laws.html">New Illinois Laws</a></li></ul>
         <section class="wl-series" aria-labelledby="wl-series-h">
           <h2 class="wl-h" id="wl-series-h">Your Three-Part Welcome Series</h2>
-          <p>When you subscribe, we’ll send three short welcome emails: one right away that covers the newsletter and the sections, one a couple of days later on alerts, My Day, events and deals, and one near the end of the first week on how to send us tips, photos and questions. Unsubscribe anytime with one click.</p>
+          <p>When you subscribe, we’ll send three short welcome emails the same day. Unsubscribe anytime with one click.</p>
+          <table class="wl-timing"><thead><tr><th>Email</th><th>When it arrives</th><th>What it covers</th></tr></thead><tbody><tr><th scope="row">1</th><td>Right away, on signup</td><td>The Friday newsletter and the daily sections</td></tr><tr><th scope="row">2</th><td>About 30 minutes after email 1</td><td>Alerts, My Day, events and deals</td></tr><tr><th scope="row">3</th><td>About 30 minutes after email 2</td><td>How to send us tips, photos and questions</td></tr></tbody></table>
         </section>
         <section class="wl-sub" id="subscribe" aria-labelledby="wl-sub-title">
           <img src="../images/brand/river-fox-icon.png" alt="" width="72" height="72">
@@ -133,6 +141,7 @@
           <h2 id="wl-sub-title">Get the Free Weekly Newsletter</h2>
           <p>One email every Friday at noon: what’s happening Friday afternoon through Sunday in Batavia, Geneva and St. Charles.</p>
           <div class="wl-form" data-reach-form="ec55867f-53f9-4af3-b317-850ac8a13933"></div>
+          <p class="legal-agree-note">By subscribing, you agree to our <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</p>
           <p class="wl-fine">Free. Unsubscribe anytime with one click. We never sell, rent or share your information.</p>
         </section>
         <p class="wl-more">Running a local business? <a href="../sponsor/">Become a Sponsor</a>. Want to know who we are? <a href="../about/">Read About the Digest</a>.</p>
@@ -166,7 +175,7 @@
         </div>
       </div>
       <div class="footer__legal">
-        <p>© 2026 Fox Valley Daily Digest · America/Chicago</p>
+        <p>© 2026 Fox Valley Daily Digest · America/Chicago · <a href="../legal/">Legal</a></p>
         <p>Not an official publication of any city government. Every story links to its original source.</p>
       </div>
     </div>
