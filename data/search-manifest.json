@@ -1,12 +1,12 @@
 {
   "ok": true,
-  "built_at": "2026-12-01T21:25:51-06:00",
+  "built_at": "2026-12-01T22:04:51-06:00",
   "timezone": "America/Chicago",
   "asset_v": "98",
   "index_version": "98",
   "index_url": "/data/search-index.json?v=98",
-  "entries": 925,
-  "pages": 92,
+  "entries": 942,
+  "pages": 93,
   "urls": [
     "/",
     "about/",
@@ -71,6 +71,7 @@
     "https://www.shawlocal.com/tags/batavia/",
     "index.html",
     "jobs/",
+    "legal/",
     "motivation/",
     "newsletter.html",
     "newsletter/archive/",
