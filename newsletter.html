@@ -20,14 +20,19 @@
     .top{background:#07283C;padding:.8rem 1.25rem}
     .top a{color:#FFFCF7;text-decoration:none;font:600 1rem Outfit,system-ui,sans-serif;display:inline-flex;align-items:center;gap:.6rem;min-height:44px}
     .top img{width:36px;height:36px;background:#FFFCF7;border-radius:8px;padding:2px}
-    .hero{width:100%;max-width:none;margin:2.2rem auto 0;padding:0 1.25rem;box-sizing:border-box}
-    .hero h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(2rem,4.5vw,3rem);line-height:1.1;margin:.2rem 0 .6rem;color:#0B3D5C}
-    .hero .k{font:600 .78rem Outfit,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7A5C0E}
-    .hero ul{padding-left:1.1rem;margin:.6rem 0 0} .hero li{margin:.2rem 0}
-    .sample{width:min(72rem,calc(100% - 2.5rem));margin:0 auto 3rem;padding:0}
-    .sample h2{font-family:Fraunces,Georgia,serif;font-weight:400;color:#0B3D5C;margin:0 0 .8rem}
-    .sample iframe{width:100%;max-width:700px;height:1100px;border:1px solid #E2DDD4;border-radius:14px;background:#fff;display:block}
+    .hero,.sample{width:min(46rem,calc(100% - 2.5rem));margin-left:auto;margin-right:auto;padding:0;box-sizing:border-box}
+    .hero{margin-top:2.2rem;margin-bottom:2rem}
+    .hero h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(2rem,4.5vw,2.6rem);line-height:1.15;letter-spacing:-0.02em;margin:.2rem 0 .6rem;color:#0B3D5C}
+    .hero .k{font:600 .78rem Outfit,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7A5C0E;margin:0 0 .25rem}
+    .hero p{margin:0 0 .8rem}
+    .hero ul{padding-left:1.2rem;margin:.2rem 0 0}
+    .hero li{margin:.25rem 0}
+    .sample{margin-top:2.4rem;margin-bottom:3rem;scroll-margin-top:5rem}
+    .sample h2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(1.5rem,2.6vw,2rem);color:#0B3D5C;margin:0 0 .8rem}
+    .sample iframe{width:100%;max-width:100%;min-height:1100px;border:1px solid #E2DDD4;border-radius:14px;background:#FFFCF7;display:block;margin:0 auto 1.2rem}
+    .sample p{margin:0 0 .8rem;color:#4E5359}
     footer{text-align:center;color:#4E5359;font-size:.85rem;padding:1.5rem 1rem 2.5rem}
+    @media (max-width:720px){.hero,.sample{width:min(46rem,calc(100% - 1.75rem))}}
   </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
@@ -70,9 +75,10 @@
     </div>
   </header>
   <div class="site-header-spacer" aria-hidden="true"></div>
+  <main id="main">
   <div class="hero">
     <div class="k">Three towns. One river. Every morning.</div>
-    <h1>This weekend in the Fox Valley</h1>
+    <h1>This Weekend in the Fox Valley</h1>
     <p>A free email that lands every <strong>Friday at noon</strong>, listing the weekend’s events city by city: Batavia, then Geneva, then St. Charles.</p>
     <ul>
       <li>Festivals, markets, Santa visits, library and park district programs</li>
@@ -108,7 +114,6 @@
     .wk-signup .wk-msg{min-height:1.2em;font-weight:600;color:#0B3D5C;margin:.5rem 0 0}
     .wk-signup .hp{position:absolute;left:-9999px}
     @media (max-width:640px){.wk-signup .wk-card{grid-template-columns:1fr;text-align:left}.wk-signup img{width:64px;height:64px}}
-    @media (max-width:720px){.sample{width:min(72rem,calc(100% - 1.75rem))}}
   </style>
     <div class="wrap">
   <div class="wk-card">
@@ -119,19 +124,34 @@
       <p>One email, every Friday at noon: what’s happening Friday afternoon through Sunday in Batavia, Geneva, and St. Charles.</p>
       <div class="wk-form" data-reach-form="ec55867f-53f9-4af3-b317-850ac8a13933"></div>
       <p class="wk-privacy"><strong>Your privacy matters.</strong> We only use your email to send the Fox Valley Daily Digest newsletter. We never sell, rent, or share any personal information you give us. You can unsubscribe anytime with one click at the bottom of any email.</p>
-      <p class="wk-fine">Free. Unsubscribe anytime with one click. <a href="newsletter.html" style="color:#0B3D5C">See a sample issue</a></p>
+      <p class="wk-fine">Free. Unsubscribe anytime with one click. <a href="#sample" style="color:#0B3D5C">See a Sample Issue</a></p>
     </div>
   </div>
     </div>
   <script src="https://cdn-reach.hostinger.com/js/embed.js" defer></script>
 </section>
 
-  <div class="sample">
-    <h2>See a sample issue</h2>
-    <iframe src="newsletter/sample.html" title="Sample weekend newsletter" loading="lazy" style="height:1800px"></iframe>
-    <p>Stay informed and in the loop—sign up for the FoxValleyDailyDigest weekly newsletter, where you will get the latest news delivered right to your inbox! Note: Every newsletter we send is kept on the site, newest first.</p>
+  <div class="sample" id="sample">
+    <h2>See a Sample Issue</h2>
+    <iframe src="newsletter/sample.html" title="Sample weekend newsletter" id="nl-sample" loading="lazy"></iframe>
+    <p>Stay informed and in the loop—sign up for the Fox Valley Daily Digest weekly newsletter, where you will get the latest news delivered right to your inbox! Note: Every newsletter we send is kept on the site, newest first.</p>
     <p><a href="newsletter/archive/">Browse past issues</a></p>
   </div>
+  <script>
+    (function () {
+      var frame = document.getElementById("nl-sample");
+      if (!frame) return;
+      function fit() {
+        try {
+          var doc = frame.contentDocument || frame.contentWindow.document;
+          var h = Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight, 800);
+          frame.style.height = h + "px";
+        } catch (e) {}
+      }
+      frame.addEventListener("load", fit);
+    })();
+  </script>
+  </main>
   <footer>© Fox Valley Daily Digest · <a href="/">foxvalleydailydigest.com</a> · <a href="/polls/">This week’s poll</a> · <a href="/ask/">Ask the Digest</a> · <a href="/photo/">Reader Photos</a> · <a href="/photos/">Photo Gallery</a>
         · <a href="/events/">Events Map &amp; Calendar</a> · <a href="/real-estate/">Real Estate</a> · <a href="/building/">What’s Being Built?</a> · <a href="/games/">Games</a></footer>
 </body>
