@@ -331,3 +331,9 @@ html.deals-coupon-open .site-header { visibility: hidden; pointer-events: none; 
 @media (prefers-reduced-motion: reduce) {
   .deals-chip, .deals-card, .deals-coupon { transition: none; }
 }
+
+/* The sponsor band already clears the sticky header, so the hero needs only a short gap. */
+.fv-sponsor-band + .deals-hero.section--first { padding-top: 1.4rem; }
+@media (max-width: 700px) {
+  .fv-sponsor-band + .deals-hero.section--first { padding-top: 1.1rem; }
+}
