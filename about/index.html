@@ -16,8 +16,16 @@
   <meta property="og:title" content="About Fox Valley Daily Digest · Fox Valley Daily Digest">
   <meta property="og:description" content="The mission of Fox Valley Daily Digest: honest, accurate local information every morning for Batavia, Geneva and St. Charles.">
   <meta property="og:image" content="https://foxvalleydailydigest.com/images/og/latest.jpg">
-  <link rel="stylesheet" href="../css/styles.css?v=97">
-  <script src="../js/main.js?v=97" defer></script>
+  <link rel="stylesheet" href="../css/styles.css?v=98">
+  <script src="../js/main.js?v=98" defer></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
+  </script>
+  <link rel="stylesheet" href="../css/nav.css?v=5dcbea2d1e"><link rel="stylesheet" href="../css/push.css?v=98"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=98" defer></script>
   <style>
     .about-page .about-wrap {
       width: min(42rem, calc(100% - 2.5rem));
@@ -102,6 +110,23 @@
     .about-page .about-block a:hover {
       color: #07283C;
     }
+    .about-page .about-legal-link {
+      text-align: center;
+      margin: 2.4rem 0 0;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--card-border, #d5cbb8);
+    }
+    .about-page .about-legal-link a {
+      font-family: var(--font-ui, "Outfit", system-ui, sans-serif);
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--navy);
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+    .about-page .about-legal-link a:hover {
+      color: #07283C;
+    }
     @media (max-width: 640px) {
       .about-page .about-wrap {
         width: min(42rem, calc(100% - 1.75rem));
@@ -112,14 +137,6 @@
       }
     }
   </style>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
-  </script>
-  <link rel="stylesheet" href="../css/nav.css?v=5dcbea2d1e"><link rel="stylesheet" href="../css/push.css?v=98"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=98" defer></script>
 </head>
 <body class="about-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -197,6 +214,7 @@
           <p>Have a story tip, an event or a photo to share? <a href="../submit/">Submit it here</a>, or <a href="../newsletter.html">subscribe</a> to get the Digest in your inbox every Friday.</p>
           <p>You can also become a <a href="../correspondents/">Neighborhood Correspondent</a> and send a few lines each week from your own corner of town. Adults 18 and up sign up themselves. Kids ages 8 to 17 can join too: a parent or guardian signs them up, every dispatch is edited before it is posted, and they get a first-name byline.</p>
         </section>
+        <p class="about-legal-link"><a href="../legal/">Read Our Legal Statements</a></p>
       </div>
     </section>
   </main>
@@ -225,7 +243,7 @@
         </div>
       </div>
       <div class="footer__legal">
-        <p>© 2026 Fox Valley Daily Digest · America/Chicago</p>
+        <p>© 2026 Fox Valley Daily Digest · America/Chicago · <a href="../legal/">Legal</a></p>
         <p>Not an official publication of any city government. Every story links to its original source.</p>
       </div>
     </div>
