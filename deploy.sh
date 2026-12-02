@@ -32,11 +32,13 @@ fi
 # Files publish.sh / build_web.py are expected to update.
 paths=()
 # PDFs are no longer published (Paul, Nov 30 2026); latest.pdf / archive/ are not uploaded.
+# Exception: files/test/ holds unlisted test PDFs and must stay in this list so an archive redeploy cannot delete them.
 # Feature pages (submit, games, jobs, ...) must stay in this list. If they
 # are omitted, a later archive redeploy can wipe them and the page returns 403.
 for p in manifest.json sections index.html newsletter.html newsletter sitemap.xml robots.txt \
          site.webmanifest manifest.webmanifest sw.js alerts favicon.ico data css js api polls photo \
-         submit games trivia jobs real-estate for-sale ask building connect correspondents community sponsor motivation deals visit fonts vendor .htaccess \
+         submit games trivia jobs real-estate for-sale ask building connect correspondents community sponsor motivation deals visit fonts vendor .htaccess files \
+
          images/city images/maps images/brand images/reader images/for-sale search \
          images/edition-cover.jpg images/edition-cover.webp \
          images/favicon.svg images/favicon-32.png images/favicon-48.png \

@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /screenshots/
+Disallow: /files/test/
 
 Sitemap: https://foxvalleydailydigest.com/sitemap.xml

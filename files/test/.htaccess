@@ -1,0 +1,4 @@
+# Unlisted test folder: keep these files out of search engines.
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
