@@ -73,9 +73,9 @@
   // ---- rendering ----
   var COPY = {
     loading: { note: "Checking…", btn: "", short: "", btnOff: true },
-    off: { note: "Free alerts on your phone or computer. Turn them off anytime.", btn: "Get Breaking News Alerts", short: "Get Alerts" },
-    working: { note: "Turning alerts on…", btn: "One Moment…", short: "One Moment…", btnOff: true },
-    on: { note: "Alerts are on for this device. You will only hear about serious local news.", btn: "Turn Off Alerts", short: "Turn Off" },
+    off: { note: "Free alerts on your phone or computer. Turn them off anytime.", shortNote: "Free on your phone or computer. Turn off anytime.", btn: "Get Breaking News Alerts", short: "Get Alerts" },
+    working: { note: "Turning alerts on…", shortNote: "Turning on…", btn: "One Moment…", short: "One Moment…", btnOff: true },
+    on: { note: "Alerts are on for this device. You will only hear about serious local news.", shortNote: "Alerts are on. You'll only hear about serious local news.", btn: "Turn Off Alerts", short: "Turn Off" },
     blocked: { note: "Notifications are blocked for this site. Allow them in your browser or phone settings, then come back and tap the button.", btn: "Alerts Are Blocked", short: "Blocked", btnOff: true },
     unsupported: { note: "This browser can’t receive alerts. Try Chrome, Edge, Firefox, or Safari on a newer device.", btn: "Not Available", short: "Not Available", btnOff: true },
     ios: { note: "On iPhone and iPad, alerts work after you add this site to your Home Screen.", btn: "How To Turn On Alerts", short: "How To" },
@@ -88,7 +88,11 @@
     roots.forEach(function (root) {
       root.setAttribute("data-push-state", state);
       var note = root.querySelector("[data-push-note]");
-      if (note) note.textContent = state === "error" ? errorText : c.note;
+      if (note) {
+        var text = state === "error" ? errorText : c.note;
+        if (state !== "error" && root.hasAttribute("data-push-card") && c.shortNote) text = c.shortNote;
+        note.textContent = text;
+      }
       var btn = root.querySelector("[data-push-toggle]");
       if (btn) {
         btn.textContent = (root.hasAttribute("data-push-card") ? c.short : c.btn) || "Get Alerts";
