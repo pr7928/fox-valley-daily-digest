@@ -26,6 +26,13 @@
    "cheapest_name": "Costco",
    "cheapest_address": "221 S Randall Rd, St. Charles",
    "avg_cheapest10": 3.22
+  },
+  "2026-12-02": {
+   "aaa_il": 3.694,
+   "cheapest": 3.19,
+   "cheapest_name": "Walmart",
+   "cheapest_address": "885 N Randall Rd, Batavia",
+   "avg_cheapest10": 3.474
   }
  }
 }

@@ -15,10 +15,11 @@
   <link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="../css/styles.css?v=99">
-  <link rel="stylesheet" href="../css/sponsor.css?v=78">
-  <script src="../js/connect.js?v=55" defer></script>
-  <script src="../js/main.js?v=99" defer></script>
+  <link rel="stylesheet" href="../css/styles.css?v=100">
+  <link rel="stylesheet" href="../css/sponsor.css?v=100">
+  <script src="../js/connect.js?v=100" defer></script>
+  <script src="../js/main.js?v=100" defer></script>
+  <link rel="stylesheet" href="../css/nav.css?v=5dcbea2d1e"><link rel="stylesheet" href="../css/push.css?v=100"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=100" defer></script><script src="../js/legal-consent.js?v=100" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -26,7 +27,6 @@
     gtag('js', new Date());
     gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
   </script>
-  <link rel="stylesheet" href="../css/nav.css?v=5dcbea2d1e"><link rel="stylesheet" href="../css/push.css?v=99"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=99" defer></script><script src="../js/legal-consent.js?v=99" defer></script>
 </head>
 <body class="connect-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -68,7 +68,7 @@
         <h1 class="today-title">Let’s Connect</h1>
         <p class="submit-lead">Have an idea for a walk, a book club, coffee, or a volunteer morning? Suggest a get-together for like-minded neighbors in Batavia, Geneva, and St. Charles. It’s a simple way to put yourself out there and meet people nearby.</p>
         <!-- FV:SPONSOR-CONNECT-TOP -->
-<div class="fv-sponsor-wrap fv-sponsor-wrap--connect-top"><aside class="fv-sponsor fv-sponsor--open" aria-label="Sponsorship"><a class="fv-sponsor__link" href="/sponsor/?placement=connect"><span class="fv-sponsor__tag">Sponsor</span><span class="fv-sponsor__by">Presented By</span><span class="fv-sponsor__logo fv-sponsor__logo--house"><img src="../images/brand/river-fox-icon.svg" width="32" height="32" alt=""></span><span class="fv-sponsor__msg"><strong>Featured Business.</strong> <span class="fv-sponsor__long">Be the neighborhood name readers see while they are planning a get-together.</span><span class="fv-sponsor__short">Be the name neighbors see here.</span></span><span class="fv-sponsor__cta">Feature Your Business <span aria-hidden="true">→</span></span></a></aside></div>
+<div class="fv-sponsor-wrap fv-sponsor-wrap--connect-top"><aside class="fv-sponsor fv-sponsor--open" aria-label="Sponsorship"><a class="fv-sponsor__link" href="/sponsor/?placement=connect"><span class="fv-sponsor__tag">Sponsor</span><span class="fv-sponsor__by">Presented By</span><span class="fv-sponsor__logo fv-sponsor__logo--house"><img src="../images/brand/river-fox-icon.svg" width="32" height="32" alt=""></span><span class="fv-sponsor__msg"><strong>Sponsor This Page.</strong> <span class="fv-sponsor__long">Reach neighbors in Batavia, Geneva and St. Charles who are looking to get together.</span><span class="fv-sponsor__short">Reach neighbors who want to get together.</span></span><span class="fv-sponsor__cta">Become a Sponsor <span aria-hidden="true">→</span></span></a></aside></div>
 <!-- /FV:SPONSOR-CONNECT-TOP -->
         <form class="submit-form" id="connect-form" method="post" action="/api/connect.php" novalidate>
           <p class="submit-error" role="alert" hidden></p>
@@ -161,14 +161,14 @@
           </div>
           <p class="submit-privacy cn-safety"><strong>Stay safe.</strong> Meet in a public place, and tell someone where you’re going. The Digest only lists suggestions — we don’t arrange or supervise get-togethers.</p>
           <p class="submit-privacy"><strong>Your privacy matters.</strong> Your email is never published. We only use it if we need to follow up about your listing, and we never sell, rent, or share any personal information you give us.</p>
-          <div class="legal-agree">
-  <label class="legal-agree__label" for="legal-agree-connect-form-1">
-    <input class="legal-agree__input" type="checkbox" id="legal-agree-connect-form-1" name="legal_agree" value="1" required aria-describedby="legal-agree-connect-form-1-error">
+<div class="legal-agree">
+  <label class="legal-agree__label" for="legal-agree-connect">
+    <input class="legal-agree__input" type="checkbox" id="legal-agree-connect" name="legal_agree" value="1" required aria-describedby="legal-agree-connect-error">
     <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
   </label>
-  <p class="legal-agree__error" id="legal-agree-connect-form-1-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+  <p class="legal-agree__error" id="legal-agree-connect-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
 </div>
-<button class="btn btn--gold submit-btn" type="submit">Post it</button>
+          <button class="btn btn--gold submit-btn" type="submit">Post it</button>
         </form>
         <div class="submit-thanks" hidden tabindex="-1">
           <p class="submit-thanks__label" data-thanks-label>Posted</p>
@@ -183,8 +183,8 @@
         <h2 class="today-title" id="board-title">Upcoming get-togethers</h2>
         <p class="submit-lead">Soonest first. Dated listings come down at the end of that day; recurring and flexible ones stay up for a few months.</p>
 <div class="cn-board" id="connect-board"><p class="cn-empty">No get-togethers are posted right now. If you have an idea, the form above is a great place to start.</p><div class="cn-list"></div></div>
-      <!-- FV:SPONSOR-CONNECT-BOTTOM -->
-<div class="fv-sponsor-wrap fv-sponsor-wrap--connect-bottom fv-sponsor-wrap--tall"><aside class="fv-sponsor fv-sponsor--open fv-sponsor--tall" aria-label="Sponsorship"><a class="fv-sponsor__link" href="/sponsor/?placement=event"><span class="fv-sponsor__tag">Sponsor</span><span class="fv-sponsor__by">Presented By</span><span class="fv-sponsor__logo fv-sponsor__logo--house"><img src="../images/brand/river-fox-icon.svg" width="64" height="64" alt=""></span><span class="fv-sponsor__msg"><strong>Promote Your Event.</strong> <span class="fv-sponsor__long">Share a walk, a concert, or a community night with morning readers in all three towns.</span><span class="fv-sponsor__short">Share your event with the three towns.</span></span><span class="fv-sponsor__cta">Promote Your Event <span aria-hidden="true">→</span></span></a></aside></div>
+        <!-- FV:SPONSOR-CONNECT-BOTTOM -->
+<div class="fv-sponsor-wrap fv-sponsor-wrap--connect-bottom fv-sponsor-wrap--tall"><aside class="fv-sponsor fv-sponsor--open fv-sponsor--tall" aria-label="Sponsorship"><a class="fv-sponsor__link" href="/sponsor/?placement=connect"><span class="fv-sponsor__tag">Sponsor</span><span class="fv-sponsor__by">Presented By</span><span class="fv-sponsor__logo fv-sponsor__logo--house"><img src="../images/brand/river-fox-icon.svg" width="64" height="64" alt=""></span><span class="fv-sponsor__msg"><strong>Hiring? Feature Your Job.</strong> <span class="fv-sponsor__long">Put an opening in front of local people who already live and work in the Fox Valley.</span><span class="fv-sponsor__short">Feature a local job opening.</span></span><span class="fv-sponsor__cta">Feature Your Job <span aria-hidden="true">→</span></span></a></aside></div>
 <!-- /FV:SPONSOR-CONNECT-BOTTOM -->
       </div>
     </section>
@@ -196,7 +196,8 @@
         · <a href="../polls/">This week’s poll</a>
         · <a href="../ask/">Ask the Digest</a>
         · <a href="../submit/">Submit an event or tip</a>
-        · <a href="../photo/">Reader Photos</a> · <a href="../photos/">Photo Gallery</a>
+        · <a href="../photo/">Reader Photos</a>
+        · <a href="../photos/">Photo Gallery</a>
         · <a href="../events/">Events Map &amp; Calendar</a>
             · <a href="../games/">Games</a>
         · <a href="./">Let’s Connect</a>
