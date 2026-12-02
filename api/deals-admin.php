@@ -2,7 +2,7 @@
 /**
  * Token-protected moderation hook for Local Deals.
  * Used by fox-valley-digest/deals_queue.py. Sends no email.
- * Actions: export, show, set_status, set_featured, expire, logo, stats, purge_test,
+ * Actions: export, show, set_status, set_featured, set_dates, expire, logo, stats, purge_test,
  * guard_scan (text recheck), logo_queue + logo_set (held logo review).
  */
 declare(strict_types=1);
@@ -134,6 +134,46 @@ if ($action === 'expire') {
         $found = (int)$check->fetchColumn() > 0;
     }
     poll_json(['ok' => $found, 'id' => $id, 'status' => 'expired', 'error' => $found ? null : 'not found']);
+}
+
+if ($action === 'set_dates') {
+    $id = (int)($body['id'] ?? 0);
+    $startRaw = trim((string)($body['start'] ?? ''));
+    $endRaw = trim((string)($body['end'] ?? ''));
+    if ($id <= 0 || $startRaw === '' || $endRaw === '') {
+        poll_json(['ok' => false, 'error' => 'id, start and end required'], 400);
+    }
+    $tz = new DateTimeZone(POLL_TZ);
+    $startDate = DateTimeImmutable::createFromFormat('!Y-m-d', $startRaw, $tz);
+    $endDate = DateTimeImmutable::createFromFormat('!Y-m-d', $endRaw, $tz);
+    if (!$startDate || $startDate->format('Y-m-d') !== $startRaw || !$endDate || $endDate->format('Y-m-d') !== $endRaw) {
+        poll_json(['ok' => false, 'error' => 'start and end must be YYYY-MM-DD'], 400);
+    }
+    if ($endDate < $startDate) {
+        poll_json(['ok' => false, 'error' => 'start must be on or before end'], 400);
+    }
+    $span = (int)$startDate->diff($endDate)->format('%a') + 1;
+    if ($span > DEAL_MAX_DAYS) {
+        poll_json(['ok' => false, 'error' => 'deals may run 30 days or fewer'], 400);
+    }
+    $stmt = $pdo->prepare('SELECT * FROM deals WHERE id = ?');
+    $stmt->execute([$id]);
+    $row = $stmt->fetch();
+    if (!$row) {
+        poll_json(['ok' => false, 'error' => 'not found'], 404);
+    }
+    $upd = $pdo->prepare('UPDATE deals SET start_date = ?, end_date = ? WHERE id = ?');
+    $upd->execute([$startDate->format('Y-m-d'), $endDate->format('Y-m-d'), $id]);
+    $stmt = $pdo->prepare('SELECT * FROM deals WHERE id = ?');
+    $stmt->execute([$id]);
+    $row = $stmt->fetch();
+    poll_json([
+        'ok' => true,
+        'id' => $id,
+        'start_date' => (string)$row['start_date'],
+        'end_date' => (string)$row['end_date'],
+        'item' => deals_admin_row($row),
+    ]);
 }
 
 if ($action === 'logo') {
