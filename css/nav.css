@@ -1,13 +1,13 @@
-/* Shared header nav (site_nav.py, Paul Dec. 1, 2026). Same header on every page;
-   subpages add Home first. Fold widths measured in Chromium, Firefox and WebKit
-   with a 20px allowance for a classic scrollbar:
+/* Shared header nav (site_nav.py, Paul Dec. 1, 2026). Same header on every page,
+   including Search the Digest; only the current-page underline differs. Fold
+   widths measured in Chromium, Firefox and WebKit with a 20px allowance for a
+   classic scrollbar:
      Priority top links (Events Map, Let's Connect, Local Deals, Games, Photo
      Gallery) stay visible at 1024px and up. Weekly Poll, Ask Question and
      Community fold into More first as the window narrows. Hamburger (flat list)
      <= 669px.
-   Widths include the header Alerts control and the homepage header search
-   field (inline >= 1024px). Gap/font are slightly tighter so the longer row
-   stays even and on one line. */
+   Widths include the header Search the Digest field (inline >= 1024px).
+   Gap/font are slightly tighter so the longer row stays even and on one line. */
 
 /* ---- Desktop / tablet row ---- */
 @media (min-width: 670px) {

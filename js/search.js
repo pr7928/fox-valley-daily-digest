@@ -55,7 +55,7 @@
   }
 
   var qRaw = (new URLSearchParams(location.search).get("q") || "").trim().slice(0, 80);
-  document.querySelectorAll("#site-search-q, #search-page-q").forEach(function (el) { el.value = qRaw; });
+  document.querySelectorAll("#site-search-q, #side-search-q, #search-page-q").forEach(function (el) { el.value = qRaw; });
   if (!qRaw) return;
 
   var q = norm(qRaw);
