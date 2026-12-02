@@ -2,7 +2,8 @@
 /**
  * Token-protected moderation hook for Local Deals.
  * Used by fox-valley-digest/deals_queue.py. Sends no email.
- * Actions: export, show, set_status, set_featured, expire, logo, stats, purge_test.
+ * Actions: export, show, set_status, set_featured, expire, logo, stats, purge_test,
+ * guard_scan (text recheck), logo_queue + logo_set (held logo review).
  */
 declare(strict_types=1);
 require __DIR__ . '/deals-lib.php';
@@ -91,6 +92,11 @@ if ($action === 'set_status') {
     }
     $upd = $pdo->prepare('UPDATE deals SET status = ?, status_at = NOW(), featured = ? WHERE id = ?');
     $upd->execute([$status, $featured ? 1 : 0, $id]);
+    if ($status === 'declined' && !empty($row['logo_ref'])) {
+        // A declined deal never keeps its logo.
+        deals_delete_logo((string)$row['logo_ref'], (string)$row['logo_type']);
+        $pdo->prepare("UPDATE deals SET logo_state = 'rejected', logo_ref = NULL, logo_bytes = NULL WHERE id = ?")->execute([$id]);
+    }
     poll_json(['ok' => true, 'id' => $id, 'status' => $status, 'featured' => $featured]);
 }
 
@@ -164,6 +170,62 @@ if ($action === 'logo') {
     header('X-Logo-Name: ' . rawurlencode($name));
     readfile($path);
     exit;
+}
+
+if ($action === 'guard_scan') {
+    // Backstop text recheck: every approved or new deal that is not already expired.
+    $stmt = $pdo->query("SELECT * FROM deals WHERE status IN ('approved','new') ORDER BY id ASC LIMIT 2000");
+    $flagged = [];
+    $checked = 0;
+    foreach ($stmt->fetchAll() as $row) {
+        $checked++;
+        $fields = [
+            'business_name' => (string)$row['business_name'],
+            'business_website' => (string)($row['website'] ?? ''),
+            'street_address' => (string)($row['street_address'] ?? ''),
+            'contact_name' => (string)$row['contact_name'],
+            'contact_title' => (string)($row['contact_title'] ?? ''),
+            'email' => (string)$row['email'],
+            'offer_headline' => (string)$row['offer_headline'],
+            'offer_details' => (string)($row['offer_details'] ?? ''),
+            'redemption_code' => (string)$row['redemption_code'],
+            'logo_name' => (string)($row['logo_name'] ?? ''),
+        ];
+        $found = deals_guard_text($fields);
+        if ($found) {
+            $flagged[] = ['id' => (int)$row['id'], 'status' => (string)$row['status'], 'reasons' => $found, 'note' => deals_guard_note($found, 'backstop-declined')];
+        }
+    }
+    poll_json(['ok' => true, 'checked' => $checked, 'flagged' => $flagged]);
+}
+
+if ($action === 'logo_queue') {
+    $stmt = $pdo->query("SELECT id, logo_type, logo_bytes, status FROM deals WHERE logo_ref IS NOT NULL AND logo_state = 'held' AND status IN ('approved','expired') ORDER BY id ASC LIMIT 200");
+    poll_json(['ok' => true, 'items' => $stmt->fetchAll()]);
+}
+
+if ($action === 'logo_set') {
+    // state ok: publish the logo. state rejected: delete the file and clear the logo.
+    $id = (int)($body['id'] ?? 0);
+    $state = (string)($body['state'] ?? '');
+    if ($id <= 0 || !in_array($state, ['ok', 'rejected'], true)) {
+        poll_json(['ok' => false, 'error' => 'id and state (ok|rejected) required'], 400);
+    }
+    $stmt = $pdo->prepare('SELECT logo_ref, logo_type, status FROM deals WHERE id = ?');
+    $stmt->execute([$id]);
+    $row = $stmt->fetch();
+    if (!$row || empty($row['logo_ref'])) {
+        poll_json(['ok' => false, 'error' => 'no logo'], 404);
+    }
+    if ($state === 'ok') {
+        $upd = $pdo->prepare("UPDATE deals SET logo_state = 'ok' WHERE id = ? AND status IN ('approved','expired')");
+        $upd->execute([$id]);
+    } else {
+        deals_delete_logo((string)$row['logo_ref'], (string)$row['logo_type']);
+        $upd = $pdo->prepare("UPDATE deals SET logo_state = 'rejected', logo_ref = NULL, logo_bytes = NULL WHERE id = ?");
+        $upd->execute([$id]);
+    }
+    poll_json(['ok' => true, 'id' => $id, 'logo_state' => $state]);
 }
 
 if ($action === 'stats') {

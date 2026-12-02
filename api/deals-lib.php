@@ -1,13 +1,17 @@
 <?php
 /**
  * Local Deals Wall helpers (/deals/).
- * Submissions are stored in MySQL as status "new" and stay off the wall until
- * approved. Logos are held in a private directory outside public_html.
+ * Submissions run through the family-friendly text guard (deals-guard.php) when they
+ * arrive: a clean deal is stored as "approved" and shows on the wall while its dates are
+ * current; a deal that fails is stored as "declined" (kept for audit). Logos are held in a
+ * private directory outside public_html and are published (logo_state "ok") only after the
+ * image check in the daily backstop (deals_queue.py backstop).
  * No email is sent. No prices are stored or shown.
  */
 declare(strict_types=1);
 require_once __DIR__ . '/poll-lib.php';
 require_once __DIR__ . '/submit-lib.php';
+require_once __DIR__ . '/deals-guard.php';
 
 const DEAL_MAX_LOGO = 2097152; // 2 MB
 const DEAL_HEADLINE_MAX = 80;
@@ -65,6 +69,14 @@ function deals_init_schema(PDO $pdo): void {
         KEY idx_deal_key (business_key, created_at),
         KEY idx_deal_featured (featured, status, end_date)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+    // logo_state: held (private, not yet checked), ok (public), rejected (file deleted).
+    $has = $pdo->query("SHOW COLUMNS FROM deals LIKE 'logo_state'")->fetch();
+    if (!$has) {
+        $pdo->exec("ALTER TABLE deals ADD COLUMN logo_state VARCHAR(12) NOT NULL DEFAULT 'held'");
+        // Logos on deals the editor already approved were reviewed by hand.
+        $pdo->exec("UPDATE deals SET logo_state = 'ok' WHERE logo_ref IS NOT NULL AND status IN ('approved','expired')");
+    }
 
     $pdo->exec("CREATE TABLE IF NOT EXISTS deal_events (
         id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -306,6 +318,11 @@ function deals_is_new_this_week(array $r, ?DateTimeImmutable $today = null): boo
     return $approved !== '' && $approved >= $weekAgo;
 }
 
+/** A logo is public only after it passed the image check. */
+function deals_logo_public(array $r): bool {
+    return !empty($r['logo_ref']) && (string)($r['logo_state'] ?? 'held') === 'ok';
+}
+
 function deals_public_row(array $r, ?DateTimeImmutable $today = null): array {
     $today = $today ?? deals_today();
     $id = (int)$r['id'];
@@ -323,8 +340,8 @@ function deals_public_row(array $r, ?DateTimeImmutable $today = null): array {
         'start_date' => (string)$r['start_date'],
         'end_date' => (string)$r['end_date'],
         'redemption_code' => (string)$r['redemption_code'],
-        'has_logo' => !empty($r['logo_ref']),
-        'logo_url' => !empty($r['logo_ref']) ? ('/api/deals.php?action=logo&id=' . $id) : '',
+        'has_logo' => deals_logo_public($r),
+        'logo_url' => deals_logo_public($r) ? ('/api/deals.php?action=logo&id=' . $id) : '',
         'featured' => $featured,
         'new_this_week' => deals_is_new_this_week($r, $today),
     ];
@@ -353,6 +370,7 @@ function deals_admin_row(array $r): array {
         'logo_name' => (string)($r['logo_name'] ?? ''),
         'logo_type' => (string)($r['logo_type'] ?? ''),
         'logo_bytes' => (int)($r['logo_bytes'] ?? 0),
+        'logo_state' => (string)($r['logo_state'] ?? 'held'),
         'has_logo' => !empty($r['logo_ref']),
         'featured' => !empty($r['featured']),
         'views' => (int)($r['views'] ?? 0),

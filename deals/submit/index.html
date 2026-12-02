@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Submit a Deal · Fox Valley Daily Digest</title>
-  <meta name="description" content="List a weekly coupon or offer for readers in Batavia, Geneva, and St. Charles. Every deal is reviewed before it appears on the Local Deals wall.">
+  <meta name="description" content="List a weekly coupon or offer for readers in Batavia, Geneva, and St. Charles. Deals post right away on the Local Deals wall once they pass our family-friendly guidelines.">
   <link rel="canonical" href="https://foxvalleydailydigest.com/deals/submit/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Submit a Deal · Fox Valley Daily Digest">
-  <meta property="og:description" content="List a weekly coupon or offer for readers in Batavia, Geneva, and St. Charles. Every deal is reviewed before it appears on the Local Deals wall.">
+  <meta property="og:description" content="List a weekly coupon or offer for readers in Batavia, Geneva, and St. Charles. Deals post right away on the Local Deals wall once they pass our family-friendly guidelines.">
   <meta property="og:url" content="https://foxvalleydailydigest.com/deals/submit/">
   <meta property="og:image" content="https://foxvalleydailydigest.com/images/og/latest.jpg">
   <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="../../css/styles.css?v=89">
   <link rel="stylesheet" href="../../css/sponsor-form.css?v=55">
   <link rel="stylesheet" href="../../css/deals.css?v=55">
-  <script src="../../js/deals-form.js?v=55" defer></script>
+  <script src="../../js/deals-form.js?v=97" defer></script>
   <script src="../../js/main.js?v=55" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
@@ -67,7 +67,7 @@
       <div class="wrap deals-wrap">
         <p class="section__kicker">Local Deals</p>
         <h1 class="today-title">Submit a Deal</h1>
-        <p class="deals-lead">Share a coupon or offer with morning readers in Batavia, Geneva, and St. Charles. Every deal is held for review and expires automatically on the date you choose (30 days or fewer). Listing is free. To have your deal appear first, with a gold border, a Sponsor badge, and a chance to be in the Friday newsletter, <a href="../../sponsor/">Feature Your Deal</a> on the Become a Sponsor form.</p>
+        <p class="deals-lead">Share a coupon or offer with morning readers in Batavia, Geneva, and St. Charles. Deals post right away once they pass our family-friendly guidelines (no vulgar language, no nudity, and no political content), and expire automatically on the date you choose (30 days or fewer). Listing is free. To have your deal appear first, with a gold border, a Sponsor badge, and a chance to be in the Friday newsletter, <a href="../../sponsor/">Feature Your Deal</a> on the Become a Sponsor form.</p>
         <form class="submit-form spn-form" id="deal-form" method="post" action="/api/deals.php" enctype="multipart/form-data" novalidate>
           <p class="submit-error" role="alert" hidden></p>
 
@@ -163,7 +163,7 @@
                   <label class="spn-file__btn" for="deal-logo">Choose a File</label>
                   <span class="spn-file__name" data-file-name>No file chosen</span>
                 </div>
-                <p class="spn-block__hint" style="margin:0.45rem 0 0">The logo is held privately until the deal is approved. A square mark works best on the coupon.</p>
+                <p class="spn-block__hint" style="margin:0.45rem 0 0">Logos are checked automatically before they appear on the wall. A square mark works best on the coupon.</p>
               </div>
             </div>
           </fieldset>
@@ -171,28 +171,31 @@
           <fieldset class="spn-block">
             <legend>Agreements</legend>
             <div class="spn-guidelines">
-              <strong>Content Guidelines.</strong> Deals should be:
+              <strong>Content Guidelines.</strong> Your deal posts right away when it meets every guideline below. A deal that does not is not posted.
               <ul>
                 <li>Honored as written for the dates you list, at a business in Batavia, Geneva, or St. Charles</li>
                 <li>Family-friendly, with clear fine print (limits, exclusions, and any age rules)</li>
                 <li>Truthful, and submitted by someone who can authorize the offer</li>
-                <li>Not political, and not an alcohol offer aimed at minors</li>
+                <li>Free of vulgar or offensive language, including disguised or abbreviated words</li>
+                <li>Free of nudity and sexual content, in the text and in the logo</li>
+                <li>Not political: no candidates, parties, elections, ballot issues, or campaign messages</li>
+                <li>Not an alcohol offer aimed at minors</li>
               </ul>
             </div>
             <label class="spn-agree"><input type="checkbox" name="guidelines" value="1" required><span>I Confirm the Content Guidelines Above, and That I Can Authorize This Offer.</span></label>
-            <label class="spn-agree"><input type="checkbox" name="review_ack" value="1" required><span>I Understand That This Deal Is Held for Review and Will Not Appear Until It Is Approved. Expired Deals Come Down Automatically.</span></label>
+            <label class="spn-agree"><input type="checkbox" name="posting_ack" value="1" required><span>I Understand That This Deal Posts Right Away if It Meets the Family-Friendly Guidelines, and Comes Down Automatically After Its End Date.</span></label>
           </fieldset>
 
           <div class="ask-hp" aria-hidden="true">
             <label for="deal-fax">Leave this field blank</label>
             <input type="text" id="deal-fax" name="fax" tabindex="-1" autocomplete="off">
           </div>
-          <p class="submit-privacy"><strong>Your privacy matters.</strong> We only use your contact details to review this deal and follow up if needed. We never sell, rent, or share them, and a logo stays private until the deal is approved.</p>
+          <p class="submit-privacy"><strong>Your privacy matters.</strong> We only use your contact details to follow up about this deal if needed. We never sell, rent, or share them, and a logo stays private until it passes an automatic check.</p>
           <button class="btn btn--gold submit-btn" type="submit">Submit This Deal</button>
         </form>
         <div class="submit-thanks" hidden tabindex="-1">
-          <p class="submit-thanks__label" data-thanks-label>Deal Received</p>
-          <p data-thanks-message>Thank you. We received your deal and will review it before it appears on the Local Deals wall. Nothing goes live until it is approved.</p>
+          <p class="submit-thanks__label" data-thanks-label>Deal Posted</p>
+          <p data-thanks-message>Thank you! Your deal is posted on the Local Deals wall. It comes down automatically after the end date.</p>
           <p class="submit-thanks__links"><a class="btn btn--gold" href="../">Back to Local Deals</a> <a class="btn submit-again" href="./">Submit Another Deal</a></p>
         </div>
       </div>
@@ -231,7 +234,7 @@
       </div>
       <div class="footer__legal">
         <p>© 2026 Fox Valley Daily Digest · America/Chicago</p>
-        <p>Not an official publication of any city government. Local deals are submitted by businesses and reviewed by the editor. Offers are honored by the business, not by the Digest.</p>
+        <p>Not an official publication of any city government. Local deals are submitted by businesses and post right away once they pass an automatic family-friendly check. Offers are honored by the business, not by the Digest.</p>
       </div>
     </div>
   </footer>

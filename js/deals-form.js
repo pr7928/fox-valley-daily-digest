@@ -117,13 +117,13 @@
         return;
       }
       var guidelines = form.querySelector("[name='guidelines']");
-      var ack = form.querySelector("[name='review_ack']");
+      var ack = form.querySelector("[name='posting_ack']");
       if (guidelines && !guidelines.checked) {
         showError("Please confirm the content guidelines before sending your deal.", guidelines);
         return;
       }
       if (ack && !ack.checked) {
-        showError("Please confirm that this deal is held for review and will not appear until it is approved.", ack);
+        showError("Please confirm that you understand how posting works: your deal posts right away if it meets the family-friendly guidelines.", ack);
         return;
       }
       var btn = form.querySelector("[type='submit']");
@@ -150,7 +150,7 @@
           thanks.hidden = false;
           var text = thanks.querySelector("[data-thanks-message]");
           if (text) {
-            text.textContent = r.data.message || "Thank you. We received your deal and will review it before it appears on the Local Deals wall.";
+            text.textContent = r.data.message || "Thank you! Your deal is posted on the Local Deals wall.";
           }
           thanks.focus();
           thanks.scrollIntoView({ block: "start" });
