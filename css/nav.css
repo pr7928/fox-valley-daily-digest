@@ -81,7 +81,13 @@
   transform-origin: left;
   transition: transform 0.2s ease;
 }
-.nav__more-btn:hover::after,
+/* Underline only on real hover (not a sticky tap), keyboard focus, while
+   the menu is open, or when the current page actually lives in More.
+   Top-level pages that fold into More at narrower widths get the current
+   underline from the fold media queries below, not from .nav__more--current. */
+@media (hover: hover) {
+  .nav__more-btn:hover::after { transform: scaleX(1); }
+}
 .nav__more-btn:focus-visible::after,
 .nav__more.is-open > .nav__more-btn::after,
 .nav__more--current > .nav__more-btn::after { transform: scaleX(1); }
@@ -135,53 +141,59 @@ html:not(.fv-nav-js) .nav__more:focus-within > .nav__menu { display: block; }
    Homepage (inline search >= 1024px):
      all links >= 1246px; Weekly Poll <= 1245px; Ask <= 1162px; Community <= 1067px;
      Photo Gallery <= 789px; Games <= 779px.
-   Subpages (Home + Alerts):
-     all links >= 1119px; Weekly Poll <= 1118px; Ask <= 1040px; Community <= 949px;
-     Photo Gallery <= 862px; Games <= 779px; Let's Connect <= 706px.
+   Subpages (Home, no Alerts pill):
+     all links >= 1041px; Weekly Poll <= 1040px; Ask <= 960px; Community <= 870px;
+     Photo Gallery <= 785px; Games <= 700px.
    Hamburger <= 669px. */
 @media (min-width: 670px) and (max-width: 1245px) {
   .nav__links.nav__links--home > li.nav__top.nav__poll { display: none; }
   .nav__links.nav__links--home .nav__menu > li.nav__dup.nav__poll { display: block; }
+  .nav__links.nav__links--home:has(> li.nav__poll a[aria-current="page"]) > .nav__more > .nav__more-btn::after { transform: scaleX(1); }
 }
 @media (min-width: 670px) and (max-width: 1162px) {
   .nav__links.nav__links--home > li.nav__top.nav__ask { display: none; }
   .nav__links.nav__links--home .nav__menu > li.nav__dup.nav__ask { display: block; }
+  .nav__links.nav__links--home:has(> li.nav__ask a[aria-current="page"]) > .nav__more > .nav__more-btn::after { transform: scaleX(1); }
 }
 @media (min-width: 670px) and (max-width: 1067px) {
   .nav__links.nav__links--home > li.nav__top.nav__community { display: none; }
   .nav__links.nav__links--home .nav__menu > li.nav__dup.nav__community { display: block; }
+  .nav__links.nav__links--home:has(> li.nav__community a[aria-current="page"]) > .nav__more > .nav__more-btn::after { transform: scaleX(1); }
 }
 @media (min-width: 670px) and (max-width: 789px) {
   .nav__links.nav__links--home > li.nav__top.nav__photos { display: none; }
   .nav__links.nav__links--home .nav__menu > li.nav__dup.nav__photos { display: block; }
+  .nav__links.nav__links--home:has(> li.nav__photos a[aria-current="page"]) > .nav__more > .nav__more-btn::after { transform: scaleX(1); }
 }
 @media (min-width: 670px) and (max-width: 779px) {
   .nav__links.nav__links--home > li.nav__top.nav__games { display: none; }
   .nav__links.nav__links--home .nav__menu > li.nav__dup.nav__games { display: block; }
-}
-@media (min-width: 670px) and (max-width: 1118px) {
-  .nav__links.nav__links--sub > li.nav__top.nav__poll { display: none; }
-  .nav__links.nav__links--sub .nav__menu > li.nav__dup.nav__poll { display: block; }
+  .nav__links.nav__links--home:has(> li.nav__games a[aria-current="page"]) > .nav__more > .nav__more-btn::after { transform: scaleX(1); }
 }
 @media (min-width: 670px) and (max-width: 1040px) {
+  .nav__links.nav__links--sub > li.nav__top.nav__poll { display: none; }
+  .nav__links.nav__links--sub .nav__menu > li.nav__dup.nav__poll { display: block; }
+  .nav__links.nav__links--sub:has(> li.nav__poll a[aria-current="page"]) > .nav__more > .nav__more-btn::after { transform: scaleX(1); }
+}
+@media (min-width: 670px) and (max-width: 960px) {
   .nav__links.nav__links--sub > li.nav__top.nav__ask { display: none; }
   .nav__links.nav__links--sub .nav__menu > li.nav__dup.nav__ask { display: block; }
+  .nav__links.nav__links--sub:has(> li.nav__ask a[aria-current="page"]) > .nav__more > .nav__more-btn::after { transform: scaleX(1); }
 }
-@media (min-width: 670px) and (max-width: 949px) {
+@media (min-width: 670px) and (max-width: 870px) {
   .nav__links.nav__links--sub > li.nav__top.nav__community { display: none; }
   .nav__links.nav__links--sub .nav__menu > li.nav__dup.nav__community { display: block; }
+  .nav__links.nav__links--sub:has(> li.nav__community a[aria-current="page"]) > .nav__more > .nav__more-btn::after { transform: scaleX(1); }
 }
-@media (min-width: 670px) and (max-width: 862px) {
+@media (min-width: 670px) and (max-width: 785px) {
   .nav__links.nav__links--sub > li.nav__top.nav__photos { display: none; }
   .nav__links.nav__links--sub .nav__menu > li.nav__dup.nav__photos { display: block; }
+  .nav__links.nav__links--sub:has(> li.nav__photos a[aria-current="page"]) > .nav__more > .nav__more-btn::after { transform: scaleX(1); }
 }
-@media (min-width: 670px) and (max-width: 779px) {
+@media (min-width: 670px) and (max-width: 700px) {
   .nav__links.nav__links--sub > li.nav__top.nav__games { display: none; }
   .nav__links.nav__links--sub .nav__menu > li.nav__dup.nav__games { display: block; }
-}
-@media (min-width: 670px) and (max-width: 706px) {
-  .nav__links.nav__links--sub > li.nav__top.nav__connect { display: none; }
-  .nav__links.nav__links--sub .nav__menu > li.nav__dup.nav__connect { display: block; }
+  .nav__links.nav__links--sub:has(> li.nav__games a[aria-current="page"]) > .nav__more > .nav__more-btn::after { transform: scaleX(1); }
 }
 
 /* ---- Between the hamburger and 720px: keep the desktop row (overrides the old phone panel) ---- */
