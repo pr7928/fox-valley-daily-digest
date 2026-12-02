@@ -86,7 +86,6 @@
   /* ---------- State and URL ---------- */
   var S = { town: "", when: "", date: "", fam: false, free: false, cat: "", view: "", month: "", day: "" };
   var CATS = {};   // slug -> label
-  var isPhone = window.matchMedia ? window.matchMedia("(max-width: 700px)").matches : false;
 
   function readURL() {
     var q = {}, s = (location.search || "").replace(/^\?/, "");
@@ -458,11 +457,11 @@
     return FILTERED.filter(function (e) { return e.d1 <= dateStr && e.d2 >= dateStr; });
   }
   function setView(v) {
-    S.view = v;
-    $("#ev-view-month").setAttribute("aria-pressed", String(v === "month"));
-    $("#ev-view-list").setAttribute("aria-pressed", String(v === "list"));
-    $("#ev-month-wrap").hidden = v !== "month";
-    $("#ev-list-wrap").hidden = v !== "list";
+    var vis = v || "list";
+    $("#ev-view-month").setAttribute("aria-pressed", String(vis === "month"));
+    $("#ev-view-list").setAttribute("aria-pressed", String(vis === "list"));
+    $("#ev-month-wrap").hidden = vis !== "month";
+    $("#ev-list-wrap").hidden = vis !== "list";
   }
   function revealDayPanel() {
     var p = $("#ev-day-panel");
@@ -585,7 +584,7 @@
     if (!S.month) S.month = TODAY.slice(0, 7);
     if (recenter !== false) renderMap();
     if (n) { renderMonth(); renderList(); }
-    setView(S.view || (isPhone ? "list" : "month"));
+    setView(S.view || "list");
     writeURL();
   }
   function resetAll() {

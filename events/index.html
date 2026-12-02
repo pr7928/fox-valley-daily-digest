@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="../css/events.css?v=93">
   <script src="../vendor/leaflet/leaflet.js?v=1.9.4" defer></script>
   <script src="../vendor/leaflet-markercluster/leaflet.markercluster.js?v=1.5.3" defer></script>
-  <script src="../js/events.js?v=93" defer></script>
+  <script src="../js/events.js?v=95" defer></script>
   <script src="../js/submit.js?v=93" defer></script>
   <script src="../js/main.js?v=85" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Events Map & Calendar · Fox Valley Daily Digest", "url": "https://foxvalleydailydigest.com/events/", "description": "Interactive map and calendar of upcoming events in Batavia, Geneva, and St. Charles, Illinois. Filter by town, date, family friendly, or free, and add any event to your own calendar.", "about": [{"@type": "City", "name": "Batavia, Illinois"}, {"@type": "City", "name": "Geneva, Illinois"}, {"@type": "City", "name": "St. Charles, Illinois"}]}</script>
@@ -83,7 +83,7 @@
       </div>
     </section>
     <section class="section section--paper ev-map-section" id="ev-map-section" aria-labelledby="ev-map-title">
-      <div class="wrap ev-shell page-shell page-shell--section" id="ev-app" data-v="93">
+      <div class="wrap ev-shell page-shell page-shell--section" id="ev-app" data-v="95">
         <div class="main-col ev-main">
         <h2 class="visually-hidden" id="ev-map-title">Filters and Map</h2>
         <a class="ev-skip" href="#ev-calendar">Skip the map and go to the calendar and list</a>
@@ -128,8 +128,8 @@
         <div class="ev-cal-head">
           <h2 class="today-title" id="ev-cal-title">Calendar</h2>
           <div class="ev-toggle" role="group" aria-label="Calendar view">
-            <button type="button" id="ev-view-month" aria-pressed="true">Month</button>
-            <button type="button" id="ev-view-list" aria-pressed="false">List</button>
+            <button type="button" id="ev-view-month" aria-pressed="false">Month</button>
+            <button type="button" id="ev-view-list" aria-pressed="true">List</button>
           </div>
         </div>
         <div class="ev-empty" id="ev-empty" hidden>
@@ -138,7 +138,7 @@
           <button type="button" class="ev-btn ev-btn--gold ev-reset">Reset Filters</button>
         </div>
         <div id="ev-cal-body">
-          <div id="ev-month-wrap">
+          <div id="ev-month-wrap" hidden>
             <div class="ev-month-head">
               <button type="button" class="ev-btn" id="ev-prev" aria-label="Previous month">‹</button>
               <h3 id="ev-month-label" aria-live="polite"></h3>
@@ -148,7 +148,7 @@
             <div class="ev-grid" id="ev-grid" role="group" aria-label="Days of the month"></div>
             <div class="ev-day-panel" id="ev-day-panel" aria-live="polite"></div>
           </div>
-          <div id="ev-list-wrap" hidden>
+          <div id="ev-list-wrap">
             <div id="ev-list"></div>
             <button type="button" class="ev-btn ev-more" id="ev-more" hidden></button>
           </div>
@@ -251,6 +251,7 @@
             </div>
           </div>
           <div class="side-card side-card--ad side-card--house-ad"><a class="ad-slot house-ad ad--rect" href="/sponsor/" aria-label="Advertise Here: reach Batavia, Geneva and St. Charles every morning. Become a sponsor."><img class="house-ad__mark" src="../images/brand/river-fox-icon.svg" width="44" height="44" alt=""><span class="house-ad__kicker">Fox Valley Daily Digest</span><span class="house-ad__title">Advertise Here</span><span class="house-ad__lede">Reach Batavia, Geneva &amp; St. Charles Every Morning</span><span class="house-ad__btn">Advertise With Us <span aria-hidden="true">→</span></span><svg class="house-ad__wave" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 22 C40 8 80 8 120 22 S200 36 240 22 S290 10 300 14 V40 H0z" fill="currentColor" opacity=".18"/><path d="M0 30 C50 18 90 18 140 30 S230 42 300 26 V40 H0z" fill="currentColor" opacity=".32"/></svg></a></div>
+          <div class="side-card side-card--ad side-card--house-ad"><a class="ad-slot house-ad ad--half" href="/sponsor/" aria-label="Advertise Here: reach Batavia, Geneva and St. Charles every morning. Become a sponsor."><img class="house-ad__mark" src="../images/brand/river-fox-icon.svg" width="44" height="44" alt=""><span class="house-ad__kicker">Fox Valley Daily Digest</span><span class="house-ad__title">Advertise Here</span><span class="house-ad__lede">Reach Batavia, Geneva &amp; St. Charles Every Morning</span><ul class="house-ad__list"><li>Homepage &amp; Section Pages</li><li>Batavia, Geneva &amp; St. Charles Readers</li><li>Local Businesses, Events &amp; Nonprofits</li></ul><span class="house-ad__btn">Advertise With Us <span aria-hidden="true">→</span></span><svg class="house-ad__wave" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 22 C40 8 80 8 120 22 S200 36 240 22 S290 10 300 14 V40 H0z" fill="currentColor" opacity=".18"/><path d="M0 30 C50 18 90 18 140 30 S230 42 300 26 V40 H0z" fill="currentColor" opacity=".32"/></svg></a></div>
         </div>
       </aside>
       </div>
