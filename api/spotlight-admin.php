@@ -5,7 +5,8 @@
  * Actions: export, set_status, purge_test, and for the optional photo / video vignette:
  *   media_list (status=flagged|held|published|rejected|all, no contact details), media_fetch (streams the private file for the box check),
  *   media_put (raw body: the box's H.264 web copy or poster; POST ?action=media_put&id=ID&part=video|poster),
- *   media_result (verdict ok | flag | reject from the box check), media_approve (Paul's override), media_reject (takedown).
+ *   media_result (verdict ok | flag | reject from the box check), media_approve (Paul's override), media_reject (takedown),
+ *   expire (idempotent: drop a featured spotlight's pages and associated media after its month is up).
  * Statuses: new -> reviewed | queued | declined | archived.
  */
 declare(strict_types=1);
@@ -259,6 +260,94 @@ if (str_starts_with($action, 'media_')) {
         poll_json(['ok' => true, 'id' => $id, 'files_removed' => $n, 'live' => $live()]);
     }
     poll_json(['ok' => false, 'error' => 'Unknown action'], 400);
+}
+
+if ($action === 'expire') {
+    $dry = !empty($body['dry']);
+    $spotlights = $body['spotlights'] ?? [];
+    if (!is_array($spotlights)) {
+        poll_json(['ok' => false, 'error' => 'spotlights must be a list'], 400);
+    }
+    try {
+        $pdo = poll_db();
+        spl_init_schema($pdo);
+    } catch (Throwable $e) {
+        poll_json(['ok' => false, 'error' => 'Database unavailable'], 500);
+    }
+    $allMedia = $pdo->query("SELECT m.id, m.kind, m.status, n.business_name, n.town
+        FROM spotlight_media m JOIN spotlight_nominations n ON n.id = m.nomination_id")->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    $items = [];
+    $changed = false;
+    foreach ($spotlights as $sp) {
+        if (!is_array($sp)) {
+            continue;
+        }
+        $sid = strtolower(trim((string)($sp['id'] ?? '')));
+        if (!preg_match('/^[a-z0-9-]+$/', $sid) || $sid === 'index') {
+            continue;
+        }
+        $name = (string)($sp['name'] ?? '');
+        $townLabel = (string)($sp['town'] ?? '');
+        $keys = array_values(array_unique(array_filter([spl_name_key($name), spl_name_key(str_replace('-', '', $sid))])));
+        $townSlug = '';
+        foreach (SPL_TOWNS as $slug => $label) {
+            if (strcasecmp($label, $townLabel) === 0 || $slug === strtolower($townLabel)) {
+                $townSlug = $slug;
+                break;
+            }
+        }
+        $mediaIds = [];
+        $files = [];
+        foreach ($allMedia as $r) {
+            $k = spl_name_key((string)$r['business_name']);
+            if ($k === '' || !in_array($k, $keys, true)) {
+                continue;
+            }
+            if ($townSlug !== '' && (string)$r['town'] !== $townSlug) {
+                continue;
+            }
+            $mid = (int)$r['id'];
+            $mediaIds[] = $mid;
+            $files = array_merge($files, spl_expire_media_file_names($mid));
+            if (!$dry) {
+                spl_media_delete_files($mid);
+                $pdo->prepare("UPDATE spotlight_media SET status = 'expired', reason = ? WHERE id = ? AND status <> 'expired'")
+                    ->execute(['expired with spotlight ' . $sid, $mid]);
+                $changed = true;
+            }
+        }
+        $pageFiles = spl_expire_list_existing(spl_expire_page_paths($sid));
+        $files = array_values(array_unique(array_merge($files, $pageFiles)));
+        if (!$dry) {
+            $base = rtrim(connect_site_base(), '/');
+            $kept = [];
+            foreach ($pageFiles as $rel) {
+                $full = $base . '/' . $rel;
+                if (is_file($full) && @unlink($full)) {
+                    $kept[] = $rel;
+                    $dir = dirname($full);
+                    if (basename($dir) === $sid && is_dir($dir)) {
+                        @rmdir($dir); // remove empty permalink folder only
+                    }
+                }
+            }
+            // on apply, report what this run actually removed plus media names already collected
+            $files = array_values(array_unique(array_merge(
+                array_filter($files, static fn($f) => str_starts_with($f, 'images/spotlight-media/') || str_starts_with($f, 'fvdd-spotlight-media/')),
+                $kept
+            )));
+        }
+        $items[] = [
+            'id' => $sid,
+            'media_ids' => $mediaIds,
+            'files' => $files,
+        ];
+    }
+    $live = 0;
+    if (!$dry && $changed) {
+        $live = spl_media_write_json($pdo);
+    }
+    poll_json(['ok' => true, 'dry' => $dry, 'items' => $items, 'live' => $live]);
 }
 
 if ($action === 'purge_test') {

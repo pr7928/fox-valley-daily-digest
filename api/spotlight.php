@@ -54,7 +54,7 @@ if (!poll_origin_ok()) {
 // A body larger than post_max_size arrives with empty $_POST/$_FILES; say so instead of a confusing form error.
 $bodyLen = (int)($_SERVER['CONTENT_LENGTH'] ?? 0);
 if ($bodyLen > SPL_VIDEO_MAX_BYTES + SPL_PHOTO_MAX_BYTES + 1048576 || ($bodyLen > 0 && empty($_POST) && empty($_FILES))) {
-    spl_done(false, 'That upload is too large. Photos can be up to 10 MB and videos up to 100 MB (about 60 seconds). Please choose smaller files, or send your nomination without them.', 413);
+    spl_done(false, 'That upload is too large. Photos can be up to 10 MB and videos up to 60 MB (30 seconds or shorter). Please choose smaller files, or send your nomination without them.', 413);
 }
 $action = strtolower(trim((string)($_POST['action'] ?? 'nominate')));
 if ($action !== 'nominate') {
@@ -106,8 +106,8 @@ $isTest = spl_is_test($name, $why, $person, $caption) ? 1 : 0;
 $photoIn = spl_incoming_file('photo');
 $videoIn = spl_incoming_file('video');
 $uploadErrors = [
-    UPLOAD_ERR_INI_SIZE => 'That file is too large for the server. Photos can be up to 10 MB and videos up to 100 MB.',
-    UPLOAD_ERR_FORM_SIZE => 'That file is too large. Photos can be up to 10 MB and videos up to 100 MB.',
+    UPLOAD_ERR_INI_SIZE => 'That file is too large for the server. Photos can be up to 10 MB and videos up to 60 MB.',
+    UPLOAD_ERR_FORM_SIZE => 'That file is too large. Photos can be up to 10 MB and videos up to 60 MB.',
     UPLOAD_ERR_PARTIAL => 'The upload was interrupted. Please try again, or send your nomination without the file.',
     UPLOAD_ERR_NO_TMP_DIR => 'We couldn’t accept uploads just now. Please try again shortly.',
     UPLOAD_ERR_CANT_WRITE => 'We couldn’t accept uploads just now. Please try again shortly.',
@@ -154,9 +154,11 @@ try {
             'photo too small' => ['That photo is too small. Please use one at least ' . SPL_PHOTO_MIN_EDGE . ' pixels on the long side.', 400],
             'photo heic unsupported' => ['We couldn’t read that HEIC photo. Please save it as a JPG or PNG and try again.', 400],
             'photo unreadable' => ['We couldn’t read that photo. Please save it as a JPG or PNG and try again.', 400],
-            'video too large' => ['That video is larger than 100 MB. Please trim it to about 60 seconds or choose a smaller file.', 413],
+            'video too large' => ['That video is larger than 60 MB. Please trim it to 30 seconds or shorter, or choose a smaller file.', 413],
             'video type not allowed' => ['That file isn’t a video we can use. Please choose an MP4, MOV or WebM video.', 415],
-            'video too long' => ['That video is longer than 60 seconds. Please trim it to 60 seconds or less.', 400],
+            'video too long' => ['Videos must be 30 seconds or shorter. Please trim it and try again.', 400],
+            'video unreadable length' => ['We couldn’t read that video’s length. Please save it as a standard MP4 and try again.', 400],
+            'video too short' => ['That video is too short to use. Please choose a clip of at least half a second.', 400],
         ];
         [$text, $code] = $msgs[$m] ?? ['We couldn’t use that file. Please try a different one, or send your nomination without it.', 400];
         spl_done(false, $text, $code);

@@ -9,6 +9,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/poll-lib.php';
 require_once __DIR__ . '/submit-lib.php';
 require_once __DIR__ . '/connect-lib.php'; // connect_flyer_reencode (auto-rotate, EXIF/GPS strip), connect_flyer_text_flags, webp helper
+require_once __DIR__ . '/neighbors-video-lib.php'; // nbv_mp4_info / nbv_webm_info: container duration in plain PHP (no ffmpeg on the host)
 
 const SPL_NAME_MAX = 120;
 const SPL_WHY_MIN = 20;
@@ -27,14 +28,16 @@ const SPL_TOWNS = [
 const SPL_STATUSES = ['new', 'reviewed', 'queued', 'declined', 'archived'];
 const SPL_PHOTO_MAX_BYTES = PHOTO_MAX_BYTES;           // 10 MB, same as Reader Photos
 const SPL_PHOTO_MIN_EDGE = 400;                       // long edge, pixels
-const SPL_VIDEO_MAX_BYTES = 104857600;                // 100 MB (PHP here allows 2 GB; this keeps phone clips workable and uploads reliable)
-const SPL_VIDEO_MAX_SECONDS = 60;
-const SPL_VIDEO_GRACE_SECONDS = 1.0;                  // phone clips often run a hair past 60 s
-const SPL_VIDEO_OUT_MAX_BYTES = 80 * 1024 * 1024;     // size of the web copy the box sends back
+const SPL_VIDEO_MAX_BYTES = 62914560;                 // 60 MB raw upload (PHP here allows 2 GB; the cap is ours, to save disk)
+const SPL_VIDEO_MAX_SECONDS = 30.0;                   // hard cap; even 1 s over is refused and the file is deleted
+const SPL_VIDEO_TOLERANCE_SECONDS = 0.05;             // container rounding only (e.g. a 30.00 s clip stored as 30.04 s)
+const SPL_VIDEO_GRACE_SECONDS = SPL_VIDEO_TOLERANCE_SECONDS; // alias; there is no 1-second grace
+const SPL_VIDEO_MIN_SECONDS = 0.5;
+const SPL_VIDEO_OUT_MAX_BYTES = 12 * 1024 * 1024;     // web copy of a 30 s 720p clip is far smaller
 const SPL_CAPTION_MAX = 140;
 const SPL_MEDIA_PUBLIC_MAX = 18;
 const SPL_MEDIA_PENDING_VIDEO_MAX = 30;               // held or flagged videos waiting on the box; protects disk
-const SPL_MEDIA_STATUSES = ['held', 'published', 'flagged', 'rejected'];
+const SPL_MEDIA_STATUSES = ['held', 'published', 'flagged', 'rejected', 'expired'];
 const SPL_THANKS = 'Thank you! We saved your nomination for the editor to review. We can’t promise a spot, but every nomination is read.';
 
 function spl_init_schema(PDO $pdo): void {
@@ -409,7 +412,9 @@ function spl_photo_prepare(string $tmp, int $size): array {
 
 /**
  * Validate an uploaded video without decoding it. Returns ['ext', 'raw', 'seconds'].
- * Throws RuntimeException: video too large | video type not allowed | video too long.
+ * Throws RuntimeException: video too large | video type not allowed | video too long | video unreadable length | video too short.
+ * Duration is read from the container header (MP4/MOV moov, WebM Info). Over 30.05 s, or unreadable, is refused
+ * and the temporary upload is left for PHP to delete at the end of the request (it is never stored).
  */
 function spl_video_prepare(string $tmp, int $size): array {
     if ($size <= 0 || $size > SPL_VIDEO_MAX_BYTES) {
@@ -419,8 +424,15 @@ function spl_video_prepare(string $tmp, int $size): array {
     if ($type === null || !spl_video_finfo_ok($tmp, $type)) {
         throw new RuntimeException('video type not allowed');
     }
-    $secs = $type === 'webm' ? null : spl_mp4_duration($tmp);
-    if ($secs !== null && $secs > SPL_VIDEO_MAX_SECONDS + SPL_VIDEO_GRACE_SECONDS) {
+    $info = $type === 'webm' ? nbv_webm_info($tmp) : nbv_mp4_info($tmp);
+    $secs = $info['seconds'] ?? null;
+    if ($secs === null || $secs <= 0) {
+        throw new RuntimeException('video unreadable length');
+    }
+    if ($secs < SPL_VIDEO_MIN_SECONDS) {
+        throw new RuntimeException('video too short');
+    }
+    if ($secs > SPL_VIDEO_MAX_SECONDS + SPL_VIDEO_TOLERANCE_SECONDS) {
         throw new RuntimeException('video too long');
     }
     return ['ext' => $type, 'raw' => $tmp, 'seconds' => $secs];
@@ -642,4 +654,62 @@ function spl_media_admin_row(array $r): array {
         'duration' => isset($meta['duration']) ? (float)$meta['duration'] : null,
         'has_web_copy' => $r['kind'] === 'photo' ? true : (is_file(spl_media_private_dir() . '/' . $r['id'] . '.mp4')),
     ];
+}
+
+/** Letters and digits only, lowercased, for matching a nomination to a featured business. */
+function spl_name_key(string $s): string {
+    $s = mb_strtolower($s);
+    return (string)(preg_replace('/[^\p{L}\p{N}]+/u', '', $s) ?? $s);
+}
+
+/**
+ * Relative paths (no leading slash) of files this featured spotlight may have on the web host:
+ * its permalink, house art, optional licensed photo, and every associated reader photo/video/poster.
+ * $row is a spotlight_media admin row (may be omitted).
+ */
+function spl_expire_page_paths(string $id): array {
+    if (!preg_match('/^[a-z0-9-]+$/', $id) || $id === 'index') {
+        return [];
+    }
+    $out = ['spotlight/' . $id . '/index.html'];
+    foreach (['svg', 'jpg', 'jpeg', 'png', 'webp'] as $ext) {
+        $out[] = 'images/spotlight/art-' . $id . '.' . $ext;
+        $out[] = 'images/spotlight/' . $id . '.' . $ext;
+    }
+    return $out;
+}
+
+function spl_expire_list_existing(array $relPaths): array {
+    $base = rtrim(connect_site_base(), '/');
+    $found = [];
+    foreach ($relPaths as $rel) {
+        $rel = ltrim(str_replace('\\', '/', $rel), '/');
+        if ($rel === '' || str_contains($rel, '..') || str_starts_with($rel, '/')) {
+            continue;
+        }
+        $full = $base . '/' . $rel;
+        if (is_file($full)) {
+            $found[] = $rel;
+        }
+    }
+    return $found;
+}
+
+function spl_expire_media_file_names(int $id): array {
+    $out = [];
+    try {
+        foreach (glob(spl_media_public_dir() . '/' . $id . '-*') ?: [] as $p) {
+            if (is_file($p) && basename($p) !== 'index.html') {
+                $out[] = 'images/spotlight-media/' . basename($p);
+            }
+        }
+        foreach (spl_media_private_files($id) as $p) {
+            if (is_file($p)) {
+                $out[] = 'fvdd-spotlight-media/' . basename($p);
+            }
+        }
+    } catch (Throwable $e) {
+        // continue
+    }
+    return $out;
 }

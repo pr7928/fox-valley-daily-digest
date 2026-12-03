@@ -26,8 +26,9 @@
 
     /* ---- optional photo / short video vignette ---- */
     var PHOTO_MAX = 10 * 1024 * 1024;
-    var VIDEO_MAX = 100 * 1024 * 1024;
-    var VIDEO_SECONDS = 60;
+    var VIDEO_MAX = 60 * 1024 * 1024;
+    var VIDEO_SECONDS = 30;
+    var VIDEO_TOLERANCE = 0.05;
     var photoIn = form.querySelector("[data-spl-photo]");
     var videoIn = form.querySelector("[data-spl-video]");
     var photoPrev = form.querySelector("[data-spl-photo-preview]");
@@ -96,7 +97,7 @@
         resetVideo();
         var f = videoIn.files && videoIn.files[0];
         if (!f) return;
-        if (f.size > VIDEO_MAX) { showError("That video is " + fmtMB(f.size) + ". Please choose one under 100 MB (about 60 seconds at 1080p).", videoIn); videoIn.value = ""; return; }
+        if (f.size > VIDEO_MAX) { showError("That video is " + fmtMB(f.size) + ". Please choose one under 60 MB (30 seconds or shorter).", videoIn); videoIn.value = ""; return; }
         if (!isVideo(f)) { showError("That file isn\u2019t a video we can use. Please choose an MP4, MOV or WebM video.", videoIn); videoIn.value = ""; return; }
         var v = videoPrev.querySelector("video");
         var nm = videoPrev.querySelector("[data-spl-name]");
@@ -107,8 +108,8 @@
           urls.video = URL.createObjectURL(f);
           v.onloadedmetadata = function () {
             v.hidden = false;
-            if (isFinite(v.duration) && v.duration > VIDEO_SECONDS + 1) {
-              showError("That video is " + Math.round(v.duration) + " seconds long. Please trim it to 60 seconds or less.", videoIn);
+            if (isFinite(v.duration) && v.duration > VIDEO_SECONDS + VIDEO_TOLERANCE) {
+              showError("That video is " + (Math.round(v.duration * 10) / 10) + " seconds long. Videos must be 30 seconds or shorter. Please trim it and try again.", videoIn);
               clearVideo();
               return;
             }
@@ -156,7 +157,7 @@
         try { data = JSON.parse(xhr.responseText) || {}; } catch (e) { data = {}; }
         finish();
         if (!(xhr.status >= 200 && xhr.status < 300 && data.ok)) {
-          showError(data.message || (xhr.status === 413 ? "That upload is too large. Photos can be up to 10 MB and videos up to 100 MB." : "Something went wrong. Please try again."));
+          showError(data.message || (xhr.status === 413 ? "That upload is too large. Photos can be up to 10 MB and videos up to 60 MB." : "Something went wrong. Please try again."));
           return;
         }
         form.hidden = true;
