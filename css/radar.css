@@ -7,7 +7,14 @@
   margin: 0.55rem 0 0;
   min-width: 0;
 }
-.wx-with-radar .wx-radar { margin-top: 0.65rem; }
+.wx-with-radar .wx-radar {
+  width: 100%;
+  max-width: none;
+  margin-top: 0.65rem;
+}
+.wx-with-radar .wx-radar__img {
+  object-fit: contain;
+}
 .mym-radar {
   margin: 0 0 1.4rem;
   padding: 0.55rem 0.65rem 0.6rem;
