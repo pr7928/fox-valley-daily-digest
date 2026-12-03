@@ -1,5 +1,6 @@
-/* Website Design Services page: contact form. ES5 for older iOS Safari. Talks to /api/webdesign.php only.
-   The form needs a signed token that is at least a few seconds old (bot check), so we fetch it on load. */
+/* Website Design + Photo/Video inquiry forms. ES5 for older iOS Safari. Talks to /api/webdesign.php only.
+   The form needs a signed token that is at least a few seconds old (bot check), so we fetch it on load.
+   Photo/Video forms set a hidden service=photo-video field and omit the website questions. */
 (function () {
   "use strict";
   var API = "/api/webdesign.php";
@@ -36,10 +37,11 @@
 
   var siteBox = $("[data-wd-site]", form);
   function syncSite() {
+    if (!form.elements.has_site || !siteBox) return;
     var yes = form.elements.has_site.value === "yes";
     siteBox.hidden = !yes;
-    form.elements.site_url.required = false;
-    if (!yes) form.elements.site_url.value = "";
+    if (form.elements.site_url) form.elements.site_url.required = false;
+    if (!yes && form.elements.site_url) form.elements.site_url.value = "";
   }
   $all('input[name="has_site"]', form).forEach(function (r) { r.addEventListener("change", syncSite); });
   syncSite();
@@ -83,12 +85,13 @@
     e.preventDefault();
     clearError();
     var f = form.elements;
+    var service = (f.service && f.service.value) || "web-design";
     if (!val("name")) return showError("Please enter your name.", f.name);
-    if (!val("business")) return showError("Please enter your business name.", f.business);
+    if (!val("business")) return showError(service === "photo-video" ? "Please enter your business or event name." : "Please enter your business name.", f.business);
     if (!emailOk(val("email"))) return showError("Please enter a valid email address.", f.email);
     if (val("phone") && val("phone").replace(/\D/g, "").length < 10) return showError("Please enter a 10-digit phone number, or leave it blank.", f.phone);
     if (!val("town")) return showError("Please choose your town.", f.town);
-    if (!f.has_site.value) return showError("Please tell us whether your business has a website.", $('input[name="has_site"]', form));
+    if (f.has_site && !f.has_site.value) return showError("Please tell us whether your business has a website.", $('input[name="has_site"]', form));
     var needs = $all('input[name="needs[]"]:checked', form).map(function (i) { return i.value; });
     if (!needs.length) return showError("Please choose at least one thing you need help with.", $('input[name="needs[]"]', form));
     if (!f.contact_method.value) return showError("Please choose how you would like to be reached.", $('input[name="contact_method"]', form));
@@ -97,11 +100,11 @@
     busy(true);
     var go = function () {
       send({
-        action: "inquiry", form_token: tok.value, legal_agree: "1",
+        action: "inquiry", form_token: tok.value, legal_agree: "1", service: service,
         name: val("name"), business: val("business"), email: val("email"), phone: val("phone"), town: val("town"),
-        has_site: f.has_site.value, site_url: val("site_url"), needs: needs, budget: val("budget"),
+        has_site: f.has_site ? f.has_site.value : "no", site_url: f.site_url ? val("site_url") : "", needs: needs, budget: f.budget ? val("budget") : "",
         contact_method: cm, best_time: val("best_time"), message: (f.message.value || "").replace(/^\s+|\s+$/g, ""),
-        hp_web: f.hp_web.value
+        hp_web: f.hp_web ? f.hp_web.value : ""
       }, function (j) {
         busy(false);
         if (j.ok) {

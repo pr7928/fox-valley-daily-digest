@@ -77,3 +77,7 @@
 @media (max-width: 900px) {
   .wd-contact { grid-template-columns: minmax(0, 1fr); }
 }
+
+.wd-back { margin: 0 0 0.65rem; font: 600 0.95rem/1.4 var(--font-ui); }
+.wd-back a { color: var(--navy); text-decoration: none; }
+.wd-back a:hover, .wd-back a:focus-visible { text-decoration: underline; }

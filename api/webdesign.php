@@ -2,7 +2,8 @@
 /**
  * Public Website Design Services endpoint (JSON). Sends NO email.
  *   GET  ?action=token     signed form token (bot check)
- *   POST action=inquiry    contact form -> private row in webdesign_inquiries (+ wake event, never for TEST)
+ *   POST action=inquiry    contact form -> private row in webdesign_inquiries
+ *                          (service=web-design|photo-video; + wake event, never for TEST)
  * Fail closed: flagged or unscreenable text is refused and nothing is stored.
  */
 declare(strict_types=1);
@@ -56,6 +57,15 @@ if (!poll_rate_limit($pdo, $ipKey . 'w', 4, 3600)) {
     wd_fail('You’ve sent several messages in a short time. Please wait a bit and try again.', 429);
 }
 
+$service = strtolower(trim((string)($_POST['service'] ?? 'web-design')));
+if ($service === '') {
+    $service = 'web-design';
+}
+if (!isset(WD_SERVICES[$service])) {
+    wd_fail('Please choose a service.');
+}
+$needMap = $service === 'photo-video' ? WD_PHOTO_NEEDS : WD_NEEDS;
+
 $name = submit_clean((string)($_POST['name'] ?? ''), 80);
 $business = submit_clean((string)($_POST['business'] ?? ''), 100);
 $email = trim((string)($_POST['email'] ?? ''));
@@ -72,7 +82,7 @@ if ($name === '') {
     wd_fail('Please enter your name.');
 }
 if ($business === '') {
-    wd_fail('Please enter your business name.');
+    wd_fail($service === 'photo-video' ? 'Please enter your business or event name.' : 'Please enter your business name.');
 }
 if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 254) {
     wd_fail('Please enter a valid email address.');
@@ -87,23 +97,28 @@ if ($phoneRaw !== '') {
 if (!isset(WD_TOWNS[$town])) {
     wd_fail('Please choose your town.');
 }
-if ($hasSite !== 'yes' && $hasSite !== 'no') {
-    wd_fail('Please tell us whether your business has a website.');
-}
 $siteUrl = '';
-if ($hasSite === 'yes') {
-    $n = wd_normalize_site($siteRaw);
-    if ($n === null) {
-        wd_fail('Please enter your website address, like yourshop.com, or leave it blank.');
+if ($service === 'photo-video') {
+    $hasSite = 'no';
+    $budget = '';
+} else {
+    if ($hasSite !== 'yes' && $hasSite !== 'no') {
+        wd_fail('Please tell us whether your business has a website.');
     }
-    $siteUrl = $n;
+    if ($hasSite === 'yes') {
+        $n = wd_normalize_site($siteRaw);
+        if ($n === null) {
+            wd_fail('Please enter your website address, like yourshop.com, or leave it blank.');
+        }
+        $siteUrl = $n;
+    }
 }
 $needsIn = $_POST['needs'] ?? [];
 $needsIn = is_array($needsIn) ? $needsIn : [$needsIn];
 $needs = [];
 foreach ($needsIn as $n) {
     $n = strtolower(trim((string)$n));
-    if (isset(WD_NEEDS[$n]) && !in_array($n, $needs, true)) {
+    if (isset($needMap[$n]) && !in_array($n, $needs, true)) {
         $needs[] = $n;
     }
 }
@@ -139,15 +154,18 @@ if ((int)$flood->fetchColumn() >= WD_DAILY_CAP) {
     wd_fail('We’ve had a lot of messages today. Please try again tomorrow.', 429);
 }
 
-$pdo->prepare('INSERT INTO webdesign_inquiries (name, business, email, phone, town, has_site, site_url, needs, budget, contact_method, best_time, message, is_test, ip_hash, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+$pdo->prepare('INSERT INTO webdesign_inquiries (name, business, email, phone, town, has_site, site_url, needs, budget, contact_method, best_time, message, service, is_test, ip_hash, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
     ->execute([
         $name, $business, $email, $phone, $town, $hasSite, $siteUrl !== '' ? $siteUrl : null, implode(',', $needs),
         $budget !== '' ? $budget : null, $cm, $bestTime !== '' ? $bestTime : null, $message !== '' ? $message : null,
-        $isTest, $ipHash, wd_ts(),
+        $service, $isTest, $ipHash, wd_ts(),
     ]);
 $id = (int)$pdo->lastInsertId();
 legal_consent_record($pdo, 'webdesign', (string)$id, $ipHash);
 if (!$isTest) {
-    wd_queue_webhook($pdo, $id, $town);
+    wd_queue_webhook($pdo, $id, $town, $service);
 }
-poll_json(['ok' => true, 'message' => 'Thanks! Your note is in. You will hear back soon about setting up a free intro meeting.']);
+$thanks = $service === 'photo-video'
+    ? 'Thanks! Your note is in. You will hear back soon.'
+    : 'Thanks! Your note is in. You will hear back soon about setting up a free intro meeting.';
+poll_json(['ok' => true, 'message' => $thanks]);

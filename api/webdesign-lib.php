@@ -2,8 +2,9 @@
 /**
  * Website Design Services inquiries (/web-design/): shared helpers.
  *
- * A small-business owner fills in the contact form; the inquiry is stored PRIVATELY in the MySQL table
- * webdesign_inquiries (never written to any web-readable file or JSON feed). Nothing is posted anywhere and
+ * A small-business owner fills in a contact form (Website Design on /web-design/, or Photo and Video on
+ * /paid-services/); the inquiry is stored PRIVATELY in the MySQL table webdesign_inquiries, with a
+ * service field of web-design or photo-video (never written to any web-readable file or JSON feed). Nothing is posted anywhere and
  * NO email is sent. The box reads the inbox with fox-valley-digest/webdesign_queue.py (list/show/set), and a
  * fire-and-forget "webdesign.submitted" webhook (same plumbing as fsbo.submitted) wakes the fast-handling routine.
  *
@@ -46,6 +47,17 @@ const WD_CONTACT_METHODS = [
     'text' => 'Text Message',
     'any' => 'Any Of These',
 ];
+const WD_SERVICES = [
+    'web-design' => 'Website Design',
+    'photo-video' => 'Photo and Video Services',
+];
+const WD_PHOTO_NEEDS = [
+    'business-photos' => 'Business Photography',
+    'promo-video' => 'Short Promo Videos',
+    'social-clips' => 'Social Clips',
+    'event-coverage' => 'Event Coverage',
+    'not-sure' => 'Not Sure Yet, I Would Like Advice',
+];
 const WD_STATUSES = ['new', 'contacted', 'meeting', 'done', 'declined'];
 const WD_TOKEN_MIN_AGE = 5;        // seconds a real person needs to fill in the form
 const WD_TOKEN_MAX_AGE = 7200;
@@ -72,9 +84,29 @@ function wd_init_schema(PDO $pdo): void {
         webhook_fired_at DATETIME NULL DEFAULT NULL,
         ip_hash CHAR(64) NOT NULL,
         created_at DATETIME NOT NULL,
+        service VARCHAR(24) NOT NULL DEFAULT 'web-design',
         KEY idx_wd_status (status, created_at),
-        KEY idx_wd_email (email, created_at)
+        KEY idx_wd_email (email, created_at),
+        KEY idx_wd_service (service, created_at)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    wd_ensure_service_column($pdo);
+}
+
+function wd_ensure_service_column(PDO $pdo): void {
+    $found = false;
+    foreach ($pdo->query('SHOW COLUMNS FROM webdesign_inquiries') as $row) {
+        if (strtolower((string)($row['Field'] ?? '')) === 'service') {
+            $found = true;
+            break;
+        }
+    }
+    if (!$found) {
+        $pdo->exec("ALTER TABLE webdesign_inquiries ADD COLUMN service VARCHAR(24) NOT NULL DEFAULT 'web-design'");
+    }
+}
+
+function wd_needs_map(): array {
+    return WD_NEEDS + WD_PHOTO_NEEDS;
 }
 
 function wd_db(): PDO {
@@ -214,7 +246,7 @@ function wd_screen(array $p): array {
 }
 
 // ---------------------------------------------------------------- webhook (existing alerts mechanism)
-function wd_queue_webhook(PDO $pdo, int $id, string $town): void {
+function wd_queue_webhook(PDO $pdo, int $id, string $town, string $service = 'web-design'): void {
     try {
         if (!function_exists('aal_webhook_boot')) {
             require_once __DIR__ . '/askalocal-lib.php';
@@ -228,7 +260,10 @@ function wd_queue_webhook(PDO $pdo, int $id, string $town): void {
         if (!isset($GLOBALS['aal_pending_webhooks']) || !is_array($GLOBALS['aal_pending_webhooks'])) {
             $GLOBALS['aal_pending_webhooks'] = [];
         }
-        $GLOBALS['aal_pending_webhooks'][] = ['event' => 'webdesign.submitted', 'id' => $id, 'town' => $town];
+        if (!isset(WD_SERVICES[$service])) {
+            $service = 'web-design';
+        }
+        $GLOBALS['aal_pending_webhooks'][] = ['event' => 'webdesign.submitted', 'id' => $id, 'town' => $town, 'service' => $service];
     } catch (Throwable $e) {
         error_log('webdesign webhook queue failed');
     }
