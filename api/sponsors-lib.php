@@ -49,7 +49,7 @@ const SPONSOR_BEST_TIMES = [
 
 const SPONSOR_PLACEMENTS = [
     'homepage' => 'Homepage Sponsor Strip',
-    'newsletter' => 'Weekly Newsletter',
+    'newsletter' => 'Our Newsletters',
     'sections' => 'Specific Section Page(s)',
     'event' => 'Event/Seasonal Sponsorship',
     'sidebar-square' => 'Sidebar Ad (Square)',
@@ -100,7 +100,7 @@ const SPONSOR_GOALS = [
 
 const SPONSOR_HEARD = [
     'website' => 'The Website',
-    'newsletter' => 'The Weekly Newsletter',
+    'newsletter' => 'Our Newsletters',
     'word-of-mouth' => 'Word of Mouth',
     'sponsor' => 'A Current Sponsor',
     'other' => 'Other',
