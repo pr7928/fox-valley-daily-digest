@@ -1,0 +1,28 @@
+{
+  "timezone": "America/Chicago",
+  "updated": "2026-12-03",
+  "source": "Days recorded when the daily build published /motivation/, plus the verified first days from git and the live API.",
+  "days": [
+    {
+      "day": "2026-12-01",
+      "id": "overcoming",
+      "text": "The world is full of suffering, but it is also full of the overcoming of it.",
+      "author": "Helen Keller",
+      "origin": "curated"
+    },
+    {
+      "day": "2026-12-02",
+      "id": "future-one-day",
+      "text": "The best thing about the future is that it comes one day at a time.",
+      "author": "Abraham Lincoln",
+      "origin": "curated"
+    },
+    {
+      "day": "2026-12-03",
+      "id": "fall-seven",
+      "text": "Fall seven times, stand up eight.",
+      "author": "Japanese proverb",
+      "origin": "curated"
+    }
+  ]
+}

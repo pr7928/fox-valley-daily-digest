@@ -18,10 +18,51 @@
     var d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + delta));
     return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
   }
+  function uniqueSorted(days) {
+    var seen = {};
+    var out = [];
+    (days || []).forEach(function (d) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || seen[d]) return;
+      seen[d] = true;
+      out.push(d);
+    });
+    out.sort();
+    return out;
+  }
+  function rememberPublished(days) {
+    if (!days || !days.length) return;
+    boot.published_days = uniqueSorted((boot.published_days || []).concat(days));
+  }
+  function publishedDays() {
+    var today = todayISO();
+    var days = uniqueSorted(boot.published_days || []);
+    days = days.filter(function (d) { return d <= today; });
+    if (days.length && today >= days[0] && days.indexOf(today) < 0) {
+      days.push(today);
+      days.sort();
+    }
+    return days;
+  }
+  function adjacentPublished(day, dir) {
+    var days = publishedDays();
+    var i = days.indexOf(day);
+    if (i < 0) return null;
+    var j = i + dir;
+    if (j < 0 || j >= days.length) return null;
+    return days[j];
+  }
   function clampDay(day) {
     var today = todayISO();
+    var days = publishedDays();
     if (!/^\d{4}-\d{2}-\d{2}$/.test(day || "")) return today;
-    return day > today ? today : day;
+    if (day > today) return today;
+    if (days.indexOf(day) >= 0) return day;
+    var best = null;
+    var i;
+    for (i = 0; i < days.length; i++) {
+      if (days[i] <= day) best = days[i];
+    }
+    return best || days[0] || today;
   }
   function pretty(iso) {
     var p = iso.split("-").map(Number);
@@ -148,10 +189,22 @@
   }
 
   function rememberOpenMonths() {
-    document.querySelectorAll("details.mot-arch__month[data-mot-month]").forEach(function (d) {
+    document.querySelectorAll(".mot-arch__month[data-mot-month]").forEach(function (d) {
       var ym = d.getAttribute("data-mot-month");
-      if (ym) monthOpenPref[ym] = !!d.open;
+      if (!ym || d.classList.contains("mot-arch__month--current")) return;
+      var btn = d.querySelector(".mot-arch__month-toggle");
+      if (btn) monthOpenPref[ym] = btn.getAttribute("aria-expanded") === "true";
     });
+  }
+  function setMonthOpen(monthEl, open) {
+    if (!monthEl) return;
+    var ym = monthEl.getAttribute("data-mot-month");
+    var btn = monthEl.querySelector(".mot-arch__month-toggle");
+    var panel = monthEl.querySelector(".mot-arch__month-panel");
+    monthEl.classList.toggle("is-open", !!open);
+    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (panel) panel.hidden = !open;
+    if (ym) monthOpenPref[ym] = !!open;
   }
 
   function archiveDayItem(r) {
@@ -161,7 +214,7 @@
     return '<li class="mot-arch__item' + current + '">' +
       '<a href="?day=' + esc(r.day) + '" data-mot-day="' + esc(r.day) + '"' + aria + ">" +
       '<span class="mot-arch__date">' + esc(r.label || pretty(r.day)) + "</span>" +
-      '<span class="mot-arch__text">' + esc((r.text || "").slice(0, 110)) + by + "</span></a>" +
+      '<span class="mot-arch__text">' + esc(r.text || "") + by + "</span></a>" +
       archiveCommentsBlock(r.posts || []) +
       "</li>";
   }
@@ -181,28 +234,33 @@
     return groups;
   }
 
-  function archiveMonthBlock(ym, rows, today) {
+  function monthMessagesLabel(ym) {
     var heading = monthHeading(ym);
+    return heading ? heading + " Messages" : ym || "";
+  }
+  function archiveMonthBlock(ym, rows, today) {
+    var heading = monthMessagesLabel(ym);
     var list = '<ol class="mot-arch__list">' + rows.map(archiveDayItem).join("") + "</ol>";
     var currentYm = monthKey(today);
+    var titleId = "mot-arch-month-" + esc(ym);
+    var panelId = "mot-arch-panel-" + esc(ym);
+    var toggleId = "mot-arch-toggle-" + esc(ym);
     if (ym === currentYm) {
       return '<section class="mot-arch__month mot-arch__month--current" data-mot-month="' + esc(ym) +
-        '" aria-labelledby="mot-arch-month-' + esc(ym) + '">' +
-        '<h3 class="mot-arch__month-title" id="mot-arch-month-' + esc(ym) + '">' + esc(heading) + "</h3>" +
+        '" aria-labelledby="' + titleId + '">' +
+        '<h3 class="mot-arch__month-title" id="' + titleId + '">' + esc(heading) + "</h3>" +
         list + "</section>";
     }
-    var n = rows.reduce(function (sum, r) { return sum + ((r.posts && r.posts.length) || 0); }, 0);
     var shouldOpen = monthKey(currentDay) === ym || monthOpenPref[ym] === true;
-    return '<details class="mot-arch__month" data-mot-month="' + esc(ym) + '"' + (shouldOpen ? " open" : "") + ">" +
-      '<summary class="mot-arch__month-toggle">' +
+    return '<div class="mot-arch__month' + (shouldOpen ? " is-open" : "") + '" data-mot-month="' + esc(ym) + '">' +
+      '<h3 class="mot-arch__month-title visually-hidden" id="' + titleId + '">' + esc(heading) + "</h3>" +
+      '<button type="button" class="mot-arch__month-toggle" id="' + toggleId +
+      '" aria-expanded="' + (shouldOpen ? "true" : "false") + '" aria-controls="' + panelId + '">' +
       '<span class="mot-arch__month-toggle-inner">' +
-      '<span class="mot-arch__month-label" id="mot-arch-month-' + esc(ym) + '">' +
-      esc(heading) + " — " + commentsCountLabel(n) + "</span>" +
-      '<span class="mot-arch__month-action">' +
-      '<span class="mot-arch__month-when-closed">Show</span>' +
-      '<span class="mot-arch__month-when-open">Hide</span>' +
-      "</span></span></summary>" +
-      list + "</details>";
+      '<span class="mot-arch__month-label">' + esc(heading) + "</span>" +
+      "</span></button>" +
+      '<div class="mot-arch__month-panel" id="' + panelId + '" role="region" aria-labelledby="' + titleId + '"' +
+      (shouldOpen ? "" : " hidden") + ">" + list + "</div></div>";
   }
 
   function renderArchive(rows) {
@@ -211,8 +269,12 @@
     if (!wrap) return;
     rememberOpenMonths();
     var today = todayISO();
-    // Never list today or a future day. Today's notes stay in From Your Neighbors.
-    rows = (rows || []).filter(function (r) { return r && r.day && r.day < today; });
+    // Only published days through today. The current month includes today.
+    var allowed = {};
+    publishedDays().forEach(function (d) { allowed[d] = true; });
+    rows = (rows || []).filter(function (r) {
+      return r && r.day && r.day <= today && allowed[r.day];
+    });
     if (!rows.length) {
       wrap.innerHTML = "";
       wrap.hidden = true;
@@ -226,14 +288,42 @@
     }).join("");
   }
 
+  function setNavLink(el, target, rel) {
+    if (!el) return;
+    if (target) {
+      el.href = target === todayISO() ? "./" : ("?day=" + target);
+      if (rel) el.setAttribute("rel", rel);
+      el.classList.remove("is-off");
+      el.removeAttribute("aria-disabled");
+      el.removeAttribute("tabindex");
+    } else {
+      el.removeAttribute("href");
+      if (rel) el.setAttribute("rel", rel);
+      el.classList.add("is-off");
+      el.setAttribute("aria-disabled", "true");
+      el.setAttribute("tabindex", "-1");
+    }
+  }
   function navFor(day) {
-    var prev = $("#mot-prev");
     var tod = $("#mot-today");
-    if (prev) { prev.href = "?day=" + shiftDay(day, -1); prev.classList.remove("is-off"); }
+    var note = $("#mot-days-note");
+    var prevDay = adjacentPublished(day, -1);
+    var nextDay = adjacentPublished(day, 1);
+    setNavLink($("#mot-prev"), prevDay, "prev");
+    setNavLink($("#mot-next"), nextDay, "next");
     if (tod) {
       tod.href = "./";
       if (day === todayISO()) tod.setAttribute("aria-current", "date");
       else tod.removeAttribute("aria-current");
+    }
+    if (note) {
+      if (!prevDay) {
+        note.hidden = false;
+        note.textContent = "This is the first Message of the Day";
+      } else {
+        note.hidden = true;
+        note.textContent = "";
+      }
     }
     var title = document.querySelector("title");
     if (title) {
@@ -271,6 +361,14 @@
     }).then(function (r) { return r.json(); }).then(function (data) {
       if (!data || !data.ok) return;
       if (data.today) boot.today = data.today;
+      if (data.published_days) rememberPublished(data.published_days);
+      if (data.first_day) boot.first_day = data.first_day;
+      if (data.day && data.day !== day) {
+        day = clampDay(data.day);
+        currentDay = day;
+        requested = day;
+      }
+      navFor(currentDay);
       var slot = $("#mot-quote-slot");
       if (slot && data.quote) slot.innerHTML = quoteHTML(data.quote, data.day || day);
       renderPosts(data.posts || []);
@@ -392,13 +490,26 @@
 
   function bindNav() {
     document.addEventListener("click", function (ev) {
-      var a = ev.target.closest("a[data-mot-day], #mot-prev, #mot-today");
+      var toggle = ev.target.closest(".mot-arch__month-toggle");
+      if (toggle) {
+        ev.preventDefault();
+        var monthEl = toggle.closest(".mot-arch__month");
+        var open = toggle.getAttribute("aria-expanded") !== "true";
+        setMonthOpen(monthEl, open);
+        return;
+      }
+      var a = ev.target.closest("a[data-mot-day], #mot-prev, #mot-next, #mot-today");
       if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      if (a.getAttribute("aria-disabled") === "true" || a.classList.contains("is-off")) {
+        ev.preventDefault();
+        return;
+      }
       ev.preventDefault();
       var day = a.getAttribute("data-mot-day");
       if (!day) {
         if (a.id === "mot-today") day = todayISO();
-        else if (a.id === "mot-prev") day = shiftDay(currentDay, -1);
+        else if (a.id === "mot-prev") day = adjacentPublished(currentDay, -1);
+        else if (a.id === "mot-next") day = adjacentPublished(currentDay, 1);
       }
       if (day) loadDay(day, true);
     });

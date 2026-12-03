@@ -16,8 +16,8 @@
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
   <link rel="stylesheet" href="../css/styles.css?v=102">
-  <link rel="stylesheet" href="../css/motivation.css?v=301403fda3">
-  <script src="../js/motivation.js?v=c23b7cfe0a" defer></script>
+  <link rel="stylesheet" href="../css/motivation.css?v=5f11cd5b71">
+  <script src="../js/motivation.js?v=3b474286cb" defer></script>
   <script src="../js/main.js?v=102" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
@@ -69,7 +69,9 @@
         <nav class="mot-days" aria-label="Choose a Day">
           <a class="mot-days__btn" id="mot-prev" href="?day=2026-12-02" rel="prev">Previous Day</a>
           <a class="mot-days__today" id="mot-today" href="./">Today</a>
+          <a class="mot-days__btn is-off" id="mot-next" rel="next" aria-disabled="true" tabindex="-1">Next Day</a>
         </nav>
+        <p class="mot-days__note" id="mot-days-note" hidden></p>
         <div id="mot-quote-slot">
           <figure class="mot-quote" data-origin="curated" data-day="2026-12-03"><div class="mot-quote__ornament" aria-hidden="true"><img class="mot-quote__fox" src="../images/brand/river-fox-icon.svg" width="72" height="72" alt=""></div><p class="mot-quote__origin">Message of the Day</p><blockquote class="mot-quote__text"><p>Fall seven times, stand up eight.</p></blockquote><p class="mot-quote__by">— Japanese proverb</p><figcaption class="mot-quote__date">Thursday, Dec. 3, 2026</figcaption></figure>
         </div>
@@ -126,18 +128,18 @@
         <div class="mot-panel">
           <div class="mot-board__head">
             <h2 class="mot-board__title" id="mot-board-title">From Your Neighbors</h2>
-            <p class="mot-board__count" id="mot-board-count">No Notes Yet</p>
+            <p class="mot-board__count" id="mot-board-count">1 Neighbor Note</p>
           </div>
-          <p class="mot-empty" id="mot-empty">No notes for this day yet. Be the first to share what the words mean to you.</p>
-          <div class="mot-list" id="mot-list" hidden>
-            
+          <p class="mot-empty" id="mot-empty" hidden>No notes for this day yet. Be the first to share what the words mean to you.</p>
+          <div class="mot-list" id="mot-list">
+            <article class="mot-post" id="mot-post-9" data-id="9"><header class="mot-post__head"><span class="mot-post__name">Tyson</span><span class="mot-post__town">St. Charles</span><time class="mot-post__when" datetime="2026-12-03T21:51:36">Just now</time></header><p class="mot-post__body">it means no matter how many times you fail or experience setbacks, you get up and fight another day.</p><form class="mot-report" method="post" action="/api/motivation.php"><input type="hidden" name="action" value="report"><input type="hidden" name="id" value="9"><button class="mot-report__btn" type="submit">Report</button></form></article>
           </div>
         </div>
       </div>
     </section>
     <section class="section mot-band mot-arch-section">
       <div class="wrap">
-        <section class="mot-archive mot-panel" id="archive" aria-labelledby="mot-arch-title"><h2 class="mot-arch__title" id="mot-arch-title">Browse the Archive</h2><p class="mot-arch__lead">A day is saved here once a neighbor shares what the words meant to them. The current month stays open; earlier months can be opened from their headings.</p><p class="mot-arch__empty" hidden>Reader Reflections Will Appear Here</p><div class="mot-arch__months"><section class="mot-arch__month mot-arch__month--current" data-mot-month="2026-12" aria-labelledby="mot-arch-month-2026-12"><h3 class="mot-arch__month-title" id="mot-arch-month-2026-12">December 2026</h3><ol class="mot-arch__list"><li class="mot-arch__item"><a href="?day=2026-12-02" data-mot-day="2026-12-02"><span class="mot-arch__date">Wednesday, Dec 2, 2026</span><span class="mot-arch__text">The best thing about the future is that it comes one day at a time. — Abraham Lincoln</span></a><div class="mot-arch__comments"><p class="mot-arch__comments-label">Reader Comments (1)</p><div class="mot-arch__comments-list"><blockquote class="mot-arch-comment"><p class="mot-arch-comment__body">Putting your energy into today&#x27;s choices helps reduce worry about future outcomes.</p><footer class="mot-arch-comment__by"><span class="mot-arch-comment__name">Paul</span><span class="mot-arch-comment__town">Geneva</span></footer></blockquote></div></div></li><li class="mot-arch__item"><a href="?day=2026-12-01" data-mot-day="2026-12-01"><span class="mot-arch__date">Tuesday, Dec 1, 2026</span><span class="mot-arch__text">The world is full of suffering, but it is also full of the overcoming of it. — Helen Keller</span></a><div class="mot-arch__comments"><p class="mot-arch__comments-label">Reader Comments (1)</p><div class="mot-arch__comments-list"><blockquote class="mot-arch-comment"><p class="mot-arch-comment__body">pain, hardship, and struggle are real, but people endure, adapt, and rise above those difficulties.</p><footer class="mot-arch-comment__by"><span class="mot-arch-comment__name">Tina</span><span class="mot-arch-comment__town">St. Charles</span></footer></blockquote></div></div></li></ol></section></div></section>
+        <section class="mot-archive mot-panel" id="archive" aria-labelledby="mot-arch-title"><h2 class="mot-arch__title" id="mot-arch-title">This Month’s Messages</h2><p class="mot-arch__lead">Every Message of the Day that has appeared on this site, with neighbors’ responses. This month stays open. Earlier months start closed and can be opened from their headings.</p><p class="mot-arch__empty" hidden>Published Messages Will Appear Here</p><div class="mot-arch__months"><section class="mot-arch__month mot-arch__month--current" data-mot-month="2026-12" aria-labelledby="mot-arch-month-2026-12"><h3 class="mot-arch__month-title" id="mot-arch-month-2026-12">December 2026 Messages</h3><ol class="mot-arch__list"><li class="mot-arch__item is-current"><a href="?day=2026-12-03" data-mot-day="2026-12-03" aria-current="date"><span class="mot-arch__date">Thursday, Dec. 3, 2026</span><span class="mot-arch__text">Fall seven times, stand up eight. — Japanese proverb</span></a><div class="mot-arch__comments"><p class="mot-arch__comments-label">Reader Comments (1)</p><div class="mot-arch__comments-list"><blockquote class="mot-arch-comment"><p class="mot-arch-comment__body">it means no matter how many times you fail or experience setbacks, you get up and fight another day.</p><footer class="mot-arch-comment__by"><span class="mot-arch-comment__name">Tyson</span><span class="mot-arch-comment__town">St. Charles</span></footer></blockquote></div></div></li><li class="mot-arch__item"><a href="?day=2026-12-02" data-mot-day="2026-12-02"><span class="mot-arch__date">Wednesday, Dec 2, 2026</span><span class="mot-arch__text">The best thing about the future is that it comes one day at a time. — Abraham Lincoln</span></a><div class="mot-arch__comments"><p class="mot-arch__comments-label">Reader Comments (1)</p><div class="mot-arch__comments-list"><blockquote class="mot-arch-comment"><p class="mot-arch-comment__body">Putting your energy into today&#x27;s choices helps reduce worry about future outcomes.</p><footer class="mot-arch-comment__by"><span class="mot-arch-comment__name">Paul</span><span class="mot-arch-comment__town">Geneva</span></footer></blockquote></div></div></li><li class="mot-arch__item"><a href="?day=2026-12-01" data-mot-day="2026-12-01"><span class="mot-arch__date">Tuesday, Dec 1, 2026</span><span class="mot-arch__text">The world is full of suffering, but it is also full of the overcoming of it. — Helen Keller</span></a><div class="mot-arch__comments"><p class="mot-arch__comments-label">Reader Comments (1)</p><div class="mot-arch__comments-list"><blockquote class="mot-arch-comment"><p class="mot-arch-comment__body">pain, hardship, and struggle are real, but people endure, adapt, and rise above those difficulties.</p><footer class="mot-arch-comment__by"><span class="mot-arch-comment__name">Tina</span><span class="mot-arch-comment__town">St. Charles</span></footer></blockquote></div></div></li></ol></section></div></section>
       </div>
     </section>
   </main>
@@ -151,7 +153,7 @@
         · <a href="./">Message of the Day</a>
         · <a href="../photo/">Reader Photos</a>
         · <a href="../photos/">Photo Gallery</a>
-            · <a href="../web-design/">Website Design</a>
+        · <a href="../web-design/">Website Design</a>
         · <a href="../correspondents/">Correspondents</a>
         · <a href="../newsletter.html">Weekend newsletter</a>
       </p>
@@ -161,6 +163,9 @@
       </div>
     </div>
   </footer>
-  <script type="application/json" id="mot-boot">{"day": "2026-12-03", "today": "2026-12-03", "quote": {"text": "Fall seven times, stand up eight.", "author": "Japanese proverb", "origin": "curated"}, "start": "2026-12-01"}</script>
+  <script type="application/json" id="mot-boot">{"day": "2026-12-03", "today": "2026-12-03", "quote": {"text": "Fall seven times, stand up eight.", "author": "Japanese proverb", "origin": "curated"}, "start": "2026-12-01", "published_days": ["2026-12-01", "2026-12-02", "2026-12-03"], "first_day": "2026-12-01"}</script>
+  <noscript>
+    <style>.mot-arch__month-panel[hidden]{display:block}</style>
+  </noscript>
 </body>
 </html>

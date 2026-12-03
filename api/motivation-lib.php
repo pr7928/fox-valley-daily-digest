@@ -45,6 +45,95 @@ function mot_quotes_bank(): array {
     return $bank;
 }
 
+function mot_published_days_path(): string {
+    $doc = rtrim((string)($_SERVER['DOCUMENT_ROOT'] ?? dirname(__DIR__)), '/');
+    return $doc . '/data/motivation_published_days.json';
+}
+
+/**
+ * Days that actually appeared on the site, oldest first.
+ * Today is included once a first published day exists, even if today's
+ * build has not yet appended it. Future days and pre-launch dates are not.
+ *
+ * @return list<array{day:string,id?:string,text?:string,author?:string,origin?:string}>
+ */
+function mot_published_entries(?string $asOf = null): array {
+    static $cache = [];
+    $cap = $asOf ?: mot_today();
+    if (isset($cache[$cap]) && is_array($cache[$cap])) {
+        return $cache[$cap];
+    }
+    $path = mot_published_days_path();
+    $raw = is_readable($path) ? json_decode((string)file_get_contents($path), true) : null;
+    $items = is_array($raw) ? ($raw['days'] ?? []) : [];
+    $out = [];
+    foreach ($items as $item) {
+        if (is_string($item)) {
+            $d = substr($item, 0, 10);
+            $row = ['day' => $d];
+        } elseif (is_array($item) && !empty($item['day'])) {
+            $d = substr((string)$item['day'], 0, 10);
+            $row = $item;
+            $row['day'] = $d;
+        } else {
+            continue;
+        }
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $d) || $d > $cap) {
+            continue;
+        }
+        $out[$d] = $row;
+    }
+    if ($out) {
+        $first = min(array_keys($out));
+        if ($cap >= $first && !isset($out[$cap])) {
+            $out[$cap] = ['day' => $cap];
+        }
+    }
+    ksort($out);
+    $cache[$cap] = array_values($out);
+    return $cache[$cap];
+}
+
+/** @return list<string> */
+function mot_published_day_list(?string $asOf = null): array {
+    $days = [];
+    foreach (mot_published_entries($asOf) as $row) {
+        $days[] = (string)$row['day'];
+    }
+    return $days;
+}
+
+function mot_clamp_published_day(string $day, ?string $asOf = null): string {
+    $today = $asOf ?: mot_today();
+    $days = mot_published_day_list($today);
+    if ($day > $today) {
+        $day = $today;
+    }
+    if (in_array($day, $days, true)) {
+        return $day;
+    }
+    $best = null;
+    foreach ($days as $d) {
+        if ($d <= $day) {
+            $best = $d;
+        }
+    }
+    return $best ?: ($days[0] ?? $today);
+}
+
+function mot_adjacent_published(string $day, int $dir, ?string $asOf = null): ?string {
+    $days = mot_published_day_list($asOf);
+    $i = array_search($day, $days, true);
+    if ($i === false) {
+        return null;
+    }
+    $j = $i + $dir;
+    if ($j < 0 || $j >= count($days)) {
+        return null;
+    }
+    return $days[$j];
+}
+
 function mot_init_schema(PDO $pdo): void {
     $pdo->exec("CREATE TABLE IF NOT EXISTS motivation_messages (
         id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -357,15 +446,19 @@ function mot_is_test_post(array $r): bool {
 }
 
 /**
- * Browse the Archive: only past days that have at least one published,
- * non-TEST reader response. Today's message stays on the page, not here.
- * $days is kept for call-site compatibility and is unused; every qualifying
- * past day is returned, newest first.
+ * This Month's Messages / archive: every published day through $end
+ * (including today and days with no responses). Never invents a day that
+ * is not in the published-days list. $days is unused (call-site compatibility).
+ * Newest first.
  */
 function mot_archive(PDO $pdo, string $end, int $days = 30): array {
     unset($days);
+    $today = mot_today();
+    if ($end > $today) {
+        $end = $today;
+    }
     $st = $pdo->prepare("SELECT * FROM motivation_posts
-        WHERE status = 'published' AND day < ?
+        WHERE status = 'published' AND day <= ?
         ORDER BY day DESC, created_at DESC, id DESC");
     $st->execute([$end]);
     $byDay = [];
@@ -383,12 +476,25 @@ function mot_archive(PDO $pdo, string $end, int $days = 30): array {
         $byDay[$d][] = mot_public_post($row);
     }
     $out = [];
-    $today = mot_today();
-    foreach ($byDay as $d => $posts) {
-        if ($d >= $end || $d > $today) {
+    $entries = mot_published_entries($end);
+    // Newest first.
+    $entries = array_reverse($entries);
+    foreach ($entries as $entry) {
+        $d = (string)$entry['day'];
+        if ($d > $end || $d > $today) {
             continue;
         }
         $q = mot_quote_for($pdo, $d, false);
+        if (($q['text'] ?? '') === '' && !empty($entry['text'])) {
+            $q = [
+                'id' => (string)($entry['id'] ?? ''),
+                'text' => (string)$entry['text'],
+                'author' => (string)($entry['author'] ?? ''),
+                'origin' => (string)($entry['origin'] ?? 'curated'),
+                'day' => $d,
+            ];
+        }
+        $posts = $byDay[$d] ?? [];
         $out[] = [
             'day' => $d,
             'label' => mot_pretty_date($d),

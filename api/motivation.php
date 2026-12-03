@@ -42,17 +42,26 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 /* ---------- GET: quote + posts for a day ---------- */
 if ($method === 'GET') {
     $today = mot_today();
-    $day = mot_day_string((string)($_GET['day'] ?? ''));
-    if ($day > $today) {
-        $day = $today;
-    }
+    $requested = mot_day_string((string)($_GET['day'] ?? ''));
+    $day = mot_clamp_published_day($requested, $today);
     try {
         $pdo = poll_db();
         mot_init_schema($pdo);
         $assign = ($day === $today);
         $quote = mot_quote_for($pdo, $day, $assign);
         $posts = mot_live_posts($pdo, $day);
-        $out = ['ok' => true, 'day' => $day, 'today' => mot_today(), 'quote' => $quote, 'posts' => $posts];
+        $published = mot_published_day_list($today);
+        $out = [
+            'ok' => true,
+            'day' => $day,
+            'today' => mot_today(),
+            'quote' => $quote,
+            'posts' => $posts,
+            'published_days' => $published,
+            'first_day' => $published[0] ?? $today,
+            'prev_day' => mot_adjacent_published($day, -1, $today),
+            'next_day' => mot_adjacent_published($day, 1, $today),
+        ];
         if ($day === mot_today() || isset($_GET['archive'])) {
             $out['archive'] = mot_archive($pdo, mot_today(), 30);
         }
@@ -134,7 +143,8 @@ $today = mot_today();
 $todayDt = new DateTimeImmutable($today, new DateTimeZone(MOT_TZ));
 $dayDt = new DateTimeImmutable($day, new DateTimeZone(MOT_TZ));
 $diff = (int)$todayDt->diff($dayDt)->format('%r%a');
-if ($diff < -400 || $diff > 0) {
+$published = mot_published_day_list($today);
+if ($diff < -400 || $diff > 0 || !in_array($day, $published, true)) {
     mot_done(false, 'error', 'Please choose a day that is on the Message of the Day page.', 400);
 }
 
