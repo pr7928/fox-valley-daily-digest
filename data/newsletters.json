@@ -7,7 +7,7 @@
    "description": "Hand-picked events, theater, and school happenings from Friday afternoon through Sunday in Batavia, Geneva, and St. Charles.",
    "active": true,
    "default_checked": true,
-   "sample_url": "/newsletter.html#sample"
+   "sample_url": "/newsletters/samples/weekend/"
   },
   {
    "id": "midweek",
@@ -16,7 +16,7 @@
    "description": "New deals from local mom-and-pop shops, the latest Community Board Shout-Outs, and the Photo of the Month leaders, with a nudge to go vote.",
    "active": true,
    "default_checked": true,
-   "sample_url": ""
+   "sample_url": "/newsletters/samples/midweek/"
   },
   {
    "id": "monthly",
@@ -25,7 +25,7 @@
    "description": "The month's Photo of the Month winner, the most-read stories, and Business Spotlight features, all in one look back.",
    "active": true,
    "default_checked": true,
-   "sample_url": ""
+   "sample_url": "/newsletters/samples/monthly/"
   }
  ]
 }

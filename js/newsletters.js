@@ -132,6 +132,17 @@
     });
   }
 
+
+  function fitFrames() {
+    $all("[data-nl-sample-frame]").forEach(function (frame) {
+      try {
+        var doc = frame.contentDocument || frame.contentWindow.document;
+        var h = Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight, 800);
+        frame.style.height = h + "px";
+      } catch (e) {}
+    });
+  }
+
   function init() {
     $all("form[data-nl-form]").forEach(function (f) {
       var k = f.getAttribute("data-nl-form");
@@ -155,4 +166,10 @@
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  $all("[data-nl-sample-frame]").forEach(function (frame) {
+    frame.addEventListener("load", fitFrames);
+  });
+  window.addEventListener("resize", fitFrames);
+  if (document.readyState === "complete") fitFrames();
+  else window.addEventListener("load", function () { fitFrames(); setTimeout(fitFrames, 600); });
 })();
