@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-02T04:34:57-06:00",
+  "generated": "2026-12-03T04:16:34-06:00",
   "timezone": "America/Chicago",
   "latest": {
-    "date": "2026-12-02",
-    "dateLabel": "Wednesday, December 2, 2026",
+    "date": "2026-12-03",
+    "dateLabel": "Thursday, December 3, 2026",
     "edition": "v1",
     "sections": {
       "impacts": {
@@ -12,7 +12,7 @@
         "cities": {
           "batavia": 9,
           "geneva": 20,
-          "stcharles": 29
+          "stcharles": 31
         }
       },
       "schools": {
@@ -21,7 +21,7 @@
         "cities": {
           "batavia": 9,
           "geneva": 20,
-          "stcharles": 29
+          "stcharles": 31
         }
       },
       "business": {
@@ -30,7 +30,7 @@
         "cities": {
           "batavia": 13,
           "geneva": 20,
-          "stcharles": 32
+          "stcharles": 34
         }
       },
       "events": {
@@ -39,7 +39,7 @@
         "cities": {
           "batavia": 14,
           "geneva": 22,
-          "stcharles": 32
+          "stcharles": 35
         }
       },
       "trending": {
@@ -48,7 +48,7 @@
         "cities": {
           "batavia": 15,
           "geneva": 24,
-          "stcharles": 34
+          "stcharles": 36
         }
       },
       "localbiz": {
@@ -56,8 +56,8 @@
         "page": 15,
         "cities": {
           "batavia": 15,
-          "geneva": 25,
-          "stcharles": 35
+          "geneva": 26,
+          "stcharles": 37
         }
       },
       "parks": {
@@ -65,22 +65,22 @@
         "page": 16,
         "cities": {
           "batavia": 16,
-          "geneva": 25,
-          "stcharles": 35
+          "geneva": 26,
+          "stcharles": 37
         }
       },
       "library": {
         "title": "Library Happenings",
-        "page": 17,
+        "page": 16,
         "cities": {
-          "batavia": 17,
-          "geneva": 26,
-          "stcharles": 35
+          "batavia": 16,
+          "geneva": 27,
+          "stcharles": 38
         }
       },
       "forest": {
         "title": "Forest Preserve Happenings",
-        "page": 6
+        "page": 5
       }
     },
     "webPages": {
@@ -92,22 +92,22 @@
       "schools": {
         "title": "School Happenings",
         "url": "sections/schools.html",
-        "items": 92
+        "items": 88
       },
       "business": {
         "title": "City Business",
         "url": "sections/city-business.html",
-        "items": 16
+        "items": 18
       },
       "events": {
         "title": "City Events",
         "url": "sections/city-events.html",
-        "items": 19
+        "items": 20
       },
       "trending": {
         "title": "Trending News",
         "url": "sections/trending-news.html",
-        "items": 11
+        "items": 17
       },
       "localbiz": {
         "title": "Local Business Happenings",
@@ -122,7 +122,7 @@
       "library": {
         "title": "Library Happenings",
         "url": "sections/library.html",
-        "items": 47
+        "items": 48
       },
       "forest": {
         "title": "Forest Preserve Happenings",
@@ -143,7 +143,7 @@
       "illaws": {
         "title": "New Illinois Laws",
         "url": "sections/new-illinois-laws.html",
-        "items": 29
+        "items": 31
       }
     }
   },
