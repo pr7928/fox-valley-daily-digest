@@ -364,23 +364,27 @@ function mot_is_test_post(array $r): bool {
  */
 function mot_archive(PDO $pdo, string $end, int $days = 30): array {
     unset($days);
-    $st = $pdo->prepare("SELECT day, display_name, body FROM motivation_posts
+    $st = $pdo->prepare("SELECT * FROM motivation_posts
         WHERE status = 'published' AND day < ?
-        ORDER BY day DESC, id DESC");
+        ORDER BY day DESC, created_at DESC, id DESC");
     $st->execute([$end]);
-    $seen = [];
+    $byDay = [];
     foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $row) {
         if (mot_is_test_post($row)) {
             continue;
         }
         $d = (string)$row['day'];
-        if ($d !== '' && !isset($seen[$d])) {
-            $seen[$d] = true;
+        if ($d === '') {
+            continue;
         }
+        if (!isset($byDay[$d])) {
+            $byDay[$d] = [];
+        }
+        $byDay[$d][] = mot_public_post($row);
     }
     $out = [];
     $today = mot_today();
-    foreach (array_keys($seen) as $d) {
+    foreach ($byDay as $d => $posts) {
         if ($d >= $end || $d > $today) {
             continue;
         }
@@ -391,6 +395,8 @@ function mot_archive(PDO $pdo, string $end, int $days = 30): array {
             'text' => (string)($q['text'] ?? ''),
             'author' => (string)($q['author'] ?? ''),
             'origin' => (string)($q['origin'] ?? 'curated'),
+            'posts' => $posts,
+            'comment_count' => count($posts),
         ];
     }
     return $out;

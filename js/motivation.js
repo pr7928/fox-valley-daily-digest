@@ -97,6 +97,32 @@
     bindReports(list);
   }
 
+  function archiveCommentHTML(p) {
+    var name = esc(p.display_name || "A Neighbor");
+    var town = townLabel(p.town);
+    var townH = town ? '<span class="mot-arch-comment__town">' + esc(town) + "</span>" : "";
+    return (
+      '<blockquote class="mot-arch-comment">' +
+      '<p class="mot-arch-comment__body">' + esc(p.body || "") + "</p>" +
+      '<footer class="mot-arch-comment__by">' +
+      '<span class="mot-arch-comment__name">' + name + "</span>" +
+      townH +
+      "</footer></blockquote>"
+    );
+  }
+
+  function archiveCommentsBlock(posts) {
+    posts = posts || [];
+    if (!posts.length) return "";
+    var label = posts.length === 1 ? "Reader Comments (1)" : "Reader Comments (" + posts.length + ")";
+    return (
+      '<div class="mot-arch__comments">' +
+      '<p class="mot-arch__comments-label">' + label + "</p>" +
+      '<div class="mot-arch__comments-list">' + posts.map(archiveCommentHTML).join("") + "</div>" +
+      "</div>"
+    );
+  }
+
   function renderArchive(rows) {
     var ol = document.querySelector(".mot-arch__list");
     var empty = document.querySelector(".mot-arch__empty");
@@ -113,9 +139,14 @@
     ol.hidden = false;
     ol.innerHTML = rows.map(function (r) {
       var by = (r.author || "").trim() ? " — " + esc(r.author) : "";
-      return '<li><a href="?day=' + esc(r.day) + '" data-mot-day="' + esc(r.day) + '">' +
+      var current = r.day === currentDay ? " is-current" : "";
+      var aria = r.day === currentDay ? ' aria-current="date"' : "";
+      return '<li class="mot-arch__item' + current + '">' +
+        '<a href="?day=' + esc(r.day) + '" data-mot-day="' + esc(r.day) + '"' + aria + ">" +
         '<span class="mot-arch__date">' + esc(r.label || pretty(r.day)) + "</span>" +
-        '<span class="mot-arch__text">' + esc((r.text || "").slice(0, 110)) + by + "</span></a></li>";
+        '<span class="mot-arch__text">' + esc((r.text || "").slice(0, 110)) + by + "</span></a>" +
+        archiveCommentsBlock(r.posts || []) +
+        "</li>";
     }).join("");
   }
 
@@ -157,7 +188,7 @@
         history.replaceState({ day: day }, "", url);
       }
     }
-    fetch("/api/motivation.php?day=" + encodeURIComponent(day) + (day === todayISO() ? "&archive=1" : ""), {
+    fetch("/api/motivation.php?day=" + encodeURIComponent(day) + "&archive=1", {
       credentials: "same-origin",
       headers: { Accept: "application/json" },
       cache: "no-store"
