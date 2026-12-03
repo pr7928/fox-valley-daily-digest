@@ -11,6 +11,9 @@
  *
  * Winner: most votes; ties go to the earlier submission (published_at, then pipeline id).
  *
+ * Live Top 4 counts for the gallery are served by GET /api/photo-contest-status.php
+ * (cached to one database read per minute). A successful vote drops that snapshot.
+ *
  * POST (JSON or form):
  *   {action:"tally", client?}                         -> counts, mine, daysLeft, tk (signed timer token)
  *   {action:"vote", photo, tk, client?, website?}     -> records one vote
@@ -25,7 +28,7 @@
  */
 declare(strict_types=1);
 define('FVDD_PHOTOVOTE', true);
-require __DIR__ . '/photo-lib.php';
+require __DIR__ . '/photo-contest-lib.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     poll_json(['ok' => false, 'error' => 'Use POST.'], 405);
@@ -42,60 +45,6 @@ $isPipe = $token !== '' && $given !== '' && hash_equals($token, $given);
 
 $data = @include __DIR__ . '/photo-contest-data.php';
 $photos = (is_array($data) && isset($data['photos']) && is_array($data['photos'])) ? $data['photos'] : [];
-
-function pc_month(?DateTimeImmutable $d = null): string {
-    return ($d ?? poll_now())->format('Y-m');
-}
-
-function pc_days_left(): int {
-    $now = poll_now();
-    $last = (int)$now->format('t');
-    return $last - (int)$now->format('j') + 1;
-}
-
-function pc_schema(PDO $pdo): void {
-    $pdo->exec("CREATE TABLE IF NOT EXISTS photo_contest_votes (
-        id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-        photo VARCHAR(24) NOT NULL,
-        month CHAR(7) NOT NULL,
-        ip_hash CHAR(64) NOT NULL,
-        client_hash CHAR(64) NOT NULL,
-        created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-        UNIQUE KEY uniq_month_ip (month, ip_hash),
-        UNIQUE KEY uniq_month_client (month, client_hash),
-        KEY idx_month (month, photo)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
-}
-
-function pc_counts(PDO $pdo, string $month): array {
-    $st = $pdo->prepare('SELECT photo, COUNT(*) AS n FROM photo_contest_votes WHERE month = ? GROUP BY photo');
-    $st->execute([$month]);
-    $out = [];
-    foreach ($st as $r) {
-        $out[(string)$r['photo']] = (int)$r['n'];
-    }
-    return $out;
-}
-
-/** Most votes; ties go to the earlier submission, then the lower pipeline id, then the key. */
-function pc_winner(array $counts, array $photos, string $month): ?string {
-    $best = null;
-    $rank = function (string $p) use ($photos, $counts): array {
-        $meta = $photos[$p] ?? [];
-        return [-($counts[$p] ?? 0), (string)($meta['at'] ?? '9999-12-31 00:00:00'), (int)($meta['id'] ?? PHP_INT_MAX), $p];
-    };
-    foreach ($counts as $p => $n) {
-        $p = (string)$p;
-        $test = str_starts_with($p, 'test-');
-        if ($n < 1 || (!$test && (!isset($photos[$p]) || (string)($photos[$p]['month'] ?? '') !== $month))) {
-            continue;
-        }
-        if ($best === null || $rank($p) < $rank($best)) {
-            $best = $p;
-        }
-    }
-    return $best;
-}
 
 function pc_sign(int $ts): string {
     return $ts . '.' . substr(poll_hmac((string)$ts, 'photo-contest-token'), 0, 32);
@@ -227,6 +176,7 @@ if ($action === 'vote') {
     try {
         $pdo->prepare('INSERT INTO photo_contest_votes (photo, month, ip_hash, client_hash) VALUES (?, ?, ?, ?)')
             ->execute([$photo, $month, $ipHash, $clientHash]);
+        pc_cache_nudge($month);
     } catch (PDOException $e) {
         if ((int)($e->errorInfo[1] ?? 0) === 1062) {
             poll_json(pc_payload($pdo, $month, $ipHash, $cookieHash, $localHash, $photos, [

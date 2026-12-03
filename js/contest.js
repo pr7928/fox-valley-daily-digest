@@ -1,6 +1,9 @@
 /* Fox Valley Daily Digest: Photo of the Month voting (/photos/).
-   Talks to /api/photo-contest.php. One vote per visitor per month is enforced on the server;
-   this script only shows the counts and sends the vote. Plain ES5 so it runs in every browser. */
+   Talks to /api/photo-contest.php for the visitor's vote and token, and to
+   /api/photo-contest-status.php (cached, about once a minute) for live Top 4 counts.
+   One vote per visitor per month is enforced on the server; this script shows the
+   four highest-voted photos and lets readers vote for any eligible entry.
+   Plain ES5 so it runs in every browser. */
 (function () {
   "use strict";
   var section = document.getElementById("contest");
@@ -8,9 +11,13 @@
   if (!section && !tileBtns.length) { return; }
 
   var ENDPOINT = "/api/photo-contest.php";
+  var STATUS = section ? (section.getAttribute("data-status-url") || "/api/photo-contest-status.php") : "/api/photo-contest-status.php";
+  var REFRESH_MS = section ? (parseInt(section.getAttribute("data-refresh-ms"), 10) || 60000) : 60000;
+  var TOP_N = section ? (parseInt(section.getAttribute("data-top-n"), 10) || 4) : 4;
   var state = { counts: {}, total: 0, mine: null, tk: "", tkAt: 0, month: section ? section.getAttribute("data-month") : "", ready: false, busy: false };
   var statusEl = section ? section.querySelector("[data-contest-status]") : null;
   var hp = section ? section.querySelector("[data-contest-hp]") : null;
+  var refreshTimer = null;
 
   function clientId() {
     var id = "";
@@ -51,18 +58,28 @@
 
   function plural(n) { return n + " vote" + (n === 1 ? "" : "s"); }
 
-  function apply(data) {
+  function applyCounts(data) {
     state.counts = {};
-    if (data.counts) { for (var k in data.counts) { if (Object.prototype.hasOwnProperty.call(data.counts, k)) { state.counts[k] = +data.counts[k] || 0; } } }
+    if (data.counts) {
+      for (var k in data.counts) {
+        if (Object.prototype.hasOwnProperty.call(data.counts, k)) {
+          state.counts[k] = +data.counts[k] || 0;
+        }
+      }
+    }
     state.total = +data.total || 0;
-    state.mine = data.mine || null;
-    if (data.tk) { state.tk = data.tk; state.tkAt = Date.now(); }
     if (data.month) { state.month = data.month; }
-    state.ready = true;
     if (data.daysLeft && section) {
       var d = section.querySelector("[data-days-left]");
       if (d) { d.textContent = data.daysLeft === 1 ? "Last day to vote" : data.daysLeft + " days left"; }
     }
+  }
+
+  function apply(data) {
+    applyCounts(data);
+    if (data.mine !== undefined) { state.mine = data.mine || null; }
+    if (data.tk) { state.tk = data.tk; state.tkAt = Date.now(); }
+    state.ready = true;
     render();
   }
 
@@ -79,12 +96,65 @@
     btn.setAttribute("aria-label", (mineHere ? "You voted for this photo: " : "Vote for this photo: ") + (btn.getAttribute("data-caption") || "") + ". " + plural(n));
   }
 
+  /* Most votes first; ties go to earlier data-at, then lower data-id, then the key.
+     items: [{key, at, id}]  counts: {key: number}  returns keys in rank order. */
+  function rankKeys(items, counts) {
+    var copy = items.slice();
+    copy.sort(function (a, b) {
+      var diff = (counts[b.key] || 0) - (counts[a.key] || 0);
+      if (diff) { return diff; }
+      var atA = a.at || "", atB = b.at || "";
+      if (atA !== atB) { return atA < atB ? -1 : 1; }
+      var idA = +a.id || 0, idB = +b.id || 0;
+      if (idA !== idB) { return idA - idB; }
+      var ka = a.key || "", kb = b.key || "";
+      return ka < kb ? -1 : (ka > kb ? 1 : 0);
+    });
+    return copy.map(function (x) { return x.key; });
+  }
+
+  function contestRows() {
+    if (!section) { return []; }
+    return Array.prototype.slice.call(section.querySelectorAll("[data-contender]"));
+  }
+
+  function placeRows() {
+    if (!section) { return; }
+    var list = section.querySelector("[data-contenders]");
+    var moreList = section.querySelector("[data-contenders-all]");
+    var wrap = section.querySelector("[data-contest-more]");
+    if (!list) { return; }
+    var n = parseInt(list.getAttribute("data-top-n"), 10) || TOP_N;
+    var rows = contestRows();
+    var items = rows.map(function (r) {
+      return { key: r.getAttribute("data-contender") || "", at: r.getAttribute("data-at") || "", id: r.getAttribute("data-id") || "0", el: r };
+    });
+    var order = rankKeys(items, state.counts);
+    var byKey = {};
+    items.forEach(function (it) { byKey[it.key] = it.el; });
+    var i;
+    for (i = 0; i < order.length; i++) {
+      var row = byKey[order[i]];
+      if (!row) { continue; }
+      var place = row.querySelector("[data-contest-place]");
+      if (i < n) {
+        if (place) { place.textContent = String(i + 1); place.hidden = false; }
+        list.appendChild(row);
+      } else {
+        if (place) { place.textContent = ""; place.hidden = true; }
+        if (moreList) { moreList.appendChild(row); }
+      }
+    }
+    if (wrap) { wrap.hidden = order.length <= n; }
+  }
+
   function render() {
     var all = document.querySelectorAll(".gl-vote");
     var i;
     for (i = 0; i < all.length; i++) { paint(all[i]); }
     if (!section) { return; }
-    var rows = section.querySelectorAll("[data-contender]");
+    placeRows();
+    var rows = contestRows();
     for (i = 0; i < rows.length; i++) {
       var iso = rows[i].getAttribute("data-contender");
       var n = state.counts[iso] || 0;
@@ -96,18 +166,6 @@
     }
     var none = section.querySelector("[data-no-votes]");
     if (none) { none.className = "gl-cont__empty" + (state.total ? "" : " is-on"); }
-    // Leader first; ties keep the earlier submission first (the page order).
-    var list = section.querySelector("[data-contenders]");
-    if (list && rows.length > 1) {
-      var arr = Array.prototype.slice.call(rows);
-      var pos = {};
-      arr.forEach(function (r, idx) { pos[r.getAttribute("data-contender")] = idx; });
-      arr.sort(function (a, b) {
-        var ka = a.getAttribute("data-contender"), kb = b.getAttribute("data-contender");
-        return (state.counts[kb] || 0) - (state.counts[ka] || 0) || pos[ka] - pos[kb];
-      });
-      arr.forEach(function (r) { list.appendChild(r); });
-    }
   }
 
   function vote(iso, caption) {
@@ -143,6 +201,35 @@
     });
   }
 
+  function fetchStatus() {
+    if (!STATUS || document.hidden) { return; }
+    var url = STATUS;
+    if (state.month) {
+      url += (STATUS.indexOf("?") >= 0 ? "&" : "?") + "month=" + encodeURIComponent(state.month);
+    }
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", url, true);
+    xhr.setRequestHeader("Accept", "application/json");
+    xhr.timeout = 15000;
+    xhr.onload = function () {
+      var data = null;
+      try { data = JSON.parse(xhr.responseText); } catch (e) { data = null; }
+      if (data && data.ok) {
+        applyCounts(data);
+        render();
+      }
+    };
+    xhr.send();
+  }
+
+  function startRefresh() {
+    if (refreshTimer || REFRESH_MS < 1000) { return; }
+    refreshTimer = window.setInterval(function () { if (!document.hidden) { fetchStatus(); } }, REFRESH_MS);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) { fetchStatus(); }
+    });
+  }
+
   function wire(btn, caption) {
     btn.setAttribute("data-caption", caption || "");
     btn.addEventListener("click", function () {
@@ -164,6 +251,12 @@
       host.appendChild(b);
       wire(b, caption);
       paint(b);
+    },
+    rankKeys: rankKeys,
+    /* Used by local tests to simulate a live tally without voting. */
+    applyCounts: function (counts, total) {
+      applyCounts({ counts: counts || {}, total: total || 0 });
+      render();
     }
   };
 
@@ -174,4 +267,5 @@
     wire(tileBtns[i], cap);
   }
   tally();
+  startRefresh();
 })();
