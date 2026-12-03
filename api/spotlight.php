@@ -3,7 +3,9 @@
  * Nominate a Business endpoint (/spotlight/#nominate).
  * POST action=nominate   saves a nomination as status "new" for review.
  * Honeypot, too-fast check, burst and daily rate limits. Sends no email.
- * Nothing is public: there is no GET listing.
+ * The nomination itself is never public. An optional photo and/or short video vignette is stored privately,
+ * screened on the box (spotlight_media.py), and only then shown in "Reader Photos and Video Vignettes".
+ * GET ?media=1 serves that public list (data/spotlight-media.json), nothing else.
  */
 declare(strict_types=1);
 require_once __DIR__ . '/spotlight-lib.php';
@@ -35,11 +37,24 @@ function spl_done(bool $ok, string $message, int $code = 200): void {
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
+    if (isset($_GET['media'])) {
+        $file = spl_media_json_path();
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: public, max-age=60');
+        header('X-Content-Type-Options: nosniff');
+        echo is_file($file) ? (string)file_get_contents($file) : '{"items":[]}';
+        exit;
+    }
     header('Location: /spotlight/#nominate', true, 303);
     exit;
 }
 if (!poll_origin_ok()) {
     spl_done(false, 'Invalid request.', 403);
+}
+// A body larger than post_max_size arrives with empty $_POST/$_FILES; say so instead of a confusing form error.
+$bodyLen = (int)($_SERVER['CONTENT_LENGTH'] ?? 0);
+if ($bodyLen > SPL_VIDEO_MAX_BYTES + SPL_PHOTO_MAX_BYTES + 1048576 || ($bodyLen > 0 && empty($_POST) && empty($_FILES))) {
+    spl_done(false, 'That upload is too large. Photos can be up to 10 MB and videos up to 100 MB (about 60 seconds). Please choose smaller files, or send your nomination without them.', 413);
 }
 $action = strtolower(trim((string)($_POST['action'] ?? 'nominate')));
 if ($action !== 'nominate') {
@@ -64,6 +79,7 @@ $townRaw = strtolower(trim((string)($_POST['town'] ?? '')));
 $why = spl_clean((string)($_POST['why'] ?? ''), SPL_WHY_MAX + 50, true);
 $website = spl_clean_url((string)($_POST['business_website'] ?? ''));
 $person = spl_clean((string)($_POST['nominator_name'] ?? ''), SPL_PERSON_MAX);
+$caption = spl_clean((string)($_POST['media_caption'] ?? ''), SPL_CAPTION_MAX);
 $email = spl_clean((string)($_POST['nominator_email'] ?? ''), SPL_EMAIL_MAX);
 if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     spl_done(false, 'Please enter a valid email address, or leave it blank.', 400);
@@ -78,13 +94,30 @@ $len = mb_strlen($why);
 if ($len < SPL_WHY_MIN || $len > SPL_WHY_MAX) {
     spl_done(false, 'Please tell us in 20 to 600 characters why this business deserves the spotlight.', 400);
 }
-foreach ([$name, $why, $person] as $field) {
+foreach ([$name, $why, $person, $caption] as $field) {
     if (preg_match('/tri[\s\-]*cities[\s\-]*central|tricitiescentral/i', $field)) {
         spl_done(false, 'Please check your nomination and try again.', 400);
     }
 }
 
-$isTest = spl_is_test($name, $why, $person) ? 1 : 0;
+$isTest = spl_is_test($name, $why, $person, $caption) ? 1 : 0;
+
+// Optional photo / short video. Early, cheap checks only; re-encoding happens after the rate limits below.
+$photoIn = spl_incoming_file('photo');
+$videoIn = spl_incoming_file('video');
+$uploadErrors = [
+    UPLOAD_ERR_INI_SIZE => 'That file is too large for the server. Photos can be up to 10 MB and videos up to 100 MB.',
+    UPLOAD_ERR_FORM_SIZE => 'That file is too large. Photos can be up to 10 MB and videos up to 100 MB.',
+    UPLOAD_ERR_PARTIAL => 'The upload was interrupted. Please try again, or send your nomination without the file.',
+    UPLOAD_ERR_NO_TMP_DIR => 'We couldn’t accept uploads just now. Please try again shortly.',
+    UPLOAD_ERR_CANT_WRITE => 'We couldn’t accept uploads just now. Please try again shortly.',
+    UPLOAD_ERR_EXTENSION => 'We couldn’t accept that upload.',
+];
+foreach ([$photoIn, $videoIn] as $in) {
+    if ($in !== null && $in['error'] !== UPLOAD_ERR_OK) {
+        spl_done(false, $uploadErrors[$in['error']] ?? 'The upload failed. Please try again, or send your nomination without the file.', in_array($in['error'], [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true) ? 413 : 400);
+    }
+}
 
 try {
     $pdo = poll_db();
@@ -96,6 +129,37 @@ try {
     }
     if (!spl_rate_ok($pdo, $ipHash, SPL_PER_DAY)) {
         spl_done(false, 'You can nominate up to three businesses a day. Please come back tomorrow.', 429);
+    }
+    // Validate uploads now that the request has passed the rate limits.
+    $photoPrep = null;
+    $videoPrep = null;
+    try {
+        if ($photoIn !== null) {
+            $photoPrep = spl_photo_prepare($photoIn['tmp_name'], $photoIn['size']);
+        }
+        if ($videoIn !== null) {
+            if (spl_video_backlog($pdo) >= SPL_MEDIA_PENDING_VIDEO_MAX) {
+                spl_done(false, 'Video uploads are paused for a little while. Please try again later, or send your nomination without a video.', 503);
+            }
+            $videoPrep = spl_video_prepare($videoIn['tmp_name'], $videoIn['size']);
+        }
+    } catch (RuntimeException $mx) {
+        if ($photoPrep) {
+            spl_media_discard($photoPrep);
+        }
+        $m = $mx->getMessage();
+        $msgs = [
+            'photo too large' => ['That photo is larger than 10 MB. Please choose a smaller one.', 413],
+            'photo type not allowed' => ['That file isn’t a photo we can use. Please choose a JPEG, PNG, WebP or HEIC image.', 415],
+            'photo too small' => ['That photo is too small. Please use one at least ' . SPL_PHOTO_MIN_EDGE . ' pixels on the long side.', 400],
+            'photo heic unsupported' => ['We couldn’t read that HEIC photo. Please save it as a JPG or PNG and try again.', 400],
+            'photo unreadable' => ['We couldn’t read that photo. Please save it as a JPG or PNG and try again.', 400],
+            'video too large' => ['That video is larger than 100 MB. Please trim it to about 60 seconds or choose a smaller file.', 413],
+            'video type not allowed' => ['That file isn’t a video we can use. Please choose an MP4, MOV or WebM video.', 415],
+            'video too long' => ['That video is longer than 60 seconds. Please trim it to 60 seconds or less.', 400],
+        ];
+        [$text, $code] = $msgs[$m] ?? ['We couldn’t use that file. Please try a different one, or send your nomination without it.', 400];
+        spl_done(false, $text, $code);
     }
     $st = $pdo->prepare('INSERT INTO spotlight_nominations
         (business_name, town, why, website, nominator_name, nominator_email, ip_hash, status, is_test)
@@ -111,10 +175,42 @@ try {
         'new',
         $isTest,
     ]);
-    legal_consent_record($pdo, 'spotlight', (string)$pdo->lastInsertId(), $ipHash);
+    $nominationId = (int)$pdo->lastInsertId();
+    legal_consent_record($pdo, 'spotlight', (string)$nominationId, $ipHash);
+    // The reader's own words that will sit next to the media in public (business name, caption, first name).
+    $textFlags = ($photoPrep || $videoPrep) ? spl_text_flags($name . ' . ' . $caption . ' . ' . $person, 'in the title or caption') : [];
+    $mediaStatus = $textFlags ? 'flagged' : 'held';
+    $mediaReason = $textFlags ? implode('; ', $textFlags) : '';
+    $mediaSaved = 0;
+    $mediaFailed = 0;
+    foreach ([['photo', $photoPrep], ['video', $videoPrep]] as [$kind, $prep]) {
+        if (!$prep) {
+            continue;
+        }
+        try {
+            if ($kind === 'photo') {
+                spl_photo_store($pdo, $nominationId, $prep, $caption, $mediaStatus, $mediaReason);
+            } else {
+                spl_video_store($pdo, $nominationId, $prep, $caption, $mediaStatus, $mediaReason);
+            }
+            $mediaSaved++;
+        } catch (Throwable $mx) {
+            error_log('spotlight media store failed: ' . get_class($mx));
+            $mediaFailed++;
+            if ($kind === 'photo') {
+                spl_media_discard($prep);
+            }
+        }
+    }
 } catch (Throwable $e) {
     error_log('spotlight nominate failed: ' . $e->getMessage());
     spl_done(false, 'Your nomination could not be saved just now. Please try again shortly.', 500);
 }
 
-spl_done(true, SPL_THANKS);
+$thanks = SPL_THANKS;
+if (($mediaSaved ?? 0) > 0) {
+    $thanks .= ' Your ' . (($photoPrep && $videoPrep) ? 'photo and video' : ($photoPrep ? 'photo' : 'video')) . ' will appear in Reader Photos and Video Vignettes after a quick automatic check, usually within 15 minutes.';
+} elseif (($mediaFailed ?? 0) > 0) {
+    $thanks .= ' We couldn’t save your upload, so it was left off. You can send it again with another nomination.';
+}
+spl_done(true, $thanks);
