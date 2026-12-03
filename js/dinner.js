@@ -167,6 +167,18 @@
     return b.top >= 0 && b.bottom <= (window.innerHeight || document.documentElement.clientHeight);
   }
 
+
+  function rotorEl() {
+    var r = $('dn-rotor');
+    if (r) return r;
+    r = document.createElement('div');
+    r.className = 'dn-wheel__rotor';
+    r.id = 'dn-rotor';
+    svg.parentNode.insertBefore(r, svg);
+    r.appendChild(svg);
+    return r;
+  }
+
   function spin() {
     if (busy) return;
     var list = matches();
@@ -181,10 +193,16 @@
     if (target < 0) target += 360;
     var cur = ((rot % 360) + 360) % 360;
     var delta = (target - cur + 360) % 360;
-    rot += (reduce ? 360 : 360 * 5) + delta;
+    // CSS rotate on an <svg> is often interpolated as a matrix, which cannot
+    // represent full revolutions — the wheel only crawled to the leftover
+    // (often one slice). Rotate an HTML wrapper and accumulate turns.
+    var from = rot;
+    var turns = reduce ? 1 : 4 + Math.floor(Math.random() * 3); // 4–6 full turns, or 1 if reduced motion
+    rot = from + turns * 360 + delta;
+    var duration = reduce ? 900 : 4200; // 0.9 s short spin, or 4.2 s ease-out
     busy = true;
     spinBtn.disabled = true; againBtn.disabled = true;
-    svg.parentNode.setAttribute('aria-busy', 'true');
+    $('dn-wheel-wrap').setAttribute('aria-busy', 'true');
     msg.textContent = 'Spinning…';
     var wrap = $('dn-wheel-wrap');
     if (!inView(wrap) && wrap.scrollIntoView) wrap.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
@@ -192,7 +210,7 @@
     function finish() {
       if (done) return; done = true;
       busy = false;
-      svg.parentNode.removeAttribute('aria-busy');
+      $('dn-wheel-wrap').removeAttribute('aria-busy');
       Array.prototype.forEach.call(svg.querySelectorAll('.dn-seg'), function (g) {
         if (g.getAttribute('data-id') === winner.id) g.setAttribute('class', g.getAttribute('class') + ' is-win');
       });
@@ -203,12 +221,16 @@
       if (result.scrollIntoView && !inView(result)) result.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
       try { result.focus({ preventScroll: true }); } catch (e) { result.focus(); }
     }
-    svg.classList.add('is-spinning');
-    // Force the start position to apply before the transition target.
-    void svg.getBoundingClientRect();
-    svg.style.transform = 'rotate(' + rot.toFixed(2) + 'deg)';
-    svg.addEventListener('transitionend', function te(ev) { if (ev.propertyName === 'transform') { svg.removeEventListener('transitionend', te); finish(); } });
-    setTimeout(finish, reduce ? 450 : 4600); // fallback if transitionend never fires
+    var rotor = rotorEl();
+    rotor.classList.remove('is-spinning');
+    rotor.style.transition = 'none';
+    rotor.style.transform = 'rotate(' + from.toFixed(2) + 'deg)';
+    void rotor.offsetWidth;
+    rotor.style.transition = 'transform ' + (duration / 1000) + 's cubic-bezier(0.17, 0.67, 0.12, 0.99)';
+    rotor.classList.add('is-spinning');
+    rotor.style.transform = 'rotate(' + rot.toFixed(2) + 'deg)';
+    rotor.addEventListener('transitionend', function te(ev) { if (ev.propertyName === 'transform') { rotor.removeEventListener('transitionend', te); finish(); } });
+    setTimeout(finish, duration + 400);
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-town]'), function (b) {

@@ -28,12 +28,15 @@
 
 .dn-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; min-width: 0; overflow: hidden; padding: 6px 14px 26px; }
 .dn-wheel { position: relative; width: min(100%, 20rem); aspect-ratio: 1 / 1; margin-top: 10px; }
+.dn-wheel__rotor {
+  display: block; width: 100%; height: 100%;
+  transform: rotate(0deg); transform-origin: 50% 50%; will-change: transform;
+}
+.dn-wheel__rotor.is-spinning { transition: transform 4.2s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
 .dn-wheel__svg {
   display: block; width: 100%; height: 100%; border-radius: 50%;
   box-shadow: 0 0 0 6px var(--navy), 0 0 0 9px var(--gold), 0 14px 30px rgba(11, 61, 92, 0.25);
-  transform: rotate(0deg); transform-origin: 50% 50%; will-change: transform;
 }
-.dn-wheel__svg.is-spinning { transition: transform 4.2s cubic-bezier(0.15, 0.7, 0.12, 1); }
 .dn-wheel__svg text { font-family: var(--font-ui); font-weight: 700; fill: #fff; pointer-events: none; }
 .dn-wheel__svg .dn-seg--light text { fill: var(--navy-deep); }
 .dn-wheel__svg .dn-seg path { stroke: rgba(11, 61, 92, 0.22); stroke-width: 0.5; }
@@ -105,7 +108,7 @@
   .dn-wheel { width: min(100%, 19rem); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .dn-wheel__svg.is-spinning { transition: transform 0.25s linear; }
+  .dn-wheel__rotor.is-spinning { transition: transform 0.9s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
   .dn-result.is-new { animation: none; }
   .dn-chip { transition: none; }
 }
