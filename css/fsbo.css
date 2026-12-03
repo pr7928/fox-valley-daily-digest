@@ -1,0 +1,93 @@
+/* For Sale By Owner: board cards, list-your-home form, help box, detail page, manage page. */
+.fsbo-wrap { max-width: 72rem; }
+.fsbo-sec__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem 1.5rem; }
+.fsbo-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 0; }
+.fsbo-grid { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+.fsbo-card-item { background: var(--paper); border: 1px solid var(--card-border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.fsbo-card-item__photo { display: block; aspect-ratio: 4 / 3; background: var(--cream); position: relative; }
+.fsbo-card-item__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fsbo-card-item__count { position: absolute; right: 0.5rem; bottom: 0.5rem; background: rgba(7, 40, 60, 0.85); color: #fff; font: 600 0.78rem/1 var(--font-ui); padding: 0.3rem 0.5rem; border-radius: 999px; }
+.fsbo-card-item__body { padding: 0.85rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; flex: 1; }
+.fsbo-card-item__price { font: 700 1.3rem/1.2 var(--font-display); color: var(--navy); margin: 0; }
+.fsbo-card-item__title { font: 600 1.02rem/1.3 var(--font-ui); margin: 0; overflow-wrap: anywhere; }
+.fsbo-card-item__title a { color: var(--ink); text-decoration: none; }
+.fsbo-card-item__title a:hover, .fsbo-card-item__title a:focus-visible { text-decoration: underline; }
+.fsbo-card-item__meta { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.fsbo-card-item__town { font: 600 0.8rem/1 var(--font-ui); letter-spacing: 0.04em; text-transform: uppercase; color: var(--river); margin: 0; }
+.fsbo-card-item__more { margin-top: auto; padding-top: 0.5rem; font-weight: 600; }
+.fsbo-prompt { margin-top: 1.25rem; background: var(--paper); border: 2px dashed var(--gold); border-radius: var(--radius); padding: 1.5rem 1.4rem; text-align: center; }
+.fsbo-prompt h3 { margin: 0 0 0.4rem; font: 700 1.35rem/1.2 var(--font-display); color: var(--navy); }
+.fsbo-prompt p { margin: 0 auto 0.9rem; max-width: 38rem; }
+.fsbo-help-box { margin-top: 1.75rem; background: var(--gold-soft); border: 1px solid var(--gold); border-radius: var(--radius); padding: 1.25rem 1.3rem; }
+.fsbo-help-box h3 { margin: 0 0 0.35rem; font: 700 1.3rem/1.2 var(--font-display); color: var(--navy); }
+.fsbo-help-box > p { margin: 0 0 0.8rem; }
+.fsbo-help-box details > summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+.fsbo-help-box .submit-form { margin-top: 0.9rem; }
+.fsbo-checks { border: 0; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.fsbo-checks legend { font-weight: 600; padding: 0; margin-bottom: 0.3rem; }
+.fsbo-checks label { display: flex; align-items: flex-start; gap: 0.5rem; min-height: 44px; align-items: center; }
+.fsbo-checks input { width: 1.2rem; height: 1.2rem; flex: none; }
+.fsbo-disclaimer { margin-top: 1.5rem; padding: 1rem 1.1rem; background: var(--paper); border: 1px solid var(--card-border); border-radius: var(--radius-sm); font-size: 0.92rem; color: var(--muted); }
+.fsbo-disclaimer p { margin: 0 0 0.6rem; }
+.fsbo-eho { display: flex; gap: 0.8rem; align-items: flex-start; }
+.fsbo-eho img { flex: none; width: 46px; height: 46px; }
+.fsbo-eho span { min-width: 0; }
+/* upload widget */
+.fsbo-drop { border: 2px dashed var(--light-line); border-radius: var(--radius-sm); padding: 1rem; background: var(--paper); }
+.fsbo-drop p { margin: 0 0 0.5rem; }
+.fsbo-files { list-style: none; margin: 0.7rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 0.6rem; }
+.fsbo-files li { position: relative; border: 1px solid var(--card-border); border-radius: 8px; background: #fff; padding: 0.3rem; font-size: 0.78rem; min-width: 0; }
+.fsbo-files img, .fsbo-files .fsbo-files__vid { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--cream); border-radius: 6px; }
+.fsbo-files .fsbo-files__vid { display: grid; place-items: center; font-weight: 700; color: var(--navy); }
+.fsbo-files__name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 0.25rem; }
+.fsbo-files__state { display: block; color: var(--muted); }
+.fsbo-files li.is-done .fsbo-files__state { color: #1d6b3a; }
+.fsbo-files li.is-error .fsbo-files__state { color: #a11d1d; }
+.fsbo-files__rm { position: absolute; top: 0.2rem; right: 0.2rem; width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 0; background: rgba(7, 40, 60, 0.85); color: #fff; font-size: 1rem; line-height: 1; cursor: pointer; }
+.fsbo-progress { margin-top: 0.8rem; font-weight: 600; }
+.fsbo-progress progress { width: 100%; height: 0.9rem; }
+.fsbo-confirm { background: var(--paper); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 1.3rem; }
+.fsbo-manage-link { display: block; word-break: break-all; padding: 0.7rem 0.8rem; background: var(--cream); border: 1px solid var(--light-line); border-radius: 8px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; user-select: all; }
+.fsbo-linkbtn { background: none; border: 0; color: var(--navy); text-decoration: underline; cursor: pointer; font: inherit; padding: 0.4rem 0; min-height: 44px; }
+.fsbo-sub { margin-top: 1.5rem; }
+.fsbo-sub h2 { margin: 0 0 0.3rem; }
+/* detail */
+.fsbo-crumbs { font-size: 0.92rem; margin-bottom: 0.4rem; color: var(--muted); }
+.fsbo-price { font: 700 1.9rem/1.1 var(--font-display); color: var(--navy); margin: 0.2rem 0 1rem; }
+.fsbo-detail__grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.fsbo-detail__main, .fsbo-detail__side { min-width: 0; }
+.fsbo-gallery__main { margin: 0; background: #0b1d28; border-radius: var(--radius); overflow: hidden; }
+.fsbo-gallery__main img { display: block; width: 100%; height: auto; max-height: 34rem; object-fit: contain; margin: 0 auto; }
+.fsbo-gallery__thumbs { list-style: none; margin: 0.6rem 0 0; padding: 0; display: flex; gap: 0.45rem; flex-wrap: wrap; }
+.fsbo-gallery__thumbs a { display: block; width: 84px; height: 63px; border: 2px solid transparent; border-radius: 6px; overflow: hidden; }
+.fsbo-gallery__thumbs a[aria-current="true"] { border-color: var(--gold); }
+.fsbo-gallery__thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fsbo-videos { margin-top: 1.3rem; }
+.fsbo-video { width: 100%; max-height: 32rem; background: #000; border-radius: var(--radius-sm); display: block; margin-bottom: 0.8rem; }
+.fsbo-about { margin-top: 1.3rem; }
+.fsbo-about p { line-height: 1.6; overflow-wrap: anywhere; }
+.fsbo-card { background: var(--paper); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 1rem 1.1rem; margin-bottom: 1rem; }
+.fsbo-card h2, .fsbo-videos h2, .fsbo-about h2, .fsbo-manage h2 { font: 700 1.2rem/1.2 var(--font-display); margin: 0 0 0.6rem; color: var(--navy); }
+.fsbo-facts { margin: 0; display: grid; gap: 0.35rem; }
+.fsbo-fact { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--card-border); padding: 0.3rem 0; }
+.fsbo-fact dt { color: var(--muted); }
+.fsbo-fact dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.fsbo-contact__link { font-weight: 700; overflow-wrap: anywhere; }
+.fsbo-contact-form .submit-grid { grid-template-columns: minmax(0, 1fr); }
+.fsbo-report { margin-top: 0.5rem; }
+.fsbo-report__msg { color: var(--muted); }
+.fsbo-top { margin: 1.2rem 0 0; font-size: 0.9rem; text-align: right; }
+.fsbo-btn--danger { color: #8a1c1c; border-color: #8a1c1c; }
+.fsbo-manage__btns { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0; }
+.fsbo-manage__msg { font-weight: 600; min-height: 1.4em; }
+.fsbo-msgs { list-style: none; padding: 0; display: grid; gap: 0.8rem; }
+.fsbo-msg { background: var(--paper); border: 1px solid var(--card-border); border-radius: var(--radius-sm); padding: 0.7rem 0.9rem; overflow-wrap: anywhere; }
+.fsbo-msg p { margin: 0 0 0.3rem; }
+@media (max-width: 1023px) { .fsbo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .fsbo-detail__grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .fsbo-grid { grid-template-columns: minmax(0, 1fr); }
+  .fsbo-actions .btn { width: 100%; text-align: center; }
+  .fsbo-price { font-size: 1.6rem; }
+  .fsbo-eho { flex-direction: column; }
+}

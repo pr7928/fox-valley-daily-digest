@@ -39,7 +39,7 @@ for p in manifest.json sections index.html newsletter.html newsletter sitemap.xm
          site.webmanifest manifest.webmanifest sw.js alerts favicon.ico data css js api polls photo \
          submit games trivia jobs real-estate for-sale ask building connect correspondents community sponsor motivation deals visit fonts vendor .htaccess files \
          images/city images/maps images/brand images/reader images/for-sale images/where search \
-         images/edition-cover.jpg images/edition-cover.webp \
+         images/edition-cover.jpg images/edition-cover.webp images/equal-housing.svg \
          images/favicon.svg images/favicon-32.png images/favicon-48.png \
          images/apple-touch-icon.png images/icon-192.png images/icon-512.png images/push-badge-96.png; do
   if [[ -e "$p" ]]; then
