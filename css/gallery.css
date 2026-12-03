@@ -1,5 +1,5 @@
 /* Fox Valley Daily Digest: Photo Gallery (/photos/). Uniform grid + lightbox + Photo of the Month contest.
-   4 columns from 1200px, 3 from 621px, 2 on phones. Every cell is the same 4:3 size. Short last rows stay centered. */
+   4 columns from 1200px, 3 from 621px, 2 on phones. Every cell is the same 4:3 size. A short last row stays left-aligned with the first column. */
 .gl-wrap { max-width: 1240px; }
 .gl-head { text-align: center; max-width: 46rem; margin: 0 auto 1.6rem; }
 .gl-head .rp-title { margin-bottom: 0.4rem; }
@@ -20,7 +20,7 @@
 .gl-section__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; margin-bottom: 0.8rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--gold); }
 .gl-section__head h2 { margin: 0; font-family: var(--font-display); color: var(--navy); font-size: 1.5rem; }
 .gl-section__head p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-.gl-grid { --cols: 4; --gap: 1rem; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+.gl-grid { --cols: 4; --gap: 1rem; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: var(--gap); }
 .gl-item { position: relative; flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); max-width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); min-width: 0; margin: 0; display: flex; }
 .gl-link { display: flex; flex-direction: column; width: 100%; background: var(--paper); border: 1px solid var(--card-border); border-radius: var(--radius); overflow: hidden; color: inherit; text-decoration: none; box-shadow: 0 6px 18px rgba(11, 61, 92, 0.07); transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease; }
 .gl-link:hover { border-color: var(--gold); box-shadow: 0 10px 26px rgba(11, 61, 92, 0.16); color: inherit; }
@@ -163,7 +163,7 @@ html:not(.gl-vote-on) .gl-vote { display: none; }
 @media (max-width: 899px) { .gl-win { grid-template-columns: minmax(0, 1fr); } .gl-win__body { padding: 1rem 1.1rem 1.2rem; } }
 
 /* Past winners strip */
-.gl-pw-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.gl-pw-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 1rem; }
 .gl-pw-list > li { flex: 0 0 calc((100% - 3 * 1rem) / 4); max-width: calc((100% - 3 * 1rem) / 4); min-width: 0; display: flex; }
 .gl-pw { display: flex; flex-direction: column; gap: 0.15rem; width: 100%; padding: 0.5rem; }
 .gl-pw__img { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; background: var(--navy-deep); }
