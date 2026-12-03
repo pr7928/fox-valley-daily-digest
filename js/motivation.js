@@ -522,6 +522,28 @@
     });
   }
 
+  function wantsTop() {
+    var hash = location.hash;
+    return !hash || hash === "#" || hash === "#top";
+  }
+  function stayAtTop() {
+    // Sidebar "Share Your Take" (and a plain /motivation/ visit) should show
+    // the day's message first, not the form or a restored scroll position.
+    if (!wantsTop()) return;
+    var active = document.activeElement;
+    if (active && (active.tagName === "INPUT" || active.tagName === "SELECT" || active.tagName === "TEXTAREA")) {
+      try { active.blur(); } catch (e) {}
+    }
+    var topEl = document.getElementById("top");
+    if (topEl && typeof topEl.focus === "function") {
+      try { topEl.focus({ preventScroll: true }); } catch (e) {}
+    }
+    if (typeof window.scrollTo === "function") window.scrollTo(0, 0);
+  }
+  stayAtTop();
+  if (typeof requestAnimationFrame === "function") requestAnimationFrame(stayAtTop);
+  window.addEventListener("pageshow", stayAtTop);
+
   var qs = /[?&]day=(\d{4}-\d{2}-\d{2})/.exec(location.search);
   if (qs && qs[1] !== currentDay) currentDay = clampDay(qs[1]);
   bindForm();
