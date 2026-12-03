@@ -5,8 +5,8 @@
 #
 # Two kinds of generated files:
 #   * committed to git + uploaded:  pages, manifest, css/js, robots.txt,
-#     sitemap.xml, data/, images/city, images/maps, images/brand, icons,
-#     photo/ and images/reader/ (approved Reader Photos of the Day only)
+#     sitemap.xml, data/, images/city, images/maps, images/brand, images/where,
+#     icons, photo/ and images/reader/ (approved Reader Photos of the Day only)
 #   * uploaded only (gitignored, change daily, pruned after ~14 days):
 #     images/stories/ and images/og/  - tracked in .hostinger/uploaded-state.json
 set -euo pipefail
@@ -38,7 +38,7 @@ paths=()
 for p in manifest.json sections index.html newsletter.html newsletter sitemap.xml robots.txt \
          site.webmanifest manifest.webmanifest sw.js alerts favicon.ico data css js api polls photo \
          submit games trivia jobs real-estate for-sale ask building connect correspondents community sponsor motivation deals visit fonts vendor .htaccess files \
-         images/city images/maps images/brand images/reader images/for-sale search \
+         images/city images/maps images/brand images/reader images/for-sale images/where search \
          images/edition-cover.jpg images/edition-cover.webp \
          images/favicon.svg images/favicon-32.png images/favicon-48.png \
          images/apple-touch-icon.png images/icon-192.png images/icon-512.png images/push-badge-96.png; do
