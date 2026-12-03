@@ -3,6 +3,11 @@ declare(strict_types=1);
 require __DIR__ . '/poll-lib.php';
 
 header('Cache-Control: no-store');
+header('X-Robots-Tag: noindex');
+
+if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
+    poll_json(['ok' => false, 'error' => 'GET required'], 405);
+}
 
 $polls = poll_queue();
 $requested = preg_replace('/[^A-Za-z0-9_-]/', '', (string)($_GET['poll'] ?? '')) ?? '';
@@ -31,6 +36,14 @@ foreach ($polls as $poll) {
         }
     }
 }
+if ($requested === 'internal-test' && $current === null) {
+    // Hidden smoke-test poll: only exists when the server config sets allow_test; never in the queue or on a page.
+    $test = poll_by_id($requested);
+    if ($test) {
+        $current = $test;
+        $current['_status'] = poll_window_status($test);
+    }
+}
 if ($requested !== '' && $current === null) {
     poll_json(['ok' => false, 'error' => 'Unknown poll'], 404);
 }
@@ -39,6 +52,10 @@ function public_poll(?array $poll, bool $includeResults): array {
     if (!$poll) {
         return [];
     }
+    $options = [];
+    foreach (($poll['options'] ?? []) as $o) {
+        $options[] = ['id' => $o['id'] ?? '', 'label' => $o['label'] ?? '', 'logo' => $o['logo'] ?? ''];
+    }
     $out = [
         'id' => $poll['id'],
         'question' => $poll['question'] ?? '',
@@ -46,29 +63,26 @@ function public_poll(?array $poll, bool $includeResults): array {
         'opens' => $poll['opens'] ?? '',
         'closes' => $poll['closes'] ?? '',
         'status' => $poll['_status'] ?? poll_window_status($poll),
-        'options' => $poll['options'] ?? [],
+        'options' => $options,
         'note' => $poll['note'] ?? '',
     ];
     $cookie = $_COOKIE[poll_cookie_name($poll['id'])] ?? '';
     if ($cookie !== '') {
         $out['your_choice'] = $cookie;
     }
-    if ($includeResults && $out['status'] === 'closed') {
-        try {
-            $counts = poll_counts(poll_db(), $poll['id'], $poll);
-            $out['results'] = $counts;
-        } catch (Throwable $e) {
-            // Results snapshots are served from the static page; live counts are optional.
+    // Live tallies while the poll is open (Paul, Dec. 3, 2026): total, each choice's percent, Top 3.
+    // Never voter data. Teaser polls have no results; the cache keeps this to one query a minute.
+    if ($includeResults && $out['status'] === 'open') {
+        $live = poll_live_results($poll);
+        if ($live !== null) {
+            $out['results'] = $live;
         }
     }
     return $out;
 }
 
-// Public status never includes live percentages while a poll is open.
 $payload = [
     'ok' => true,
-    'poll' => public_poll($current, false),
+    'poll' => public_poll($current, true),
 ];
-// Only confirm the voter's own choice; no tallies until the poll is closed
-// and official results have been published on the static pages.
 poll_json($payload);

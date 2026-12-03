@@ -215,8 +215,9 @@ function poll_parse_queue_yaml(string $text): array {
             $option = ['id' => trim($m[1], " \t\"'"), 'label' => ''];
             continue;
         }
-        if ($inOptions && $option && preg_match('/^        label:\s*(.+)$/', $line, $m)) {
-            $option['label'] = trim($m[1], " \t\"'");
+        if ($inOptions && $option && preg_match('/^        ([a-z_]+):\s*(.*)$/', $line, $m)) {
+            // label, site, logo, logo_source, logo_tried
+            $option[$m[1]] = trim($m[2], " \t\"'");
             continue;
         }
         if (preg_match('/^    ([a-z_]+):\s*(.*)$/', $line, $m)) {
@@ -371,4 +372,105 @@ function poll_counts(PDO $pdo, string $pollId, array $poll): array {
         ];
     }
     return ['total' => $total, 'options' => $options];
+}
+
+
+/**
+ * Where live-result snapshots are cached: beside polls-config.php (outside public_html) when
+ * writable, else the system temp dir. Null if neither works (then every call queries the DB).
+ */
+function poll_cache_dir(): ?string {
+    static $dir = false;
+    if ($dir !== false) {
+        return $dir;
+    }
+    $doc = rtrim((string)($_SERVER['DOCUMENT_ROOT'] ?? ''), '/');
+    $cands = [];
+    if ($doc !== '') {
+        $cands[] = dirname($doc) . '/poll-cache';
+    }
+    $cands[] = rtrim(sys_get_temp_dir(), '/') . '/fvdd-poll-cache';
+    foreach ($cands as $cand) {
+        if (!is_dir($cand)) {
+            @mkdir($cand, 0700, true);
+        }
+        if (is_dir($cand) && is_writable($cand)) {
+            $dir = $cand;
+            return $dir;
+        }
+    }
+    $dir = null;
+    return $dir;
+}
+
+function poll_cache_file(string $pollId): ?string {
+    $dir = poll_cache_dir();
+    if ($dir === null) {
+        return null;
+    }
+    return $dir . '/live-' . preg_replace('/[^A-Za-z0-9_-]/', '', $pollId) . '.json';
+}
+
+/** A vote just landed: drop the snapshot, but at most once every 15 seconds so a vote storm cannot hammer the DB. */
+function poll_cache_nudge(string $pollId): void {
+    $file = poll_cache_file($pollId);
+    if ($file !== null && is_file($file) && (time() - (int)@filemtime($file)) >= 15) {
+        @unlink($file);
+    }
+}
+
+/**
+ * Live tallies for an open poll: total, every choice's percent, and the Top 3. No voter data.
+ * Cheap: one DB query per poll per `live_cache_ttl` seconds (default 60) however many visitors ask,
+ * and a stale snapshot is served if the database hiccups.
+ */
+function poll_live_results(array $poll): ?array {
+    $ttl = max(5, (int)(poll_config()['live_cache_ttl'] ?? 60));
+    $file = poll_cache_file((string)$poll['id']);
+    $cached = null;
+    if ($file !== null && is_readable($file)) {
+        $decoded = json_decode((string)@file_get_contents($file), true);
+        if (is_array($decoded) && isset($decoded['total'], $decoded['options'])) {
+            $cached = $decoded;
+            if ((time() - (int)@filemtime($file)) < $ttl) {
+                return $cached;
+            }
+        }
+    }
+    try {
+        $counts = poll_counts(poll_db(), (string)$poll['id'], $poll);
+    } catch (Throwable $e) {
+        error_log('poll live results failed');
+        return $cached; // stale beats nothing; null when there is no snapshot at all
+    }
+    $options = [];
+    foreach ($counts['options'] as $i => $o) {
+        $options[] = ['id' => $o['id'], 'label' => $o['label'], 'percent' => (float)$o['percent'], 'count' => (int)$o['count'], 'pos' => $i];
+    }
+    usort($options, static function (array $a, array $b): int {
+        return [$b['count'], $a['pos']] <=> [$a['count'], $b['pos']];
+    });
+    $top3 = [];
+    foreach (array_slice($options, 0, 3) as $rank => $o) {
+        if ($o['count'] > 0) {
+            $top3[] = ['rank' => $rank + 1, 'id' => $o['id'], 'label' => $o['label'], 'percent' => $o['percent']];
+        }
+    }
+    $byPos = $options;
+    usort($byPos, static fn(array $a, array $b): int => $a['pos'] <=> $b['pos']);
+    $payload = [
+        'total' => (int)$counts['total'],
+        'updated' => time(),
+        'top3' => $top3,
+        'options' => array_map(static fn(array $o): array => ['id' => $o['id'], 'label' => $o['label'], 'percent' => $o['percent']], $byPos),
+    ];
+    if ($file !== null) {
+        $tmp = $file . '.' . bin2hex(random_bytes(4)) . '.tmp';
+        if (@file_put_contents($tmp, json_encode($payload, JSON_UNESCAPED_UNICODE)) !== false) {
+            @rename($tmp, $file);
+        } else {
+            @unlink($tmp);
+        }
+    }
+    return $payload;
 }

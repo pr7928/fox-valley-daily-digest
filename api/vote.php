@@ -82,7 +82,8 @@ try {
         throw $e;
     }
     poll_set_cookie($pollId, $choice);
-    vote_done(true, $pollId, $choice, 'Thanks for voting. Results publish Monday morning.', 200);
+    poll_cache_nudge($pollId);
+    vote_done(true, $pollId, $choice, 'Thanks for voting. Results are live and update every 5 minutes; final results publish Monday morning.', 200);
 } catch (Throwable $e) {
     error_log('poll vote failed');
     vote_done(false, $pollId, $choice, 'The poll could not be saved just now. Please try again shortly.', 500);
