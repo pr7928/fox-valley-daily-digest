@@ -110,48 +110,6 @@
         <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
       </div>
     </section>
-    <section class="section section--paper" id="for-sale-by-owner" aria-labelledby="fsbo-title">
-      <div class="wrap fsbo-wrap">
-        <div class="fsbo-sec__head">
-          <div>
-            <p class="section__kicker">Homes Listed By Their Owners</p>
-            <h2 class="today-title" id="fsbo-title">For Sale By Owner</h2>
-            <p class="submit-lead">Selling your own home? List it here with photos, a video, and your own description. Browse homes that neighbors in Batavia, Geneva, and St. Charles are selling themselves.</p>
-          </div>
-          <p class="fsbo-actions"><a class="btn btn--gold" href="for-sale-by-owner/#list">List Your Home</a> <a class="btn" href="#fsbo-help">Need Photo or Video Help?</a></p>
-        </div>
-        <div data-fsbo-board data-limit="6"><ul class="fsbo-grid" data-fsbo-grid hidden></ul><div class="fsbo-prompt" data-fsbo-empty><h3>List Your Home</h3><p>No homes are listed by their owners just yet. Selling your own home? Post it here with photos, a video, and your own description, and neighbors in Batavia, Geneva, and St. Charles can find it.</p><a class="btn btn--gold" href="for-sale-by-owner/#list">List Your Home</a></div><p class="fsbo-more" data-fsbo-more hidden><a href="for-sale-by-owner/#homes">See All Homes For Sale By Owner</a></p></div>
-        <div class="fsbo-help-box" id="fsbo-help">
-          <h3>Need Help With Photos or Video?</h3>
-          <p>Great photos and a short walkthrough video help a home stand out. We can help with photos, a video walkthrough, and drone shots where allowed. Pricing for photos and video is negotiable. Request a quote and we’ll work out a price that fits.</p>
-          <details>
-            <summary>Request a Quote</summary>
-            <form class="submit-form" data-fsbo-form="help" novalidate>
-              <p class="submit-error" role="alert" hidden></p>
-              <input type="hidden" name="action" value="help"><input type="hidden" name="form_token" value="">
-              <div class="submit-grid">
-                <div class="sf"><label for="fh-name">Your Name</label><input id="fh-name" name="name" required maxlength="80" autocomplete="name"></div>
-                <div class="sf"><label for="fh-contact">Email or Phone</label><input id="fh-contact" name="contact" required maxlength="254" autocomplete="email" placeholder="you@example.com or (630) 555-0100"></div>
-                <div class="sf"><label for="fh-city">Town</label><select id="fh-city" name="city" required><option value="">Choose a town</option><option value="batavia">Batavia</option><option value="geneva">Geneva</option><option value="st-charles">St. Charles</option></select></div>
-                <div class="sf"><label for="fh-dates">Preferred Dates <span class="sf-opt">(optional)</span></label><input id="fh-dates" name="preferred_dates" maxlength="160" placeholder="Weekday mornings in December"></div>
-                <fieldset class="fsbo-checks sf--wide"><legend>What do you need?</legend>
-                  <label><input type="checkbox" name="needs[]" value="photos"> Photos</label>
-                  <label><input type="checkbox" name="needs[]" value="video"> Video Walkthrough</label>
-                  <label><input type="checkbox" name="needs[]" value="drone"> Drone Photos or Video (Where Allowed)</label>
-                </fieldset>
-                <div class="sf sf--wide"><label for="fh-notes">Anything Else? <span class="sf-opt">(optional)</span></label><textarea id="fh-notes" name="notes" rows="3" maxlength="600"></textarea></div>
-              </div>
-              <div class="ask-hp" aria-hidden="true"><label for="fh-web">Leave this field blank</label><input type="text" id="fh-web" name="website" tabindex="-1" autocomplete="off"></div>
-              <div class="legal-agree"><label class="legal-agree__label" for="legal-agree-fsbo-help"><input class="legal-agree__input" type="checkbox" id="legal-agree-fsbo-help" name="legal_agree" value="1" required aria-describedby="legal-agree-fsbo-help-error"><span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span></label><p class="legal-agree__error" id="legal-agree-fsbo-help-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p></div>
-              <button class="btn btn--gold submit-btn" type="submit">Request a Quote</button>
-            </form>
-            <p class="submit-thanks fsbo-thanks" hidden tabindex="-1" data-fsbo-thanks></p>
-          </details>
-        </div>
-        <div class="fsbo-disclaimer"><p>Fox Valley Daily Digest is not a real estate broker or agent and does not verify listings, prices, or availability. Homes are listed by their owners. Buyers should do their own due diligence, such as inspections, title and records checks, and advice from qualified professionals.</p><p class="fsbo-eho"><img src="../images/equal-housing.svg" width="46" height="46" alt="Equal Housing Opportunity logo"><span><strong>Equal Housing Opportunity.</strong> All listings are subject to the federal Fair Housing Act, which makes it illegal to advertise any preference or discrimination based on race, color, religion, sex, disability, familial status, or national origin.</span></p></div>
-      </div>
-    </section>
-
     <section class="section section--cream" id="post" aria-labelledby="post-title">
       <div class="wrap submit-wrap">
         <p class="section__kicker">Post a listing</p>
@@ -276,6 +234,49 @@
         <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
       </div>
     </section>
+    <section class="section section--paper" id="for-sale-by-owner" aria-labelledby="fsbo-title">
+      <div class="wrap fsbo-wrap">
+        <div class="fsbo-sec__head">
+          <div>
+            <p class="section__kicker">Homes Listed By Their Owners</p>
+            <h2 class="today-title" id="fsbo-title">For Sale By Owner</h2>
+            <p class="submit-lead">Selling your own home? List it here with photos, a video, and your own description. Browse homes that neighbors in Batavia, Geneva, and St. Charles are selling themselves.</p>
+          </div>
+          <p class="fsbo-actions"><a class="btn btn--gold" href="for-sale-by-owner/#list">List Your Home</a> <a class="btn" href="#fsbo-help">Need Photo or Video Help?</a></p>
+        </div>
+        <div data-fsbo-board data-limit="6"><ul class="fsbo-grid" data-fsbo-grid hidden></ul><div class="fsbo-prompt" data-fsbo-empty><h3>List Your Home</h3><p>No homes are listed by their owners just yet. Selling your own home? Post it here with photos, a video, and your own description, and neighbors in Batavia, Geneva, and St. Charles can find it.</p><a class="btn btn--gold" href="for-sale-by-owner/#list">List Your Home</a></div><p class="fsbo-more" data-fsbo-more hidden><a href="for-sale-by-owner/#homes">See All Homes For Sale By Owner</a></p></div>
+        <div class="fsbo-help-box" id="fsbo-help">
+          <h3>Need Help With Photos or Video?</h3>
+          <p>Great photos and a short walkthrough video help a home stand out. We can help with photos, a video walkthrough, and drone shots where allowed. Pricing for photos and video is negotiable. Request a quote and we’ll work out a price that fits.</p>
+          <details>
+            <summary>Request a Quote</summary>
+            <form class="submit-form" data-fsbo-form="help" novalidate>
+              <p class="submit-error" role="alert" hidden></p>
+              <input type="hidden" name="action" value="help"><input type="hidden" name="form_token" value="">
+              <div class="submit-grid">
+                <div class="sf"><label for="fh-name">Your Name</label><input id="fh-name" name="name" required maxlength="80" autocomplete="name"></div>
+                <div class="sf"><label for="fh-contact">Email or Phone</label><input id="fh-contact" name="contact" required maxlength="254" autocomplete="email" placeholder="you@example.com or (630) 555-0100"></div>
+                <div class="sf"><label for="fh-city">Town</label><select id="fh-city" name="city" required><option value="">Choose a town</option><option value="batavia">Batavia</option><option value="geneva">Geneva</option><option value="st-charles">St. Charles</option></select></div>
+                <div class="sf"><label for="fh-dates">Preferred Dates <span class="sf-opt">(optional)</span></label><input id="fh-dates" name="preferred_dates" maxlength="160" placeholder="Weekday mornings in December"></div>
+                <fieldset class="fsbo-checks sf--wide"><legend>What do you need?</legend>
+                  <label><input type="checkbox" name="needs[]" value="photos"> Photos</label>
+                  <label><input type="checkbox" name="needs[]" value="video"> Video Walkthrough</label>
+                  <label><input type="checkbox" name="needs[]" value="drone"> Drone Photos or Video (Where Allowed)</label>
+                </fieldset>
+                <div class="sf sf--wide"><label for="fh-notes">Anything Else? <span class="sf-opt">(optional)</span></label><textarea id="fh-notes" name="notes" rows="3" maxlength="600"></textarea></div>
+              </div>
+              <div class="ask-hp" aria-hidden="true"><label for="fh-web">Leave this field blank</label><input type="text" id="fh-web" name="website" tabindex="-1" autocomplete="off"></div>
+              <div class="legal-agree"><label class="legal-agree__label" for="legal-agree-fsbo-help"><input class="legal-agree__input" type="checkbox" id="legal-agree-fsbo-help" name="legal_agree" value="1" required aria-describedby="legal-agree-fsbo-help-error"><span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span></label><p class="legal-agree__error" id="legal-agree-fsbo-help-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p></div>
+              <button class="btn btn--gold submit-btn" type="submit">Request a Quote</button>
+            </form>
+            <p class="submit-thanks fsbo-thanks" hidden tabindex="-1" data-fsbo-thanks></p>
+          </details>
+        </div>
+        <div class="fsbo-disclaimer"><p>Fox Valley Daily Digest is not a real estate broker or agent and does not verify listings, prices, or availability. Homes are listed by their owners. Buyers should do their own due diligence, such as inspections, title and records checks, and advice from qualified professionals.</p><p class="fsbo-eho"><img src="../images/equal-housing.svg" width="46" height="46" alt="Equal Housing Opportunity logo"><span><strong>Equal Housing Opportunity.</strong> All listings are subject to the federal Fair Housing Act, which makes it illegal to advertise any preference or discrimination based on race, color, religion, sex, disability, familial status, or national origin.</span></p></div>
+        <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
+      </div>
+    </section>
+
   </main>
   <footer class="site-footer">
     <div class="wrap">
