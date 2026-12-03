@@ -23,6 +23,40 @@
   <script src="../vendor/leaflet-markercluster/leaflet.markercluster.js?v=1.5.3" defer></script>
   <script src="../js/forsale.js?v=101" defer></script>
   <script src="../js/main.js?v=101" defer></script>
+  <style>
+    .fs-page #board,
+    .fs-page #post,
+    .fs-page #garage-sales {
+      scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem);
+    }
+    .fs-jumps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin: 1.2rem 0 0;
+    }
+    .fs-jumps .btn {
+      flex: 1 1 14rem;
+      min-height: 52px;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    .fs-jumps__more {
+      margin: 0.55rem 0 0;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .fs-jumps__more a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    @media (max-width: 639px) {
+      .fs-jumps { flex-direction: column; }
+      .fs-jumps .btn { width: 100%; flex-basis: auto; }
+    }
+  </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -70,7 +104,12 @@
       <div class="wrap submit-wrap">
         <p class="section__kicker">Batavia · Geneva · St. Charles</p>
         <h1 class="today-title">For Sale</h1>
-        <p class="submit-lead">Free local classifieds and garage sales in the Tri-Cities. Browse what’s on the board, find sales on the map, or <a href="#post">post an item</a> of your own. Regular listings stay up for 30 days; garage sales come down the day after the sale.</p>
+        <p class="submit-lead">Free local classifieds and garage sales in the Tri-Cities. Browse <a href="#board">what’s on the board</a>, find sales on the <a href="#garage-sales">map</a>, or <a href="#post">post an item</a> of your own. Regular listings stay up for 30 days; garage sales come down the day after the sale.</p>
+        <nav class="fs-jumps" aria-label="On this page">
+          <a class="btn btn--gold btn--lg" href="#board">For Sale Listings</a>
+          <a class="btn btn--gold btn--lg" href="#garage-sales">Garage Sales</a>
+        </nav>
+        <p class="fs-jumps__more"><a href="#post">Share an Item</a></p>
       </div>
     </section>
     <section class="section section--paper" id="board" aria-labelledby="board-title">
@@ -121,11 +160,23 @@
             <input id="fs-filter-date" type="date" data-fs-filter="date">
           </div>
         </div>
-<div class="fs-board" id="fs-board"><div class="fs-layout"><div class="fs-map-wrap"><div id="fs-map" class="fs-map" role="region" aria-label="Garage sale and listing map"></div><p class="fs-map-note">Garage sales are pinned at the address the seller shared. Other items are shown by town only — never at an exact home address. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors. Map display by <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a>.</p></div><div class="fs-list-wrap"><p class="fs-empty cn-empty">No listings are posted right now. Neighbors can add a free item or garage sale below.</p><div class="fs-list cn-list"></div></div></div></div>
-      </div>
+<div class="fs-board" id="fs-board"><div class="fs-list-wrap"><p class="fs-empty cn-empty">No listings are posted right now. Neighbors can add a free item or garage sale below.</p><div class="fs-list cn-list"></div></div></div>
         <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
-        </section>
-    <section class="section section--cream" id="post" aria-labelledby="post-title">
+      </div>
+    </section>
+    <section class="section section--cream" id="garage-sales" aria-labelledby="garage-sales-title">
+      <div class="wrap submit-wrap">
+        <p class="section__kicker">On the Map</p>
+        <h2 class="today-title" id="garage-sales-title">Garage Sales</h2>
+        <p class="submit-lead">Find garage sales pinned at the address the seller shared. Other items are shown by town only — never at an exact home address.</p>
+        <div class="fs-map-wrap">
+          <div id="fs-map" class="fs-map" role="region" aria-label="Garage sale and listing map"></div>
+          <p class="fs-map-note">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors. Map display by <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a>.</p>
+        </div>
+        <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
+      </div>
+    </section>
+    <section class="section section--paper" id="post" aria-labelledby="post-title">
       <div class="wrap submit-wrap">
         <p class="section__kicker">Post a Listing</p>
         <h2 class="today-title" id="post-title">Share an Item or Garage Sale</h2>
@@ -240,9 +291,9 @@
           <p data-thanks-message></p>
           <p class="submit-thanks__links"><a class="btn btn--gold" data-thanks-link href="#board" hidden>See It on the Board</a> <a class="btn submit-again" href="./#post" data-thanks-again>Post Another</a></p>
         </div>
-      </div>
         <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
-        </section>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap">
