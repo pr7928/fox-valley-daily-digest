@@ -387,6 +387,77 @@
 .mot-post.is-hidden { opacity: 0.55; }
 
 .mot-arch__lead { color: var(--mot-muted); margin: 0 0 0.65rem; }
+.mot-arch__months { display: grid; gap: 1rem; }
+.mot-arch__month--current { margin: 0; }
+.mot-arch__month-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  color: var(--mot-ink);
+  margin: 0 0 0.5rem;
+}
+.mot-arch__month > .mot-arch__list { margin-top: 0.55rem; }
+.mot-arch__month--current > .mot-arch__list { margin-top: 0; }
+.mot-arch__month-toggle {
+  display: block;
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+  padding: 0.45rem 0.7rem;
+  border-radius: 12px;
+  border: 1px solid var(--mot-line);
+  background: #FFFEFB;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  color: var(--mot-ink);
+}
+.mot-arch__month-toggle::-webkit-details-marker,
+.mot-arch__month-toggle::marker { display: none; content: none; }
+.mot-arch__month-toggle-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  min-height: 32px;
+}
+.mot-arch__month-toggle-inner::before {
+  content: "▸";
+  flex: 0 0 auto;
+  width: 1rem;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--mot-gold-text);
+  transform-origin: 50% 55%;
+  transition: transform 0.2s ease;
+}
+.mot-arch__month[open] > .mot-arch__month-toggle-inner::before,
+.mot-arch__month[open] > .mot-arch__month-toggle .mot-arch__month-toggle-inner::before {
+  transform: rotate(90deg);
+}
+.mot-arch__month-label {
+  flex: 1 1 12rem;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--mot-ink);
+}
+.mot-arch__month-action {
+  margin-left: auto;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--mot-gold-text);
+}
+.mot-arch__month-when-open { display: none; }
+.mot-arch__month[open] .mot-arch__month-when-open { display: inline; }
+.mot-arch__month[open] .mot-arch__month-when-closed { display: none; }
+.mot-arch__month-toggle:hover {
+  border-color: var(--gold);
+}
+.mot-arch__month-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
 .mot-arch__empty {
   margin: 0;
   padding: 1.05rem 1rem;
@@ -500,6 +571,8 @@
   .mot-row { grid-template-columns: 1fr; }
   .mot-panel { padding: 1.15rem 1rem 1.2rem; }
   .mot-arch__list a { grid-template-columns: 1fr; gap: 0.1rem; padding: 0.5rem 0.7rem 0.3rem; }
+  .mot-arch__month-label { flex-basis: 100%; }
+  .mot-arch__month-action { margin-left: 1.65rem; }
   .mot-arch__comments { padding: 0 0.55rem 0.55rem; }
   .mot-arch__comments-list { max-height: 12.5rem; }
   .mot-arch-comment__body { font-size: 1.02rem; }
@@ -513,7 +586,8 @@
 @media (prefers-reduced-motion: reduce) {
   .mot-form .field input,
   .mot-form .field select,
-  .mot-form .field textarea { transition: none; }
+  .mot-form .field textarea,
+  .mot-arch__month-toggle-inner::before { transition: none; }
 }
 @supports not (text-wrap: pretty) {
   .mot-arch-comment__body, .mot-post__body { text-wrap: unset; }

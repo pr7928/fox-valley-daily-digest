@@ -7,7 +7,12 @@
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function pad(n) { return n < 10 ? "0" + n : String(n); }
-  function todayISO() { return boot.today || new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" }); }
+  function todayISO() {
+    // Live Chicago date so a new month collapses on the 1st even before a rebuild.
+    var clock = new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
+    if (/^\d{4}-\d{2}-\d{2}$/.test(clock)) return clock;
+    return boot.today || clock;
+  }
   function shiftDay(iso, delta) {
     var p = iso.split("-").map(Number);
     var d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + delta));
@@ -123,30 +128,101 @@
     );
   }
 
+  var MONTH_NAMES = ["January","February","March","April","May","June",
+    "July","August","September","October","November","December"];
+  var monthOpenPref = {};
+
+  function monthKey(day) {
+    return (day || "").slice(0, 7);
+  }
+
+  function monthHeading(ym) {
+    var parts = (ym || "").split("-");
+    var month = parseInt(parts[1], 10);
+    if (!parts[0] || !month || month < 1 || month > 12) return ym || "";
+    return MONTH_NAMES[month - 1] + " " + parts[0];
+  }
+
+  function commentsCountLabel(n) {
+    return n === 1 ? "Reader Comments (1)" : "Reader Comments (" + n + ")";
+  }
+
+  function rememberOpenMonths() {
+    document.querySelectorAll("details.mot-arch__month[data-mot-month]").forEach(function (d) {
+      var ym = d.getAttribute("data-mot-month");
+      if (ym) monthOpenPref[ym] = !!d.open;
+    });
+  }
+
+  function archiveDayItem(r) {
+    var by = (r.author || "").trim() ? " — " + esc(r.author) : "";
+    var current = r.day === currentDay ? " is-current" : "";
+    var aria = r.day === currentDay ? ' aria-current="date"' : "";
+    return '<li class="mot-arch__item' + current + '">' +
+      '<a href="?day=' + esc(r.day) + '" data-mot-day="' + esc(r.day) + '"' + aria + ">" +
+      '<span class="mot-arch__date">' + esc(r.label || pretty(r.day)) + "</span>" +
+      '<span class="mot-arch__text">' + esc((r.text || "").slice(0, 110)) + by + "</span></a>" +
+      archiveCommentsBlock(r.posts || []) +
+      "</li>";
+  }
+
+  function groupRowsByMonth(rows) {
+    var groups = [];
+    var index = {};
+    rows.forEach(function (r) {
+      var ym = monthKey(r.day);
+      if (!/^\d{4}-\d{2}$/.test(ym)) return;
+      if (!index[ym]) {
+        index[ym] = [];
+        groups.push({ ym: ym, rows: index[ym] });
+      }
+      index[ym].push(r);
+    });
+    return groups;
+  }
+
+  function archiveMonthBlock(ym, rows, today) {
+    var heading = monthHeading(ym);
+    var list = '<ol class="mot-arch__list">' + rows.map(archiveDayItem).join("") + "</ol>";
+    var currentYm = monthKey(today);
+    if (ym === currentYm) {
+      return '<section class="mot-arch__month mot-arch__month--current" data-mot-month="' + esc(ym) +
+        '" aria-labelledby="mot-arch-month-' + esc(ym) + '">' +
+        '<h3 class="mot-arch__month-title" id="mot-arch-month-' + esc(ym) + '">' + esc(heading) + "</h3>" +
+        list + "</section>";
+    }
+    var n = rows.reduce(function (sum, r) { return sum + ((r.posts && r.posts.length) || 0); }, 0);
+    var shouldOpen = monthKey(currentDay) === ym || monthOpenPref[ym] === true;
+    return '<details class="mot-arch__month" data-mot-month="' + esc(ym) + '"' + (shouldOpen ? " open" : "") + ">" +
+      '<summary class="mot-arch__month-toggle">' +
+      '<span class="mot-arch__month-toggle-inner">' +
+      '<span class="mot-arch__month-label" id="mot-arch-month-' + esc(ym) + '">' +
+      esc(heading) + " — " + commentsCountLabel(n) + "</span>" +
+      '<span class="mot-arch__month-action">' +
+      '<span class="mot-arch__month-when-closed">Show</span>' +
+      '<span class="mot-arch__month-when-open">Hide</span>' +
+      "</span></span></summary>" +
+      list + "</details>";
+  }
+
   function renderArchive(rows) {
-    var ol = document.querySelector(".mot-arch__list");
+    var wrap = document.querySelector(".mot-arch__months");
     var empty = document.querySelector(".mot-arch__empty");
-    if (!ol) return;
+    if (!wrap) return;
+    rememberOpenMonths();
     var today = todayISO();
-    rows = (rows || []).filter(function (r) { return r && r.day && r.day <= today; });
+    // Never list today or a future day. Today's notes stay in From Your Neighbors.
+    rows = (rows || []).filter(function (r) { return r && r.day && r.day < today; });
     if (!rows.length) {
-      ol.innerHTML = "";
-      ol.hidden = true;
+      wrap.innerHTML = "";
+      wrap.hidden = true;
       if (empty) empty.hidden = false;
       return;
     }
     if (empty) empty.hidden = true;
-    ol.hidden = false;
-    ol.innerHTML = rows.map(function (r) {
-      var by = (r.author || "").trim() ? " — " + esc(r.author) : "";
-      var current = r.day === currentDay ? " is-current" : "";
-      var aria = r.day === currentDay ? ' aria-current="date"' : "";
-      return '<li class="mot-arch__item' + current + '">' +
-        '<a href="?day=' + esc(r.day) + '" data-mot-day="' + esc(r.day) + '"' + aria + ">" +
-        '<span class="mot-arch__date">' + esc(r.label || pretty(r.day)) + "</span>" +
-        '<span class="mot-arch__text">' + esc((r.text || "").slice(0, 110)) + by + "</span></a>" +
-        archiveCommentsBlock(r.posts || []) +
-        "</li>";
+    wrap.hidden = false;
+    wrap.innerHTML = groupRowsByMonth(rows).map(function (g) {
+      return archiveMonthBlock(g.ym, g.rows, today);
     }).join("");
   }
 
