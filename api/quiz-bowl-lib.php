@@ -25,6 +25,13 @@ const QB_SCHOOLS = [
     'stc-east' => ['St. Charles East High School', 'stcharles'],
     'stc-north' => ['St. Charles North High School', 'stcharles'],
 ];
+/** school code => short label for compact standings */
+const QB_SCHOOL_SHORT = [
+    'batavia' => 'Batavia',
+    'geneva' => 'Geneva',
+    'stc-east' => 'East',
+    'stc-north' => 'North',
+];
 /** team key => [display name, color] */
 const QB_TEAMS = [
     'batavia'   => ['Batavia', '#0B6E6B'],
@@ -360,6 +367,24 @@ function qb_board(PDO $pdo): array {
             'sub' => $sub,
         ];
     }
+    $schools = [];
+    foreach (QB_SCHOOLS as $code => [$name, $team]) {
+        $seasonRows = array_values(array_filter($rows, fn($r) => $r['school'] === $code));
+        $weekRowsS = $focus !== null
+            ? array_values(array_filter($rows, fn($r) => $r['school'] === $code && (int)$r['week'] === $focus))
+            : [];
+        $schools[$code] = [
+            'code' => $code,
+            'name' => $name,
+            'short' => QB_SCHOOL_SHORT[$code] ?? $name,
+            'team' => $team,
+            'season' => qb_metrics($seasonRows),
+            'week' => qb_metrics($weekRowsS),
+        ];
+    }
+    qb_rank_teams($schools, 'season');
+    qb_rank_teams($schools, 'week');
+
     qb_rank_teams($teams, 'season');
     qb_rank_teams($teams, 'week');
 
@@ -423,6 +448,7 @@ function qb_board(PDO $pdo): array {
         'current' => $cur ? ['n' => $cur['n'], 'title' => $cur['title'], 'label' => $cur['label'], 'closesLabel' => $cur['closesLabel'], 'closesAt' => $cur['closes']->format('c')] : null,
         'nextOpens' => $cur ? null : qb_next_open_label(),
         'teams' => array_values($teams),
+        'schools' => array_values($schools),
         'weeks' => $weeksOut,
         'top' => ['week' => $topWeek, 'season' => $topSeason],
         'totals' => ['plays' => count($rows), 'players' => count($dev)],
