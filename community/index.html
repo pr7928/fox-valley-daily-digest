@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Community Board · Fox Valley Daily Digest</title>
-  <meta name="description" content="Shout-Outs, Lost &amp; Found Pets, and Milestones from neighbors in Batavia, Geneva, and St. Charles.">
+  <meta name="description" content="Shout-Outs, Lost &amp; Found Pets, Milestones, and free neighbor-to-neighbor help in Batavia, Geneva, and St. Charles.">
   <link rel="canonical" href="https://foxvalleydailydigest.com/community/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Community Board · Fox Valley Daily Digest">
-  <meta property="og:description" content="Shout-Outs, Lost &amp; Found Pets, and Milestones from your Fox Valley neighbors.">
+  <meta property="og:description" content="Shout-Outs, Lost &amp; Found Pets, Milestones, and free Help a Neighbor from your Fox Valley neighbors.">
   <meta property="og:url" content="https://foxvalleydailydigest.com/community/">
   <meta property="og:image" content="https://foxvalleydailydigest.com/images/og/latest.jpg">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
@@ -16,11 +16,12 @@
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
   <link rel="stylesheet" href="../css/styles.css?v=103">
-  <link rel="stylesheet" href="../css/neighbors.css?v=2b27cc051a">
+  <link rel="stylesheet" href="../css/neighbors.css?v=c8d5572112">
   <link rel="stylesheet" href="../vendor/leaflet/leaflet.css?v=1.9.4">
   <script src="../vendor/leaflet/leaflet.js?v=1.9.4" defer></script>
-  <script src="../js/neighbors.js?v=b0ebd818db" defer></script>
-  <script src="../js/main.js?v=101" defer></script>
+  <script src="../js/neighbors.js?v=32515ac706" defer></script>
+  <script src="../js/help-neighbor.js?v=9be1fc2d3f" defer></script>
+  <script src="../js/main.js?v=103" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -28,7 +29,7 @@
     gtag('js', new Date());
     gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
   </script>
-  <link rel="stylesheet" href="../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../css/social.css?v=d26f8bf49b"><link rel="stylesheet" href="../css/push.css?v=102"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=102" defer></script><script src="../js/legal-consent.js?v=102" defer></script>
+  <link rel="stylesheet" href="../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../css/social.css?v=d26f8bf49b"><link rel="stylesheet" href="../css/push.css?v=103"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=103" defer></script><script src="../js/legal-consent.js?v=103" defer></script>
 </head>
 <body class="nb-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -68,10 +69,10 @@
       <div class="wrap">
         <p class="section__kicker">From Your Neighbors</p>
         <h1 class="today-title">Community Board</h1>
-        <p class="nb-lede">Thank a neighbor, help a lost pet get home, or celebrate a milestone from Batavia, Geneva, and St. Charles.</p>
+        <p class="nb-lede">Thank a neighbor, help a lost pet get home, celebrate a milestone, or lend a free hand from Batavia, Geneva, and St. Charles.</p>
         <p class="nb-photos-link"><a href="../photos/">See Reader Photos in the Photo Gallery</a></p>
         <p class="nb-corr"><a href="../correspondents/">Want to report what’s happening on your block? <strong>Become a Neighborhood Correspondent</strong> <span aria-hidden="true">→</span></a></p>
-        <nav class="nb-tabs" role="tablist" aria-label="Community Board sections"><a class="nb-tab" role="tab" id="tab-shout-outs" href="#shout-outs" aria-controls="panel-shout-outs" data-nb-tab="shout-outs">Shout-Outs</a><a class="nb-tab" role="tab" id="tab-pets" href="#pets" aria-controls="panel-pets" data-nb-tab="pets">Lost &amp; Found Pets</a><a class="nb-tab" role="tab" id="tab-milestones" href="#milestones" aria-controls="panel-milestones" data-nb-tab="milestones">Milestones</a></nav>
+        <nav class="nb-tabs" role="tablist" aria-label="Community Board sections"><a class="nb-tab" role="tab" id="tab-shout-outs" href="#shout-outs" aria-controls="panel-shout-outs" data-nb-tab="shout-outs">Shout-Outs</a><a class="nb-tab" role="tab" id="tab-pets" href="#pets" aria-controls="panel-pets" data-nb-tab="pets">Lost &amp; Found Pets</a><a class="nb-tab" role="tab" id="tab-milestones" href="#milestones" aria-controls="panel-milestones" data-nb-tab="milestones">Milestones</a><a class="nb-tab" role="tab" id="tab-help-a-neighbor" href="#help-a-neighbor" aria-controls="panel-help-a-neighbor" data-nb-tab="help-a-neighbor">Help a Neighbor</a></nav>
       </div>
     </section>
     <section class="section nb-panels">
@@ -125,6 +126,51 @@
 </div>
 <button class="btn btn--gold nb-submit" type="submit">Share Milestone</button></form></details>
         </div>
+        <div class="nb-panel hn-panel" id="help-a-neighbor" role="tabpanel" aria-labelledby="tab-help-a-neighbor" data-nb-panel="help-a-neighbor">
+          <h2 class="nb-panel__title" id="panel-help-a-neighbor">Help a Neighbor</h2>
+          <div class="hn-top">
+            <div class="hn-intro">
+              <p>Some of our neighbors, especially older neighbors, could use a hand with a small fix at home or a yard that has gotten away from them. Some of us are glad to lend one. This is where the two find each other.</p>
+              <p class="hn-free"><strong>It is always free.</strong> Neighbors helping neighbors: no paid work and no selling services. Retired electricians, plumbers, and handy folks are welcome to help with simple jobs like changing an outlet or fixing a light.</p>
+            </div>
+            <p class="hn-counter" role="status"><span class="hn-counter__num" data-hn-helped>0</span><span class="hn-counter__label">Neighbors Helped</span></p>
+          </div>
+          <div class="hn-safety" role="note"><p><strong>Safety Note.</strong> Help a Neighbor is free and volunteer-run. Meet in daylight, bring a friend if you like, and never pay anyone or share financial information. Fox Valley Daily Digest connects neighbors but doesn’t vet volunteers.</p><p>For anything beyond simple fixes, such as wiring, gas, plumbing behind the walls, or roof work, please call a licensed professional.</p></div>
+          <h3 class="hn-sub" id="hn-requests">Neighbors Who Need a Hand <span class="nb-count" data-hn-count="request"></span></h3>
+          <p class="nb-empty hn-empty" data-hn-empty="request">No requests right now. If you need a hand with a simple fix or yard work, ask below. It is always free.</p><div class="nb-list hn-list" data-hn-list="request"></div>
+          <details class="nb-form-wrap" id="post-help-request"><summary class="nb-form-toggle">Request Help</summary><form class="nb-form" method="post" action="/api/help-neighbor.php" data-hn-form novalidate><p class="nb-form__intro">Need a hand with a simple fix at home or a yard that got away from you? Ask here. Volunteers help for free. Your request goes up right away unless it needs a quick look.</p><div class="nb-row"><div class="field"><label for="hn-rq-name">First Name</label><input id="hn-rq-name" name="first_name" maxlength="40" required autocomplete="given-name"></div><div class="field"><label for="hn-rq-city">Town</label><select id="hn-rq-city" name="city" required><option value="">Choose a town</option><option value="batavia">Batavia</option><option value="geneva">Geneva</option><option value="st-charles">St. Charles</option></select></div></div><div class="field"><label for="hn-rq-cat">What Do You Need Help With?</label><select id="hn-rq-cat" name="category" required><option value="">Choose one</option><option value="home-fix">Small Home Fix</option><option value="yard">Yard Cleanup</option><option value="other">Other</option></select></div><div class="field"><label for="hn-rq-msg">Tell Us a Little More</label><textarea id="hn-rq-msg" name="message" rows="4" maxlength="500" required placeholder="e.g., A light fixture in the hallway stopped working, or I need leaves raked from the front yard."></textarea><p class="nb-hint">Up to 500 characters.</p></div><div class="nb-row"><div class="field"><label for="hn-rq-email">Your Email <span class="nb-opt">(private)</span></label><input id="hn-rq-email" name="email" type="email" maxlength="254" required autocomplete="email" inputmode="email"></div><div class="field"><label for="hn-rq-phone">Your Phone <span class="nb-opt">(private, optional)</span></label><input id="hn-rq-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel"></div></div><p class="nb-hint">Your email and phone are never shown on the site. Please leave street addresses, phone numbers, emails, and links out of your description.</p><div class="nb-hp" aria-hidden="true"><label for="hn-rq-website">Website</label><input id="hn-rq-website" name="website" tabindex="-1" autocomplete="off"></div><input type="hidden" name="kind" value="request"><input type="hidden" name="started" value=""><p class="nb-form__error" role="alert" hidden></p><div class="legal-agree">
+  <label class="legal-agree__label" for="legal-agree-hn-request">
+    <input class="legal-agree__input" type="checkbox" id="legal-agree-hn-request" name="legal_agree" value="1" required aria-describedby="legal-agree-hn-request-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
+  </label>
+  <p class="legal-agree__error" id="legal-agree-hn-request-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
+<button class="btn btn--gold nb-submit" type="submit">Post My Request</button></form></details>
+          <h3 class="hn-sub" id="hn-offers">Neighbors Ready to Help <span class="nb-count" data-hn-count="offer"></span></h3>
+          <p class="nb-empty hn-empty" data-hn-empty="offer">No volunteers have signed up yet. If you can lend a hand, be the first to offer below.</p><div class="nb-list hn-list" data-hn-list="offer"></div>
+          <details class="nb-form-wrap" id="post-help-offer"><summary class="nb-form-toggle">Offer to Help</summary><form class="nb-form" method="post" action="/api/help-neighbor.php" data-hn-form novalidate><p class="nb-form__intro">Volunteers and retired tradespeople: share what you are glad to do for free. Neighbors message you through the site, so your contact details stay private.</p><div class="nb-row"><div class="field"><label for="hn-of-name">First Name</label><input id="hn-of-name" name="first_name" maxlength="40" required autocomplete="given-name"></div><div class="field"><label for="hn-of-city">Town</label><select id="hn-of-city" name="city" required><option value="">Choose a town</option><option value="batavia">Batavia</option><option value="geneva">Geneva</option><option value="st-charles">St. Charles</option></select></div></div><div class="field"><label for="hn-of-skills">Your Skills</label><input id="hn-of-skills" name="skills" maxlength="120" required placeholder="e.g., Retired Electrician, Yard Work, Handy Person"><p class="nb-hint">Simple jobs only, like changing an outlet or a light fixture.</p></div><div class="field"><label for="hn-of-avail">When Are You Available?</label><input id="hn-of-avail" name="availability" maxlength="120" required placeholder="e.g., Weekday evenings or Saturday mornings"></div><div class="field"><label for="hn-of-msg">A Little About You <span class="nb-opt">(optional)</span></label><textarea id="hn-of-msg" name="message" rows="3" maxlength="500"></textarea></div><div class="nb-row"><div class="field"><label for="hn-of-email">Your Email <span class="nb-opt">(private)</span></label><input id="hn-of-email" name="email" type="email" maxlength="254" required autocomplete="email" inputmode="email"></div><div class="field"><label for="hn-of-phone">Your Phone <span class="nb-opt">(private, optional)</span></label><input id="hn-of-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel"></div></div><p class="nb-hint">Your email and phone are never shown on the site. Please leave street addresses, phone numbers, emails, and links out of your description.</p><div class="nb-hp" aria-hidden="true"><label for="hn-of-website">Website</label><input id="hn-of-website" name="website" tabindex="-1" autocomplete="off"></div><input type="hidden" name="kind" value="offer"><input type="hidden" name="started" value=""><p class="nb-form__error" role="alert" hidden></p><div class="legal-agree">
+  <label class="legal-agree__label" for="legal-agree-hn-offer">
+    <input class="legal-agree__input" type="checkbox" id="legal-agree-hn-offer" name="legal_agree" value="1" required aria-describedby="legal-agree-hn-offer-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
+  </label>
+  <p class="legal-agree__error" id="legal-agree-hn-offer-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
+<button class="btn btn--gold nb-submit" type="submit">Post My Offer</button></form></details>
+          <div class="nb-thanks hn-thanks" hidden tabindex="-1" role="status">
+            <p class="nb-thanks__label" data-hn-thanks-label>Received</p>
+            <p data-hn-thanks-msg></p>
+            <p data-hn-thanks-link hidden><span data-hn-thanks-linktext></span> <a href="#" data-hn-private></a></p>
+            <p><button class="btn" type="button" data-hn-close>Done</button></p>
+          </div>
+          <template id="hn-relay-tpl"><form class="nb-relay hn-relay" method="post" action="/api/help-neighbor.php"><p class="nb-relay__note" data-hn-note>Your message goes to them privately by email. Your details aren’t shown on the site.</p><div class="nb-row"><div class="field"><label>Your First Name<input name="name" maxlength="40" required autocomplete="given-name"></label></div><div class="field"><label>Your Town<select name="city" required><option value="">Choose a town</option><option value="batavia">Batavia</option><option value="geneva">Geneva</option><option value="st-charles">St. Charles</option></select></label></div></div><div class="field"><label>Your Email or Phone <span class="nb-opt">(shared privately)</span><input name="contact" maxlength="254" required></label></div><div class="field"><label>Message<textarea name="message" rows="3" maxlength="500" required></textarea></label></div><div class="nb-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="relay_id" value=""><p class="nb-form__error" role="alert" hidden></p><div class="legal-agree">
+  <label class="legal-agree__label" for="legal-agree-hn-relay-__ID__">
+    <input class="legal-agree__input" type="checkbox" id="legal-agree-hn-relay-__ID__" name="legal_agree" value="1" required aria-describedby="legal-agree-hn-relay-__ID__-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
+  </label>
+  <p class="legal-agree__error" id="legal-agree-hn-relay-__ID__-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
+<button class="btn btn--gold" type="submit">Send Message</button></form></template>
+        </div>
         <div class="nb-thanks" hidden tabindex="-1" role="status">
           <p class="nb-thanks__label" data-nb-thanks-label>Received</p>
           <p data-nb-thanks-msg></p>
@@ -163,23 +209,14 @@
         · <a href="./">Community Board</a>
         · <a href="../photo/">Reader Photos</a>
         · <a href="../photos/">Photo Gallery</a>
-        · <a href="../events/">Events Map &amp; Calendar</a>
         · <a href="../games/">Games</a>
         · <a href="../for-sale/">For Sale</a>
         · <a href="../newsletter.html">Weekend newsletter</a>
       </p>
-<div class="footer__social" data-fv-social="1" role="group" aria-label="Social platforms">
-        <p class="footer__social-label">Find us on</p>
-        <ul class="footer__social-list"><li><span class="footer__social-icon" role="img" aria-label="X, FVDailyDigest"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg><span class="footer__social-name">X</span></span></li><li><span class="footer__social-icon" role="img" aria-label="Facebook, foxvalleydailydigest"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span class="footer__social-name">Facebook</span></span></li><li><span class="footer__social-icon" role="img" aria-label="Instagram, foxvalleydailydigest"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span class="footer__social-name">Instagram</span></span></li><li><span class="footer__social-icon" role="img" aria-label="YouTube, foxvalleydailydigest"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span class="footer__social-name">YouTube</span></span></li><li><span class="footer__social-icon" role="img" aria-label="Nextdoor, foxvalleydailydigest"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.4 1.5 11.2V12.6h2.2V21.6h6.4v-6.2h3.8v6.2h6.4V12.6h2.2V11.2L12 2.4z"/></svg><span class="footer__social-name">Nextdoor</span></span></li></ul>
-      </div>
       <div class="footer__legal">
         <p>© 2026 Fox Valley Daily Digest · America/Chicago · <a href="../legal/">Legal</a></p>
         <p>Community Board posts come from readers and are not verified by the Digest. Report anything that doesn’t belong.</p>
       </div>
-    <p class="footer__note"><a href="../building/">What’s Being Built?</a>
-            · <a href="../spotlight/">Business Spotlight</a>
-            · <a href="../web-design/">Website Design</a>
-            · <a href="../paid-services/">Paid Services</a></p>
     </div>
   </footer>
   <script type="application/json" id="nb-data">{"items": []}</script>
