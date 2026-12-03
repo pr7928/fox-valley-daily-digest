@@ -21,9 +21,8 @@
   }
 
   /* ---------- forms ---------- */
-  function setStarted() {
-    each(document.querySelectorAll('.pp-form input[name="started"]'), function (i) { i.value = String(Date.now()); });
-  }
+  var shownAt = Date.now();
+  function setStarted() { shownAt = Date.now(); }
   function showError(form, msg) {
     var e = $(".pp-form__error", form);
     if (!e) return;
@@ -35,6 +34,9 @@
     var box = $("[data-pp-done]", card);
     if (!box) return;
     text($("[data-pp-done-msg]", box), data.message || "Thank you!");
+    var kick = $(".pp-done__kick", box);
+    if (kick && !kick.getAttribute("data-default")) kick.setAttribute("data-default", kick.textContent);
+    if (kick) text(kick, data.state === "already" ? "Already Checked In Today" : kick.getAttribute("data-default"));
     var kind = form.getAttribute("data-pp-form");
     if ((kind === "checkin" || kind === "free") && typeof data.count === "number") {
       text($("[data-pp-count]", box), String(data.count));
@@ -74,7 +76,9 @@
         if (data && data.ok) { done(form, data); return; }
         showError(form, (data && data.message) || "Something went wrong. Please try again.");
       };
-      xhr.send(new FormData(form));
+      var fd = new FormData(form);
+      fd.append("elapsed", String(Date.now() - shownAt));  /* time on page, measured on this device */
+      xhr.send(fd);
     });
   }
 

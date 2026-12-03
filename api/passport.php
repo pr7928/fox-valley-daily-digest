@@ -6,7 +6,7 @@
  * POST action=free         free entry, no code or purchase needed (one per email per Chicago day; Official Rules)
  * POST action=join         a shop asks to join (stored for the editor; no email is sent)
  * POST action=claim        winner confirms the email the claim link went to -> pickup code
- * Bot protection: same-site origin check, honeypot, 3-second time trap, per-IP rate limits, bad-code limit.
+ * Bot protection: same-site origin check, honeypot, 2.5-second time-on-page trap, per-IP rate limits, bad-code limit.
  * Emails are never returned. Sends no email.
  */
 declare(strict_types=1);
@@ -59,15 +59,17 @@ if (!poll_origin_ok()) {
     pp_done(false, 'error', 'Invalid request.', 403);
 }
 $action = strtolower(trim((string)($_POST['action'] ?? '')));
-$ipHash = poll_hmac(poll_client_ip(), 'passport');
+$ipHash = pp_ip_key('passport');
 
 if (!poll_rate_limit($pdo, $ipHash, 12, 60)) {
     pp_done(false, 'slow', 'Too many tries in a short time. Please wait a minute and try again.', 429);
 }
 // Honeypot and too-fast submissions: pretend success, store nothing.
 $bot = trim((string)($_POST['website'] ?? '')) !== '';
-$started = (int)($_POST['started'] ?? 0);
-if ($started > 0 && (time() * 1000 - $started) < 3000) {
+// Time on page is measured in the browser (elapsed ms), so a reader whose clock differs from the server's is not
+// mistaken for a bot. Under 2.5 seconds from page load to submit is treated as automated.
+$elapsed = isset($_POST['elapsed']) ? (int)$_POST['elapsed'] : -1;
+if ($elapsed >= 0 && $elapsed < 2500) {
     $bot = true;
 }
 if ($bot) {
@@ -86,8 +88,8 @@ if ($action === 'join') {
     if (mb_strlen($shop) < 2 || mb_strlen($contactName) < 2 || mb_strlen($contact) < 5 || !isset(PP_TOWNS[$town])) {
         pp_done(false, 'error', 'Please fill in the shop name, your name, a phone or email, and the town.', 400);
     }
-    $pdo->prepare('INSERT INTO passport_inquiries (shop_name, contact_name, contact, town, message, ip_hash) VALUES (?,?,?,?,?,?)')
-        ->execute([$shop, $contactName, $contact, $town, $msg, $ipHash]);
+    $pdo->prepare('INSERT INTO passport_inquiries (shop_name, contact_name, contact, town, message, ip_hash, created_at) VALUES (?,?,?,?,?,?,?)')
+        ->execute([$shop, $contactName, $contact, $town, $msg, $ipHash, poll_now()->format('Y-m-d H:i:s')]);
     legal_consent_record($pdo, 'passport-join', $pdo->lastInsertId(), $ipHash);
     pp_done(true, 'joined', 'Thank you! We saved your note and will be in touch soon about joining the Fox Valley Passport.');
 }
@@ -95,7 +97,7 @@ if ($action === 'join') {
 if ($action === 'claim') {
     $token = preg_replace('/[^A-Za-z0-9]/', '', (string)($_POST['token'] ?? '')) ?? '';
     $email = strtolower(trim((string)($_POST['email'] ?? '')));
-    if (!poll_rate_limit($pdo, poll_hmac(poll_client_ip(), 'passport-claim'), 6, 3600)) {
+    if (!poll_rate_limit($pdo, pp_ip_key('passport-claim'), 6, 3600)) {
         pp_done(false, 'slow', 'Too many tries. Please wait an hour and try again.', 429);
     }
     $st = $pdo->prepare('SELECT * FROM passport_winners WHERE token_hash = ?');
@@ -138,7 +140,7 @@ if ($action === 'checkin') {
     $partner = pp_partner_for_code($pdo, (string)($_POST['code'] ?? ''));
     if (!$partner) {
         // Count wrong codes separately so guessing is slow: 15 misses per hour per IP.
-        if (!poll_rate_limit($pdo, poll_hmac(poll_client_ip(), 'passport-badcode'), 15, 3600)) {
+        if (!poll_rate_limit($pdo, pp_ip_key('passport-badcode'), 15, 3600)) {
             pp_done(false, 'slow', 'Too many codes that did not match. Please try again in an hour.', 429);
         }
         pp_done(false, 'badcode', 'That code did not match a Passport shop this month. Check the sign at the register and try again.', 400);
@@ -155,9 +157,9 @@ if ($action === 'checkin') {
     $methodName = 'free';
 }
 try {
-    $pdo->prepare('INSERT INTO passport_checkins (month, day, partner_id, method, email, email_hash, first_name, ip_hash, is_test)
-                   VALUES (?,?,?,?,?,?,?,?,?)')
-        ->execute([$month, $day, $partnerId, $methodName, $email, $emailHash, $first, $ipHash, $isTest]);
+    $pdo->prepare('INSERT INTO passport_checkins (month, day, partner_id, method, email, email_hash, first_name, ip_hash, is_test, created_at)
+                   VALUES (?,?,?,?,?,?,?,?,?,?)')
+        ->execute([$month, $day, $partnerId, $methodName, $email, $emailHash, $first, $ipHash, $isTest, $now->format('Y-m-d H:i:s')]);
     legal_consent_record($pdo, 'passport-' . $methodName, $pdo->lastInsertId(), $ipHash);
     $state = 'checked-in';
 } catch (PDOException $e) {

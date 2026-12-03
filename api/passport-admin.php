@@ -58,9 +58,9 @@ if ($action === 'add_partner') {
     $lat = isset($b['lat']) && $b['lat'] !== null ? (float)$b['lat'] : null;
     $lng = isset($b['lng']) && $b['lng'] !== null ? (float)$b['lng'] : null;
     try {
-        $pdo->prepare('INSERT INTO passport_partners (slug, name, town, address, website, blurb, lat, lng, is_test) VALUES (?,?,?,?,?,?,?,?,?)')
+        $pdo->prepare('INSERT INTO passport_partners (slug, name, town, address, website, blurb, lat, lng, is_test, created_at) VALUES (?,?,?,?,?,?,?,?,?,?)')
             ->execute([$slug, $name, $town, pp_clean((string)($b['address'] ?? ''), 200), $site,
-                       pp_clean((string)($b['blurb'] ?? ''), 200), $lat, $lng, !empty($b['is_test']) ? 1 : 0]);
+                       pp_clean((string)($b['blurb'] ?? ''), 200), $lat, $lng, !empty($b['is_test']) ? 1 : 0, poll_now()->format('Y-m-d H:i:s')]);
     } catch (PDOException $e) {
         poll_json(['ok' => false, 'error' => 'A partner with that slug already exists'], 409);
     }
@@ -135,8 +135,8 @@ if ($action === 'add_mail_entry') {
         poll_json(['ok' => false, 'error' => 'email, first_name and day (YYYY-MM-DD received) are required'], 400);
     }
     try {
-        $pdo->prepare("INSERT INTO passport_checkins (month, day, partner_id, method, email, email_hash, first_name) VALUES (?,?,0,'mail',?,?,?)")
-            ->execute([substr($day, 0, 7), $day, $email, pp_email_hash($email), $first]);
+        $pdo->prepare("INSERT INTO passport_checkins (month, day, partner_id, method, email, email_hash, first_name, created_at) VALUES (?,?,0,'mail',?,?,?,?)")
+            ->execute([substr($day, 0, 7), $day, $email, pp_email_hash($email), $first, poll_now()->format('Y-m-d H:i:s')]);
     } catch (PDOException $e) {
         poll_json(['ok' => false, 'error' => 'This person already has a free or mail-in entry for that day'], 409);
     }
@@ -219,6 +219,16 @@ if ($action === 'purge_test') {
     $d += (int)$pdo->exec("DELETE FROM passport_inquiries WHERE LOWER(shop_name) LIKE 'test%'");
     $pdo->exec("DELETE FROM passport_winners WHERE checkin_id NOT IN (SELECT id FROM passport_checkins)");
     poll_json(['ok' => true, 'deleted' => $d, 'partners' => count($ids)]);
+}
+
+if ($action === 'ip_check') {  // diagnostics for rate limiting: what the server sees for THIS admin request
+    $ip = poll_client_ip();
+    $h = pp_ip_key('passport');
+    $st = $pdo->prepare('SELECT window_start, hits FROM vote_hits WHERE ip_hash = ? ORDER BY window_start DESC LIMIT 3');
+    $st->execute([$h]);
+    poll_json(['ok' => true, 'remote' => (string)($_SERVER['REMOTE_ADDR'] ?? ''), 'xff' => (string)($_SERVER['HTTP_X_FORWARDED_FOR'] ?? ''),
+               'real' => (string)($_SERVER['HTTP_X_REAL_IP'] ?? ''), 'cf' => (string)($_SERVER['HTTP_CF_CONNECTING_IP'] ?? ''),
+               'chosen' => $ip, 'hits' => $st->fetchAll()]);
 }
 
 poll_json(['ok' => false, 'error' => 'Unknown action'], 400);

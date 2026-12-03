@@ -144,6 +144,18 @@ function pp_partner_for_code(PDO $pdo, string $code): ?array {
     return null;
 }
 
+/** Rate-limit key: IPv4 as is, IPv6 grouped by its /64 (one household or phone gets a whole /64). */
+function pp_ip_key(string $salt): string {
+    $ip = poll_client_ip();
+    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) {
+        $bin = inet_pton($ip);
+        if ($bin !== false) {
+            $ip = bin2hex(substr($bin, 0, 8)) . '::/64';
+        }
+    }
+    return poll_hmac($ip, $salt);
+}
+
 function pp_email_hash(string $email): string {
     return poll_hmac(strtolower(trim($email)), 'passport-email');
 }
