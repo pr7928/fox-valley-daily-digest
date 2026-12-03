@@ -284,7 +284,8 @@
           if (btn) { btn.disabled = false; btn.textContent = label; }
           if (!d || !d.ok) { showError(form, (d && d.message) || "Please check your post and try again."); return; }
           var t = $(".nb-thanks");
-          $("[data-nb-thanks-label]", t).textContent = d.state === "published" ? "Posted" : "Received";
+          var live = d.state === "published" && /Shout-Out is live/i.test(d.message || "");
+          $("[data-nb-thanks-label]", t).textContent = live ? "Your Shout-Out Is Live!" : (d.state === "published" ? "Posted" : "Received");
           $("[data-nb-thanks-msg]", t).textContent = d.message || "";
           var linkRow = $("[data-nb-thanks-link]", t), a = $("[data-nb-reunite]", t);
           if (d.reunite_url) { a.href = d.reunite_url; a.textContent = d.reunite_url; linkRow.hidden = false; } else { linkRow.hidden = true; }

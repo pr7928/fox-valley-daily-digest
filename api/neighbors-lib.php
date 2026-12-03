@@ -4,10 +4,13 @@
  * Uses the poll database and config (outside public_html). Sends no email.
  *
  * Hold policy:
- *   Shout-Outs and Milestones are always held for review.
+ *   Shout-Outs auto-publish when the text is clean (no vulgar, sexual, hateful or
+ *   disrespectful language). A photo is held privately, checked for nudity on the box,
+ *   then published automatically or left for review if it is flagged.
+ *   Flagged Shout-Outs stay held (never public) and wake the screening routine.
+ *   Milestones are always held for review. Milestone photos are held with the post.
  *   Lost & Found Pets publish at once when the screen is clean (they're urgent);
  *   a pet photo is always held and appears only after approval.
- *   Milestone photos are held with the post.
  * Pets expire after 30 days; a "Reunited" pet stays up 7 more days with a badge.
  * Contact for pets is the poster's choice: a relay through the Digest (default),
  * a phone number they opt to show, or an email revealed only on a click
@@ -16,6 +19,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/submit-lib.php';
 require_once __DIR__ . '/photo-lib.php';
+require_once __DIR__ . '/deals-guard.php';
 
 const NB_BOARDS = ['shoutout' => 'Shout-Out', 'pet' => 'Lost & Found Pet', 'milestone' => 'Milestone'];
 const NB_CITIES = ['batavia' => 'Batavia', 'geneva' => 'Geneva', 'st-charles' => 'St. Charles'];
@@ -99,6 +103,18 @@ function nb_init_schema(PDO $pdo): void {
         source VARCHAR(20) NULL,
         created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    static $migrated = false;
+    if ($migrated) {
+        return;
+    }
+    $migrated = true;
+    try {
+        if (function_exists('aal_has_column') && !aal_has_column($pdo, 'neighbors_posts', 'webhook_fired_at')) {
+            $pdo->exec("ALTER TABLE neighbors_posts ADD COLUMN webhook_fired_at DATETIME NULL DEFAULT NULL");
+        }
+    } catch (Throwable $e) {
+        error_log('neighbors schema migration skipped');
+    }
 }
 
 function nb_is_test(string $s): bool {
@@ -282,6 +298,100 @@ function nb_screen(PDO $pdo, array $p): array {
         $why[] = 'daily auto-publish limit';
     }
     return array_values(array_unique($why));
+}
+
+
+/** Whole-word insult / harassment / disrespect phrases for Shout-Outs. */
+const NB_INSULT_PHRASES = [
+    'idiot', 'idiots', 'moron', 'morons', 'imbecile', 'imbeciles',
+    'loser', 'losers', 'pathetic', 'worthless', 'scumbag', 'scumbags',
+    'stupid', 'dumb', 'shut up', 'shut your mouth', 'you suck', 'he sucks', 'she sucks', 'they suck',
+    'i hate you', 'i hate him', 'i hate her', 'i hate them',
+    'go die', 'drop dead', 'rot in hell', 'piece of trash', 'piece of garbage', 'piece of crap',
+    'you are trash', 'you are garbage', 'you are a joke', 'nobody likes you', 'everyone hates you',
+    'kill yourself', 'kys', 'eat shit', 'piss off', 'worst person',
+];
+
+/**
+ * Content screen for Shout-Outs. Empty list = clean (auto-publish).
+ * Reuses the Local Deals family-friendly guard for vulgar / sexual / hate language,
+ * plus insult and disrespect phrases. Political and commercial "unsafe" deal
+ * categories are not applied (Paul's rule is nude, vulgar, or disrespectful).
+ * The matched word is never returned or stored.
+ */
+function nb_shoutout_screen(string $title, string $message, string $from = ''): array {
+    $why = [];
+    $strip = static function (string $s): string {
+        $s = preg_replace('/^\s*(test:|\[test\])\s*/i', '', $s) ?? $s;
+        return preg_replace('/\bFLAG-AUTO-PHOTO-BLOCK\b/i', ' ', $s) ?? $s;
+    };
+    $fields = ['honoree' => $strip($title), 'message' => $strip($message), 'from' => $strip($from)];
+    foreach (deals_guard_text($fields) as $hit) {
+        $cat = (string)($hit['category'] ?? '');
+        if (in_array($cat, ['vulgar', 'sexual', 'hate'], true)) {
+            $label = $cat === 'hate' ? 'hateful language' : ($cat === 'sexual' ? 'sexual language' : 'vulgar language');
+            $why[] = $label;
+        }
+    }
+    $blob = mb_strtolower(trim($fields['honoree'] . ' ' . $fields['message'] . ' ' . $fields['from']));
+    $blob = preg_replace("/\s+/u", ' ', $blob) ?? $blob;
+    foreach (NB_INSULT_PHRASES as $p) {
+        $re = '/(?<![\p{L}\p{N}])' . preg_quote($p, '/') . '(?![\p{L}\p{N}])/u';
+        if (preg_match($re, $blob)) {
+            $why[] = 'disrespectful language';
+            break;
+        }
+    }
+    $public = $title . ' ' . $message . ' ' . $from;
+    if (submit_url_count($public) > 0) {
+        $why[] = 'link in text';
+    }
+    if (preg_match('~tricitiescentral~i', $public)) {
+        $why[] = 'competitor content';
+    }
+    return array_values(array_unique($why));
+}
+
+/**
+ * Queue a fire-and-forget wake for a Shout-Out that needs the box routine.
+ * Events: shoutout.held (text flagged; never public) or shoutout.photo (text is live, photo held for the nudity check).
+ * At most one POST per post (claimed in webhook_fired_at), never for TEST posts,
+ * sent after the reader's response is finished, 3 second timeout. Never throws.
+ */
+function nb_queue_webhook(PDO $pdo, int $id, string $event): void {
+    try {
+        aal_webhook_boot();
+        if ($id <= 0 || !in_array($event, ['shoutout.held', 'shoutout.photo'], true)) {
+            return;
+        }
+        $st = $pdo->prepare('SELECT id, board, title, message, status, photo_status, hold_reason FROM neighbors_posts WHERE id = ?');
+        $st->execute([$id]);
+        $row = $st->fetch(PDO::FETCH_ASSOC);
+        if (!$row || (string)$row['board'] !== 'shoutout') {
+            return;
+        }
+        if (nb_is_test((string)$row['title']) || nb_is_test((string)$row['message'])) {
+            return;
+        }
+        $claim = $pdo->prepare('UPDATE neighbors_posts SET webhook_fired_at = ? WHERE id = ? AND webhook_fired_at IS NULL');
+        $claim->execute([poll_now()->format('Y-m-d H:i:s'), $id]);
+        if ($claim->rowCount() < 1) {
+            return;
+        }
+        if (!isset($GLOBALS['aal_pending_webhooks']) || !is_array($GLOBALS['aal_pending_webhooks'])) {
+            $GLOBALS['aal_pending_webhooks'] = [];
+        }
+        $GLOBALS['aal_pending_webhooks'][] = [
+            'event' => $event,
+            'id' => $id,
+            'board' => 'shoutout',
+            'status' => (string)$row['status'],
+            'photo_status' => (string)$row['photo_status'],
+            'reason' => (string)($row['hold_reason'] ?? ''),
+        ];
+    } catch (Throwable $e) {
+        error_log('neighbors webhook queue failed');
+    }
 }
 
 /* ---------------- public rows + JSON feed ---------------- */
@@ -544,7 +654,7 @@ function nb_reject_photo(PDO $pdo, int $id, string $reason): int {
     }
     nb_delete_photo($id);
     $reason = mb_substr(preg_replace('/[^a-z0-9 _-]/i', '', $reason) ?? '', 0, 40);
-    $pdo->prepare("UPDATE neighbors_posts SET photo = NULL, photo_status = 'rejected', hold_reason = ? WHERE id = ? AND photo_status IN ('held','published')")
+    $pdo->prepare("UPDATE neighbors_posts SET photo = NULL, photo_status = 'rejected', hold_reason = ? WHERE id = ? AND photo_status IN ('held','published','flagged')")
         ->execute([mb_substr('photo rejected' . ($reason !== '' ? ': ' . $reason : ''), 0, 250), $id]);
     return $before;
 }

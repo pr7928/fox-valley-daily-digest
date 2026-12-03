@@ -1,7 +1,8 @@
 <?php
 /**
  * Public Community Board endpoint (/community/).
- * Posts: Shout-Outs and Milestones are held for review; clean Lost & Found Pets
+ * Posts: clean Shout-Outs publish at once (photos appear after a safety check);
+ * flagged Shout-Outs and all Milestones are held for review; clean Lost & Found Pets
  * publish at once (photos held). Also handles reports, pet "Reunited" links,
  * relay messages to a pet poster, and click-to-reveal email. Sends no email.
  */
@@ -185,6 +186,9 @@ if ($relayId > 0) {
 
 /* ---------------- new post ---------------- */
 $heldMsg = 'Thanks! We received your post. It needs a quick review before it appears on the Community Board.';
+$shoutLiveMsg = 'Your Shout-Out is live! It’s now on the Community Board.';
+$shoutLivePhotoMsg = 'Your Shout-Out is live! It’s now on the Community Board. The photo appears in a moment after a quick safety check.';
+$shoutHeldMsg = 'Thanks. We’d like to take a quick look at this one before it appears on the Community Board.';
 if (trim((string)($_POST['website'] ?? '')) !== '') {
     nb_done(true, 'held', $heldMsg);
 }
@@ -312,15 +316,25 @@ try {
         nb_done(true, $prev === 'published' ? 'published' : 'held', $prev === 'published' ? 'Thanks! This one is already on the Community Board.' : $heldMsg);
     }
 
-    $reasons = nb_screen($pdo, [
-        'board' => $board, 'title' => $title, 'title_key' => $titleKey, 'message' => $message,
-        'from_name' => $from, 'seen_place' => $seenPlace, 'had_contact' => $hadContact,
-    ]);
-    if ($tooFast) $reasons[] = 'sent too fast';
-    if ($board !== 'pet') {
-        $reasons[] = 'review before posting';
-        if ($encoded) {
-            $reasons[] = 'photo for review';
+    if ($board === 'shoutout') {
+        $reasons = nb_shoutout_screen($title, $message, $from);
+        if ($hadContact) {
+            $reasons[] = 'contact info in public text';
+        }
+        if ($tooFast) {
+            $reasons[] = 'sent too fast';
+        }
+    } else {
+        $reasons = nb_screen($pdo, [
+            'board' => $board, 'title' => $title, 'title_key' => $titleKey, 'message' => $message,
+            'from_name' => $from, 'seen_place' => $seenPlace, 'had_contact' => $hadContact,
+        ]);
+        if ($tooFast) $reasons[] = 'sent too fast';
+        if ($board !== 'pet') {
+            $reasons[] = 'review before posting';
+            if ($encoded) {
+                $reasons[] = 'photo for review';
+            }
         }
     }
     $status = $reasons ? 'held' : 'published';
@@ -345,7 +359,7 @@ try {
         $contactMode, $phone, $email,
         $encoded ? json_encode(['w' => $encoded[2], 'h' => $encoded[3]]) : null, $photoStatus,
         $token ? hash('sha256', $token) : null, $ipHash, $status,
-        $reasons ? mb_substr(implode(', ', array_unique($reasons)), 0, 250) : ($encoded ? 'photo for review' : null),
+        $reasons ? mb_substr(implode(', ', array_unique($reasons)), 0, 250) : ($encoded && $board !== 'shoutout' ? 'photo for review' : ($encoded && $board === 'shoutout' ? 'photo pending safety check' : null)),
         $expires->format('Y-m-d H:i:s'),
     ]);
     $id = (int)$pdo->lastInsertId();
@@ -368,11 +382,22 @@ try {
         } catch (Throwable $ex) {
             error_log('neighbors.json write failed');
         }
+        if ($board === 'shoutout') {
+            if ($encoded) {
+                nb_queue_webhook($pdo, $id, 'shoutout.photo');
+                nb_done(true, 'published', $shoutLivePhotoMsg, 200, $extra + ['id' => $id]);
+            }
+            nb_done(true, 'published', $shoutLiveMsg, 200, $extra + ['id' => $id]);
+        }
         $msg = 'Thanks! Your pet is now on the Lost & Found board and map. It stays up for 30 days.';
         if ($encoded) {
             $msg .= ' The photo appears after a quick review.';
         }
         nb_done(true, 'published', $msg, 200, $extra + ['id' => $id]);
+    }
+    if ($board === 'shoutout') {
+        nb_queue_webhook($pdo, $id, 'shoutout.held');
+        nb_done(true, 'held', $shoutHeldMsg, 200, $extra);
     }
     nb_done(true, 'held', $encoded ? $heldMsg . ' Your photo is checked at the same time.' : $heldMsg, 200, $extra);
 } catch (Throwable $e) {
