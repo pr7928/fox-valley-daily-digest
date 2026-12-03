@@ -135,3 +135,12 @@ html:not(.nb-js) .nb-panel { scroll-margin-top: calc(var(--header-h) + 1rem); }
 .nb-corr { margin: 0.35rem 0 0.6rem; font: 600 0.88rem/1.35 var(--font-ui); }
 .nb-corr a { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; min-height: 44px; color: var(--navy); }
 .nb-corr strong { color: var(--navy-deep); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+
+/* Shout-Out video (30 s max, played from a small H.264 copy; nothing downloads until Play) */
+.nb-card__video { display: block; flex: none; width: 100%; max-height: 340px; background: #0b1f2e; overflow: hidden; }
+.nb-card__video video { display: block; width: 100%; height: 100%; max-height: 340px; object-fit: contain; background: #0b1f2e; }
+.nb-video-info { color: var(--navy); font-weight: 600; }
+.nb-video-info[hidden] { display: none; }
+@media (max-width: 720px) {
+  .nb-card__video, .nb-card__video video { max-height: 300px; }
+}

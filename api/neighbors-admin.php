@@ -4,9 +4,80 @@
  * Used by fox-valley-digest/neighbors_queue.py and the daily build. Sends no email.
  * Actions: export, messages, message_status, published, set_status (optional alt for a photo), photo_fetch,
  *          reject_photo, flag_photo, publish_photo, reunited, refresh, purge_test.
+ * Shout-Out videos: env_probe, video_fetch, video_put (raw body), video_result (ok|flag|reject), video_approve, video_reject.
  */
 declare(strict_types=1);
 require __DIR__ . '/neighbors-lib.php';
+
+/** Raw-body upload from the box: the transcoded web copy (part=video) or its poster (part=poster). Token already checked. */
+function nbv_put_endpoint(): void {
+    $id = (int)($_GET['id'] ?? 0);
+    $part = (string)($_GET['part'] ?? '');
+    if ($id <= 0 || !in_array($part, ['video', 'poster'], true)) {
+        poll_json(['ok' => false, 'error' => 'id and part (video|poster) required'], 400);
+    }
+    try {
+        $pdo = poll_db();
+        nb_init_schema($pdo);
+        $st = $pdo->prepare('SELECT video_status FROM neighbors_posts WHERE id = ?');
+        $st->execute([$id]);
+        $vs = $st->fetchColumn();
+    } catch (Throwable $e) {
+        poll_json(['ok' => false, 'error' => 'Database unavailable'], 500);
+    }
+    if ($vs === false || !in_array((string)$vs, ['held', 'flagged'], true)) {
+        poll_json(['ok' => false, 'error' => 'not a video waiting for its web copy'], 409);
+    }
+    $dir = nbv_private_dir();
+    $tmp = "$dir/$id.part." . bin2hex(random_bytes(4));
+    $in = fopen('php://input', 'rb');
+    $out = fopen($tmp, 'wb');
+    if (!$in || !$out) {
+        poll_json(['ok' => false, 'error' => 'cannot write'], 500);
+    }
+    $limit = $part === 'video' ? NBV_OUT_MAX_BYTES : 2 * 1024 * 1024;
+    $n = 0;
+    while (!feof($in)) {
+        $chunk = fread($in, 1048576);
+        if ($chunk === false || $chunk === '') {
+            break;
+        }
+        $n += strlen($chunk);
+        if ($n > $limit) {
+            fclose($in);
+            fclose($out);
+            @unlink($tmp);
+            poll_json(['ok' => false, 'error' => 'too large'], 413);
+        }
+        fwrite($out, $chunk);
+    }
+    fclose($in);
+    fclose($out);
+    if ($part === 'video') {
+        $okType = nbv_sniff($tmp) === 'mp4' && nbv_finfo_ok($tmp, 'mp4');
+        if ($okType) {
+            // The server's own header check, again, on the box's output.
+            try {
+                nbv_validate($tmp, $n);
+            } catch (Throwable $e) {
+                $okType = false;
+            }
+        }
+    } else {
+        $okType = photo_sniff_type($tmp) === 'jpeg' && @getimagesize($tmp) !== false;
+    }
+    if (!$okType || $n < 1024) {
+        @unlink($tmp);
+        poll_json(['ok' => false, 'error' => 'not an acceptable ' . $part . ' file'], 415);
+    }
+    $dest = $part === 'video' ? "$dir/$id.mp4" : "$dir/$id.poster.jpg";
+    if (!@rename($tmp, $dest)) {
+        @unlink($tmp);
+        poll_json(['ok' => false, 'error' => 'cannot store'], 500);
+    }
+    @chmod($dest, 0640);
+    poll_json(['ok' => true, 'id' => $id, 'part' => $part, 'bytes' => $n]);
+}
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     poll_json(['ok' => false, 'error' => 'POST required'], 405);
@@ -16,6 +87,9 @@ $token = (string)($cfg['pipeline_token'] ?? '');
 $given = (string)($_SERVER['HTTP_X_PIPELINE_TOKEN'] ?? '');
 if ($token === '' || !hash_equals($token, $given)) {
     poll_json(['ok' => false, 'error' => 'Unauthorized'], 403);
+}
+if ((string)($_GET['action'] ?? '') === 'video_put') {
+    nbv_put_endpoint();
 }
 $body = json_decode(file_get_contents('php://input') ?: '', true);
 if (!is_array($body)) {
@@ -36,6 +110,8 @@ function nb_admin_row(array $r): array {
         'status' => (string)$r['status'],
         'hold_reason' => (string)($r['hold_reason'] ?? ''),
         'photo_status' => (string)($r['photo_status'] ?? 'none'),
+        'video_status' => (string)($r['video_status'] ?? 'none'),
+        'video_meta' => json_decode((string)($r['video'] ?? ''), true) ?: null,
         'contact_mode' => (string)($r['contact_mode'] ?? ''),
         'phone_private' => (string)($r['phone'] ?? ''),
         'email' => (string)$r['email'],
@@ -137,6 +213,16 @@ if ($action === 'set_status') {
         error_log('neighbors set_status failed: ' . $e->getMessage());
         poll_json(['ok' => false, 'error' => 'database update failed: ' . ($e instanceof PDOException ? (string)($e->errorInfo[2] ?? $e->getCode()) : get_class($e))], 500);
     }
+    if ($status !== 'published') {
+        // A post that is held or removed must not keep a public video.
+        nbv_unpublish($id);
+        if ($status === 'removed') {
+            nbv_delete_files($id);
+            $pdo->prepare("UPDATE neighbors_posts SET video_status = IF(video_status = 'none', 'none', 'rejected'), video = NULL WHERE id = ?")->execute([$id]);
+        } else {
+            $pdo->prepare("UPDATE neighbors_posts SET video_status = IF(video_status = 'published', 'held', video_status) WHERE id = ?")->execute([$id]);
+        }
+    }
     try {
         nb_sync_photo($pdo, $id, $status === 'published' && empty($body['keep_photo_held']), (string)($body['alt'] ?? ''));
     } catch (Throwable $e) {
@@ -225,6 +311,143 @@ if ($action === 'publish_photo') {
     poll_json(['ok' => true, 'id' => $id, 'live' => nb_write_json($pdo)]);
 }
 
+
+/* What the web host can do (read-only; no secrets). */
+if ($action === 'env_probe') {
+    $dis = array_map('trim', explode(',', (string)ini_get('disable_functions')));
+    poll_json(['ok' => true, 'php' => PHP_VERSION, 'exec_enabled' => function_exists('exec') && !in_array('exec', $dis, true),
+        'ffprobe_on_host' => nbv_ffprobe_seconds(__FILE__) !== null || is_executable('/usr/bin/ffprobe'),
+        'upload_max_filesize' => (string)ini_get('upload_max_filesize'), 'post_max_size' => (string)ini_get('post_max_size'),
+        'max_execution_time' => (string)ini_get('max_execution_time'), 'memory_limit' => (string)ini_get('memory_limit'),
+        'finfo' => function_exists('finfo_open'), 'private_dir_ok' => (bool)nbv_private_dir(), 'pending_videos' => nbv_pending($pdo)]);
+}
+
+/* Original upload for the box check (streamed). part=web streams the transcoded copy for a human look. */
+if ($action === 'video_fetch') {
+    $id = (int)($body['id'] ?? 0);
+    $st = $pdo->prepare('SELECT video_status FROM neighbors_posts WHERE id = ?');
+    $st->execute([$id]);
+    $vs = $st->fetchColumn();
+    if ($vs === false || !in_array((string)$vs, ['held', 'flagged', 'published'], true)) {
+        poll_json(['ok' => false, 'error' => 'no video on file', 'video_status' => $vs === false ? null : (string)$vs], 404);
+    }
+    $dir = nbv_private_dir();
+    $file = ($body['part'] ?? '') === 'web' ? "$dir/$id.mp4" : (($body['part'] ?? '') === 'poster' ? "$dir/$id.poster.jpg" : ((glob("$dir/$id.raw.*") ?: [null])[0]));
+    if (!$file || !is_file($file)) {
+        poll_json(['ok' => false, 'error' => 'no file', 'video_status' => (string)$vs], 404);
+    }
+    header('Content-Type: application/octet-stream');
+    header('Content-Length: ' . filesize($file));
+    header('Cache-Control: no-store');
+    readfile($file);
+    exit;
+}
+
+/*
+ * Verdict from the box check. verdict: ok | flag | reject. The box sends the measured decoded length, what it
+ * read on screen (ocr) and heard (transcript); the server runs that text through the Shout-Out language screen.
+ * Anything doubtful stays out of public view; publishing needs a clean verdict AND a published post.
+ */
+if ($action === 'video_result') {
+    $id = (int)($body['id'] ?? 0);
+    $verdict = (string)($body['verdict'] ?? '');
+    $st = $pdo->prepare('SELECT status, video, video_status FROM neighbors_posts WHERE id = ?');
+    $st->execute([$id]);
+    $row = $st->fetch(PDO::FETCH_ASSOC);
+    if (!$row) {
+        poll_json(['ok' => false, 'error' => 'not found', 'id' => $id], 404);
+    }
+    if (!in_array((string)$row['video_status'], ['held', 'flagged'], true)) {
+        poll_json(['ok' => false, 'error' => 'no video waiting', 'video_status' => (string)$row['video_status']], 409);
+    }
+    $reason = mb_substr(preg_replace('/[^a-z0-9 ,;:()._-]/i', '', (string)($body['reason'] ?? '')) ?? '', 0, 120);
+    $meta = json_decode((string)($row['video'] ?? ''), true) ?: [];
+    foreach (['out_w', 'out_h', 'out_seconds', 'measured_seconds', 'out_bytes'] as $k) {
+        if (isset($body[$k]) && is_numeric($body[$k])) {
+            $meta[$k] = (float)$body[$k];
+        }
+    }
+    $text = trim((string)($body['ocr'] ?? '') . ' ' . (string)($body['transcript'] ?? ''));
+    if ($verdict === 'ok') {
+        $measured = (float)($meta['measured_seconds'] ?? 0);
+        if ($measured <= 0) {
+            $verdict = 'flag';
+            $reason = 'no measured length from the box';
+        } elseif ($measured > NBV_MAX_SECONDS + NBV_TOLERANCE_SECONDS) {
+            $verdict = 'reject';
+            $reason = 'longer than 30 seconds';
+        } elseif ($text !== '' && nb_shoutout_screen('', $text)) {
+            $verdict = 'flag';
+            $reason = 'language in the video';
+        }
+    }
+    if ($verdict === 'reject') {
+        $n = nbv_delete_files($id);
+        $pdo->prepare("UPDATE neighbors_posts SET video = NULL, video_status = 'rejected', hold_reason = ? WHERE id = ?")
+            ->execute([mb_substr('video rejected' . ($reason !== '' ? ': ' . $reason : ''), 0, 250), $id]);
+        poll_json(['ok' => true, 'id' => $id, 'video_status' => 'rejected', 'files_removed' => $n, 'live' => nb_write_json($pdo)]);
+    }
+    if ($verdict === 'flag') {
+        nbv_unpublish($id);
+        foreach (glob(nbv_private_dir() . "/$id.raw.*") ?: [] as $raw) {
+            @unlink($raw); // the original is not kept; Paul reviews the small web copy
+        }
+        $pdo->prepare("UPDATE neighbors_posts SET video = ?, video_status = 'flagged', hold_reason = ? WHERE id = ?")
+            ->execute([json_encode($meta), mb_substr('video flagged' . ($reason !== '' ? ': ' . $reason : ''), 0, 250), $id]);
+        poll_json(['ok' => true, 'id' => $id, 'video_status' => 'flagged', 'reason' => $reason, 'live' => nb_write_json($pdo)]);
+    }
+    if ($verdict !== 'ok') {
+        poll_json(['ok' => false, 'error' => 'verdict must be ok, flag or reject'], 400);
+    }
+    if ((string)$row['status'] !== 'published') {
+        poll_json(['ok' => false, 'error' => 'post is not published; the video stays held', 'status' => (string)$row['status']], 409);
+    }
+    $name = trim((string)($pdo->query('SELECT title FROM neighbors_posts WHERE id = ' . (int)$id)->fetchColumn() ?: ''));
+    $meta['alt'] = 'Video shared with the Shout-Out for ' . ($name !== '' ? $name : 'this post');
+    $pub = nbv_publish($id, $meta);
+    if (!$pub) {
+        poll_json(['ok' => false, 'error' => 'web copy missing; the video stays held'], 409);
+    }
+    foreach (glob(nbv_private_dir() . "/$id.raw.*") ?: [] as $raw) {
+        @unlink($raw);
+    }
+    $pdo->prepare("UPDATE neighbors_posts SET video = ?, video_status = 'published', hold_reason = NULL WHERE id = ?")
+        ->execute([json_encode($pub, JSON_UNESCAPED_SLASHES), $id]);
+    poll_json(['ok' => true, 'id' => $id, 'video_status' => 'published', 'bytes' => $pub['bytes'], 'live' => nb_write_json($pdo)]);
+}
+
+/* Paul's override for a flagged video that has its web copy; or a takedown. */
+if ($action === 'video_approve' || $action === 'video_reject') {
+    $id = (int)($body['id'] ?? 0);
+    $st = $pdo->prepare('SELECT status, title, video, video_status FROM neighbors_posts WHERE id = ?');
+    $st->execute([$id]);
+    $row = $st->fetch(PDO::FETCH_ASSOC);
+    if (!$row || (string)$row['video_status'] === 'none') {
+        poll_json(['ok' => false, 'error' => 'no video on that post'], 404);
+    }
+    if ($action === 'video_reject') {
+        $n = nbv_delete_files($id);
+        $pdo->prepare("UPDATE neighbors_posts SET video = NULL, video_status = 'rejected', hold_reason = ? WHERE id = ?")
+            ->execute([mb_substr('video rejected: ' . (preg_replace('/[^a-z0-9 _-]/i', '', (string)($body['reason'] ?? 'other')) ?: 'other'), 0, 250), $id]);
+        poll_json(['ok' => true, 'id' => $id, 'files_removed' => $n, 'live' => nb_write_json($pdo)]);
+    }
+    if ((string)$row['status'] !== 'published' || !in_array((string)$row['video_status'], ['held', 'flagged'], true)) {
+        poll_json(['ok' => false, 'error' => 'post must be published and the video held or flagged'], 409);
+    }
+    $meta = json_decode((string)($row['video'] ?? ''), true) ?: [];
+    if (empty($meta['measured_seconds']) || (float)$meta['measured_seconds'] > NBV_MAX_SECONDS + NBV_TOLERANCE_SECONDS) {
+        poll_json(['ok' => false, 'error' => 'the box has not measured this video at 30 seconds or less'], 409);
+    }
+    $meta['alt'] = 'Video shared with the Shout-Out for ' . trim((string)$row['title']);
+    $pub = nbv_publish($id, $meta);
+    if (!$pub) {
+        poll_json(['ok' => false, 'error' => 'web copy missing'], 409);
+    }
+    $pdo->prepare("UPDATE neighbors_posts SET video = ?, video_status = 'published', hold_reason = NULL WHERE id = ?")
+        ->execute([json_encode($pub, JSON_UNESCAPED_SLASHES), $id]);
+    poll_json(['ok' => true, 'id' => $id, 'live' => nb_write_json($pdo)]);
+}
+
 if ($action === 'reunited') {
     $id = (int)($body['id'] ?? 0);
     $exp = poll_now()->modify('+' . NB_REUNITED_DAYS . ' days')->format('Y-m-d H:i:s');
@@ -245,6 +468,7 @@ if ($action === 'purge_test') {
     $ids = array_map('intval', $pdo->query("SELECT id FROM neighbors_posts WHERE $where")->fetchAll(PDO::FETCH_COLUMN));
     foreach ($ids as $id) {
         nb_delete_photo($id);
+        nbv_delete_files($id);
     }
     if ($ids) {
         $in = implode(',', $ids);

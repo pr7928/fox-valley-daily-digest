@@ -25,6 +25,7 @@
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
     return m ? MONTHS[+m[2] - 1] + " " + (+m[3]) : "";
   }
+  function safeVideo(u) { return /^\/images\/neighbors\/video\/\d+(?:-poster\.jpg|\.mp4)$/.test(u || "") ? u : ""; }
   function safePhoto(u) { return /^\/images\/neighbors\/\d+(?:-thumb)?\.(?:webp|jpg)$/.test(u || "") ? u : ""; }
 
   /* ---------- tabs ---------- */
@@ -132,6 +133,14 @@
       fig = '<a class="nb-card__photo" href="' + esc(full) + '" target="_blank" rel="noopener noreferrer"><img src="' + esc(safePhoto(ph.thumb)) +
         '" alt="' + esc(alt) + '" loading="lazy" decoding="async" width="' + esc(ph.w || 480) + '" height="' + esc(ph.h || 360) + '"></a>';
     }
+    var vd = it.video || null;
+    if (vd && safeVideo(vd.src) && safeVideo(vd.poster)) {
+      var vw = +vd.w || 16, vh = +vd.h || 9;
+      var valt = String(vd.alt || "").trim() || "Video shared with the Shout-Out for " + (it.title || "this post");
+      fig += '<div class="nb-card__video" style="aspect-ratio:' + vw + "/" + vh + '"><video controls playsinline preload="none" poster="' + esc(safeVideo(vd.poster)) +
+        '" width="' + vw + '" height="' + vh + '" aria-label="' + esc(valt) + '"><source src="' + esc(safeVideo(vd.src)) +
+        '" type="video/mp4">Your browser can\u2019t play this video.</video></div>';
+    }
     var meta = [];
     if (board === "pet") {
       var seen = pretty(it.seen_date);
@@ -231,7 +240,7 @@
       method: "POST", body: fd, credentials: "same-origin", headers: { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" }
     }).then(function (r) {
       return r.json().catch(function () {
-        return { ok: false, message: r.status === 413 ? "That photo is too large. Please send one under 10 MB, or send your post without a photo." : "Something went wrong. Please try again." };
+        return { ok: false, message: r.status === 413 ? "That upload is too large. Photos can be up to 10 MB and videos up to 60 MB (30 seconds or shorter), or send your post without them." : "Something went wrong. Please try again." };
       });
     });
   }
@@ -260,6 +269,46 @@
     });
     form.addEventListener("reset", clear);
   }
+  /* Optional video (Shout-Outs): 30 s, 1080p, 60 MB. This is a convenience; the server checks again and is the authority. */
+  var VIDEO_MAX_BYTES = 60 * 1024 * 1024, VIDEO_MAX_SECONDS = 30.05, VIDEO_MSG_LONG = "Videos must be 30 seconds or shorter. Please trim it and try again.";
+  var VIDEO_MSG_BIG = "Videos must be 1080p or smaller. Please choose a lower-resolution clip and try again.";
+  function initVideo(form) {
+    var file = $("[data-nb-video]", form), info = $("[data-nb-video-info]", form);
+    if (!file) return;
+    var url = null, probe = null, seq = 0;
+    function say(t) { if (info) { info.textContent = t || ""; info.hidden = !t; } }
+    function clear() {
+      seq++;
+      if (probe) { probe.removeAttribute("src"); try { probe.load(); } catch (x) {} probe = null; }
+      if (url && window.URL) { URL.revokeObjectURL(url); url = null; }
+      say("");
+    }
+    function reject(msg) { clear(); file.value = ""; showError(form, msg); }
+    file.addEventListener("change", function () {
+      var e = $(".nb-form__error", form); if (e) e.hidden = true;
+      var f = file.files && file.files[0];
+      clear();
+      if (!f) return;
+      if (f.size > VIDEO_MAX_BYTES) { reject("That video is larger than 60 MB. Please trim it or record at a lower resolution and try again."); return; }
+      if ((f.type && !/^video\//.test(f.type)) || (!f.type && !/\.(mp4|mov|webm)$/i.test(f.name || ""))) { reject("That file doesn\u2019t look like a video. Please choose an MP4, MOV, or WebM file."); return; }
+      if (!window.URL || !document.createElement("video").canPlayType) return;
+      var mine = ++seq;
+      url = URL.createObjectURL(f);
+      probe = document.createElement("video");
+      probe.preload = "metadata"; probe.muted = true; probe.setAttribute("playsinline", "");
+      probe.onloadedmetadata = function () {
+        if (mine !== seq) return;
+        var d = probe.duration, w = probe.videoWidth, h = probe.videoHeight;
+        if (isFinite(d) && d > VIDEO_MAX_SECONDS) { reject(VIDEO_MSG_LONG); return; }
+        if (w && h && (Math.max(w, h) > 1920 || Math.min(w, h) > 1088)) { reject(VIDEO_MSG_BIG); return; }
+        if (isFinite(d)) say("Video ready: " + Math.round(d) + " seconds" + (w && h ? ", " + w + " \u00d7 " + h : "") + ".");
+        if (url && window.URL) { URL.revokeObjectURL(url); url = null; }
+      };
+      probe.onerror = function () { /* the browser can't preview this format; the server will check it */ };
+      probe.src = url;
+    });
+    form.addEventListener("reset", clear);
+  }
   function showError(form, msg) {
     var e = $(".nb-form__error", form);
     if (e) { e.textContent = msg; e.hidden = false; e.focus && e.setAttribute("tabindex", "-1"); }
@@ -269,6 +318,7 @@
       var started = $('input[name="started"]', form);
       if (started) started.value = String(Date.now());
       initPhoto(form);
+      initVideo(form);
       var contact = $("[data-nb-contact]", form), phone = $("[data-nb-phone]", form);
       if (contact && phone) {
         var sync = function () { phone.hidden = contact.value !== "phone"; $("input", phone).required = contact.value === "phone"; };
@@ -279,7 +329,8 @@
         e.preventDefault();
         if (form.checkValidity && !form.checkValidity()) { form.reportValidity && form.reportValidity(); return; }
         var btn = $(".nb-submit", form), label = btn ? btn.textContent : "";
-        if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
+        var vf = $("[data-nb-video]", form);
+        if (btn) { btn.disabled = true; btn.textContent = vf && vf.files && vf.files.length ? "Uploading Video…" : "Sending…"; }
         post(form).then(function (d) {
           if (btn) { btn.disabled = false; btn.textContent = label; }
           if (!d || !d.ok) { showError(form, (d && d.message) || "Please check your post and try again."); return; }

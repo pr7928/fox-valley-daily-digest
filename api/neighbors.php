@@ -98,8 +98,8 @@ if (!poll_origin_ok()) {
 }
 // A body larger than post_max_size arrives with empty $_POST/$_FILES; say so instead of a confusing form error.
 $bodyLen = (int)($_SERVER['CONTENT_LENGTH'] ?? 0);
-if ($bodyLen > PHOTO_MAX_BYTES + 262144 || ($bodyLen > 0 && empty($_POST) && empty($_FILES))) {
-    nb_done(false, 'error', 'That photo is too large. Please send one under 10 MB, or send your post without a photo.', 413);
+if ($bodyLen > NBV_MAX_BYTES + PHOTO_MAX_BYTES + 262144 || ($bodyLen > 0 && empty($_POST) && empty($_FILES))) {
+    nb_done(false, 'error', 'That upload is too large. Photos can be up to 10 MB and videos up to 60 MB (30 seconds or shorter), or send your post without them.', 413);
 }
 
 /* Report a post: it goes back on hold right away. */
@@ -115,7 +115,8 @@ if ($reportId > 0) {
         $st->execute([$reportId]);
         if ($st->rowCount() > 0) {
             nb_unpublish_photo($reportId);
-            $pdo->prepare("UPDATE neighbors_posts SET photo_status = IF(photo_status = 'published', 'held', photo_status) WHERE id = ?")->execute([$reportId]);
+            nbv_unpublish($reportId);
+            $pdo->prepare("UPDATE neighbors_posts SET photo_status = IF(photo_status = 'published', 'held', photo_status), video_status = IF(video_status = 'published', 'held', video_status) WHERE id = ?")->execute([$reportId]);
         }
         nb_write_json($pdo);
     } catch (Throwable $e) {
@@ -188,6 +189,7 @@ if ($relayId > 0) {
 $heldMsg = 'Thanks! We received your post. It needs a quick review before it appears on the Community Board.';
 $shoutLiveMsg = 'Your Shout-Out is live! It’s now on the Community Board.';
 $shoutLivePhotoMsg = 'Your Shout-Out is live! It’s now on the Community Board. The photo appears in a moment after a quick safety check.';
+$shoutLiveVideoMsg = 'Your Shout-Out is live! It’s now on the Community Board. Your video appears after a safety check, usually within a few minutes.';
 $shoutHeldMsg = 'Thanks. We’d like to take a quick look at this one before it appears on the Community Board.';
 if (trim((string)($_POST['website'] ?? '')) !== '') {
     nb_done(true, 'held', $heldMsg);
@@ -294,8 +296,37 @@ if ($incoming) {
         $err('We couldn’t read that image. Please try a different JPEG, PNG, or WebP.');
     }
 }
-$cleanup = function () use (&$encoded): void {
+/* Optional video (Shout-Outs only): length, size and picture are checked here, before anything is stored. */
+$videoIn = nbv_incoming();
+$videoInfo = null;
+if ($videoIn) {
+    $ve = (int)$videoIn['error'];
+    $discardVideo = static function () use ($videoIn): void {
+        if ($videoIn['tmp_name'] !== '' && is_file($videoIn['tmp_name'])) { @unlink($videoIn['tmp_name']); }
+    };
+    if ($board !== 'shoutout') {
+        $discardVideo();
+        $err('Videos can only be added to Shout-Outs.');
+    }
+    if ($ve === UPLOAD_ERR_INI_SIZE || $ve === UPLOAD_ERR_FORM_SIZE || $videoIn['size'] > NBV_MAX_BYTES) {
+        $discardVideo();
+        nb_done(false, 'error', NBV_MSG_SIZE, 413);
+    }
+    if ($ve !== UPLOAD_ERR_OK || !is_uploaded_file($videoIn['tmp_name'])) {
+        $discardVideo();
+        $err('The video could not be uploaded. Please try again, or send your Shout-Out without it.');
+    }
+    try {
+        $videoInfo = nbv_validate($videoIn['tmp_name'], $videoIn['size']);
+    } catch (Throwable $ex) {
+        $discardVideo();   // a rejected video is deleted right away, never stored
+        if ($encoded) { @unlink($encoded[0]); @unlink($encoded[1]); }
+        nb_done(false, 'error', $ex->getMessage(), 415);
+    }
+}
+$cleanup = function () use (&$encoded, $videoIn): void {
     if ($encoded) { @unlink($encoded[0]); @unlink($encoded[1]); }
+    if ($videoIn && $videoIn['tmp_name'] !== '' && is_file($videoIn['tmp_name'])) { @unlink($videoIn['tmp_name']); }
 };
 
 try {
@@ -306,6 +337,16 @@ try {
     if (!poll_rate_limit($pdo, poll_hmac($ip, 'neighbors-rate'), 5, 3600)) {
         $cleanup();
         nb_done(false, 'error', 'You’ve sent several posts in a short time. Please wait a bit and try again.', 429);
+    }
+    if ($videoInfo) {
+        if (!poll_rate_limit($pdo, poll_hmac($ip, 'neighbors-video-rate'), NBV_PER_DAY, 86400)) {
+            $cleanup();
+            nb_done(false, 'error', 'You’ve already sent several videos today. Please try again tomorrow, or send your Shout-Out without a video.', 429);
+        }
+        if (nbv_pending($pdo) >= NBV_PENDING_MAX) {
+            $cleanup();
+            nb_done(false, 'error', 'We’re checking a lot of videos right now. Please try again in a little while, or send your Shout-Out without a video.', 503);
+        }
     }
     $titleKey = submit_title_key($board . ' ' . $title . ' ' . $city . ' ' . mb_substr($message, 0, 40));
     $dup = $pdo->prepare('SELECT status FROM neighbors_posts WHERE ip_hash = ? AND title_key = ? AND created_at >= (NOW() - INTERVAL 7 DAY) LIMIT 1');
@@ -352,15 +393,17 @@ try {
     $expires = $board === 'pet' ? $now->modify('+' . NB_PET_DAYS . ' days') : $now->modify('+' . NB_POST_DAYS . ' days');
     $token = $board === 'pet' ? bin2hex(random_bytes(16)) : null;
     $photoStatus = $encoded ? 'held' : 'none';
-    $st = $pdo->prepare('INSERT INTO neighbors_posts (board, kind, species, title, title_key, city, message, from_name, seen_place, seen_date, lat, lng, geocode_status, contact_mode, phone, email, photo, photo_status, owner_token, ip_hash, status, hold_reason, expires_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+    $st = $pdo->prepare('INSERT INTO neighbors_posts (board, kind, species, title, title_key, city, message, from_name, seen_place, seen_date, lat, lng, geocode_status, contact_mode, phone, email, photo, photo_status, owner_token, ip_hash, status, hold_reason, expires_at, video, video_status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
     $st->execute([
         $board, $kind, $species, $title, $titleKey, $city, $message, $from !== '' ? $from : null,
         $board === 'pet' ? $seenPlace : null, $board === 'pet' ? $seenDate : null, $lat, $lng, $geo,
         $contactMode, $phone, $email,
         $encoded ? json_encode(['w' => $encoded[2], 'h' => $encoded[3]]) : null, $photoStatus,
         $token ? hash('sha256', $token) : null, $ipHash, $status,
-        $reasons ? mb_substr(implode(', ', array_unique($reasons)), 0, 250) : ($encoded && $board !== 'shoutout' ? 'photo for review' : ($encoded && $board === 'shoutout' ? 'photo pending safety check' : null)),
+        $reasons ? mb_substr(implode(', ', array_unique($reasons)), 0, 250) : ($encoded && $board !== 'shoutout' ? 'photo for review' : ($encoded && $board === 'shoutout' ? 'photo pending safety check' : ($videoInfo ? 'video pending safety check' : null))),
         $expires->format('Y-m-d H:i:s'),
+        $videoInfo ? json_encode(['type' => $videoInfo['type'], 'seconds' => $videoInfo['seconds'], 'w' => $videoInfo['w'], 'h' => $videoInfo['h'], 'raw_bytes' => $videoInfo['bytes']]) : null,
+        $videoInfo ? 'held' : 'none',
     ]);
     $id = (int)$pdo->lastInsertId();
     legal_consent_record($pdo, 'neighbors', (string)$id, $ipHash);
@@ -370,6 +413,16 @@ try {
         } catch (Throwable $ex) {
             $cleanup();
             $pdo->prepare("UPDATE neighbors_posts SET photo_status = 'none', photo = NULL WHERE id = ?")->execute([$id]);
+        }
+    }
+    if ($videoInfo) {
+        try {
+            nbv_store_raw($id, $videoIn['tmp_name'], $videoInfo['type']);
+        } catch (Throwable $ex) {
+            $cleanup();
+            nbv_delete_files($id);
+            $pdo->prepare("UPDATE neighbors_posts SET video_status = 'none', video = NULL WHERE id = ?")->execute([$id]);
+            $videoInfo = null;
         }
     }
     $extra = [];
@@ -383,6 +436,10 @@ try {
             error_log('neighbors.json write failed');
         }
         if ($board === 'shoutout') {
+            if ($videoInfo) {
+                nb_queue_webhook($pdo, $id, 'shoutout.photo');
+                nb_done(true, 'published', $shoutLiveVideoMsg, 200, $extra + ['id' => $id]);
+            }
             if ($encoded) {
                 nb_queue_webhook($pdo, $id, 'shoutout.photo');
                 nb_done(true, 'published', $shoutLivePhotoMsg, 200, $extra + ['id' => $id]);

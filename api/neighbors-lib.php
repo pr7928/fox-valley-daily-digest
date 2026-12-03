@@ -20,6 +20,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/submit-lib.php';
 require_once __DIR__ . '/photo-lib.php';
 require_once __DIR__ . '/deals-guard.php';
+require_once __DIR__ . '/neighbors-video-lib.php';
 
 const NB_BOARDS = ['shoutout' => 'Shout-Out', 'pet' => 'Lost & Found Pet', 'milestone' => 'Milestone'];
 const NB_CITIES = ['batavia' => 'Batavia', 'geneva' => 'Geneva', 'st-charles' => 'St. Charles'];
@@ -111,6 +112,9 @@ function nb_init_schema(PDO $pdo): void {
     try {
         if (function_exists('aal_has_column') && !aal_has_column($pdo, 'neighbors_posts', 'webhook_fired_at')) {
             $pdo->exec("ALTER TABLE neighbors_posts ADD COLUMN webhook_fired_at DATETIME NULL DEFAULT NULL");
+        }
+        if (function_exists('aal_has_column') && !aal_has_column($pdo, 'neighbors_posts', 'video_status')) {
+            $pdo->exec("ALTER TABLE neighbors_posts ADD COLUMN video TEXT NULL, ADD COLUMN video_status VARCHAR(12) NOT NULL DEFAULT 'none'");
         }
     } catch (Throwable $e) {
         error_log('neighbors schema migration skipped');
@@ -364,7 +368,7 @@ function nb_queue_webhook(PDO $pdo, int $id, string $event): void {
         if ($id <= 0 || !in_array($event, ['shoutout.held', 'shoutout.photo'], true)) {
             return;
         }
-        $st = $pdo->prepare('SELECT id, board, title, message, status, photo_status, hold_reason FROM neighbors_posts WHERE id = ?');
+        $st = $pdo->prepare('SELECT id, board, title, message, status, photo_status, video_status, hold_reason FROM neighbors_posts WHERE id = ?');
         $st->execute([$id]);
         $row = $st->fetch(PDO::FETCH_ASSOC);
         if (!$row || (string)$row['board'] !== 'shoutout') {
@@ -387,6 +391,7 @@ function nb_queue_webhook(PDO $pdo, int $id, string $event): void {
             'board' => 'shoutout',
             'status' => (string)$row['status'],
             'photo_status' => (string)$row['photo_status'],
+            'video_status' => (string)($row['video_status'] ?? 'none'),
             'reason' => (string)($row['hold_reason'] ?? ''),
         ];
     } catch (Throwable $e) {
@@ -413,6 +418,19 @@ function nb_public_row(array $r, DateTimeImmutable $now): array {
             ];
         }
     }
+    $video = null;
+    if (($r['video_status'] ?? '') === 'published' && !empty($r['video'])) {
+        $vd = json_decode((string)$r['video'], true);
+        if (is_array($vd) && preg_match('~^/images/neighbors/video/\d+\.mp4$~', (string)($vd['src'] ?? ''))
+            && preg_match('~^/images/neighbors/video/\d+-poster\.jpg$~', (string)($vd['poster'] ?? ''))) {
+            $video = [
+                'src' => (string)$vd['src'], 'poster' => (string)$vd['poster'],
+                'w' => (int)($vd['w'] ?? 0), 'h' => (int)($vd['h'] ?? 0),
+                'duration' => (float)($vd['duration'] ?? 0),
+                'alt' => mb_substr(trim(strip_tags((string)($vd['alt'] ?? ''))), 0, 160),
+            ];
+        }
+    }
     $out = [
         'id' => $id,
         'board' => $board,
@@ -422,6 +440,7 @@ function nb_public_row(array $r, DateTimeImmutable $now): array {
         'message' => nb_strip_contacts((string)$r['message']),
         'from' => nb_strip_contacts((string)($r['from_name'] ?? '')),
         'photo' => $photo,
+        'video' => $video,
         'posted' => substr((string)$r['created_at'], 0, 10),
         'posted_at' => str_replace(' ', 'T', (string)$r['created_at']),
     ];
