@@ -157,3 +157,58 @@
     text-shadow: none;
   }
 }
+
+/* Category tags and the Recent Answered Questions filter. */
+.ask-cat {
+  display: inline-block;
+  margin: 0;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: var(--cream, #F6F1E8);
+  color: var(--navy);
+  font-family: var(--font-ui, system-ui, sans-serif);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.ask-cat-row { margin: 0 0 0.55rem; }
+.ask-q__meta .ask-cat,
+.ask-side-card__list .ask-cat {
+  margin-top: 0.2rem;
+}
+.ask-side-filter {
+  margin: 0 0 0.35rem;
+}
+.ask-side-filter label {
+  display: block;
+  margin: 0 0 0.15rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.ask-side-filter select {
+  width: 100%;
+  min-height: var(--tap, 44px);
+  margin: 0;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 0.9rem;
+}
+.ask-page [data-category].is-cat-hidden,
+.ask-page .ask-thread.is-cat-hidden,
+.ask-page .ask-answer.is-cat-hidden,
+.ask-page .ask-side-card__list > li.is-cat-hidden {
+  display: none !important;
+}
+.ask-live.is-cat-empty .ask-live__list::after {
+  content: "No answers in this category yet. Ask one above!";
+  display: block;
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}

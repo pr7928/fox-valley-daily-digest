@@ -91,6 +91,10 @@ if ($question === '' || mb_strlen($question) > ASK_MAX_LEN) {
 if (!ask_city_ok($city)) {
     ask_done(false, 'Please choose Batavia, Geneva, or St. Charles.', 400);
 }
+$category = strtolower(trim((string)($_POST['category'] ?? '')));
+if (!ask_category_ok($category)) {
+    ask_done(false, 'Please choose a category.', 400);
+}
 if (mb_strlen($name) > 80) {
     $name = mb_substr($name, 0, 80);
 }
@@ -131,15 +135,29 @@ try {
         }
     }
 
-    $stmt = $pdo->prepare('INSERT INTO ask_questions (question, city, display_name, email, ip_hash, status) VALUES (?, ?, ?, ?, ?, ?)');
-    $stmt->execute([
-        $question,
-        $city,
-        $name !== '' ? $name : null,
-        $email !== '' ? $email : null,
-        $ipHash,
-        $status,
-    ]);
+    $hasCat = aal_has_column($pdo, 'ask_questions', 'category');
+    if ($hasCat) {
+        $stmt = $pdo->prepare('INSERT INTO ask_questions (question, city, category, display_name, email, ip_hash, status) VALUES (?, ?, ?, ?, ?, ?, ?)');
+        $stmt->execute([
+            $question,
+            $city,
+            $category,
+            $name !== '' ? $name : null,
+            $email !== '' ? $email : null,
+            $ipHash,
+            $status,
+        ]);
+    } else {
+        $stmt = $pdo->prepare('INSERT INTO ask_questions (question, city, display_name, email, ip_hash, status) VALUES (?, ?, ?, ?, ?, ?)');
+        $stmt->execute([
+            $question,
+            $city,
+            $name !== '' ? $name : null,
+            $email !== '' ? $email : null,
+            $ipHash,
+            $status,
+        ]);
+    }
     $id = (int)$pdo->lastInsertId();
     legal_consent_record($pdo, 'ask_question', (string)$id, $ipHash);
     if ($status === 'published') {

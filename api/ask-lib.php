@@ -12,6 +12,50 @@ const ASK_CITIES = ['batavia' => 'Batavia', 'geneva' => 'Geneva', 'st-charles' =
 const ASK_THANKS_PUBLISHED = 'Thanks. Your question is in. Answers usually arrive within minutes and appear on the Ask the Digest page.';
 const ASK_THANKS_HELD = 'Thanks. We received your question. It needs a quick review before it appears on the page.';
 const ASK_EVENT = 'ask.question';
+const ASK_CATEGORIES_FILE = __DIR__ . '/../data/ask-categories.json';
+
+/** Known published questions, mapped by hand from the real question text. */
+const ASK_CATEGORY_BACKFILL = [
+    2 => 'restaurants-food',           // Texas Roadhouse being built
+    4 => 'traffic-roads-transit',      // Rt 38 construction in Geneva
+    5 => 'taxes-fees',                 // Geneva property tax due dates / payment
+    6 => 'education-schools',          // Batavia High School winter break
+];
+
+function ask_categories(): array {
+    static $list = null;
+    if ($list !== null) {
+        return $list;
+    }
+    $list = [];
+    $raw = @file_get_contents(ASK_CATEGORIES_FILE);
+    if ($raw !== false) {
+        $data = json_decode($raw, true);
+        if (is_array($data) && isset($data['categories']) && is_array($data['categories'])) {
+            foreach ($data['categories'] as $row) {
+                if (!is_array($row)) {
+                    continue;
+                }
+                $slug = strtolower(trim((string)($row['slug'] ?? '')));
+                $label = trim((string)($row['label'] ?? ''));
+                if ($slug !== '' && $label !== '') {
+                    $list[$slug] = $label;
+                }
+            }
+        }
+    }
+    return $list;
+}
+
+function ask_category_ok(string $slug): bool {
+    return $slug !== '' && isset(ask_categories()[$slug]);
+}
+
+function ask_category_label(string $slug): string {
+    $all = ask_categories();
+    return $all[$slug] ?? '';
+}
+
 
 function ask_init_schema(PDO $pdo): void {
     poll_init_schema($pdo);
@@ -67,6 +111,26 @@ function ask_init_schema(PDO $pdo): void {
     } catch (Throwable $e) {
         error_log('ask schema official_of skipped');
     }
+    try {
+        if (!aal_has_column($pdo, 'ask_questions', 'category')) {
+            $pdo->exec("ALTER TABLE ask_questions ADD COLUMN category VARCHAR(64) NOT NULL DEFAULT ''");
+        }
+        ask_backfill_categories($pdo);
+    } catch (Throwable $e) {
+        error_log('ask schema category skipped');
+    }
+}
+
+function ask_backfill_categories(PDO $pdo): void {
+    if (!aal_has_column($pdo, 'ask_questions', 'category')) {
+        return;
+    }
+    $st = $pdo->prepare("UPDATE ask_questions SET category = ? WHERE id = ? AND (category IS NULL OR category = '')");
+    foreach (ASK_CATEGORY_BACKFILL as $id => $slug) {
+        if (ask_category_ok($slug)) {
+            $st->execute([$slug, $id]);
+        }
+    }
 }
 
 
@@ -110,12 +174,18 @@ function ask_is_test_row(array $r): bool {
 
 function ask_public_question(array $r): array {
     $city = (string)$r['city'];
+    $category = strtolower(trim((string)($r['category'] ?? '')));
+    if ($category !== '' && !ask_category_ok($category)) {
+        $category = '';
+    }
     return [
         'id' => (int)$r['id'],
         'display_name' => (string)($r['display_name'] ?? ''),
         'city' => $city,
         'town' => $city,
         'town_label' => ask_city_label($city),
+        'category' => $category,
+        'category_label' => $category !== '' ? ask_category_label($category) : '',
         'body' => (string)$r['question'],
         'created_at' => ask_public_datetime((string)($r['created_at'] ?? '')),
     ];

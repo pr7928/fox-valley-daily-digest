@@ -132,6 +132,9 @@
     var lis = answers.map(answerHTML).join("");
     var credit = esc(q.display_name || "Anonymous");
     if (q.town_label) credit += ", " + esc(q.town_label);
+    var cat = q.category || "";
+    var catLabel = q.category_label || "";
+    var catTag = cat && catLabel ? '<span class="ask-cat">' + esc(catLabel) + "</span>" : "";
     var invite = hasOfficial ? '<p class="ask-invite">' + esc(INVITE) + "</p>" : "";
     var empty = answers.length
       ? '<ul class="ask-answers">' + lis + "</ul>"
@@ -139,9 +142,11 @@
     return (
       '<article class="ask-thread' + (hasOfficial ? " ask-thread--official" : "") +
       '" data-question-id="' + esc(q.id) + '" id="ask-live-' + esc(q.id) + '"' +
+      (cat ? ' data-category="' + esc(cat) + '"' : "") +
       (hasOfficial ? ' data-open-form="1"' : "") + ">" +
       '<p class="ask-q__meta">' + credit +
-      (q.created_at ? " · " + esc(when(q.created_at)) : "") + "</p>" +
+      (q.created_at ? " · " + esc(when(q.created_at)) : "") +
+      (catTag ? " " + catTag : "") + "</p>" +
       '<p class="ask-q__body">' + questionLabel() +
       '<span class="ask-q__text">' + esc(q.body || "") + "</span></p>" +
       '<div class="ask-tools-row">' +
@@ -390,7 +395,143 @@
       })
       .catch(function () {
         // The baked archive still works if the live board cannot load.
+      })
+      .then(function () {
+        fillRecentFromBoard();
+        applyCategoryFilter(currentCategory(), false);
       });
+  }
+
+  function currentCategory() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      return (params.get("cat") || "").toLowerCase();
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function setCategoryUrl(slug, push) {
+    try {
+      var url = new URL(window.location.href);
+      if (slug) url.searchParams.set("cat", slug);
+      else url.searchParams.delete("cat");
+      var next = url.pathname + url.search + url.hash;
+      if (push) history.pushState({ cat: slug || "" }, "", next);
+      else history.replaceState({ cat: slug || "" }, "", next);
+    } catch (e) {}
+  }
+
+  function fillRecentFromBoard() {
+    var list = document.getElementById("ask-recent-list");
+    if (!list) return;
+    var threads = document.querySelectorAll("#ask-live .ask-thread, .ask-qa .ask-answer");
+    var have = {};
+    var links = list.querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute("href") || "";
+      var m = href.match(/#ask-(?:live-)?(\d+)/);
+      if (m) have[m[1]] = true;
+    }
+    threads.forEach(function (el) {
+      var id = el.getAttribute("data-question-id") || "";
+      if (!id || have[id]) return;
+      var cat = el.getAttribute("data-category") || "";
+      var qEl = el.querySelector(".ask-q__text, .ask-q");
+      var q = "";
+      if (qEl) {
+        q = (qEl.textContent || "").replace(/^Question:\s*/i, "").trim();
+      }
+      if (!q) return;
+      var cityEl = el.querySelector(".ask-q__meta, .ask-answer__credit");
+      var city = "";
+      if (cityEl) {
+        var bits = (cityEl.textContent || "").split("·")[0].split(",");
+        if (bits.length > 1) city = bits[bits.length - 1].trim();
+      }
+      var tagEl = el.querySelector(".ask-cat");
+      var li = document.createElement("li");
+      if (cat) li.setAttribute("data-category", cat);
+      var a = document.createElement("a");
+      a.href = el.id ? "#" + el.id : "#ask-" + id;
+      a.appendChild(document.createTextNode(q));
+      if (city) {
+        var meta = document.createElement("span");
+        meta.className = "ask-side-card__meta";
+        meta.textContent = city;
+        a.appendChild(meta);
+      }
+      if (tagEl) {
+        var tag = document.createElement("span");
+        tag.className = "ask-cat";
+        tag.textContent = tagEl.textContent;
+        a.appendChild(tag);
+      }
+      li.appendChild(a);
+      list.appendChild(li);
+      have[id] = true;
+    });
+  }
+
+  function applyCategoryFilter(slug, updateUrl) {
+    slug = (slug || "").toLowerCase();
+    var filter = document.getElementById("ask-cat-filter");
+    if (filter && filter.value !== slug) {
+      var has = false;
+      for (var i = 0; i < filter.options.length; i++) {
+        if (filter.options[i].value === slug) has = true;
+      }
+      if (has || slug === "") filter.value = slug;
+    }
+    var nodes = document.querySelectorAll(
+      "#ask-recent-list > li, #ask-live .ask-thread, .ask-qa .ask-answer"
+    );
+    var shown = 0;
+    var recentShown = 0;
+    var liveShown = 0;
+    nodes.forEach(function (el) {
+      var cat = (el.getAttribute("data-category") || "").toLowerCase();
+      var match = !slug || cat === slug;
+      el.classList.toggle("is-cat-hidden", !match);
+      if (match) {
+        shown += 1;
+        if (el.closest && el.closest("#ask-recent-list")) recentShown += 1;
+        if (el.classList.contains("ask-thread")) liveShown += 1;
+      }
+    });
+    var empty = document.getElementById("ask-recent-empty");
+    var list = document.getElementById("ask-recent-list");
+    var recentTotal = list ? list.querySelectorAll("li").length : 0;
+    if (empty) {
+      if (slug && recentShown === 0) {
+        empty.hidden = false;
+        empty.textContent = "No answers in this category yet. Ask one above!";
+      } else if (!slug && recentTotal === 0) {
+        empty.hidden = false;
+        empty.textContent = "No questions have been answered yet. Use the form to send one.";
+      } else {
+        empty.hidden = true;
+      }
+    }
+    var live = document.getElementById("ask-live");
+    if (live) {
+      var liveTotal = live.querySelectorAll(".ask-thread").length;
+      live.classList.toggle("is-cat-empty", !!(slug && liveTotal && liveShown === 0));
+    }
+    if (updateUrl) setCategoryUrl(slug, false);
+  }
+
+  function bindCategoryFilter() {
+    var filter = document.getElementById("ask-cat-filter");
+    if (!filter) return;
+    filter.setAttribute("aria-controls", "ask-recent-list ask-live answers");
+    filter.addEventListener("change", function () {
+      applyCategoryFilter(filter.value || "", true);
+    });
+    window.addEventListener("popstate", function () {
+      applyCategoryFilter(currentCategory(), false);
+    });
+    applyCategoryFilter(currentCategory(), false);
   }
 
   ready(function () {
@@ -412,6 +553,7 @@
     var page = document.querySelector(".ask-page");
     if (page) {
       bindThread(page);
+      bindCategoryFilter();
       loadBoard();
     }
   });

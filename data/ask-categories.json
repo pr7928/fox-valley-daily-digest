@@ -1,0 +1,28 @@
+{
+  "categories": [
+    {"slug": "arts-culture", "label": "Arts & Culture"},
+    {"slug": "business-shopping", "label": "Business & Shopping"},
+    {"slug": "city-services-utilities", "label": "City Services & Utilities"},
+    {"slug": "community-volunteering", "label": "Community & Volunteering"},
+    {"slug": "development-construction", "label": "Development & Construction"},
+    {"slug": "education-schools", "label": "Education & Schools"},
+    {"slug": "events-festivals", "label": "Events & Festivals"},
+    {"slug": "government-elections", "label": "Government & Elections"},
+    {"slug": "health-wellness", "label": "Health & Wellness"},
+    {"slug": "history-landmarks", "label": "History & Landmarks"},
+    {"slug": "home-property", "label": "Home & Property"},
+    {"slug": "jobs-economy", "label": "Jobs & Economy"},
+    {"slug": "parks-recreation", "label": "Parks & Recreation"},
+    {"slug": "pets-animals", "label": "Pets & Animals"},
+    {"slug": "public-safety", "label": "Public Safety"},
+    {"slug": "real-estate-housing", "label": "Real Estate & Housing"},
+    {"slug": "restaurants-food", "label": "Restaurants & Food"},
+    {"slug": "seniors", "label": "Seniors"},
+    {"slug": "sports", "label": "Sports"},
+    {"slug": "taxes-fees", "label": "Taxes & Fees"},
+    {"slug": "traffic-roads-transit", "label": "Traffic, Roads & Transit"},
+    {"slug": "weather-environment", "label": "Weather & Environment"},
+    {"slug": "youth-families", "label": "Youth & Families"},
+    {"slug": "other", "label": "Other"}
+  ]
+}
