@@ -11,9 +11,9 @@
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
   <link rel="stylesheet" href="../css/styles.css?v=99">
-  <script src="../js/ask.js?v=103" defer></script>
+  <script src="../js/ask.js?v=104" defer></script>
   <script src="../js/main.js?v=99" defer></script>
-  <link rel="stylesheet" href="../css/ask.css?v=103">  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
+  <link rel="stylesheet" href="../css/ask.css?v=104">  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -26,30 +26,44 @@
   body.ask-page .page-shell,
   body.ask-page .page-shell:not(.page-shell--section) {
     grid-template-columns: minmax(0, 1fr) var(--sidebar-w);
-    grid-template-rows: auto;
+    grid-template-rows: auto 1fr;
     column-gap: 1.5rem;
-    row-gap: 1.5rem;
+    row-gap: 0;
+    align-items: stretch;
   }
   body.ask-page .page-shell > .main-col,
   body.ask-page .page-shell:not(.page-shell--section) > .main-col {
-    display: block;
+    display: contents;
+  }
+  body.ask-page .ask-page-head {
     grid-column: 1;
     grid-row: 1;
+    min-width: 0;
+  }
+  body.ask-page .ask-page-body {
+    grid-column: 1;
+    grid-row: 2;
     min-width: 0;
   }
   body.ask-page .page-shell > .sidebar,
   body.ask-page .page-shell:not(.page-shell--section) > .sidebar {
     grid-column: 2;
-    grid-row: 1 / 2;
+    grid-row: 2;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
   }
+  body.ask-page .sidebar-stack { flex: 1 1 auto; min-height: 100%; }
 }
 @media (max-width: 1023px) {
   body.ask-page .page-shell { display: flex; flex-direction: column; gap: 1.5rem; }
-  body.ask-page .page-shell > .main-col { order: 1; }
+  body.ask-page .page-shell > .main-col { order: 1; display: block; }
   body.ask-page .page-shell > .sidebar { order: 2; }
+  body.ask-page .ask-side-stick { position: static; }
 }
 /* Match Latest Questions cards: same width, border, radius, shadow, padding. */
-.ask-page .main-col > .side-card--ask {
+.ask-page .ask-page-body > .side-card--ask {
   width: 100%;
   max-width: none;
   box-sizing: border-box;
@@ -60,15 +74,15 @@
   box-shadow: 0 8px 20px rgba(11, 61, 92, 0.06);
   background: var(--paper);
 }
-.ask-page .main-col > .side-card--ask .ask-card__head {
+.ask-page .ask-page-body > .side-card--ask .ask-card__head {
   background: none;
   color: inherit;
   border: 0;
   padding: 0;
   margin: 0 0 0.3rem;
 }
-.ask-page .main-col > .side-card--ask .ask-card__kicker { display: none; }
-.ask-page .main-col > .side-card--ask .ask-card__head h2 {
+.ask-page .ask-page-body > .side-card--ask .ask-card__kicker { display: none; }
+.ask-page .ask-page-body > .side-card--ask .ask-card__head h2 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 600;
@@ -77,7 +91,7 @@
   letter-spacing: -0.02em;
   color: var(--navy);
 }
-.ask-page .main-col > .side-card--ask .ask-card__body { padding: 0; }
+.ask-page .ask-page-body > .side-card--ask .ask-card__body { padding: 0; }
 .ask-page .main-col .ask-card__pitch {
   margin: 0 0 0.5rem;
   font-size: 0.88rem;
@@ -139,7 +153,7 @@
 }
 .ask-page .ask-empty { margin: 0; max-width: 38rem; color: var(--muted); }
 @media (max-width: 719px) {
-  .ask-page .main-col > .side-card--ask {
+  .ask-page .ask-page-body > .side-card--ask {
     padding: 0.9rem 0.85rem 0.95rem;
   }
 }
@@ -257,6 +271,48 @@
   font-weight: 700;
 }
 .ask-page .ask-side-card--promo .ask-side-card__go:hover { color: #fff; }
+.ask-page .ask-side-card__steps a {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ask-page .ask-side-card__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap, 44px);
+  padding: 0.35rem 0.95rem;
+  margin: 0.1rem 0 0.15rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.ask-page .ask-side-card__btn:hover {
+  color: var(--navy);
+  filter: brightness(1.05);
+  text-decoration: none;
+}
+.ask-page .ask-side-stick {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sidebar-gap, 14px);
+}
+@media (min-width: 1024px) {
+  @supports (position: sticky) or (position: -webkit-sticky) {
+    body.ask-page .ask-side-stick {
+      position: -webkit-sticky;
+      position: sticky;
+      top: calc(var(--header-h, 4.25rem) + 1rem);
+      z-index: 2;
+      max-height: calc(100vh - var(--header-h, 4.25rem) - 1.5rem);
+      overflow: auto;
+    }
+  }
+}
 </style>
 </head>
 <body class="ask-page">
@@ -296,10 +352,12 @@
     <section class="section section--cream section--first">
       <div class="wrap page-shell">
         <div class="main-col">
-
+          <div class="ask-page-head">
           <p class="section__kicker">Community questions</p>
           <h1 class="today-title" style="margin-bottom:0.7rem">Ask the Digest</h1>
-          <aside class="side-card side-card--ask ask-card--page" aria-labelledby="ask-title">
+          </div>
+          <div class="ask-page-body">
+          <aside class="side-card side-card--ask ask-card--page" id="ask-form" aria-labelledby="ask-title">
 <div class="ask-card__head">
 <h2 id="ask-title">Have a Hyper-Local Question?</h2>
 </div>
@@ -352,8 +410,9 @@
 </div>
 </section>
           </div>
+          </div>
         </div>
-        <aside class="sidebar" aria-label="Advertisements and Ask the Digest guides"><div class="sidebar-stack"><div class="side-card side-card--ad side-card--house-ad"><a class="ad-slot house-ad ad--rect" href="/sponsor/" aria-label="Advertise Here: reach Batavia, Geneva and St. Charles every morning. Become a sponsor."><img class="house-ad__mark" src="../images/brand/river-fox-icon.svg" width="44" height="44" alt=""><span class="house-ad__kicker">Fox Valley Daily Digest</span><span class="house-ad__title">Advertise Here</span><span class="house-ad__lede">Reach Batavia, Geneva &amp; St. Charles Every Morning</span><span class="house-ad__btn">Advertise With Us <span aria-hidden="true">→</span></span><svg class="house-ad__wave" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 22 C40 8 80 8 120 22 S200 36 240 22 S290 10 300 14 V40 H0z" fill="currentColor" opacity=".18"/><path d="M0 30 C50 18 90 18 140 30 S230 42 300 26 V40 H0z" fill="currentColor" opacity=".32"/></svg></a></div><section class="side-card ask-side-card ask-side-card--promo" aria-labelledby="ask-side-sponsor-title"><p class="ask-side-card__kicker">Local Businesses</p><h2 class="ask-side-card__title" id="ask-side-sponsor-title">Advertise With Us</h2><p class="ask-side-card__lede">Reach readers in Batavia, Geneva, and St. Charles every morning.</p><a class="ask-side-card__go" href="../sponsor/">Become a Sponsor <span aria-hidden="true">→</span></a></section><section class="side-card ask-side-card" aria-labelledby="ask-side-recent-title"><h2 class="ask-side-card__title" id="ask-side-recent-title">Recent Answered Questions</h2><ul class="ask-side-card__list"><li><a href="#ask-2">Where is the new Texas Roadhouse restaurant being built?<span class="ask-side-card__meta">Batavia</span></a></li></ul><a class="ask-side-card__more" href="#answers">See All Answers <span aria-hidden="true">→</span></a></section><section class="side-card ask-side-card" aria-labelledby="ask-side-towns-title"><h2 class="ask-side-card__title" id="ask-side-towns-title">Browse by Town</h2><p class="ask-side-card__lede">A short guide to each downtown, with official sources.</p><ul class="ask-side-card__list"><li><a href="../visit/#plan-batavia">Batavia</a></li><li><a href="../visit/#plan-geneva">Geneva</a></li><li><a href="../visit/#plan-st-charles">St. Charles</a></li></ul></section><section class="side-card ask-side-card" aria-labelledby="ask-side-how-title"><h2 class="ask-side-card__title" id="ask-side-how-title">How Ask the Digest Works</h2><ol class="ask-side-card__steps"><li><strong>Send Your Question</strong>Tell us the town and what you want to know.</li><li><strong>We Check the Public Record</strong>We look up official sources, not rumors.</li><li><strong>We Post a Sourced Answer</strong>Answers usually arrive within minutes and appear on this page.</li></ol></section><section class="side-card ask-side-card ask-side-card--promo" aria-labelledby="ask-side-paid-title"><p class="ask-side-card__kicker">For Local Businesses</p><h2 class="ask-side-card__title" id="ask-side-paid-title">Paid Services</h2><p class="ask-side-card__lede">Website design, photos, and short videos. The first meeting is easygoing, with no commitment.</p><a class="ask-side-card__go" href="../paid-services/">See Paid Services <span aria-hidden="true">→</span></a></section><div class="side-card side-card--ad side-card--house-ad"><a class="ad-slot house-ad ad--half" href="/sponsor/" aria-label="Advertise Here: reach Batavia, Geneva and St. Charles every morning. Become a sponsor."><img class="house-ad__mark" src="../images/brand/river-fox-icon.svg" width="44" height="44" alt=""><span class="house-ad__kicker">Fox Valley Daily Digest</span><span class="house-ad__title">Advertise Here</span><span class="house-ad__lede">Reach Batavia, Geneva &amp; St. Charles Every Morning</span><ul class="house-ad__list"><li>Homepage &amp; Section Pages</li><li>Batavia, Geneva &amp; St. Charles Readers</li><li>Local Businesses, Events &amp; Nonprofits</li></ul><span class="house-ad__btn">Advertise With Us <span aria-hidden="true">→</span></span><svg class="house-ad__wave" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 22 C40 8 80 8 120 22 S200 36 240 22 S290 10 300 14 V40 H0z" fill="currentColor" opacity=".18"/><path d="M0 30 C50 18 90 18 140 30 S230 42 300 26 V40 H0z" fill="currentColor" opacity=".32"/></svg></a></div></div></aside>
+        <aside class="sidebar" aria-label="Advertisements and Ask the Digest guides"><div class="sidebar-stack"><section class="side-card ask-side-card" aria-labelledby="ask-side-how-title"><h2 class="ask-side-card__title" id="ask-side-how-title">How Ask the Digest Works</h2><ol class="ask-side-card__steps"><li><strong>Send Your Question</strong>Tell us the town and what you want to know.</li><li><strong>We Check the Public Record</strong>We look up official sources, not rumors.</li><li><strong>We Post a Sourced Answer</strong>Answers usually arrive within minutes and appear on this page.</li><li><strong>Neighbors Chime In</strong>Local residents can <a href="#answers">add their own tip</a> to any question, too.</li></ol></section><div class="side-card side-card--ad side-card--house-ad"><a class="ad-slot house-ad ad--rect" href="/sponsor/" aria-label="Advertise Here: reach Batavia, Geneva and St. Charles every morning. Become a sponsor."><img class="house-ad__mark" src="../images/brand/river-fox-icon.svg" width="44" height="44" alt=""><span class="house-ad__kicker">Fox Valley Daily Digest</span><span class="house-ad__title">Advertise Here</span><span class="house-ad__lede">Reach Batavia, Geneva &amp; St. Charles Every Morning</span><span class="house-ad__btn">Advertise With Us <span aria-hidden="true">→</span></span><svg class="house-ad__wave" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 22 C40 8 80 8 120 22 S200 36 240 22 S290 10 300 14 V40 H0z" fill="currentColor" opacity=".18"/><path d="M0 30 C50 18 90 18 140 30 S230 42 300 26 V40 H0z" fill="currentColor" opacity=".32"/></svg></a></div><section class="side-card ask-side-card ask-side-card--promo" aria-labelledby="ask-side-sponsor-title"><p class="ask-side-card__kicker">Local Businesses</p><h2 class="ask-side-card__title" id="ask-side-sponsor-title">Advertise With Us</h2><p class="ask-side-card__lede">Reach readers in Batavia, Geneva, and St. Charles every morning.</p><a class="ask-side-card__go" href="../sponsor/">Become a Sponsor <span aria-hidden="true">→</span></a></section><section class="side-card ask-side-card" aria-labelledby="ask-side-recent-title"><h2 class="ask-side-card__title" id="ask-side-recent-title">Recent Answered Questions</h2><ul class="ask-side-card__list"><li><a href="#ask-2">Where is the new Texas Roadhouse restaurant being built?<span class="ask-side-card__meta">Batavia</span></a></li></ul><a class="ask-side-card__more" href="#answers">See All Answers <span aria-hidden="true">→</span></a></section><section class="side-card ask-side-card" aria-labelledby="ask-side-towns-title"><h2 class="ask-side-card__title" id="ask-side-towns-title">Browse by Town</h2><p class="ask-side-card__lede">A short guide to each downtown, with official sources.</p><ul class="ask-side-card__list"><li><a href="../visit/#plan-batavia">Batavia</a></li><li><a href="../visit/#plan-geneva">Geneva</a></li><li><a href="../visit/#plan-st-charles">St. Charles</a></li></ul></section><section class="side-card ask-side-card" aria-labelledby="ask-side-topics-title"><h2 class="ask-side-card__title" id="ask-side-topics-title">Popular Topics</h2><ul class="ask-side-card__list"><li><a href="../sections/impacts.html">Impacts to Daily Life</a></li><li><a href="../community/">Community Board</a></li><li><a href="../deals/">Local Deals</a></li><li><a href="../for-sale/">For Sale</a></li><li><a href="../events/">Events</a></li></ul></section><section class="side-card ask-side-card ask-side-card--promo" aria-labelledby="ask-side-paid-title"><p class="ask-side-card__kicker">For Local Businesses</p><h2 class="ask-side-card__title" id="ask-side-paid-title">Paid Services</h2><p class="ask-side-card__lede">Website design, photos, and short videos. The first meeting is easygoing, with no commitment.</p><a class="ask-side-card__go" href="../paid-services/">See Paid Services <span aria-hidden="true">→</span></a></section><div class="ask-side-stick"><section class="side-card ask-side-card" aria-labelledby="ask-side-loop-title"><h2 class="ask-side-card__title" id="ask-side-loop-title">Stay in the Loop</h2><p class="ask-side-card__lede">Morning and weekend editions for Batavia, Geneva, and St. Charles.</p><a class="ask-side-card__go" href="../newsletters/">See the Newsletters <span aria-hidden="true">→</span></a></section><section class="side-card ask-side-card" aria-labelledby="ask-side-ask-title"><h2 class="ask-side-card__title" id="ask-side-ask-title">Ask a Question</h2><p class="ask-side-card__lede">Have something you would like us to look up?</p><a class="ask-side-card__btn" href="#ask-form">Ask the Digest</a></section><div class="side-card side-card--ad side-card--house-ad"><a class="ad-slot house-ad ad--half" href="/sponsor/" aria-label="Advertise Here: reach Batavia, Geneva and St. Charles every morning. Become a sponsor."><img class="house-ad__mark" src="../images/brand/river-fox-icon.svg" width="44" height="44" alt=""><span class="house-ad__kicker">Fox Valley Daily Digest</span><span class="house-ad__title">Advertise Here</span><span class="house-ad__lede">Reach Batavia, Geneva &amp; St. Charles Every Morning</span><ul class="house-ad__list"><li>Homepage &amp; Section Pages</li><li>Batavia, Geneva &amp; St. Charles Readers</li><li>Local Businesses, Events &amp; Nonprofits</li></ul><span class="house-ad__btn">Advertise With Us <span aria-hidden="true">→</span></span><svg class="house-ad__wave" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 22 C40 8 80 8 120 22 S200 36 240 22 S290 10 300 14 V40 H0z" fill="currentColor" opacity=".18"/><path d="M0 30 C50 18 90 18 140 30 S230 42 300 26 V40 H0z" fill="currentColor" opacity=".32"/></svg></a></div></div></div></aside>
       </div>
         <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
         </section>
