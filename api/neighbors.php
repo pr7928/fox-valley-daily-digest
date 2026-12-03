@@ -116,7 +116,7 @@ if ($reportId > 0) {
         if ($st->rowCount() > 0) {
             nb_unpublish_photo($reportId);
             nbv_unpublish($reportId);
-            $pdo->prepare("UPDATE neighbors_posts SET photo_status = IF(photo_status = 'published', 'held', photo_status), video_status = IF(video_status = 'published', 'held', video_status) WHERE id = ?")->execute([$reportId]);
+            $pdo->prepare("UPDATE neighbors_posts SET photo_status = IF(photo_status = 'published', 'held', photo_status), video_status = IF(video_status = 'published', 'flagged', video_status) WHERE id = ?")->execute([$reportId]);
         }
         nb_write_json($pdo);
     } catch (Throwable $e) {

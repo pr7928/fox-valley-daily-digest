@@ -220,7 +220,7 @@ if ($action === 'set_status') {
             nbv_delete_files($id);
             $pdo->prepare("UPDATE neighbors_posts SET video_status = IF(video_status = 'none', 'none', 'rejected'), video = NULL WHERE id = ?")->execute([$id]);
         } else {
-            $pdo->prepare("UPDATE neighbors_posts SET video_status = IF(video_status = 'published', 'held', video_status) WHERE id = ?")->execute([$id]);
+            $pdo->prepare("UPDATE neighbors_posts SET video_status = IF(video_status = 'published', 'flagged', video_status) WHERE id = ?")->execute([$id]);
         }
     }
     try {
@@ -319,7 +319,9 @@ if ($action === 'env_probe') {
         'ffprobe_on_host' => nbv_ffprobe_seconds(__FILE__) !== null || is_executable('/usr/bin/ffprobe'),
         'upload_max_filesize' => (string)ini_get('upload_max_filesize'), 'post_max_size' => (string)ini_get('post_max_size'),
         'max_execution_time' => (string)ini_get('max_execution_time'), 'memory_limit' => (string)ini_get('memory_limit'),
-        'finfo' => function_exists('finfo_open'), 'private_dir_ok' => (bool)nbv_private_dir(), 'pending_videos' => nbv_pending($pdo)]);
+        'finfo' => function_exists('finfo_open'), 'private_dir_ok' => (bool)nbv_private_dir(), 'pending_videos' => nbv_pending($pdo),
+        'private_video_files' => array_values(array_filter(array_map('basename', glob(nbv_private_dir() . '/*') ?: []), static fn ($n) => $n !== 'index.html')),
+        'public_video_files' => array_values(array_filter(array_map('basename', glob(nbv_public_dir() . '/*') ?: []), static fn ($n) => $n !== 'index.html'))]);
 }
 
 /* Original upload for the box check (streamed). part=web streams the transcoded copy for a human look. */

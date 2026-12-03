@@ -439,11 +439,20 @@ function nbv_private_files(int $id): array {
     return array_merge(["$dir/$id.mp4", "$dir/$id.poster.jpg"], glob("$dir/$id.raw.*") ?: [], glob("$dir/$id.part.*") ?: []);
 }
 
-function nbv_unpublish(int $id): void {
+/** Take a video off the public site. The small web copy goes back to the private store (one copy on disk, not two). */
+function nbv_unpublish(int $id, bool $keep = true): void {
     try {
-        foreach (glob(nbv_public_dir() . '/' . $id . '{.,-}*', GLOB_BRACE) ?: [] as $p) {
-            if (is_file($p) && basename($p) !== 'index.html' && basename($p) !== '.htaccess') {
-                @unlink($p);
+        $pub = nbv_public_dir();
+        $priv = nbv_private_dir();
+        foreach (["$pub/$id.mp4" => "$priv/$id.mp4", "$pub/$id-poster.jpg" => "$priv/$id.poster.jpg"] as $from => $to) {
+            if (!is_file($from)) {
+                continue;
+            }
+            if ($keep && !is_file($to)) {
+                @rename($from, $to);
+            }
+            if (is_file($from)) {
+                @unlink($from);
             }
         }
     } catch (Throwable $e) {
@@ -453,7 +462,7 @@ function nbv_unpublish(int $id): void {
 
 /** Delete every stored copy (raw, web copy, poster, public files). Returns how many private files were removed. */
 function nbv_delete_files(int $id): int {
-    nbv_unpublish($id);
+    nbv_unpublish($id, false);
     $n = 0;
     try {
         foreach (nbv_private_files($id) as $p) {
@@ -494,6 +503,8 @@ function nbv_publish(int $id, array $meta): ?array {
         @unlink($tmpP);
         return null;
     }
+    @unlink($mp4);    // the public copy is the only copy while it is live
+    @unlink($poster);
     $out = [
         'src' => "/images/neighbors/video/$id.mp4",
         'poster' => "/images/neighbors/video/$id-poster.jpg",
