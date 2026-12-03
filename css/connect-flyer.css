@@ -1,0 +1,86 @@
+/* Let's Connect: optional flyer / graphic (form field, preview, and board card). */
+.cn-flyer-field input[type="file"] {
+  padding: 0.55rem 0.6rem;
+  min-height: 44px;
+  font-size: 0.95rem;
+  max-width: 100%;
+  cursor: pointer;
+}
+.cn-flyer-field .sf-hint { margin: 0.35rem 0 0; }
+.cn-flyer-preview { margin-top: 0.55rem; max-width: 100%; }
+.cn-flyer-preview[hidden] { display: none; }
+.cn-flyer-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 260px;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+  background: #fff;
+}
+.cn-flyer-preview__name {
+  margin: 0.4rem 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.cn-flyer-clear {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.1rem;
+  padding: 0 0.2rem;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* Board card: text on the left, flyer at its natural shape on the right (stacked on phones). */
+.cn-flyer { margin: 0.8rem 0 0; min-width: 0; }
+.cn-flyer__link {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--navy);
+  text-decoration: none;
+}
+.cn-flyer__link img {
+  display: block;
+  max-width: 100%;
+  max-height: 28rem;
+  width: auto;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(11, 61, 92, 0.1);
+}
+.cn-flyer__cap {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cn-flyer__link:hover .cn-flyer__cap,
+.cn-flyer__link:focus-visible .cn-flyer__cap { color: var(--navy-deep); }
+.cn-flyer__link:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: 8px; }
+@media (min-width: 700px) {
+  .cn-card--flyer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 17.5rem);
+    grid-template-rows: repeat(5, min-content) 1fr;
+    column-gap: 1.25rem;
+    align-items: start;
+  }
+  .cn-card--flyer > * { grid-column: 1; }
+  .cn-card--flyer > .cn-flyer { grid-column: 2; grid-row: 1 / span 6; margin-top: 0; }
+}

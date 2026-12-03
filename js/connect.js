@@ -58,6 +58,23 @@
     return label;
   }
 
+  var FLYER_URL = /^\/images\/connect-flyers\/\d+-[0-9a-f]{8}(?:-thumb)?\.(?:webp|jpg)$/;
+  /* Must match flyer_html() in fox-valley-digest/connect.py. */
+  function flyerHtml(item, title) {
+    var fl = item.flyer || {};
+    var thumb = String(fl.thumb || "");
+    var full = String(fl.src || "");
+    if (!FLYER_URL.test(thumb)) return "";
+    if (!FLYER_URL.test(full)) full = thumb;
+    var w = parseInt(fl.w, 10), h = parseInt(fl.h, 10);
+    var dims = w > 0 && h > 0 ? ' width="' + w + '" height="' + h + '"' : "";
+    return (
+      '<figure class="cn-flyer"><a class="cn-flyer__link" href="' + esc(full) + '" target="_blank" rel="noopener noreferrer">' +
+      '<img src="' + esc(thumb) + '"' + dims + ' loading="lazy" decoding="async" alt="Flyer for ' + title + '">' +
+      '<span class="cn-flyer__cap">Open Full Size</span></a></figure>'
+    );
+  }
+
   function renderItem(item) {
     var title = esc(item.title || "");
     var link = safeLink(item.join_link);
@@ -76,13 +93,15 @@
       ? ' <a class="cn-join" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer nofollow ugc">How to join</a>'
       : "";
     var id = String(item.id || "");
+    var flyer = flyerHtml(item, title);
     return (
-      '<article class="cn-card" data-id="' + esc(id) + '">' +
+      '<article class="' + (flyer ? "cn-card cn-card--flyer" : "cn-card") + '" data-id="' + esc(id) + '">' +
         '<p class="cn-card__chips"><span class="cm-chip">' + esc(cat) + "</span>" +
         (city ? ' <span class="cm-chip cm-chip--city">' + esc(city) + "</span>" : "") + "</p>" +
         "<h3 class=\"cn-card__title\">" + title + "</h3>" +
         (meta.length ? '<p class="cn-card__meta">' + meta.join(' <span aria-hidden="true">·</span> ') + "</p>" : "") +
         (item.description ? '<p class="cn-card__desc">' + esc(item.description) + "</p>" : "") +
+        flyer +
         '<p class="cn-card__actions">' + join +
           '<form class="cn-report" method="post" action="/api/connect.php">' +
             '<input type="hidden" name="report_id" value="' + esc(id) + '">' +
@@ -194,6 +213,51 @@
       upd();
     }
 
+    /* Optional flyer: same 10 MB limit as Reader Photos, with a preview. */
+    var FLYER_MAX = 10 * 1024 * 1024;
+    var flyerInput = form.querySelector("[data-cn-flyer]");
+    var flyerPrev = form.querySelector("[data-cn-flyer-preview]");
+    var flyerUrl = null;
+    function flyerIsPdf(f) { return /pdf/i.test(f.type || "") || /\.pdf$/i.test(f.name || ""); }
+    function flyerOk(f) {
+      return /^image\/(jpeg|png|webp|heic|heif)$/i.test(f.type || "") || /\.(jpe?g|png|webp|heic|heif|pdf)$/i.test(f.name || "") || flyerIsPdf(f);
+    }
+    function clearFlyerPreview() {
+      if (flyerUrl && window.URL) { URL.revokeObjectURL(flyerUrl); flyerUrl = null; }
+      if (flyerPrev) {
+        flyerPrev.hidden = true;
+        var im = flyerPrev.querySelector("img");
+        if (im) { im.hidden = true; im.removeAttribute("src"); }
+        var nm = flyerPrev.querySelector("[data-cn-flyer-name]");
+        if (nm) nm.textContent = "";
+      }
+    }
+    if (flyerInput) {
+      flyerInput.addEventListener("change", function () {
+        err.hidden = true;
+        clearFlyerPreview();
+        var f = flyerInput.files && flyerInput.files[0];
+        if (!f) return;
+        if (f.size > FLYER_MAX) { showError("That flyer is larger than 10 MB. Please choose a smaller file.", flyerInput); flyerInput.value = ""; return; }
+        if (!flyerOk(f)) { showError("That file isn’t a flyer we can use. Please choose a JPEG, PNG, WebP, HEIC, or PDF file, or save your flyer as a JPG or PNG.", flyerInput); flyerInput.value = ""; return; }
+        if (!flyerPrev) return;
+        var im = flyerPrev.querySelector("img");
+        var nm = flyerPrev.querySelector("[data-cn-flyer-name]");
+        if (im && window.URL && /^image\/(jpeg|png|webp)$/i.test(f.type || "")) {
+          flyerUrl = URL.createObjectURL(f);
+          im.src = flyerUrl;
+          im.hidden = false;
+        }
+        if (nm) {
+          nm.textContent = f.name + (flyerIsPdf(f) ? " · the first page will be used" : "");
+        }
+        flyerPrev.hidden = false;
+      });
+      var clearBtn = form.querySelector("[data-cn-flyer-clear]");
+      if (clearBtn) clearBtn.addEventListener("click", function () { flyerInput.value = ""; clearFlyerPreview(); flyerInput.focus(); });
+      form.addEventListener("reset", clearFlyerPreview);
+    }
+
     function showError(msg, field) {
       err.hidden = false;
       err.textContent = msg;
@@ -223,6 +287,11 @@
       }
       if (when && when.required && when.value && when.min && when.value < when.min) {
         showError("That date has already passed. Please pick an upcoming date.", when);
+        return;
+      }
+      var flyerFile = flyerInput && flyerInput.files && flyerInput.files[0];
+      if (flyerFile && flyerFile.size > FLYER_MAX) {
+        showError("That flyer is larger than 10 MB. Please choose a smaller file.", flyerInput);
         return;
       }
       var btn = form.querySelector("[type='submit']");

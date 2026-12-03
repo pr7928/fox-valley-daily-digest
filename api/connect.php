@@ -3,6 +3,8 @@
  * Public "Let's Connect" endpoint.
  * Clean listings publish on /connect/ at once; anything that trips the
  * spam screen is held for review. No email is sent.
+ * An optional flyer (JPEG, PNG, WebP, HEIC or PDF, up to 10 MB) is stored privately and checked on the box
+ * before it appears (see connect-lib.php); the listing itself does not wait for it.
  */
 declare(strict_types=1);
 require __DIR__ . '/connect-lib.php';
@@ -55,6 +57,12 @@ if (!poll_origin_ok()) {
     connect_done(false, 'error', 'Invalid request.', 403);
 }
 
+// A body larger than post_max_size arrives with empty $_POST/$_FILES; say so instead of a confusing form error.
+$bodyLen = (int)($_SERVER['CONTENT_LENGTH'] ?? 0);
+if ($bodyLen > CONNECT_FLYER_MAX_BYTES + 262144 || ($bodyLen > 0 && empty($_POST) && empty($_FILES))) {
+    connect_done(false, 'error', 'That flyer is too large. Please send one under 10 MB, or post without a flyer.', 413);
+}
+
 $heldMsg = 'Thanks! We received your listing. It needs a quick review before it appears on the board.';
 
 // Report a listing (public). Always thank the reporter; never reveal whether it existed.
@@ -69,6 +77,13 @@ if ($reportId > 0) {
         }
         $stmt = $pdo->prepare("UPDATE connect_posts SET report_count = report_count + 1, status = 'held', hold_reason = 'reported by a reader' WHERE id = ? AND status = 'published'");
         $stmt->execute([$reportId]);
+        if ($stmt->rowCount() > 0) {
+            try {
+                connect_flyer_sync($pdo, $reportId, 'held'); // a reported listing's flyer comes down with it
+            } catch (Throwable $e) {
+                error_log('connect flyer unpublish failed after report');
+            }
+        }
         try {
             connect_write_json($pdo);
         } catch (Throwable $e) {
@@ -148,6 +163,31 @@ if ($place === '') $err('Please enter a public meeting place that does not inclu
 if ($desc === '') $err('Please enter a short description that does not include an email or phone number.');
 if ($organizer === '') $err('Please enter a first name or nickname, not an email or phone number.');
 
+$prep = null;
+$incoming = connect_incoming_flyer();
+if ($incoming) {
+    $e = (int)$incoming['error'];
+    if ($e === UPLOAD_ERR_INI_SIZE || $e === UPLOAD_ERR_FORM_SIZE || $incoming['size'] > CONNECT_FLYER_MAX_BYTES) {
+        connect_done(false, 'error', 'That flyer is too large. Please send one under 10 MB, or post without a flyer.', 413);
+    }
+    if ($e !== UPLOAD_ERR_OK || !is_uploaded_file($incoming['tmp_name'])) {
+        $err('The flyer could not be uploaded. Please try again, or post without a flyer.');
+    }
+    try {
+        $prep = connect_flyer_prepare($incoming['tmp_name'], $incoming['size']);
+    } catch (Throwable $ex) {
+        $m = $ex->getMessage();
+        if ($m === 'flyer too large') connect_done(false, 'error', 'That flyer is too large. Please send one under 10 MB, or post without a flyer.', 413);
+        if ($m === 'flyer type not allowed') connect_done(false, 'error', 'That file is not a flyer we can use. Please send a JPEG, PNG, WebP, HEIC or PDF, or save your flyer as a JPG or PNG.', 415);
+        if ($m === 'flyer too small') $err('That flyer is too small to read. Please use an image at least ' . CONNECT_FLYER_MIN_EDGE . ' pixels on the long side.');
+        $err('We couldn’t read that flyer. Please save it as a JPG or PNG and try again, or post without a flyer.');
+    }
+    // Any early exit (rate limit, duplicate, error) must not leave re-encoded temp files behind.
+    register_shutdown_function(static function () use (&$prep): void {
+        if ($prep) connect_flyer_discard($prep);
+    });
+}
+
 $post = [
     'title' => $title, 'title_key' => submit_title_key($title), 'category' => $category, 'city' => $city,
     'place' => $place, 'when_kind' => $whenKind, 'starts_at' => $startsAt, 'when_note' => $whenNote,
@@ -167,6 +207,7 @@ try {
     $dup->execute([$ipHash, $post['title_key']]);
     $prev = $dup->fetchColumn();
     if ($prev !== false) {
+        if ($prep) connect_flyer_discard($prep);
         if ($prev === 'published') {
             connect_done(true, 'published', 'Thanks! This one is already on the Let’s Connect board.');
         }
@@ -183,16 +224,28 @@ try {
         $groupSize, $desc, $organizer, $link !== '' ? $link : null,
         $email, $ipHash, $status, $reasons ? mb_substr(implode(', ', $reasons), 0, 250) : null,
     ]);
-    legal_consent_record($pdo, 'connect', (string)$pdo->lastInsertId(), $ipHash);
+    $newId = (int)$pdo->lastInsertId();
+    legal_consent_record($pdo, 'connect', (string)$newId, $ipHash);
+    $flyerOk = false;
+    if ($prep) {
+        try {
+            connect_flyer_store($pdo, $newId, $prep);
+            $flyerOk = true;
+        } catch (Throwable $ex) {
+            error_log('connect flyer store failed: ' . get_class($ex));
+            connect_flyer_discard($prep);
+        }
+    }
+    $flyerNote = $prep ? ($flyerOk ? ' Your flyer appears after a quick automatic check, usually within 15 minutes.' : ' We couldn’t save your flyer, so it was left off. You can post it again later.') : '';
     if ($status === 'published') {
         try {
             connect_write_json($pdo);
         } catch (Throwable $e) {
             error_log('connect.json write failed');
         }
-        connect_done(true, 'published', 'Thanks! Your get-together is now on the Let’s Connect board.');
+        connect_done(true, 'published', 'Thanks! Your get-together is now on the Let’s Connect board.' . $flyerNote);
     }
-    connect_done(true, 'held', $heldMsg);
+    connect_done(true, 'held', $heldMsg . ($prep && $flyerOk ? ' Your flyer is checked at the same time.' : $flyerNote));
 } catch (Throwable $e) {
     error_log('connect failed: ' . get_class($e));
     connect_done(false, 'error', 'Your listing could not be saved just now. Please try again shortly.', 500);
