@@ -224,6 +224,18 @@
       Object.keys(j.districts).forEach(function (d) {
         var r = j.districts[d];
         setStatus("school:" + d, SCHOOL_KIND[r.kind] || "unknown", r.label, r.note_text || "");
+        if ((r.kind === "check" || r.kind === "unknown") && r.link) {
+          $all('[data-live-note="school:' + d + '"]').forEach(function (el) {
+            el.textContent = "";
+            el.appendChild(document.createTextNode("Check "));
+            var a = document.createElement("a");
+            a.href = r.link; a.target = "_blank"; a.rel = "noopener";
+            try { a.textContent = (new URL(r.link)).hostname.replace(/^www\./, ""); }
+            catch (e) { a.textContent = "the district site"; }
+            el.appendChild(a);
+            el.appendChild(document.createTextNode(" for updates."));
+          });
+        }
       });
     })["catch"](function () {});
     getJSON("data/impacts_pulse.json").then(function (j) {
