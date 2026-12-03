@@ -87,6 +87,11 @@ html:not(.nb-js) .nb-panel { scroll-margin-top: calc(var(--header-h) + 1rem); }
 .nb-form input:focus-visible, .nb-form select:focus-visible, .nb-form textarea:focus-visible,
 .nb-relay input:focus-visible, .nb-relay textarea:focus-visible { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.45); }
 .nb-form input[type="file"] { font-size: 0.95rem; }
+.nb-preview { margin-top: 0.45rem; }
+.nb-preview[hidden] { display: none; }
+.nb-preview img { display: block; max-width: 100%; max-height: 220px; height: auto; border-radius: 8px; border: 1px solid var(--card-border); }
+.nb-field--file input[type="file"] { max-width: 100%; }
+.nb-card--shoutout .nb-card__photo img { height: auto; max-height: 280px; }
 .nb-opt { font-weight: 500; color: var(--muted); }
 .nb-hint { margin: 0; font-size: 0.82rem; color: var(--muted); }
 .nb-seg { display: flex; gap: 0.6rem; margin: 0; padding: 0; border: 0; }

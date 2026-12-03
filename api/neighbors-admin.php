@@ -2,8 +2,8 @@
 /**
  * Token-protected moderation hook for the Community Board.
  * Used by fox-valley-digest/neighbors_queue.py and the daily build. Sends no email.
- * Actions: export, messages, message_status, published, set_status, reunited,
- *          refresh, purge_test.
+ * Actions: export, messages, message_status, published, set_status (optional alt for a photo), photo_fetch,
+ *          reject_photo, reunited, refresh, purge_test.
  */
 declare(strict_types=1);
 require __DIR__ . '/neighbors-lib.php';
@@ -46,7 +46,7 @@ function nb_admin_row(array $r): array {
     ];
 }
 
-function nb_sync_photo(PDO $pdo, int $id, bool $publish): void {
+function nb_sync_photo(PDO $pdo, int $id, bool $publish, string $alt = ''): void {
     $st = $pdo->prepare('SELECT photo, photo_status FROM neighbors_posts WHERE id = ?');
     $st->execute([$id]);
     $row = $st->fetch(PDO::FETCH_ASSOC);
@@ -54,6 +54,9 @@ function nb_sync_photo(PDO $pdo, int $id, bool $publish): void {
         return;
     }
     $meta = json_decode((string)($row['photo'] ?? ''), true) ?: [];
+    if ($alt !== '') {
+        $meta['alt'] = mb_substr(trim(strip_tags($alt)), 0, 160);
+    }
     if ($publish) {
         $pub = nb_publish_photo($id, $meta);
         if ($pub) {
@@ -114,13 +117,55 @@ if ($action === 'set_status') {
     if (!$st->fetchColumn()) {
         poll_json(['ok' => false, 'error' => 'not found', 'id' => $id], 404);
     }
-    $pdo->prepare('UPDATE neighbors_posts SET status = ?, hold_reason = IF(? = \'published\', NULL, hold_reason) WHERE id = ?')->execute([$status, $status, $id]);
     try {
-        nb_sync_photo($pdo, $id, $status === 'published' && empty($body['keep_photo_held']));
+        // Decide in PHP: comparing a bound parameter to a literal in SQL fails with "Illegal mix of collations" on this server.
+        if ($status === 'published') {
+            $pdo->prepare('UPDATE neighbors_posts SET status = ?, hold_reason = NULL WHERE id = ?')->execute([$status, $id]);
+        } else {
+            $pdo->prepare('UPDATE neighbors_posts SET status = ? WHERE id = ?')->execute([$status, $id]);
+        }
+    } catch (Throwable $e) {
+        error_log('neighbors set_status failed: ' . $e->getMessage());
+        poll_json(['ok' => false, 'error' => 'database update failed: ' . ($e instanceof PDOException ? (string)($e->errorInfo[2] ?? $e->getCode()) : get_class($e))], 500);
+    }
+    try {
+        nb_sync_photo($pdo, $id, $status === 'published' && empty($body['keep_photo_held']), (string)($body['alt'] ?? ''));
     } catch (Throwable $e) {
         error_log('neighbors photo sync failed: ' . $e->getMessage());
     }
     poll_json(['ok' => true, 'id' => $id, 'status' => $status, 'live' => nb_write_json($pdo)]);
+}
+
+/* Screening copy of a held photo (private web-size JPEG, base64) so the reviewer can look at it. */
+if ($action === 'photo_fetch') {
+    $id = (int)($body['id'] ?? 0);
+    $st = $pdo->prepare('SELECT photo_status FROM neighbors_posts WHERE id = ?');
+    $st->execute([$id]);
+    $ps = $st->fetchColumn();
+    if ($ps === false) {
+        poll_json(['ok' => false, 'error' => 'not found', 'id' => $id], 404);
+    }
+    $file = nb_private_dir() . '/' . $id . '.jpg';
+    if (!is_file($file)) {
+        poll_json(['ok' => false, 'error' => 'no photo on file', 'photo_status' => (string)$ps], 404);
+    }
+    poll_json(['ok' => true, 'id' => $id, 'photo_status' => (string)$ps, 'jpg_b64' => base64_encode((string)file_get_contents($file))]);
+}
+
+/* Photo failed screening: delete its files and keep the post (the text is still reviewed on its own). */
+if ($action === 'reject_photo') {
+    $id = (int)($body['id'] ?? 0);
+    $st = $pdo->prepare('SELECT photo_status FROM neighbors_posts WHERE id = ?');
+    $st->execute([$id]);
+    $ps = $st->fetchColumn();
+    if ($ps === false) {
+        poll_json(['ok' => false, 'error' => 'not found', 'id' => $id], 404);
+    }
+    if (!in_array($ps, ['held', 'published'], true)) {
+        poll_json(['ok' => false, 'error' => 'no photo to reject', 'photo_status' => (string)$ps], 409);
+    }
+    $removed = nb_reject_photo($pdo, $id, (string)($body['reason'] ?? 'other'));
+    poll_json(['ok' => true, 'id' => $id, 'files_removed' => $removed, 'live' => nb_write_json($pdo)]);
 }
 
 if ($action === 'reunited') {

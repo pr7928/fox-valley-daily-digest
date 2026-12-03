@@ -127,8 +127,10 @@
     var fig = "", ph = it.photo || null;
     if (ph && safePhoto(ph.thumb)) {
       var full = safePhoto(ph.src) || safePhoto(ph.thumb);
+      var alt = String(ph.alt || "").trim() ||
+        (board === "shoutout" ? "Photo shared with the Shout-Out for " + (it.title || "this post") : "Photo for " + (it.title || "this post"));
       fig = '<a class="nb-card__photo" href="' + esc(full) + '" target="_blank" rel="noopener noreferrer"><img src="' + esc(safePhoto(ph.thumb)) +
-        '" alt="Photo for ' + esc(it.title || "this post") + '" loading="lazy" width="' + esc(ph.w || 480) + '" height="' + esc(ph.h || 360) + '"></a>';
+        '" alt="' + esc(alt) + '" loading="lazy" decoding="async" width="' + esc(ph.w || 480) + '" height="' + esc(ph.h || 360) + '"></a>';
     }
     var meta = [];
     if (board === "pet") {
@@ -227,7 +229,36 @@
     if (extra) Object.keys(extra).forEach(function (k) { fd.set(k, extra[k]); });
     return fetch(form.getAttribute("action") || "/api/neighbors.php", {
       method: "POST", body: fd, credentials: "same-origin", headers: { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" }
-    }).then(function (r) { return r.json().catch(function () { return { ok: false, message: "Something went wrong. Please try again." }; }); });
+    }).then(function (r) {
+      return r.json().catch(function () {
+        return { ok: false, message: r.status === 413 ? "That photo is too large. Please send one under 10 MB, or send your post without a photo." : "Something went wrong. Please try again." };
+      });
+    });
+  }
+  /* Optional photo (Shout-Outs): same limits and preview as the Reader Photos form. */
+  var PHOTO_MAX = 10 * 1024 * 1024;
+  function initPhoto(form) {
+    var file = $("[data-nb-photo]", form), prev = $("[data-nb-preview]", form);
+    if (!file) return;
+    var url = null;
+    function clear() {
+      if (url && window.URL) { URL.revokeObjectURL(url); url = null; }
+      if (prev) { prev.hidden = true; var im = $("img", prev); if (im) im.removeAttribute("src"); }
+    }
+    file.addEventListener("change", function () {
+      var e = $(".nb-form__error", form); if (e) e.hidden = true;
+      var f = file.files && file.files[0];
+      clear();
+      if (!f) return;
+      if (f.size > PHOTO_MAX) { showError(form, "That photo is larger than 10 MB. Please choose a smaller one."); file.value = ""; return; }
+      if (f.type && !/^image\//.test(f.type)) { showError(form, "That file isn’t a photo. Please choose a JPEG, PNG, WebP, or HEIC image."); file.value = ""; return; }
+      if (prev && window.URL && /jpe?g|png|webp|gif/i.test(f.type || "")) {
+        url = URL.createObjectURL(f);
+        $("img", prev).src = url;
+        prev.hidden = false;
+      }
+    });
+    form.addEventListener("reset", clear);
   }
   function showError(form, msg) {
     var e = $(".nb-form__error", form);
@@ -237,6 +268,7 @@
     $$("[data-nb-form]").forEach(function (form) {
       var started = $('input[name="started"]', form);
       if (started) started.value = String(Date.now());
+      initPhoto(form);
       var contact = $("[data-nb-contact]", form), phone = $("[data-nb-phone]", form);
       if (contact && phone) {
         var sync = function () { phone.hidden = contact.value !== "phone"; $("input", phone).required = contact.value === "phone"; };

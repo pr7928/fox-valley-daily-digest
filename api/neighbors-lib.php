@@ -33,6 +33,9 @@ const NB_POST_DAYS = 60;
 const NB_DAILY_AUTOPUBLISH = 20;
 const NB_PHOTO_MAX_BYTES = 8388608;
 const NB_PHOTO_MIN_EDGE = 400;
+// Shout-Out photos follow the Reader Photos rules (photo-lib.php): 10 MB, at least 600 px.
+const NB_SHOUTOUT_PHOTO_MAX_BYTES = PHOTO_MAX_BYTES;
+const NB_SHOUTOUT_PHOTO_MIN_EDGE = 600;
 const NB_LOCAL_ZIPS = ['60510', '60134', '60174', '60175', '60119', '60539', '60185', '60184'];
 const NB_BOUNDS = [41.78, -88.45, 42.00, -88.18];
 const NB_TOWN_CENTERS = [
@@ -296,6 +299,7 @@ function nb_public_row(array $r, DateTimeImmutable $now): array {
                 'src' => (string)$ph['src'],
                 'thumb' => str_starts_with($thumb, '/images/neighbors/') ? $thumb : (string)$ph['src'],
                 'w' => (int)($ph['w'] ?? 0), 'h' => (int)($ph['h'] ?? 0),
+                'alt' => mb_substr(trim(strip_tags((string)($ph['alt'] ?? ''))), 0, 160),
             ];
         }
     }
@@ -422,8 +426,8 @@ function nb_public_dir(): string {
 }
 
 /** Returns [tmpWeb, tmpThumb, w, h]; throws RuntimeException with a short code. */
-function nb_reencode_upload(string $tmpPath, int $size): array {
-    if ($size <= 0 || $size > NB_PHOTO_MAX_BYTES) {
+function nb_reencode_upload(string $tmpPath, int $size, int $maxBytes = NB_PHOTO_MAX_BYTES, int $minEdge = NB_PHOTO_MIN_EDGE): array {
+    if ($size <= 0 || $size > $maxBytes) {
         throw new RuntimeException('photo too large');
     }
     $type = photo_sniff_type($tmpPath);
@@ -438,7 +442,7 @@ function nb_reencode_upload(string $tmpPath, int $size): array {
     $dims = photo_reencode($tmpPath, $type, $tmpWeb, $tmpThumb);
     $w = (int)($dims[0] ?? 0);
     $h = (int)($dims[1] ?? 0);
-    if ($w < NB_PHOTO_MIN_EDGE && $h < NB_PHOTO_MIN_EDGE) {
+    if ($w < $minEdge && $h < $minEdge) {
         @unlink($tmpWeb);
         @unlink($tmpThumb);
         throw new RuntimeException('photo too small');
@@ -495,6 +499,9 @@ function nb_publish_photo(int $id, array $meta): ?array {
     }
     $th = is_file("$priv/$id-thumb.jpg") ? "$priv/$id-thumb.jpg" : $src;
     $out = ['w' => (int)($meta['w'] ?? 0), 'h' => (int)($meta['h'] ?? 0)];
+    if (!empty($meta['alt'])) {
+        $out['alt'] = mb_substr(trim(strip_tags((string)$meta['alt'])), 0, 160);
+    }
     foreach ([['src', $src, "$id"], ['thumb', $th, "$id-thumb"]] as [$k, $from, $name]) {
         if (nb_write_webp($from, "$pub/$name.webp")) {
             $out[$k] = "/images/neighbors/$name.webp";
@@ -527,6 +534,19 @@ function nb_delete_photo(int $id): void {
     } catch (Throwable $e) {
         // continue
     }
+}
+
+/** Screening failed: delete both stored copies (private and public) and keep a metadata-only row. */
+function nb_reject_photo(PDO $pdo, int $id, string $reason): int {
+    $before = 0;
+    foreach (glob(nb_private_dir() . '/' . $id . '{.,-thumb.}*', GLOB_BRACE) ?: [] as $p) {
+        $before++;
+    }
+    nb_delete_photo($id);
+    $reason = mb_substr(preg_replace('/[^a-z0-9 _-]/i', '', $reason) ?? '', 0, 40);
+    $pdo->prepare("UPDATE neighbors_posts SET photo = NULL, photo_status = 'rejected', hold_reason = ? WHERE id = ? AND photo_status IN ('held','published')")
+        ->execute([mb_substr('photo rejected' . ($reason !== '' ? ': ' . $reason : ''), 0, 250), $id]);
+    return $before;
 }
 
 function nb_incoming_photo(): ?array {

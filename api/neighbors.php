@@ -95,6 +95,11 @@ if ($method !== 'POST') {
 if (!poll_origin_ok()) {
     nb_done(false, 'error', 'Invalid request.', 403);
 }
+// A body larger than post_max_size arrives with empty $_POST/$_FILES; say so instead of a confusing form error.
+$bodyLen = (int)($_SERVER['CONTENT_LENGTH'] ?? 0);
+if ($bodyLen > PHOTO_MAX_BYTES + 262144 || ($bodyLen > 0 && empty($_POST) && empty($_FILES))) {
+    nb_done(false, 'error', 'That photo is too large. Please send one under 10 MB, or send your post without a photo.', 413);
+}
 
 /* Report a post: it goes back on hold right away. */
 $reportId = (int)($_POST['report_id'] ?? 0);
@@ -259,24 +264,30 @@ if (nb_is_test($message) && !nb_is_test($title)) {
 $incoming = nb_incoming_photo();
 $encoded = null;
 if ($incoming) {
+    // Shout-Outs use the Reader Photos limits (10 MB, 600 px); Milestones and Pets keep 8 MB and 400 px.
+    $maxBytes = $board === 'shoutout' ? NB_SHOUTOUT_PHOTO_MAX_BYTES : NB_PHOTO_MAX_BYTES;
+    $minEdge = $board === 'shoutout' ? NB_SHOUTOUT_PHOTO_MIN_EDGE : NB_PHOTO_MIN_EDGE;
+    $maxLabel = $board === 'shoutout' ? '10 MB' : '8 MB';
     $e = (int)$incoming['error'];
-    if ($e === UPLOAD_ERR_INI_SIZE || $e === UPLOAD_ERR_FORM_SIZE || $incoming['size'] > NB_PHOTO_MAX_BYTES) {
-        $err('The photo must be 8 MB or smaller.');
+    if ($e === UPLOAD_ERR_INI_SIZE || $e === UPLOAD_ERR_FORM_SIZE || $incoming['size'] > $maxBytes) {
+        nb_done(false, 'error', "That photo is too large. Please send one under $maxLabel, or send your post without a photo.", 413);
     }
     if ($e !== UPLOAD_ERR_OK || !is_uploaded_file($incoming['tmp_name'])) {
-        $err('The photo could not be uploaded. Please try a JPEG, PNG, HEIC, or WebP file.');
-    }
-    if ($board === 'shoutout') {
-        $err('Shout-Outs don’t take photos. Please remove the photo and try again.');
+        $err('The photo could not be uploaded. Please try again, or send your post without a photo.');
     }
     try {
-        $encoded = nb_reencode_upload($incoming['tmp_name'], $incoming['size']);
+        $encoded = nb_reencode_upload($incoming['tmp_name'], $incoming['size'], $maxBytes, $minEdge);
     } catch (Throwable $ex) {
         $m = $ex->getMessage();
-        if ($m === 'photo too small') $err('Please use a photo at least 400 pixels on the long edge.');
-        if ($m === 'heic unsupported') $err('This server could not read that HEIC photo. Please upload a JPEG, PNG, or WebP instead.');
-        if ($m === 'photo too large') $err('The photo must be 8 MB or smaller.');
-        $err('The photo could not be read. Please use a JPEG, PNG, HEIC, or WebP file.');
+        if ($m === 'photo too small') $err("That photo is too small. Please use one at least $minEdge pixels on the long edge.");
+        if ($m === 'heic unsupported') {
+            nb_done(false, 'error', 'We can’t read HEIC files yet. On iPhone, choose “Most Compatible” in Settings › Camera › Formats, or send a JPEG, PNG, or WebP.', 415);
+        }
+        if ($m === 'photo too large') nb_done(false, 'error', "That photo is too large. Please send one under $maxLabel, or send your post without a photo.", 413);
+        if ($m === 'photo type not allowed') {
+            nb_done(false, 'error', 'That file does not look like a photo. Please send a JPEG, PNG, WebP, or HEIC image.', 415);
+        }
+        $err('We couldn’t read that image. Please try a different JPEG, PNG, or WebP.');
     }
 }
 $cleanup = function () use (&$encoded): void {
@@ -308,6 +319,9 @@ try {
     if ($tooFast) $reasons[] = 'sent too fast';
     if ($board !== 'pet') {
         $reasons[] = 'review before posting';
+        if ($encoded) {
+            $reasons[] = 'photo for review';
+        }
     }
     $status = $reasons ? 'held' : 'published';
 
@@ -360,7 +374,7 @@ try {
         }
         nb_done(true, 'published', $msg, 200, $extra + ['id' => $id]);
     }
-    nb_done(true, 'held', $heldMsg, 200, $extra);
+    nb_done(true, 'held', $encoded ? $heldMsg . ' Your photo is checked at the same time.' : $heldMsg, 200, $extra);
 } catch (Throwable $e) {
     $cleanup();
     error_log('neighbors failed: ' . get_class($e) . ' ' . $e->getMessage());
