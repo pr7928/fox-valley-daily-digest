@@ -10,7 +10,7 @@
 .gl-filter label { font: 600 0.95rem var(--font-ui); color: var(--navy); }
 .gl-filter select { min-height: 44px; min-width: 14rem; max-width: 100%; padding: 0.4rem 2.1rem 0.4rem 0.7rem; border: 1px solid var(--card-border, #d9d1c3); border-radius: 8px; background: #fff; color: var(--navy); font: 500 0.95rem var(--font-ui); appearance: auto; }
 .gl-filter-empty { text-align: center; margin: 1rem 0 0; color: var(--muted); }
-.gl-month[hidden], .gl-item[hidden], .gl-cont__row[hidden], .gl-filter-empty[hidden], .gl-cont__more[hidden], .gl-cont__place[hidden] { display: none; }
+.gl-month[hidden], .gl-item[hidden], .gl-cont__row[hidden], .gl-filter-empty[hidden], .gl-cont__place[hidden] { display: none; }
 @media (max-width: 390px) {
   .gl-filter { justify-content: stretch; }
   .gl-filter select { width: 100%; min-width: 0; }
@@ -152,17 +152,13 @@ html:not(.gl-vote-on) .gl-vote { display: none; }
 .gl-cont__row { position: relative; }
 .gl-cont__place { position: absolute; z-index: 2; top: 0.45rem; left: 0.45rem; display: inline-flex; align-items: center; justify-content: center; min-width: 1.5rem; height: 1.5rem; padding: 0 0.3rem; border-radius: 999px; background: var(--navy); color: #FFFCF7; font: 700 0.78rem var(--font-ui); letter-spacing: 0.02em; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28); pointer-events: none; }
 .gl-cont__place:empty { display: none; }
-.gl-cont__more { margin: 0.9rem 0 0; }
-.gl-cont__more summary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.35rem 1rem; border: 1px solid var(--gold); border-radius: 999px; background: var(--paper); color: var(--navy); font: 700 0.92rem var(--font-ui); cursor: pointer; list-style: none; }
-.gl-cont__more summary::-webkit-details-marker { display: none; }
-.gl-cont__more summary:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
-.gl-cont__more summary:hover { background: var(--gold-soft); }
-.gl-cont__more-lead { margin: 0.75rem 0 0.6rem; color: var(--muted); line-height: 1.5; max-width: 52rem; }
-.gl-cont--all { margin-top: 0.2rem; }
+.gl-cont__below { margin: 0.85rem 0 0; color: var(--muted); line-height: 1.5; max-width: 52rem; }
+.gl-cont__below a { color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 0.15em; }
+.gl-cont__below a:hover { color: var(--gold-text); }
+.gl-cont__below a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 @media (max-width: 899px) {
   .gl-cont__place { top: 0.35rem; left: 0.35rem; min-width: 1.35rem; height: 1.35rem; font-size: 0.72rem; }
 }
-@media (pointer: coarse) { .gl-cont__more summary { min-height: 44px; } }
 
 
 /* Winner banner */

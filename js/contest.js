@@ -2,7 +2,7 @@
    Talks to /api/photo-contest.php for the visitor's vote and token, and to
    /api/photo-contest-status.php (cached, about once a minute) for live Top 4 counts.
    One vote per visitor per month is enforced on the server; this script shows the
-   four highest-voted photos and lets readers vote for any eligible entry.
+   four highest-voted photos. Readers vote for any eligible photo in the gallery below.
    Plain ES5 so it runs in every browser. */
 (function () {
   "use strict";
@@ -115,14 +115,19 @@
 
   function contestRows() {
     if (!section) { return []; }
-    return Array.prototype.slice.call(section.querySelectorAll("[data-contender]"));
+    var rows = Array.prototype.slice.call(section.querySelectorAll("[data-contenders] [data-contender]"));
+    var poolEl = section.querySelector("[data-contest-pool]");
+    if (poolEl && poolEl.content) {
+      rows = rows.concat(Array.prototype.slice.call(poolEl.content.querySelectorAll("[data-contender]")));
+    }
+    return rows;
   }
 
   function placeRows() {
     if (!section) { return; }
     var list = section.querySelector("[data-contenders]");
-    var moreList = section.querySelector("[data-contenders-all]");
-    var wrap = section.querySelector("[data-contest-more]");
+    var poolEl = section.querySelector("[data-contest-pool]");
+    var pool = poolEl && poolEl.content ? poolEl.content : null;
     if (!list) { return; }
     var n = parseInt(list.getAttribute("data-top-n"), 10) || TOP_N;
     var rows = contestRows();
@@ -142,10 +147,10 @@
         list.appendChild(row);
       } else {
         if (place) { place.textContent = ""; place.hidden = true; }
-        if (moreList) { moreList.appendChild(row); }
+        if (pool) { pool.appendChild(row); }
+        else { row.hidden = true; list.appendChild(row); }
       }
     }
-    if (wrap) { wrap.hidden = order.length <= n; }
   }
 
   function render() {
