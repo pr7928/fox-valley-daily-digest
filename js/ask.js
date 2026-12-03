@@ -173,6 +173,14 @@
       area.addEventListener("input", update);
       update();
     }
+    if (area && area.hasAttribute("data-ask-grow") && !form.classList.contains("ask-form--compact")) {
+      var grow = function () {
+        area.style.height = "auto";
+        area.style.height = Math.max(area.scrollHeight, 48) + "px";
+      };
+      area.addEventListener("input", grow);
+      grow();
+    }
 
     var box = form.closest(".side-card--ask, .ask-panel");
     var thanks = box && box.querySelector(".ask-thanks");
