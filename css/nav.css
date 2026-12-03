@@ -618,7 +618,21 @@ html:not(.fv-nav-js) .nav__more:focus-within > .nav__menu { display: block; }
 .poll-card__foot { margin: 0.25rem 0 0; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
   font: 600 0.76rem/1.2 var(--font-ui); color: var(--muted); white-space: nowrap; }
 .poll-card__foot span:first-child { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.poll-card__foot a { flex: none; min-height: 44px; display: inline-flex; align-items: center; font-size: 0.8rem; }
+.poll-card__foot a { flex: none; min-height: 0; padding: 0.15rem 0; display: inline-flex; align-items: center; font-size: 0.8rem; }
+/* Teaser/closed poll (Paul, Dec. 3, 2026): the body is only one short line, so the
+   old 44px min-height on "All Polls" puffed the row with empty space under the
+   question. Hug the text. Touch/phone rules below keep a 44px hit area. */
+.poll-card--compact .poll-card__body:has(> .poll-card__foot:only-child) {
+  padding: 0.35rem 0.7rem 0.3rem;
+}
+.poll-card--compact .poll-card__body:has(> .poll-card__foot:only-child) .poll-card__foot { margin-top: 0; }
+@media (pointer: coarse), (max-width: 720px) {
+  .poll-card--compact .poll-card__foot a { min-height: 44px; padding: 0; }
+  .poll-card--compact .poll-card__body:has(> .poll-card__foot:only-child) {
+    padding-top: 0.15rem;
+    padding-bottom: 0.15rem;
+  }
+}
 .poll-card--compact .poll-card__note { margin-top: 0.25rem; }
 .poll-card--compact .poll-choice { margin: 0 0 0.45rem; padding: 0.4rem 0.6rem; font-size: 0.88rem; }
 .poll-card--compact .poll-bar { margin: 0 0 0.4rem; }
@@ -782,7 +796,7 @@ html:not(.fv-nav-js) .nav__more:focus-within > .nav__menu { display: block; }
 }
 .listings-card--fv .listings-card__head {
   display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
-  padding: 0.55rem 0.9rem 0.5rem; background: var(--navy); border-bottom: 3px solid var(--gold);
+  padding: var(--sidebar-pad-y, 0.4rem) var(--sidebar-pad, 0.75rem); background: var(--navy); border-bottom: 3px solid var(--gold);
 }
 .listings-card--fv .listings-card__kicker {
   margin: 0 0 0.12rem; font: 700 0.66rem/1.2 var(--font-ui); letter-spacing: 0.08em;
@@ -793,11 +807,11 @@ html:not(.fv-nav-js) .nav__more:focus-within > .nav__menu { display: block; }
   line-height: 1.25; letter-spacing: -0.02em; color: #FFFCF7;
 }
 .listings-card--fv .listings-card__mark { flex: none; width: 30px; height: 30px; padding: 3px; border-radius: 8px; background: #FFFCF7; }
-.listings-card--fv .listings-card__list { margin: 0; padding: 0.35rem 0.5rem 0.45rem; list-style: none; }
+.listings-card--fv .listings-card__list { margin: 0; padding: 0.2rem var(--sidebar-pad-y, 0.4rem) 0.3rem; list-style: none; }
 .listings-card--fv .listings-card__list li + li { border-top: 1px solid var(--card-border); }
 .listings-card--fv .listings-card__link {
-  display: flex; flex-direction: row; align-items: center; gap: 0.65rem; min-height: 48px;
-  margin: 0; padding: 0.45rem 0.4rem; border: 0; border-radius: 10px; background: transparent;
+  display: flex; flex-direction: row; align-items: center; gap: 0.55rem; min-height: 0;
+  margin: 0; padding: 0.35rem 0.35rem; border: 0; border-radius: 10px; background: transparent;
   color: var(--navy); text-decoration: none;
 }
 .listings-card--fv .listings-card__link + .listings-card__link { margin-top: 0; }
@@ -814,11 +828,15 @@ html:not(.fv-nav-js) .nav__more:focus-within > .nav__menu { display: block; }
 .listings-card--fv .listings-card__link:hover .listings-card__icon { background: var(--navy); color: var(--gold-on-navy); }
 .listings-card--fv .listings-card__link:hover .listings-card__go { transform: translateX(3px); }
 .listings-card--fv .listings-card__link:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+@media (pointer: coarse), (max-width: 720px) {
+  .listings-card--fv .listings-card__link { min-height: 44px; }
+}
 @media (prefers-reduced-motion: reduce) { .listings-card--fv .listings-card__go { transition: none; } }
 /* ---- Free Weekly Newsletter sidebar card, under Search (site_search.newsletter_card_html, Dec. 1, 2026) ---- */
 .sidebar-search-block > .side-card--newsletter {
-  display: flex; align-items: center; gap: 0.7rem; margin: 0; padding: 0.7rem 0.8rem 0.7rem 0.75rem;
-  box-sizing: border-box; width: 100%; min-height: 64px; text-decoration: none; color: #FFFCF7;
+  display: flex; align-items: center; gap: 0.6rem; margin: 0;
+  padding: var(--sidebar-pad-y, 0.4rem) var(--sidebar-pad, 0.75rem);
+  box-sizing: border-box; width: 100%; min-height: 0; text-decoration: none; color: #FFFCF7;
   background: var(--navy); border: 2px solid var(--gold); border-radius: var(--radius, 14px);
   background-image: radial-gradient(120% 160% at 100% 0%, rgba(201, 162, 39, 0.22) 0%, transparent 55%);
   box-shadow: 0 10px 26px rgba(11, 61, 92, 0.1); transition: transform 0.15s ease, box-shadow 0.15s ease;

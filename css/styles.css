@@ -1898,7 +1898,13 @@ a.edition:hover {
 }
 
 /* ---------- Weekly poll sidebar (homepage + section pages) ---------- */
-:root { --sidebar-w: 19.5rem; --tap: 44px; --sidebar-gap: 14px; }
+:root {
+  --sidebar-w: 19.5rem;
+  --tap: 44px;
+  --sidebar-gap: 14px;
+  --sidebar-pad: 0.75rem;   /* horizontal padding inside sidebar cards */
+  --sidebar-pad-y: 0.4rem;  /* vertical padding inside sidebar cards */
+}
 
 .page-shell {
   display: grid;
@@ -2416,7 +2422,7 @@ a.edition:hover {
   .side-card--ask { grid-column: 1 / -1; }
 }
 @media (max-width: 767px) {
-  :root { --sidebar-gap: 12px; }
+  :root { --sidebar-gap: 12px; --sidebar-pad: 0.65rem; --sidebar-pad-y: 0.35rem; }
   .page-shell .top-stories {
     grid-template-columns: 1fr;
     grid-template-rows: none;
