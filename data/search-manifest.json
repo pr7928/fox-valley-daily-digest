@@ -1,12 +1,12 @@
 {
   "ok": true,
-  "built_at": "2026-12-03T14:13:22-06:00",
+  "built_at": "2026-12-03T11:52:02-06:00",
   "timezone": "America/Chicago",
   "asset_v": "102",
   "index_version": "102",
   "index_url": "/data/search-index.json?v=102",
-  "entries": 963,
-  "pages": 102,
+  "entries": 957,
+  "pages": 98,
   "urls": [
     "/",
     "about/",
@@ -76,8 +76,6 @@
     "newsletter.html",
     "newsletter/archive/",
     "newsletter/sample.html",
-    "newsletters/",
-    "newsletters/manage/",
     "photo/",
     "photo/2026-12-01.html",
     "photo/2026-12-03-2.html",
@@ -90,7 +88,6 @@
     "polls/",
     "quiz-bowl/",
     "real-estate/",
-    "real-estate/for-sale-by-owner/",
     "sections/attractions.html",
     "sections/city-business.html",
     "sections/city-events.html",
@@ -108,7 +105,6 @@
     "submit/",
     "trivia/",
     "visit/",
-    "web-design/",
     "welcome/"
   ]
 }
