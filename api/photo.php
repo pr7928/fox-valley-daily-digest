@@ -84,7 +84,7 @@ if ($caption === '' || mb_strlen($caption) < 3) {
     photo_done(false, 'Please add a short caption (what are we looking at?).', 400);
 }
 if (!isset(PHOTO_CITIES[$city])) {
-    photo_done(false, 'Please choose Batavia, Geneva, or St. Charles.', 400);
+    photo_done(false, 'Please choose Batavia, Geneva, St. Charles, or Outside the Tri-Cities.', 400);
 }
 if ($credit === '') {
     photo_done(false, 'Please tell us the name to credit the photo to.', 400);

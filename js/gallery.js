@@ -223,6 +223,41 @@
     });
   });
 
+
+  // Location filter: All Locations, the three towns, and Outside the Tri-Cities.
+  (function enhanceFilter() {
+    var sel = document.getElementById("gl-filter-city");
+    if (!sel) return;
+    var empty = document.querySelector("[data-gl-empty]");
+    function apply() {
+      var v = sel.value;
+      var tiles = document.querySelectorAll(".gl-item");
+      var shown = 0;
+      Array.prototype.forEach.call(tiles, function (item) {
+        var hide = !!(v && (item.getAttribute("data-city") || "") !== v);
+        item.hidden = hide;
+        if (!hide) shown += 1;
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".gl-month"), function (sec) {
+        sec.hidden = !sec.querySelector(".gl-item:not([hidden])");
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".gl-cont__row"), function (row) {
+        row.hidden = !!(v && (row.getAttribute("data-city") || "") !== v);
+      });
+      if (empty) empty.hidden = shown !== 0;
+      var jump = document.querySelector(".gl-jump");
+      if (jump) {
+        Array.prototype.forEach.call(jump.querySelectorAll("a[href^='#']"), function (a) {
+          var id = (a.getAttribute("href") || "").slice(1);
+          var target = id && document.getElementById(id);
+          if (target && target.classList.contains("gl-month")) a.hidden = !!target.hidden;
+        });
+      }
+    }
+    sel.addEventListener("change", apply);
+    apply();
+  })();
+
   // Deep links: /photos/#photo-KEY, /photos/#KEY and /photos/?open=KEY scroll to the photo and open it.
   // Month anchors (#2026-12), the contest, and the winner banner are ordinary page jumps.
   var rawHash = (location.hash || "").replace(/^#/, "");

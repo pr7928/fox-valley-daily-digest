@@ -14,7 +14,7 @@ const PHOTO_MAX_BYTES = 10485760;      // 10 MB
 const PHOTO_MAX_PIXELS = 60000000;     // 60 MP decode guard
 const PHOTO_WEB_EDGE = 1600;
 const PHOTO_THUMB_EDGE = 480;
-const PHOTO_CITIES = ['batavia' => 'Batavia', 'geneva' => 'Geneva', 'st-charles' => 'St. Charles'];
+const PHOTO_CITIES = ['batavia' => 'Batavia', 'geneva' => 'Geneva', 'st-charles' => 'St. Charles', 'outside' => 'Outside the Tri-Cities'];
 
 function photo_init_schema(PDO $pdo): void {
     $pdo->exec("CREATE TABLE IF NOT EXISTS photo_submissions (

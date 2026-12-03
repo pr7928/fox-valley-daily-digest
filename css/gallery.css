@@ -5,6 +5,17 @@
 .gl-head .rp-title { margin-bottom: 0.4rem; }
 .gl-lead { margin: 0 0 0.9rem; color: var(--muted); font-size: 1.05rem; line-height: 1.5; }
 .gl-actions { margin: 0; }
+
+.gl-filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 0.75rem; margin: 0.9rem 0 0; }
+.gl-filter label { font: 600 0.95rem var(--font-ui); color: var(--navy); }
+.gl-filter select { min-height: 44px; min-width: 14rem; max-width: 100%; padding: 0.4rem 2.1rem 0.4rem 0.7rem; border: 1px solid var(--card-border, #d9d1c3); border-radius: 8px; background: #fff; color: var(--navy); font: 500 0.95rem var(--font-ui); appearance: auto; }
+.gl-filter-empty { text-align: center; margin: 1rem 0 0; color: var(--muted); }
+.gl-month[hidden], .gl-item[hidden], .gl-cont__row[hidden], .gl-filter-empty[hidden] { display: none; }
+@media (max-width: 390px) {
+  .gl-filter { justify-content: stretch; }
+  .gl-filter select { width: 100%; min-width: 0; }
+}
+
 .gl-section { margin-top: 1.8rem; }
 .gl-section__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; margin-bottom: 0.8rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--gold); }
 .gl-section__head h2 { margin: 0; font-family: var(--font-display); color: var(--navy); font-size: 1.5rem; }
