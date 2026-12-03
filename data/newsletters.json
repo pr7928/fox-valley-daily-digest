@@ -1,0 +1,31 @@
+{
+ "newsletters": [
+  {
+   "id": "weekend",
+   "name": "Weekend Newsletter",
+   "schedule": "Fridays at noon",
+   "description": "Hand-picked events, theater, and school happenings from Friday afternoon through Sunday in Batavia, Geneva, and St. Charles.",
+   "active": true,
+   "default_checked": true,
+   "sample_url": "/newsletter.html#sample"
+  },
+  {
+   "id": "midweek",
+   "name": "Midweek Bites",
+   "schedule": "Wednesdays at 10 AM",
+   "description": "New deals from local mom-and-pop shops, the latest Community Board Shout-Outs, and the Photo of the Month leaders, with a nudge to go vote.",
+   "active": true,
+   "default_checked": true,
+   "sample_url": ""
+  },
+  {
+   "id": "monthly",
+   "name": "Best of the Fox Valley",
+   "schedule": "Last day of each month at 5 PM",
+   "description": "The month's Photo of the Month winner, the most-read stories, and Business Spotlight features, all in one look back.",
+   "active": true,
+   "default_checked": true,
+   "sample_url": ""
+  }
+ ]
+}
