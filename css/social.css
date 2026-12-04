@@ -1,3 +1,7 @@
+/* SOCIAL ICONS OFF (Paul, Dec. 4, 2026). Fallback for any page the build has not refreshed yet.
+   Remove this rule and set SOCIAL_ICONS_ACTIVE = True in fox-valley-digest/social_icons.py to turn them back on. */
+.footer__social, .rp-share { display: none !important; }
+
 /* Non-linked social platform icons in the site footer. Decorative only. */
 .footer__social {
   margin-top: 1.5rem;
