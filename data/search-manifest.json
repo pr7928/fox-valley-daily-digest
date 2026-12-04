@@ -1,12 +1,12 @@
 {
   "ok": true,
-  "built_at": "2026-12-04T08:29:50-06:00",
+  "built_at": "2026-12-04T09:28:00-06:00",
   "timezone": "America/Chicago",
   "asset_v": "103",
   "index_version": "103",
   "index_url": "/data/search-index.json?v=103",
-  "entries": 969,
-  "pages": 111,
+  "entries": 971,
+  "pages": 112,
   "urls": [
     "/",
     "about/",
@@ -118,6 +118,7 @@
     "web-design/",
     "welcome/",
     "words-to-live-by/",
-    "words-to-live-by/dont-quit-tom-brady/"
+    "words-to-live-by/dont-quit-tom-brady/",
+    "words-to-live-by/fall-forward-denzel-washington-on-failure-and-faith/"
   ]
 }
