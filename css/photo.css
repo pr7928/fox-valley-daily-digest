@@ -307,3 +307,4 @@ a.rp-thumb { /* leftover if any remain */ }
 .rp-rotator .rp-home__toolbar { padding-bottom: 0.2rem; }
 @media (prefers-reduced-motion: reduce) { .rp-rotator .rp-feature__media img { transition: none; } }
 @media (max-width: 480px) { .rp-rotator .rp-feature__caption { min-height: 4.1em; } }
+.rp-form-wrap + .rp-rotator { margin-top: 2.2rem; }

@@ -67,7 +67,7 @@
       var btn = form.querySelector("[type=submit]");
       var label = btn.textContent;
       btn.disabled = true;
-      btn.textContent = "Uploading…";
+      btn.textContent = "Submitting…";
       fetch(form.getAttribute("action"), {
         method: "POST",
         body: new FormData(form),
@@ -152,17 +152,19 @@
   function pictureHTML(p, base, sizes) {
     var iso = esc(p.iso);
     var dir = base + "images/reader/";
-    return '<picture><source type="image/webp" srcset="' + dir + iso + '-960.webp 960w" sizes="' + sizes + '">'
-      + '<img src="' + dir + iso + '-1600.jpg" srcset="' + dir + iso + '-480.jpg 480w, ' + dir + iso + '-1600.jpg 1600w" sizes="' + sizes + '" '
+    var q = p.v ? "?v=" + esc(p.v) : "";
+    return '<picture><source type="image/webp" srcset="' + dir + iso + '-960.webp' + q + ' 960w" sizes="' + sizes + '">'
+      + '<img src="' + dir + iso + '-1600.jpg' + q + '" srcset="' + dir + iso + '-480.jpg' + q + ' 480w, ' + dir + iso + '-1600.jpg' + q + ' 1600w" sizes="' + sizes + '" '
       + 'width="' + (p.w || 1600) + '" height="' + (p.h || 1067) + '" alt="' + esc(p.alt || p.caption || "") + '" decoding="async"></picture>';
   }
 
   function preload(p, base) {
     if (!p || !p.iso) return;
+    var q = p.v ? "?v=" + p.v : "";
     var webp = new Image();
-    webp.src = base + "images/reader/" + p.iso + "-960.webp";
+    webp.src = base + "images/reader/" + p.iso + "-960.webp" + q;
     var jpg = new Image();
-    jpg.src = base + "images/reader/" + p.iso + "-1600.jpg";
+    jpg.src = base + "images/reader/" + p.iso + "-1600.jpg" + q;
   }
 
   function updateShare(section, p) {
