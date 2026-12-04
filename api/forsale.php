@@ -112,7 +112,7 @@ $sharePhone = isset($_POST['share_phone']) && (string)$_POST['share_phone'] !== 
 
 $err = function (string $m): void { fs_done(false, 'error', $m, 400); };
 
-if (mb_strlen($title) < 3 || mb_strlen($title) > 120) $err('Please enter a title between 3 and 120 characters.');
+if (mb_strlen($title) < 3 || mb_strlen($title) > 120) $err('Please enter an item description between 3 and 120 characters.');
 if (!isset(FS_CATEGORIES[$category])) $err('Please choose a category.');
 if (!isset(FS_CITIES[$city])) $err('Please choose a town: Batavia, Geneva, or St. Charles.');
 $parsed = forsale_parse_price($priceRaw, $category);
@@ -188,7 +188,7 @@ $desc = forsale_strip_contacts($desc);
 $priceLabel = forsale_strip_contacts($priceLabel);
 $address = forsale_strip_contacts($address);
 $saleHours = forsale_strip_contacts($saleHours);
-if (mb_strlen($title) < 3) $err('Please enter a title that does not include an email or phone number.');
+if (mb_strlen($title) < 3) $err('Please enter an item description that does not include an email or phone number.');
 if ($desc === '') $err('Please enter a short description that does not include an email or phone number.');
 if ($garage && $address === '') $err('Please enter a street address that does not include an email or phone number.');
 

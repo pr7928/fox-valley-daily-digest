@@ -97,6 +97,48 @@
     .fs-page .submit-form > .legal-agree { margin: 0.75rem 0 0; }
     .fs-page .submit-form > .legal-agree + .legal-agree { margin-top: 8px; margin-bottom: 1rem; }
     .fs-page .submit-form .legal-agree__label { min-height: 44px; padding: 0.2rem 0; }
+
+    /* Sidebar form (t639u): form sits at the top of a right sidebar on desktop,
+       and right after the intro when the layout stacks. */
+    .fs-layout { display: flex; flex-direction: column; }
+    .fs-layout > .fs-intro { order: 0; }
+    .fs-layout > #post { order: 1; }
+    .fs-layout > .fs-main { order: 2; }
+    .fs-layout > #post { padding: 2.5rem 0; }
+    @media (min-width: 1000px) {
+      .fs-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 22rem;
+        gap: 2rem;
+        align-items: start;
+        width: min(var(--content), calc(100% - 2.5rem));
+        margin: 0 auto;
+        padding: calc(var(--header-h, 4.25rem) + 1.1rem) 0 0;
+      }
+      .fs-layout > .fs-intro { grid-column: 1; grid-row: 1; min-width: 0; padding: 0 0 1.25rem !important; background: transparent; text-align: left; }
+      .fs-layout > .fs-main { grid-column: 1; grid-row: 2; min-width: 0; }
+      .fs-layout > #post {
+        grid-column: 2; grid-row: 1 / span 2;
+        padding: 1.1rem 1.1rem 0.6rem;
+        border: 1px solid var(--line, #e3dccb);
+        border-top: 4px solid var(--gold, #c9a227);
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(16, 42, 67, 0.08);
+        margin-bottom: 2rem;
+      }
+      .fs-layout .fs-main > .section { padding: 0 0 2.5rem; background: transparent; }
+      .fs-layout .submit-wrap { width: 100%; max-width: none; margin: 0; }
+      .fs-layout > #post .today-title { font-size: 1.45rem; line-height: 1.15; }
+      .fs-layout > #post .submit-lead { font-size: 0.92rem; line-height: 1.45; }
+      .fs-layout > #post .submit-grid { grid-template-columns: minmax(0, 1fr); gap: 0.65rem; }
+      .fs-layout > #post .submit-form { padding: 0.9rem; }
+      .fs-layout > #post .sf input:not([type="checkbox"]):not([type="radio"]), .fs-layout > #post .sf select, .fs-layout > #post .sf textarea { width: 100%; max-width: 100%; box-sizing: border-box; }
+      .fs-layout > #post .submit-btn { width: 100%; }
+      .fs-layout > #post .to-top { display: none; }
+      .fs-layout > #post .re-check { width: 100%; max-width: 100%; box-sizing: border-box; white-space: normal; }
+      .fs-layout > #post .re-check span { min-width: 0; flex: 1 1 auto; white-space: normal; overflow-wrap: anywhere; }
+    }
+    .fs-page .re-check input[type="checkbox"] { -webkit-appearance: checkbox; appearance: auto; width: 1.15rem; height: 1.15rem; min-height: 0; padding: 0; flex: none; }
   </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
@@ -141,7 +183,8 @@
     </div>
   </header>
   <main id="main">
-    <section class="section section--cream section--first">
+    <div class="fs-layout">
+    <section class="section section--cream section--first fs-intro">
       <div class="wrap submit-wrap">
         <p class="section__kicker">Batavia · Geneva · St. Charles</p>
         <h1 class="today-title">For Sale</h1>
@@ -158,75 +201,6 @@
         </aside>
       </div>
     </section>
-    <section class="section section--paper" id="board" aria-labelledby="board-title">
-      <div class="wrap submit-wrap">
-        <p class="section__kicker">The Board</p>
-        <h2 class="today-title" id="board-title">Current Listings</h2>
-        <p class="submit-lead">Today first, then upcoming sales, then recent posts. Filter by town, category, and date.</p>
-        <div class="fs-filters" role="group" aria-label="Filter listings">
-          <div class="fs-filter">
-            <label for="fs-filter-city">Town</label>
-            <select id="fs-filter-city" data-fs-filter="city">
-              <option value="">All Towns</option>
-              <option value="batavia">Batavia</option>
-              <option value="geneva">Geneva</option>
-              <option value="st-charles">St. Charles</option>
-            </select>
-          </div>
-          <div class="fs-filter">
-            <label for="fs-filter-cat">Category</label>
-            <select id="fs-filter-cat" data-fs-filter="category">
-              <option value="">All Categories</option>
-              <option value="furniture">Furniture</option>
-              <option value="electronics">Electronics</option>
-              <option value="clothing-shoes">Clothing &amp; Shoes</option>
-              <option value="kids-baby">Kids &amp; Baby</option>
-              <option value="toys-games">Toys &amp; Games</option>
-              <option value="tools-garden">Tools &amp; Garden</option>
-              <option value="sports-outdoors">Sports &amp; Outdoors</option>
-              <option value="home-kitchen">Home &amp; Kitchen</option>
-              <option value="vehicles-parts">Vehicles &amp; Parts</option>
-              <option value="collectibles-antiques">Collectibles &amp; Antiques</option>
-              <option value="free-stuff">Free Stuff</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
-          <div class="fs-filter">
-            <label for="fs-filter-when">Date</label>
-            <select id="fs-filter-when" data-fs-filter="when">
-              <option value="">All Dates</option>
-              <option value="today">Today</option>
-              <option value="weekend">This Weekend</option>
-              <option value="week">This Week</option>
-              <option value="date">On a Date</option>
-            </select>
-          </div>
-          <div class="fs-filter" data-fs-on-date hidden>
-            <label for="fs-filter-date">Pick a Date</label>
-            <input id="fs-filter-date" type="date" data-fs-filter="date">
-          </div>
-        </div>
-<div class="fs-board" id="fs-board"><div class="fs-list-wrap"><p class="fs-empty cn-empty">No listings are posted right now. Neighbors can add a free item or garage sale below.</p><div class="fs-list cn-list"></div></div></div>
-        <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
-      </div>
-    </section>
-    <section class="section section--cream" id="garage-sales" aria-labelledby="garage-sales-title">
-      <div class="wrap submit-wrap">
-        <p class="section__kicker">On the Map</p>
-        <h2 class="today-title" id="garage-sales-title">Garage Sales</h2>
-        <p class="submit-lead">Find garage sales pinned at the address the seller shared. Other items are shown by town only — never at an exact home address.</p>
-        <aside class="fs-note fs-note--compact" role="note">
-          <h3 class="fs-note__title">Garage Sale Note</h3>
-          <p>Garage sales are hosted by neighbors, not by Fox Valley Daily Digest, and every sale is between the host and the shopper. Please read the <a href="/legal/#for-sale" target="_blank" rel="noopener">For Sale and Garage Sale Terms</a>.</p>
-          <p>Hosts: keep cash and valuables secured, keep shoppers outside the house, and have a friend with you. Shoppers: respect posted hours and private property, and park legally. Before buying children’s items, car seats, cribs, or helmets, check for recalls at <a href="https://www.cpsc.gov/Recalls" target="_blank" rel="noopener">cpsc.gov/Recalls</a>.</p>
-        </aside>
-        <div class="fs-map-wrap">
-          <div id="fs-map" class="fs-map" role="region" aria-label="Garage sale and listing map"></div>
-          <p class="fs-map-note">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors. Map display by <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a>.</p>
-        </div>
-        <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
-      </div>
-    </section>
     <section class="section section--paper" id="post" aria-labelledby="post-title">
       <div class="wrap submit-wrap">
         <p class="section__kicker">Post a Listing</p>
@@ -236,8 +210,8 @@
           <p class="submit-error" role="alert" hidden></p>
           <div class="submit-grid">
             <div class="sf sf--wide">
-              <label for="fs-title">Title</label>
-              <input id="fs-title" name="title" type="text" required minlength="3" maxlength="120" placeholder="Oak dining table, seats six">
+              <label for="fs-title">Item Description</label>
+              <input id="fs-title" name="title" type="text" required minlength="3" maxlength="120" placeholder="Oak dining table, seats six" aria-label="Item Description" data-fs-msg="Please enter an item description (at least 3 characters).">
             </div>
             <div class="sf">
               <label for="fs-category">Category</label>
@@ -351,6 +325,78 @@
         <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
       </div>
     </section>
+      <div class="fs-main">
+    <section class="section section--paper" id="board" aria-labelledby="board-title">
+      <div class="wrap submit-wrap">
+        <p class="section__kicker">The Board</p>
+        <h2 class="today-title" id="board-title">Current Listings</h2>
+        <p class="submit-lead">Today first, then upcoming sales, then recent posts. Filter by town, category, and date.</p>
+        <div class="fs-filters" role="group" aria-label="Filter listings">
+          <div class="fs-filter">
+            <label for="fs-filter-city">Town</label>
+            <select id="fs-filter-city" data-fs-filter="city">
+              <option value="">All Towns</option>
+              <option value="batavia">Batavia</option>
+              <option value="geneva">Geneva</option>
+              <option value="st-charles">St. Charles</option>
+            </select>
+          </div>
+          <div class="fs-filter">
+            <label for="fs-filter-cat">Category</label>
+            <select id="fs-filter-cat" data-fs-filter="category">
+              <option value="">All Categories</option>
+              <option value="furniture">Furniture</option>
+              <option value="electronics">Electronics</option>
+              <option value="clothing-shoes">Clothing &amp; Shoes</option>
+              <option value="kids-baby">Kids &amp; Baby</option>
+              <option value="toys-games">Toys &amp; Games</option>
+              <option value="tools-garden">Tools &amp; Garden</option>
+              <option value="sports-outdoors">Sports &amp; Outdoors</option>
+              <option value="home-kitchen">Home &amp; Kitchen</option>
+              <option value="vehicles-parts">Vehicles &amp; Parts</option>
+              <option value="collectibles-antiques">Collectibles &amp; Antiques</option>
+              <option value="free-stuff">Free Stuff</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="fs-filter">
+            <label for="fs-filter-when">Date</label>
+            <select id="fs-filter-when" data-fs-filter="when">
+              <option value="">All Dates</option>
+              <option value="today">Today</option>
+              <option value="weekend">This Weekend</option>
+              <option value="week">This Week</option>
+              <option value="date">On a Date</option>
+            </select>
+          </div>
+          <div class="fs-filter" data-fs-on-date hidden>
+            <label for="fs-filter-date">Pick a Date</label>
+            <input id="fs-filter-date" type="date" data-fs-filter="date">
+          </div>
+        </div>
+<div class="fs-board" id="fs-board"><div class="fs-list-wrap"><p class="fs-empty cn-empty">No listings are posted right now. Neighbors can add a free item or garage sale below.</p><div class="fs-list cn-list"></div></div></div>
+        <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
+      </div>
+    </section>
+    <section class="section section--cream" id="garage-sales" aria-labelledby="garage-sales-title">
+      <div class="wrap submit-wrap">
+        <p class="section__kicker">On the Map</p>
+        <h2 class="today-title" id="garage-sales-title">Garage Sales</h2>
+        <p class="submit-lead">Find garage sales pinned at the address the seller shared. Other items are shown by town only — never at an exact home address.</p>
+        <aside class="fs-note fs-note--compact" role="note">
+          <h3 class="fs-note__title">Garage Sale Note</h3>
+          <p>Garage sales are hosted by neighbors, not by Fox Valley Daily Digest, and every sale is between the host and the shopper. Please read the <a href="/legal/#for-sale" target="_blank" rel="noopener">For Sale and Garage Sale Terms</a>.</p>
+          <p>Hosts: keep cash and valuables secured, keep shoppers outside the house, and have a friend with you. Shoppers: respect posted hours and private property, and park legally. Before buying children’s items, car seats, cribs, or helmets, check for recalls at <a href="https://www.cpsc.gov/Recalls" target="_blank" rel="noopener">cpsc.gov/Recalls</a>.</p>
+        </aside>
+        <div class="fs-map-wrap">
+          <div id="fs-map" class="fs-map" role="region" aria-label="Garage sale and listing map"></div>
+          <p class="fs-map-note">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors. Map display by <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a>.</p>
+        </div>
+        <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
+      </div>
+    </section>
+      </div>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="wrap">

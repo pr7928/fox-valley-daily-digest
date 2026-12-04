@@ -566,8 +566,10 @@
         }
       }
       var miss = firstMissing();
+      var tf = document.getElementById("fs-title");
+      if (!miss && tf && String(tf.value || "").trim().length < 3) miss = tf;
       if (miss) {
-        showError("Please fill in every required field.", miss);
+        showError(miss.getAttribute("data-fs-msg") || "Please fill in every required field.", miss);
         return;
       }
       var btn = form.querySelector(".submit-btn");
