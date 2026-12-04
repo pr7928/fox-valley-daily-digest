@@ -1,11 +1,11 @@
 {
   "ok": true,
-  "built_at": "2026-12-03T20:33:05-06:00",
+  "built_at": "2026-12-03T21:51:00-06:00",
   "timezone": "America/Chicago",
   "asset_v": "103",
   "index_version": "103",
   "index_url": "/data/search-index.json?v=103",
-  "entries": 976,
+  "entries": 977,
   "pages": 110,
   "urls": [
     "/",
@@ -117,6 +117,7 @@
     "trivia/",
     "visit/",
     "web-design/",
-    "welcome/"
+    "welcome/",
+    "welcome/#wl-series-h"
   ]
 }
