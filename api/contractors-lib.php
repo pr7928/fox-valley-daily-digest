@@ -24,7 +24,7 @@ const CTR_TRADES = [
     'flooring' => 'Flooring',
     'foundation-waterproofing' => 'Foundation & Waterproofing',
     'handyman' => 'Handyman',
-    'hvac' => 'HVAC',
+    'heating-air-conditioning' => 'Heating & Air Conditioning (HVAC)',
     'landscaping-snow-removal' => 'Landscaping & Snow Removal',
     'painting-drywall' => 'Painting & Drywall',
     'plumbing' => 'Plumbing',
@@ -35,7 +35,7 @@ const CTR_TRADES = [
 ];
 const CTR_MAX_TRADES = 4;
 /** Renamed trades: old slug => current slug. Old forms, ?cat= links and stored listings are moved over. */
-const CTR_TRADE_ALIASES = ['roofing' => 'roofing-siding', 'landscaping-snow' => 'landscaping-snow-removal', 'painting' => 'painting-drywall'];
+const CTR_TRADE_ALIASES = ['roofing' => 'roofing-siding', 'landscaping-snow' => 'landscaping-snow-removal', 'painting' => 'painting-drywall', 'hvac' => 'heating-air-conditioning'];
 const CTR_DESC_MIN = 20;
 const CTR_DESC_MAX = 500;
 const CTR_YEAR_MIN = 1900;

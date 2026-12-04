@@ -15,7 +15,7 @@
     "flooring": "Flooring",
     "foundation-waterproofing": "Foundation & Waterproofing",
     "handyman": "Handyman",
-    "hvac": "HVAC",
+    "heating-air-conditioning": "Heating & Air Conditioning (HVAC)",
     "landscaping-snow-removal": "Landscaping & Snow Removal",
     "painting-drywall": "Painting & Drywall",
     "plumbing": "Plumbing",
@@ -64,7 +64,7 @@
 
   function renderItem(item) {
     var city = CITIES[item.city] || "";
-    var trades = (item.trades || []).filter(function (t) { return TRADES[t]; });
+    var trades = (item.trades || []).map(aliasTrade).filter(function (t) { return TRADES[t]; });
     var chips = "";
     if (city) chips += '<span class="cm-chip cm-chip--city">' + esc(city) + "</span> ";
     trades.forEach(function (t) { chips += '<span class="cm-chip">' + esc(TRADES[t]) + "</span> "; });
@@ -108,11 +108,13 @@
 
   var cur = { city: "all", trade: "all" };
 
+  var TRADE_ALIASES = {"roofing":"roofing-siding","landscaping-snow":"landscaping-snow-removal","painting":"painting-drywall","hvac":"heating-air-conditioning"};
+  function aliasTrade(t) {
+    t = String(t || "").toLowerCase();
+    return TRADE_ALIASES[t] || t;
+  }
   function validCat(slug) {
-    slug = String(slug || "").toLowerCase();
-    if (slug === "roofing") slug = "roofing-siding"; // old ?cat=roofing links
-    if (slug === "landscaping-snow") slug = "landscaping-snow-removal";
-    if (slug === "painting") slug = "painting-drywall";
+    slug = aliasTrade(slug);
     return TRADES[slug] ? slug : "all";
   }
   function validCity(slug) {
