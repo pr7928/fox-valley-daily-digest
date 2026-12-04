@@ -110,3 +110,17 @@ body.watchlearn-page .page-shell > .sidebar { grid-column: 2; grid-row: 2; min-w
 /* Same red results line as contractors (.ctr-cat-count) and Ask the Digest (.ask-side-count). */
 .wl-filter .ctr-cat-count { margin: 0.5rem 0 0.1rem; font-size: 0.85rem; font-weight: 600; line-height: 1.35; color: #C62828; }
 .wl-filter .ctr-cat-count[hidden] { display: none; }
+
+
+/* Two featured players: side by side on desktop, stacked on phones.
+   A single player is capped so it stays smaller than the old full-width frame. */
+.wl-features { display: grid; grid-template-columns: 1fr; gap: 1.15rem 1.1rem; align-items: start; }
+.wl-features--solo { max-width: 40rem; }
+.wl-feature { min-width: 0; }
+@media (min-width: 640px) {
+  .wl-features--pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.wl-features--pair .wl-title { margin-top: 0.7rem; font-size: clamp(1.05rem, 2.2vw, 1.35rem); }
+.wl-features--pair .wl-lesson { margin-bottom: 0; padding: 0.65rem 0.8rem; }
+.wl-features--pair .wl-lesson p { font-size: 1rem; }
+.wl-features--pair .wl-meta { font-size: 0.85rem; margin-bottom: 0.7rem; }

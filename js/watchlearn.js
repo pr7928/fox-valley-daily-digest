@@ -1,9 +1,9 @@
-/* Words to Live By: replay earlier speeches in the featured player, and filter the archive by category or name. */
+/* Words to Live By: replay earlier speeches in a featured player, and filter the archive by category or name. */
 (function () {
   "use strict";
   var dataEl = document.getElementById("wl-speeches");
-  var feature = document.getElementById("lesson");
-  if (!dataEl || !feature) return;
+  var features = document.querySelectorAll(".wl-feature");
+  if (!dataEl || !features.length) return;
   var speeches;
   try { speeches = JSON.parse(dataEl.textContent); } catch (e) { return; }
   if (!Array.isArray(speeches) || !speeches.length) return;
@@ -11,12 +11,14 @@
   speeches.forEach(function (s) { if (s && s.id) byId[s.id] = s; });
   var filterCat = "";
   var filterQ = "";
+  var lastSlot = features[1] || features[0];
 
   function frameHTML(s, autoplay) {
     var title = escapeAttr(s.title || "");
+    var pid = "wl-player-" + (s.id || "current");
     if (s.embed) {
       var src = s.embed + (autoplay ? (s.embed.indexOf("?") >= 0 ? "&" : "?") + "autoplay=1" : "");
-      return '<iframe id="wl-player" src="' + escapeAttr(src) + '" title="' + title +
+      return '<iframe id="' + escapeAttr(pid) + '" src="' + escapeAttr(src) + '" title="' + title +
         '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" ' +
         'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
     }
@@ -43,8 +45,8 @@
     return parts.join(' <span aria-hidden="true">\u00b7</span> ');
   }
 
-  function setCategoryLabel(s) {
-    var el = feature.querySelector("[data-wl-cat-label]");
+  function setCategoryLabel(article, s) {
+    var el = article.querySelector("[data-wl-cat-label]");
     if (!el) return;
     if (s.category) {
       el.hidden = false;
@@ -55,11 +57,37 @@
     }
   }
 
-  function show(id, autoplay) {
+  function playingIds() {
+    var ids = [], i, id;
+    features = document.querySelectorAll(".wl-feature");
+    for (i = 0; i < features.length; i++) {
+      id = features[i].getAttribute("data-wl-current");
+      if (id) ids.push(id);
+    }
+    return ids;
+  }
+
+  function pickSlot(s) {
+    features = document.querySelectorAll(".wl-feature");
+    if (features.length === 1) return features[0];
+    var i, cur, article;
+    for (i = 0; i < features.length; i++) {
+      article = features[i];
+      cur = byId[article.getAttribute("data-wl-current")];
+      if (cur && s.category && cur.category === s.category) return article;
+    }
+    if (lastSlot && document.contains(lastSlot)) return lastSlot;
+    return features[1] || features[0];
+  }
+
+  function show(id, autoplay, article) {
     var s = byId[id];
     if (!s) return;
-    feature.setAttribute("data-wl-current", s.id);
-    var frame = feature.querySelector("[data-wl-frame], .wl-frame");
+    article = article || pickSlot(s);
+    if (!article) return;
+    lastSlot = article;
+    article.setAttribute("data-wl-current", s.id);
+    var frame = article.querySelector("[data-wl-frame], .wl-frame");
     if (frame) {
       var tmp = document.createElement("div");
       if (s.embed) {
@@ -69,14 +97,14 @@
       }
       frame.replaceWith(tmp.firstElementChild);
     }
-    var clip = feature.querySelector(".wl-clip");
+    var clip = article.querySelector(".wl-clip");
     if (s.clip) {
       if (!clip) {
         clip = document.createElement("p");
         clip.className = "wl-clip";
-        var after = feature.querySelector(".wl-frame, [data-wl-frame]");
+        var after = article.querySelector(".wl-frame, [data-wl-frame]");
         if (after && after.nextSibling) after.parentNode.insertBefore(clip, after.nextSibling);
-        else feature.appendChild(clip);
+        else article.appendChild(clip);
       }
       clip.hidden = false;
       clip.textContent = s.clip;
@@ -84,14 +112,14 @@
       clip.hidden = true;
       clip.textContent = "";
     }
-    var fallback = feature.querySelector(".wl-fallback");
+    var fallback = article.querySelector(".wl-fallback");
     if (s.embed) {
       if (!fallback) {
         fallback = document.createElement("p");
         fallback.className = "wl-fallback";
-        var hook = feature.querySelector(".wl-clip") || feature.querySelector(".wl-frame, [data-wl-frame]");
+        var hook = article.querySelector(".wl-clip") || article.querySelector(".wl-frame, [data-wl-frame]");
         if (hook && hook.nextSibling) hook.parentNode.insertBefore(fallback, hook.nextSibling);
-        else feature.appendChild(fallback);
+        else article.appendChild(fallback);
       }
       fallback.hidden = false;
       fallback.innerHTML = 'Video not showing? <a href="' + escapeAttr(s.watch) +
@@ -100,16 +128,16 @@
     } else if (fallback) {
       fallback.hidden = true;
     }
-    var title = feature.querySelector("[data-wl-title]");
+    var title = article.querySelector("[data-wl-title]");
     if (title) title.textContent = s.title;
-    var meta = feature.querySelector("[data-wl-meta]");
+    var meta = article.querySelector("[data-wl-meta]");
     if (meta) meta.innerHTML = metaHTML(s);
-    var lesson = feature.querySelector("[data-wl-lesson]");
+    var lesson = article.querySelector("[data-wl-lesson]");
     if (lesson) lesson.textContent = s.lesson;
-    setCategoryLabel(s);
-    var status = feature.querySelector("[data-wl-status]");
+    setCategoryLabel(article, s);
+    var status = article.querySelector("[data-wl-status]");
     if (status) status.textContent = "Now playing: " + (s.title || s.name);
-    renderArchive(s.id);
+    renderArchive();
   }
 
   function cardHTML(s) {
@@ -175,8 +203,6 @@
       if (ok) shown += 1;
     }
     var empty = section && section.querySelector("[data-wl-empty]");
-    var filtering = !!(filterCat || filterQ);
-    /* Category empties are announced by the red sidebar line; keep the archive tidy. */
     if (empty) {
       var showSearchEmpty = !!(!filterCat && filterQ && shown === 0 && cards.length);
       empty.hidden = !showSearchEmpty;
@@ -186,11 +212,13 @@
     updateCountLine();
   }
 
-  function renderArchive(currentId) {
-    var others = speeches.filter(function (s) { return s.id !== currentId; })
+  function renderArchive() {
+    var current = playingIds();
+    var others = speeches.filter(function (s) { return current.indexOf(s.id) < 0; })
       .slice()
       .sort(function (a, b) { return (b.iso || "").localeCompare(a.iso || ""); });
     var section = document.querySelector(".wl-archive");
+    var host = document.querySelector("[data-wl-features]") || features[0];
     if (!others.length) {
       if (section) {
         var grid = section.querySelector("[data-wl-grid]");
@@ -209,16 +237,15 @@
         '<p class="wl-filter-empty" data-wl-empty hidden>No earlier speeches in this category.</p>';
       var rights = document.querySelector(".wl-rights");
       if (rights) rights.parentNode.insertBefore(section, rights);
-      else feature.parentNode.appendChild(section);
+      else if (host && host.parentNode) host.parentNode.appendChild(section);
     }
     section.hidden = false;
-    var grid = section.querySelector("[data-wl-grid]") || section.querySelector(".wl-grid");
-    grid.innerHTML = others.map(cardHTML).join("");
+    var gridEl = section.querySelector("[data-wl-grid]") || section.querySelector(".wl-grid");
+    gridEl.innerHTML = others.map(cardHTML).join("");
     applyFilter();
   }
 
   function onActivate(ev) {
-    var pill = ev.target.closest && ev.target.closest(".wl-pill[data-wl-cat], .wl-pill[data-wl-cat='']");
     if (ev.target.closest && ev.target.closest(".wl-pill")) {
       ev.preventDefault();
       var btn = ev.target.closest(".wl-pill");
@@ -231,12 +258,13 @@
       return;
     }
     var card = ev.target.closest && ev.target.closest("a.wl-card[data-wl-id]");
-    if (!card || !feature.contains(card) && !card.closest(".wl-archive")) return;
+    if (!card || !card.closest(".wl-archive")) return;
     var id = card.getAttribute("data-wl-id");
     if (!id || !byId[id]) return;
     ev.preventDefault();
-    show(id, true);
-    var t = feature.querySelector("[data-wl-title]");
+    var article = pickSlot(byId[id]);
+    show(id, true, article);
+    var t = article && article.querySelector("[data-wl-title]");
     if (t && t.focus) t.setAttribute("tabindex", "-1"), t.focus({ preventScroll: true });
   }
 
