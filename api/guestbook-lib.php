@@ -7,9 +7,11 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/askalocal-lib.php'; // poll, submit_clean, webhook plumbing
+require_once __DIR__ . '/countries.php'; // GB_COUNTRIES (ISO 3166-1 alpha-2)
 
 const GB_NAME_MAX = 80;
 const GB_HOMETOWN_MAX = 80;
+const GB_REGION_MAX = 80;
 const GB_TITLE_MIN = 5;
 const GB_TITLE_MAX = 80;
 const GB_BODY_MIN = 50;
@@ -46,6 +48,71 @@ function gb_init_schema(PDO $pdo): void {
         KEY idx_gb_ip (ip_hash, created_at),
         KEY idx_gb_test (is_test)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    gb_migrate_country($pdo);
+}
+
+/** Add country (ISO alpha-2) and region columns once; existing rows keep NULL. */
+function gb_migrate_country(PDO $pdo): void {
+    static $done = false;
+    if ($done) {
+        return;
+    }
+    $done = true;
+    try {
+        $st = $pdo->query("SELECT COLUMN_NAME FROM information_schema.COLUMNS
+            WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'guestbook_entries' AND COLUMN_NAME IN ('country','region')");
+        $have = $st ? $st->fetchAll(PDO::FETCH_COLUMN) : [];
+        if (!in_array('country', $have, true)) {
+            $pdo->exec("ALTER TABLE guestbook_entries ADD COLUMN country CHAR(2) NULL DEFAULT NULL AFTER hometown, ADD KEY idx_gb_country (country)");
+        }
+        if (!in_array('region', $have, true)) {
+            $pdo->exec("ALTER TABLE guestbook_entries ADD COLUMN region VARCHAR(80) NULL DEFAULT NULL AFTER country");
+        }
+    } catch (Throwable $e) {
+        error_log('guestbook country migration failed: ' . $e->getMessage());
+    }
+}
+
+/** Validate an ISO alpha-2 code (or exact country name) against the list; '' when absent or unknown. */
+function gb_parse_country($raw): string {
+    $v = trim((string)$raw);
+    if ($v === '') {
+        return '';
+    }
+    $up = strtoupper($v);
+    if (strlen($up) === 2 && isset(GB_COUNTRIES[$up])) {
+        return $up;
+    }
+    foreach (GB_COUNTRIES as $code => $name) {
+        if (mb_strtolower($name) === mb_strtolower($v)) {
+            return $code;
+        }
+    }
+    return '';
+}
+
+function gb_flag(string $code): string {
+    if (!preg_match('/^[A-Z]{2}$/', $code)) {
+        return '';
+    }
+    return mb_chr(0x1F1E6 + ord($code[0]) - 65, 'UTF-8') . mb_chr(0x1F1E6 + ord($code[1]) - 65, 'UTF-8');
+}
+
+/** Published, non-TEST entries grouped by country, most visitors first. */
+function gb_country_tally(PDO $pdo): array {
+    $st = $pdo->query("SELECT country, COUNT(*) AS n FROM guestbook_entries
+        WHERE status = 'published' AND is_test = 0 AND country IS NOT NULL AND country <> ''
+        GROUP BY country");
+    $out = [];
+    foreach (($st ? $st->fetchAll(PDO::FETCH_ASSOC) : []) as $r) {
+        $code = strtoupper((string)$r['country']);
+        if (!isset(GB_COUNTRIES[$code])) {
+            continue;
+        }
+        $out[] = ['code' => $code, 'name' => GB_COUNTRIES[$code], 'flag' => gb_flag($code), 'count' => (int)$r['n']];
+    }
+    usort($out, fn($a, $b) => ($b['count'] <=> $a['count']) ?: strcmp($a['name'], $b['name']));
+    return $out;
 }
 
 function gb_clean(string $v, int $max, bool $multiline = false): string {
@@ -153,10 +220,18 @@ function gb_public_entry(array $r): array {
     $slugs = gb_parse_towns((string)($r['towns'] ?? ''));
     $rating = isset($r['rating']) && $r['rating'] !== null && $r['rating'] !== '' ? (int)$r['rating'] : null;
     $month = (string)($r['visit_month'] ?? '');
+    $cc = strtoupper((string)($r['country'] ?? ''));
+    if (!isset(GB_COUNTRIES[$cc])) {
+        $cc = '';
+    }
     return [
         'id' => (int)$r['id'],
         'name' => (string)$r['display_name'],
         'hometown' => (string)($r['hometown'] ?? ''),
+        'country' => $cc,
+        'country_name' => $cc !== '' ? GB_COUNTRIES[$cc] : '',
+        'country_flag' => gb_flag($cc),
+        'region' => (string)($r['region'] ?? ''),
         'towns' => $slugs,
         'town_labels' => gb_town_labels($slugs),
         'visit_month' => $month,
@@ -170,7 +245,7 @@ function gb_public_entry(array $r): array {
 
 function gb_admin_entry(array $r): array {
     $pub = gb_public_entry($r);
-    $blob = (string)$r['display_name'] . ' ' . (string)($r['hometown'] ?? '') . ' ' . (string)$r['title'] . ' ' . (string)$r['body'];
+    $blob = (string)$r['display_name'] . ' ' . (string)($r['hometown'] ?? '') . ' ' . (string)($r['region'] ?? '') . ' ' . (string)$r['title'] . ' ' . (string)$r['body'];
     $pub['status'] = (string)$r['status'];
     $pub['is_test'] = (int)($r['is_test'] ?? 0) === 1;
     $pub['reject_reason'] = (string)($r['reject_reason'] ?? '');
@@ -182,7 +257,7 @@ function gb_admin_entry(array $r): array {
 
 function gb_live_entries(PDO $pdo, int $limit = 200): array {
     $limit = max(1, min(500, $limit));
-    $st = $pdo->prepare("SELECT id, display_name, hometown, towns, visit_month, rating, title, body, created_at
+    $st = $pdo->prepare("SELECT id, display_name, hometown, country, region, towns, visit_month, rating, title, body, created_at
         FROM guestbook_entries WHERE status = 'published' ORDER BY created_at DESC, id DESC LIMIT {$limit}");
     $st->execute();
     return array_map('gb_public_entry', $st->fetchAll(PDO::FETCH_ASSOC) ?: []);

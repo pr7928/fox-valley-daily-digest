@@ -42,7 +42,7 @@ if ($method === 'GET') {
         $pdo = poll_db();
         gb_init_schema($pdo);
         $entries = gb_live_entries($pdo);
-        poll_json(['ok' => true, 'count' => count($entries), 'entries' => $entries]);
+        poll_json(['ok' => true, 'count' => count($entries), 'entries' => $entries, 'countries' => gb_country_tally($pdo)]);
     } catch (Throwable $e) {
         error_log('guestbook get failed: ' . $e->getMessage());
         poll_json(['ok' => false, 'error' => 'Could not load the guest book just now.'], 500);
@@ -78,6 +78,12 @@ if (!legal_consent_accepted()) {
 
 $name = gb_clean((string)($_POST['display_name'] ?? $_POST['name'] ?? ''), GB_NAME_MAX);
 $hometown = gb_clean((string)($_POST['hometown'] ?? ''), GB_HOMETOWN_MAX);
+$countryIn = trim((string)($_POST['country'] ?? ''));
+$country = gb_parse_country($countryIn);
+if ($countryIn !== '' && $country === '') {
+    gb_done(false, 'error', 'Please choose your country from the list, or leave it blank.', 400);
+}
+$region = gb_clean((string)($_POST['region'] ?? ''), GB_REGION_MAX);
 $title = gb_clean((string)($_POST['title'] ?? ''), GB_TITLE_MAX);
 $body = gb_clean((string)($_POST['body'] ?? ''), GB_BODY_MAX + 50, true);
 $towns = gb_parse_towns($_POST['towns'] ?? $_POST['town'] ?? []);
@@ -129,11 +135,13 @@ try {
         gb_done(false, 'error', 'You can share up to three stories a day. Please come back tomorrow.', 429);
     }
     $st = $pdo->prepare('INSERT INTO guestbook_entries
-        (display_name, hometown, towns, visit_month, rating, title, body, ip_hash, status, is_test)
-        VALUES (?,?,?,?,?,?,?,?,?,?)');
+        (display_name, hometown, country, region, towns, visit_month, rating, title, body, ip_hash, status, is_test)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?)');
     $st->execute([
         $name,
         $hometown !== '' ? $hometown : null,
+        $country !== '' ? $country : null,
+        $region !== '' ? $region : null,
         implode(',', $towns),
         $visitMonth,
         $rating,

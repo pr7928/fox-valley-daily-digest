@@ -46,7 +46,11 @@ if ($action === 'export') {
 
 if ($action === 'published') {
     $entries = gb_live_entries($pdo);
-    poll_json(['ok' => true, 'count' => count($entries), 'entries' => $entries]);
+    poll_json(['ok' => true, 'count' => count($entries), 'entries' => $entries, 'countries' => gb_country_tally($pdo)]);
+}
+
+if ($action === 'countries') {
+    poll_json(['ok' => true, 'countries' => gb_country_tally($pdo)]);
 }
 
 if ($action === 'set_status') {

@@ -516,3 +516,13 @@
   .gb-checks { gap: .3rem .5rem; }
   .gb-check { font-size: .92rem; }
 }
+
+/* Guest Book: country field and world tally */
+.gb-country__filter { margin: 0 0 .35rem; }
+.gb-country select { width: 100%; max-width: 100%; }
+.gb-card__country { margin: 0; font-size: .82rem; font-weight: 700; color: var(--navy); }
+.gb-world { background: var(--cream); border: 1px solid var(--card-border); border-radius: var(--radius-sm); padding: .7rem .85rem; margin: .75rem 0; }
+.gb-world__title { margin: 0; font-family: var(--font-display); font-size: 1.05rem; color: var(--navy); }
+.gb-world__sum { margin: .15rem 0 .4rem; font-size: .8rem; color: var(--muted); }
+.gb-world__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .88rem; }
+.gb-world__list b { color: var(--gold-text); }

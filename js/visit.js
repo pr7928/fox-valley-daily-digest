@@ -437,6 +437,12 @@ function answerFormHTML(qid) {
   }
   function cardHTML(e) {
     var from = e.hometown ? " · " + e.hometown : "";
+    var place = "";
+    if (e.country) {
+      var reg = e.region ? e.region + ", " : "";
+      place = '<p class="gb-card__country">' + (e.country_flag ? '<span aria-hidden="true">' + esc(e.country_flag) + "</span> " : "") +
+        esc(e.country === "US" ? (e.region ? e.region + ", United States" : "United States") : reg + (e.country_name || e.country)) + "</p>";
+    }
     var month = e.visit_month_label ? " · Visited " + e.visit_month_label : "";
     var date = e.created_at ? when(e.created_at) : "";
     return (
@@ -445,7 +451,7 @@ function answerFormHTML(qid) {
       stars(e.rating) +
       "<h3 class=\"gb-card__title\">" + esc(e.title || "") + "</h3>" +
       '<p class="gb-card__meta">' + esc(e.name || "A visitor") + esc(from) + esc(month) +
-      (date ? " · " + esc(date) : "") + "</p>" +
+      (date ? " · " + esc(date) : "") + "</p>" + place +
       '<p class="gb-card__body">' + nl(e.body || "") + "</p>" +
       "</article>"
     );
@@ -455,6 +461,35 @@ function answerFormHTML(qid) {
     if (el) el.textContent = n === 0 ? "No Stories Yet" : (n === 1 ? "1 Story" : n + " Stories");
     var empty = $("#gb-empty");
     if (empty) empty.hidden = n > 0;
+  }
+  function setWorld(list) {
+    var box = $("#gb-world");
+    if (!box) return;
+    list = list || [];
+    box.hidden = !list.length;
+    if (!list.length) return;
+    var total = 0;
+    list.forEach(function (c) { total += c.count; });
+    $("#gb-world-sum").textContent = list.length + (list.length === 1 ? " Country" : " Countries") + " · " + total + (total === 1 ? " Visitor" : " Visitors");
+    $("#gb-world-list").innerHTML = list.map(function (c) {
+      return '<li><span aria-hidden="true">' + esc(c.flag) + "</span> " + esc(c.name) + ' <b>' + esc(c.count) + "</b></li>";
+    }).join("");
+  }
+  function bindCountry() {
+    var sel = $("#gb-country"), box = $("#gb-country-filter");
+    if (!sel || !box) return;
+    var opts = Array.prototype.map.call(sel.options, function (o) { return [o.value, o.text]; });
+    box.hidden = false;
+    box.addEventListener("input", function () {
+      var q = box.value.trim().toLowerCase(), cur = sel.value;
+      var keep = opts.filter(function (o) { return !q || !o[0] || o[1].toLowerCase().indexOf(q) !== -1 || o[0].toLowerCase() === q; });
+      sel.innerHTML = keep.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + "</option>"; }).join("");
+      var hit = keep.filter(function (o) { return o[0] === cur; }).length ? cur : (keep[1] ? keep[1][0] : "");
+      sel.value = q ? hit : cur;
+    });
+    sel.form && sel.form.addEventListener("reset", function () {
+      setTimeout(function () { box.value = ""; box.dispatchEvent(new Event("input")); sel.value = "US"; }, 0);
+    });
   }
   function setMore() {
     var wrap = $("#gb-more-wrap");
@@ -555,6 +590,7 @@ function answerFormHTML(qid) {
       .then(function (data) {
         if (!data || !data.ok) return;
         all = data.entries || [];
+        setWorld(data.countries);
         shown = 0;
         var board = $("#gb-board");
         if (board) board.innerHTML = "";
@@ -566,6 +602,7 @@ function answerFormHTML(qid) {
 
   document.addEventListener("DOMContentLoaded", function () {
     bindStars();
+    bindCountry();
     bindForm();
     bindMore();
     loadEntries();
