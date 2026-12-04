@@ -123,6 +123,7 @@
     }
     var title = article.querySelector("[data-wl-title]");
     if (title) title.textContent = s.title;
+    setLanguageBadge(article, s);
     var meta = article.querySelector("[data-wl-meta]");
     if (meta) meta.innerHTML = metaHTML(s);
     var lesson = article.querySelector("[data-wl-lesson]");
@@ -134,9 +135,27 @@
     equalizeTakeaways();
   }
 
+  function setLanguageBadge(article, s) {
+    var heading = article.querySelector("h2.wl-title");
+    if (!heading) return;
+    var badge = heading.querySelector(".wl-lang");
+    if (s.language === "strong") {
+      if (!badge) {
+        badge = document.createElement("span");
+        badge.className = "wl-lang";
+        badge.setAttribute("aria-label", "Strong language warning");
+        badge.textContent = "Strong Language";
+        heading.appendChild(badge);
+      }
+    } else if (badge) {
+      badge.remove();
+    }
+  }
+
   function cardHTML(s) {
     var label = "Play " + (s.name || s.title) + (s.date ? ", " + s.date : "");
     if (s.category) label += ", " + s.category;
+    if (s.language === "strong") label += ". Strong Language";
     var date = s.iso
       ? '<time class="wl-card__date" datetime="' + escapeAttr(s.iso) + '">' + escapeHtml(s.date_short) + "</time>"
       : "";
@@ -145,9 +164,11 @@
       : '<span class="wl-thumb__fallback" aria-hidden="true">' + escapeHtml(s.platform || "") + "</span>";
     thumb += '<span class="wl-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span>';
     if (s.category) thumb += '<span class="wl-cat-tag">' + escapeHtml(s.category) + "</span>";
+    if (s.language === "strong") thumb += '<span class="wl-lang wl-lang--card" title="Strong Language" aria-hidden="true">Strong Language</span>';
+    var titleAttr = s.language === "strong" ? ' title="Strong Language"' : "";
     return '<li><a class="wl-card" href="' + escapeAttr(s.href) + '" data-wl-id="' + escapeAttr(s.id) +
-      '" data-wl-cat="' + escapeAttr(s.category || "") + '" aria-label="' + escapeAttr(label) +
-      '"><span class="wl-thumb">' + thumb +
+      '" data-wl-cat="' + escapeAttr(s.category || "") + '" aria-label="' + escapeAttr(label) + '"' + titleAttr +
+      '><span class="wl-thumb">' + thumb +
       '</span><span class="wl-card__caption"><span class="wl-card__name">' + escapeHtml(s.name || s.title) +
       "</span>" + date + "</span></a></li>";
   }
