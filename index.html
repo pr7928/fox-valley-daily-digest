@@ -70,6 +70,54 @@
     gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
   </script>
   <link rel="stylesheet" href="css/nav.css?v=998491f15f"><link rel="stylesheet" href="css/social.css?v=d26f8bf49b"><link rel="stylesheet" href="css/push.css?v=102"><script src="js/nav-more.js?v=0f4075f126" defer></script><script src="js/push.js?v=102" defer></script><script src="js/legal-consent.js?v=102" defer></script>
+<!-- FV:COMMENT-JUMP -->
+<style>
+#comments, #comments-title, #comment-form {
+  scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem);
+}
+</style>
+<script>
+(function () {
+  var ids = { comments: 1, "comment-form": 1, "comments-title": 1 };
+  function isCommentHash() {
+    return !!ids[(location.hash || "").replace(/^#/, "")];
+  }
+  function pin() {
+    if (!isCommentHash()) return;
+    var el = document.getElementById("comments") || document.getElementById((location.hash || "").slice(1));
+    if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
+  }
+  if (isCommentHash()) {
+    document.documentElement.style.setProperty("scroll-behavior", "auto", "important");
+  }
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var t = e.target;
+    if (t && t.nodeType !== 1) t = t.parentElement;
+    var a = t && t.closest ? t.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    var hash = "";
+    if (href.charAt(0) === "#") hash = href.slice(1);
+    else {
+      try {
+        var u = new URL(a.href, location.href);
+        if (u.pathname !== location.pathname || u.search !== location.search) return;
+        hash = (u.hash || "").replace(/^#/, "");
+      } catch (err) { return; }
+    }
+    if (!ids[hash]) return;
+    var el = document.getElementById("comments") || document.getElementById(hash);
+    if (!el) return;
+    document.documentElement.style.setProperty("scroll-behavior", "auto", "important");
+    el.scrollIntoView({ behavior: "auto", block: "start" });
+  }, true);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pin);
+  else pin();
+})();
+</script>
+<!-- /FV:COMMENT-JUMP -->
+
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
