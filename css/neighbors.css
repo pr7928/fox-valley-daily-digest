@@ -145,13 +145,12 @@ html:not(.nb-js) .nb-panel { scroll-margin-top: calc(var(--header-h) + 1rem); }
 .hn-counter { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 9.5rem; margin: 0; padding: 0.9rem 1.1rem; border: 2px solid var(--gold); border-radius: var(--radius); background: var(--paper); text-align: center; }
 .hn-counter__num { font: 700 2.6rem/1 var(--font-display); color: var(--navy); font-variant-numeric: tabular-nums; }
 .hn-counter__label { margin-top: 0.3rem; font: 700 0.78rem/1.2 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-text, #8a6d10); }
-.hn-safety { margin: 0 0 1.4rem; padding: 0.85rem 1.1rem; border: 1px solid var(--card-border); border-radius: var(--radius); background: #E8F1F5; color: var(--ink, #1C1C1C); }
-.hn-safety p { margin: 0; font-size: 0.95rem; line-height: 1.55; }
-.hn-safety p + p { margin-top: 0.4rem; }
-.hn-disclaimer { margin: 0 0 1.2rem; padding: 0.95rem 1.15rem; border: 2px solid var(--navy); border-radius: var(--radius); background: var(--paper); color: var(--navy); }
-.hn-disclaimer p { margin: 0; font-size: 1.05rem; line-height: 1.55; }
-.hn-disclaimer a { color: var(--navy); font-weight: 700; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
-.hn-disclaimer a:hover { color: var(--navy-deep, var(--navy)); }
+.hn-note { margin: 0 0 1.4rem; padding: 0.85rem 1.15rem 1rem; border: 1px solid var(--card-border); border-left: 4px solid var(--gold); border-radius: 0 var(--radius) var(--radius) 0; background: #E8F1F5; color: var(--navy); }
+.hn-note__title { margin: 0 0 0.4rem; font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; line-height: 1.25; color: var(--navy); }
+.hn-note p { margin: 0; font-size: 0.98rem; line-height: 1.55; }
+.hn-note p + p { margin-top: 0.45rem; }
+.hn-note a { color: var(--navy); font-weight: 700; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.hn-note a:hover { color: var(--navy-deep, var(--navy)); }
 /* Stack the Legal Statements and Help a Neighbor Terms boxes 8px apart; labels stay a 44px tap target. */
 .hn-panel .nb-form > .legal-agree,
 .hn-relay > .legal-agree { margin: 0; }
