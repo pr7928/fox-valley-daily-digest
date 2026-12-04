@@ -131,6 +131,7 @@
     var status = article.querySelector("[data-wl-status]");
     if (status) status.textContent = "Now playing: " + (s.title || s.name);
     renderArchive();
+    equalizeTakeaways();
   }
 
   function cardHTML(s) {
@@ -272,6 +273,21 @@
     search.addEventListener("input", onQ);
     search.addEventListener("search", onQ);
   }
+
+  function equalizeTakeaways() {
+    var wrap = document.querySelector(".wl-features--pair");
+    var boxes = wrap ? wrap.querySelectorAll(".wl-lesson") : [];
+    var i, max = 0, stacked;
+    for (i = 0; i < boxes.length; i++) boxes[i].style.minHeight = "";
+    if (boxes.length < 2) return;
+    stacked = window.matchMedia("(max-width: 639px)").matches;
+    if (stacked) return;
+    if (typeof CSS !== "undefined" && CSS.supports && CSS.supports("grid-template-rows", "subgrid")) return;
+    for (i = 0; i < boxes.length; i++) max = Math.max(max, boxes[i].offsetHeight);
+    for (i = 0; i < boxes.length; i++) boxes[i].style.minHeight = max + "px";
+  }
+  equalizeTakeaways();
+  window.addEventListener("resize", equalizeTakeaways);
 
   function escapeHtml(str) {
     return String(str == null ? "" : str)

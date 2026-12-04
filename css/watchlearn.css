@@ -122,7 +122,7 @@ body.watchlearn-page .page-shell > .sidebar { grid-column: 2; grid-row: 2; min-w
 /* Clip bounds stay on the embed URL; the old on-page note is never shown. */
 .wl-clip { display: none; }
 .wl-features--pair .wl-title { margin-top: 0.7rem; font-size: clamp(1.05rem, 2.2vw, 1.35rem); }
-.wl-features--pair .wl-lesson { margin-bottom: 0; padding: 0.65rem 0.8rem; }
+.wl-features--pair .wl-lesson { margin-bottom: 0; padding: 0.65rem 0.8rem; width: 100%; box-sizing: border-box; }
 .wl-features--pair .wl-lesson p { font-size: 1rem; }
 .wl-features--pair .wl-meta { font-size: 0.85rem; margin-bottom: 0.7rem; }
 /* Fallback when subgrid is unavailable: reserve two-to-three title/credit lines. */
@@ -131,7 +131,8 @@ body.watchlearn-page .page-shell > .sidebar { grid-column: 2; grid-row: 2; min-w
   .wl-features--pair .wl-title { min-height: 2.52em; }
   .wl-features--pair .wl-meta { min-height: 2.7em; }
 }
-/* Safari 16+ and current Chrome/Firefox: shared rows, exact horizontal alignment. */
+/* Safari 16+ and current Chrome/Firefox: shared rows, exact horizontal alignment.
+   Takeaway boxes stretch to the taller one; copy stays at the top. */
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 640px) {
     .wl-features--pair {
@@ -146,5 +147,6 @@ body.watchlearn-page .page-shell > .sidebar { grid-column: 2; grid-row: 2; min-w
     }
     .wl-features--pair .wl-title,
     .wl-features--pair .wl-meta { min-height: 0; }
+    .wl-features--pair .wl-lesson { align-self: stretch; }
   }
 }
