@@ -1,5 +1,5 @@
 /* Four boxes under the last "Advertise Here" box (sidebar_extras.py, Dec. 1, 2026):
-   Message of the Day, This Weekend, Local Deals, Ask a Local.
+   Quote of the Day, This Weekend, Local Deals, Ask a Local.
    Today's Poll stays only at the top of the sidebar. Same look as Local Listings
    and the comments card: paper card, gold border, navy head with a gold rule,
    River Fox mark. */
@@ -60,7 +60,7 @@
 .sx-more:focus-visible, .sx-ev a:focus-visible, .sx-deal a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
 @media (pointer: coarse) { .sx-more { min-height: 44px; padding: 0; } }
 
-/* Message of the Day */
+/* Quote of the Day */
 .sx-quote { margin: 0; padding: 0 0 0 0.75rem; border-left: 3px solid var(--gold); }
 .sx-quote p { margin: 0; font-family: var(--font-display); font-weight: 400; font-style: italic; font-size: 1.02rem; line-height: 1.4; color: var(--navy); }
 .sx-quote__by { margin: 0; padding-left: 0.75rem; font: 600 0.84rem/1.3 var(--font-ui); color: var(--gold-text); }

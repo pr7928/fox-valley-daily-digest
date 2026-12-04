@@ -1,6 +1,6 @@
 <?php
 /**
- * Message of the Day admin API.
+ * Quote of the Day admin API.
  * Auth: X-Pipeline-Token (CLI / daily build) OR a logged-in /motivation/admin/ session.
  * Cookie sessions require a CSRF token on anything that writes. Sends no email.
  *

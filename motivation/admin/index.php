@@ -1,6 +1,6 @@
 <?php
 /**
- * Private Message of the Day admin. Behind a strong password.
+ * Private Quote of the Day admin. Behind a strong password.
  * noindex. CSRF on writes. Login rate-limited in api/motivation-admin.php.
  */
 declare(strict_types=1);
@@ -33,7 +33,7 @@ $motjs = is_file(dirname(__DIR__, 2) . '/js/motivation-admin.js') ? (string)file
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Message of the Day Admin · Fox Valley Daily Digest</title>
+  <title>Quote of the Day Admin · Fox Valley Daily Digest</title>
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/styles.css?v=<?= htmlspecialchars($styles, ENT_QUOTES) ?>">
   <link rel="stylesheet" href="/css/motivation.css?v=<?= htmlspecialchars($motcss, ENT_QUOTES) ?>">
@@ -44,7 +44,7 @@ $motjs = is_file(dirname(__DIR__, 2) . '/js/motivation-admin.js') ? (string)file
     <div class="wrap">
       <p class="mot-admin__brand">
         <img src="/images/brand/river-fox-icon.svg" width="32" height="32" alt="">
-        Message of the Day Admin
+        Quote of the Day Admin
       </p>
       <p>
         <a href="/motivation/">View the Page</a>

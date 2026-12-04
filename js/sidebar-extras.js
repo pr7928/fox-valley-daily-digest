@@ -27,7 +27,7 @@
     return '<a class="sx-more" href="' + href + '">' + label + ' <span aria-hidden="true">→</span></a>';
   }
 
-  /* ---- Message of the Day ---- */
+  /* ---- Quote of the Day ---- */
   function loadQuote() {
     var card = $('[data-sx="motd"]');
     if (!card) return Promise.resolve();

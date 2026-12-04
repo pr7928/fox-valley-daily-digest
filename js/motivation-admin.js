@@ -1,4 +1,4 @@
-/* Private Message of the Day admin UI. No secrets in this file. */
+/* Private Quote of the Day admin UI. No secrets in this file. */
 (function () {
   "use strict";
   function $(sel, root) { return (root || document).querySelector(sel); }

@@ -1,6 +1,6 @@
 <?php
 /**
- * Shared helpers for Message of the Day (/motivation/).
+ * Shared helpers for Quote of the Day (/motivation/).
  * Quotes: Paul's scheduled/queued messages first, then curated pins, then the
  * deterministic curated rotation. Reader posts publish at once when clean.
  * Sends no email.

@@ -1,6 +1,6 @@
 <?php
 /**
- * Public Message of the Day endpoint (/motivation/).
+ * Public Quote of the Day endpoint (/motivation/).
  * GET  ?day=YYYY-MM-DD   quote + published posts for that day (and archive on today)
  * POST action=post       share an interpretation (publishes at once when clean)
  * POST action=report     report a post (hidden after 3 unique reports)
@@ -30,9 +30,9 @@ function mot_done(bool $ok, string $state, string $message, int $code = 200, arr
         . '<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">'
         . '<link rel="stylesheet" href="/css/styles.css"></head>'
         . '<body class="submit-page"><main id="main" class="section section--cream section--first"><div class="wrap submit-result">'
-        . '<p class="section__kicker">Message of the Day</p><h1 class="today-title">' . mot_h($title) . '</h1>'
+        . '<p class="section__kicker">Quote of the Day</p><h1 class="today-title">' . mot_h($title) . '</h1>'
         . '<p class="submit-result__msg">' . mot_h($message) . '</p>' . $back
-        . '<p class="submit-result__links"><a class="btn btn--gold" href="/motivation/">Back to Message of the Day</a> <a href="/">Home</a></p>'
+        . '<p class="submit-result__links"><a class="btn btn--gold" href="/motivation/">Back to Quote of the Day</a> <a href="/">Home</a></p>'
         . '</div></main></body></html>';
     exit;
 }
@@ -145,7 +145,7 @@ $dayDt = new DateTimeImmutable($day, new DateTimeZone(MOT_TZ));
 $diff = (int)$todayDt->diff($dayDt)->format('%r%a');
 $published = mot_published_day_list($today);
 if ($diff < -400 || $diff > 0 || !in_array($day, $published, true)) {
-    mot_done(false, 'error', 'Please choose a day that is on the Message of the Day page.', 400);
+    mot_done(false, 'error', 'Please choose a day that is on the Quote of the Day page.', 400);
 }
 
 $town = strtolower(trim((string)($_POST['town'] ?? '')));

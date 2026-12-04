@@ -1,4 +1,4 @@
-/* Message of the Day: date browsing, instant post, report. */
+/* Quote of the Day: date browsing, instant post, report. */
 (function () {
   "use strict";
   var bootEl = document.getElementById("mot-boot");
@@ -97,7 +97,7 @@
   function quoteHTML(q, day) {
     var author = (q.author || "").trim();
     var by = author ? '<p class="mot-quote__by">— ' + esc(author) + "</p>" : "";
-    var ribbon = (q.origin === "paul") ? "A Message from the Editor" : "Message of the Day";
+    var ribbon = (q.origin === "paul") ? "A Message from the Editor" : "Quote of the Day";
     return (
       '<figure class="mot-quote" data-origin="' + esc(q.origin || "curated") + '" data-day="' + esc(day) + '">' +
       '<div class="mot-quote__ornament" aria-hidden="true">' +
@@ -319,7 +319,7 @@
     if (note) {
       if (!prevDay) {
         note.hidden = false;
-        note.textContent = "This is the first Message of the Day";
+        note.textContent = "This is the first Quote of the Day";
       } else {
         note.hidden = true;
         note.textContent = "";
@@ -328,7 +328,7 @@
     var title = document.querySelector("title");
     if (title) {
       var short = pretty(day).replace(/, \d{4}$/, "");
-      title.textContent = "Message of the Day · " + short + " · Fox Valley Daily Digest";
+      title.textContent = "Quote of the Day · " + short + " · Fox Valley Daily Digest";
     }
   }
 
