@@ -109,13 +109,25 @@ html:not(.nb-js) .nb-panel { scroll-margin-top: calc(var(--header-h) + 1rem); }
 .nb-thanks__label { margin: 0 0 0.3rem; font: 700 0.8rem/1 var(--font-ui); letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-text, #8a6d10); }
 .nb-thanks a { overflow-wrap: anywhere; }
 
-/* Link to the Photo Gallery under the lede (reader photos live on /photos/). */
-.nb-photos-link { margin: 0 0 0.15rem; font: 600 0.88rem/1.35 var(--font-ui); }
-.nb-photos-link a {
-  display: inline-flex; align-items: center; min-height: 44px;
-  color: var(--navy); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px;
+/* Compact matching CTAs under the lede (gallery + correspondents). */
+.nb-hero-btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.65rem;
+  margin: 0 0 0.85rem;
 }
-.nb-photos-link a:hover { color: var(--navy-deep, var(--navy)); }
+.nb-hero-btns .btn {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.5rem 1.15rem;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 12px rgba(11, 61, 92, 0.12);
+}
+@media (max-width: 600px) {
+  .nb-hero-btns { flex-direction: column; }
+  .nb-hero-btns .btn { width: 100%; }
+}
 
 @media (max-width: 860px) {
   .nb-pets { grid-template-columns: minmax(0, 1fr); }
@@ -132,10 +144,6 @@ html:not(.nb-js) .nb-panel { scroll-margin-top: calc(var(--header-h) + 1rem); }
 @media (max-width: 380px) {
   .nb-tab { font-size: 0.86rem; padding: 0.4rem 0.3rem; white-space: normal; }
 }
-/* Link to /correspondents/ (GB-60) under the lede */
-.nb-corr { margin: 0.35rem 0 0.6rem; font: 600 0.88rem/1.35 var(--font-ui); }
-.nb-corr a { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; min-height: 44px; color: var(--navy); }
-.nb-corr strong { color: var(--navy-deep); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
 
 /* Shout-Out video (30 s max, played from a small H.264 copy; nothing downloads until Play) */
 .nb-card__video { display: block; flex: none; width: 100%; max-height: 340px; background: #0b1f2e; overflow: hidden; }
