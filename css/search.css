@@ -1,6 +1,46 @@
-/* Search page only: results, highlights, empty state. Loaded by /search/. */
-.search-page .page-search { margin: 0 0 1rem; }
-.search-page .site-search__row { max-width: 40rem; }
+/* Search page only: results, highlights, empty state, and the main search card.
+   The gold-bordered search card (same look as the sidebar box on other pages)
+   sits in the main column and fills its width. Loaded by /search/. */
+.search-page .page-search {
+  margin: 0 0 1.15rem;
+  width: 100%;
+  max-width: none;
+  padding: 1.05rem 1.15rem 1.2rem;
+  box-sizing: border-box;
+}
+.search-page .page-search .today-title {
+  margin: 0 0 0.75rem;
+}
+.search-page .site-search__row {
+  max-width: none;
+  width: 100%;
+}
+.search-page .page-search .site-search__input {
+  min-height: 48px;
+  font-size: 1.05rem;
+  padding: 0 0.9rem;
+}
+.search-page .page-search .site-search__btn {
+  min-height: 48px;
+  padding: 0 1.25rem;
+  font-size: 0.95rem;
+}
+/* The homepage page-shell uses display:contents on .main-col at 1024px+
+   so homepage blocks can line up with the sidebar. On /search/ that would
+   pull the search card into the sidebar column. Keep the main column intact. */
+@media (min-width: 1024px) {
+  .search-page .page-shell > .main-col {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+  body.search-page .page-shell > .sidebar {
+    grid-column: 2;
+    grid-row: 1 / -1;
+  }
+}
 .search-result mark {
   background: #f4e3b0;
   color: inherit;
@@ -44,6 +84,7 @@
 .search-suggestions__chip:hover { background: #f4e3b0; }
 .search-result__title mark { background: #f4e3b0; }
 @media (max-width: 390px) {
+  .search-page .page-search { padding: 0.9rem 0.85rem 1rem; }
   .search-page .site-search__row { flex-wrap: wrap; }
   .search-page .site-search__btn { width: 100%; }
 }
