@@ -34,6 +34,8 @@ body.contractors-page .page-shell:not(.page-shell--section) > .sidebar {
 
 .ctr-lead { margin: 0.4rem 0 0.6rem; color: var(--muted); font-size: 1.05rem; max-width: 40rem; }
 .ctr-note { margin: 0 0 0.9rem; color: var(--muted); font-size: 0.92rem; max-width: 40rem; }
+.ctr-hire { margin: 0 0 0.7rem; max-width: 40rem; color: var(--ink, var(--navy-deep)); font-size: 1rem; line-height: 1.5; }
+.ctr-hire strong { color: var(--navy); }
 .ctr-note a { color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .ctr-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin: 0 0 0.5rem; }
 .contractors-page .ctr-section { margin: 1.6rem 0 0; scroll-margin-top: calc(var(--header-h, 4.25rem) + 1rem); }
@@ -104,6 +106,24 @@ body.contractors-page .page-shell:not(.page-shell--section) > .sidebar {
 .ctr-card__lic span { color: var(--muted); }
 .ctr-card__contact { margin: 0.5rem 0 0; font-size: 0.95rem; overflow-wrap: anywhere; }
 .ctr-card__contact a { color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.ctr-card__bbb { margin: 0.35rem 0 0; }
+.ctr-bbb {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.1rem 0.65rem;
+  border: 1px solid #1F5E8C;
+  border-radius: 999px;
+  background: #E8F1F5;
+  color: #0B3D5C;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.ctr-bbb:hover { background: #0B3D5C; color: #FFFCF7; }
+.ctr-bbb:focus-visible { box-shadow: var(--focus); }
 .ctr-card__reviews { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.7rem 0 0; }
 .ctr-card__noreviews { margin: 0.6rem 0 0; font-size: 0.88rem; color: var(--muted); }
 .ctr-btn {
@@ -160,6 +180,52 @@ body.contractors-page .page-shell:not(.page-shell--section) > .sidebar {
 @media (max-width: 360px) {
   .ctr-btn { width: 100%; }
 }
+
+/* Sidebar Filter by Category: every trade, active one highlighted, All Trades resets. */
+.contractors-page .ctr-chips { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.3rem; }
+.contractors-page .ctr-cat-list__all { grid-column: 1 / -1; }
+.contractors-page .ctr-side-label { margin: 0.55rem 0 0.3rem; font-family: var(--font-ui); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-text, #8a6a12); }
+.contractors-page .ctr-side-label:first-of-type { margin-top: 0; }
+.contractors-page .ctr-clear {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  margin: 0.45rem 0 0;
+  padding: 0 0.1rem;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.contractors-page .ctr-clear[hidden] { display: none; }
+.contractors-page .ctr-clear:focus-visible { box-shadow: var(--focus); outline: none; }
+.contractors-page .ctr-chips a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--navy);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.82rem;
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.contractors-page .ctr-chips a:hover { border-color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+.contractors-page .ctr-chips a:focus-visible { box-shadow: var(--focus); outline: none; }
+.contractors-page .ctr-chips a[aria-current="true"] { background: var(--navy); border-color: var(--navy); color: #FFFCF7; font-weight: 700; }
+.contractors-page .ctr-cat-count { margin: 0.5rem 0 0.1rem; font-size: 0.85rem; font-weight: 600; line-height: 1.35; color: #C62828; }
+.contractors-page .ctr-cat-empty { margin: 0.5rem 0 0.1rem; font-size: 0.85rem; line-height: 1.4; color: var(--muted); }
+.contractors-page .ctr-cat-count[hidden], .contractors-page .ctr-cat-empty[hidden] { display: none; }
 
 /* Compact sidebar: boxes hug their content but stay clearly separated. */
 .contractors-page .ctr-side-card {

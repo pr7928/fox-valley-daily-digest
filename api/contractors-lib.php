@@ -14,25 +14,35 @@ require_once __DIR__ . '/neighbors-lib.php';
 
 const CTR_CITIES = ['batavia' => 'Batavia', 'geneva' => 'Geneva', 'st-charles' => 'St. Charles'];
 const CTR_TRADES = [
-    'handyman' => 'Handyman',
-    'electrical' => 'Electrical',
-    'plumbing' => 'Plumbing',
-    'hvac' => 'HVAC',
-    'roofing' => 'Roofing',
-    'landscaping-snow' => 'Landscaping & Snow',
-    'painting' => 'Painting',
     'carpentry' => 'Carpentry',
-    'remodeling' => 'Remodeling',
-    'concrete-masonry' => 'Concrete & Masonry',
-    'flooring' => 'Flooring',
     'cleaning' => 'Cleaning',
+    'concrete-masonry' => 'Concrete & Masonry',
+    'decks-porches-pergolas' => 'Decks, Porches & Pergolas',
+    'designers' => 'Designers',
+    'electrical' => 'Electrical',
+    'fencing-gates' => 'Fencing & Gates',
+    'flooring' => 'Flooring',
+    'handyman' => 'Handyman',
+    'hvac' => 'HVAC',
+    'landscaping-snow-removal' => 'Landscaping & Snow Removal',
+    'painting-drywall' => 'Painting & Drywall',
+    'plumbing' => 'Plumbing',
+    'remodeling' => 'Remodeling',
+    'roofing-siding' => 'Roofing & Siding',
+    'windows-doors' => 'Windows & Doors',
     'other' => 'Other',
 ];
 const CTR_MAX_TRADES = 4;
+/** Renamed trades: old slug => current slug. Old forms, ?cat= links and stored listings are moved over. */
+const CTR_TRADE_ALIASES = ['roofing' => 'roofing-siding', 'landscaping-snow' => 'landscaping-snow-removal', 'painting' => 'painting-drywall'];
 const CTR_DESC_MIN = 20;
 const CTR_DESC_MAX = 500;
 const CTR_YEAR_MIN = 1900;
 const CTR_DAILY_AUTOPUBLISH = 20;
+const CTR_BBB_STATUSES = ['unchecked', 'good', 'neutral', 'blocked', 'none'];
+const CTR_BBB_RATINGS = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-', 'F', 'NR'];
+/** Hosts too generic to block a business by website (a shared host would hold unrelated contractors). */
+const CTR_GENERIC_HOSTS = ['facebook.com', 'instagram.com', 'linkedin.com', 'twitter.com', 'x.com', 'youtube.com', 'linktr.ee', 'wixsite.com', 'weebly.com', 'squarespace.com', 'godaddysites.com', 'business.site', 'sites.google.com', 'google.com', 'yelp.com', 'bbb.org', 'nextdoor.com'];
 
 /** Extra violence / unprofessional words (whole-word). Any hit holds the listing. */
 const CTR_UNPROFESSIONAL = [
@@ -77,12 +87,143 @@ function ctr_init_schema(PDO $pdo): void {
         hold_reason VARCHAR(255) NULL,
         report_count INT UNSIGNED NOT NULL DEFAULT 0,
         is_test TINYINT NOT NULL DEFAULT 0,
+        bbb_status VARCHAR(10) NOT NULL DEFAULT 'unchecked',
+        bbb_rating VARCHAR(4) NULL,
+        bbb_url VARCHAR(400) NULL,
+        bbb_submitted_url VARCHAR(400) NULL,
+        bbb_checked_at DATETIME NULL,
         created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
         updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         KEY idx_ctr_status (status, city, created_at),
         KEY idx_ctr_name (name_key, city),
-        KEY idx_ctr_ip (ip_hash, created_at)
+        KEY idx_ctr_ip (ip_hash, created_at),
+        KEY idx_ctr_bbb (bbb_status, status)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS contractor_blocklist (
+        id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        block_name VARCHAR(140) NOT NULL DEFAULT '',
+        block_phone VARCHAR(10) NOT NULL DEFAULT '',
+        block_host VARCHAR(120) NOT NULL DEFAULT '',
+        source_id INT UNSIGNED NOT NULL DEFAULT 0,
+        reason VARCHAR(120) NOT NULL DEFAULT '',
+        is_test TINYINT NOT NULL DEFAULT 0,
+        created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        KEY idx_cb_name (block_name),
+        KEY idx_cb_phone (block_phone),
+        KEY idx_cb_host (block_host)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    ctr_ensure_bbb_columns($pdo);
+    ctr_migrate_trades($pdo);
+}
+
+/** Trade renames (see CTR_TRADE_ALIASES): existing listings are moved to the new slugs. Idempotent. */
+function ctr_migrate_trades(PDO $pdo): void {
+    foreach (CTR_TRADE_ALIASES as $old => $new) {
+        try {
+            $pdo->prepare("UPDATE contractor_posts SET trades = TRIM(BOTH ',' FROM REPLACE(CONCAT(',', trades, ','), ?, ?)) WHERE FIND_IN_SET(?, trades) > 0")
+                ->execute([',' . $old . ',', ',' . $new . ',', $old]);
+        } catch (Throwable $e) {
+            error_log('contractors trade migration: ' . get_class($e));
+        }
+    }
+}
+
+/** Older tables get the BBB columns on first call. */
+function ctr_ensure_bbb_columns(PDO $pdo): void {
+    try {
+        $have = array_map('strtolower', $pdo->query('SHOW COLUMNS FROM contractor_posts')->fetchAll(PDO::FETCH_COLUMN) ?: []);
+        $add = [
+            'bbb_status' => "VARCHAR(10) NOT NULL DEFAULT 'unchecked'",
+            'bbb_rating' => 'VARCHAR(4) NULL',
+            'bbb_url' => 'VARCHAR(400) NULL',
+            'bbb_submitted_url' => 'VARCHAR(400) NULL',
+            'bbb_checked_at' => 'DATETIME NULL',
+        ];
+        foreach ($add as $col => $def) {
+            if (!in_array($col, $have, true)) {
+                $pdo->exec("ALTER TABLE contractor_posts ADD COLUMN {$col} {$def}");
+            }
+        }
+    } catch (Throwable $e) {
+        error_log('contractors bbb columns: ' . get_class($e));
+    }
+}
+
+/* ---------------- blocklist ---------------- */
+
+/** Normalized business name: lowercase letters and digits only, without legal suffixes and "the". */
+function ctr_block_name(string $name): string {
+    $n = preg_replace('/^\s*(test:|\[test\])\s*/i', '', $name) ?? $name;
+    $n = mb_strtolower($n);
+    $n = preg_replace('/[^\p{L}\p{N}]+/u', ' ', $n) ?? $n;
+    $n = preg_replace('/\b(llc|l l c|inc|incorporated|co|corp|corporation|ltd|company|the)\b/u', ' ', $n) ?? $n;
+    return mb_substr(preg_replace('/[^\p{L}\p{N}]+/u', '', $n) ?? '', 0, 140);
+}
+
+function ctr_block_phone(string $phone): string {
+    $d = preg_replace('/\D/', '', $phone) ?? '';
+    if (strlen($d) === 11 && str_starts_with($d, '1')) {
+        $d = substr($d, 1);
+    }
+    return strlen($d) === 10 ? $d : '';
+}
+
+function ctr_block_host(string $url): string {
+    $h = ctr_host($url);
+    if ($h === '') {
+        return '';
+    }
+    $h = preg_replace('/^www\./', '', $h) ?? $h;
+    foreach (CTR_GENERIC_HOSTS as $g) {
+        if ($h === $g || str_ends_with($h, '.' . $g)) {
+            return '';
+        }
+    }
+    return mb_substr($h, 0, 120);
+}
+
+/** Add a blocked business (name + phone + website) to the blocklist. */
+function ctr_blocklist_add(PDO $pdo, array $r, string $reason): void {
+    $name = ctr_block_name((string)$r['business_name']);
+    $phone = ctr_block_phone((string)($r['phone'] ?? ''));
+    $host = ctr_block_host((string)($r['website'] ?? ''));
+    if ($name === '' && $phone === '' && $host === '') {
+        return;
+    }
+    $pdo->prepare('INSERT INTO contractor_blocklist (block_name, block_phone, block_host, source_id, reason, is_test) VALUES (?,?,?,?,?,?)')
+        ->execute([$name, $phone, $host, (int)$r['id'], mb_substr($reason, 0, 120), (int)($r['is_test'] ?? 0)]);
+}
+
+/** True when the name, phone or website matches a blocked business. */
+function ctr_blocklisted(PDO $pdo, string $businessName, string $phone, string $website): bool {
+    $name = ctr_block_name($businessName);
+    $ph = ctr_block_phone($phone);
+    $host = ctr_block_host($website);
+    $st = $pdo->prepare("SELECT COUNT(*) FROM contractor_blocklist WHERE (block_name <> '' AND block_name = ?) OR (block_phone <> '' AND block_phone = ?) OR (block_host <> '' AND block_host = ?)");
+    $st->execute([$name, $ph, $host]);
+    return (int)$st->fetchColumn() > 0;
+}
+
+/* ---------------- BBB ---------------- */
+
+function ctr_is_bbb_host(string $host): bool {
+    return $host === 'bbb.org' || str_ends_with($host, '.bbb.org');
+}
+
+/** BBB profile link: bbb.org only. Empty input is allowed. */
+function ctr_validate_bbb(string $raw): array {
+    if (trim($raw) === '') {
+        return ['', null];
+    }
+    $u = ctr_clean_url($raw);
+    if ($u === null || !ctr_is_bbb_host(ctr_host($u))) {
+        return [null, 'The BBB link must be a web address on bbb.org.'];
+    }
+    return [$u, null];
+}
+
+function ctr_bbb_rating_ok(string $r): bool {
+    return in_array($r, CTR_BBB_RATINGS, true);
 }
 
 /* ---------------- link validation ---------------- */
@@ -263,7 +404,10 @@ function ctr_screen(PDO $pdo, array $p): array {
             $why[] = 'contact info in business name';
         }
         if (!empty($p['bad_links'])) {
-            $why[] = 'review link not on Yelp or Google';
+            $why[] = 'review link not on Yelp, Google or BBB';
+        }
+        if (ctr_blocklisted($pdo, (string)$p['business_name'], (string)($p['phone'] ?? ''), (string)($p['website'] ?? ''))) {
+            $why[] = 'matches a blocked business';
         }
         $flood = (int)$pdo->query("SELECT COUNT(*) FROM contractor_posts WHERE status = 'published' AND created_at >= (NOW() - INTERVAL 1 DAY)")->fetchColumn();
         if ($flood >= CTR_DAILY_AUTOPUBLISH) {
@@ -294,6 +438,16 @@ function ctr_trade_list(string $csv): array {
     return $out;
 }
 
+/** BBB badge data only for status "good" with a valid rating and a bbb.org profile link; otherwise null (nothing shown). */
+function ctr_public_bbb(array $r): ?array {
+    $url = (string)($r['bbb_url'] ?? '');
+    $rating = (string)($r['bbb_rating'] ?? '');
+    if ((string)($r['bbb_status'] ?? '') !== 'good' || $url === '' || !ctr_is_bbb_host(ctr_host($url)) || !ctr_bbb_rating_ok($rating)) {
+        return null;
+    }
+    return ['rating' => $rating, 'url' => $url];
+}
+
 function ctr_public_row(array $r): array {
     $show = (int)$r['show_contact'] === 1;
     $yelp = (string)($r['yelp_url'] ?? '');
@@ -310,12 +464,13 @@ function ctr_public_row(array $r): array {
         'website' => $show ? (string)($r['website'] ?? '') : '',
         'yelp' => ($yelp !== '' && ctr_is_yelp_host(ctr_host($yelp))) ? $yelp : '',
         'google' => ($google !== '' && ctr_is_google_host(ctr_host($google))) ? $google : '',
+        'bbb' => ctr_public_bbb($r),
         'posted' => substr((string)$r['created_at'], 0, 10),
     ];
 }
 
 function ctr_live_rows(PDO $pdo): array {
-    $st = $pdo->query("SELECT * FROM contractor_posts WHERE status = 'published' ORDER BY business_name ASC LIMIT 600");
+    $st = $pdo->query("SELECT * FROM contractor_posts WHERE status = 'published' AND bbb_status <> 'blocked' ORDER BY business_name ASC LIMIT 600");
     return array_map('ctr_public_row', $st->fetchAll(PDO::FETCH_ASSOC));
 }
 

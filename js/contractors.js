@@ -5,9 +5,23 @@
   "use strict";
   var CITIES = { batavia: "Batavia", geneva: "Geneva", "st-charles": "St. Charles" };
   var TRADES = {
-    handyman: "Handyman", electrical: "Electrical", plumbing: "Plumbing", hvac: "HVAC", roofing: "Roofing",
-    "landscaping-snow": "Landscaping & Snow", painting: "Painting", carpentry: "Carpentry", remodeling: "Remodeling",
-    "concrete-masonry": "Concrete & Masonry", flooring: "Flooring", cleaning: "Cleaning", other: "Other"
+    "carpentry": "Carpentry",
+    "cleaning": "Cleaning",
+    "concrete-masonry": "Concrete & Masonry",
+    "decks-porches-pergolas": "Decks, Porches & Pergolas",
+    "designers": "Designers",
+    "electrical": "Electrical",
+    "fencing-gates": "Fencing & Gates",
+    "flooring": "Flooring",
+    "handyman": "Handyman",
+    "hvac": "HVAC",
+    "landscaping-snow-removal": "Landscaping & Snow Removal",
+    "painting-drywall": "Painting & Drywall",
+    "plumbing": "Plumbing",
+    "remodeling": "Remodeling",
+    "roofing-siding": "Roofing & Siding",
+    "windows-doors": "Windows & Doors",
+    "other": "Other"
   };
   var DESC_MAX = 500;
 
@@ -30,6 +44,11 @@
     var h = hostOf(url);
     return h === "google.com" || /\.google\.com$/.test(h) || /^maps\.google\.[a-z]{2,3}(\.[a-z]{2})?$/.test(h) || h === "g.page" || h === "maps.app.goo.gl";
   }
+  function isBbb(url) {
+    var h = hostOf(url);
+    return h === "bbb.org" || /\.bbb\.org$/.test(h);
+  }
+  var BBB_RATINGS = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "D-", "F", "NR"];
   function safeWeb(url) {
     url = String(url || "").trim();
     return /^https?:\/\/[^\s"'<>]+$/i.test(url) ? url : "";
@@ -64,13 +83,17 @@
     var reviews = "";
     if (yelp) reviews += '<a class="ctr-btn ctr-btn--yelp" href="' + esc(yelp) + '" target="_blank" rel="noopener noreferrer nofollow ugc">See Reviews on Yelp</a>';
     if (google) reviews += '<a class="ctr-btn ctr-btn--google" href="' + esc(google) + '" target="_blank" rel="noopener noreferrer nofollow ugc">See Reviews on Google</a>';
+    var bbb = "";
+    if (item.bbb && BBB_RATINGS.indexOf(item.bbb.rating) !== -1 && isBbb(item.bbb.url)) {
+      bbb = '<p class="ctr-card__bbb"><a class="ctr-bbb" href="' + esc(item.bbb.url) + '" target="_blank" rel="noopener noreferrer nofollow ugc">BBB Rated ' + esc(item.bbb.rating) + "</a></p>";
+    }
     var id = esc(item.id);
     return (
       '<article class="cn-card ctr-card" data-id="' + id + '" data-city="' + esc(item.city || "") + '" data-trades="' + esc(trades.join(" ")) + '">' +
       (chips ? '<p class="cn-card__chips">' + chips.trim() + "</p>" : "") +
       '<h3 class="cn-card__title">' + esc(item.name || "") + "</h3>" +
       (since ? '<p class="ctr-card__since">' + esc(since) + "</p>" : "") +
-      lic +
+      lic + bbb +
       (item.description ? '<p class="cn-card__desc">' + esc(item.description) + "</p>" : "") +
       (contact.length ? '<p class="ctr-card__contact">' + contact.join(' <span aria-hidden="true">·</span> ') + "</p>" : "") +
       (reviews ? '<p class="ctr-card__reviews">' + reviews + "</p>" : '<p class="ctr-card__noreviews">No review links added yet.</p>') +
@@ -82,20 +105,31 @@
     );
   }
 
-  function state() {
-    var btn = document.querySelector(".ctr-town-btn[aria-pressed='true']");
-    var sel = document.getElementById("ctr-trade-filter");
-    return { city: btn ? btn.getAttribute("data-city") || "all" : "all", trade: sel ? sel.value || "all" : "all" };
+  var cur = { city: "all", trade: "all" };
+
+  function validCat(slug) {
+    slug = String(slug || "").toLowerCase();
+    if (slug === "roofing") slug = "roofing-siding"; // old ?cat=roofing links
+    if (slug === "landscaping-snow") slug = "landscaping-snow-removal";
+    if (slug === "painting") slug = "painting-drywall";
+    return TRADES[slug] ? slug : "all";
   }
+  function validCity(slug) {
+    slug = String(slug || "").toLowerCase();
+    return CITIES[slug] ? slug : "all";
+  }
+  function state() { return cur; }
 
   function applyFilter() {
     var s = state();
     var cards = document.querySelectorAll("#ctr-board .ctr-card");
     var shown = 0;
+    var inCat = 0;
     for (var i = 0; i < cards.length; i++) {
       var okCity = s.city === "all" || cards[i].getAttribute("data-city") === s.city;
       var tr = " " + (cards[i].getAttribute("data-trades") || "") + " ";
       var okTrade = s.trade === "all" || tr.indexOf(" " + s.trade + " ") !== -1;
+      if (okTrade) inCat++;
       var ok = okCity && okTrade;
       cards[i].hidden = !ok;
       if (ok) shown++;
@@ -103,12 +137,79 @@
     var none = document.querySelector(".ctr-empty");
     var emptyFilter = document.querySelector(".ctr-empty-filter");
     var count = document.getElementById("ctr-count");
+    var sideCount = document.getElementById("ctr-cat-count");
+    var sideEmpty = document.getElementById("ctr-cat-empty");
+    var active = s.city !== "all" || s.trade !== "all";
+    var catEmpty = s.trade !== "all" && inCat === 0;
+    if (sideCount) {
+      var showCount = active && !catEmpty;
+      sideCount.hidden = !showCount;
+      if (showCount) {
+        var where = s.trade !== "all" ? TRADES[s.trade] : "";
+        if (s.city !== "all") where += (where ? " in " : "") + CITIES[s.city];
+        sideCount.textContent = shown + (shown === 1 ? " contractor in " : " contractors in ") + where;
+      }
+    }
+    if (sideEmpty) sideEmpty.hidden = !catEmpty;
+    if (emptyFilter) {
+      emptyFilter.textContent = catEmpty
+        ? "No contractors in this category yet. Add your business below!"
+        : "No contractors match those filters yet. Try All Towns or All Trades, or add your business.";
+    }
     if (none) none.hidden = cards.length > 0;
-    if (emptyFilter) emptyFilter.hidden = !(cards.length && shown === 0);
+    if (emptyFilter) emptyFilter.hidden = !(cards.length && shown === 0) && !(catEmpty && cards.length);
     if (count) {
       count.hidden = !cards.length;
       count.textContent = "Showing " + shown + " of " + cards.length + (cards.length === 1 ? " contractor" : " contractors");
     }
+  }
+
+  // One filter state, two sets of controls: the main-column Town buttons and Trade dropdown, and the sidebar
+  // "Filter Contractors" box. ?town=geneva&cat=plumbing deep links; Clear Filters resets both.
+  function syncControls() {
+    var s = cur, i, on;
+    var towns = document.querySelectorAll(".ctr-town-btn");
+    for (i = 0; i < towns.length; i++) {
+      towns[i].setAttribute("aria-pressed", (towns[i].getAttribute("data-city") || "all") === s.city ? "true" : "false");
+    }
+    var sel = document.getElementById("ctr-trade-filter");
+    if (sel) sel.value = s.trade;
+    var links = document.querySelectorAll(".ctr-town-list a, .ctr-cat-list a");
+    for (i = 0; i < links.length; i++) {
+      var isTown = links[i].hasAttribute("data-town");
+      on = isTown ? (links[i].getAttribute("data-town") || "all") === s.city : (links[i].getAttribute("data-cat") || "all") === s.trade;
+      if (on) links[i].setAttribute("aria-current", "true");
+      else links[i].removeAttribute("aria-current");
+    }
+    var clear = document.getElementById("ctr-clear");
+    if (clear) clear.hidden = s.city === "all" && s.trade === "all";
+  }
+
+  function writeUrl(mode) {
+    try {
+      var url = new URL(window.location.href);
+      if (cur.city === "all") url.searchParams.delete("town");
+      else url.searchParams.set("town", cur.city);
+      if (cur.trade === "all") url.searchParams.delete("cat");
+      else url.searchParams.set("cat", cur.trade);
+      var next = url.pathname + (url.search || "") + url.hash;
+      if (mode === "push") history.pushState({ town: cur.city, cat: cur.trade }, "", next);
+      else history.replaceState({ town: cur.city, cat: cur.trade }, "", next);
+    } catch (e) {}
+  }
+
+  function setFilters(city, trade, mode) {
+    cur.city = validCity(city);
+    cur.trade = validCat(trade);
+    syncControls();
+    if (mode) writeUrl(mode);
+    applyFilter();
+  }
+
+  function readUrl() {
+    var t = /[?&]town=([a-z-]+)/.exec(window.location.search);
+    var c = /[?&]cat=([a-z-]+)/.exec(window.location.search);
+    setFilters(t ? t[1] : "all", c ? c[1] : "all", "");
   }
 
   function renderBoard(items) {
@@ -168,20 +269,23 @@
     var towns = document.querySelectorAll(".ctr-town-btn");
     for (var f = 0; f < towns.length; f++) {
       towns[f].addEventListener("click", function () {
-        for (var i = 0; i < towns.length; i++) towns[i].setAttribute("aria-pressed", "false");
-        this.setAttribute("aria-pressed", "true");
-        applyFilter();
+        setFilters(this.getAttribute("data-city") || "all", cur.trade, "push");
       });
     }
     var sel = document.getElementById("ctr-trade-filter");
-    if (sel) sel.addEventListener("change", applyFilter);
-    // Sidebar "Browse by Town" links: /contractors/?town=geneva
-    var qs = /[?&]town=([a-z-]+)/.exec(window.location.search);
-    if (qs) {
-      for (var q = 0; q < towns.length; q++) {
-        if (towns[q].getAttribute("data-city") === qs[1]) { towns[q].click(); }
-      }
+    if (sel) sel.addEventListener("change", function () { setFilters(cur.city, sel.value, "replace"); });
+    var sideLinks = document.querySelectorAll(".ctr-town-list a, .ctr-cat-list a");
+    for (var cl = 0; cl < sideLinks.length; cl++) {
+      sideLinks[cl].addEventListener("click", function (event) {
+        event.preventDefault();
+        if (this.hasAttribute("data-town")) setFilters(this.getAttribute("data-town") || "all", cur.trade, "push");
+        else setFilters(cur.city, this.getAttribute("data-cat") || "all", "push");
+      });
     }
+    var clear = document.getElementById("ctr-clear");
+    if (clear) clear.addEventListener("click", function () { setFilters("all", "all", "push"); });
+    window.addEventListener("popstate", readUrl);
+    readUrl();
     applyFilter();
     loadBoard();
 
@@ -245,6 +349,11 @@
       var google = form.querySelector("[name='google_url']");
       if (google && google.value.trim() && !isGoogle(/^https?:\/\//i.test(google.value.trim()) ? google.value.trim().replace(/^http:/i, "https:") : "https://" + google.value.trim())) {
         showError("The Google link must be a Google Maps or Google reviews address (google.com, maps.google, g.page or maps.app.goo.gl).", google);
+        return;
+      }
+      var bbbIn = form.querySelector("[name='bbb_profile_url']");
+      if (bbbIn && bbbIn.value.trim() && !isBbb(/^https?:\/\//i.test(bbbIn.value.trim()) ? bbbIn.value.trim().replace(/^http:/i, "https:") : "https://" + bbbIn.value.trim())) {
+        showError("The BBB link must be a web address on bbb.org.", bbbIn);
         return;
       }
       if (!form.checkValidity()) {

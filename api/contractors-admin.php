@@ -38,6 +38,11 @@ function ctr_admin_row(array $r): array {
         'private_phone' => (string)($r['phone'] ?? ''),
         'private_website' => (string)($r['website'] ?? ''),
         'show_contact' => (int)$r['show_contact'] === 1,
+        'bbb_status' => (string)($r['bbb_status'] ?? 'unchecked'),
+        'bbb_rating' => (string)($r['bbb_rating'] ?? ''),
+        'bbb_url' => (string)($r['bbb_url'] ?? ''),
+        'bbb_submitted_url' => (string)($r['bbb_submitted_url'] ?? ''),
+        'bbb_checked_at' => (string)($r['bbb_checked_at'] ?? ''),
         'report_count' => (int)$r['report_count'],
         'is_test' => (int)$r['is_test'] === 1,
         'created_at' => (string)$r['created_at'],
@@ -80,6 +85,67 @@ if ($action === 'set_status') {
     poll_json(['ok' => $found, 'id' => $id, 'status' => $status, 'live' => $live, 'error' => $found ? null : 'not found']);
 }
 
+if ($action === 'bbb_pending') {
+    // Listings the BBB routine has not checked yet (live or held; never removed). Private: includes phone and website.
+    $stmt = $pdo->query("SELECT * FROM contractor_posts WHERE bbb_status = 'unchecked' AND status IN ('published','held') ORDER BY created_at ASC LIMIT 200");
+    $items = [];
+    foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $r) {
+        $items[] = [
+            'id' => (int)$r['id'],
+            'name' => (string)$r['business_name'],
+            'town' => CTR_CITIES[(string)$r['city']] ?? (string)$r['city'],
+            'website' => (string)($r['website'] ?? ''),
+            'phone' => (string)($r['phone'] ?? ''),
+            'bbb_submitted_url' => (string)($r['bbb_submitted_url'] ?? ''),
+        ];
+    }
+    poll_json(['ok' => true, 'count' => count($items), 'items' => $items]);
+}
+
+if ($action === 'bbb_set') {
+    $id = (int)($body['id'] ?? 0);
+    $status = (string)($body['status'] ?? '');
+    $rating = strtoupper(trim((string)($body['rating'] ?? '')));
+    $urlRaw = trim((string)($body['url'] ?? ''));
+    if ($id <= 0 || !in_array($status, ['good', 'neutral', 'blocked', 'none'], true)) {
+        poll_json(['ok' => false, 'error' => 'id and status (good|neutral|none|blocked) required'], 400);
+    }
+    if ($rating !== '' && !ctr_bbb_rating_ok($rating)) {
+        poll_json(['ok' => false, 'error' => 'rating must be one of ' . implode(' ', CTR_BBB_RATINGS)], 400);
+    }
+    [$url, $urlErr] = ctr_validate_bbb($urlRaw);
+    if ($urlErr !== null) {
+        poll_json(['ok' => false, 'error' => $urlErr], 400);
+    }
+    if ($status === 'good' && ($rating === '' || $url === '')) {
+        poll_json(['ok' => false, 'error' => 'status good needs --rating and a bbb.org --url'], 400);
+    }
+    $sel = $pdo->prepare('SELECT * FROM contractor_posts WHERE id = ?');
+    $sel->execute([$id]);
+    $row = $sel->fetch(PDO::FETCH_ASSOC);
+    if (!$row) {
+        poll_json(['ok' => false, 'id' => $id, 'error' => 'not found'], 404);
+    }
+    $upd = $pdo->prepare('UPDATE contractor_posts SET bbb_status = ?, bbb_rating = ?, bbb_url = ?, bbb_checked_at = NOW() WHERE id = ?');
+    $upd->execute([$status, $rating !== '' ? $rating : null, $url !== '' ? $url : null, $id]);
+    $blocked = false;
+    if ($status === 'blocked') {
+        // Out of public view at once, and the business (normalized name + phone + website) is blocklisted:
+        // future submissions from it are auto-held, never posted.
+        $pdo->prepare("UPDATE contractor_posts SET status = 'removed', hold_reason = ? WHERE id = ?")
+            ->execute(['blocked after BBB record check', $id]);
+        ctr_blocklist_add($pdo, $row, 'BBB record check');
+        $blocked = true;
+    }
+    $live = ctr_write_json($pdo);
+    poll_json(['ok' => true, 'id' => $id, 'bbb_status' => $status, 'bbb_rating' => $rating, 'bbb_url' => $url, 'blocklisted' => $blocked, 'live' => $live]);
+}
+
+if ($action === 'blocklist') {
+    $rows = $pdo->query('SELECT id, block_name, block_phone, block_host, source_id, reason, created_at FROM contractor_blocklist ORDER BY id DESC LIMIT 500')->fetchAll(PDO::FETCH_ASSOC);
+    poll_json(['ok' => true, 'count' => count($rows), 'items' => $rows]);
+}
+
 if ($action === 'refresh') {
     poll_json(['ok' => true, 'live' => ctr_write_json($pdo)]);
 }
@@ -95,6 +161,7 @@ if ($action === 'purge_test') {
             error_log('contractors purge consent row skipped');
         }
     }
+    $pdo->exec('DELETE FROM contractor_blocklist WHERE is_test = 1');
     poll_json(['ok' => true, 'removed' => $removed, 'live' => ctr_write_json($pdo)]);
 }
 

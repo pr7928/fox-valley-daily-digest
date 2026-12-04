@@ -91,6 +91,7 @@ $showRaw = strtolower(trim((string)($_POST['show_contact'] ?? '')));
 $email = trim((string)($_POST['email'] ?? ''));
 $yelpRaw = trim((string)($_POST['yelp_url'] ?? ''));
 $googleRaw = trim((string)($_POST['google_url'] ?? ''));
+$bbbRaw = trim((string)($_POST['bbb_profile_url'] ?? ''));
 $tradesIn = $_POST['trades'] ?? [];
 if (!is_array($tradesIn)) {
     $tradesIn = [$tradesIn];
@@ -103,6 +104,7 @@ if (!isset(CTR_CITIES[$city])) $err('Please choose Batavia, Geneva, or St. Charl
 $trades = [];
 foreach ($tradesIn as $t) {
     $t = strtolower(trim((string)$t));
+    $t = CTR_TRADE_ALIASES[$t] ?? $t; // renamed trades: an old cached form may still send the old slug
     if (isset(CTR_TRADES[$t]) && !in_array($t, $trades, true)) {
         $trades[] = $t;
     }
@@ -137,6 +139,8 @@ $badLinks = [];
 if ($yelpErr !== null) { $badLinks[] = 'Yelp: ' . mb_substr($yelpRaw, 0, 100); $yelp = ''; }
 [$google, $googleErr] = ctr_validate_google($googleRaw);
 if ($googleErr !== null) { $badLinks[] = 'Google: ' . mb_substr($googleRaw, 0, 100); $google = ''; }
+[$bbbSubmitted, $bbbErr] = ctr_validate_bbb($bbbRaw);
+if ($bbbErr !== null) { $badLinks[] = 'BBB: ' . mb_substr($bbbRaw, 0, 100); $bbbSubmitted = ''; }
 $show = in_array($showRaw, ['1', 'yes', 'on', 'true'], true) ? 1 : 0;
 if ($show === 1 && $phone === '' && $site === '') {
     $show = 0; // nothing to show
@@ -150,7 +154,7 @@ if ($ownerPublic === '') $err('Please enter a contact name that does not include
 
 $post = [
     'business_name' => $name, 'name_key' => submit_title_key($name), 'contact_name' => $ownerPublic,
-    'city' => $city, 'description' => $desc, 'website' => $site, 'had_contact' => $hadContact, 'bad_links' => $badLinks !== [],
+    'city' => $city, 'description' => $desc, 'website' => $site, 'phone' => $phone, 'had_contact' => $hadContact, 'bad_links' => $badLinks !== [],
 ];
 
 try {
@@ -172,11 +176,11 @@ try {
         $reasons[] = 'submitted ' . implode(' | ', $badLinks);
     }
     $isTest = nb_is_test($name) ? 1 : 0;
-    $stmt = $pdo->prepare('INSERT INTO contractor_posts (business_name, name_key, contact_name, city, trades, description, year_established, licensed, phone, website, show_contact, email, yelp_url, google_url, ip_hash, status, hold_reason, is_test) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+    $stmt = $pdo->prepare('INSERT INTO contractor_posts (business_name, name_key, contact_name, city, trades, description, year_established, licensed, phone, website, show_contact, email, yelp_url, google_url, bbb_submitted_url, ip_hash, status, hold_reason, is_test) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
     $stmt->execute([
         $name, $post['name_key'], $ownerPublic, $city, implode(',', $trades), $desc, $year, $licensed,
         $phone !== '' ? $phone : null, $site !== '' ? $site : null, $show, $email,
-        $yelp !== '' ? $yelp : null, $google !== '' ? $google : null,
+        $yelp !== '' ? $yelp : null, $google !== '' ? $google : null, $bbbSubmitted !== '' ? $bbbSubmitted : null,
         $ipHash, $status, $reasons ? mb_substr(implode(', ', $reasons), 0, 250) : null, $isTest,
     ]);
     legal_consent_record($pdo, 'contractors', (string)$pdo->lastInsertId(), $ipHash);
