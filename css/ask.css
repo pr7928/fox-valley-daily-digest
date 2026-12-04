@@ -202,8 +202,9 @@
 .ask-side-count {
   margin: 0.15rem 0 0.35rem;
   font-size: 0.8rem;
+  font-weight: 600;
   line-height: 1.35;
-  color: var(--muted);
+  color: #C62828;
 }
 .ask-side-count[hidden] { display: none; }
 .ask-page [data-category].is-cat-hidden,
