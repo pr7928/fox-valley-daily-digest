@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      if (location.hash) return;
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      function toTop() {
+        if (!location.hash) window.scrollTo(0, 0);
+      }
+      toTop();
+      document.addEventListener("DOMContentLoaded", toTop);
+      window.addEventListener("load", toTop);
+    })();
+  </script>
   <title>Paid Services · Fox Valley Daily Digest</title>
   <meta name="description" content="Website design, business photography, short promo videos and event coverage for mom-and-pop shops in Batavia, Geneva and St. Charles, from the editor of the Fox Valley Daily Digest.">
   <meta name="theme-color" content="#0B3D5C">
