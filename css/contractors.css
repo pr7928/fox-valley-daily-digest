@@ -41,6 +41,25 @@ body.contractors-page .page-shell:not(.page-shell--section) > .sidebar {
 .contractors-page .ctr-section { margin: 1.6rem 0 0; scroll-margin-top: calc(var(--header-h, 4.25rem) + 1rem); }
 .contractors-page .ctr-section:first-of-type { margin-top: 1.2rem; }
 .contractors-page .ctr-section__title { margin: 0 0 0.4rem; }
+.contractors-page .ctr-lend { margin: 0.65rem 0 1.05rem; max-width: 40rem; }
+.contractors-page .ctr-lend p { margin: 0; color: var(--ink, var(--navy-deep)); font-size: 1rem; line-height: 1.5; }
+.contractors-page .ctr-lend strong { color: var(--navy); font-weight: 700; }
+.contractors-page .ctr-lend__actions { margin: 0.2rem 0 0; }
+.contractors-page .ctr-lend__go {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.05rem;
+  color: var(--navy);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.contractors-page .ctr-lend__go:hover { color: var(--navy-deep, #08293f); }
+.contractors-page .ctr-lend__go:focus-visible { box-shadow: var(--focus); outline: none; border-radius: 2px; }
+
 
 /* Filters */
 .ctr-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem 1.25rem; margin: 0.6rem 0 0.4rem; }
