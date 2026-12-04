@@ -786,8 +786,25 @@ a.edition:hover {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: baseline;
   gap: 0.5rem 1.5rem;
   font-size: 0.85rem;
+}
+.footer__legal p { margin: 0; }
+/* Keep a 44px tap target on Legal without stretching the line and throwing the two columns off-baseline. */
+.site-footer .footer__legal a {
+  position: relative;
+  display: inline;
+  min-height: 0;
+}
+.site-footer .footer__legal a::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
 }
 
 /* ---------- Reveal ---------- */
