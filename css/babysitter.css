@@ -1,0 +1,40 @@
+/* Need a Babysitter panel on /community/ (#need-a-babysitter). Builds on css/neighbors.css (nb-*, hn-note, hn-sub). */
+.bs-intro p { margin: 0 0 1rem; font-size: 1.02rem; line-height: 1.6; color: var(--ink, #1d2733); max-width: 70ch; }
+.bs-note ul.bs-list-tight { margin: 0 0 0.55rem; padding-left: 1.15rem; }
+.bs-note ul.bs-list-tight li { margin: 0.2rem 0; font-size: 0.98rem; line-height: 1.5; }
+.bs-filter { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.4rem; }
+.bs-card[hidden] { display: none !important; }
+.bs-chip--cert { background: #EAF4EC; border-color: #B9D8C0; color: #1F5130; }
+.bs-fieldset { min-width: 0; margin: 0 0 1rem; padding: 0.8rem 1rem 0.9rem; border: 1px solid var(--card-border); border-radius: var(--radius, 10px); }
+.bs-fieldset > legend { padding: 0 0.4rem; font: 700 0.98rem/1.2 var(--font-ui); color: var(--navy); }
+.bs-fieldset--inner { margin: 0.6rem 0 0.9rem; padding: 0.6rem 0.8rem 0.7rem; }
+.bs-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 0.2rem 0.9rem; }
+.bs-check { display: flex; align-items: center; gap: 0.5rem; min-height: 40px; font-size: 0.96rem; line-height: 1.3; cursor: pointer; }
+.bs-check input, .nb-form .bs-checks .bs-check input[type="checkbox"] { flex: 0 0 auto; width: 20px; height: 20px; min-height: 0; margin: 0; padding: 0; border: 0; box-shadow: none; accent-color: var(--navy); }
+.bs-row-3 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
+.bs-acks .legal-agree { margin: 0; }
+.bs-acks .legal-agree + .legal-agree { margin-top: 2px; }
+.bs-acks .legal-agree__label { min-height: 44px; padding: 0.2rem 0; }
+.bs-acks > .nb-hint { margin: 0.4rem 0 0; }
+.bs-relay > .legal-agree { margin: 0; }
+.bs-relay > .legal-agree + .legal-agree { margin-top: 2px; }
+.bs-nophoto { margin: 0.2rem 0 0; font-weight: 600; }
+.bs-info { margin: 1.2rem 0 0; border: 1px solid var(--card-border); border-radius: var(--radius, 10px); background: var(--paper, #fff); }
+.bs-info > .nb-form-toggle { list-style: none; }
+.bs-info[open] > .nb-form-toggle::after { content: "–"; }
+.bs-info__body { padding: 0 1.2rem 1.1rem; }
+.bs-info__body p { margin: 0 0 0.7rem; font-size: 0.98rem; line-height: 1.6; max-width: 75ch; }
+.bs-info__body a { color: var(--navy); font-weight: 700; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.bs-concern-form { margin-top: 0.6rem; }
+.bs-concern-done { margin: 0.5rem 0; padding: 0.6rem 0.8rem; border-radius: 8px; background: #EAF4EC; color: #1F5130; font-weight: 600; }
+.bs-result h2 { margin: 1.4rem 0 0.6rem; font-family: var(--font-display); color: var(--navy); }
+.bs-result .bs-fieldset { background: var(--paper, #fff); }
+@media (max-width: 720px) {
+  .bs-row-3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .bs-row-3 > .field:first-child { grid-column: 1 / -1; }
+  .bs-info__body { padding: 0 0.9rem 0.9rem; }
+  .bs-fieldset { padding: 0.7rem 0.75rem 0.8rem; }
+}
+@media (max-width: 380px) {
+  .bs-filter .nb-filter__btn { padding: 0.3rem 0.75rem; font-size: 0.84rem; }
+}
