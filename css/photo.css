@@ -308,3 +308,21 @@ a.rp-thumb { /* leftover if any remain */ }
 @media (prefers-reduced-motion: reduce) { .rp-rotator .rp-feature__media img { transition: none; } }
 @media (max-width: 480px) { .rp-rotator .rp-feature__caption { min-height: 4.1em; } }
 .rp-form-wrap + .rp-rotator { margin-top: 2.2rem; }
+/* Small viewer inside the Submit Your Photo intro column, bottom-aligned with the form */
+.rp-form-wrap { align-items: stretch; }
+.rp-form-intro { display: flex; flex-direction: column; }
+.rp-form-intro .rp-rotator { margin-top: auto; padding-top: 1rem; }
+.rp-form-intro .rp-feature { margin: 0; }
+.rp-form-intro .rp-feature__body { padding: 0.6rem 0.9rem 0.75rem; }
+.rp-form-intro .rp-feature__caption { font-size: 1.05rem; line-height: 1.25; min-height: 2.5em; margin-bottom: 0.2rem; }
+.rp-form-intro .rp-card__meta { font-size: 0.7rem; margin-bottom: 0.2rem; }
+.rp-form-intro .rp-card__credit { font-size: 0.88rem; margin-bottom: 0.3rem; }
+.rp-form-intro .rp-home__toolbar { padding: 0.45rem 0.8rem 0; }
+.rp-form-intro .rp-home__btn { width: 40px; height: 40px; min-width: 40px; }
+.rp-form-intro .rp-share { gap: 0.35rem; margin-top: 0.2rem; }
+.rp-form-intro .rp-share__btn { min-height: 40px; padding: 0 0.7rem; font-size: 0.85rem; }
+.rp-form-intro .rp-feature__caption + .rp-card__credit { margin-top: 0; }
+@media (min-width: 901px) {
+  .rp-form-wrap > .rp-form, .rp-form-wrap > .rp-thanks { grid-row: 1 / span 2; }
+  .rp-form-intro .rp-rotator .rp-feature__media { aspect-ratio: 16 / 10; }
+}
