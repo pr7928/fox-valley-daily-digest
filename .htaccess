@@ -8,6 +8,11 @@ RewriteCond %{QUERY_STRING} (^|&)utm_campaign=picture-of-the-week(&|$)
 RewriteRule ^photo/?$ /photos/? [R=301,L,QSD]
 
 
+
+# Words to Live By (renamed from Watch This and Learn, 2026-12-04)
+RewriteRule ^watch-and-learn/?$ /words-to-live-by/ [R=301,L]
+RewriteRule ^watch-and-learn/(.+)$ /words-to-live-by/$1 [R=301,L]
+
 # Temporary Hostinger subdomain → canonical domain
 RewriteCond %{HTTP_HOST} ^(www\.)?faithful-olivedrab-duck-36\.hostingersite\.com$ [NC]
 RewriteRule ^(.*)$ https://foxvalleydailydigest.com/$1 [R=301,L]

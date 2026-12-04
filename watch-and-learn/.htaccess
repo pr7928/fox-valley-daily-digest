@@ -1,0 +1,3 @@
+RewriteEngine On
+RewriteRule ^$ /words-to-live-by/ [R=301,L]
+RewriteRule ^(.+)$ /words-to-live-by/$1 [R=301,L]

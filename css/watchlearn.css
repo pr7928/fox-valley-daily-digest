@@ -1,4 +1,4 @@
-/* Watch This and Learn (/watch-and-learn/): featured video, lesson callout, past-lesson cards. Page-scoped. */
+/* Words to Live By (/words-to-live-by/): featured speech, takeaway callout, earlier-speech cards. Page-scoped. */
 body.watchlearn-page .page-shell,
 body.watchlearn-page .page-shell:not(.page-shell--section) {
   display: grid;
