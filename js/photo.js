@@ -149,38 +149,56 @@
       .replace(/"/g, "&quot;");
   }
 
-  function pictureHTML(p) {
+  function pictureHTML(p, base, sizes) {
     var iso = esc(p.iso);
-    return '<picture><source type="image/webp" srcset="images/reader/' + iso + '-960.webp 960w" sizes="' + SIZES + '">'
-      + '<img src="images/reader/' + iso + '-1600.jpg" srcset="images/reader/' + iso + '-480.jpg 480w, images/reader/' + iso + '-1600.jpg 1600w" sizes="' + SIZES + '" '
+    var dir = base + "images/reader/";
+    return '<picture><source type="image/webp" srcset="' + dir + iso + '-960.webp 960w" sizes="' + sizes + '">'
+      + '<img src="' + dir + iso + '-1600.jpg" srcset="' + dir + iso + '-480.jpg 480w, ' + dir + iso + '-1600.jpg 1600w" sizes="' + sizes + '" '
       + 'width="' + (p.w || 1600) + '" height="' + (p.h || 1067) + '" alt="' + esc(p.alt || p.caption || "") + '" decoding="async"></picture>';
   }
 
-  function preload(p) {
+  function preload(p, base) {
     if (!p || !p.iso) return;
     var webp = new Image();
-    webp.src = "images/reader/" + p.iso + "-960.webp";
+    webp.src = base + "images/reader/" + p.iso + "-960.webp";
     var jpg = new Image();
-    jpg.src = "images/reader/" + p.iso + "-1600.jpg";
+    jpg.src = base + "images/reader/" + p.iso + "-1600.jpg";
+  }
+
+  function updateShare(section, p) {
+    if (!p.url) return;
+    var u = encodeURIComponent(p.url), t = encodeURIComponent(p.share_text || p.caption || "");
+    var btns = section.querySelectorAll(".rp-share__btn");
+    for (var k = 0; k < btns.length; k++) {
+      var b = btns[k];
+      if (b.hasAttribute("data-share-url")) { b.setAttribute("data-share-url", p.url); b.setAttribute("data-share-text", p.share_text || ""); }
+      if (b.hasAttribute("data-copy-url")) b.setAttribute("data-copy-url", p.url);
+      var h = b.getAttribute("href") || "";
+      if (h.indexOf("facebook.com/sharer") > -1) b.setAttribute("href", "https://www.facebook.com/sharer/sharer.php?u=" + u);
+      else if (h.indexOf("twitter.com/intent") > -1) b.setAttribute("href", "https://twitter.com/intent/tweet?url=" + u + "&text=" + t);
+    }
   }
 
   function enhanceRotator(section) {
-    var dataEl = section.querySelector("#rp-home-data");
+    var dataEl = section.querySelector("#rp-home-data, [data-rp-slides]");
     var figure = section.querySelector("[data-rp-figure]");
-    var media = section.querySelector(".rp-card__media");
+    var media = section.querySelector(".rp-card__media, .rp-feature__media");
+    var base = section.getAttribute("data-rp-base") || "";
+    var sizes = section.getAttribute("data-rp-sizes") || SIZES;
+    var isLink = media && media.tagName === "A";
     var prevBtn = section.querySelector(".rp-home__prev");
     var nextBtn = section.querySelector(".rp-home__next");
     var toggle = section.querySelector(".rp-home__toggle");
     var status = section.querySelector(".rp-home__status");
     var meta = section.querySelector(".rp-card__meta time") || section.querySelector(".rp-card__meta");
-    var caption = section.querySelector(".rp-card__caption");
+    var caption = section.querySelector(".rp-card__caption, .rp-feature__caption");
     var credit = section.querySelector(".rp-card__credit");
     if (!dataEl || !figure || !media || !prevBtn || !nextBtn) return;
     var photos;
     try { photos = JSON.parse(dataEl.textContent || "[]"); } catch (e) { return; }
     if (!photos || photos.length < 2) return;
 
-    var currentIso = (media.getAttribute("href") || "").replace(/^.*#photo-/, "");
+    var currentIso = isLink ? (media.getAttribute("href") || "").replace(/^.*#photo-/, "") : (figure.id || "").replace(/^photo-/, "");
     var slides = photos.slice();
     var index = 0;
     var i;
@@ -207,12 +225,15 @@
       if (fadeTimer) { window.clearTimeout(fadeTimer); fadeTimer = null; }
       index = (i + slides.length) % slides.length;
       var p = slides[index];
-      var html = pictureHTML(p);
+      var html = pictureHTML(p, base, sizes);
       function apply() {
         fadeTimer = null;
         media.innerHTML = html;
-        media.setAttribute("href", p.href || ("photos/#photo-" + p.iso));
-        media.setAttribute("aria-label", "Open the photo in the Photo Gallery: " + (p.caption || ""));
+        if (isLink) {
+          media.setAttribute("href", p.href || ("photos/#photo-" + p.iso));
+          media.setAttribute("aria-label", "Open the photo in the Photo Gallery: " + (p.caption || ""));
+        }
+        updateShare(section, p);
         figure.classList.toggle("rp-portrait", !!p.portrait);
         if (meta) {
           if (meta.tagName === "TIME") {
@@ -226,7 +247,7 @@
         if (credit) credit.innerHTML = p.credit_html || "";
         if (status) status.textContent = "Photo " + (index + 1) + " of " + slides.length;
         media.classList.remove("is-swap");
-        preload(slides[(index + 1) % slides.length]);
+        preload(slides[(index + 1) % slides.length], base);
       }
       if (!user && !quiet && media.classList) {
         media.classList.add("is-swap");
@@ -291,12 +312,12 @@
       io.observe(section);
     }
     setToggle(quiet || manualPause);
-    preload(slides[(index + 1) % slides.length]);
+    preload(slides[(index + 1) % slides.length], base);
     if (!quiet) start();
   }
 
   ready(function () {
-    var section = document.querySelector(".rp-home[data-rp-rotator]");
-    if (section) enhanceRotator(section);
+    var sections = document.querySelectorAll("[data-rp-rotator]");
+    for (var n = 0; n < sections.length; n++) enhanceRotator(sections[n]);
   });
 })();

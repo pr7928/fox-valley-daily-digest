@@ -298,3 +298,12 @@ a.rp-thumb { /* leftover if any remain */ }
 .rp-card__actions .btn, .rp-cta .btn, .rp-thanks .btn, .rp-result-actions .btn { padding: 0.65rem 1.25rem; min-height: 44px; }
 .rp-result-actions { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center; }
 .rp-result-actions a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+/* /photo/ featured slideshow: fixed 3:2 box so changing photos never shifts the page */
+.rp-rotator .rp-feature__media { aspect-ratio: 3 / 2; max-height: 78vh; overflow: hidden; }
+.rp-rotator .rp-feature__media img { width: 100%; height: 100%; max-height: none; object-fit: contain; transition: opacity 0.25s ease; }
+.rp-rotator .rp-feature__media.is-swap img { opacity: 0.01; }
+.rp-rotator .rp-feature__caption { min-height: 2.7em; }
+.rp-rotator .rp-home__toolbar { padding-bottom: 0.2rem; }
+@media (prefers-reduced-motion: reduce) { .rp-rotator .rp-feature__media img { transition: none; } }
+@media (max-width: 480px) { .rp-rotator .rp-feature__caption { min-height: 4.1em; } }
