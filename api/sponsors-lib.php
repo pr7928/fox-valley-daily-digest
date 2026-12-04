@@ -57,6 +57,9 @@ const SPONSOR_PLACEMENTS = [
     'visit' => 'Visitors Page',
     'home-bottom' => 'Homepage Bottom Banner',
     'connect' => 'Let’s Connect Page Banner',
+    'deals' => 'Local Deals Page Banner',
+    'attractions' => 'Attractions Page Banner',
+    'contractors' => 'Local Contractors Directory Sponsor',
 ];
 
 const SPONSOR_SECTIONS = [
