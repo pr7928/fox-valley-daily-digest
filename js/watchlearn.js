@@ -49,10 +49,12 @@
     var el = article.querySelector("[data-wl-cat-label]");
     if (!el) return;
     if (s.category) {
-      el.hidden = false;
+      el.removeAttribute("hidden");
+      el.removeAttribute("aria-hidden");
       el.textContent = s.category;
     } else {
-      el.hidden = true;
+      el.removeAttribute("hidden");
+      el.setAttribute("aria-hidden", "true");
       el.textContent = "";
     }
   }
@@ -97,29 +99,20 @@
       }
       frame.replaceWith(tmp.firstElementChild);
     }
-    var clip = article.querySelector(".wl-clip");
-    if (s.clip) {
-      if (!clip) {
-        clip = document.createElement("p");
-        clip.className = "wl-clip";
-        var after = article.querySelector(".wl-frame, [data-wl-frame]");
-        if (after && after.nextSibling) after.parentNode.insertBefore(clip, after.nextSibling);
-        else article.appendChild(clip);
-      }
-      clip.hidden = false;
-      clip.textContent = s.clip;
-    } else if (clip) {
-      clip.hidden = true;
-      clip.textContent = "";
-    }
+    var leftover = article.querySelector(".wl-clip");
+    if (leftover) leftover.remove();
+    var media = article.querySelector(".wl-media");
     var fallback = article.querySelector(".wl-fallback");
     if (s.embed) {
       if (!fallback) {
         fallback = document.createElement("p");
         fallback.className = "wl-fallback";
-        var hook = article.querySelector(".wl-clip") || article.querySelector(".wl-frame, [data-wl-frame]");
-        if (hook && hook.nextSibling) hook.parentNode.insertBefore(fallback, hook.nextSibling);
-        else article.appendChild(fallback);
+        if (media) media.appendChild(fallback);
+        else {
+          var hook = article.querySelector(".wl-frame, [data-wl-frame]");
+          if (hook && hook.nextSibling) hook.parentNode.insertBefore(fallback, hook.nextSibling);
+          else article.appendChild(fallback);
+        }
       }
       fallback.hidden = false;
       fallback.innerHTML = 'Video not showing? <a href="' + escapeAttr(s.watch) +

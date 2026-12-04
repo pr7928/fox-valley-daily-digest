@@ -113,14 +113,38 @@ body.watchlearn-page .page-shell > .sidebar { grid-column: 2; grid-row: 2; min-w
 
 
 /* Two featured players: side by side on desktop, stacked on phones.
-   A single player is capped so it stays smaller than the old full-width frame. */
+   A single player is capped so it stays smaller than the old full-width frame.
+   Pair cards share row heights so category, title, credit and takeaway line up. */
 .wl-features { display: grid; grid-template-columns: 1fr; gap: 1.15rem 1.1rem; align-items: start; }
 .wl-features--solo { max-width: 40rem; }
-.wl-feature { min-width: 0; }
-@media (min-width: 640px) {
-  .wl-features--pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-}
+.wl-feature { position: relative; min-width: 0; }
+.wl-media { min-width: 0; }
+/* Clip bounds stay on the embed URL; the old on-page note is never shown. */
+.wl-clip { display: none; }
 .wl-features--pair .wl-title { margin-top: 0.7rem; font-size: clamp(1.05rem, 2.2vw, 1.35rem); }
 .wl-features--pair .wl-lesson { margin-bottom: 0; padding: 0.65rem 0.8rem; }
 .wl-features--pair .wl-lesson p { font-size: 1rem; }
 .wl-features--pair .wl-meta { font-size: 0.85rem; margin-bottom: 0.7rem; }
+/* Fallback when subgrid is unavailable: reserve two-to-three title/credit lines. */
+@media (min-width: 640px) {
+  .wl-features--pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .wl-features--pair .wl-title { min-height: 2.52em; }
+  .wl-features--pair .wl-meta { min-height: 2.7em; }
+}
+/* Safari 16+ and current Chrome/Firefox: shared rows, exact horizontal alignment. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 640px) {
+    .wl-features--pair {
+      grid-template-rows: auto auto auto auto auto;
+      align-items: stretch;
+    }
+    .wl-features--pair .wl-feature {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 5;
+      align-items: start;
+    }
+    .wl-features--pair .wl-title,
+    .wl-features--pair .wl-meta { min-height: 0; }
+  }
+}
