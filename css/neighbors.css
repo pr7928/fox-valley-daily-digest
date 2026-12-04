@@ -150,6 +150,9 @@ html:not(.nb-js) .nb-panel { scroll-margin-top: calc(var(--header-h) + 1rem); }
 .hn-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 1.4rem; align-items: start; margin: 0 0 1rem; }
 .hn-intro p { margin: 0 0 0.6rem; max-width: 46rem; font-size: 1.05rem; line-height: 1.6; }
 .hn-intro p:last-child { margin-bottom: 0; }
+.hn-quote { margin: 0.7rem 0 0; padding: 0.15rem 0 0.15rem 0.85rem; border-left: 3px solid var(--gold); }
+.hn-quote p { margin: 0; max-width: none; font-family: var(--font-display); font-style: italic; font-size: 1.08rem; line-height: 1.4; color: var(--navy); }
+.hn-quote cite { display: block; margin-top: 0.2rem; font-family: var(--font-ui); font-style: normal; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-text, #8a6d10); }
 .hn-free { padding: 0.7rem 0.9rem; border-left: 4px solid var(--gold); border-radius: 0 10px 10px 0; background: #FBF3DC; }
 .hn-counter { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 9.5rem; margin: 0; padding: 0.9rem 1.1rem; border: 2px solid var(--gold); border-radius: var(--radius); background: var(--paper); text-align: center; }
 .hn-counter__num { font: 700 2.6rem/1 var(--font-display); color: var(--navy); font-variant-numeric: tabular-nums; }
@@ -157,6 +160,11 @@ html:not(.nb-js) .nb-panel { scroll-margin-top: calc(var(--header-h) + 1rem); }
 .hn-safety { margin: 0 0 1.4rem; padding: 0.85rem 1.1rem; border: 1px solid var(--card-border); border-radius: var(--radius); background: #E8F1F5; color: var(--ink, #1C1C1C); }
 .hn-safety p { margin: 0; font-size: 0.95rem; line-height: 1.55; }
 .hn-safety p + p { margin-top: 0.4rem; }
+.hn-disclaimer { margin: 0 0 1.2rem; padding: 0.95rem 1.15rem; border: 2px solid var(--navy); border-radius: var(--radius); background: var(--paper); color: var(--navy); }
+.hn-disclaimer p { margin: 0; font-size: 1.05rem; line-height: 1.55; }
+.hn-disclaimer a { color: var(--navy); font-weight: 700; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.hn-disclaimer a:hover { color: var(--navy-deep, var(--navy)); }
+.hn-terms-agree { margin-top: 0.35rem; }
 .hn-sub { display: flex; align-items: center; gap: 0.6rem; margin: 1.6rem 0 0.8rem; font-family: var(--font-display); font-size: 1.3rem; line-height: 1.25; color: var(--navy); }
 .hn-chip--open { background: #D7ECE4; color: #0A5A51; }
 .hn-chip--matched { background: #FBE9B5; color: #6B4E00; }

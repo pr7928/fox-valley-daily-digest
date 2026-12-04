@@ -30,6 +30,9 @@ const HN_DONE_DAYS = 7;
 const HN_MSG_MAX = 500;
 const HN_DAILY_AUTOPUBLISH = 20;
 const HN_SITE = 'https://foxvalleydailydigest.com';
+const HN_TERMS_EFFECTIVE = '2026-12-03';
+const HN_TERMS_AGREE_ERROR = 'Please confirm you have read and agree to the Help a Neighbor Terms, and that you understand Fox Valley Daily Digest is not responsible for any volunteer, the work done, or its outcome.';
+
 
 function hn_init_schema(PDO $pdo): void {
     $pdo->exec("CREATE TABLE IF NOT EXISTS help_posts (
@@ -52,6 +55,8 @@ function hn_init_schema(PDO $pdo): void {
         report_count INT UNSIGNED NOT NULL DEFAULT 0,
         is_test TINYINT NOT NULL DEFAULT 0,
         completed_at DATETIME NULL,
+        hn_terms_agreed_at DATETIME NULL,
+        hn_terms_version VARCHAR(10) NULL,
         expires_at DATETIME NOT NULL,
         created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
         updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -78,12 +83,62 @@ function hn_init_schema(PDO $pdo): void {
         hold_reason VARCHAR(255) NULL,
         is_test TINYINT NOT NULL DEFAULT 0,
         confirmed_at DATETIME NULL,
+        hn_terms_agreed_at DATETIME NULL,
+        hn_terms_version VARCHAR(10) NULL,
         ip_hash CHAR(64) NOT NULL,
         created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
         KEY idx_hm_post (post_id, created_at),
         KEY idx_hm_conf (confirmed_at),
         KEY idx_hm_relay (relay_status, created_at)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    hn_ensure_terms_columns($pdo);
+}
+
+function hn_ensure_terms_columns(PDO $pdo): void {
+    foreach (['help_posts', 'help_messages'] as $t) {
+        try {
+            $cols = $pdo->query('SHOW COLUMNS FROM ' . $t)->fetchAll(PDO::FETCH_COLUMN) ?: [];
+            $have = array_map('strtolower', $cols);
+            if (!in_array('hn_terms_agreed_at', $have, true)) {
+                $pdo->exec("ALTER TABLE {$t} ADD COLUMN hn_terms_agreed_at DATETIME NULL");
+            }
+            if (!in_array('hn_terms_version', $have, true)) {
+                $pdo->exec("ALTER TABLE {$t} ADD COLUMN hn_terms_version VARCHAR(10) NULL");
+            }
+        } catch (Throwable $e) {
+            error_log('help-neighbor terms columns: ' . get_class($e));
+        }
+    }
+}
+
+function hn_terms_accepted(): bool {
+    $raw = $_POST['hn_terms_agree'] ?? $_POST['hnTermsAgree'] ?? '';
+    if (is_array($raw)) {
+        $raw = reset($raw);
+    }
+    $v = strtolower(trim((string)$raw));
+    return in_array($v, ['1', 'yes', 'on', 'true', 'agreed'], true);
+}
+
+function hn_terms_stamp(): array {
+    return [
+        'agreed_at' => poll_now()->format('Y-m-d H:i:s'),
+        'version' => HN_TERMS_EFFECTIVE,
+    ];
+}
+
+/** Record the Help a Neighbor Terms acknowledgment on the row and in legal_agreements. Never throws. */
+function hn_record_terms(PDO $pdo, string $table, int $id, string $ipHash, string $source): void {
+    try {
+        $st = hn_terms_stamp();
+        $pdo->prepare("UPDATE {$table} SET hn_terms_agreed_at = ?, hn_terms_version = ? WHERE id = ?")
+            ->execute([$st['agreed_at'], $st['version'], $id]);
+        legal_consent_ensure($pdo);
+        $pdo->prepare('INSERT INTO legal_agreements (source, record_id, agreed_at, legal_effective, ip_hash) VALUES (?,?,?,?,?)')
+            ->execute([$source, (string)$id, $st['agreed_at'], $st['version'], $ipHash]);
+    } catch (Throwable $e) {
+        error_log('help-neighbor terms record failed: ' . get_class($e));
+    }
 }
 
 function hn_is_test(string $s): bool {

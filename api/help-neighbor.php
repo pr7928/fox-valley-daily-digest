@@ -209,6 +209,9 @@ if ($relayId > 0) {
     if (!legal_consent_accepted()) {
         hn_done(false, 'error', LEGAL_AGREE_ERROR, 400);
     }
+    if (!hn_terms_accepted()) {
+        hn_done(false, 'error', HN_TERMS_AGREE_ERROR, 400);
+    }
     $name = hn_first((string)($_POST['name'] ?? ''), 40);
     $city = strtolower(trim((string)($_POST['city'] ?? '')));
     $contact = submit_clean((string)($_POST['contact'] ?? ''), 254);
@@ -253,6 +256,7 @@ if ($relayId > 0) {
             ]);
         $mid = (int)$pdo->lastInsertId();
         legal_consent_record($pdo, 'help_neighbor_relay', (string)$mid, $ipHash);
+        hn_record_terms($pdo, 'help_messages', $mid, $ipHash, 'help_neighbor_terms_relay');
         if ($why) {
             hn_done(true, 'held', 'Thanks! We’ll take a quick look at your message before passing it along. Help a Neighbor is always free and family friendly.');
         }
@@ -284,6 +288,9 @@ if (trim((string)($_POST['website'] ?? '')) !== '') {
 }
 if (!legal_consent_accepted()) {
     hn_done(false, 'error', LEGAL_AGREE_ERROR, 400);
+}
+if (!hn_terms_accepted()) {
+    hn_done(false, 'error', HN_TERMS_AGREE_ERROR, 400);
 }
 $started = (int)($_POST['started'] ?? 0);
 $tooFast = $started > 0 && (time() * 1000 - $started) < 3000;
@@ -353,6 +360,7 @@ try {
             $status, $reasons ? mb_substr(implode(', ', array_unique($reasons)), 0, 250) : null, $test, $expires]);
     $id = (int)$pdo->lastInsertId();
     legal_consent_record($pdo, 'help_neighbor', (string)$id, $ipHash);
+    hn_record_terms($pdo, 'help_posts', $id, $ipHash, 'help_neighbor_terms');
     $extra = ['id' => $id, 'manage_url' => HN_SITE . '/api/help-neighbor.php?action=manage&id=' . $id . '&t=' . $token, 'manage_token' => $token];
     if ($status === 'published') {
         try {

@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
   <link rel="stylesheet" href="../css/styles.css?v=103">
-  <link rel="stylesheet" href="../css/neighbors.css?v=c8d5572112">
+  <link rel="stylesheet" href="../css/neighbors.css?v=40123d3a5d">
   <link rel="stylesheet" href="../vendor/leaflet/leaflet.css?v=1.9.4">
   <script src="../vendor/leaflet/leaflet.js?v=1.9.4" defer></script>
   <script src="../js/neighbors.js?v=32515ac706" defer></script>
@@ -132,9 +132,13 @@
             <div class="hn-intro">
               <p>Some of our neighbors, especially older neighbors, could use a hand with a small fix at home or a yard that has gotten away from them. Some of us are glad to lend one. This is where the two find each other.</p>
               <p class="hn-free"><strong>It is always free.</strong> Neighbors helping neighbors: no paid work and no selling services. Retired electricians, plumbers, and handy folks are welcome to help with simple jobs like changing an outlet or fixing a light.</p>
+              <blockquote class="hn-quote"><p>“No act of kindness, no matter how small, is ever wasted.”</p><cite>— Aesop</cite></blockquote>
             </div>
             <p class="hn-counter" role="status"><span class="hn-counter__num" data-hn-helped>0</span><span class="hn-counter__label">Neighbors Helped</span></p>
           </div>
+          <aside class="hn-disclaimer" role="note">
+            <p><strong>Important:</strong> Fox Valley Daily Digest only connects neighbors. We do not hire, vet, supervise, or insure volunteers, and we are not responsible for any volunteer, the work done, or its outcome. All help is arranged between neighbors at their own risk. Please read the <a href="/legal/#help-a-neighbor" target="_blank" rel="noopener">Help a Neighbor Terms</a>.</p>
+          </aside>
           <div class="hn-safety" role="note"><p><strong>Safety Note.</strong> Help a Neighbor is free and volunteer-run. Meet in daylight, bring a friend if you like, and never pay anyone or share financial information. Fox Valley Daily Digest connects neighbors but doesn’t vet volunteers.</p><p>For anything beyond simple fixes, such as wiring, gas, plumbing behind the walls, or roof work, please call a licensed professional.</p></div>
           <h3 class="hn-sub" id="hn-requests">Neighbors Who Need a Hand <span class="nb-count" data-hn-count="request"></span></h3>
           <p class="nb-empty hn-empty" data-hn-empty="request">No requests right now. If you need a hand with a simple fix or yard work, ask below. It is always free.</p><div class="nb-list hn-list" data-hn-list="request"></div>
@@ -145,6 +149,13 @@
   </label>
   <p class="legal-agree__error" id="legal-agree-hn-request-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
 </div>
+<div class="legal-agree hn-terms-agree">
+  <label class="legal-agree__label" for="hn-terms-request">
+    <input class="legal-agree__input" type="checkbox" id="hn-terms-request" name="hn_terms_agree" value="1" required aria-describedby="hn-terms-request-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/#help-a-neighbor" target="_blank" rel="noopener">Help a Neighbor Terms</a>, and I understand Fox Valley Daily Digest is not responsible for any volunteer, the work done, or its outcome.</span>
+  </label>
+  <p class="legal-agree__error" id="hn-terms-request-error" hidden role="alert">Please confirm you have read and agree to the Help a Neighbor Terms, and that you understand Fox Valley Daily Digest is not responsible for any volunteer, the work done, or its outcome.</p>
+</div>
 <button class="btn btn--gold nb-submit" type="submit">Post My Request</button></form></details>
           <h3 class="hn-sub" id="hn-offers">Neighbors Ready to Help <span class="nb-count" data-hn-count="offer"></span></h3>
           <p class="nb-empty hn-empty" data-hn-empty="offer">No volunteers have signed up yet. If you can lend a hand, be the first to offer below.</p><div class="nb-list hn-list" data-hn-list="offer"></div>
@@ -154,6 +165,13 @@
     <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
   </label>
   <p class="legal-agree__error" id="legal-agree-hn-offer-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
+<div class="legal-agree hn-terms-agree">
+  <label class="legal-agree__label" for="hn-terms-offer">
+    <input class="legal-agree__input" type="checkbox" id="hn-terms-offer" name="hn_terms_agree" value="1" required aria-describedby="hn-terms-offer-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/#help-a-neighbor" target="_blank" rel="noopener">Help a Neighbor Terms</a>, and I understand Fox Valley Daily Digest is not responsible for any volunteer, the work done, or its outcome.</span>
+  </label>
+  <p class="legal-agree__error" id="hn-terms-offer-error" hidden role="alert">Please confirm you have read and agree to the Help a Neighbor Terms, and that you understand Fox Valley Daily Digest is not responsible for any volunteer, the work done, or its outcome.</p>
 </div>
 <button class="btn btn--gold nb-submit" type="submit">Post My Offer</button></form></details>
           <div class="nb-thanks hn-thanks" hidden tabindex="-1" role="status">
@@ -168,6 +186,13 @@
     <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
   </label>
   <p class="legal-agree__error" id="legal-agree-hn-relay-__ID__-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
+<div class="legal-agree hn-terms-agree">
+  <label class="legal-agree__label" for="hn-terms-relay-__ID__">
+    <input class="legal-agree__input" type="checkbox" id="hn-terms-relay-__ID__" name="hn_terms_agree" value="1" required aria-describedby="hn-terms-relay-__ID__-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/#help-a-neighbor" target="_blank" rel="noopener">Help a Neighbor Terms</a>, and I understand Fox Valley Daily Digest is not responsible for any volunteer, the work done, or its outcome.</span>
+  </label>
+  <p class="legal-agree__error" id="hn-terms-relay-__ID__-error" hidden role="alert">Please confirm you have read and agree to the Help a Neighbor Terms, and that you understand Fox Valley Daily Digest is not responsible for any volunteer, the work done, or its outcome.</p>
 </div>
 <button class="btn btn--gold" type="submit">Send Message</button></form></template>
         </div>
