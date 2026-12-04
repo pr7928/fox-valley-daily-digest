@@ -1,11 +1,11 @@
 {
   "ok": true,
-  "built_at": "2026-12-03T22:33:30-06:00",
+  "built_at": "2026-12-04T04:18:21-06:00",
   "timezone": "America/Chicago",
   "asset_v": "103",
   "index_version": "103",
   "index_url": "/data/search-index.json?v=103",
-  "entries": 977,
+  "entries": 968,
   "pages": 110,
   "urls": [
     "/",
@@ -20,7 +20,6 @@
     "deals/",
     "deals/submit/",
     "events/",
-    "events/?date=2026-12-03",
     "events/?date=2026-12-04",
     "events/?date=2026-12-05",
     "events/?date=2026-12-06",
@@ -116,8 +115,8 @@
     "submit/",
     "trivia/",
     "visit/",
+    "watch-and-learn/",
     "web-design/",
-    "welcome/",
-    "welcome/#wl-series-h"
+    "welcome/"
   ]
 }

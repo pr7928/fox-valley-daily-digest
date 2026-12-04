@@ -1,0 +1,214 @@
+/* Ask the Digest — live board, official answers, and Question: labels.
+   Page-scoped styles live on .ask-page; this file is only loaded on /ask/. */
+.ask-q,
+.ask-page .ask-answer h2,
+.ask-q__body {
+  color: var(--navy-deep);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.ask-q__label {
+  font-weight: 700;
+  color: var(--navy-deep);
+  white-space: nowrap;
+}
+.ask-page .ask-answer__body,
+.ask-a__body {
+  color: var(--ink);
+  font-weight: 400;
+}
+.ask-live { min-width: 0; margin: 0 0 1.25rem; }
+.ask-live__title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+}
+.ask-live__list { display: flex; flex-direction: column; gap: 0.85rem; }
+.ask-thread {
+  background: var(--paper);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.15rem 1.05rem;
+  box-shadow: 0 8px 20px rgba(11, 61, 92, 0.06);
+  min-width: 0;
+}
+.ask-q__meta { margin: 0 0 0.25rem; color: var(--muted); font-size: 0.88rem; }
+.ask-q__body { margin: 0 0 0.55rem; font-size: 1.05rem; }
+.ask-answers { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.65rem; }
+.ask-a {
+  margin: 0;
+  padding: 0.65rem 0.7rem 0.7rem;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: var(--cream);
+}
+.ask-a--official {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, #FFF9EC, var(--paper));
+}
+.ask-a__badge {
+  display: inline-block;
+  margin: 0 0 .4rem;
+  font-size: .7rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--gold-text);
+  background: #FFF3D1;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: .12rem .55rem;
+}
+.ask-a__meta { margin: 0 0 0.25rem; color: var(--muted); font-size: 0.84rem; }
+.ask-a__body { margin: 0 0 0.3rem; }
+.ask-a__body--official { margin: 0 0 .15rem; overflow-wrap: anywhere; }
+.ask-a__body--official p { margin: 0 0 .45rem; }
+.ask-a__body--official p:last-child { margin-bottom: 0; }
+.ask-a__body--official ul {
+  margin: 0 0 .45rem;
+  padding: 0 0 0 1.15rem;
+}
+.ask-a__body--official li { margin: 0 0 .25rem; }
+.ask-a__body--official a {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ask-a__body--official a:hover { color: var(--river); }
+.ask-a__disclaimer {
+  margin: .35rem 0 .2rem;
+  font-size: .78rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.ask-invite {
+  margin: .6rem 0 .15rem;
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.ask-tools-row { display: flex; flex-wrap: wrap; gap: .4rem .7rem; align-items: center; margin: 0 0 .55rem; }
+.ask-toggle, .ask-report button, .ask-vote button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ask-ans {
+  display: none;
+  margin: .55rem 0 0;
+  padding: .65rem 0 0;
+  border-top: 1px solid var(--card-border);
+}
+.ask-thread[data-open-form="1"] .ask-ans,
+.ask-answer[data-open-form="1"] .ask-ans,
+.ask-ans.is-open { display: block; }
+.ask-ans label { display: block; margin: 0 0 .2rem; font-size: .88rem; }
+.ask-ans input, .ask-ans textarea, .ask-ans select {
+  width: 100%;
+  margin: 0 0 .55rem;
+  font: inherit;
+}
+.ask-ans textarea { min-height: 5rem; resize: vertical; }
+.ask-empty-live { margin: 0; color: var(--muted); }
+.ask-page .ask-answer--official { border-color: var(--gold); }
+.ask-archive-replies { margin-top: .7rem; }
+
+@media (max-width: 719px) {
+  .ask-a--official { padding: .6rem .65rem .7rem; }
+  .ask-a__badge { font-size: .68rem; }
+  .ask-invite { font-size: .9rem; }
+  .ask-thread { padding: .9rem .85rem .95rem; }
+}
+
+/* Ask Your Question label: slow red pulse on the Ask sidebar form.
+   Color only (no layout shift). Keep the words on one line.
+   Static red when the reader prefers reduced motion. */
+.ask-page .ask-form > label[for="ask-question"]:not(.visually-hidden),
+.ask-page .ask-form > label.ask-question-label:not(.visually-hidden) {
+  color: #07283C;
+  white-space: nowrap;
+  animation: ask-question-pulse 2.8s ease-in-out infinite;
+}
+@keyframes ask-question-pulse {
+  0%, 100% {
+    color: #07283C;
+    text-shadow: 0 0 0 transparent;
+  }
+  50% {
+    color: #c62828;
+    text-shadow: 0 0 0.4em rgba(198, 40, 40, 0.4);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ask-page .ask-form > label[for="ask-question"]:not(.visually-hidden),
+  .ask-page .ask-form > label.ask-question-label:not(.visually-hidden) {
+    animation: none;
+    color: #c62828;
+    text-shadow: none;
+  }
+}
+
+/* Category tags and the Recent Answered Questions filter. */
+.ask-cat {
+  display: inline-block;
+  margin: 0;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: var(--cream, #F6F1E8);
+  color: var(--navy);
+  font-family: var(--font-ui, system-ui, sans-serif);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.ask-cat-row { margin: 0 0 0.55rem; }
+.ask-q__meta .ask-cat,
+.ask-side-card__list .ask-cat {
+  margin-top: 0.2rem;
+}
+.ask-side-filter {
+  margin: 0 0 0.35rem;
+}
+.ask-side-filter label {
+  display: block;
+  margin: 0 0 0.15rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.ask-side-filter select {
+  width: 100%;
+  min-height: var(--tap, 44px);
+  margin: 0;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 0.9rem;
+}
+.ask-page [data-category].is-cat-hidden,
+.ask-page .ask-thread.is-cat-hidden,
+.ask-page .ask-answer.is-cat-hidden,
+.ask-page .ask-side-card__list > li.is-cat-hidden {
+  display: none !important;
+}
+.ask-live.is-cat-empty .ask-live__list::after {
+  content: "No answers in this category yet. Ask one above!";
+  display: block;
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}

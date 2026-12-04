@@ -1,6 +1,6 @@
 {
   "status": "teaser",
-  "generated_at": "2026-12-03T04:14:45",
+  "generated_at": "2026-12-04T04:15:46",
   "poll": {
     "id": "coffee-geneva-2026-12-07",
     "question": "Best coffee shop in Geneva?",
@@ -10,23 +10,34 @@
     "options": [
       {
         "id": "five-hoek",
-        "label": "Five & Hoek Coffee"
+        "label": "Five & Hoek Coffee",
+        "site": "https://fiveandhoek.com/",
+        "logo": "images/poll-logos/fiveandhoek-com.png",
+        "logo_source": "https://fiveandhoek.com/cdn/shop/files/Updated-Script-logo-test.png?v=1710463568"
       },
       {
         "id": "storybook",
-        "label": "Storybook Café"
+        "label": "Storybook Café",
+        "site": "https://storybookcafegeneva.com/",
+        "logo_tried": "2026-12-03"
       },
       {
         "id": "gun-barrel",
-        "label": "Gun Barrel Coffee"
+        "label": "Gun Barrel Coffee",
+        "site": "https://gunbarrelcoffee.com/",
+        "logo_tried": "2026-12-03"
       },
       {
         "id": "coffee-drop",
-        "label": "Coffee Drop Shop"
+        "label": "Coffee Drop Shop",
+        "site": "https://coffeedropshop.com/",
+        "logo_tried": "2026-12-03"
       },
       {
         "id": "savia",
-        "label": "Savia Café"
+        "label": "Savia Café",
+        "site": "https://saviacafe.toast.site/",
+        "logo_tried": "2026-12-03"
       }
     ],
     "note": "One vote per person. This is a fun community poll, not a scientific survey. Shops listed are real Geneva cafés.",

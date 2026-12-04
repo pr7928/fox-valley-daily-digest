@@ -16,6 +16,7 @@
   <script src="../js/search.js?v=103" defer></script>
   <script src="../js/poll.js?v=103" defer></script>
   <script src="../js/ask.js?v=103" defer></script>
+  <link rel="stylesheet" href="../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../css/social.css?v=d26f8bf49b"><link rel="stylesheet" href="../css/push.css?v=103"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=103" defer></script><script src="../js/legal-consent.js?v=103" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -23,7 +24,6 @@
     gtag('js', new Date());
     gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
   </script>
-  <link rel="stylesheet" href="../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../css/social.css?v=d26f8bf49b"><link rel="stylesheet" href="../css/push.css?v=103"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=103" defer></script><script src="../js/legal-consent.js?v=103" defer></script>
 </head>
 <body class="search-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -97,6 +97,7 @@
 <option value="geneva">Geneva</option>
 <option value="st-charles">St. Charles</option>
 </select>
+<label for="ask-category-compact">Category</label><select id="ask-category-compact" name="category" required><option value="">Choose a Category</option><option value="arts-culture">Arts &amp; Culture</option><option value="business-shopping">Business &amp; Shopping</option><option value="city-services-utilities">City Services &amp; Utilities</option><option value="community-volunteering">Community &amp; Volunteering</option><option value="development-construction">Development &amp; Construction</option><option value="education-schools">Education &amp; Schools</option><option value="events-festivals">Events &amp; Festivals</option><option value="government-elections">Government &amp; Elections</option><option value="health-wellness">Health &amp; Wellness</option><option value="history-landmarks">History &amp; Landmarks</option><option value="home-property">Home &amp; Property</option><option value="jobs-economy">Jobs &amp; Economy</option><option value="parks-recreation">Parks &amp; Recreation</option><option value="pets-animals">Pets &amp; Animals</option><option value="public-safety">Public Safety</option><option value="real-estate-housing">Real Estate &amp; Housing</option><option value="restaurants-food">Restaurants &amp; Food</option><option value="seniors">Seniors</option><option value="sports">Sports</option><option value="taxes-fees">Taxes &amp; Fees</option><option value="traffic-roads-transit">Traffic, Roads &amp; Transit</option><option value="weather-environment">Weather &amp; Environment</option><option value="youth-families">Youth &amp; Families</option><option value="other">Other</option></select>
 <label for="ask-name">Name or initials <span class="ask-optional">(optional, for credit)</span></label>
 <input id="ask-name" name="name" type="text" maxlength="80" autocomplete="nickname">
 <label for="ask-email">Email <span class="ask-optional">(optional, so we can tell you when it’s answered)</span></label>
@@ -118,7 +119,7 @@
 </form>
 <div class="ask-thanks" hidden>
 <p class="ask-thanks__label">Question received</p>
-<p data-ask-message>Thanks. Your question is in. Answers usually arrive within minutes and appear on the Ask the Digest page.</p>
+<p data-ask-message>Thanks. Your question is in. Answers usually arrive within minutes and appear on the <span class="atd-q">Ask the Digest</span> page.</p>
 </div>
 <p class="ask-card__links ask-card__links--compact"><a href="../ask/">See Answered Questions <span aria-hidden="true">→</span></a></p>
 </div>

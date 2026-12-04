@@ -1,0 +1,205 @@
+/* Live NWS radar thumbnail and enlarge modal. Keep compact; do not change shared sidebar spacing. */
+
+.wx-radar {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 300px;
+  margin: 0.55rem 0 0;
+  min-width: 0;
+}
+.wx-with-radar .wx-radar { margin-top: 0.65rem; }
+.mym-radar {
+  margin: 0 0 1.4rem;
+  padding: 0.55rem 0.65rem 0.6rem;
+  max-width: calc(300px + 1.3rem);
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--paper, #FFFCF7);
+  border: 1px solid var(--card-border, #E2DDD4);
+  border-radius: var(--radius, 14px);
+}
+.mym-radar .wx-radar { margin-top: 0; max-width: 100%; }
+.wx-radar__thumb {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--card-border, #E2DDD4);
+  border-radius: var(--radius-sm, 10px);
+  background: #0B3D5C;
+  cursor: pointer;
+  overflow: hidden;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  box-shadow: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.wx-radar__thumb:hover,
+.wx-radar__thumb:focus-visible {
+  border-color: var(--gold, #C9A227);
+}
+.wx-radar__thumb:focus-visible {
+  outline: 3px solid var(--gold, #C9A227);
+  outline-offset: 2px;
+}
+.wx-radar__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 600 / 550;
+  object-fit: cover;
+  object-position: center;
+  vertical-align: middle;
+  background: #0B3D5C;
+}
+.wx-radar__caption {
+  display: block;
+  margin: 0;
+  padding: 0.28rem 0.5rem 0.34rem;
+  background: var(--navy, #0B3D5C);
+  color: #fff;
+  font-family: var(--font-ui, system-ui, sans-serif);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  text-align: center;
+}
+.wx-radar__credit {
+  margin: 0.25rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  color: var(--muted, #4E5359);
+}
+
+.wx-radar-dialog {
+  box-sizing: border-box;
+  width: min(900px, calc(100vw - 2rem));
+  max-width: 900px;
+  height: fit-content;
+  max-height: calc(100vh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius, 14px);
+  background: var(--navy-deep, #07283C);
+  color: #fff;
+  box-shadow: 0 18px 48px rgba(7, 40, 60, 0.45);
+}
+.wx-radar-dialog::backdrop {
+  background: rgba(7, 40, 60, 0.72);
+}
+.wx-radar-dialog__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+.wx-radar-dialog__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.45rem 0.55rem 0.45rem 0.9rem;
+  flex: none;
+}
+.wx-radar-dialog__title {
+  margin: 0;
+  flex: 1 1 auto;
+  font-family: var(--font-ui, system-ui, sans-serif);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: #fff;
+}
+.wx-radar-dialog__close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.wx-radar-dialog__close:hover,
+.wx-radar-dialog__close:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+.wx-radar-dialog__close:focus-visible {
+  box-shadow: 0 0 0 3px var(--gold, #C9A227);
+}
+.wx-radar-dialog__stage {
+  flex: 0 0 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.7rem;
+  background: #041824;
+}
+.wx-radar-dialog__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(70vh, 820px);
+  object-fit: contain;
+  background: #041824;
+}
+.wx-radar-dialog__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  padding: 0.5rem 0.9rem 0.65rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.82);
+}
+.wx-radar-dialog__foot a {
+  color: var(--gold-on-navy, #E0C45A);
+  font-family: var(--font-ui, system-ui, sans-serif);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+html.wx-radar-lock,
+body.wx-radar-lock {
+  overflow: hidden;
+}
+body.wx-radar-lock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
+}
+
+@media (max-width: 720px) {
+  .wx-radar-dialog {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+  }
+  .wx-radar-dialog__panel { max-height: 100dvh; height: 100dvh; }
+  .wx-radar-dialog__stage { flex: 1 1 auto; }
+  .wx-radar-dialog__img { max-height: 100%; width: 100%; height: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wx-radar-dialog { transition: none; }
+}
