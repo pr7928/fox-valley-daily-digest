@@ -14,6 +14,7 @@
   <script src="../js/poll.js?v=103" defer></script>
   <script src="../js/ask.js?v=103" defer></script>
   <script src="../js/main.js?v=103" defer></script>
+  <link rel="stylesheet" href="../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../css/social.css?v=d26f8bf49b"><link rel="stylesheet" href="../css/push.css?v=103"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=103" defer></script><script src="../js/legal-consent.js?v=103" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -21,7 +22,12 @@
     gtag('js', new Date());
     gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
   </script>
-  <link rel="stylesheet" href="../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../css/social.css?v=d26f8bf49b"><link rel="stylesheet" href="../css/push.css?v=103"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=103" defer></script><script src="../js/legal-consent.js?v=103" defer></script>
+  <style id="polls-page-layout">
+@media (min-width: 1024px) {
+  body.polls-page .page-shell > .main-col { display: block; grid-column: 1; grid-row: 1 / -1; min-width: 0; }
+  body.polls-page .page-shell > .sidebar { grid-column: 2; grid-row: 1 / -1; }
+}
+</style>
 </head>
 <body class="polls-page">
   <a class="skip-link" href="#main">Skip to content</a>
