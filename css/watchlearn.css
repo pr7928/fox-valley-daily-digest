@@ -26,7 +26,8 @@ body.watchlearn-page .page-shell > .sidebar { grid-column: 2; grid-row: 1; min-w
 .wl-thumb__fallback { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: flex-start; padding: 0.6rem 0.8rem; background: linear-gradient(135deg, var(--navy) 0%, var(--river) 100%); color: rgba(255,255,255,.7); font-family: var(--font-ui); font-size: 0.8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .wl-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -62%); display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: rgba(7, 40, 60, .78); color: #fff; z-index: 1; }
 .wl-card .wl-play { width: 40px; height: 40px; transform: translate(-50%, -50%); }
-.wl-fallback { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.wl-clip { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--muted); font-family: var(--font-ui); }
+.wl-fallback { margin: 0.25rem 0 0; font-size: 0.85rem; color: var(--muted); }
 .wl-fallback a, .wl-meta a, .wl-rights a { color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .wl-title { margin: 1rem 0 0.2rem; font-family: var(--font-display); color: var(--navy); font-size: clamp(1.35rem, 3.6vw, 1.9rem); line-height: 1.2; overflow-wrap: anywhere; }
 .wl-meta { margin: 0 0 0.9rem; color: var(--muted); font-size: 0.92rem; }
