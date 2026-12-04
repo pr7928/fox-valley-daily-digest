@@ -248,3 +248,84 @@
   againBtn.addEventListener('click', spin);
   commit();
 })();
+
+/* Suggest a Restaurant: inline disclosure form (aria-expanded; Esc or Cancel closes). ES5. */
+(function () {
+  'use strict';
+  var toggle = document.getElementById('dn-sg-toggle');
+  var panel = document.getElementById('dn-sg-panel');
+  var form = document.getElementById('dn-sg-form');
+  if (!toggle || !panel || !form) return;
+  var msg = document.getElementById('dn-sg-msg');
+  var cancel = document.getElementById('dn-sg-cancel');
+  var thanks = null;
+  var sending = false;
+  function stamp() { if (form.started) form.started.value = String(Date.now()); }
+  function setMsg(text, ok) { msg.textContent = text || ''; msg.className = 'dn-sg__msg' + (text ? (ok ? ' is-ok' : ' is-error') : ''); }
+  function clearThanks() { if (thanks && thanks.parentNode) thanks.parentNode.removeChild(thanks); thanks = null; }
+  function open() {
+    clearThanks();
+    panel.hidden = false;
+    panel.classList.remove('is-anim'); void panel.offsetWidth; panel.classList.add('is-anim');
+    toggle.setAttribute('aria-expanded', 'true');
+    stamp();
+    var first = document.getElementById('dn-sg-name');
+    try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); }
+    if (panel.scrollIntoView) {
+      var r = panel.getBoundingClientRect();
+      if (r.top < 0 || r.top > (window.innerHeight || 600) * 0.6) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  function close(focusBack) {
+    panel.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    if (focusBack) toggle.focus();
+  }
+  toggle.addEventListener('click', function () { if (panel.hidden) open(); else close(false); });
+  cancel.addEventListener('click', function () { setMsg(''); close(true); });
+  panel.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); close(true); } });
+
+  var BAD = /(^|[^a-z])(fuck\w*|shit\w*|bitch\w*|cunt|dick|pussy|porn\w*|nude\w*|naked|xxx|sexy|onlyfans|strip club|trump|biden|maga|democrats?|republicans?)([^a-z]|$)/i;
+  function invalid(el, text) { el.setAttribute('aria-invalid', 'true'); setMsg(text, false); try { el.focus(); } catch (e) {} return false; }
+  function validate() {
+    Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid]'), function (el) { if (el.name !== 'legal_agree') el.removeAttribute('aria-invalid'); });
+    var name = form.restaurant.value.replace(/\s+/g, ' ').trim();
+    if (name.length < 2) return invalid(form.restaurant, 'Please enter the restaurant name.');
+    if (!form.town.value) return invalid(form.town, 'Please choose a town: Batavia, Geneva or St. Charles.');
+    var link = form.link.value.trim();
+    if (link && !/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/i.test(link)) return invalid(form.link, 'Please enter a valid website or Google Maps link, or leave it blank.');
+    var em = form.submitter_email.value.trim();
+    if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return invalid(form.submitter_email, 'Please enter a valid email, or leave it blank.');
+    var all = [name, form.address.value, form.cuisine.value, form.why.value, form.submitter_name.value, link].join(' ');
+    if (BAD.test(all)) return invalid(form.why, 'Please keep it family friendly and leave politics out, then try again.');
+    return true;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+    var agree = form.querySelector('.legal-agree__input');
+    if (agree && !agree.checked) return; // legal-consent.js shows its own error
+    if (!validate()) return;
+    if (!window.fetch || !window.FormData) { form.submit(); return; }
+    sending = true;
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true; setMsg('Saving…', true);
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, message: 'Something went wrong. Please try again.' }; }); })
+      .then(function (d) {
+        if (d && d.ok) {
+          form.reset(); setMsg('');
+          close(false);
+          thanks = document.createElement('p');
+          thanks.className = 'dn-sg-thanks'; thanks.setAttribute('role', 'status'); thanks.setAttribute('tabindex', '-1');
+          thanks.textContent = d.message || "Thanks! We'll check it out and add it to the wheel.";
+          panel.parentNode.insertBefore(thanks, panel.nextSibling);
+          try { thanks.focus({ preventScroll: true }); } catch (e) { thanks.focus(); }
+        } else {
+          setMsg((d && (d.message || d.error)) || 'Your suggestion could not be saved. Please try again.', false);
+        }
+      })
+      .catch(function () { setMsg('Network problem. Please try again.', false); })
+      .then(function () { sending = false; btn.disabled = false; stamp(); });
+  });
+})();

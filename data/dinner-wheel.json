@@ -1,0 +1,279 @@
+{
+ "restaurants": [
+  {
+   "id": "atwaters",
+   "name": "Atwater's",
+   "town": "Geneva"
+  },
+  {
+   "id": "niche",
+   "name": "Niche",
+   "town": "Geneva"
+  },
+  {
+   "id": "bien-trucha",
+   "name": "Bien Trucha",
+   "town": "Geneva"
+  },
+  {
+   "id": "altiro",
+   "name": "Altiro Latin Fusion",
+   "town": "Geneva"
+  },
+  {
+   "id": "enigma",
+   "name": "Enigma",
+   "town": "Geneva"
+  },
+  {
+   "id": "gia-mia-geneva",
+   "name": "Gia Mia",
+   "town": "Geneva"
+  },
+  {
+   "id": "ellas",
+   "name": "Ella's Italian Pub",
+   "town": "Geneva"
+  },
+  {
+   "id": "portofino-geneva",
+   "name": "Portofino",
+   "town": "Geneva"
+  },
+  {
+   "id": "the-james",
+   "name": "The James",
+   "town": "Geneva"
+  },
+  {
+   "id": "mosaic",
+   "name": "Mosaic Kitchen & Cocktails",
+   "town": "Geneva"
+  },
+  {
+   "id": "tia-carmen",
+   "name": "Tia Carmen",
+   "town": "Geneva"
+  },
+  {
+   "id": "revolucion",
+   "name": "Revolución",
+   "town": "Geneva"
+  },
+  {
+   "id": "geneva-ale-house",
+   "name": "Geneva Ale House",
+   "town": "Geneva"
+  },
+  {
+   "id": "stockholms",
+   "name": "Stockholm's",
+   "town": "Geneva"
+  },
+  {
+   "id": "los-cantaritos",
+   "name": "Los Cantaritos",
+   "town": "Geneva"
+  },
+  {
+   "id": "foxfire",
+   "name": "FoxFire",
+   "town": "Geneva"
+  },
+  {
+   "id": "livia",
+   "name": "Livia Italian Eatery",
+   "town": "Geneva"
+  },
+  {
+   "id": "villa-verone",
+   "name": "Villa Verone",
+   "town": "Geneva"
+  },
+  {
+   "id": "le-cochon",
+   "name": "Le Cochon Bistro",
+   "town": "Geneva"
+  },
+  {
+   "id": "preservation",
+   "name": "Preservation",
+   "town": "Geneva"
+  },
+  {
+   "id": "barrel-and-rye",
+   "name": "Barrel & Rye",
+   "town": "Geneva"
+  },
+  {
+   "id": "gammon",
+   "name": "Gammon Coach House",
+   "town": "Batavia"
+  },
+  {
+   "id": "the-goat",
+   "name": "The GOAT Burger + Cocktail Bar",
+   "town": "Batavia"
+  },
+  {
+   "id": "jts",
+   "name": "JT's Tavern & Tap",
+   "town": "Batavia"
+  },
+  {
+   "id": "riverside-batavia",
+   "name": "Riverside Pizza & Pub",
+   "town": "Batavia"
+  },
+  {
+   "id": "sidecar",
+   "name": "Sidecar Supper Club",
+   "town": "Batavia"
+  },
+  {
+   "id": "tusk-thai",
+   "name": "Tusk Thai Cuisine",
+   "town": "Batavia"
+  },
+  {
+   "id": "thai-village",
+   "name": "Thai Village",
+   "town": "Batavia"
+  },
+  {
+   "id": "windmill",
+   "name": "WindMill Grille & Pizzeria",
+   "town": "Batavia"
+  },
+  {
+   "id": "bocaditos",
+   "name": "Bocaditos Café",
+   "town": "Batavia"
+  },
+  {
+   "id": "everdines",
+   "name": "Everdine's Grilled Cheese Co.",
+   "town": "Batavia"
+  },
+  {
+   "id": "louie-angelos",
+   "name": "Louie Angelo's",
+   "town": "Batavia"
+  },
+  {
+   "id": "charlie-fox-batavia",
+   "name": "Charlie Fox's Pizzeria",
+   "town": "Batavia"
+  },
+  {
+   "id": "graceful-ordinary",
+   "name": "The Graceful Ordinary",
+   "town": "St. Charles"
+  },
+  {
+   "id": "mio-modo",
+   "name": "Mio Modo",
+   "town": "St. Charles"
+  },
+  {
+   "id": "gia-mia-stc",
+   "name": "Gia Mia",
+   "town": "St. Charles"
+  },
+  {
+   "id": "alter",
+   "name": "Alter Brewing + Kitchen",
+   "town": "St. Charles"
+  },
+  {
+   "id": "dukes",
+   "name": "Dukes Northwoods",
+   "town": "St. Charles"
+  },
+  {
+   "id": "lazaza",
+   "name": "La Za'Za Trattoria",
+   "town": "St. Charles"
+  },
+  {
+   "id": "moto-imoto",
+   "name": "Moto iMoto",
+   "town": "St. Charles"
+  },
+  {
+   "id": "la-mesa",
+   "name": "La Mesa Modern Mexican",
+   "town": "St. Charles"
+  },
+  {
+   "id": "riverside-stc",
+   "name": "Riverside Pizza & Pub",
+   "town": "St. Charles"
+  },
+  {
+   "id": "salernos",
+   "name": "Salerno's on the Fox",
+   "town": "St. Charles"
+  },
+  {
+   "id": "whiskey-bend",
+   "name": "Whiskey Bend",
+   "town": "St. Charles"
+  },
+  {
+   "id": "the-office",
+   "name": "The Office Dining & Spirits",
+   "town": "St. Charles"
+  },
+  {
+   "id": "mcnallys",
+   "name": "McNally's Irish Pub",
+   "town": "St. Charles"
+  },
+  {
+   "id": "pho-ly",
+   "name": "Pho Ly",
+   "town": "St. Charles"
+  },
+  {
+   "id": "taste-of-himalayas",
+   "name": "Taste of the Himalayas",
+   "town": "St. Charles"
+  },
+  {
+   "id": "rosebud-stc",
+   "name": "Rosebud Steakhouse",
+   "town": "St. Charles"
+  },
+  {
+   "id": "simple-ejs",
+   "name": "Simple EJ's Kitchen & Tap",
+   "town": "St. Charles"
+  },
+  {
+   "id": "el-santo",
+   "name": "El Santo Mexican Grill & Cantina",
+   "town": "St. Charles"
+  },
+  {
+   "id": "el-puente",
+   "name": "El Puente",
+   "town": "St. Charles"
+  },
+  {
+   "id": "st-charles-place",
+   "name": "St. Charles Place",
+   "town": "St. Charles"
+  },
+  {
+   "id": "fire-and-wine",
+   "name": "Fire + Wine",
+   "town": "St. Charles"
+  },
+  {
+   "id": "rox",
+   "name": "ROX City Grill",
+   "town": "St. Charles"
+  }
+ ]
+}
