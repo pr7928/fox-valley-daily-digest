@@ -1,0 +1,288 @@
+/* Fox Valley Daily Digest — Local Contractors directory, filters, and submission form.
+   The form works without this file (plain POST to /api/contractors.php).
+   renderItem() must stay in step with card_html() in fox-valley-digest/contractors.py. */
+(function () {
+  "use strict";
+  var CITIES = { batavia: "Batavia", geneva: "Geneva", "st-charles": "St. Charles" };
+  var TRADES = {
+    handyman: "Handyman", electrical: "Electrical", plumbing: "Plumbing", hvac: "HVAC", roofing: "Roofing",
+    "landscaping-snow": "Landscaping & Snow", painting: "Painting", carpentry: "Carpentry", remodeling: "Remodeling",
+    "concrete-masonry": "Concrete & Masonry", flooring: "Flooring", cleaning: "Cleaning", other: "Other"
+  };
+  var DESC_MAX = 500;
+
+  function ready(fn) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+    else fn();
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function hostOf(url) {
+    var m = /^https:\/\/([^\/?#:]+)/i.exec(String(url || "").trim());
+    return m ? m[1].toLowerCase() : "";
+  }
+  function isYelp(url) {
+    var h = hostOf(url);
+    return h === "yelp.com" || /\.yelp\.com$/.test(h);
+  }
+  function isGoogle(url) {
+    var h = hostOf(url);
+    return h === "google.com" || /\.google\.com$/.test(h) || /^maps\.google\.[a-z]{2,3}(\.[a-z]{2})?$/.test(h) || h === "g.page" || h === "maps.app.goo.gl";
+  }
+  function safeWeb(url) {
+    url = String(url || "").trim();
+    return /^https?:\/\/[^\s"'<>]+$/i.test(url) ? url : "";
+  }
+  function sinceText(year) {
+    year = parseInt(year, 10);
+    if (!year) return "";
+    var yrs = new Date().getFullYear() - year;
+    var span = yrs < 1 ? "less than a year" : (yrs === 1 ? "1 year" : yrs + " years");
+    return "In business since " + year + " (" + span + ")";
+  }
+
+  function renderItem(item) {
+    var city = CITIES[item.city] || "";
+    var trades = (item.trades || []).filter(function (t) { return TRADES[t]; });
+    var chips = "";
+    if (city) chips += '<span class="cm-chip cm-chip--city">' + esc(city) + "</span> ";
+    trades.forEach(function (t) { chips += '<span class="cm-chip">' + esc(TRADES[t]) + "</span> "; });
+    var since = sinceText(item.year);
+    var lic = '<p class="ctr-card__lic">Licensed &amp; Insured: <strong>' + (item.licensed ? "Yes" : "No") + "</strong> <span>(self-reported)</span></p>";
+    var contact = [];
+    var phone = String(item.phone || "").trim();
+    if (/^\(\d{3}\) \d{3}-\d{4}$/.test(phone)) {
+      contact.push('<a href="tel:+1' + phone.replace(/\D/g, "") + '">' + esc(phone) + "</a>");
+    }
+    var site = safeWeb(item.website);
+    if (site) {
+      contact.push('<a href="' + esc(site) + '" target="_blank" rel="noopener noreferrer nofollow ugc">Website</a>');
+    }
+    var yelp = isYelp(item.yelp) ? item.yelp : "";
+    var google = isGoogle(item.google) ? item.google : "";
+    var reviews = "";
+    if (yelp) reviews += '<a class="ctr-btn ctr-btn--yelp" href="' + esc(yelp) + '" target="_blank" rel="noopener noreferrer nofollow ugc">See Reviews on Yelp</a>';
+    if (google) reviews += '<a class="ctr-btn ctr-btn--google" href="' + esc(google) + '" target="_blank" rel="noopener noreferrer nofollow ugc">See Reviews on Google</a>';
+    var id = esc(item.id);
+    return (
+      '<article class="cn-card ctr-card" data-id="' + id + '" data-city="' + esc(item.city || "") + '" data-trades="' + esc(trades.join(" ")) + '">' +
+      (chips ? '<p class="cn-card__chips">' + chips.trim() + "</p>" : "") +
+      '<h3 class="cn-card__title">' + esc(item.name || "") + "</h3>" +
+      (since ? '<p class="ctr-card__since">' + esc(since) + "</p>" : "") +
+      lic +
+      (item.description ? '<p class="cn-card__desc">' + esc(item.description) + "</p>" : "") +
+      (contact.length ? '<p class="ctr-card__contact">' + contact.join(' <span aria-hidden="true">·</span> ') + "</p>" : "") +
+      (reviews ? '<p class="ctr-card__reviews">' + reviews + "</p>" : '<p class="ctr-card__noreviews">No review links added yet.</p>') +
+      '<div class="cn-card__actions"><form class="cn-report" method="post" action="/api/contractors.php">' +
+      '<input type="hidden" name="report_id" value="' + id + '">' +
+      '<button type="submit" class="cn-report__btn">Report this listing</button></form></div>' +
+      '<p class="cn-report__done" hidden>Thanks. We’ll take a look.</p>' +
+      "</article>"
+    );
+  }
+
+  function state() {
+    var btn = document.querySelector(".ctr-town-btn[aria-pressed='true']");
+    var sel = document.getElementById("ctr-trade-filter");
+    return { city: btn ? btn.getAttribute("data-city") || "all" : "all", trade: sel ? sel.value || "all" : "all" };
+  }
+
+  function applyFilter() {
+    var s = state();
+    var cards = document.querySelectorAll("#ctr-board .ctr-card");
+    var shown = 0;
+    for (var i = 0; i < cards.length; i++) {
+      var okCity = s.city === "all" || cards[i].getAttribute("data-city") === s.city;
+      var tr = " " + (cards[i].getAttribute("data-trades") || "") + " ";
+      var okTrade = s.trade === "all" || tr.indexOf(" " + s.trade + " ") !== -1;
+      var ok = okCity && okTrade;
+      cards[i].hidden = !ok;
+      if (ok) shown++;
+    }
+    var none = document.querySelector(".ctr-empty");
+    var emptyFilter = document.querySelector(".ctr-empty-filter");
+    var count = document.getElementById("ctr-count");
+    if (none) none.hidden = cards.length > 0;
+    if (emptyFilter) emptyFilter.hidden = !(cards.length && shown === 0);
+    if (count) {
+      count.hidden = !cards.length;
+      count.textContent = "Showing " + shown + " of " + cards.length + (cards.length === 1 ? " contractor" : " contractors");
+    }
+  }
+
+  function renderBoard(items) {
+    var list = document.querySelector("#ctr-board .ctr-list");
+    if (!list) return;
+    list.innerHTML = (items || []).map(renderItem).join("");
+    applyFilter();
+    bindReports(document.getElementById("ctr-board"));
+  }
+
+  function bindReports(root) {
+    var forms = (root || document).querySelectorAll(".cn-report");
+    for (var i = 0; i < forms.length; i++) {
+      if (forms[i].getAttribute("data-bound")) continue;
+      forms[i].setAttribute("data-bound", "1");
+      forms[i].addEventListener("submit", function (event) {
+        event.preventDefault();
+        var form = event.currentTarget;
+        if (!window.confirm("Report this listing for review? It will come down until we can take a look.")) return;
+        var btn = form.querySelector("[type='submit']");
+        if (btn) btn.disabled = true;
+        fetch(form.getAttribute("action") || "/api/contractors.php", {
+          method: "POST",
+          body: new FormData(form),
+          credentials: "same-origin",
+          headers: { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" }
+        })
+          .then(function (res) { return res.json().then(function (data) { return { ok: res.ok && data && data.ok, data: data || {} }; }); })
+          .then(function (r) {
+            var card = form.closest(".ctr-card");
+            if (r.ok && card) {
+              var done = card.querySelector(".cn-report__done");
+              form.hidden = true;
+              if (done) done.hidden = false;
+              window.setTimeout(function () { card.remove(); applyFilter(); }, 1200);
+            } else if (btn) {
+              btn.disabled = false;
+            }
+          })
+          .catch(function () { form.submit(); });
+      });
+    }
+  }
+
+  function loadBoard() {
+    fetch("/data/contractors.json", { credentials: "same-origin", cache: "no-store" })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.items)) { applyFilter(); return; }
+        renderBoard(data.items);
+      })
+      .catch(function () { applyFilter(); });
+  }
+
+  ready(function () {
+    bindReports(document.getElementById("ctr-board"));
+    var towns = document.querySelectorAll(".ctr-town-btn");
+    for (var f = 0; f < towns.length; f++) {
+      towns[f].addEventListener("click", function () {
+        for (var i = 0; i < towns.length; i++) towns[i].setAttribute("aria-pressed", "false");
+        this.setAttribute("aria-pressed", "true");
+        applyFilter();
+      });
+    }
+    var sel = document.getElementById("ctr-trade-filter");
+    if (sel) sel.addEventListener("change", applyFilter);
+    // Sidebar "Browse by Town" links: /contractors/?town=geneva
+    var qs = /[?&]town=([a-z-]+)/.exec(window.location.search);
+    if (qs) {
+      for (var q = 0; q < towns.length; q++) {
+        if (towns[q].getAttribute("data-city") === qs[1]) { towns[q].click(); }
+      }
+    }
+    applyFilter();
+    loadBoard();
+
+    var form = document.getElementById("contractors-form");
+    if (!form) return;
+    var thanks = document.querySelector(".submit-thanks");
+    var err = form.querySelector(".submit-error");
+    var desc = form.querySelector("[name='description']");
+    var count = form.querySelector("[data-desc-count]");
+    if (desc && count) {
+      var upd = function () { count.textContent = String((desc.value || "").length); };
+      desc.addEventListener("input", upd);
+      upd();
+    }
+    var trades = form.querySelectorAll("[name='trades[]']");
+    function checkedTrades() {
+      var n = 0;
+      for (var i = 0; i < trades.length; i++) if (trades[i].checked) n++;
+      return n;
+    }
+
+    function showError(msg, field) {
+      err.hidden = false;
+      err.textContent = msg;
+      if (field && field.focus) field.focus();
+      else err.scrollIntoView({ block: "center" });
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      err.hidden = true;
+      var agree = form.querySelector(".legal-agree__input[name='legal_agree']");
+      if (agree && !agree.checked) {
+        showError("Please confirm you have read and agree to the Legal Statements.", agree);
+        return;
+      }
+      if (!checkedTrades()) {
+        showError("Please choose at least one trade.", trades[0]);
+        return;
+      }
+      if (checkedTrades() > 4) {
+        showError("Please choose no more than 4 trades.", trades[0]);
+        return;
+      }
+      var year = form.querySelector("[name='year_established']");
+      var y = parseInt(year.value, 10);
+      if (!/^\d{4}$/.test(year.value.trim()) || y < 1900 || y > new Date().getFullYear()) {
+        showError("Please enter the year your business started, as four digits (for example 2008).", year);
+        return;
+      }
+      var email = form.querySelector("[name='email']");
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+        showError("Please enter a valid email address. It stays private and is never shown.", email);
+        return;
+      }
+      var yelp = form.querySelector("[name='yelp_url']");
+      if (yelp && yelp.value.trim() && !isYelp(/^https?:\/\//i.test(yelp.value.trim()) ? yelp.value.trim().replace(/^http:/i, "https:") : "https://" + yelp.value.trim())) {
+        showError("The Yelp link must be a web address on yelp.com.", yelp);
+        return;
+      }
+      var google = form.querySelector("[name='google_url']");
+      if (google && google.value.trim() && !isGoogle(/^https?:\/\//i.test(google.value.trim()) ? google.value.trim().replace(/^http:/i, "https:") : "https://" + google.value.trim())) {
+        showError("The Google link must be a Google Maps or Google reviews address (google.com, maps.google, g.page or maps.app.goo.gl).", google);
+        return;
+      }
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      var btn = form.querySelector("[type='submit']");
+      var prev = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Sending…";
+      fetch(form.getAttribute("action") || "/api/contractors.php", {
+        method: "POST",
+        body: new FormData(form),
+        credentials: "same-origin",
+        headers: { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" }
+      })
+        .then(function (res) {
+          return res.json().then(function (data) { return { ok: res.ok && data && data.ok, data: data || {} }; });
+        })
+        .then(function (r) {
+          if (!r.ok) {
+            btn.disabled = false;
+            btn.textContent = prev;
+            showError(r.data.message || "Something went wrong. Please try again.");
+            return;
+          }
+          form.hidden = true;
+          thanks.hidden = false;
+          var msg = thanks.querySelector("[data-thanks-message]");
+          if (msg) msg.textContent = r.data.message || "";
+          thanks.focus();
+          thanks.scrollIntoView({ block: "start" });
+        })
+        .catch(function () {
+          btn.disabled = false;
+          btn.textContent = prev;
+          form.submit();
+        });
+    });
+  });
+})();

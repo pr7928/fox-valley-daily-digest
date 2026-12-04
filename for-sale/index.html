@@ -16,12 +16,12 @@
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
   <link rel="stylesheet" href="../css/styles.css?v=103">
-  <link rel="stylesheet" href="../css/forsale.css?v=101">
+  <link rel="stylesheet" href="../css/forsale.css?v=102">
   <link rel="stylesheet" href="../vendor/leaflet/leaflet.css?v=1.9.4">
   <link rel="stylesheet" href="../vendor/leaflet-markercluster/MarkerCluster.css?v=1.5.3">
   <script src="../vendor/leaflet/leaflet.js?v=1.9.4" defer></script>
   <script src="../vendor/leaflet-markercluster/leaflet.markercluster.js?v=1.5.3" defer></script>
-  <script src="../js/forsale.js?v=101" defer></script>
+  <script src="../js/forsale.js?v=102" defer></script>
   <script src="../js/main.js?v=101" defer></script>
   <style>
     .fs-page #board,
@@ -56,6 +56,37 @@
       .fs-jumps { flex-direction: column; }
       .fs-jumps .btn { width: 100%; flex-basis: auto; }
     }
+
+    .fs-note {
+      margin: 1.2rem 0 0;
+      padding: 0.85rem 1.15rem 1rem;
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      background: #E8F1F5;
+      color: var(--navy);
+    }
+    .fs-note__title {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--navy);
+    }
+    .fs-note p { margin: 0; font-size: 0.98rem; line-height: 1.55; }
+    .fs-note p + p { margin-top: 0.45rem; }
+    .fs-note a {
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: var(--gold);
+      text-underline-offset: 3px;
+    }
+    .fs-note a:hover { color: var(--navy-deep, var(--navy)); }
+    .fs-page .submit-form > .legal-agree { margin: 0.75rem 0 0; }
+    .fs-page .submit-form > .legal-agree + .legal-agree { margin-top: 8px; margin-bottom: 1rem; }
+    .fs-page .submit-form .legal-agree__label { min-height: 44px; padding: 0.2rem 0; }
   </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
@@ -93,7 +124,7 @@
           <li class="nav__deals nav__top"><a href="../deals/">Local Deals</a></li>
           <li class="nav__games nav__top"><a href="../games/">Games</a></li>
           <li class="nav__photos nav__top"><a href="../photos/">Photo Gallery</a></li>
-          <li class="nav__more nav__more--current"><button class="nav__more-btn" type="button" aria-expanded="false" aria-controls="nav-more-menu" aria-haspopup="true">More<svg class="nav__caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="nav__menu" id="nav-more-menu"><li class="nav__poll nav__dup"><a href="../polls/">Weekly Poll</a></li><li class="nav__ask nav__dup"><a href="../ask/">Ask Question</a></li><li class="nav__community nav__dup"><a href="../community/">Community</a></li><li class="nav__events nav__dup"><a href="../events/">Events Map</a></li><li class="nav__connect nav__dup"><a href="../connect/">Let’s Connect</a></li><li class="nav__deals nav__dup"><a href="../deals/">Local Deals</a></li><li class="nav__games nav__dup"><a href="../games/">Games</a></li><li class="nav__photos nav__dup"><a href="../photos/">Photo Gallery</a></li><li class="nav__welcome nav__item"><a href="../welcome/">New Here? Start Here</a></li><li class="nav__building nav__item"><a href="../building/">What’s Being Built</a></li><li class="nav__comments nav__item"><a href="../#comments">Comments</a></li><li class="nav__spotlight nav__item"><a href="../spotlight/">Business Spotlight</a></li><li class="nav__newsletters nav__item"><a href="../newsletters/">Newsletters</a></li><li class="nav__correspondents nav__item"><a href="../correspondents/">Correspondents</a></li><li class="nav__motivation nav__item"><a href="../motivation/">Message of the Day</a></li><li class="nav__visit nav__item"><a href="../visit/">Visiting the Fox Valley</a></li><li class="nav__quizbowl nav__item"><a href="../quiz-bowl/">Quiz Bowl</a></li><li class="nav__jobs nav__item"><a href="../jobs/">Local Jobs</a></li><li class="nav__realestate nav__item"><a href="../real-estate/">Local Real Estate</a></li><li class="nav__forsale nav__item"><a href="../for-sale/" aria-current="page">For Sale</a></li><li class="nav__legal nav__item"><a href="../legal/">Legal</a></li><li class="nav__about nav__item"><a href="../about/">About</a></li><li class="nav__paidservices nav__item"><a href="../paid-services/">Paid Services</a></li></ul></li>
+          <li class="nav__more nav__more--current"><button class="nav__more-btn" type="button" aria-expanded="false" aria-controls="nav-more-menu" aria-haspopup="true">More<svg class="nav__caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="nav__menu" id="nav-more-menu"><li class="nav__poll nav__dup"><a href="../polls/">Weekly Poll</a></li><li class="nav__ask nav__dup"><a href="../ask/">Ask Question</a></li><li class="nav__community nav__dup"><a href="../community/">Community</a></li><li class="nav__events nav__dup"><a href="../events/">Events Map</a></li><li class="nav__connect nav__dup"><a href="../connect/">Let’s Connect</a></li><li class="nav__deals nav__dup"><a href="../deals/">Local Deals</a></li><li class="nav__games nav__dup"><a href="../games/">Games</a></li><li class="nav__photos nav__dup"><a href="../photos/">Photo Gallery</a></li><li class="nav__welcome nav__item"><a href="../welcome/">New Here? Start Here</a></li><li class="nav__building nav__item"><a href="../building/">What’s Being Built</a></li><li class="nav__comments nav__item"><a href="../#comments">Comments</a></li><li class="nav__spotlight nav__item"><a href="../spotlight/">Business Spotlight</a></li><li class="nav__newsletters nav__item"><a href="../newsletters/">Newsletters</a></li><li class="nav__correspondents nav__item"><a href="../correspondents/">Correspondents</a></li><li class="nav__motivation nav__item"><a href="../motivation/">Message of the Day</a></li><li class="nav__visit nav__item"><a href="../visit/">Visiting the Fox Valley</a></li><li class="nav__quizbowl nav__item"><a href="../quiz-bowl/">Quiz Bowl</a></li><li class="nav__jobs nav__item"><a href="../jobs/">Local Jobs</a></li><li class="nav__contractors nav__item"><a href="../contractors/">Local Contractors</a></li><li class="nav__realestate nav__item"><a href="../real-estate/">Local Real Estate</a></li><li class="nav__forsale nav__item"><a href="../for-sale/" aria-current="page">Local Items for Sale</a></li><li class="nav__legal nav__item"><a href="../legal/">Legal</a></li><li class="nav__about nav__item"><a href="../about/">About</a></li><li class="nav__paidservices nav__item"><a href="../paid-services/">Paid Services</a></li></ul></li>
           </ul>
       </nav>
       </div>
@@ -106,10 +137,15 @@
         <h1 class="today-title">For Sale</h1>
         <p class="submit-lead">Free local classifieds and garage sales in the Tri-Cities. Browse <a href="#board">what’s on the board</a>, find sales on the <a href="#garage-sales">map</a>, or <a href="#post">post an item</a> of your own. Regular listings stay up for 30 days; garage sales come down the day after the sale.</p>
         <nav class="fs-jumps" aria-label="On this page">
-          <a class="btn btn--gold btn--lg" href="#board">For Sale Listings</a>
+          <a class="btn btn--gold btn--lg" href="#board">Individual Item Listings</a>
           <a class="btn btn--gold btn--lg" href="#garage-sales">Garage Sales</a>
         </nav>
         <p class="fs-jumps__more"><a href="#post">Share an Item</a></p>
+        <aside class="fs-note" role="note">
+          <h2 class="fs-note__title">Buyer and Seller Notice</h2>
+          <p>Fox Valley Daily Digest only lists items and garage sales that neighbors share. We have nothing to do with the sales, their outcomes, how products work, or how long they last. Every sale is strictly between the seller and the buyer. Please read the <a href="/legal/#for-sale" target="_blank" rel="noopener">For Sale and Garage Sale Terms</a>.</p>
+          <p>Meet in a public place when you can, inspect an item before you pay, and never wire money or pay with gift cards.</p>
+        </aside>
       </div>
     </section>
     <section class="section section--paper" id="board" aria-labelledby="board-title">
@@ -275,14 +311,20 @@
             <input type="text" id="fs-website" name="website" tabindex="-1" autocomplete="off">
           </div>
           <p class="submit-privacy"><strong>Prohibited Items.</strong> Do not list weapons, alcohol, drugs, animals, or recalled items. Those posts will be held or removed.</p>
-          <p class="submit-privacy"><strong>Buy and Sell Safely.</strong> Meet in a public place when you can. Inspect an item before you pay. Never wire money, send gift cards, or pay a deposit to someone you have not met. The Digest never asks you to pay to list or to buy, and we don’t arrange pickups or payments.</p>
-          <p class="submit-privacy"><strong>A Note About These Listings.</strong> The Digest does not verify listings, prices, or availability. We don’t sell, rent, or share the personal information you give us. Your email is never published. A public phone number appears only when you explicitly choose to share one. A street address appears only for a garage sale you opt into.</p>
+          <p class="submit-privacy"><strong>A Note About These Listings.</strong> We don’t sell, rent, or share the personal information you give us. Your email is never published. A public phone number appears only when you explicitly choose to share one. A street address appears only for a garage sale you opt into. The Digest never asks you to pay to list or to buy, and we don’t arrange pickups or payments.</p>
 <div class="legal-agree">
   <label class="legal-agree__label" for="legal-agree-forsale">
     <input class="legal-agree__input" type="checkbox" id="legal-agree-forsale" name="legal_agree" value="1" required aria-describedby="legal-agree-forsale-error">
     <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
   </label>
   <p class="legal-agree__error" id="legal-agree-forsale-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
+<div class="legal-agree fs-terms-agree">
+  <label class="legal-agree__label" for="fs-terms-agree">
+    <input class="legal-agree__input" type="checkbox" id="fs-terms-agree" name="fs_terms_agree" value="1" required aria-describedby="fs-terms-agree-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/#for-sale" target="_blank" rel="noopener">For Sale Terms</a>, and I understand Fox Valley Daily Digest is not responsible for any item, sale, or its outcome.</span>
+  </label>
+  <p class="legal-agree__error" id="fs-terms-agree-error" hidden role="alert">Please confirm you have read and agree to the For Sale Terms, and that you understand Fox Valley Daily Digest is not responsible for any item, sale, or its outcome.</p>
 </div>
           <button class="btn btn--gold submit-btn" type="submit">Post This Listing</button>
         </form>
