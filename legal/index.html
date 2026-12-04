@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" id="top" tabindex="-1">
+<html lang="en" id="top" tabindex="-1" class="legal-html">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,6 +16,7 @@
   <meta property="og:title" content="Legal Statements · Fox Valley Daily Digest">
   <meta property="og:description" content="Terms of Use, Privacy Policy, Cookie Notice, and related legal statements for Fox Valley Daily Digest, covering Batavia, Geneva and St. Charles, Illinois.">
   <meta property="og:image" content="https://foxvalleydailydigest.com/images/og/latest.jpg">
+  <style>html{scroll-behavior:auto !important}</style>
   <link rel="stylesheet" href="../css/styles.css?v=103">
   <script src="../js/main.js?v=103" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
@@ -27,6 +28,7 @@
   </script>
   <link rel="stylesheet" href="../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../css/social.css?v=d26f8bf49b"><link rel="stylesheet" href="../css/push.css?v=103"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=103" defer></script><script src="../js/legal-consent.js?v=103" defer></script>
   <style>
+    html.legal-html {scroll-behavior: auto !important;}
     .legal-page .legal-wrap {
       width: min(46rem, calc(100% - 2.5rem));
       margin-inline: auto;
@@ -141,6 +143,12 @@
     .legal-page .legal-sec {
       margin: 0 0 2.15rem;
       padding-top: 0.2rem;
+      scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem);
+    }
+    .legal-page .legal-sec h2,
+    .legal-page .legal-sec h3,
+    .legal-page .legal-toc,
+    .legal-page #main {
       scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem);
     }
     .legal-page .legal-sec h2 {
