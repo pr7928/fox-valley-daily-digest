@@ -199,6 +199,13 @@
   font: inherit;
   font-size: 0.9rem;
 }
+.ask-side-count {
+  margin: 0.15rem 0 0.35rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.ask-side-count[hidden] { display: none; }
 .ask-page [data-category].is-cat-hidden,
 .ask-page .ask-thread.is-cat-hidden,
 .ask-page .ask-answer.is-cat-hidden,

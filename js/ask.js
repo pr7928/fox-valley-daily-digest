@@ -513,6 +513,22 @@
         empty.hidden = true;
       }
     }
+    var countEl = document.getElementById("ask-recent-count");
+    if (countEl) {
+      if (!slug || recentShown === 0) {
+        countEl.hidden = true;
+        countEl.textContent = "";
+      } else {
+        var label = "";
+        if (filter && filter.selectedIndex >= 0) {
+          label = (filter.options[filter.selectedIndex].textContent || "").trim();
+        }
+        countEl.hidden = false;
+        countEl.textContent = recentShown === 1
+          ? "1 answer in " + label
+          : recentShown + " answers in " + label;
+      }
+    }
     var live = document.getElementById("ask-live");
     if (live) {
       var liveTotal = live.querySelectorAll(".ask-thread").length;
