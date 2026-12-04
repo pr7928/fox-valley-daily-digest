@@ -99,6 +99,13 @@
       if (p && p.y * 10000 + p.mo * 100 + p.d < today) continue;
       mine.push(it);
     }
+    mine.sort(function (a, b) { /* soonest first; undated tips last, newest first (Paul, Dec 4) */
+      var ka = String(a.starts || ""), kb = String(b.starts || "");
+      if (ka && kb) return ka < kb ? -1 : ka > kb ? 1 : 0;
+      if (ka) return -1;
+      if (kb) return 1;
+      return (parseInt(b.id, 10) || 0) - (parseInt(a.id, 10) || 0);
+    });
     var list = block.querySelector("[data-community-list]");
     var count = block.querySelector("[data-community-count]");
     var note = block.querySelector("[data-community-note]");
