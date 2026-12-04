@@ -102,6 +102,9 @@ if (trim((string)($_POST['website'] ?? '')) !== '') {
 if (!legal_consent_accepted()) {
     connect_done(false, 'error', LEGAL_AGREE_ERROR, 400);
 }
+if (!connect_terms_accepted()) {
+    connect_done(false, 'error', CN_TERMS_AGREE_ERROR, 400);
+}
 
 $title = submit_clean((string)($_POST['title'] ?? ''), 200);
 $category = strtolower(trim((string)($_POST['category'] ?? '')));
@@ -226,6 +229,7 @@ try {
     ]);
     $newId = (int)$pdo->lastInsertId();
     legal_consent_record($pdo, 'connect', (string)$newId, $ipHash);
+    connect_record_terms($pdo, $newId, $ipHash);
     $flyerOk = false;
     if ($prep) {
         try {

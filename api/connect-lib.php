@@ -48,6 +48,8 @@ const CONNECT_FLYER_MIN_EDGE = 300;              // long edge; flyers are not he
 const CONNECT_FLYER_WEB_EDGE = 2000;             // full-size copy (flyer text must stay readable)
 const CONNECT_FLYER_THUMB_EDGE = 960;            // card copy
 const CONNECT_FLYER_STATES = ['none', 'held', 'cleared', 'published', 'flagged', 'rejected'];
+const CN_TERMS_EFFECTIVE = '2026-12-03';
+const CN_TERMS_AGREE_ERROR = 'Please confirm you have read and agree to the Let’s Connect Terms, and that you understand Fox Valley Daily Digest does not control who meets up and is not responsible for any meetup or its outcome.';
 
 function connect_init_schema(PDO $pdo): void {
     $pdo->exec("CREATE TABLE IF NOT EXISTS connect_posts (
@@ -97,6 +99,52 @@ function connect_init_schema(PDO $pdo): void {
         }
     } catch (Throwable $e) {
         error_log('connect flyer schema migration skipped');
+    }
+    try {
+        $have = [];
+        foreach ($pdo->query('SHOW COLUMNS FROM connect_posts')->fetchAll() as $col) {
+            $have[] = $col['Field'];
+        }
+        if (!in_array('cn_terms_agreed_at', $have, true)) {
+            $pdo->exec("ALTER TABLE connect_posts ADD COLUMN cn_terms_agreed_at DATETIME NULL");
+        }
+        if (!in_array('cn_terms_version', $have, true)) {
+            $pdo->exec("ALTER TABLE connect_posts ADD COLUMN cn_terms_version VARCHAR(10) NULL");
+        }
+    } catch (Throwable $e) {
+        error_log('connect terms columns: ' . get_class($e));
+    }
+}
+
+
+function connect_terms_accepted(): bool {
+    $raw = $_POST['cn_terms_agree'] ?? $_POST['cnTermsAgree'] ?? '';
+    if (is_array($raw)) {
+        $raw = reset($raw);
+    }
+    $v = strtolower(trim((string)$raw));
+    return in_array($v, ['1', 'yes', 'on', 'true', 'agreed'], true);
+}
+
+function connect_terms_stamp(): array {
+    return [
+        'agreed_at' => poll_now()->format('Y-m-d H:i:s'),
+        'version' => CN_TERMS_EFFECTIVE,
+    ];
+}
+
+/** Record the Let's Connect Terms acknowledgment on the row and in legal_agreements. Never throws. */
+function connect_record_terms(PDO $pdo, int $id, string $ipHash): void {
+    try {
+        require_once __DIR__ . '/legal-consent.php';
+        $st = connect_terms_stamp();
+        $pdo->prepare("UPDATE connect_posts SET cn_terms_agreed_at = ?, cn_terms_version = ? WHERE id = ?")
+            ->execute([$st['agreed_at'], $st['version'], $id]);
+        legal_consent_ensure($pdo);
+        $pdo->prepare('INSERT INTO legal_agreements (source, record_id, agreed_at, legal_effective, ip_hash) VALUES (?,?,?,?,?)')
+            ->execute(['connect_terms', (string)$id, $st['agreed_at'], $st['version'], $ipHash]);
+    } catch (Throwable $e) {
+        error_log('connect terms record failed: ' . get_class($e));
     }
 }
 
