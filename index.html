@@ -70,10 +70,16 @@
     gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
   </script>
   <link rel="stylesheet" href="css/nav.css?v=998491f15f"><link rel="stylesheet" href="css/social.css?v=d26f8bf49b"><link rel="stylesheet" href="css/push.css?v=102"><script src="js/nav-more.js?v=0f4075f126" defer></script><script src="js/push.js?v=102" defer></script><script src="js/legal-consent.js?v=102" defer></script>
+
 <!-- FV:COMMENT-JUMP -->
 <style>
 #comments, #comments-title, #comment-form {
   scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem);
+}
+@media (max-width: 879px) {
+  #comment-form {
+    scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem + 12rem);
+  }
 }
 </style>
 <script>
@@ -86,6 +92,12 @@
     if (!isCommentHash()) return;
     var el = document.getElementById("comments") || document.getElementById((location.hash || "").slice(1));
     if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
+  }
+  function arm() {
+    pin();
+    requestAnimationFrame(pin);
+    setTimeout(pin, 50);
+    setTimeout(pin, 200);
   }
   if (isCommentHash()) {
     document.documentElement.style.setProperty("scroll-behavior", "auto", "important");
@@ -112,8 +124,12 @@
     document.documentElement.style.setProperty("scroll-behavior", "auto", "important");
     el.scrollIntoView({ behavior: "auto", block: "start" });
   }, true);
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pin);
-  else pin();
+  if (document.readyState === "complete") arm();
+  else {
+    document.addEventListener("DOMContentLoaded", pin);
+    window.addEventListener("load", arm);
+  }
+  window.addEventListener("hashchange", pin);
 })();
 </script>
 <!-- /FV:COMMENT-JUMP -->
