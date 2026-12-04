@@ -109,26 +109,6 @@ html:not(.nb-js) .nb-panel { scroll-margin-top: calc(var(--header-h) + 1rem); }
 .nb-thanks__label { margin: 0 0 0.3rem; font: 700 0.8rem/1 var(--font-ui); letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-text, #8a6d10); }
 .nb-thanks a { overflow-wrap: anywhere; }
 
-/* Compact matching CTAs under the lede (gallery + correspondents). */
-.nb-hero-btns {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 0.65rem;
-  margin: 0 0 0.85rem;
-}
-.nb-hero-btns .btn {
-  box-sizing: border-box;
-  min-height: 44px;
-  padding: 0.5rem 1.15rem;
-  font-size: 0.9rem;
-  box-shadow: 0 4px 12px rgba(11, 61, 92, 0.12);
-}
-@media (max-width: 600px) {
-  .nb-hero-btns { flex-direction: column; }
-  .nb-hero-btns .btn { width: 100%; }
-}
-
 @media (max-width: 860px) {
   .nb-pets { grid-template-columns: minmax(0, 1fr); }
   .nb-map-wrap { position: static; }
