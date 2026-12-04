@@ -34,7 +34,7 @@ function hn_admin_row(array $r): array {
     return hn_public_row($r) + [
         'status_row' => (string)$r['status'], 'hold_reason' => (string)($r['hold_reason'] ?? ''),
         'email' => (string)$r['email'], 'phone' => (string)($r['phone'] ?? ''), 'report_count' => (int)$r['report_count'],
-        'is_test' => (int)$r['is_test'], 'completed_at' => (string)($r['completed_at'] ?? ''),
+        'is_test' => (int)$r['is_test'], 'completed_at' => (string)($r['completed_at'] ?? ''), 'hn_terms_agreed_at' => (string)($r['hn_terms_agreed_at'] ?? ''), 'hn_terms_version' => (string)($r['hn_terms_version'] ?? ''),
         'created_at' => (string)$r['created_at'], 'expires_at' => (string)$r['expires_at'],
     ];
 }
@@ -77,7 +77,7 @@ if ($action === 'set_status') {
 }
 
 if ($action === 'messages') {
-    $st = $pdo->query('SELECT id, post_id, direction, sender_name, sender_city, sender_contact, message, helper_name, helper_city, requester_name, requester_city, job_label, relay_status, hold_reason, is_test, confirmed_at, created_at FROM help_messages ORDER BY id DESC LIMIT 500');
+    $st = $pdo->query('SELECT id, post_id, direction, sender_name, sender_city, sender_contact, message, helper_name, helper_city, requester_name, requester_city, job_label, relay_status, hold_reason, is_test, confirmed_at, hn_terms_agreed_at, hn_terms_version, created_at FROM help_messages ORDER BY id DESC LIMIT 500');
     poll_json(['ok' => true, 'items' => $st->fetchAll(PDO::FETCH_ASSOC), 'mail_live' => nl_live($pdo)]);
 }
 
