@@ -92,6 +92,9 @@ if (trim((string)($_POST['website'] ?? '')) !== '') {
 if (!legal_consent_accepted()) {
     fs_done(false, 'error', LEGAL_AGREE_ERROR, 400);
 }
+if (!forsale_terms_accepted()) {
+    fs_done(false, 'error', FS_TERMS_AGREE_ERROR, 400);
+}
 
 $title = submit_clean((string)($_POST['title'] ?? ''), 200);
 $category = strtolower(trim((string)($_POST['category'] ?? '')));
@@ -294,6 +297,7 @@ try {
     ]);
     $id = (int)$pdo->lastInsertId();
     legal_consent_record($pdo, 'forsale', (string)$id, $ipHash);
+    forsale_record_terms($pdo, $id, $ipHash);
     $photoMeta = [];
     try {
         foreach ($encoded as $i => $enc) {

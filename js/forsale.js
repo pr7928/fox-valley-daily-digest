@@ -544,6 +544,7 @@
     function firstMissing() {
       var req = form.querySelectorAll("[required]");
       for (var i = 0; i < req.length; i++) {
+        if (req[i].type === "checkbox" && !req[i].checked) return req[i];
         if (!String(req[i].value || "").trim()) return req[i];
       }
       return null;

@@ -46,6 +46,8 @@ const FS_TOWN_CENTERS = [
     'st-charles' => [41.9139, -88.3087],
 ];
 const FS_GEO_UA = 'FoxValleyDailyDigest/1.0 (https://foxvalleydailydigest.com/for-sale/; garage-sale map geocoding)';
+const FS_TERMS_EFFECTIVE = '2026-12-03';
+const FS_TERMS_AGREE_ERROR = 'Please confirm you have read and agree to the For Sale Terms, and that you understand Fox Valley Daily Digest is not responsible for any item, sale, or its outcome.';
 const FS_CITY_ALIASES = [
     'batavia' => ['batavia'],
     'geneva' => ['geneva'],
@@ -77,6 +79,8 @@ function forsale_init_schema(PDO $pdo): void {
         status VARCHAR(16) NOT NULL DEFAULT 'held',
         hold_reason VARCHAR(255) NULL,
         report_count INT UNSIGNED NOT NULL DEFAULT 0,
+        fs_terms_agreed_at DATETIME NULL,
+        fs_terms_version VARCHAR(10) NULL,
         expires_at DATETIME NOT NULL,
         created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
         updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -94,6 +98,53 @@ function forsale_init_schema(PDO $pdo): void {
         source VARCHAR(20) NULL,
         created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    forsale_ensure_terms_columns($pdo);
+}
+
+function forsale_ensure_terms_columns(PDO $pdo): void {
+    try {
+        $cols = $pdo->query('SHOW COLUMNS FROM forsale_posts')->fetchAll(PDO::FETCH_COLUMN) ?: [];
+        $have = array_map('strtolower', $cols);
+        if (!in_array('fs_terms_agreed_at', $have, true)) {
+            $pdo->exec("ALTER TABLE forsale_posts ADD COLUMN fs_terms_agreed_at DATETIME NULL");
+        }
+        if (!in_array('fs_terms_version', $have, true)) {
+            $pdo->exec("ALTER TABLE forsale_posts ADD COLUMN fs_terms_version VARCHAR(10) NULL");
+        }
+    } catch (Throwable $e) {
+        error_log('forsale terms columns: ' . get_class($e));
+    }
+}
+
+function forsale_terms_accepted(): bool {
+    $raw = $_POST['fs_terms_agree'] ?? $_POST['fsTermsAgree'] ?? '';
+    if (is_array($raw)) {
+        $raw = reset($raw);
+    }
+    $v = strtolower(trim((string)$raw));
+    return in_array($v, ['1', 'yes', 'on', 'true', 'agreed'], true);
+}
+
+function forsale_terms_stamp(): array {
+    return [
+        'agreed_at' => poll_now()->format('Y-m-d H:i:s'),
+        'version' => FS_TERMS_EFFECTIVE,
+    ];
+}
+
+/** Record the For Sale Terms acknowledgment on the row and in legal_agreements. Never throws. */
+function forsale_record_terms(PDO $pdo, int $id, string $ipHash): void {
+    try {
+        require_once __DIR__ . '/legal-consent.php';
+        $st = forsale_terms_stamp();
+        $pdo->prepare("UPDATE forsale_posts SET fs_terms_agreed_at = ?, fs_terms_version = ? WHERE id = ?")
+            ->execute([$st['agreed_at'], $st['version'], $id]);
+        legal_consent_ensure($pdo);
+        $pdo->prepare('INSERT INTO legal_agreements (source, record_id, agreed_at, legal_effective, ip_hash) VALUES (?,?,?,?,?)')
+            ->execute(['forsale_terms', (string)$id, $st['agreed_at'], $st['version'], $ipHash]);
+    } catch (Throwable $e) {
+        error_log('forsale terms record failed: ' . get_class($e));
+    }
 }
 
 function forsale_has_contact(string $s): bool {

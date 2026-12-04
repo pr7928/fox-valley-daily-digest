@@ -140,3 +140,36 @@
   .fs-card { grid-template-columns: 1fr; }
   .fs-card__photo img { max-height: 200px; }
 }
+
+/* Buyer and Seller Notice (Paul, 2026-12-03, t526u) */
+.fs-note {
+  margin: 1.2rem 0 0;
+  padding: 0.85rem 1.15rem 1rem;
+  border: 1px solid var(--card-border);
+  border-left: 4px solid var(--gold);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: #E8F1F5;
+  color: var(--navy);
+}
+.fs-note__title {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--navy);
+}
+.fs-note p { margin: 0; font-size: 0.98rem; line-height: 1.55; }
+.fs-note p + p { margin-top: 0.45rem; }
+.fs-note a {
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+.fs-note a:hover { color: var(--navy-deep, var(--navy)); }
+.fs-page .submit-form > .legal-agree { margin: 0.75rem 0 0; }
+.fs-page .submit-form > .legal-agree + .legal-agree { margin-top: 8px; margin-bottom: 1rem; }
+.fs-page .submit-form .legal-agree__label { min-height: 44px; padding: 0.2rem 0; }
+
