@@ -538,5 +538,26 @@
       </div>
     </div>
   </footer>
+  <script>
+  (function () {
+    function jump(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: "auto", block: "start" });
+    }
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var t = e.target;
+      if (t && t.nodeType !== 1) t = t.parentElement;
+      var a = t && t.closest ? t.closest("a[href]") : null;
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      if (href.charAt(0) !== "#") return;
+      var id = href.slice(1);
+      if (!id) return;
+      jump(id);
+    }, true);
+  })();
+  </script>
 </body>
 </html>
