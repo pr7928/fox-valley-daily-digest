@@ -74,3 +74,10 @@ body.watchlearn-page .page-shell > .sidebar { grid-column: 2; grid-row: 2; min-w
 .wl-find input[type="search"] { width: 100%; box-sizing: border-box; min-height: 32px; padding: 0.25rem 0.5rem; border: 1px solid var(--card-border); border-radius: 8px; background: var(--paper); color: var(--ink); font-family: var(--font-ui); font-size: 0.8rem; }
 .wl-find input[type="search"]:focus { outline: 3px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
 .wl-filter-empty { margin: 0.4rem 0 0; font-size: 0.85rem; color: var(--muted); }
+
+.wl-pill[data-wl-empty="true"] { color: var(--muted); opacity: 0.78; }
+.wl-pill[data-wl-empty="true"]:hover, .wl-pill[data-wl-empty="true"]:focus-visible { opacity: 0.95; color: var(--navy); }
+.wl-pill[data-wl-empty="true"][aria-pressed="true"] { opacity: 1; background: var(--navy); color: var(--paper); border-color: var(--navy); }
+/* Same red results line as contractors (.ctr-cat-count) and Ask the Digest (.ask-side-count). */
+.wl-filter .ctr-cat-count { margin: 0.5rem 0 0.1rem; font-size: 0.85rem; font-weight: 600; line-height: 1.35; color: #C62828; }
+.wl-filter .ctr-cat-count[hidden] { display: none; }

@@ -139,10 +139,33 @@
     return true;
   }
 
+  function liveCount(cat) {
+    var n = 0, i;
+    for (i = 0; i < speeches.length; i++) {
+      if (!cat || (speeches[i].category || "") === cat) n += 1;
+    }
+    return n;
+  }
+
+  function updateCountLine() {
+    var el = document.getElementById("wl-cat-count");
+    if (!el) return;
+    if (!filterCat) {
+      el.hidden = true;
+      el.textContent = "";
+      return;
+    }
+    var n = liveCount(filterCat);
+    var noun = n === 1 ? "speech" : "speeches";
+    el.hidden = false;
+    el.textContent = n === 0
+      ? filterCat + ": 0 speeches. More coming soon."
+      : filterCat + ": " + n + " " + noun;
+  }
+
   function applyFilter() {
     var section = document.querySelector(".wl-archive");
-    if (!section) return;
-    var cards = section.querySelectorAll(".wl-card");
+    var cards = section ? section.querySelectorAll(".wl-card") : [];
     var shown = 0;
     for (var i = 0; i < cards.length; i++) {
       var id = cards[i].getAttribute("data-wl-id");
@@ -151,15 +174,16 @@
       li.hidden = !ok;
       if (ok) shown += 1;
     }
-    var empty = section.querySelector("[data-wl-empty]");
+    var empty = section && section.querySelector("[data-wl-empty]");
     var filtering = !!(filterCat || filterQ);
+    /* Category empties are announced by the red sidebar line; keep the archive tidy. */
     if (empty) {
-      empty.hidden = !(filtering && shown === 0 && cards.length);
-      empty.textContent = filterQ && !filterCat
-        ? "No earlier speeches match that search."
-        : "No earlier speeches in this category.";
+      var showSearchEmpty = !!(!filterCat && filterQ && shown === 0 && cards.length);
+      empty.hidden = !showSearchEmpty;
+      if (showSearchEmpty) empty.textContent = "No earlier speeches match that search.";
     }
-    section.hidden = !cards.length && !filtering;
+    if (section) section.hidden = shown === 0;
+    updateCountLine();
   }
 
   function renderArchive(currentId) {
@@ -171,9 +195,9 @@
       if (section) {
         var grid = section.querySelector("[data-wl-grid]");
         if (grid) grid.innerHTML = "";
-        applyFilter();
-        if (!(filterCat || filterQ)) section.hidden = true;
+        section.hidden = true;
       }
+      updateCountLine();
       return;
     }
     if (!section) {
