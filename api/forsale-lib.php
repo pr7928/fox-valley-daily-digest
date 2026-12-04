@@ -597,11 +597,19 @@ function forsale_live_rows(PDO $pdo, DateTimeImmutable $now): array {
 }
 
 /**
- * Today first, then upcoming (soonest first), then past (newest first).
- * Garage sales use the sale date range; other items use the posted date.
+ * t643u: garage sales that have not ended, by START date, soonest first; then
+ * other listings by posted date, newest first; undated last. Sales that are
+ * over are left out. Same rule as js/forsale.js.
  */
 function forsale_sort_rows(array $rows, DateTimeImmutable $now): array {
     $today = $now->format('Y-m-d');
+    $rows = array_values(array_filter($rows, static function (array $it) use ($today): bool {
+        if (empty($it['garage_sale'])) {
+            return true;
+        }
+        $end = substr((string)($it['sale_end'] ?? ''), 0, 10);
+        return !(preg_match('/^\d{4}-\d{2}-\d{2}$/', $end) && $end < $today);
+    }));
     $key = static function (array $it) use ($today): array {
         $start = substr((string)($it['sale_start'] ?? ''), 0, 10);
         $end = substr((string)($it['sale_end'] ?? ''), 0, 10);
@@ -615,16 +623,15 @@ function forsale_sort_rows(array $rows, DateTimeImmutable $now): array {
         if ($start && $end && $end < $start) {
             $end = $start;
         }
+        $title = (string)($it['title'] ?? '');
         if (!$start) {
-            return [3, '9999-99-99', (string)($it['title'] ?? '')];
+            return [2, 0, $title];
         }
-        if ($start <= $today && $end >= $today) {
-            return [0, $start, (string)($it['title'] ?? '')];
+        $day = static fn(string $d): int => (int)floor(strtotime($d . ' 12:00:00 UTC') / 86400);
+        if (!empty($it['garage_sale'])) {
+            return $end >= $today ? [0, $day($start), $title] : [3, -$day($end), $title];
         }
-        if ($start > $today) {
-            return [1, $start, (string)($it['title'] ?? '')];
-        }
-        return [2, 'z' . strrev($end), (string)($it['title'] ?? '')];
+        return [1, -$day($start), $title];
     };
     usort($rows, static function ($a, $b) use ($key) {
         return $key($a) <=> $key($b);

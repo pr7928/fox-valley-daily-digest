@@ -1,7 +1,8 @@
-/* Date order for story lists: today first, then upcoming (soonest first),
-   then past (most recent first), then undated. Uses America/Chicago.
-   Within the today bucket, items that start today come first; ongoing
-   items that started earlier follow. Same-date ties keep original order.
+/* Date order for story lists (t643u): items that have not ended yet, by
+   START date, soonest first (ongoing ranges sort by their first day), then
+   past items (most recent first), then undated. Uses America/Chicago.
+   Lists marked data-drop-ended hide items whose range already ended.
+   Same-date ties keep original order. Mirrors date_order.py.
    Sorts within each list only — does not move .city-block sections or
    homepage .ts-card grids (My Fox Valley may put the reader's town first). */
 (function () {
@@ -57,15 +58,12 @@
   function rank(el, today) {
     var s = spanOf(el);
     if (!s.start) {
-      return { bucket: 3, key: "0" };
+      return { bucket: 2, key: "0" };
     }
-    if (s.start <= today && today <= s.end) {
+    if (s.end >= today) {
       return { bucket: 0, key: s.start };
     }
-    if (s.start > today) {
-      return { bucket: 1, key: s.start };
-    }
-    return { bucket: 2, key: s.end };
+    return { bucket: 1, key: s.end };
   }
 
   function cmp(a, b, today) {
@@ -77,11 +75,23 @@
     if (ra.key === rb.key) {
       return 0;
     }
-    // Today (0) and past (2): later date first. Upcoming (1): soonest first.
-    if (ra.bucket === 0 || ra.bucket === 2) {
+    // Not ended (0): soonest start first. Past (1): most recent first.
+    if (ra.bucket === 1) {
       return ra.key < rb.key ? 1 : -1;
     }
     return ra.key < rb.key ? -1 : 1;
+  }
+
+  function dropEnded(list, today) {
+    var child = list.firstElementChild;
+    while (child) {
+      var s = spanOf(child);
+      if (s.start && s.end < today) {
+        child.hidden = true;
+        child.style.display = "none";
+      }
+      child = child.nextElementSibling;
+    }
   }
 
   function sortList(list, today) {
@@ -127,6 +137,9 @@
     sorting = true;
     try {
       for (var i = 0; i < lists.length; i++) {
+        if (lists[i].hasAttribute("data-drop-ended")) {
+          dropEnded(lists[i], today);
+        }
         sortList(lists[i], today);
       }
     } finally {

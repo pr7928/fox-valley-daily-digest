@@ -78,20 +78,27 @@
     if (start && end && end < start) end = start;
     return { start: start, end: end };
   }
+  function dayNum(iso) { return Math.floor(Date.parse(iso + "T12:00:00Z") / 864e5); }
   function sortItems(list) {
+    // t643u: garage sales that have not ended, by START date, soonest first;
+    // then other listings by posted date, newest first; undated last.
     var today = todayISO();
     function key(it) {
       var s = itemSpan(it);
-      if (!s.start) return [3, "9999-99-99", it.title || ""];
-      if (s.start <= today && s.end >= today) return [0, s.start, it.title || ""];
-      if (s.start > today) return [1, s.start, it.title || ""];
-      return [2, "z" + s.end.split("").reverse().join(""), it.title || ""];
+      if (!s.start) return [2, 0, it.title || ""];
+      if (it.garage_sale) {
+        if (s.end >= today) return [0, dayNum(s.start), it.title || ""];
+        return [3, -dayNum(s.end), it.title || ""];
+      }
+      return [1, -dayNum(s.start), it.title || ""];
     }
-    return list.slice().sort(function (a, b) {
+    return list.slice().filter(function (it) {
+      var s = itemSpan(it);
+      return !(it.garage_sale && s.end && s.end < today); // a sale that is over is not listed
+    }).sort(function (a, b) {
       var ka = key(a), kb = key(b);
       if (ka[0] !== kb[0]) return ka[0] - kb[0];
-      if (ka[1] < kb[1]) return -1;
-      if (ka[1] > kb[1]) return 1;
+      if (ka[1] !== kb[1]) return ka[1] - kb[1];
       return String(ka[2]).localeCompare(String(kb[2]));
     });
   }

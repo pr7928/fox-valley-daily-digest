@@ -413,11 +413,8 @@ function deals_live_rows(PDO $pdo): array {
         if ($fa !== $fb) {
             return $fa <=> $fb;
         }
-        $na = deals_is_new_this_week($a, $today) ? 0 : 1;
-        $nb = deals_is_new_this_week($b, $today) ? 0 : 1;
-        if ($na !== $nb) {
-            return $na <=> $nb;
-        }
+        // t643u: after the pinned Sponsor deals, every deal runs soonest-expiring
+        // first (the "New This Week" badge stays, but no longer re-orders).
         $end = strcmp((string)$a['end_date'], (string)$b['end_date']);
         if ($end !== 0) {
             return $end;
