@@ -1,11 +1,11 @@
 /* Fox Valley Daily Digest: Community Board (/community/).
-   Tabs (deep-linkable: #shout-outs, #pets, #milestones, #help-a-neighbor; the Help a Neighbor panel is js/help-neighbor.js), the lost-pet
+   Tabs (deep-linkable: #shout-outs, #milestones, #pets, #help-a-neighbor; the Help a Neighbor panel is js/help-neighbor.js), the lost-pet
    map, forms, relay messages, click-to-reveal email, and reports.
    The daily build bakes the posts into the page; this refreshes them from
    /data/neighbors.json so new pet posts appear right away. Text only, all escaped. */
 (function () {
   "use strict";
-  var TABS = ["shout-outs", "pets", "milestones", "help-a-neighbor"];
+  var TABS = ["shout-outs", "milestones", "pets", "help-a-neighbor"];
   var BOARD_TAB = { shoutout: "shout-outs", pet: "pets", milestone: "milestones" };
   var CITIES = { batavia: "Batavia", geneva: "Geneva", "st-charles": "St. Charles" };
   var SPECIES = { dog: "Dog", cat: "Cat", bird: "Bird", rabbit: "Rabbit", other: "Other" };

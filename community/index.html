@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Community Board · Fox Valley Daily Digest</title>
-  <meta name="description" content="Shout-Outs, Lost &amp; Found Pets, Milestones, and free neighbor-to-neighbor help in Batavia, Geneva, and St. Charles.">
+  <meta name="description" content="Shout-Outs, Milestones, Lost &amp; Found Pets, and free neighbor-to-neighbor help in Batavia, Geneva, and St. Charles.">
   <link rel="canonical" href="https://foxvalleydailydigest.com/community/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Community Board · Fox Valley Daily Digest">
-  <meta property="og:description" content="Shout-Outs, Lost &amp; Found Pets, Milestones, and free Help a Neighbor from your Fox Valley neighbors.">
+  <meta property="og:description" content="Shout-Outs, Milestones, Lost &amp; Found Pets, and free Help a Neighbor from your Fox Valley neighbors.">
   <meta property="og:url" content="https://foxvalleydailydigest.com/community/">
   <meta property="og:image" content="https://foxvalleydailydigest.com/images/og/latest.jpg">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="../css/neighbors.css?v=01e7417a88">
   <link rel="stylesheet" href="../vendor/leaflet/leaflet.css?v=1.9.4">
   <script src="../vendor/leaflet/leaflet.js?v=1.9.4" defer></script>
-  <script src="../js/neighbors.js?v=32515ac706" defer></script>
+  <script src="../js/neighbors.js?v=d73ff3b9ee" defer></script>
   <script src="../js/help-neighbor.js?v=9be1fc2d3f" defer></script>
   <script src="../js/main.js?v=103" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
@@ -70,7 +70,7 @@
         <p class="section__kicker">From Your Neighbors</p>
         <h1 class="today-title">Community Board</h1>
         <p class="nb-lede">Thank a neighbor, help a lost pet get home, celebrate a milestone, or lend a free hand from Batavia, Geneva, and St. Charles.</p>
-        <nav class="nb-tabs" role="tablist" aria-label="Community Board sections"><a class="nb-tab" role="tab" id="tab-shout-outs" href="#shout-outs" aria-controls="panel-shout-outs" data-nb-tab="shout-outs">Shout-Outs</a><a class="nb-tab" role="tab" id="tab-pets" href="#pets" aria-controls="panel-pets" data-nb-tab="pets">Lost &amp; Found Pets</a><a class="nb-tab" role="tab" id="tab-milestones" href="#milestones" aria-controls="panel-milestones" data-nb-tab="milestones">Milestones</a><a class="nb-tab" role="tab" id="tab-help-a-neighbor" href="#help-a-neighbor" aria-controls="panel-help-a-neighbor" data-nb-tab="help-a-neighbor">Help a Neighbor</a></nav>
+        <nav class="nb-tabs" role="tablist" aria-label="Community Board sections"><a class="nb-tab" role="tab" id="tab-shout-outs" href="#shout-outs" aria-controls="panel-shout-outs" data-nb-tab="shout-outs">Shout-Outs</a><a class="nb-tab" role="tab" id="tab-milestones" href="#milestones" aria-controls="panel-milestones" data-nb-tab="milestones">Milestones</a><a class="nb-tab" role="tab" id="tab-pets" href="#pets" aria-controls="panel-pets" data-nb-tab="pets">Lost &amp; Found Pets</a><a class="nb-tab" role="tab" id="tab-help-a-neighbor" href="#help-a-neighbor" aria-controls="panel-help-a-neighbor" data-nb-tab="help-a-neighbor">Help a Neighbor</a></nav>
       </div>
     </section>
     <section class="section nb-panels">
@@ -86,6 +86,18 @@
   <p class="legal-agree__error" id="legal-agree-nb-shout-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
 </div>
 <button class="btn btn--gold nb-submit" type="submit">Send Shout-Out</button></form></details>
+        </div>
+        <div class="nb-panel" id="milestones" role="tabpanel" aria-labelledby="tab-milestones" data-nb-panel="milestones">
+          <h2 class="nb-panel__title" id="panel-milestones">Milestones <span class="nb-count" data-nb-count="milestone"></span></h2>
+          <p class="nb-empty" data-nb-empty="milestone">No milestones yet. Share a birthday, anniversary, graduation, new baby, or Eagle Scout.</p><div class="nb-list" data-nb-list="milestone"></div>
+          <details class="nb-form-wrap" id="post-milestone"><summary class="nb-form-toggle">Share a Milestone</summary><form class="nb-form" method="post" action="/api/neighbors.php" enctype="multipart/form-data" data-nb-form novalidate><p class="nb-form__intro">Birthdays, anniversaries, graduations, new babies, Eagle Scouts, and more. Milestones are reviewed before they appear.</p><div class="nb-row"><div class="field"><label for="nb-ms-kind">Milestone</label><select id="nb-ms-kind" name="kind" required><option value="">Choose one</option><option value="birthday">Birthday</option><option value="anniversary">Anniversary</option><option value="graduation">Graduation</option><option value="new-baby">New Baby</option><option value="eagle-scout">Eagle Scout</option><option value="other">Other</option></select></div><div class="field"><label for="nb-ms-city">Town</label><select id="nb-ms-city" name="city" required><option value="">Choose a town</option><option value="batavia">Batavia</option><option value="geneva">Geneva</option><option value="st-charles">St. Charles</option></select></div></div><div class="field"><label for="nb-ms-who">Who Is It For?</label><input id="nb-ms-who" name="honoree" maxlength="100" required placeholder="e.g., Grandma Ruth, the Nguyen family"></div><div class="field"><label for="nb-ms-msg">Your Message</label><textarea id="nb-ms-msg" name="message" rows="4" maxlength="500" required></textarea><p class="nb-hint">Up to 500 characters. Please leave out phone numbers, emails, and links.</p></div><div class="field"><label for="nb-ms-photo">Photo <span class="nb-opt">(optional)</span></label><input id="nb-ms-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"><p class="nb-hint">JPEG, PNG, HEIC, or WebP, up to 8 MB. Photos appear after a quick review; location data is removed.</p></div><div class="nb-row"><div class="field"><label for="nb-ms-from">Your Name <span class="nb-opt">(shown, optional)</span></label><input id="nb-ms-from" name="from_name" maxlength="60" autocomplete="name"></div><div class="field"><label for="nb-ms-email">Your Email <span class="nb-opt">(private)</span></label><input id="nb-ms-email" name="email" type="email" maxlength="254" required autocomplete="email"></div></div><div class="nb-hp" aria-hidden="true"><label for="nb-ms-website">Website</label><input id="nb-ms-website" name="website" tabindex="-1" autocomplete="off"></div><input type="hidden" name="board" value="milestone"><input type="hidden" name="started" value=""><p class="nb-form__error" role="alert" hidden></p><div class="legal-agree">
+  <label class="legal-agree__label" for="legal-agree-nb-milestone">
+    <input class="legal-agree__input" type="checkbox" id="legal-agree-nb-milestone" name="legal_agree" value="1" required aria-describedby="legal-agree-nb-milestone-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
+  </label>
+  <p class="legal-agree__error" id="legal-agree-nb-milestone-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
+<button class="btn btn--gold nb-submit" type="submit">Share Milestone</button></form></details>
         </div>
         <div class="nb-panel" id="pets" role="tabpanel" aria-labelledby="tab-pets" data-nb-panel="pets">
           <h2 class="nb-panel__title" id="panel-pets">Lost &amp; Found Pets <span class="nb-count" data-nb-count="pet"></span></h2>
@@ -111,18 +123,6 @@
   <p class="legal-agree__error" id="legal-agree-nb-pet-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
 </div>
 <button class="btn btn--gold nb-submit" type="submit">Post Pet</button></form></details>
-        </div>
-        <div class="nb-panel" id="milestones" role="tabpanel" aria-labelledby="tab-milestones" data-nb-panel="milestones">
-          <h2 class="nb-panel__title" id="panel-milestones">Milestones <span class="nb-count" data-nb-count="milestone"></span></h2>
-          <p class="nb-empty" data-nb-empty="milestone">No milestones yet. Share a birthday, anniversary, graduation, new baby, or Eagle Scout.</p><div class="nb-list" data-nb-list="milestone"></div>
-          <details class="nb-form-wrap" id="post-milestone"><summary class="nb-form-toggle">Share a Milestone</summary><form class="nb-form" method="post" action="/api/neighbors.php" enctype="multipart/form-data" data-nb-form novalidate><p class="nb-form__intro">Birthdays, anniversaries, graduations, new babies, Eagle Scouts, and more. Milestones are reviewed before they appear.</p><div class="nb-row"><div class="field"><label for="nb-ms-kind">Milestone</label><select id="nb-ms-kind" name="kind" required><option value="">Choose one</option><option value="birthday">Birthday</option><option value="anniversary">Anniversary</option><option value="graduation">Graduation</option><option value="new-baby">New Baby</option><option value="eagle-scout">Eagle Scout</option><option value="other">Other</option></select></div><div class="field"><label for="nb-ms-city">Town</label><select id="nb-ms-city" name="city" required><option value="">Choose a town</option><option value="batavia">Batavia</option><option value="geneva">Geneva</option><option value="st-charles">St. Charles</option></select></div></div><div class="field"><label for="nb-ms-who">Who Is It For?</label><input id="nb-ms-who" name="honoree" maxlength="100" required placeholder="e.g., Grandma Ruth, the Nguyen family"></div><div class="field"><label for="nb-ms-msg">Your Message</label><textarea id="nb-ms-msg" name="message" rows="4" maxlength="500" required></textarea><p class="nb-hint">Up to 500 characters. Please leave out phone numbers, emails, and links.</p></div><div class="field"><label for="nb-ms-photo">Photo <span class="nb-opt">(optional)</span></label><input id="nb-ms-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"><p class="nb-hint">JPEG, PNG, HEIC, or WebP, up to 8 MB. Photos appear after a quick review; location data is removed.</p></div><div class="nb-row"><div class="field"><label for="nb-ms-from">Your Name <span class="nb-opt">(shown, optional)</span></label><input id="nb-ms-from" name="from_name" maxlength="60" autocomplete="name"></div><div class="field"><label for="nb-ms-email">Your Email <span class="nb-opt">(private)</span></label><input id="nb-ms-email" name="email" type="email" maxlength="254" required autocomplete="email"></div></div><div class="nb-hp" aria-hidden="true"><label for="nb-ms-website">Website</label><input id="nb-ms-website" name="website" tabindex="-1" autocomplete="off"></div><input type="hidden" name="board" value="milestone"><input type="hidden" name="started" value=""><p class="nb-form__error" role="alert" hidden></p><div class="legal-agree">
-  <label class="legal-agree__label" for="legal-agree-nb-milestone">
-    <input class="legal-agree__input" type="checkbox" id="legal-agree-nb-milestone" name="legal_agree" value="1" required aria-describedby="legal-agree-nb-milestone-error">
-    <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
-  </label>
-  <p class="legal-agree__error" id="legal-agree-nb-milestone-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
-</div>
-<button class="btn btn--gold nb-submit" type="submit">Share Milestone</button></form></details>
         </div>
         <div class="nb-panel hn-panel" id="help-a-neighbor" role="tabpanel" aria-labelledby="tab-help-a-neighbor" data-nb-panel="help-a-neighbor">
           <h2 class="nb-panel__title" id="panel-help-a-neighbor">Help a Neighbor</h2>
