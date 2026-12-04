@@ -1,4 +1,4 @@
-/* Words to Live By: tap an earlier speech to replay it in the featured player (same page, clip bounds kept). */
+/* Words to Live By: replay earlier speeches in the featured player, and filter the archive by category or name. */
 (function () {
   "use strict";
   var dataEl = document.getElementById("wl-speeches");
@@ -9,8 +9,8 @@
   if (!Array.isArray(speeches) || !speeches.length) return;
   var byId = {};
   speeches.forEach(function (s) { if (s && s.id) byId[s.id] = s; });
-
-  function on(id) { return feature.querySelector(id); }
+  var filterCat = "";
+  var filterQ = "";
 
   function frameHTML(s, autoplay) {
     var title = escapeAttr(s.title || "");
@@ -41,6 +41,18 @@
         escapeHtml(s.source_label || s.platform || "") + "</a></span>");
     }
     return parts.join(' <span aria-hidden="true">\u00b7</span> ');
+  }
+
+  function setCategoryLabel(s) {
+    var el = feature.querySelector("[data-wl-cat-label]");
+    if (!el) return;
+    if (s.category) {
+      el.hidden = false;
+      el.textContent = s.category;
+    } else {
+      el.hidden = true;
+      el.textContent = "";
+    }
   }
 
   function show(id, autoplay) {
@@ -94,6 +106,7 @@
     if (meta) meta.innerHTML = metaHTML(s);
     var lesson = feature.querySelector("[data-wl-lesson]");
     if (lesson) lesson.textContent = s.lesson;
+    setCategoryLabel(s);
     var status = feature.querySelector("[data-wl-status]");
     if (status) status.textContent = "Now playing: " + (s.title || s.name);
     renderArchive(s.id);
@@ -101,6 +114,7 @@
 
   function cardHTML(s) {
     var label = "Play " + (s.name || s.title) + (s.date ? ", " + s.date : "");
+    if (s.category) label += ", " + s.category;
     var date = s.iso
       ? '<time class="wl-card__date" datetime="' + escapeAttr(s.iso) + '">' + escapeHtml(s.date_short) + "</time>"
       : "";
@@ -108,10 +122,44 @@
       ? '<img src="' + escapeAttr(s.thumb) + '" alt="" loading="lazy" width="640" height="360">'
       : '<span class="wl-thumb__fallback" aria-hidden="true">' + escapeHtml(s.platform || "") + "</span>";
     thumb += '<span class="wl-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span>';
+    if (s.category) thumb += '<span class="wl-cat-tag">' + escapeHtml(s.category) + "</span>";
     return '<li><a class="wl-card" href="' + escapeAttr(s.href) + '" data-wl-id="' + escapeAttr(s.id) +
-      '" aria-label="' + escapeAttr(label) + '"><span class="wl-thumb">' + thumb +
+      '" data-wl-cat="' + escapeAttr(s.category || "") + '" aria-label="' + escapeAttr(label) +
+      '"><span class="wl-thumb">' + thumb +
       '</span><span class="wl-card__caption"><span class="wl-card__name">' + escapeHtml(s.name || s.title) +
       "</span>" + date + "</span></a></li>";
+  }
+
+  function matchesFilter(s) {
+    if (filterCat && (s.category || "") !== filterCat) return false;
+    if (filterQ) {
+      var hay = ((s.name || "") + " " + (s.title || "")).toLowerCase();
+      if (hay.indexOf(filterQ) < 0) return false;
+    }
+    return true;
+  }
+
+  function applyFilter() {
+    var section = document.querySelector(".wl-archive");
+    if (!section) return;
+    var cards = section.querySelectorAll(".wl-card");
+    var shown = 0;
+    for (var i = 0; i < cards.length; i++) {
+      var id = cards[i].getAttribute("data-wl-id");
+      var ok = byId[id] ? matchesFilter(byId[id]) : false;
+      var li = cards[i].closest("li") || cards[i];
+      li.hidden = !ok;
+      if (ok) shown += 1;
+    }
+    var empty = section.querySelector("[data-wl-empty]");
+    var filtering = !!(filterCat || filterQ);
+    if (empty) {
+      empty.hidden = !(filtering && shown === 0 && cards.length);
+      empty.textContent = filterQ && !filterCat
+        ? "No earlier speeches match that search."
+        : "No earlier speeches in this category.";
+    }
+    section.hidden = !cards.length && !filtering;
   }
 
   function renderArchive(currentId) {
@@ -120,14 +168,21 @@
       .sort(function (a, b) { return (b.iso || "").localeCompare(a.iso || ""); });
     var section = document.querySelector(".wl-archive");
     if (!others.length) {
-      if (section) section.hidden = true;
+      if (section) {
+        var grid = section.querySelector("[data-wl-grid]");
+        if (grid) grid.innerHTML = "";
+        applyFilter();
+        if (!(filterCat || filterQ)) section.hidden = true;
+      }
       return;
     }
     if (!section) {
       section = document.createElement("section");
       section.className = "wl-archive";
       section.setAttribute("aria-labelledby", "wl-archive-title");
-      section.innerHTML = '<h2 class="wl-section" id="wl-archive-title">Earlier Speeches</h2><ul class="wl-grid" data-wl-grid></ul>';
+      section.innerHTML = '<h2 class="wl-section" id="wl-archive-title">Earlier Speeches</h2>' +
+        '<ul class="wl-grid" data-wl-grid></ul>' +
+        '<p class="wl-filter-empty" data-wl-empty hidden>No earlier speeches in this category.</p>';
       var rights = document.querySelector(".wl-rights");
       if (rights) rights.parentNode.insertBefore(section, rights);
       else feature.parentNode.appendChild(section);
@@ -135,9 +190,22 @@
     section.hidden = false;
     var grid = section.querySelector("[data-wl-grid]") || section.querySelector(".wl-grid");
     grid.innerHTML = others.map(cardHTML).join("");
+    applyFilter();
   }
 
   function onActivate(ev) {
+    var pill = ev.target.closest && ev.target.closest(".wl-pill[data-wl-cat], .wl-pill[data-wl-cat='']");
+    if (ev.target.closest && ev.target.closest(".wl-pill")) {
+      ev.preventDefault();
+      var btn = ev.target.closest(".wl-pill");
+      filterCat = btn.getAttribute("data-wl-cat") || "";
+      var pills = document.querySelectorAll(".wl-pill");
+      for (var i = 0; i < pills.length; i++) {
+        pills[i].setAttribute("aria-pressed", pills[i] === btn ? "true" : "false");
+      }
+      applyFilter();
+      return;
+    }
     var card = ev.target.closest && ev.target.closest("a.wl-card[data-wl-id]");
     if (!card || !feature.contains(card) && !card.closest(".wl-archive")) return;
     var id = card.getAttribute("data-wl-id");
@@ -149,6 +217,16 @@
   }
 
   document.addEventListener("click", onActivate);
+
+  var search = document.getElementById("wl-q");
+  if (search) {
+    var onQ = function () {
+      filterQ = (search.value || "").trim().toLowerCase();
+      applyFilter();
+    };
+    search.addEventListener("input", onQ);
+    search.addEventListener("search", onQ);
+  }
 
   function escapeHtml(str) {
     return String(str == null ? "" : str)

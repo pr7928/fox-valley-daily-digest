@@ -61,3 +61,16 @@ body.watchlearn-page .page-shell > .sidebar { grid-column: 2; grid-row: 2; min-w
 .wl-side { padding: var(--sidebar-pad) calc(var(--sidebar-pad) + 0.1rem); }
 .wl-side__title { margin: 0 0 0.3rem; font-family: var(--font-display); color: var(--navy); font-size: 1.05rem; }
 .wl-side p { margin: 0; font-size: 0.92rem; line-height: 1.45; color: var(--ink); }
+
+.wl-cat { margin: 0.7rem 0 0; font-family: var(--font-ui); font-size: 0.68rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--gold-text); }
+.wl-cat-tag { position: absolute; left: 0.28rem; bottom: 0.28rem; z-index: 2; max-width: calc(100% - 0.5rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0.08rem 0.28rem; border-radius: 4px; background: rgba(7, 40, 60, .82); color: #fff; font-family: var(--font-ui); font-size: 0.58rem; font-weight: 650; letter-spacing: .04em; line-height: 1.2; }
+.wl-filter { padding-top: 0.65rem; padding-bottom: 0.7rem; }
+.wl-pills { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 0.5rem; }
+.wl-pill { min-height: 28px; padding: 0.15rem 0.5rem; border: 1px solid var(--card-border); border-radius: 999px; background: var(--paper); color: var(--navy); font-family: var(--font-ui); font-size: 0.72rem; font-weight: 600; line-height: 1.2; cursor: pointer; }
+.wl-pill:hover, .wl-pill:focus-visible { border-color: var(--gold); }
+.wl-pill:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.wl-pill[aria-pressed="true"] { background: var(--navy); color: var(--paper); border-color: var(--navy); }
+.wl-find { display: block; margin: 0; }
+.wl-find input[type="search"] { width: 100%; box-sizing: border-box; min-height: 32px; padding: 0.25rem 0.5rem; border: 1px solid var(--card-border); border-radius: 8px; background: var(--paper); color: var(--ink); font-family: var(--font-ui); font-size: 0.8rem; }
+.wl-find input[type="search"]:focus { outline: 3px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
+.wl-filter-empty { margin: 0.4rem 0 0; font-size: 0.85rem; color: var(--muted); }
