@@ -65,8 +65,37 @@ body.watchlearn-page .page-shell > .sidebar { grid-column: 2; grid-row: 2; min-w
 .wl-cat { margin: 0.7rem 0 0; font-family: var(--font-ui); font-size: 0.68rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--gold-text); }
 .wl-cat-tag { position: absolute; left: 0.28rem; bottom: 0.28rem; z-index: 2; max-width: calc(100% - 0.5rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0.08rem 0.28rem; border-radius: 4px; background: rgba(7, 40, 60, .82); color: #fff; font-family: var(--font-ui); font-size: 0.58rem; font-weight: 650; letter-spacing: .04em; line-height: 1.2; }
 .wl-filter { padding-top: 0.65rem; padding-bottom: 0.7rem; }
-.wl-pills { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 0.5rem; max-width: 100%; }
-.wl-pill { box-sizing: border-box; max-width: 100%; min-height: 28px; padding: 0.15rem 0.5rem; border: 1px solid var(--card-border); border-radius: 999px; background: var(--paper); color: var(--navy); font-family: var(--font-ui); font-size: 0.72rem; font-weight: 600; line-height: 1.2; cursor: pointer; }
+.wl-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.3rem;
+  margin: 0 0 0.5rem;
+  max-width: 100%;
+  align-items: stretch;
+}
+/* All sits on its own full-width row so the 8 categories form an even 4x2 grid. */
+.wl-pill[data-wl-cat=""] { grid-column: 1 / -1; }
+.wl-pill {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.55rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.22rem 0.35rem;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--navy);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: break-word;
+  cursor: pointer;
+}
 .wl-pill:hover, .wl-pill:focus-visible { border-color: var(--gold); }
 .wl-pill:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .wl-pill[aria-pressed="true"] { background: var(--navy); color: var(--paper); border-color: var(--navy); }
