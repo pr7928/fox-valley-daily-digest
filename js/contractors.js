@@ -13,6 +13,7 @@
     "electrical": "Electrical",
     "fencing-gates": "Fencing & Gates",
     "flooring": "Flooring",
+    "foundation-waterproofing": "Foundation & Waterproofing",
     "handyman": "Handyman",
     "hvac": "HVAC",
     "landscaping-snow-removal": "Landscaping & Snow Removal",
