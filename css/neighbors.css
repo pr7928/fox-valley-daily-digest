@@ -172,7 +172,13 @@ html:not(.nb-js) .nb-panel { scroll-margin-top: calc(var(--header-h) + 1rem); }
 .hn-disclaimer p { margin: 0; font-size: 1.05rem; line-height: 1.55; }
 .hn-disclaimer a { color: var(--navy); font-weight: 700; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
 .hn-disclaimer a:hover { color: var(--navy-deep, var(--navy)); }
-.hn-terms-agree { margin-top: 0.35rem; }
+/* Stack the Legal Statements and Help a Neighbor Terms boxes 8px apart; labels stay a 44px tap target. */
+.hn-panel .nb-form > .legal-agree,
+.hn-relay > .legal-agree { margin: 0; }
+.hn-panel .nb-form > .legal-agree + .legal-agree { margin-top: calc(8px - 0.85rem); }
+.hn-relay > .legal-agree + .legal-agree { margin-top: calc(8px - 0.6rem); }
+.hn-panel .legal-agree__label,
+.hn-relay .legal-agree__label { min-height: 44px; padding: 0.2rem 0; }
 .hn-sub { display: flex; align-items: center; gap: 0.6rem; margin: 1.6rem 0 0.8rem; font-family: var(--font-display); font-size: 1.3rem; line-height: 1.25; color: var(--navy); }
 .hn-chip--open { background: #D7ECE4; color: #0A5A51; }
 .hn-chip--matched { background: #FBE9B5; color: #6B4E00; }
@@ -180,7 +186,6 @@ html:not(.nb-js) .nb-panel { scroll-margin-top: calc(var(--header-h) + 1rem); }
 .hn-donetag { font: 700 0.9rem/1.3 var(--font-ui); color: #0A5A51; }
 .hn-manage { background: var(--gold); border-color: var(--gold); color: var(--navy); }
 .hn-manage[hidden] { display: none; }
-.hn-relay .legal-agree { margin: 0; }
 .hn-panel .nb-form-wrap { margin-top: 0.4rem; }
 @media (max-width: 720px) {
   .hn-top { grid-template-columns: minmax(0, 1fr); }
