@@ -169,6 +169,18 @@
   text-underline-offset: 3px;
 }
 .fs-note a:hover { color: var(--navy-deep, var(--navy)); }
+
+/* Smaller Garage Sale Note (Paul, 2026-12-03, t532u) */
+.fs-note--compact {
+  margin: 0.85rem 0 1rem;
+  padding: 0.55rem 0.9rem 0.65rem;
+  border-left-width: 3px;
+}
+.fs-note--compact .fs-note__title {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+.fs-note--compact p { font-size: 0.9rem; line-height: 1.45; }
 .fs-page .submit-form > .legal-agree { margin: 0.75rem 0 0; }
 .fs-page .submit-form > .legal-agree + .legal-agree { margin-top: 8px; margin-bottom: 1rem; }
 .fs-page .submit-form .legal-agree__label { min-height: 44px; padding: 0.2rem 0; }

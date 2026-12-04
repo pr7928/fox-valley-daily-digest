@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
   <link rel="stylesheet" href="../css/styles.css?v=103">
-  <link rel="stylesheet" href="../css/forsale.css?v=102">
+  <link rel="stylesheet" href="../css/forsale.css?v=103">
   <link rel="stylesheet" href="../vendor/leaflet/leaflet.css?v=1.9.4">
   <link rel="stylesheet" href="../vendor/leaflet-markercluster/MarkerCluster.css?v=1.5.3">
   <script src="../vendor/leaflet/leaflet.js?v=1.9.4" defer></script>
@@ -84,6 +84,16 @@
       text-underline-offset: 3px;
     }
     .fs-note a:hover { color: var(--navy-deep, var(--navy)); }
+    .fs-note--compact {
+      margin: 0.85rem 0 1rem;
+      padding: 0.55rem 0.9rem 0.65rem;
+      border-left-width: 3px;
+    }
+    .fs-note--compact .fs-note__title {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+    .fs-note--compact p { font-size: 0.9rem; line-height: 1.45; }
     .fs-page .submit-form > .legal-agree { margin: 0.75rem 0 0; }
     .fs-page .submit-form > .legal-agree + .legal-agree { margin-top: 8px; margin-bottom: 1rem; }
     .fs-page .submit-form .legal-agree__label { min-height: 44px; padding: 0.2rem 0; }
@@ -205,6 +215,11 @@
         <p class="section__kicker">On the Map</p>
         <h2 class="today-title" id="garage-sales-title">Garage Sales</h2>
         <p class="submit-lead">Find garage sales pinned at the address the seller shared. Other items are shown by town only — never at an exact home address.</p>
+        <aside class="fs-note fs-note--compact" role="note">
+          <h3 class="fs-note__title">Garage Sale Note</h3>
+          <p>Garage sales are hosted by neighbors, not by Fox Valley Daily Digest, and every sale is between the host and the shopper. Please read the <a href="/legal/#for-sale" target="_blank" rel="noopener">For Sale and Garage Sale Terms</a>.</p>
+          <p>Hosts: keep cash and valuables secured, keep shoppers outside the house, and have a friend with you. Shoppers: respect posted hours and private property, and park legally. Before buying children’s items, car seats, cribs, or helmets, check for recalls at <a href="https://www.cpsc.gov/Recalls" target="_blank" rel="noopener">cpsc.gov/Recalls</a>.</p>
+        </aside>
         <div class="fs-map-wrap">
           <div id="fs-map" class="fs-map" role="region" aria-label="Garage sale and listing map"></div>
           <p class="fs-map-note">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors. Map display by <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a>.</p>
