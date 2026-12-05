@@ -40,13 +40,12 @@
   body.ask-page .page-shell > .sidebar,
   body.ask-page .page-shell:not(.page-shell--section) > .sidebar {
     grid-column: 2;
-    grid-row: 1 / -1;
-    align-self: stretch;
+    grid-row: 2;
+    align-self: start;
     display: flex;
     flex-direction: column;
     min-width: 0;
   }
-  body.ask-page .sidebar-stack { flex: 1 1 auto; min-height: 100%; }
 }
 @media (max-width: 1023px) {
   body.ask-page .page-shell { display: flex; flex-direction: column; gap: 1.5rem; }
