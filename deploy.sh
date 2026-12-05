@@ -8,7 +8,7 @@
 #     sitemap.xml, search/ (search page), data/ (including search-index.json
 #     and search-manifest.json), images/city, images/maps, images/brand,
 #     images/watch-learn/ (live Words to Live By thumbnails only),
-#     words-to-live-by/, around-town/, icons, photo/ and images/reader/
+#     words-to-live-by/, around-the-valley/, around-town/ (301), icons, photo/ and images/reader/
 #     (approved Reader Photos of the Day only)
 #   * never staged or uploaded: data/river.json, images/where/, reverts/
 #   * uploaded only (gitignored, change daily, pruned after ~14 days):
@@ -59,8 +59,9 @@ paths=()
 for p in manifest.json sections index.html newsletter.html newsletter sitemap.xml robots.txt \
          site.webmanifest manifest.webmanifest sw.js alerts favicon.ico data css js api polls photo \
          submit games trivia jobs real-estate for-sale ask building connect correspondents community sponsor motivation deals visit web-design paid-services fonts vendor .htaccess files \
+         about contractors legal newsletters photos welcome spotlight quiz-bowl passport \
          images/city images/maps images/brand images/reader images/for-sale search \
-         images/watch-learn words-to-live-by around-town \
+         images/watch-learn words-to-live-by around-the-valley around-town \
          news events feed.xml events.ics llms.txt \
          images/edition-cover.jpg images/edition-cover.webp images/equal-housing.svg \
          images/favicon.svg images/favicon-32.png images/favicon-48.png \
