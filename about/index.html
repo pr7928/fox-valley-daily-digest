@@ -103,16 +103,20 @@
       color: #07283C;
     }
     .about-page .about-cta {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       align-items: stretch;
-      gap: 0.75rem;
+      gap: 1rem;
+      width: 100%;
       margin: 0 0 0.95rem;
+      box-sizing: border-box;
     }
     .about-page .about-cta .btn {
+      width: 100%;
       min-height: 44px;
-      padding: 0.6rem 1.15rem;
+      padding: 0.6rem 0.7rem;
       font-size: 0.98rem;
+      text-align: center;
       text-decoration: none;
       box-sizing: border-box;
     }
@@ -146,7 +150,7 @@
         grid-template-columns: 1fr;
       }
       .about-page .about-cta {
-        flex-direction: column;
+        grid-template-columns: 1fr;
       }
       .about-page .about-cta .btn {
         width: 100%;
@@ -243,6 +247,7 @@
           <p class="about-cta">
             <a class="btn btn--gold" href="../submit/">Submit a Tip or Event</a>
             <a class="btn btn--gold" href="../photo/#submit">Submit Your Photo</a>
+            <a class="btn btn--gold" href="../#comments">Submit a Comment</a>
           </p>
           <p><a href="../newsletters/">Subscribe free to our three newsletters</a>: the Weekend Newsletter every Friday, Midweek Bites every Wednesday, and Best of the Fox Valley at the end of each month.</p>
           <p>You can also become a <a href="../correspondents/">Neighborhood Correspondent</a> and send a few lines each week from your own corner of town. Adults 18 and up sign up themselves. Kids ages 8 to 17 can join too: a parent or guardian signs them up, every dispatch is edited before it is posted, and they get a first-name byline.</p>
