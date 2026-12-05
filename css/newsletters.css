@@ -51,26 +51,21 @@
 .nl-fine { font: 400 0.92rem/1.5 var(--font-body); color: var(--muted); margin: 0.9rem 0 0; }
 .nl-fine a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
 .nl-who { font: 600 1.05rem/1.4 var(--font-body); margin: 0 0 1rem; overflow-wrap: anywhere; }
+/* Cards use the shared .side-card.sx-card look (sidebar-extras.css). */
 .nl-info {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sidebar-gap, 14px);
   margin: 0 0 1.4rem;
   width: 100%;
   box-sizing: border-box;
 }
-.nl-info__card {
-  background: var(--paper);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius);
-  box-shadow: 0 10px 26px rgba(11, 61, 92, 0.08);
-  padding: var(--sidebar-pad-y, 0.4rem) var(--sidebar-pad, 0.75rem) 0.65rem;
-  box-sizing: border-box;
-  width: 100%;
+.nl-info .sx-body ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font: 500 0.88rem/1.4 var(--font-ui);
+  color: var(--navy);
+  display: grid;
+  gap: 0.28rem;
 }
-.nl-info__card h2 { font: 600 1.05rem/1.25 var(--font-display); color: var(--navy); margin: 0 0 0.35rem; }
-.nl-info__card ul { margin: 0; padding-left: 1.1rem; font: 400 0.92rem/1.45 var(--font-body); display: grid; gap: 0.28rem; }
-.nl-info__card a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+.nl-info .sx-body a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
 .newsletters-page .legal-agree-note { margin: 0.2rem 0 0.9rem; }
 @media (min-width: 640px) {
   .nl-card { padding: 1.8rem 2rem 1.5rem; }
@@ -94,13 +89,11 @@
   .nl-layout > #manage { grid-column: 1; grid-row: 3; min-width: 0; align-self: start; }
   .nl-sidebar {
     grid-column: 2;
-    grid-row: 1 / -1;
+    /* Row 2 is the Sign Up card: tops must line up, not the page heading. */
+    grid-row: 2 / -1;
     align-self: start;
   }
   .nl-info { margin: 0; }
-}
-@media (max-width: 767px) {
-  .nl-info { gap: var(--sidebar-gap, 12px); }
 }
 @media (prefers-reduced-motion: reduce) { .nl-item, .nl-submit { transition: none; } }
 
