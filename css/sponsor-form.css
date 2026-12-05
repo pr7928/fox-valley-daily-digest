@@ -188,3 +188,31 @@
 @media (prefers-reduced-motion: reduce) {
   .spn-check span, .spn-file__btn { transition: none; }
 }
+
+/* Founding Sponsors callout on /sponsor/ (Dec. 4, 2026). No prices. */
+.spn-founding {
+  margin: 0 0 1.6rem;
+  padding: 1.1rem 1.15rem 1.15rem;
+  border: 1px solid var(--card-border, #E2DDD4);
+  border-top: 6px solid var(--gold, #C9A227);
+  border-radius: var(--radius-sm, 10px);
+  background:
+    linear-gradient(180deg, rgba(201, 162, 39, 0.10) 0%, rgba(201, 162, 39, 0) 42%),
+    var(--paper, #FFFCF7);
+  box-shadow: 0 6px 16px rgba(11, 61, 92, 0.06);
+}
+.spn-founding h2 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--navy, #0B3D5C);
+}
+.spn-founding p {
+  margin: 0 0 0.55rem;
+  color: var(--muted, #4E5359);
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+.spn-founding p:last-child { margin-bottom: 0; }
