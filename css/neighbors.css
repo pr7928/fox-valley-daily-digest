@@ -126,6 +126,46 @@ html:not(.nb-js) .nb-panel { scroll-margin-top: calc(var(--header-h) + 1rem); }
   .nb-card--pet { flex-direction: column; }
   .nb-card--pet .nb-card__photo { width: 100%; }
 }
+/* Phones only (iPhone 360/390/430 and similar). 768px+ stays 5-across;
+   601-720px keeps the 3+2 wrap above. Fifth tab spans both columns. */
+@media (max-width: 600px) {
+  .nb-tabs {
+    display: -ms-grid;
+    display: grid;
+    -ms-grid-columns: 1fr 8px 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 8px;
+    border-radius: 18px;
+  }
+  .nb-tab,
+  .nb-tab:nth-child(n+4) {
+    grid-column: auto;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-height: 44px;
+    padding: 0.5rem 0.55rem;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    text-wrap: pretty;
+  }
+  .nb-tab:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+}
 @media (max-width: 380px) {
   .nb-tab { font-size: 0.86rem; padding: 0.4rem 0.3rem; white-space: normal; }
 }
