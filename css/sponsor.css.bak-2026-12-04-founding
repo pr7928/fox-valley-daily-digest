@@ -1,0 +1,330 @@
+/* Sponsor strip ("Presented by") — GB-57. Markup from fox-valley-digest/sponsors.py.
+   One strip per page, directly under the header, plus a matching full-width
+   banner at the bottom of the homepage (home-bottom, under Where in the Fox
+   Valley?). Height is fixed per breakpoint so the strip never shifts the
+   layout (no CLS), with or without a logo. */
+.fv-sponsor-wrap { margin-bottom: 1.1rem; }
+.fv-sponsor { margin: 0; }
+.fv-sponsor__link {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto auto auto minmax(0, 1fr) auto;
+  grid-template-areas: "tag by logo msg cta";
+  align-items: center;
+  column-gap: 0.9rem;
+  height: 4rem;
+  padding: 0 0.6rem 0 1rem;
+  overflow: hidden;
+  border: 1px solid var(--card-border, #E2DDD4);
+  border-radius: var(--radius-sm, 10px);
+  background:
+    linear-gradient(90deg, rgba(201, 162, 39, 0.10) 0%, rgba(201, 162, 39, 0) 22%, rgba(201, 162, 39, 0) 78%, rgba(201, 162, 39, 0.10) 100%),
+    var(--paper, #FFFCF7);
+  box-shadow: 0 4px 14px rgba(11, 61, 92, 0.06);
+  color: var(--navy, #0B3D5C);
+  text-decoration: none;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.fv-sponsor__link:hover { border-color: var(--gold, #C9A227); box-shadow: 0 6px 18px rgba(11, 61, 92, 0.1); color: var(--navy, #0B3D5C); }
+.fv-sponsor__link:focus-visible { outline: 3px solid var(--gold, #C9A227); outline-offset: 2px; }
+.fv-sponsor__tag {
+  grid-area: tag;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--gold-text, #7A5C0E);
+  border-radius: 999px;
+  font: 700 0.64rem/1 var(--font-ui, system-ui, sans-serif);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-text, #7A5C0E);
+  white-space: nowrap;
+}
+.fv-sponsor__by {
+  grid-area: by;
+  font: italic 400 0.88rem/1 var(--font-body, system-ui, sans-serif);
+  color: var(--muted, #4E5359);
+  white-space: nowrap;
+}
+.fv-sponsor__logo {
+  grid-area: logo;
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+  max-width: 9rem;
+  min-width: 0;
+}
+.fv-sponsor__logo img { display: block; width: auto; height: 2.5rem; max-width: 9rem; object-fit: contain; }
+.fv-sponsor__logo--text {
+  font: 700 1.05rem/1.1 var(--font-display, Georgia, serif);
+  color: var(--navy, #0B3D5C);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fv-sponsor__logo--house img {
+  width: 2rem; height: 2rem;
+  border-radius: 50%;
+  background: var(--paper, #FFFCF7);
+  box-shadow: 0 0 0 2px var(--gold, #C9A227);
+}
+.fv-sponsor__msg {
+  grid-area: msg;
+  min-width: 0;
+  text-align: center;
+  font: 400 0.98rem/1.3 var(--font-body, system-ui, sans-serif);
+  color: var(--ink, #1C1C1C);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fv-sponsor__msg strong { font-weight: 700; color: var(--navy, #0B3D5C); }
+.fv-sponsor--open .fv-sponsor__msg { color: var(--muted, #4E5359); }
+.fv-sponsor__cta {
+  grid-area: cta;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 2.5rem;
+  padding: 0 1.05rem;
+  border-radius: 999px;
+  background: var(--navy, #0B3D5C);
+  color: var(--paper, #FFFCF7);
+  font: 700 0.85rem/1 var(--font-ui, system-ui, sans-serif);
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.fv-sponsor__link:hover .fv-sponsor__cta,
+.fv-sponsor__link:focus-visible .fv-sponsor__cta { background: var(--gold, #C9A227); color: var(--navy-deep, #07283C); }
+
+/* Section pages: the strip sits in a cream band above the hero, so the hero
+   drops the header offset it would otherwise carry. */
+.fv-sponsor-band {
+  background: var(--cream, #F7F3EB);
+  padding: calc(var(--header-h, 4.25rem) + 0.7rem) 0 0.7rem;
+}
+.fv-sponsor-band .fv-sponsor-wrap { margin-bottom: 0; }
+.fv-sponsor-band + .sp-hero { padding-top: 1.6rem; }
+
+@media (max-width: 960px) {
+  .fv-sponsor__by { display: none; }
+  .fv-sponsor__link { grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: "tag logo msg cta"; }
+}
+@media (max-width: 720px) {
+  .fv-sponsor-wrap { margin-bottom: 0.9rem; }
+  .fv-sponsor__link {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: 2.25rem 1.5rem;
+    grid-template-areas: "tag logo cta" "msg msg msg";
+    row-gap: 0.15rem;
+    column-gap: 0.6rem;
+    height: 4.9rem;
+    padding: 0.45rem 0.6rem 0.5rem 0.75rem;
+  }
+  .fv-sponsor__logo { justify-self: center; height: 2.25rem; max-width: 100%; }
+  .fv-sponsor__logo img { height: 2.1rem; max-width: 8rem; }
+  .fv-sponsor__cta { height: 2.1rem; padding: 0 0.85rem; font-size: 0.8rem; }
+  .fv-sponsor__msg { font-size: 0.9rem; }
+  .fv-sponsor-band { padding: calc(var(--header-h, 3.85rem) + 0.55rem) 0 0.55rem; }
+  .fv-sponsor-band + .sp-hero { padding-top: 1.1rem; }
+  .fv-sponsor-band + .sp-hero--photo { padding-top: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fv-sponsor__link, .fv-sponsor__cta { transition: none; }
+}
+.fv-sponsor__short { display: none; }
+@media (max-width: 720px) {
+  .fv-sponsor__long { display: none; }
+  .fv-sponsor__short { display: inline; }
+}
+
+/* Homepage bottom banner: same frame as the header strip, full content width
+   under Where in the Fox Valley?. On a two-column desktop grid it sits on the
+   last row, spanning both columns. On tablets and phones it follows the
+   Where box (order: 1, with the main column) before the sidebar. */
+.page-shell > .fv-sponsor-wrap--home-bottom {
+  margin-top: 1.1rem;
+  margin-bottom: 0;
+}
+@media (min-width: 1024px) {
+  body .page-shell:not(.page-shell--section):has(> .fv-sponsor-wrap--home-bottom) {
+    grid-template-rows: auto auto auto auto auto auto auto 1fr auto;
+  }
+  body .page-shell:not(.page-shell--section) > .fv-sponsor-wrap--home-bottom {
+    grid-column: 1 / -1;
+    grid-row: 9;
+  }
+}
+@media (max-width: 1023px) {
+  .page-shell > .fv-sponsor-wrap--home-bottom {
+    order: 1;
+    width: 100%;
+  }
+}
+@media (max-width: 720px) {
+  .page-shell > .fv-sponsor-wrap--home-bottom { margin-top: 0.9rem; }
+}
+
+/* Taller home-bottom banner (Paul, Dec. 1, 2026). About twice the header
+   strip (8rem / 128px on desktop, 9.25rem / 148px on phones). Scoped so the
+   header Presented By strip stays 4rem / 4.9rem. Extra height goes into a
+   larger fox mark, a display headline, the full message (including tablets
+   and phones), and a more present CTA — not into empty padding. */
+.fv-sponsor-wrap--home-bottom .fv-sponsor__link,
+.fv-sponsor-wrap--tall .fv-sponsor__link {
+  height: 8rem;
+  column-gap: 1.05rem;
+  padding: 0.85rem 1.15rem 0.85rem 1.3rem;
+}
+.fv-sponsor-wrap--home-bottom .fv-sponsor__tag,
+.fv-sponsor-wrap--tall .fv-sponsor__tag {
+  padding: 0.28rem 0.7rem;
+  font-size: 0.72rem;
+}
+.fv-sponsor-wrap--home-bottom .fv-sponsor__by,
+.fv-sponsor-wrap--tall .fv-sponsor__by {
+  font-size: 1rem;
+}
+.fv-sponsor-wrap--home-bottom .fv-sponsor__logo,
+.fv-sponsor-wrap--tall .fv-sponsor__logo {
+  height: 3.75rem;
+  max-width: 13rem;
+}
+.fv-sponsor-wrap--home-bottom .fv-sponsor__logo img,
+.fv-sponsor-wrap--tall .fv-sponsor__logo img {
+  height: 3.75rem;
+  max-width: 13rem;
+}
+.fv-sponsor-wrap--home-bottom .fv-sponsor__logo--house img,
+.fv-sponsor-wrap--tall .fv-sponsor__logo--house img {
+  width: 3.75rem;
+  height: 3.75rem;
+  box-shadow: 0 0 0 3px var(--gold, #C9A227);
+}
+.fv-sponsor-wrap--home-bottom .fv-sponsor__logo--text,
+.fv-sponsor-wrap--tall .fv-sponsor__logo--text {
+  font-size: 1.35rem;
+}
+.fv-sponsor-wrap--home-bottom .fv-sponsor__msg,
+.fv-sponsor-wrap--tall .fv-sponsor__msg {
+  white-space: normal;
+  overflow: hidden;
+  text-align: left;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+.fv-sponsor-wrap--home-bottom .fv-sponsor__msg strong,
+.fv-sponsor-wrap--tall .fv-sponsor__msg strong {
+  display: block;
+  margin: 0 0 0.2rem;
+  font: 700 1.35rem/1.15 var(--font-display, Georgia, serif);
+  letter-spacing: -0.02em;
+  color: var(--navy, #0B3D5C);
+}
+.fv-sponsor-wrap--home-bottom .fv-sponsor__long,
+.fv-sponsor-wrap--tall .fv-sponsor__long {
+  display: block;
+}
+.fv-sponsor-wrap--home-bottom .fv-sponsor__short,
+.fv-sponsor-wrap--tall .fv-sponsor__short {
+  display: none;
+}
+.fv-sponsor-wrap--home-bottom .fv-sponsor__cta,
+.fv-sponsor-wrap--tall .fv-sponsor__cta {
+  height: 3.15rem;
+  padding: 0 1.4rem;
+  font-size: 0.98rem;
+  gap: 0.4rem;
+}
+
+@media (max-width: 720px) {
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__link,
+.fv-sponsor-wrap--tall .fv-sponsor__link {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    grid-template-areas: "tag logo cta" "msg msg msg";
+    row-gap: 0.45rem;
+    column-gap: 0.65rem;
+    height: 9.25rem;
+    padding: 0.7rem 0.75rem 0.75rem 0.85rem;
+  }
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__by,
+.fv-sponsor-wrap--tall .fv-sponsor__by { display: none; }
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__logo,
+.fv-sponsor-wrap--tall .fv-sponsor__logo {
+    justify-self: center;
+    height: 3.15rem;
+    max-width: 100%;
+  }
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__logo img,
+.fv-sponsor-wrap--tall .fv-sponsor__logo img {
+    height: 3.15rem;
+    width: auto;
+    max-width: 9rem;
+  }
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__logo--house img,
+.fv-sponsor-wrap--tall .fv-sponsor__logo--house img {
+    width: 3.15rem;
+    height: 3.15rem;
+  }
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__cta,
+.fv-sponsor-wrap--tall .fv-sponsor__cta {
+    height: 2.85rem;
+    padding: 0 1.1rem;
+    font-size: 0.9rem;
+  }
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__msg,
+.fv-sponsor-wrap--tall .fv-sponsor__msg {
+    font-size: 0.95rem;
+    line-height: 1.35;
+    text-align: left;
+  }
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__msg strong,
+.fv-sponsor-wrap--tall .fv-sponsor__msg strong {
+    font-size: 1.18rem;
+    margin-bottom: 0.12rem;
+  }
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__long,
+.fv-sponsor-wrap--tall .fv-sponsor__long { display: block; }
+  .fv-sponsor-wrap--home-bottom .fv-sponsor__short,
+.fv-sponsor-wrap--tall .fv-sponsor__short { display: none; }
+}
+
+
+/* Let's Connect: slim strip under the intro, tall banner under the board.
+   Same width as the page intro and form (.submit-wrap, 46rem). The column
+   is already as narrow as a mid-size tablet, so hide Presented By at every
+   viewport (same 4-column strip used at 960px on the homepage) and always
+   use the short line on the top strip so the message does not ellipsize. */
+.connect-page .fv-sponsor-wrap--connect-top {
+  margin: 1.1rem 0 1.25rem;
+}
+.connect-page .fv-sponsor-wrap--connect-bottom {
+  margin: 1.6rem 0 0;
+}
+.connect-page .fv-sponsor-wrap--connect-top .fv-sponsor__by,
+.connect-page .fv-sponsor-wrap--connect-bottom .fv-sponsor__by {
+  display: none;
+}
+.connect-page .fv-sponsor-wrap--connect-top .fv-sponsor__long { display: none; }
+.connect-page .fv-sponsor-wrap--connect-top .fv-sponsor__short { display: inline; }
+.connect-page .fv-sponsor-wrap--connect-top .fv-sponsor__msg {
+  white-space: normal;
+  text-align: left;
+  line-height: 1.3;
+}
+@media (min-width: 721px) {
+  .connect-page .fv-sponsor-wrap--connect-top .fv-sponsor__link,
+  .connect-page .fv-sponsor-wrap--connect-bottom .fv-sponsor__link {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: "tag logo msg cta";
+  }
+  .connect-page .fv-sponsor-wrap--connect-top .fv-sponsor__link {
+    height: auto;
+    min-height: 4rem;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+}
+@media (max-width: 720px) {
+  .connect-page .fv-sponsor-wrap--connect-top { margin: 0.9rem 0 1.1rem; }
+  .connect-page .fv-sponsor-wrap--connect-bottom { margin: 1.25rem 0 0; }
+}

@@ -1,0 +1,281 @@
+/* Words to Live By: replay earlier speeches in a featured player, and filter the archive by category or name. */
+(function () {
+  "use strict";
+  var dataEl = document.getElementById("wl-speeches");
+  var features = document.querySelectorAll(".wl-feature");
+  if (!dataEl || !features.length) return;
+  var speeches;
+  try { speeches = JSON.parse(dataEl.textContent); } catch (e) { return; }
+  if (!Array.isArray(speeches) || !speeches.length) return;
+  var byId = {};
+  speeches.forEach(function (s) { if (s && s.id) byId[s.id] = s; });
+  var filterCat = "";
+  var filterQ = "";
+  var lastSlot = features[1] || features[0];
+
+  function frameHTML(s, autoplay) {
+    var title = escapeAttr(s.title || "");
+    var pid = "wl-player-" + (s.id || "current");
+    if (s.embed) {
+      var src = s.embed + (autoplay ? (s.embed.indexOf("?") >= 0 ? "&" : "?") + "autoplay=1" : "");
+      return '<iframe id="' + escapeAttr(pid) + '" src="' + escapeAttr(src) + '" title="' + title +
+        '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" ' +
+        'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+    }
+    var thumb = s.thumb
+      ? '<img src="' + escapeAttr(s.thumb) + '" alt="" width="640" height="360">' +
+        '<span class="wl-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span>'
+      : '<span class="wl-thumb__fallback" aria-hidden="true">' + escapeHtml(s.platform || "") + "</span>";
+    return '<a class="wl-frame wl-frame--link" href="' + escapeAttr(s.watch) +
+      '" target="_blank" rel="noopener noreferrer" aria-label="Watch ' + title +
+      " on " + escapeAttr(s.platform || "") + ' (opens in a new tab)">' + thumb +
+      '<span class="wl-frame__cta">Watch on ' + escapeHtml(s.platform || "") +
+      ' <span aria-hidden="true">\u2197</span></span></a>';
+  }
+
+  function metaHTML(s) {
+    var parts = [];
+    if (s.date) parts.push("<span>Shared " + escapeHtml(s.date) + "</span>");
+    if (s.credit) parts.push("<span>Credit: " + escapeHtml(s.credit) + "</span>");
+    if (s.source) {
+      parts.push('<span>Source: <a href="' + escapeAttr(s.source) +
+        '" target="_blank" rel="noopener noreferrer">' +
+        escapeHtml(s.source_label || s.platform || "") + "</a></span>");
+    }
+    return parts.join(' <span aria-hidden="true">\u00b7</span> ');
+  }
+
+  function setCategoryLabel(article, s) {
+    var el = article.querySelector("[data-wl-cat-label]");
+    if (!el) return;
+    if (s.category) {
+      el.removeAttribute("hidden");
+      el.removeAttribute("aria-hidden");
+      el.textContent = s.category;
+    } else {
+      el.removeAttribute("hidden");
+      el.setAttribute("aria-hidden", "true");
+      el.textContent = "";
+    }
+  }
+
+  function playingIds() {
+    var ids = [], i, id;
+    features = document.querySelectorAll(".wl-feature");
+    for (i = 0; i < features.length; i++) {
+      id = features[i].getAttribute("data-wl-current");
+      if (id) ids.push(id);
+    }
+    return ids;
+  }
+
+  function pickSlot(s) {
+    features = document.querySelectorAll(".wl-feature");
+    if (features.length === 1) return features[0];
+    var i, cur, article;
+    for (i = 0; i < features.length; i++) {
+      article = features[i];
+      cur = byId[article.getAttribute("data-wl-current")];
+      if (cur && s.category && cur.category === s.category) return article;
+    }
+    if (lastSlot && document.contains(lastSlot)) return lastSlot;
+    return features[1] || features[0];
+  }
+
+  function show(id, autoplay, article) {
+    var s = byId[id];
+    if (!s) return;
+    article = article || pickSlot(s);
+    if (!article) return;
+    lastSlot = article;
+    article.setAttribute("data-wl-current", s.id);
+    var frame = article.querySelector("[data-wl-frame], .wl-frame");
+    if (frame) {
+      var tmp = document.createElement("div");
+      if (s.embed) {
+        tmp.innerHTML = '<div class="wl-frame" data-wl-frame>' + frameHTML(s, autoplay) + "</div>";
+      } else {
+        tmp.innerHTML = frameHTML(s, autoplay);
+      }
+      frame.replaceWith(tmp.firstElementChild);
+    }
+    var leftover = article.querySelector(".wl-clip");
+    if (leftover) leftover.remove();
+    var media = article.querySelector(".wl-media");
+    var fallback = article.querySelector(".wl-fallback");
+    if (s.embed) {
+      if (!fallback) {
+        fallback = document.createElement("p");
+        fallback.className = "wl-fallback";
+        if (media) media.appendChild(fallback);
+        else {
+          var hook = article.querySelector(".wl-frame, [data-wl-frame]");
+          if (hook && hook.nextSibling) hook.parentNode.insertBefore(fallback, hook.nextSibling);
+          else article.appendChild(fallback);
+        }
+      }
+      fallback.hidden = false;
+      fallback.innerHTML = 'Video not showing? <a href="' + escapeAttr(s.watch) +
+        '" target="_blank" rel="noopener noreferrer">Watch it on ' +
+        escapeHtml(s.platform || "the original site") + "</a>.";
+    } else if (fallback) {
+      fallback.hidden = true;
+    }
+    var title = article.querySelector("[data-wl-title]");
+    if (title) title.textContent = s.title;
+    var meta = article.querySelector("[data-wl-meta]");
+    if (meta) meta.innerHTML = metaHTML(s);
+    var lesson = article.querySelector("[data-wl-lesson]");
+    if (lesson) lesson.textContent = s.lesson;
+    setCategoryLabel(article, s);
+    var status = article.querySelector("[data-wl-status]");
+    if (status) status.textContent = "Now playing: " + (s.title || s.name);
+    renderArchive();
+  }
+
+  function cardHTML(s) {
+    var label = "Play " + (s.name || s.title) + (s.date ? ", " + s.date : "");
+    if (s.category) label += ", " + s.category;
+    var date = s.iso
+      ? '<time class="wl-card__date" datetime="' + escapeAttr(s.iso) + '">' + escapeHtml(s.date_short) + "</time>"
+      : "";
+    var thumb = s.thumb
+      ? '<img src="' + escapeAttr(s.thumb) + '" alt="" loading="lazy" width="640" height="360">'
+      : '<span class="wl-thumb__fallback" aria-hidden="true">' + escapeHtml(s.platform || "") + "</span>";
+    thumb += '<span class="wl-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span>';
+    if (s.category) thumb += '<span class="wl-cat-tag">' + escapeHtml(s.category) + "</span>";
+    return '<li><a class="wl-card" href="' + escapeAttr(s.href) + '" data-wl-id="' + escapeAttr(s.id) +
+      '" data-wl-cat="' + escapeAttr(s.category || "") + '" aria-label="' + escapeAttr(label) +
+      '"><span class="wl-thumb">' + thumb +
+      '</span><span class="wl-card__caption"><span class="wl-card__name">' + escapeHtml(s.name || s.title) +
+      "</span>" + date + "</span></a></li>";
+  }
+
+  function matchesFilter(s) {
+    if (filterCat && (s.category || "") !== filterCat) return false;
+    if (filterQ) {
+      var hay = ((s.name || "") + " " + (s.title || "")).toLowerCase();
+      if (hay.indexOf(filterQ) < 0) return false;
+    }
+    return true;
+  }
+
+  function liveCount(cat) {
+    var n = 0, i;
+    for (i = 0; i < speeches.length; i++) {
+      if (!cat || (speeches[i].category || "") === cat) n += 1;
+    }
+    return n;
+  }
+
+  function updateCountLine() {
+    var el = document.getElementById("wl-cat-count");
+    if (!el) return;
+    if (!filterCat) {
+      el.hidden = true;
+      el.textContent = "";
+      return;
+    }
+    var n = liveCount(filterCat);
+    var noun = n === 1 ? "speech" : "speeches";
+    el.hidden = false;
+    el.textContent = n === 0
+      ? filterCat + ": 0 speeches. More coming soon."
+      : filterCat + ": " + n + " " + noun;
+  }
+
+  function applyFilter() {
+    var section = document.querySelector(".wl-archive");
+    var cards = section ? section.querySelectorAll(".wl-card") : [];
+    var shown = 0;
+    for (var i = 0; i < cards.length; i++) {
+      var id = cards[i].getAttribute("data-wl-id");
+      var ok = byId[id] ? matchesFilter(byId[id]) : false;
+      var li = cards[i].closest("li") || cards[i];
+      li.hidden = !ok;
+      if (ok) shown += 1;
+    }
+    var empty = section && section.querySelector("[data-wl-empty]");
+    if (empty) {
+      var showSearchEmpty = !!(!filterCat && filterQ && shown === 0 && cards.length);
+      empty.hidden = !showSearchEmpty;
+      if (showSearchEmpty) empty.textContent = "No earlier speeches match that search.";
+    }
+    if (section) section.hidden = shown === 0;
+    updateCountLine();
+  }
+
+  function renderArchive() {
+    var current = playingIds();
+    var others = speeches.filter(function (s) { return current.indexOf(s.id) < 0; })
+      .slice()
+      .sort(function (a, b) { return (b.iso || "").localeCompare(a.iso || ""); });
+    var section = document.querySelector(".wl-archive");
+    var host = document.querySelector("[data-wl-features]") || features[0];
+    if (!others.length) {
+      if (section) {
+        var grid = section.querySelector("[data-wl-grid]");
+        if (grid) grid.innerHTML = "";
+        section.hidden = true;
+      }
+      updateCountLine();
+      return;
+    }
+    if (!section) {
+      section = document.createElement("section");
+      section.className = "wl-archive";
+      section.setAttribute("aria-labelledby", "wl-archive-title");
+      section.innerHTML = '<h2 class="wl-section" id="wl-archive-title">Earlier Speeches</h2>' +
+        '<ul class="wl-grid" data-wl-grid></ul>' +
+        '<p class="wl-filter-empty" data-wl-empty hidden>No earlier speeches in this category.</p>';
+      var rights = document.querySelector(".wl-rights");
+      if (rights) rights.parentNode.insertBefore(section, rights);
+      else if (host && host.parentNode) host.parentNode.appendChild(section);
+    }
+    section.hidden = false;
+    var gridEl = section.querySelector("[data-wl-grid]") || section.querySelector(".wl-grid");
+    gridEl.innerHTML = others.map(cardHTML).join("");
+    applyFilter();
+  }
+
+  function onActivate(ev) {
+    if (ev.target.closest && ev.target.closest(".wl-pill")) {
+      ev.preventDefault();
+      var btn = ev.target.closest(".wl-pill");
+      filterCat = btn.getAttribute("data-wl-cat") || "";
+      var pills = document.querySelectorAll(".wl-pill");
+      for (var i = 0; i < pills.length; i++) {
+        pills[i].setAttribute("aria-pressed", pills[i] === btn ? "true" : "false");
+      }
+      applyFilter();
+      return;
+    }
+    var card = ev.target.closest && ev.target.closest("a.wl-card[data-wl-id]");
+    if (!card || !card.closest(".wl-archive")) return;
+    var id = card.getAttribute("data-wl-id");
+    if (!id || !byId[id]) return;
+    ev.preventDefault();
+    var article = pickSlot(byId[id]);
+    show(id, true, article);
+    var t = article && article.querySelector("[data-wl-title]");
+    if (t && t.focus) t.setAttribute("tabindex", "-1"), t.focus({ preventScroll: true });
+  }
+
+  document.addEventListener("click", onActivate);
+
+  var search = document.getElementById("wl-q");
+  if (search) {
+    var onQ = function () {
+      filterQ = (search.value || "").trim().toLowerCase();
+      applyFilter();
+    };
+    search.addEventListener("input", onQ);
+    search.addEventListener("search", onQ);
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function escapeAttr(str) { return escapeHtml(str); }
+})();

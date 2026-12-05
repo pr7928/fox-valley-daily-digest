@@ -1,6 +1,6 @@
 {
   "timezone": "America/Chicago",
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "source": "Days recorded when the daily build published /motivation/, plus the verified first days from git and the live API.",
   "days": [
     {
@@ -29,6 +29,13 @@
       "id": "alone-together",
       "text": "Alone we can do so little; together we can do so much.",
       "author": "Helen Keller",
+      "origin": "curated"
+    },
+    {
+      "day": "2026-12-05",
+      "id": "nature-hurry",
+      "text": "Nature does not hurry, yet everything is accomplished.",
+      "author": "Lao Tzu",
       "origin": "curated"
     }
   ]

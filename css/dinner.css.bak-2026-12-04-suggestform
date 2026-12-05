@@ -1,0 +1,114 @@
+/* Spin the Wheel dinner picker (/games/dinner/). Loaded after css/games.css on that page only. */
+.dn-wrap { padding-bottom: 2.5rem; }
+.dn-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; margin-top: 1.4rem; align-items: stretch; }
+.dn-panel {
+  min-width: 0; margin: 0; padding: 1.1rem 1.2rem 1.2rem; background: var(--paper);
+  border: 1px solid var(--card-border); border-radius: var(--radius); box-shadow: 0 10px 26px rgba(11, 61, 92, 0.07);
+}
+.dn-controls { display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
+.dn-group { margin: 0; padding: 0; border: 0; min-width: 0; }
+.dn-legend { padding: 0; margin: 0 0 0.5rem; font: 700 0.78rem/1.3 var(--font-ui); letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-text); }
+.dn-optional { font-weight: 600; letter-spacing: 0.04em; text-transform: none; color: var(--muted); }
+.dn-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+.dn-chip {
+  min-height: 44px; min-width: 0; padding: 0.5rem 0.4rem; border: 2px solid var(--card-border); border-radius: 999px;
+  background: #fff; color: var(--navy); font: 600 0.92rem/1.15 var(--font-ui); cursor: pointer; text-align: center;
+  -webkit-tap-highlight-color: transparent; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.dn-chip:hover { border-color: var(--river); }
+.dn-chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.dn-chip:focus-visible { outline: none; box-shadow: var(--focus); }
+.dn-chip:disabled { opacity: 0.6; cursor: default; }
+.dn-count { margin: 0; font: 600 0.95rem/1.4 var(--font-ui); color: var(--navy); }
+.dn-count.is-empty { color: #8A1F17; }
+.dn-widen { margin-left: 0.35rem; padding: 0; min-height: 44px; border: 0; background: none; color: var(--navy); font: inherit; text-decoration: underline; cursor: pointer; }
+.dn-spin { width: 100%; min-height: 60px; font-size: 1.2rem; letter-spacing: 0.01em; }
+.dn-spin:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
+.dn-note { margin: -0.35rem 0 0; font-size: 0.85rem; color: var(--muted); text-align: center; }
+
+.dn-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; min-width: 0; overflow: hidden; padding: 6px 14px 26px; }
+.dn-wheel { position: relative; width: min(100%, 20rem); aspect-ratio: 1 / 1; margin-top: 10px; }
+.dn-wheel__rotor {
+  display: block; width: 100%; height: 100%;
+  transform: rotate(0deg); transform-origin: 50% 50%; will-change: transform;
+}
+.dn-wheel__rotor.is-spinning { transition: transform 4.2s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
+.dn-wheel__svg {
+  display: block; width: 100%; height: 100%; border-radius: 50%;
+  box-shadow: 0 0 0 6px var(--navy), 0 0 0 9px var(--gold), 0 14px 30px rgba(11, 61, 92, 0.25);
+}
+.dn-wheel__svg text { font-family: var(--font-ui); font-weight: 700; fill: #fff; pointer-events: none; }
+.dn-wheel__svg .dn-seg--light text { fill: var(--navy-deep); }
+.dn-wheel__svg .dn-seg path { stroke: rgba(11, 61, 92, 0.22); stroke-width: 0.5; }
+.dn-wheel__svg .is-win path { stroke: #fff; stroke-width: 1.6; }
+.dn-pointer {
+  position: absolute; left: 50%; top: -14px; z-index: 2; width: 0; height: 0; transform: translateX(-50%);
+  border-left: 15px solid transparent; border-right: 15px solid transparent; border-top: 30px solid var(--gold);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+}
+.dn-hub {
+  position: absolute; left: 50%; top: 50%; z-index: 1; display: flex; align-items: center; justify-content: center;
+  width: 18%; height: 18%; transform: translate(-50%, -50%); border-radius: 50%;
+  background: var(--paper); box-shadow: 0 0 0 4px var(--gold), 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+.dn-hub img { width: 70%; height: auto; }
+.dn-msg { margin: 0; min-height: 1.4em; font-size: 0.95rem; color: var(--muted); text-align: center; }
+
+.dn-result {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); gap: 1rem 1.5rem; align-items: center;
+  margin-top: 1.25rem; padding: 1.1rem 1.25rem 1.2rem; background: var(--paper);
+  border: 1px solid var(--card-border); border-left: 6px solid var(--gold); border-radius: var(--radius);
+  box-shadow: 0 10px 26px rgba(11, 61, 92, 0.07);
+}
+.dn-result[hidden] { display: none; }
+.dn-result:focus { outline: none; }
+.dn-result:focus-visible { box-shadow: var(--focus); }
+.dn-result.is-new { animation: dn-pop 0.35s ease-out; }
+@keyframes dn-pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.dn-result__body { min-width: 0; }
+.dn-result__kicker { margin: 0; font: 700 0.75rem/1.3 var(--font-ui); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-text); }
+.dn-result__name { margin: 0.25rem 0 0.15rem; font-family: var(--font-display); font-size: clamp(1.45rem, 2.6vw, 1.9rem); line-height: 1.15; color: var(--navy); overflow-wrap: anywhere; }
+.dn-result__meta { margin: 0; font-weight: 700; color: var(--ink); }
+.dn-result__blurb { margin: 0.45rem 0 0; line-height: 1.5; }
+.dn-result__addr { margin: 0.45rem 0 0; font-size: 0.92rem; color: var(--muted); }
+.dn-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 0; padding: 0; list-style: none; }
+.dn-tags li { padding: 0.2rem 0.65rem; border-radius: 999px; background: var(--cream); border: 1px solid var(--card-border); font: 600 0.8rem/1.4 var(--font-ui); color: var(--navy); }
+.dn-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+.dn-act { min-height: 44px; padding: 0.6rem 0.8rem; font-size: 0.95rem; text-align: center; }
+.dn-act--ghost { background: #fff; border: 2px solid var(--navy); color: var(--navy); }
+.dn-act--ghost:hover, .dn-act--ghost:focus-visible { background: var(--cream); color: var(--navy); }
+.dn-act--navy { background: var(--navy); border: 2px solid var(--navy); color: #fff; }
+.dn-act--navy:hover, .dn-act--navy:focus-visible { background: var(--navy-deep); color: #fff; }
+.dn-act:focus-visible { outline: none; box-shadow: var(--focus); }
+.dn-actions.is-two .dn-act:last-child { grid-column: 1 / -1; }
+
+.dn-about p { margin: 0 0 0.8rem; max-width: 60rem; line-height: 1.55; }
+.dn-suggest { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+.dn-suggest span { color: var(--muted); font-size: 0.95rem; }
+.dn-browse { margin-top: 0.4rem; background: var(--paper); border: 1px solid var(--card-border); border-radius: var(--radius-sm); }
+.dn-browse summary { display: flex; align-items: center; min-height: 48px; padding: 0 1rem; cursor: pointer; font: 700 1rem/1.3 var(--font-ui); color: var(--navy); }
+.dn-browse summary:focus-visible { outline: none; box-shadow: var(--focus); border-radius: var(--radius-sm); }
+.dn-browse__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.25rem; padding: 0.25rem 1rem 1rem; }
+.dn-browse__town h3 { margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--navy); }
+.dn-browse__town h3 span { font-weight: 400; color: var(--muted); }
+.dn-browse__town ul { margin: 0; padding: 0; list-style: none; }
+.dn-browse__town li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 0.6rem; padding: 0.4rem 0; border-top: 1px solid var(--card-border); font-size: 0.92rem; }
+.dn-browse__name { font-weight: 700; }
+.dn-browse__meta { grid-column: 1; color: var(--muted); font-size: 0.82rem; }
+.dn-browse__town li a { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: inline-flex; align-items: center; min-height: 44px; color: var(--navy); font-weight: 600; white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .dn-grid { grid-template-columns: 1fr; }
+  .dn-result { grid-template-columns: 1fr; }
+  .dn-browse__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .dn-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dn-panel { padding: 0.95rem; }
+  .dn-wheel { width: min(100%, 19rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dn-wheel__rotor.is-spinning { transition: transform 0.9s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
+  .dn-result.is-new { animation: none; }
+  .dn-chip { transition: none; }
+}

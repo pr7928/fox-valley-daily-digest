@@ -15,7 +15,7 @@
   <link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="../css/styles.css?v=103">
+  <link rel="stylesheet" href="../css/styles.css?v=109">
   <link rel="stylesheet" href="../css/neighbors.css?v=a608f6b5a5">
   <link rel="stylesheet" href="../css/babysitter.css?v=fb30b7658a">
   <link rel="stylesheet" href="../vendor/leaflet/leaflet.css?v=1.9.4">
@@ -23,7 +23,8 @@
   <script src="../js/neighbors.js?v=1448477125" defer></script>
   <script src="../js/help-neighbor.js?v=9be1fc2d3f" defer></script>
   <script src="../js/babysitter.js?v=2df6977b85" defer></script>
-  <script src="../js/main.js?v=105" defer></script>
+  <script src="../js/main.js?v=109" defer></script>
+  <link rel="stylesheet" href="../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../css/social.css?v=ce6af2c751"><link rel="stylesheet" href="../css/push.css?v=109"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=109" defer></script><script src="../js/legal-consent.js?v=109" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -31,7 +32,6 @@
     gtag('js', new Date());
     gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
   </script>
-  <link rel="stylesheet" href="../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../css/social.css?v=d26f8bf49b"><link rel="stylesheet" href="../css/push.css?v=103"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=103" defer></script><script src="../js/legal-consent.js?v=103" defer></script>
 </head>
 <body class="nb-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -117,7 +117,7 @@
               <p class="nb-empty" data-nb-empty="pet">No lost or found pets are posted right now. If your pet is missing, post it below and it goes up right away.</p><div class="nb-list" data-nb-list="pet"></div>
             </div>
           </div>
-          <details class="nb-form-wrap" id="post-pet"><summary class="nb-form-toggle">Report a Lost or Found Pet</summary><form class="nb-form" method="post" action="/api/neighbors.php" enctype="multipart/form-data" data-nb-form novalidate><p class="nb-form__intro">Pet posts go up right away and stay for 30 days. Photos appear after a quick review. You’ll get a private link to mark your post Reunited.</p><fieldset class="nb-seg"><legend>Lost or Found?</legend><label><input type="radio" name="kind" value="lost" required> Lost</label><label><input type="radio" name="kind" value="found"> Found</label></fieldset><div class="nb-row"><div class="field"><label for="nb-pet-species">Animal</label><select id="nb-pet-species" name="species" required><option value="">Choose one</option><option value="dog">Dog</option><option value="cat">Cat</option><option value="bird">Bird</option><option value="rabbit">Rabbit</option><option value="other">Other</option></select></div><div class="field"><label for="nb-pet-name">Pet’s Name <span class="nb-opt">(if known)</span></label><input id="nb-pet-name" name="pet_name" maxlength="60"></div></div><div class="field"><label for="nb-pet-msg">Description</label><textarea id="nb-pet-msg" name="message" rows="3" maxlength="500" required placeholder="Breed, color, size, collar, and anything else that helps"></textarea></div><div class="nb-row"><div class="field"><label for="nb-pet-place">Last Seen Near</label><input id="nb-pet-place" name="seen_place" maxlength="140" required placeholder="e.g., Third St. &amp; State St."></div><div class="field"><label for="nb-pet-city">Town</label><select id="nb-pet-city" name="city" required><option value="">Choose a town</option><option value="batavia">Batavia</option><option value="geneva">Geneva</option><option value="st-charles">St. Charles</option></select></div></div><div class="nb-row"><div class="field"><label for="nb-pet-date">Date Last Seen</label><input id="nb-pet-date" name="seen_date" type="date" required max="2026-12-04" value="2026-12-04"></div><div class="field"><label for="nb-pet-contact">How Should Neighbors Reach You?</label><select id="nb-pet-contact" name="contact_mode" data-nb-contact><option value="relay">Message me through the Digest (private)</option><option value="phone">Show my phone number</option><option value="email">Show my email when someone taps “Show Email”</option></select></div></div><div class="field" data-nb-phone hidden><label for="nb-pet-phone">Phone Number to Show</label><input id="nb-pet-phone" name="phone" type="tel" maxlength="20" autocomplete="tel"></div><div class="field"><label for="nb-pet-photo">Photo <span class="nb-opt">(optional)</span></label><input id="nb-pet-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"><p class="nb-hint">JPEG, PNG, HEIC, or WebP, up to 8 MB. Photos appear after a quick review; location data is removed.</p></div><div class="nb-row"><div class="field"><label for="nb-pet-from">Your Name <span class="nb-opt">(shown, optional)</span></label><input id="nb-pet-from" name="from_name" maxlength="60" autocomplete="name"></div><div class="field"><label for="nb-pet-email">Your Email <span class="nb-opt">(private)</span></label><input id="nb-pet-email" name="email" type="email" maxlength="254" required autocomplete="email"></div></div><div class="nb-hp" aria-hidden="true"><label for="nb-pet-website">Website</label><input id="nb-pet-website" name="website" tabindex="-1" autocomplete="off"></div><input type="hidden" name="board" value="pet"><input type="hidden" name="started" value=""><p class="nb-form__error" role="alert" hidden></p><div class="legal-agree">
+          <details class="nb-form-wrap" id="post-pet"><summary class="nb-form-toggle">Report a Lost or Found Pet</summary><form class="nb-form" method="post" action="/api/neighbors.php" enctype="multipart/form-data" data-nb-form novalidate><p class="nb-form__intro">Pet posts go up right away and stay for 30 days. Photos appear after a quick review. You’ll get a private link to mark your post Reunited.</p><fieldset class="nb-seg"><legend>Lost or Found?</legend><label><input type="radio" name="kind" value="lost" required> Lost</label><label><input type="radio" name="kind" value="found"> Found</label></fieldset><div class="nb-row"><div class="field"><label for="nb-pet-species">Animal</label><select id="nb-pet-species" name="species" required><option value="">Choose one</option><option value="dog">Dog</option><option value="cat">Cat</option><option value="bird">Bird</option><option value="rabbit">Rabbit</option><option value="other">Other</option></select></div><div class="field"><label for="nb-pet-name">Pet’s Name <span class="nb-opt">(if known)</span></label><input id="nb-pet-name" name="pet_name" maxlength="60"></div></div><div class="field"><label for="nb-pet-msg">Description</label><textarea id="nb-pet-msg" name="message" rows="3" maxlength="500" required placeholder="Breed, color, size, collar, and anything else that helps"></textarea></div><div class="nb-row"><div class="field"><label for="nb-pet-place">Last Seen Near</label><input id="nb-pet-place" name="seen_place" maxlength="140" required placeholder="e.g., Third St. &amp; State St."></div><div class="field"><label for="nb-pet-city">Town</label><select id="nb-pet-city" name="city" required><option value="">Choose a town</option><option value="batavia">Batavia</option><option value="geneva">Geneva</option><option value="st-charles">St. Charles</option></select></div></div><div class="nb-row"><div class="field"><label for="nb-pet-date">Date Last Seen</label><input id="nb-pet-date" name="seen_date" type="date" required max="2026-12-05" value="2026-12-05"></div><div class="field"><label for="nb-pet-contact">How Should Neighbors Reach You?</label><select id="nb-pet-contact" name="contact_mode" data-nb-contact><option value="relay">Message me through the Digest (private)</option><option value="phone">Show my phone number</option><option value="email">Show my email when someone taps “Show Email”</option></select></div></div><div class="field" data-nb-phone hidden><label for="nb-pet-phone">Phone Number to Show</label><input id="nb-pet-phone" name="phone" type="tel" maxlength="20" autocomplete="tel"></div><div class="field"><label for="nb-pet-photo">Photo <span class="nb-opt">(optional)</span></label><input id="nb-pet-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"><p class="nb-hint">JPEG, PNG, HEIC, or WebP, up to 8 MB. Photos appear after a quick review; location data is removed.</p></div><div class="nb-row"><div class="field"><label for="nb-pet-from">Your Name <span class="nb-opt">(shown, optional)</span></label><input id="nb-pet-from" name="from_name" maxlength="60" autocomplete="name"></div><div class="field"><label for="nb-pet-email">Your Email <span class="nb-opt">(private)</span></label><input id="nb-pet-email" name="email" type="email" maxlength="254" required autocomplete="email"></div></div><div class="nb-hp" aria-hidden="true"><label for="nb-pet-website">Website</label><input id="nb-pet-website" name="website" tabindex="-1" autocomplete="off"></div><input type="hidden" name="board" value="pet"><input type="hidden" name="started" value=""><p class="nb-form__error" role="alert" hidden></p><div class="legal-agree">
   <label class="legal-agree__label" for="legal-agree-nb-pet">
     <input class="legal-agree__input" type="checkbox" id="legal-agree-nb-pet" name="legal_agree" value="1" required aria-describedby="legal-agree-nb-pet-error">
     <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
@@ -316,6 +316,8 @@
         · <a href="./">Community Board</a>
         · <a href="../photos/">Reader Photos</a>
         · <a href="../photos/">Photo Gallery</a>
+        · <a href="../events/">Events Map &amp; Calendar</a>
+            · <a href="../words-to-live-by/">Words to Live By</a>
         · <a href="../games/">Games</a>
         · <a href="../for-sale/">Local Items for Sale</a>
         · <a href="../newsletter.html">Weekend newsletter</a>
@@ -324,6 +326,10 @@
         <p>© 2026 Fox Valley Daily Digest · America/Chicago · <a href="../legal/">Legal</a></p>
         <p>Community Board posts come from readers and are not verified by the Digest. Report anything that doesn’t belong.</p>
       </div>
+    <p class="footer__note"><a href="../building/">What’s Being Built?</a>
+            · <a href="../spotlight/">Business Spotlight</a>
+            · <a href="../web-design/">Website Design</a>
+            · <a href="../paid-services/">Paid Services</a></p>
     </div>
   </footer>
   <script type="application/json" id="nb-data">{"items": []}</script>

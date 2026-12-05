@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" id="top" tabindex="-1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community Board · Fox Valley Daily Digest</title>
+  <meta name="description" content="Shout-Outs, Milestones, Lost &amp; Found Pets, teen babysitters listed by their parents, and free neighbor-to-neighbor help in Batavia, Geneva, and St. Charles.">
+  <link rel="canonical" href="https://foxvalleydailydigest.com/community/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Community Board · Fox Valley Daily Digest">
+  <meta property="og:description" content="Shout-Outs, Milestones, Lost &amp; Found Pets, Need a Babysitter, and free Help a Neighbor from your Fox Valley neighbors.">
+  <meta property="og:url" content="https://foxvalleydailydigest.com/community/">
+  <meta property="og:image" content="https://foxvalleydailydigest.com/images/og/latest.jpg">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="../css/styles.css?v=103">
+  <link rel="stylesheet" href="../css/neighbors.css?v=06f52cbcc5">
+  <link rel="stylesheet" href="../css/babysitter.css?v=fb30b7658a">
+  <link rel="stylesheet" href="../vendor/leaflet/leaflet.css?v=1.9.4">
+  <script src="../vendor/leaflet/leaflet.js?v=1.9.4" defer></script>
+  <script src="../js/neighbors.js?v=1448477125" defer></script>
+  <script src="../js/help-neighbor.js?v=9be1fc2d3f" defer></script>
+  <script src="../js/babysitter.js?v=2df6977b85" defer></script>
+  <script src="../js/main.js?v=103" defer></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
+  </script>
+  <link rel="stylesheet" href="../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../css/social.css?v=d26f8bf49b"><link rel="stylesheet" href="../css/push.css?v=103"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=103" defer></script><script src="../js/legal-consent.js?v=103" defer></script>
+</head>
+<body class="nb-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="logo" href="../" aria-label="Fox Valley Daily Digest — home">
+        <img class="logo__mark" src="../images/brand/river-fox-icon.svg" width="40" height="40" alt="">
+        <span class="logo__text">
+          <span class="logo__name">Fox Valley Daily Digest</span>
+          <span class="logo__tagline">Three towns. One river. Every morning.</span>
+        </span>
+      </a>
+      <div class="site-header__end">
+        <form class="nav-search" role="search" action="../search/" method="get" data-nav-search><label class="nav-search__label" for="site-search-q">Search the Digest</label><button class="nav-search__toggle" type="button" aria-expanded="false" aria-controls="nav-search-panel" aria-label="Search the Digest"><svg class="nav-search__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.25" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15.2 15.2 20 20"/></svg></button><div class="nav-search__panel" id="nav-search-panel"><input class="nav-search__input" id="site-search-q" name="q" type="search" placeholder="Search the Digest" autocomplete="off" enterkeyhint="search" maxlength="80" required><button class="nav-search__submit" type="submit">Search</button><button class="nav-search__close" type="button" aria-label="Close Search"><svg class="nav-search__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div></form>
+        <nav class="nav" aria-label="Primary">
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" id="nav-toggle">
+            <span></span><span></span><span></span>
+            <span class="visually-hidden">Menu</span>
+          </button>
+          <ul class="nav__links nav__links--home" id="nav-links" data-fv-nav="10">
+          <li class="nav__poll nav__top"><a href="../polls/">Weekly Poll</a></li>
+          <li class="nav__ask nav__top"><a href="../ask/">Ask Question</a></li>
+          <li class="nav__community nav__top"><a href="../community/" aria-current="page">Community</a></li>
+          <li class="nav__events nav__top"><a href="../events/">Events Map</a></li>
+          <li class="nav__connect nav__top"><a href="../connect/">Let’s Connect</a></li>
+          <li class="nav__deals nav__top"><a href="../deals/">Local Deals</a></li>
+          <li class="nav__games nav__top"><a href="../games/">Games</a></li>
+          <li class="nav__photos nav__top"><a href="../photos/">Photo Gallery</a></li>
+          <li class="nav__more"><button class="nav__more-btn" type="button" aria-expanded="false" aria-controls="nav-more-menu" aria-haspopup="true">More<svg class="nav__caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="nav__menu" id="nav-more-menu"><li class="nav__poll nav__dup"><a href="../polls/">Weekly Poll</a></li><li class="nav__ask nav__dup"><a href="../ask/">Ask Question</a></li><li class="nav__community nav__dup"><a href="../community/" aria-current="page">Community</a></li><li class="nav__events nav__dup"><a href="../events/">Events Map</a></li><li class="nav__connect nav__dup"><a href="../connect/">Let’s Connect</a></li><li class="nav__deals nav__dup"><a href="../deals/">Local Deals</a></li><li class="nav__games nav__dup"><a href="../games/">Games</a></li><li class="nav__photos nav__dup"><a href="../photos/">Photo Gallery</a></li><li class="nav__about nav__item"><a href="../about/">About</a></li><li class="nav__welcome nav__item"><a href="../welcome/">New Here? Start Here</a></li><li class="nav__building nav__item"><a href="../building/">What’s Being Built</a></li><li class="nav__comments nav__item"><a href="../#comments">Comments</a></li><li class="nav__spotlight nav__item"><a href="../spotlight/">Business Spotlight</a></li><li class="nav__newsletters nav__item"><a href="../newsletters/">Newsletters</a></li><li class="nav__correspondents nav__item"><a href="../correspondents/">Correspondents</a></li><li class="nav__motivation nav__item"><a href="../motivation/">Quote of the Day</a></li><li class="nav__watchlearn nav__item"><a href="../words-to-live-by/">Words to Live By</a></li><li class="nav__visit nav__item"><a href="../visit/">Visiting the Fox Valley</a></li><li class="nav__quizbowl nav__item"><a href="../quiz-bowl/">Quiz Bowl</a></li><li class="nav__jobs nav__item"><a href="../jobs/">Local Jobs</a></li><li class="nav__contractors nav__item"><a href="../contractors/">Local Contractors</a></li><li class="nav__realestate nav__item"><a href="../real-estate/">Local Real Estate</a></li><li class="nav__forsale nav__item"><a href="../for-sale/">Local Items for Sale</a></li><li class="nav__legal nav__item"><a href="../legal/">Legal</a></li><li class="nav__paidservices nav__item"><a href="../paid-services/">Paid Services</a></li></ul></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section section--cream section--first nb-hero">
+      <div class="wrap">
+        <p class="section__kicker">From Your Neighbors</p>
+        <h1 class="today-title">Community Board</h1>
+        <p class="nb-lede">Thank a neighbor, help a lost pet get home, celebrate a milestone, find a teen babysitter, or lend a free hand from Batavia, Geneva, and St. Charles.</p>
+        <nav class="nb-tabs" role="tablist" aria-label="Community Board sections"><a class="nb-tab" role="tab" id="tab-shout-outs" href="#shout-outs" aria-controls="panel-shout-outs" data-nb-tab="shout-outs">Shout-Outs</a><a class="nb-tab" role="tab" id="tab-milestones" href="#milestones" aria-controls="panel-milestones" data-nb-tab="milestones">Milestones</a><a class="nb-tab" role="tab" id="tab-pets" href="#pets" aria-controls="panel-pets" data-nb-tab="pets">Lost &amp; Found Pets</a><a class="nb-tab" role="tab" id="tab-need-a-babysitter" href="#need-a-babysitter" aria-controls="panel-need-a-babysitter" data-nb-tab="need-a-babysitter">Need a Babysitter</a><a class="nb-tab" role="tab" id="tab-help-a-neighbor" href="#help-a-neighbor" aria-controls="panel-help-a-neighbor" data-nb-tab="help-a-neighbor">Help a Neighbor</a></nav>
+      </div>
+    </section>
+    <section class="section nb-panels">
+      <div class="wrap">
+        <div class="nb-panel" id="shout-outs" role="tabpanel" aria-labelledby="tab-shout-outs" data-nb-panel="shout-outs">
+          <h2 class="nb-panel__title" id="panel-shout-outs">Shout-Outs <span class="nb-count" data-nb-count="shoutout"></span></h2>
+          <p class="nb-empty" data-nb-empty="shoutout">No Shout-Outs yet. Be the first to thank someone who made the Fox Valley better this week.</p><div class="nb-list" data-nb-list="shoutout"></div>
+          <details class="nb-form-wrap" id="post-shout-out"><summary class="nb-form-toggle">Give a Shout-Out</summary><form class="nb-form" method="post" action="/api/neighbors.php" enctype="multipart/form-data" data-nb-form novalidate><p class="nb-form__intro">Thank a neighbor, teacher, coach, first responder, or local business. Your Shout-Out is posted right away.</p><div class="nb-row"><div class="field"><label for="nb-so-who">Who Are You Thanking?</label><input id="nb-so-who" name="honoree" maxlength="100" required placeholder="e.g., Mrs. Alvarez at Fabyan School"></div><div class="field"><label for="nb-so-city">Town</label><select id="nb-so-city" name="city" required><option value="">Choose a town</option><option value="batavia">Batavia</option><option value="geneva">Geneva</option><option value="st-charles">St. Charles</option></select></div></div><div class="field"><label for="nb-so-msg">Your Shout-Out</label><textarea id="nb-so-msg" name="message" rows="4" maxlength="500" required></textarea><p class="nb-hint">Up to 500 characters. Please leave out phone numbers, emails, and links.</p></div><div class="field nb-field--file"><label for="nb-so-photo">Add a Photo <span class="nb-opt">(Optional)</span></label><input id="nb-so-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" aria-describedby="nb-so-photo-hint" data-nb-photo><p class="nb-hint" id="nb-so-photo-hint">JPEG, PNG, WebP, or HEIC · up to 10 MB · at least 600 pixels wide. Location data is removed. A photo usually appears with your Shout-Out after a quick safety check.</p><div class="nb-preview" data-nb-preview hidden><img alt="Preview of the photo you chose"></div></div><div class="field nb-field--file"><label for="nb-so-video">Add a Short Video <span class="nb-opt">(Optional)</span></label><input id="nb-so-video" name="video" type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" aria-describedby="nb-so-video-hint" data-nb-video><p class="nb-hint" id="nb-so-video-hint">MP4, MOV, or WebM · <strong>30 seconds or shorter</strong> · 1080p or smaller · up to 60 MB · one video per Shout-Out. Your Shout-Out posts right away; the video appears after a safety check, usually within a few minutes.</p><p class="nb-hint nb-video-info" data-nb-video-info hidden></p></div><div class="nb-row"><div class="field"><label for="nb-so-from">Your Name <span class="nb-opt">(shown, optional)</span></label><input id="nb-so-from" name="from_name" maxlength="60" autocomplete="name"></div><div class="field"><label for="nb-so-email">Your Email <span class="nb-opt">(private)</span></label><input id="nb-so-email" name="email" type="email" maxlength="254" required autocomplete="email"></div></div><div class="nb-hp" aria-hidden="true"><label for="nb-so-website">Website</label><input id="nb-so-website" name="website" tabindex="-1" autocomplete="off"></div><input type="hidden" name="board" value="shoutout"><input type="hidden" name="started" value=""><p class="nb-form__error" role="alert" hidden></p><div class="legal-agree">
+  <label class="legal-agree__label" for="legal-agree-nb-shout">
+    <input class="legal-agree__input" type="checkbox" id="legal-agree-nb-shout" name="legal_agree" value="1" required aria-describedby="legal-agree-nb-shout-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
+  </label>
+  <p class="legal-agree__error" id="legal-agree-nb-shout-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
+<button class="btn btn--gold nb-submit" type="submit">Send Shout-Out</button></form></details>
+        </div>
+        <div class="nb-panel" id="milestones" role="tabpanel" aria-labelledby="tab-milestones" data-nb-panel="milestones">
+          <h2 class="nb-panel__title" id="panel-milestones">Milestones <span class="nb-count" data-nb-count="milestone"></span></h2>
+          <p class="nb-empty" data-nb-empty="milestone">No milestones yet. Share a birthday, anniversary, graduation, new baby, or Eagle Scout.</p><div class="nb-list" data-nb-list="milestone"></div>
+          <details class="nb-form-wrap" id="post-milestone"><summary class="nb-form-toggle">Share a Milestone</summary><form class="nb-form" method="post" action="/api/neighbors.php" enctype="multipart/form-data" data-nb-form novalidate><p class="nb-form__intro">Birthdays, anniversaries, graduations, new babies, Eagle Scouts, and more. Milestones are reviewed before they appear.</p><div class="nb-row"><div class="field"><label for="nb-ms-kind">Milestone</label><select id="nb-ms-kind" name="kind" required><option value="">Choose one</option><option value="birthday">Birthday</option><option value="anniversary">Anniversary</option><option value="graduation">Graduation</option><option value="new-baby">New Baby</option><option value="eagle-scout">Eagle Scout</option><option value="other">Other</option></select></div><div class="field"><label for="nb-ms-city">Town</label><select id="nb-ms-city" name="city" required><option value="">Choose a town</option><option value="batavia">Batavia</option><option value="geneva">Geneva</option><option value="st-charles">St. Charles</option></select></div></div><div class="field"><label for="nb-ms-who">Who Is It For?</label><input id="nb-ms-who" name="honoree" maxlength="100" required placeholder="e.g., Grandma Ruth, the Nguyen family"></div><div class="field"><label for="nb-ms-msg">Your Message</label><textarea id="nb-ms-msg" name="message" rows="4" maxlength="500" required></textarea><p class="nb-hint">Up to 500 characters. Please leave out phone numbers, emails, and links.</p></div><div class="field"><label for="nb-ms-photo">Photo <span class="nb-opt">(optional)</span></label><input id="nb-ms-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"><p class="nb-hint">JPEG, PNG, HEIC, or WebP, up to 8 MB. Photos appear after a quick review; location data is removed.</p></div><div class="nb-row"><div class="field"><label for="nb-ms-from">Your Name <span class="nb-opt">(shown, optional)</span></label><input id="nb-ms-from" name="from_name" maxlength="60" autocomplete="name"></div><div class="field"><label for="nb-ms-email">Your Email <span class="nb-opt">(private)</span></label><input id="nb-ms-email" name="email" type="email" maxlength="254" required autocomplete="email"></div></div><div class="nb-hp" aria-hidden="true"><label for="nb-ms-website">Website</label><input id="nb-ms-website" name="website" tabindex="-1" autocomplete="off"></div><input type="hidden" name="board" value="milestone"><input type="hidden" name="started" value=""><p class="nb-form__error" role="alert" hidden></p><div class="legal-agree">
+  <label class="legal-agree__label" for="legal-agree-nb-milestone">
+    <input class="legal-agree__input" type="checkbox" id="legal-agree-nb-milestone" name="legal_agree" value="1" required aria-describedby="legal-agree-nb-milestone-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
+  </label>
+  <p class="legal-agree__error" id="legal-agree-nb-milestone-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
+<button class="btn btn--gold nb-submit" type="submit">Share Milestone</button></form></details>
+        </div>
+        <div class="nb-panel" id="pets" role="tabpanel" aria-labelledby="tab-pets" data-nb-panel="pets">
+          <h2 class="nb-panel__title" id="panel-pets">Lost &amp; Found Pets <span class="nb-count" data-nb-count="pet"></span></h2>
+          <div class="nb-pets">
+            <div class="nb-map-wrap"><div id="nb-map" class="nb-map" role="region" aria-label="Map of lost and found pets"></div>
+              <p class="nb-map-note">Pins show where a pet was last seen; a pin without a matching street is placed near the town center.
+              Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors ·
+              <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a>.</p></div>
+            <div class="nb-pets__list">
+              <p class="nb-filter" role="group" aria-label="Show">
+                <button type="button" class="nb-filter__btn" aria-pressed="true" data-nb-filter="all">All</button>
+                <button type="button" class="nb-filter__btn" aria-pressed="false" data-nb-filter="lost">Lost</button>
+                <button type="button" class="nb-filter__btn" aria-pressed="false" data-nb-filter="found">Found</button>
+              </p>
+              <p class="nb-empty" data-nb-empty="pet">No lost or found pets are posted right now. If your pet is missing, post it below and it goes up right away.</p><div class="nb-list" data-nb-list="pet"></div>
+            </div>
+          </div>
+          <details class="nb-form-wrap" id="post-pet"><summary class="nb-form-toggle">Report a Lost or Found Pet</summary><form class="nb-form" method="post" action="/api/neighbors.php" enctype="multipart/form-data" data-nb-form novalidate><p class="nb-form__intro">Pet posts go up right away and stay for 30 days. Photos appear after a quick review. You’ll get a private link to mark your post Reunited.</p><fieldset class="nb-seg"><legend>Lost or Found?</legend><label><input type="radio" name="kind" value="lost" required> Lost</label><label><input type="radio" name="kind" value="found"> Found</label></fieldset><div class="nb-row"><div class="field"><label for="nb-pet-species">Animal</label><select id="nb-pet-species" name="species" required><option value="">Choose one</option><option value="dog">Dog</option><option value="cat">Cat</option><option value="bird">Bird</option><option value="rabbit">Rabbit</option><option value="other">Other</option></select></div><div class="field"><label for="nb-pet-name">Pet’s Name <span class="nb-opt">(if known)</span></label><input id="nb-pet-name" name="pet_name" maxlength="60"></div></div><div class="field"><label for="nb-pet-msg">Description</label><textarea id="nb-pet-msg" name="message" rows="3" maxlength="500" required placeholder="Breed, color, size, collar, and anything else that helps"></textarea></div><div class="nb-row"><div class="field"><label for="nb-pet-place">Last Seen Near</label><input id="nb-pet-place" name="seen_place" maxlength="140" required placeholder="e.g., Third St. &amp; State St."></div><div class="field"><label for="nb-pet-city">Town</label><select id="nb-pet-city" name="city" required><option value="">Choose a town</option><option value="batavia">Batavia</option><option value="geneva">Geneva</option><option value="st-charles">St. Charles</option></select></div></div><div class="nb-row"><div class="field"><label for="nb-pet-date">Date Last Seen</label><input id="nb-pet-date" name="seen_date" type="date" required max="2026-12-04" value="2026-12-04"></div><div class="field"><label for="nb-pet-contact">How Should Neighbors Reach You?</label><select id="nb-pet-contact" name="contact_mode" data-nb-contact><option value="relay">Message me through the Digest (private)</option><option value="phone">Show my phone number</option><option value="email">Show my email when someone taps “Show Email”</option></select></div></div><div class="field" data-nb-phone hidden><label for="nb-pet-phone">Phone Number to Show</label><input id="nb-pet-phone" name="phone" type="tel" maxlength="20" autocomplete="tel"></div><div class="field"><label for="nb-pet-photo">Photo <span class="nb-opt">(optional)</span></label><input id="nb-pet-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"><p class="nb-hint">JPEG, PNG, HEIC, or WebP, up to 8 MB. Photos appear after a quick review; location data is removed.</p></div><div class="nb-row"><div class="field"><label for="nb-pet-from">Your Name <span class="nb-opt">(shown, optional)</span></label><input id="nb-pet-from" name="from_name" maxlength="60" autocomplete="name"></div><div class="field"><label for="nb-pet-email">Your Email <span class="nb-opt">(private)</span></label><input id="nb-pet-email" name="email" type="email" maxlength="254" required autocomplete="email"></div></div><div class="nb-hp" aria-hidden="true"><label for="nb-pet-website">Website</label><input id="nb-pet-website" name="website" tabindex="-1" autocomplete="off"></div><input type="hidden" name="board" value="pet"><input type="hidden" name="started" value=""><p class="nb-form__error" role="alert" hidden></p><div class="legal-agree">
+  <label class="legal-agree__label" for="legal-agree-nb-pet">
+    <input class="legal-agree__input" type="checkbox" id="legal-agree-nb-pet" name="legal_agree" value="1" required aria-describedby="legal-agree-nb-pet-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
+  </label>
+  <p class="legal-agree__error" id="legal-agree-nb-pet-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
+<button class="btn btn--gold nb-submit" type="submit">Post Pet</button></form></details>
+        </div>
+        <div class="nb-panel bs-panel" id="need-a-babysitter" role="tabpanel" aria-labelledby="tab-need-a-babysitter" data-nb-panel="need-a-babysitter">
+          <h2 class="nb-panel__title" id="panel-need-a-babysitter">Need a Babysitter</h2>
+          <div class="bs-intro">
+            <p>Find a responsible local teen to babysit in Batavia, Geneva, or St. Charles. Every sitter here is listed by their own parent or guardian, and families reach the parent, never the teen, through a private message.</p>
+          </div>
+          <aside class="hn-note bs-note" role="note" id="bs-safety">
+            <h3 class="hn-note__title">Babysitter Safety Guidelines</h3>
+            <ul class="bs-list-tight">
+              <li><strong>Meet the parent first.</strong> Talk with the sitter’s parent or guardian, then meet the sitter, before the first job.</li>
+              <li><strong>Interview and check references.</strong> Ask about experience and courses, and ask for a family or two they have sat for.</li>
+              <li><strong>Share emergency contacts.</strong> Leave your phone number, a backup adult, your address, allergies, medications and house rules in writing.</li>
+              <li><strong>Agree on pay and hours up front.</strong> Pay is set privately between the families. Agree on the end time, especially on school nights.</li>
+              <li><strong>Parents arrange transportation.</strong> The sitter’s parent and the hiring family agree on how the sitter gets there and home safely.</li>
+              <li><strong>In an emergency, call 911.</strong></li>
+            </ul>
+            <p>Fox Valley Daily Digest only lists sitters. We do not employ, screen, background-check, vet or endorse any sitter or family, and every arrangement is private between the families. Please read the <a href="/legal/#need-a-babysitter" target="_blank" rel="noopener">Need a Babysitter Terms</a>.</p>
+          </aside>
+          <div class="bs-filter" role="group" aria-label="Show sitters in">
+            <button type="button" class="nb-filter__btn" aria-pressed="true" data-bs-town="all">All Towns</button>
+            <button type="button" class="nb-filter__btn" aria-pressed="false" data-bs-town="batavia">Batavia</button>
+            <button type="button" class="nb-filter__btn" aria-pressed="false" data-bs-town="geneva">Geneva</button>
+            <button type="button" class="nb-filter__btn" aria-pressed="false" data-bs-town="st-charles">St. Charles</button>
+          </div>
+          <h3 class="hn-sub" id="bs-sitters">Teen Babysitters <span class="nb-count" data-bs-count></span></h3>
+          <p class="nb-empty bs-empty" data-bs-empty>No sitters are listed yet. Parents of teen babysitters can add one below; every listing is reviewed before it appears.</p><div class="nb-list bs-list" data-bs-list></div>
+          <details class="nb-form-wrap" id="post-babysitter"><summary class="nb-form-toggle">List My Teen Babysitter</summary><form class="nb-form bs-form" method="post" action="/api/babysitter.php" data-bs-form novalidate><p class="nb-form__intro"><strong>For parents and legal guardians only.</strong> A parent or guardian who is 18 or older lists their own teen sitter, ages 12 to 17. Families will contact you, never your child. Every listing is reviewed by the editor before it appears, and it runs for 90 days unless you renew it.</p><fieldset class="bs-fieldset"><legend>About You (Private)</legend><div class="nb-row"><div class="field"><label for="bs-new-pname">Your Full Name</label><input id="bs-new-pname" name="parent_name" maxlength="80" required autocomplete="name"></div><div class="field"><label for="bs-new-rel">Your Relationship to the Sitter</label><select id="bs-new-rel" name="relationship" required><option value="">Choose one</option><option value="parent">Parent</option><option value="guardian">Legal Guardian</option></select></div></div><div class="nb-row"><div class="field"><label for="bs-new-email">Your Email</label><input id="bs-new-email" name="parent_email" type="email" maxlength="254" required autocomplete="email" inputmode="email"></div><div class="field"><label for="bs-new-phone">Your Phone</label><input id="bs-new-phone" name="parent_phone" type="tel" maxlength="20" required autocomplete="tel" inputmode="tel"></div></div><p class="nb-hint">Your name, email and phone are never shown on the site. Families’ messages come to you by email.</p></fieldset><fieldset class="bs-fieldset"><legend>About the Sitter (Shown Publicly)</legend><div class="nb-row bs-row-3"><div class="field"><label for="bs-new-first">Sitter’s First Name</label><input id="bs-new-first" name="sitter_first" maxlength="30" required autocomplete="off"></div><div class="field"><label for="bs-new-init">Last Initial</label><input id="bs-new-init" name="sitter_initial" maxlength="1" required pattern="[A-Za-z]" autocomplete="off" placeholder="e.g., R"></div><div class="field"><label for="bs-new-age">Age</label><input id="bs-new-age" name="sitter_age" type="number" min="12" max="17" step="1" required inputmode="numeric" data-bs-age></div></div><p class="nb-hint" id="bs-new-age-hint">Sitters must be 12 to 17. Sitters under 12 can’t be listed.</p><div class="field"><label for="bs-new-city">Town</label><select id="bs-new-city" name="city" required><option value="">Choose a town</option><option value="batavia">Batavia</option><option value="geneva">Geneva</option><option value="st-charles">St. Charles</option></select><p class="nb-hint">Town only. Please don’t include a street, neighborhood or school.</p></div><fieldset class="bs-fieldset bs-fieldset--inner" data-bs-group><legend>General Availability</legend><div class="bs-checks"><label class="bs-check" for="bs-new-av-weekday-after"><input type="checkbox" id="bs-new-av-weekday-after" name="availability[]" value="weekday-after" data-bs-group-required> Weekday Afternoons</label><label class="bs-check" for="bs-new-av-weekday-eve"><input type="checkbox" id="bs-new-av-weekday-eve" name="availability[]" value="weekday-eve" data-bs-group-required> Weekday Evenings</label><label class="bs-check" for="bs-new-av-fri-sat-nights"><input type="checkbox" id="bs-new-av-fri-sat-nights" name="availability[]" value="fri-sat-nights" data-bs-group-required> Friday &amp; Saturday Nights</label><label class="bs-check" for="bs-new-av-weekend-days"><input type="checkbox" id="bs-new-av-weekend-days" name="availability[]" value="weekend-days" data-bs-group-required> Weekend Days</label><label class="bs-check" for="bs-new-av-summer"><input type="checkbox" id="bs-new-av-summer" name="availability[]" value="summer" data-bs-group-required> Summer Break</label><label class="bs-check" for="bs-new-av-holidays"><input type="checkbox" id="bs-new-av-holidays" name="availability[]" value="holidays" data-bs-group-required> School Holidays</label></div><p class="nb-form__error bs-group-error" role="alert" hidden>Please choose at least one time.</p></fieldset><div class="field"><label for="bs-new-exp">Experience</label><textarea id="bs-new-exp" name="experience" rows="4" minlength="20" maxlength="500" required placeholder="e.g., Watches two younger siblings after school, helps in the church nursery, comfortable with toddlers and bedtime routines."></textarea><p class="nb-hint">20 to 500 characters. Please leave out pay rates, schools, addresses, social media, phone numbers and emails.</p></div><fieldset class="bs-fieldset bs-fieldset--inner"><legend>Courses and Certifications <span class="nb-opt">(Optional)</span></legend><div class="bs-checks"><label class="bs-check" for="bs-new-ce-babysitting-course"><input type="checkbox" id="bs-new-ce-babysitting-course" name="certs[]" value="babysitting-course"> Babysitting Course (e.g., Red Cross Babysitting Basics)</label><label class="bs-check" for="bs-new-ce-cpr"><input type="checkbox" id="bs-new-ce-cpr" name="certs[]" value="cpr"> CPR</label><label class="bs-check" for="bs-new-ce-first-aid"><input type="checkbox" id="bs-new-ce-first-aid" name="certs[]" value="first-aid"> First Aid</label><label class="bs-check" for="bs-new-ce-safe-sitter"><input type="checkbox" id="bs-new-ce-safe-sitter" name="certs[]" value="safe-sitter"> Safe Sitter</label></div><p class="nb-hint">Self-reported. Families should ask to see a course card.</p></fieldset><p class="nb-hint bs-nophoto">No photos, please. To protect minors, we never post pictures of sitters.</p></fieldset><div class="nb-hp" aria-hidden="true"><label for="bs-new-website">Website</label><input id="bs-new-website" name="website" tabindex="-1" autocomplete="off"></div><input type="hidden" name="started" value=""><p class="nb-form__error" role="alert" hidden></p><fieldset class="bs-fieldset bs-acks"><legend>Parent or Guardian Confirmations (All Required)</legend><div class="legal-agree bs-ack"><label class="legal-agree__label" for="bs-ack-guardian"><input class="legal-agree__input" type="checkbox" id="bs-ack-guardian" name="ack_guardian" value="1" required aria-describedby="bs-ack-guardian-error"><span class="legal-agree__text">I am the parent or legal guardian of this babysitter, and I am at least 18 years old.</span></label><p class="legal-agree__error" id="bs-ack-guardian-error" hidden role="alert">This confirmation is required.</p></div><div class="legal-agree bs-ack"><label class="legal-agree__label" for="bs-ack-consent"><input class="legal-agree__input" type="checkbox" id="bs-ack-consent" name="ack_consent" value="1" required aria-describedby="bs-ack-consent-error"><span class="legal-agree__text">I consent to this listing and I will supervise every babysitting arrangement.</span></label><p class="legal-agree__error" id="bs-ack-consent-error" hidden role="alert">This confirmation is required.</p></div><div class="legal-agree bs-ack"><label class="legal-agree__label" for="bs-ack-contact"><input class="legal-agree__input" type="checkbox" id="bs-ack-contact" name="ack_contact" value="1" required aria-describedby="bs-ack-contact-error"><span class="legal-agree__text">Families will contact me, not my child, and I will approve every job before it is accepted.</span></label><p class="legal-agree__error" id="bs-ack-contact-error" hidden role="alert">This confirmation is required.</p></div><div class="legal-agree bs-ack"><label class="legal-agree__label" for="bs-ack-no-vetting"><input class="legal-agree__input" type="checkbox" id="bs-ack-no-vetting" name="ack_no_vetting" value="1" required aria-describedby="bs-ack-no-vetting-error"><span class="legal-agree__text">I understand Fox Valley Daily Digest does not employ, screen, background-check, vet or endorse sitters or families, and that every arrangement is private between the families involved.</span></label><p class="legal-agree__error" id="bs-ack-no-vetting-error" hidden role="alert">This confirmation is required.</p></div><div class="legal-agree bs-ack"><label class="legal-agree__label" for="bs-ack-safety"><input class="legal-agree__input" type="checkbox" id="bs-ack-safety" name="ack_safety" value="1" required aria-describedby="bs-ack-safety-error"><span class="legal-agree__text">I have read the <a href="#bs-safety">Babysitter Safety Guidelines</a>.</span></label><p class="legal-agree__error" id="bs-ack-safety-error" hidden role="alert">This confirmation is required.</p></div><div class="legal-agree bs-ack"><label class="legal-agree__label" for="bs-ack-remove"><input class="legal-agree__input" type="checkbox" id="bs-ack-remove" name="ack_remove" value="1" required aria-describedby="bs-ack-remove-error"><span class="legal-agree__text">I understand I can edit or remove this listing at any time with my private link.</span></label><p class="legal-agree__error" id="bs-ack-remove-error" hidden role="alert">This confirmation is required.</p></div><div class="legal-agree">
+  <label class="legal-agree__label" for="legal-agree-bs-new">
+    <input class="legal-agree__input" type="checkbox" id="legal-agree-bs-new" name="legal_agree" value="1" required aria-describedby="legal-agree-bs-new-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
+  </label>
+  <p class="legal-agree__error" id="legal-agree-bs-new-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
+<p class="nb-hint">Please also read the <a href="/legal/#need-a-babysitter" target="_blank" rel="noopener">Need a Babysitter Terms</a>.</p></fieldset><button class="btn btn--gold nb-submit" type="submit">Submit for Review</button></form></details>
+          <details class="bs-info" id="bs-working-minors">
+            <summary class="nb-form-toggle">Working Minors: What Parents Should Know</summary>
+            <div class="bs-info__body">
+              <p><em>General information only, not legal advice. Laws change; check the sources below or ask an attorney about your situation.</em></p>
+              <p><strong>Illinois law.</strong> The Illinois Child Labor Law of 2024 (820 ILCS 206, in effect since Jan. 1, 2025) covers workers under 16. It says the Act does not apply to a minor’s babysitting or household chores done outside of school hours in or about a private home, when the work isn’t part of the hiring family’s established business, trade or profession (Section 20(c)). The Illinois Department of Labor says no work permit is needed for that kind of babysitting. Babysitting for a business, such as a daycare or a gym’s child-watch room, is different and can require a work permit.</p>
+              <p><strong>Federal law.</strong> The U.S. Department of Labor lists babysitting on a casual basis among the jobs that youth under 14 may do.</p>
+              <p><strong>Reasonable hours.</strong> Because school comes first, keep school-night jobs short and have the sitter home at an hour the parent sets. For comparison, for jobs the law does cover, Illinois limits workers under 16 to 3 hours on a school day and to no later than 7 p.m. (9 p.m. from June 1 through Labor Day) (Section 25). Late nights are best saved for weekends and breaks, and an adult should always drive or walk the sitter home after dark.</p>
+              <p><strong>Pay.</strong> Pay, tips and any extras are agreed privately between the families. The Digest doesn’t set, collect or handle pay, and listings don’t show rates.</p>
+              <p>Sources: <a href="https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4524&amp;ChapterID=68" target="_blank" rel="noopener noreferrer">Illinois Child Labor Law of 2024, 820 ILCS 206</a> · <a href="https://labor.illinois.gov/faqs/child-labor-faq.html" target="_blank" rel="noopener noreferrer">Illinois Department of Labor Child Labor FAQ</a> · <a href="https://www.dol.gov/agencies/whd/youthrules/young-workers/non-ag-under-14" target="_blank" rel="noopener noreferrer">U.S. Department of Labor YouthRules</a> · <a href="https://www.redcross.org/take-a-class/babysitting-child-care" target="_blank" rel="noopener noreferrer">Red Cross Babysitting Classes</a></p>
+            </div>
+          </details>
+          <details class="bs-info" id="bs-report-concern">
+            <summary class="nb-form-toggle">Report a Concern</summary>
+            <div class="bs-info__body">
+              <p><strong>If anyone is in danger, call 911 now.</strong> To report suspected child abuse or neglect in Illinois, call the DCFS Child Abuse Hotline at <a href="tel:18002522873">1-800-25-ABUSE (1-800-252-2873)</a>.</p>
+              <p>For anything else about a listing, a message or a sitter, tell us here. Concerns go only to the editor. A listing named in a concern is hidden while we review it.</p>
+              <form class="nb-form bs-concern-form" method="post" action="/api/babysitter.php" data-bs-concern novalidate><input type="hidden" name="action" value="concern"><input type="hidden" name="listing_id" value="" data-bs-concern-id><div class="field"><label for="bs-cn-msg">What Is Your Concern?</label><textarea id="bs-cn-msg" name="concern" rows="3" minlength="10" maxlength="1200" required></textarea><p class="nb-hint" data-bs-concern-about hidden></p></div><div class="nb-row"><div class="field"><label for="bs-cn-name">Your Name <span class="nb-opt">(optional)</span></label><input id="bs-cn-name" name="name" maxlength="60" autocomplete="name"></div><div class="field"><label for="bs-cn-contact">Email or Phone <span class="nb-opt">(optional, so we can follow up)</span></label><input id="bs-cn-contact" name="contact" maxlength="254"></div></div><div class="nb-hp" aria-hidden="true"><label for="bs-cn-website">Website</label><input id="bs-cn-website" name="website" tabindex="-1" autocomplete="off"></div><p class="nb-form__error" role="alert" hidden></p><p class="bs-concern-done" role="status" hidden></p><div class="legal-agree">
+  <label class="legal-agree__label" for="legal-agree-bs-concern">
+    <input class="legal-agree__input" type="checkbox" id="legal-agree-bs-concern" name="legal_agree" value="1" required aria-describedby="legal-agree-bs-concern-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
+  </label>
+  <p class="legal-agree__error" id="legal-agree-bs-concern-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
+<button class="btn nb-submit" type="submit">Send Concern</button></form>
+            </div>
+          </details>
+          <div class="nb-thanks bs-thanks" hidden tabindex="-1" role="status">
+            <p class="nb-thanks__label" data-bs-thanks-label>Received</p>
+            <p data-bs-thanks-msg></p>
+            <p data-bs-thanks-link hidden>Save this private link. It is the only way to edit, renew or remove your listing: <a href="#" data-bs-private></a></p>
+            <p><button class="btn" type="button" data-bs-close>Done</button></p>
+          </div>
+          <template id="bs-relay-tpl"><form class="nb-relay bs-relay" method="post" action="/api/babysitter.php"><p class="nb-relay__note">Your message goes privately by email to the sitter’s parent or guardian, never to the sitter. Your details aren’t shown on the site.</p><div class="nb-row"><div class="field"><label>Your Name<input name="name" maxlength="60" required autocomplete="name"></label></div><div class="field"><label>Your Town<select name="city" required><option value="">Choose a town</option><option value="batavia">Batavia</option><option value="geneva">Geneva</option><option value="st-charles">St. Charles</option></select></label></div></div><div class="field"><label>Your Email or Phone <span class="nb-opt">(shared only with the parent)</span><input name="contact" maxlength="254" required></label></div><div class="field"><label>Message to the Parent<textarea name="message" rows="3" minlength="10" maxlength="500" required placeholder="e.g., We need a sitter for our 6-year-old on some Friday evenings. Could we meet first?"></textarea></label></div><div class="nb-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="relay_id" value=""><p class="nb-form__error" role="alert" hidden></p><div class="legal-agree bs-terms-agree">
+  <label class="legal-agree__label" for="bs-family-__ID__">
+    <input class="legal-agree__input" type="checkbox" id="bs-family-__ID__" name="bs_family_ack" value="1" required aria-describedby="bs-family-__ID__-error">
+    <span class="legal-agree__text">I am 18 or older and arranging care for my own family. I will contact and meet the sitter’s parent or guardian first, and I agree to the <a href="/legal/#need-a-babysitter" target="_blank" rel="noopener">Need a Babysitter Terms</a>.</span>
+  </label>
+  <p class="legal-agree__error" id="bs-family-__ID__-error" hidden role="alert">Please confirm you are an adult (18 or older) arranging care for your own family, and that you agree to the Need a Babysitter Terms.</p>
+</div>
+<div class="legal-agree">
+  <label class="legal-agree__label" for="legal-agree-bs-relay-__ID__">
+    <input class="legal-agree__input" type="checkbox" id="legal-agree-bs-relay-__ID__" name="legal_agree" value="1" required aria-describedby="legal-agree-bs-relay-__ID__-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
+  </label>
+  <p class="legal-agree__error" id="legal-agree-bs-relay-__ID__-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
+<button class="btn btn--gold" type="submit">Send to the Parent</button></form></template>
+        </div>
+        <div class="nb-panel hn-panel" id="help-a-neighbor" role="tabpanel" aria-labelledby="tab-help-a-neighbor" data-nb-panel="help-a-neighbor">
+          <h2 class="nb-panel__title" id="panel-help-a-neighbor">Help a Neighbor</h2>
+          <div class="hn-top">
+            <div class="hn-intro">
+              <p>Some of our neighbors, especially older neighbors and neighbors with a disability, could use a hand with a small fix at home or a yard that has gotten away from them. Some of us are glad to lend one. We are also glad to help our veterans, who have given so much for all of us. This is where neighbors find each other.</p>
+              <p class="hn-free"><strong>It is always free.</strong> Neighbors helping neighbors: no paid work and no selling services. Retired electricians, plumbers, and handy folks are welcome to help with simple jobs like changing an outlet or fixing a light.</p>
+              <blockquote class="hn-quote"><p>“No act of kindness, no matter how small, is ever wasted.”</p><cite>— Aesop</cite></blockquote>
+            </div>
+            <p class="hn-counter" role="status"><span class="hn-counter__num" data-hn-helped>0</span><span class="hn-counter__label">Neighbors Helped</span></p>
+          </div>
+          <aside class="hn-note" role="note">
+            <h3 class="hn-note__title">Before You Connect</h3>
+            <p>Fox Valley Daily Digest only connects neighbors. We do not hire, vet, supervise, or insure volunteers, and we are not responsible for any volunteer, the work done, or its outcome. All help is arranged between neighbors at their own risk. Please read the <a href="/legal/#help-a-neighbor" target="_blank" rel="noopener">Help a Neighbor Terms</a>.</p>
+            <p>Meet in daylight, bring a friend if you like, and never pay anyone or share financial information. For anything beyond simple fixes, such as wiring, gas, plumbing behind the walls, or roof work, please call a <a href="/contractors/">licensed professional</a>.</p>
+          </aside>
+          <h3 class="hn-sub" id="hn-requests">Neighbors Who Need a Hand <span class="nb-count" data-hn-count="request"></span></h3>
+          <p class="nb-empty hn-empty" data-hn-empty="request">No requests right now. If you need a hand with a simple fix or yard work, ask below. It is always free.</p><div class="nb-list hn-list" data-hn-list="request"></div>
+          <details class="nb-form-wrap" id="post-help-request"><summary class="nb-form-toggle">Request Help</summary><form class="nb-form" method="post" action="/api/help-neighbor.php" data-hn-form novalidate><p class="nb-form__intro">Need a hand with a simple fix at home or a yard that got away from you? Ask here. Volunteers help for free. Your request goes up right away unless it needs a quick look.</p><div class="nb-row"><div class="field"><label for="hn-rq-name">First Name</label><input id="hn-rq-name" name="first_name" maxlength="40" required autocomplete="given-name"></div><div class="field"><label for="hn-rq-city">Town</label><select id="hn-rq-city" name="city" required><option value="">Choose a town</option><option value="batavia">Batavia</option><option value="geneva">Geneva</option><option value="st-charles">St. Charles</option></select></div></div><div class="field"><label for="hn-rq-cat">What Do You Need Help With?</label><select id="hn-rq-cat" name="category" required><option value="">Choose one</option><option value="home-fix">Small Home Fix</option><option value="yard">Yard Cleanup</option><option value="other">Other</option></select></div><div class="field"><label for="hn-rq-msg">Tell Us a Little More</label><textarea id="hn-rq-msg" name="message" rows="4" maxlength="500" required placeholder="e.g., A light fixture in the hallway stopped working, or I need leaves raked from the front yard."></textarea><p class="nb-hint">Up to 500 characters.</p></div><div class="nb-row"><div class="field"><label for="hn-rq-email">Your Email <span class="nb-opt">(private)</span></label><input id="hn-rq-email" name="email" type="email" maxlength="254" required autocomplete="email" inputmode="email"></div><div class="field"><label for="hn-rq-phone">Your Phone <span class="nb-opt">(private, optional)</span></label><input id="hn-rq-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel"></div></div><p class="nb-hint">Your email and phone are never shown on the site. Please leave street addresses, phone numbers, emails, and links out of your description.</p><div class="nb-hp" aria-hidden="true"><label for="hn-rq-website">Website</label><input id="hn-rq-website" name="website" tabindex="-1" autocomplete="off"></div><input type="hidden" name="kind" value="request"><input type="hidden" name="started" value=""><p class="nb-form__error" role="alert" hidden></p><div class="legal-agree">
+  <label class="legal-agree__label" for="legal-agree-hn-request">
+    <input class="legal-agree__input" type="checkbox" id="legal-agree-hn-request" name="legal_agree" value="1" required aria-describedby="legal-agree-hn-request-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
+  </label>
+  <p class="legal-agree__error" id="legal-agree-hn-request-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
+<div class="legal-agree hn-terms-agree">
+  <label class="legal-agree__label" for="hn-terms-request">
+    <input class="legal-agree__input" type="checkbox" id="hn-terms-request" name="hn_terms_agree" value="1" required aria-describedby="hn-terms-request-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/#help-a-neighbor" target="_blank" rel="noopener">Help a Neighbor Terms</a>, and I understand Fox Valley Daily Digest is not responsible for any volunteer, the work done, or its outcome.</span>
+  </label>
+  <p class="legal-agree__error" id="hn-terms-request-error" hidden role="alert">Please confirm you have read and agree to the Help a Neighbor Terms, and that you understand Fox Valley Daily Digest is not responsible for any volunteer, the work done, or its outcome.</p>
+</div>
+<button class="btn btn--gold nb-submit" type="submit">Post My Request</button></form></details>
+          <h3 class="hn-sub" id="hn-offers">Neighbors Ready to Help <span class="nb-count" data-hn-count="offer"></span></h3>
+          <p class="nb-empty hn-empty" data-hn-empty="offer">No volunteers have signed up yet. If you can lend a hand, be the first to offer below.</p><div class="nb-list hn-list" data-hn-list="offer"></div>
+          <details class="nb-form-wrap" id="post-help-offer"><summary class="nb-form-toggle">Offer to Help</summary><form class="nb-form" method="post" action="/api/help-neighbor.php" data-hn-form novalidate><p class="nb-form__intro">Volunteers and retired tradespeople: share what you are glad to do for free. Neighbors message you through the site, so your contact details stay private.</p><div class="nb-row"><div class="field"><label for="hn-of-name">First Name</label><input id="hn-of-name" name="first_name" maxlength="40" required autocomplete="given-name"></div><div class="field"><label for="hn-of-city">Town</label><select id="hn-of-city" name="city" required><option value="">Choose a town</option><option value="batavia">Batavia</option><option value="geneva">Geneva</option><option value="st-charles">St. Charles</option></select></div></div><div class="field"><label for="hn-of-skills">Your Skills</label><input id="hn-of-skills" name="skills" maxlength="120" required placeholder="e.g., Retired Electrician, Yard Work, Handy Person"><p class="nb-hint">Simple jobs only, like changing an outlet or a light fixture.</p></div><div class="field"><label for="hn-of-avail">When Are You Available?</label><input id="hn-of-avail" name="availability" maxlength="120" required placeholder="e.g., Weekday evenings or Saturday mornings"></div><div class="field"><label for="hn-of-msg">A Little About You <span class="nb-opt">(optional)</span></label><textarea id="hn-of-msg" name="message" rows="3" maxlength="500"></textarea></div><div class="nb-row"><div class="field"><label for="hn-of-email">Your Email <span class="nb-opt">(private)</span></label><input id="hn-of-email" name="email" type="email" maxlength="254" required autocomplete="email" inputmode="email"></div><div class="field"><label for="hn-of-phone">Your Phone <span class="nb-opt">(private, optional)</span></label><input id="hn-of-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel"></div></div><p class="nb-hint">Your email and phone are never shown on the site. Please leave street addresses, phone numbers, emails, and links out of your description.</p><div class="nb-hp" aria-hidden="true"><label for="hn-of-website">Website</label><input id="hn-of-website" name="website" tabindex="-1" autocomplete="off"></div><input type="hidden" name="kind" value="offer"><input type="hidden" name="started" value=""><p class="nb-form__error" role="alert" hidden></p><div class="legal-agree">
+  <label class="legal-agree__label" for="legal-agree-hn-offer">
+    <input class="legal-agree__input" type="checkbox" id="legal-agree-hn-offer" name="legal_agree" value="1" required aria-describedby="legal-agree-hn-offer-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
+  </label>
+  <p class="legal-agree__error" id="legal-agree-hn-offer-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
+<div class="legal-agree hn-terms-agree">
+  <label class="legal-agree__label" for="hn-terms-offer">
+    <input class="legal-agree__input" type="checkbox" id="hn-terms-offer" name="hn_terms_agree" value="1" required aria-describedby="hn-terms-offer-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/#help-a-neighbor" target="_blank" rel="noopener">Help a Neighbor Terms</a>, and I understand Fox Valley Daily Digest is not responsible for any volunteer, the work done, or its outcome.</span>
+  </label>
+  <p class="legal-agree__error" id="hn-terms-offer-error" hidden role="alert">Please confirm you have read and agree to the Help a Neighbor Terms, and that you understand Fox Valley Daily Digest is not responsible for any volunteer, the work done, or its outcome.</p>
+</div>
+<button class="btn btn--gold nb-submit" type="submit">Post My Offer</button></form></details>
+          <div class="nb-thanks hn-thanks" hidden tabindex="-1" role="status">
+            <p class="nb-thanks__label" data-hn-thanks-label>Received</p>
+            <p data-hn-thanks-msg></p>
+            <p data-hn-thanks-link hidden><span data-hn-thanks-linktext></span> <a href="#" data-hn-private></a></p>
+            <p><button class="btn" type="button" data-hn-close>Done</button></p>
+          </div>
+          <template id="hn-relay-tpl"><form class="nb-relay hn-relay" method="post" action="/api/help-neighbor.php"><p class="nb-relay__note" data-hn-note>Your message goes to them privately by email. Your details aren’t shown on the site.</p><div class="nb-row"><div class="field"><label>Your First Name<input name="name" maxlength="40" required autocomplete="given-name"></label></div><div class="field"><label>Your Town<select name="city" required><option value="">Choose a town</option><option value="batavia">Batavia</option><option value="geneva">Geneva</option><option value="st-charles">St. Charles</option></select></label></div></div><div class="field"><label>Your Email or Phone <span class="nb-opt">(shared privately)</span><input name="contact" maxlength="254" required></label></div><div class="field"><label>Message<textarea name="message" rows="3" maxlength="500" required></textarea></label></div><div class="nb-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="relay_id" value=""><p class="nb-form__error" role="alert" hidden></p><div class="legal-agree">
+  <label class="legal-agree__label" for="legal-agree-hn-relay-__ID__">
+    <input class="legal-agree__input" type="checkbox" id="legal-agree-hn-relay-__ID__" name="legal_agree" value="1" required aria-describedby="legal-agree-hn-relay-__ID__-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
+  </label>
+  <p class="legal-agree__error" id="legal-agree-hn-relay-__ID__-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
+<div class="legal-agree hn-terms-agree">
+  <label class="legal-agree__label" for="hn-terms-relay-__ID__">
+    <input class="legal-agree__input" type="checkbox" id="hn-terms-relay-__ID__" name="hn_terms_agree" value="1" required aria-describedby="hn-terms-relay-__ID__-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/#help-a-neighbor" target="_blank" rel="noopener">Help a Neighbor Terms</a>, and I understand Fox Valley Daily Digest is not responsible for any volunteer, the work done, or its outcome.</span>
+  </label>
+  <p class="legal-agree__error" id="hn-terms-relay-__ID__-error" hidden role="alert">Please confirm you have read and agree to the Help a Neighbor Terms, and that you understand Fox Valley Daily Digest is not responsible for any volunteer, the work done, or its outcome.</p>
+</div>
+<button class="btn btn--gold" type="submit">Send Message</button></form></template>
+        </div>
+        <div class="nb-thanks" hidden tabindex="-1" role="status">
+          <p class="nb-thanks__label" data-nb-thanks-label>Received</p>
+          <p data-nb-thanks-msg></p>
+          <p data-nb-thanks-link hidden>Save this private link to mark your pet Reunited: <a href="#" data-nb-reunite></a></p>
+          <p><button class="btn" type="button" data-nb-again>Post Another</button></p>
+        </div>
+        <template id="nb-relay-tpl">
+          <form class="nb-relay" method="post" action="/api/neighbors.php">
+            <p class="nb-relay__note">Your message goes to the Digest team, who pass it to the owner. Your details aren’t shown publicly.</p>
+            <div class="nb-row"><div class="field"><label>Your Name<input name="name" maxlength="80" required autocomplete="name"></label></div>
+            <div class="field"><label>Email or Phone<input name="contact" maxlength="254" required></label></div></div>
+            <div class="field"><label>Message<textarea name="message" rows="3" maxlength="500" required></textarea></label></div>
+            <div class="nb-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+            <input type="hidden" name="relay_id" value="">
+            <p class="nb-form__error" role="alert" hidden></p>
+<div class="legal-agree">
+  <label class="legal-agree__label" for="legal-agree-nb-relay">
+    <input class="legal-agree__input" type="checkbox" id="legal-agree-nb-relay" name="legal_agree" value="1" required aria-describedby="legal-agree-nb-relay-error">
+    <span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span>
+  </label>
+  <p class="legal-agree__error" id="legal-agree-nb-relay-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
+</div>
+            <button class="btn btn--gold" type="submit">Send Message</button>
+          </form>
+        </template>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        <a href="../">Home</a>
+        · <a href="../polls/">This week’s poll</a>
+        · <a href="../ask/">Ask the Digest</a>
+        · <a href="../submit/">Submit an event or tip</a>
+        · <a href="./">Community Board</a>
+        · <a href="../photos/">Reader Photos</a>
+        · <a href="../photos/">Photo Gallery</a>
+        · <a href="../games/">Games</a>
+        · <a href="../for-sale/">Local Items for Sale</a>
+        · <a href="../newsletter.html">Weekend newsletter</a>
+      </p>
+      <div class="footer__legal">
+        <p>© 2026 Fox Valley Daily Digest · America/Chicago · <a href="../legal/">Legal</a></p>
+        <p>Community Board posts come from readers and are not verified by the Digest. Report anything that doesn’t belong.</p>
+      </div>
+    </div>
+  </footer>
+  <script type="application/json" id="nb-data">{"items": []}</script>
+</body>
+</html>

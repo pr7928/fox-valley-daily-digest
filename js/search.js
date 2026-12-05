@@ -224,22 +224,6 @@
     .then(loadFirst)
     .then(function (data) {
       var rows = asRows(data);
-      /* Live community posts (event/tip submissions) are searchable the minute they publish, not after the next daily build. */
-      return load("/data/community.json?t=" + Math.floor(Date.now() / 30000)).then(function (cj) {
-        var seen = {};
-        rows.forEach(function (r) { if (r.kind === "community") seen[String(r.t || "").toLowerCase() + "|" + (r.u || "")] = 1; });
-        ((cj && cj.items) || []).forEach(function (it) {
-          if (!it || !it.title || !it.section) return;
-          var u = "sections/" + it.section + ".html#community";
-          if (seen[String(it.title).toLowerCase() + "|" + u]) return;
-          var city = { batavia: "Batavia", geneva: "Geneva", "st-charles": "St. Charles", all: "Batavia, Geneva, St. Charles" }[it.city] || "";
-          var body = [it.description, it.location, it.org ? "Submitted by " + it.org : ""].filter(Boolean).join(" · ");
-          rows.push({ t: String(it.title), s: body, c: city, x: "From the community", d: String(it.starts || it.posted || "").slice(0, 10), u: u, kind: "community" });
-        });
-        return rows;
-      }, function () { return rows; });
-    })
-    .then(function (rows) {
       render(scoreRows(rows), rows);
     })
     .catch(function () { status.textContent = "Search is unavailable right now. Please try again."; });
