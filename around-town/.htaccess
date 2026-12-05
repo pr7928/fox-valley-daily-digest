@@ -1,0 +1,3 @@
+RewriteEngine On
+RewriteRule ^$ /around-the-valley/ [R=301,L]
+RewriteRule ^(.+)$ /around-the-valley/$1 [R=301,L]

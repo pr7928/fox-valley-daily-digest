@@ -1,4 +1,4 @@
-/* Around Town (/around-town/). Instant in-page jumps; no smooth scrolling. */
+/* Around the Valley (/around-the-valley/). Instant in-page jumps; no smooth scrolling. */
 html:has(body.around-town-page) { scroll-behavior: auto !important; }
 
 .around-town-page section[id],

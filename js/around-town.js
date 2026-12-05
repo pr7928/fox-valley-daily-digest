@@ -1,4 +1,4 @@
-/* Around Town: town filters, lite YouTube, map pins. Jumps are instant (no smooth scroll). */
+/* Around the Valley: town filters, lite YouTube, map pins. Jumps are instant (no smooth scroll). */
 (function () {
   "use strict";
   var root = document.querySelector("[data-around-town]");
