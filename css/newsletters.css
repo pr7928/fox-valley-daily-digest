@@ -85,14 +85,75 @@ html:has(body.newsletters-page) { scroll-behavior: smooth; }
   }
   .nl-intro { grid-column: 1; grid-row: 1; min-width: 0; }
   .nl-layout > #signup { grid-column: 1; grid-row: 2; min-width: 0; }
-  .nl-layout > #manage { grid-column: 1; grid-row: 3; min-width: 0; align-self: start; }
+  .nl-layout > #manage { grid-column: 1; grid-row: 3; min-width: 0; align-self: start; margin-bottom: 0; }
+  .nl-layout { margin-bottom: 1.4rem; }
   .nl-sidebar {
     grid-column: 2;
-    /* Row 2 is the Sign Up card: tops must line up, not the page heading. */
+    /* Rows 2–3: top with Sign Up, bottom with Manage My Newsletters. */
     grid-row: 2 / -1;
-    align-self: start;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
   }
-  .nl-info { margin: 0; }
+  .nl-info {
+    margin: 0;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  /* Ad fills leftover space and sits on the Manage box's bottom edge. */
+  .nl-ad-slot {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    container-type: size;
+  }
+  .nl-ad-slot > .nl-ad--rect { display: none; }
+  .nl-ad-slot > .nl-ad--half {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .nl-ad-slot > .nl-ad--half .ad--half {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 600px;
+    width: 100%;
+    max-width: none;
+  }
+  @container (max-height: 599px) {
+    .nl-ad-slot > .nl-ad--half { display: none; }
+    .nl-ad-slot > .nl-ad--rect {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      padding: 0;
+    }
+    .nl-ad-slot > .nl-ad--rect .ad--rect {
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 250px;
+      width: 100%;
+      max-width: none;
+    }
+  }
+}
+@media (max-width: 1023px) {
+  .newsletters-page .nl-ad--half { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .nl-item, .nl-submit { transition: none; } }
 
