@@ -2,9 +2,10 @@
 /**
  * Website Design Services inquiries (/web-design/): shared helpers.
  *
- * A small-business owner fills in a contact form (Website Design on /web-design/, or Photo and Video on
- * /paid-services/); the inquiry is stored PRIVATELY in the MySQL table webdesign_inquiries, with a
- * service field of web-design or photo-video (never written to any web-readable file or JSON feed). Nothing is posted anywhere and
+ * A small-business owner fills in a contact form (Website Design on /web-design/, or Photo and Video,
+ * Website Health Check Report or Monthly Website Watch on /paid-services/); the inquiry is stored
+ * PRIVATELY in the MySQL table webdesign_inquiries, with a service field of web-design, photo-video
+ * or website-care (never written to any web-readable file or JSON feed). Nothing is posted anywhere and
  * NO email is sent. The box reads the inbox with fox-valley-digest/webdesign_queue.py (list/show/set), and a
  * fire-and-forget "webdesign.submitted" webhook (same plumbing as fsbo.submitted) wakes the fast-handling routine.
  *
@@ -50,6 +51,12 @@ const WD_CONTACT_METHODS = [
 const WD_SERVICES = [
     'web-design' => 'Website Design',
     'photo-video' => 'Photo and Video Services',
+    'website-care' => 'Website Health Check or Monthly Watch',
+];
+const WD_CARE_NEEDS = [
+    'health-report' => 'Website Health Check Report',
+    'monthly-watch' => 'Monthly Website Watch',
+    'not-sure' => 'Not Sure Yet, I Would Like Advice',
 ];
 const WD_PHOTO_NEEDS = [
     'business-photos' => 'Business Photography',
@@ -106,7 +113,7 @@ function wd_ensure_service_column(PDO $pdo): void {
 }
 
 function wd_needs_map(): array {
-    return WD_NEEDS + WD_PHOTO_NEEDS;
+    return WD_NEEDS + WD_PHOTO_NEEDS + WD_CARE_NEEDS;
 }
 
 function wd_db(): PDO {

@@ -19,3 +19,63 @@
 .paidservices-page .ps-meet { max-width: 42rem; margin: 1rem 0 0; }
 .paidservices-page .ps-meet p { font: 400 1.02rem/1.5 var(--font-body); margin: 0; color: var(--ink); }
 .paidservices-page #pv-contact .ps-meet { margin: 0 0 1.2rem; }
+
+.paidservices-page .ps-compare-note {
+  font: 600 1.08rem/1.45 var(--font-body);
+  color: var(--navy);
+  background: var(--batavia-accent);
+  border-left: 5px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  margin: 0 0 1.2rem;
+  max-width: 46rem;
+}
+.paidservices-page .ps-compare-title {
+  font: 600 clamp(1.25rem, 3vw, 1.55rem)/1.2 var(--font-display);
+  color: var(--navy);
+  margin: 1.6rem 0 0.8rem;
+}
+.paidservices-page .ps-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin: 0 0 0.4rem;
+  align-items: stretch;
+}
+.paidservices-page .ps-compare__col {
+  background: var(--paper);
+  border: 1px solid var(--card-border);
+  border-top: 4px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.15rem 1.15rem;
+  min-width: 0;
+  box-shadow: 0 6px 18px rgba(11, 61, 92, 0.06);
+}
+.paidservices-page .ps-compare__head {
+  font: 600 1.2rem/1.25 var(--font-display);
+  color: var(--navy);
+  margin: 0 0 0.7rem;
+}
+.paidservices-page .ps-compare__col dl { margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.paidservices-page .ps-compare__col dt {
+  font: 700 0.88rem/1.3 var(--font-ui);
+  color: var(--navy-deep);
+  margin: 0 0 0.15rem;
+  letter-spacing: 0.01em;
+}
+.paidservices-page .ps-compare__col dd {
+  font: 400 0.98rem/1.5 var(--font-body);
+  color: var(--ink);
+  margin: 0;
+}
+.paidservices-page .wd-contact { margin-top: 1.4rem; }
+@media (max-width: 700px) {
+  .paidservices-page .ps-compare { grid-template-columns: 1fr; }
+}
+
+.paidservices-page #website-care-form,
+.paidservices-page #health-check,
+.paidservices-page #monthly-watch,
+.paidservices-page #which-one {
+  scroll-margin-top: calc(var(--header-h) + 0.5rem);
+}

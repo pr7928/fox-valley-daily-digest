@@ -3,7 +3,7 @@
  * Public Website Design Services endpoint (JSON). Sends NO email.
  *   GET  ?action=token     signed form token (bot check)
  *   POST action=inquiry    contact form -> private row in webdesign_inquiries
- *                          (service=web-design|photo-video; + wake event, never for TEST)
+ *                          (service=web-design|photo-video|website-care; + wake event, never for TEST)
  * Fail closed: flagged or unscreenable text is refused and nothing is stored.
  */
 declare(strict_types=1);
@@ -64,7 +64,13 @@ if ($service === '') {
 if (!isset(WD_SERVICES[$service])) {
     wd_fail('Please choose a service.');
 }
-$needMap = $service === 'photo-video' ? WD_PHOTO_NEEDS : WD_NEEDS;
+if ($service === 'photo-video') {
+    $needMap = WD_PHOTO_NEEDS;
+} elseif ($service === 'website-care') {
+    $needMap = WD_CARE_NEEDS;
+} else {
+    $needMap = WD_NEEDS;
+}
 
 $name = submit_clean((string)($_POST['name'] ?? ''), 80);
 $business = submit_clean((string)($_POST['business'] ?? ''), 100);
@@ -101,6 +107,14 @@ $siteUrl = '';
 if ($service === 'photo-video') {
     $hasSite = 'no';
     $budget = '';
+} elseif ($service === 'website-care') {
+    $hasSite = 'yes';
+    $budget = '';
+    $n = wd_normalize_site($siteRaw);
+    if ($n === null || $n === '') {
+        wd_fail('Please enter your website address, like yourshop.com.');
+    }
+    $siteUrl = $n;
 } else {
     if ($hasSite !== 'yes' && $hasSite !== 'no') {
         wd_fail('Please tell us whether your business has a website.');
@@ -165,7 +179,9 @@ legal_consent_record($pdo, 'webdesign', (string)$id, $ipHash);
 if (!$isTest) {
     wd_queue_webhook($pdo, $id, $town, $service);
 }
-$thanks = $service === 'photo-video'
-    ? 'Thanks! Your note is in. You will hear back soon.'
-    : 'Thanks! Your note is in. You will hear back soon about setting up a free intro meeting.';
+if ($service === 'web-design') {
+    $thanks = 'Thanks! Your note is in. You will hear back soon about setting up a free intro meeting.';
+} else {
+    $thanks = 'Thanks! Your note is in. You will hear back soon.';
+}
 poll_json(['ok' => true, 'message' => $thanks]);
