@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    if (!location.hash && "scrollRestoration" in history) history.scrollRestoration = "manual";
+  </script>
   <title>Become a Sponsor · Fox Valley Daily Digest</title>
   <meta name="description" content="Sponsor Fox Valley Daily Digest and reach readers in Batavia, Geneva, and St. Charles. Tell us about your business — we will follow up within two business days. This is an inquiry, not a commitment.">
   <link rel="canonical" href="https://foxvalleydailydigest.com/sponsor/">
@@ -17,8 +20,8 @@
   <link rel="manifest" href="/manifest.json">
   <link rel="stylesheet" href="../css/styles.css?v=104">
   <link rel="stylesheet" href="../css/sponsor-form.css?v=104">
-  <script src="../js/sponsor.js?v=103" defer></script>
-  <script src="../js/main.js?v=103" defer></script>
+  <script src="../js/sponsor.js?v=105" defer></script>
+  <script src="../js/main.js?v=105" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -178,6 +181,7 @@
             <div class="spn-checks">
               <label class="spn-check"><input type="checkbox" name="placements[]" value="homepage"><span>Homepage Sponsor Strip</span></label>
               <label class="spn-check"><input type="checkbox" name="placements[]" value="newsletter"><span>Our Newsletters</span></label>
+              <label class="spn-check spn-check--noted"><input type="checkbox" name="placements[]" value="midweek"><span>Midweek Bites Newsletter</span><small class="spn-check__note">The single sponsor banner in the Wednesday Midweek Bites email.</small></label>
               <label class="spn-check"><input type="checkbox" name="placements[]" value="sections"><span>Specific Section Page(s)</span></label>
               <label class="spn-check"><input type="checkbox" name="placements[]" value="event"><span>Event/Seasonal Sponsorship</span></label>
               <label class="spn-check spn-check--noted"><input type="checkbox" name="placements[]" value="sidebar-square"><span>Sidebar Ad (Square)</span><small class="spn-check__note">Shown on every page with a sidebar.</small></label>

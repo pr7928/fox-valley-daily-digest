@@ -1,4 +1,11 @@
 (function () {
+  /* Land at the top of /sponsor/ when there is no #hash (Paul, Dec. 4, 2026).
+     Placement query params still pre-check the form; they must not scroll or focus. */
+  if (!window.location.hash) {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+  }
+
   function ready(fn) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
     else fn();
@@ -33,7 +40,9 @@
     for (var s = 0; s < sectionBoxes.length; s++) sectionBoxes[s].addEventListener("change", syncSections);
     syncSections();
 
-    /* Pre-check placement boxes from ?placement=connect or ?placement=event,connect */
+    /* Pre-check placement boxes from ?placement=connect or ?placement=event,connect.
+       Keep the boxes checked so the inquiry form is prefilled. Do not scroll
+       or focus on load — Learn More should open this page at the very top. */
     (function preselectPlacements() {
       var params = new URLSearchParams(window.location.search);
       var values = [];
@@ -44,11 +53,19 @@
         });
       });
       if (!values.length) return;
+      var aliases = {
+        sidebar: ["sidebar-square"],
+        banner: ["event"],
+        newsletter_batavia: ["newsletter"],
+        newsletter_geneva: ["newsletter"],
+        newsletter_stcharles: ["newsletter"]
+      };
       var boxes = form.querySelectorAll("[name='placements[]']");
       var any = false;
       values.forEach(function (v) {
+        var want = [v].concat(aliases[v] || []);
         for (var i = 0; i < boxes.length; i++) {
-          if (boxes[i].value === v) {
+          if (want.indexOf(boxes[i].value) !== -1) {
             boxes[i].checked = true;
             any = true;
           }
@@ -56,10 +73,6 @@
       });
       if (!any) return;
       syncSections();
-      var field = boxes[0] && boxes[0].closest("fieldset");
-      if (field && field.scrollIntoView) {
-        field.scrollIntoView({ block: "nearest", behavior: "smooth" });
-      }
     })();
 
     if (msg && count) {
