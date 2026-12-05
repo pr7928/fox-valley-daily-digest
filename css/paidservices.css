@@ -5,8 +5,7 @@
 .ps-card__title { font: 600 clamp(1.35rem, 3vw, 1.7rem)/1.2 var(--font-display); color: var(--navy); margin: 0 0 0.55rem; overflow-wrap: anywhere; }
 .ps-card p { font: 400 1.02rem/1.55 var(--font-body); color: var(--ink); margin: 0 0 0.8rem; }
 .ps-card .ps-card__actions { margin: auto 0 0; padding-top: 0.4rem; display: flex; }
-.ps-card__actions .btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0.7rem 1.5rem; font-size: 1.02rem; }
-#website-care .ps-card__actions .btn { width: 100%; }
+.ps-card__actions .btn { min-height: 48px; width: 100%; display: inline-flex; align-items: center; justify-content: center; padding: 0.7rem 1.5rem; font-size: 1.02rem; }
 .paidservices-page .wd-steps--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 700px) {
   .ps-grid { grid-template-columns: 1fr; }
@@ -17,8 +16,16 @@
   .paidservices-page .wd-steps--three { grid-template-columns: 1fr; }
 }
 
-.paidservices-page .ps-meet { max-width: 42rem; margin: 1rem 0 0; }
-.paidservices-page .ps-meet p { font: 400 1.02rem/1.5 var(--font-body); margin: 0; color: var(--ink); }
+.paidservices-page .ps-meet {
+  max-width: 42rem;
+  margin: 1rem 0 0;
+  background: var(--paper);
+  color: var(--navy);
+  border: 1px solid var(--gold-soft);
+  border-left: 5px solid var(--gold);
+}
+.paidservices-page .ps-meet p { font: 400 1.02rem/1.5 var(--font-body); margin: 0; color: var(--navy); }
+.paidservices-page .section--paper .ps-meet { background: var(--cream); }
 .paidservices-page #pv-contact .ps-meet { margin: 0 0 1.2rem; }
 
 .paidservices-page .ps-compare-note {
@@ -77,6 +84,78 @@
 .paidservices-page #website-care-form,
 .paidservices-page #health-check,
 .paidservices-page #monthly-watch,
-.paidservices-page #which-one {
+.paidservices-page #which-one,
+.paidservices-page #advertising,
+.paidservices-page #logo-design,
+.paidservices-page #logo-design-form,
+.paidservices-page #example-project {
   scroll-margin-top: calc(var(--header-h) + 0.5rem);
+}
+
+.paidservices-page .ps-work {
+  margin: 1.6rem 0 0;
+  background: var(--cream);
+  border: 1px solid var(--card-border);
+  border-top: 4px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.2rem 1.3rem;
+  box-shadow: 0 6px 18px rgba(11, 61, 92, 0.06);
+}
+.paidservices-page .section--paper .ps-work { background: var(--cream); }
+.paidservices-page .ps-work__title {
+  font: 600 clamp(1.25rem, 3vw, 1.55rem)/1.2 var(--font-display);
+  color: var(--navy);
+  margin: 0 0 0.85rem;
+}
+.paidservices-page .ps-work__link { display: block; color: inherit; text-decoration: none; }
+.paidservices-page .ps-work__link:hover .ps-work__caption,
+.paidservices-page .ps-work__link:focus-visible .ps-work__caption { color: var(--navy); }
+.paidservices-page .ps-work__link:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: var(--radius-sm); }
+.paidservices-page .ps-work__shots {
+  position: relative;
+  margin: 0 0 1rem;
+}
+.paidservices-page .ps-work__desktop { display: block; }
+.paidservices-page .ps-work__desktop img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--card-border);
+  background: var(--paper);
+}
+.paidservices-page .ps-work__phone {
+  display: none;
+}
+.paidservices-page .ps-work__caption {
+  font: 400 1.02rem/1.55 var(--font-body);
+  color: var(--ink);
+  margin: 0 0 0.9rem;
+  max-width: 46rem;
+}
+.paidservices-page .ps-work__caption strong { font-weight: 700; color: var(--navy); }
+.paidservices-page .ps-work__cta { margin: 0; }
+.paidservices-page .ps-work__cta .btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0.7rem 1.5rem; font-size: 1.02rem; }
+@media (min-width: 701px) {
+  .paidservices-page .ps-work__shots { padding-right: 4.5rem; }
+  .paidservices-page .ps-work__phone {
+    display: block;
+    position: absolute;
+    right: 0;
+    bottom: -0.6rem;
+    width: 22%;
+    max-width: 8.5rem;
+    filter: drop-shadow(0 8px 18px rgba(11, 61, 92, 0.22));
+  }
+  .paidservices-page .ps-work__phone img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0.7rem;
+    border: 3px solid #fff;
+    background: var(--paper);
+  }
+}
+@media (max-width: 700px) {
+  .paidservices-page .ps-work__cta .btn { width: 100%; }
 }

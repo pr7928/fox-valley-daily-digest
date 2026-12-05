@@ -3,7 +3,7 @@
  * Public Website Design Services endpoint (JSON). Sends NO email.
  *   GET  ?action=token     signed form token (bot check)
  *   POST action=inquiry    contact form -> private row in webdesign_inquiries
- *                          (service=web-design|photo-video|website-care; + wake event, never for TEST)
+ *                          (service=web-design|photo-video|website-care|logo-design; + wake event, never for TEST)
  * Fail closed: flagged or unscreenable text is refused and nothing is stored.
  */
 declare(strict_types=1);
@@ -68,6 +68,8 @@ if ($service === 'photo-video') {
     $needMap = WD_PHOTO_NEEDS;
 } elseif ($service === 'website-care') {
     $needMap = WD_CARE_NEEDS;
+} elseif ($service === 'logo-design') {
+    $needMap = WD_LOGO_NEEDS;
 } else {
     $needMap = WD_NEEDS;
 }
@@ -104,7 +106,7 @@ if (!isset(WD_TOWNS[$town])) {
     wd_fail('Please choose your town.');
 }
 $siteUrl = '';
-if ($service === 'photo-video') {
+if ($service === 'photo-video' || $service === 'logo-design') {
     $hasSite = 'no';
     $budget = '';
 } elseif ($service === 'website-care') {

@@ -58,7 +58,9 @@
         banner: ["event"],
         newsletter_batavia: ["newsletter"],
         newsletter_geneva: ["newsletter"],
-        newsletter_stcharles: ["newsletter"]
+        newsletter_stcharles: ["newsletter"],
+        /* From /paid-services/ "See Ad Packages": open at the top, do not pre-check a box. */
+        "paid-services": []
       };
       var boxes = form.querySelectorAll("[name='placements[]']");
       var any = false;
