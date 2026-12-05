@@ -44,6 +44,26 @@ if ($id === '') {
 if ($id !== '' && is_array($data) && isset($data['events'])) {
     foreach ($data['events'] as $e) { if (($e['id'] ?? '') === $id) { $ev = $e; break; } }
 }
+// Reader-submitted events (id c12) live in data/community.json, not events.json.
+if (!$ev && preg_match('/^c([0-9]+)$/i', $id, $m)) {
+    require_once __DIR__ . '/submit-lib.php';
+    $cid = (int)$m[1];
+    $cj = is_file(submit_json_path()) ? json_decode((string)file_get_contents(submit_json_path()), true) : null;
+    $found = null;
+    foreach (($cj['items'] ?? []) as $it) {
+        if (is_array($it) && (int)($it['id'] ?? 0) === $cid && ($it['kind'] ?? '') === 'event') {
+            $found = $it;
+            break;
+        }
+    }
+    if ($found) {
+        if (!isset($found['lat'])) {
+            $rows = submit_attach_geo([$found], false);
+            $found = $rows[0] ?? $found;
+        }
+        $ev = submit_map_event($found);
+    }
+}
 if (!$ev) {
     http_response_code(404);
     header('Content-Type: text/plain; charset=utf-8');

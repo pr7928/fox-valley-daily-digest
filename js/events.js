@@ -5,6 +5,20 @@
 
   var DATA_URL = "../data/events.json";
   var ICS_URL = "../api/event-ics.php?id=";
+  var COMMUNITY_URL = "/data/community.json";
+  var COMMUNITY_GEO_URL = "/data/community-geo.json";
+  var COMMUNITY_GEO_API = "/api/community-geo.php";
+  var TOWN_CENTER = {
+    "Batavia": { lat: 41.851976, lng: -88.308207 },
+    "Geneva": { lat: 41.886451, lng: -88.308889 },
+    "St. Charles": { lat: 41.914156, lng: -88.313159 }
+  };
+  var SECTION_CAT = {
+    "schools": "Schools", "parks": "Parks & Nature", "forest-preserve": "Parks & Nature",
+    "library": "Library", "city-events": "Community", "local-business": "Community",
+    "attractions": "Community", "city-business": "Community", "impacts": "Community",
+    "trending-news": "Community", "kane-county": "Community", "new-illinois-laws": "Community"
+  };
   var TOWN_SLUG = { "Batavia": "batavia", "Geneva": "geneva", "St. Charles": "st-charles" };
   var SLUG_TOWN = { "batavia": "Batavia", "geneva": "Geneva", "st-charles": "St. Charles" };
   var TOWN_COLOR = { "Batavia": "#0B6E6B", "Geneva": "#8B3044", "St. Charles": "#1B4F91" };
@@ -135,7 +149,7 @@
   }
   function matches(e, r) {
     if (ended(e)) return false;
-    if (S.town && TOWN_SLUG[e.town] !== S.town) return false;
+    if (S.town && TOWN_SLUG[e.town] !== S.town && !e.everywhere) return false;
     if (S.fam && !e.family_friendly) return false;
     if (S.free && !e.free) return false;
     if (S.cat && slug(e.category) !== S.cat) return false;
@@ -145,6 +159,15 @@
   function applyFilters() {
     var r = range();
     FILTERED = ALL.filter(function (e) { return matches(e, r); });
+    FILTERED.sort(function (a, b) {
+      var ak = a.d1 < TODAY ? TODAY : a.d1, bk = b.d1 < TODAY ? TODAY : b.d1;
+      if (ak !== bk) return ak < bk ? -1 : 1;
+      if (a.m1 == null && b.m1 == null) return (a.title || "").localeCompare(b.title || "");
+      if (a.m1 == null) return -1;
+      if (b.m1 == null) return 1;
+      if (a.m1 !== b.m1) return a.m1 - b.m1;
+      return (a.title || "").localeCompare(b.title || "");
+    });
     return r;
   }
 
@@ -198,6 +221,7 @@
     if (e.free) ul.appendChild(el("li", { "class": "ev-tag ev-tag--free", text: "Free" }));
     if (e.family_friendly) ul.appendChild(el("li", { "class": "ev-tag ev-tag--family", text: "Family Friendly" }));
     ul.appendChild(el("li", { "class": "ev-tag", text: e.category }));
+    if (e.submitted) ul.appendChild(el("li", { "class": "ev-tag ev-tag--submitted", text: "Reader Submitted" }));
     return ul;
   }
   function detailsLink(e) {
@@ -653,6 +677,115 @@
     if (location.hash === "#submit-event") setTimeout(function () { jumpToSubmit(); }, 80);
   }
 
+  function splitLocation(loc) {
+    var raw = String(loc || "").replace(/\s+[-–—]\s+[A-Za-z][^-]*$/, "").trim();
+    if (!raw) return { venue: "", address: "" };
+    var m = raw.match(/^([^,]+),\s+(\d[\s\S]*)$/);
+    if (m) return { venue: m[1].trim(), address: m[2].trim() };
+    return { venue: raw, address: raw };
+  }
+  function chicagoOffset(iso) {
+    var day = String(iso || "").slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return String(iso || "");
+    var y = +day.slice(0, 4), mo = +day.slice(5, 7), d = +day.slice(8, 10);
+    function nthSunday(year, month, n) {
+      var first = new Date(Date.UTC(year, month - 1, 1));
+      var day1 = 1 + ((7 - first.getUTCDay()) % 7);
+      return day1 + (n - 1) * 7;
+    }
+    var dst = (mo > 3 && mo < 11) || (mo === 3 && d >= nthSunday(y, 3, 2)) || (mo === 11 && d < nthSunday(y, 11, 1));
+    var t = String(iso).length > 10 ? String(iso).slice(10) : "T00:00:00";
+    if (t.charAt(0) !== "T") t = "T" + t;
+    if (!/T\d{2}:\d{2}/.test(t)) t = "T00:00:00";
+    if (t.length < 9) t += ":00";
+    return day + t.slice(0, 9) + (dst ? "-05:00" : "-06:00");
+  }
+  function communityEvents(payload, geo) {
+    var out = [], items = (payload && payload.items) || [], i;
+    geo = geo || {};
+    for (i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (!it || it.kind !== "event" || !it.starts) continue;
+      var town = SLUG_TOWN[it.city] || "";
+      var loc = splitLocation(it.location || "");
+      var hit = geo[it.id] || geo[String(it.id)] || {};
+      if (hit.town && TOWN_SLUG[hit.town]) town = hit.town;
+      if (it.geo_town && TOWN_SLUG[it.geo_town]) town = it.geo_town;
+      var lat = it.lat != null ? +it.lat : (hit.lat != null ? +hit.lat : null);
+      var lng = it.lng != null ? +it.lng : (hit.lng != null ? +hit.lng : null);
+      var approx = !!(it.approx || hit.approx);
+      if (lat == null || lng == null) {
+        var c = TOWN_CENTER[town] || TOWN_CENTER.Geneva;
+        lat = c.lat;
+        lng = c.lng;
+        approx = true;
+        if (!town) town = "Geneva";
+      }
+      if (!town) town = "Geneva";
+      var allDay = !/T\d{2}:\d{2}/.test(String(it.starts));
+      out.push({
+        id: "c" + it.id,
+        title: it.title || "Community Event",
+        start: chicagoOffset(it.starts),
+        end: null,
+        all_day: allDay,
+        time_listed: !allDay,
+        venue: loc.venue || town,
+        address: loc.address,
+        lat: lat,
+        lng: lng,
+        approx: approx,
+        town: town,
+        url: it.link || "",
+        source: "Reader submitted" + (it.org ? " · " + it.org : ""),
+        description: it.description || "",
+        family_friendly: false,
+        free: false,
+        category: SECTION_CAT[it.section] || "Community",
+        submitted: true,
+        everywhere: it.city === "all"
+      });
+    }
+    return out;
+  }
+  function getJSON(url, cb) {
+    var x = new XMLHttpRequest();
+    x.open("GET", url);
+    x.onload = function () {
+      if (x.status !== 200) { cb(null); return; }
+      try { cb(JSON.parse(x.responseText)); } catch (err) { cb(null); }
+    };
+    x.onerror = function () { cb(null); };
+    x.send();
+  }
+  function openHash() {
+    var h = (location.hash || "").replace(/^#/, "");
+    if (h.indexOf("ev-") !== 0) return;
+    var e = BY_ID[h.slice(3)];
+    if (!e) return;
+    if (e.lat != null) showOnMap(e);
+    else {
+      var node = document.getElementById("ev-" + e.id);
+      if (node && node.scrollIntoView) node.scrollIntoView({ block: "center" });
+    }
+  }
+  function applyGeo(geo) {
+    var changed = false;
+    ALL.forEach(function (e) {
+      if (!e.submitted) return;
+      var id = String(e.id).replace(/^c/, "");
+      var hit = geo[id] || geo[e.id];
+      if (!hit || hit.lat == null) return;
+      if (e.lat !== hit.lat || e.lng !== hit.lng || !!e.approx !== !!hit.approx) {
+        e.lat = hit.lat;
+        e.lng = hit.lng;
+        e.approx = !!hit.approx;
+        if (hit.town && TOWN_SLUG[hit.town]) e.town = hit.town;
+        changed = true;
+      }
+    });
+    if (changed) render(true);
+  }
   function start(data) {
     ALL = (data.events || []).map(prep).filter(function (e) { return TOWN_SLUG[e.town]; });
     ALL.forEach(function (e) { BY_ID[e.id] = e; CATS[slug(e.category)] = e.category; });
@@ -673,17 +806,31 @@
     if (mapReady) setTimeout(function () { map.invalidateSize(); renderMap(); }, 60);
     var src = $("#ev-updated");
     if (src && data.generated_at) src.textContent = "List updated " + data.generated_at.slice(0, 10) + " (America/Chicago).";
+    setTimeout(openHash, 400);
   }
 
   function load() {
-    var x = new XMLHttpRequest();
-    x.open("GET", DATA_URL + "?v=" + (root.getAttribute("data-v") || "1"));
-    x.onload = function () {
-      if (x.status !== 200) return fail();
-      try { start(JSON.parse(x.responseText)); } catch (e) { if (window.console) console.error(e); fail(); }
-    };
-    x.onerror = fail;
-    x.send();
+    var evData = null, comm = null, geo = {}, left = 3;
+    function tick() {
+      if (--left > 0) return;
+      if (!evData) return fail();
+      evData.events = (evData.events || []).concat(communityEvents(comm, geo));
+      start(evData);
+      var missing = ((comm && comm.items) || []).some(function (it) {
+        return it && it.kind === "event" && !((geo[it.id] || geo[String(it.id)] || it).lat);
+      });
+      if (!missing) return;
+      getJSON(COMMUNITY_GEO_API + "?t=" + Date.now(), function (d) {
+        if (d && d.items) applyGeo(d.items);
+      });
+    }
+    var bust = "?t=" + Math.floor(Date.now() / 30000);
+    getJSON(DATA_URL + "?v=" + (root.getAttribute("data-v") || "1"), function (d) { evData = d; tick(); });
+    getJSON(COMMUNITY_URL + bust, function (d) { comm = d; tick(); });
+    getJSON(COMMUNITY_GEO_URL + bust, function (d) {
+      geo = (d && d.items) ? d.items : (d || {});
+      tick();
+    });
   }
   function fail() { $("#ev-loading").hidden = true; $("#ev-error").hidden = false; }
   load();

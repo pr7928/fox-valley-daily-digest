@@ -13,25 +13,33 @@ function submit_h(string $s): string {
 }
 
 /** Finish the request: JSON for the enhanced form, a small HTML page for no-JS posts. */
-function submit_done(bool $ok, string $state, string $message, string $section = '', int $code = 200): void {
+function submit_done(bool $ok, string $state, string $message, string $section = '', int $code = 200, array $extra = []): void {
     $page = ($section !== '' && isset(SUBMIT_SECTIONS[$section])) ? SUBMIT_SECTIONS[$section] : null;
+    $payload = array_merge([
+        'ok' => $ok,
+        'state' => $state,
+        'message' => $message,
+        'section' => $section,
+        'section_title' => $page[0] ?? '',
+        'section_url' => $page[1] ?? '',
+    ], $extra);
     if (poll_wants_json()) {
-        poll_json([
-            'ok' => $ok,
-            'state' => $state,
-            'message' => $message,
-            'section' => $section,
-            'section_title' => $page[0] ?? '',
-            'section_url' => $page[1] ?? '',
-        ], $ok ? 200 : $code);
+        poll_json($payload, $ok ? 200 : $code);
     }
     http_response_code($ok ? 200 : $code);
     header('Content-Type: text/html; charset=utf-8');
     header('Cache-Control: no-store');
     $title = $ok ? ($state === 'published' ? 'Posted — thank you!' : 'Received — thank you!') : 'Please check your submission';
     $links = '<a class="btn btn--gold" href="/submit/">' . ($ok ? 'Submit another' : 'Go back to the form') . '</a>';
-    if ($ok && $state === 'published' && $page) {
-        $links = '<a class="btn btn--gold" href="' . submit_h($page[1]) . '#community">See it on ' . submit_h($page[0]) . '</a> ' . $links;
+    if ($ok && $state === 'published') {
+        $see = '';
+        if (!empty($extra['map_url'])) {
+            $see .= '<a class="btn btn--gold" href="' . submit_h((string)$extra['map_url']) . '">See it on the Events Map</a> ';
+        }
+        if ($page) {
+            $see .= '<a class="btn btn--gold" href="' . submit_h($page[1]) . '#community">See it on ' . submit_h($page[0]) . '</a> ';
+        }
+        $links = $see . $links;
     }
     $back = $ok ? '' : '<p class="submit-result__hint">Tip: use your browser’s Back button to keep what you typed.</p>';
     echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -126,7 +134,14 @@ try {
     if ($prev !== false) {
         // Same sender, same title: don't store twice.
         if ($prev === 'published') {
-            submit_done(true, 'published', 'Thanks! This one is already posted on ' . SUBMIT_SECTIONS[$section][0] . '.', $section);
+            $extra = [];
+            $msg = 'Thanks! This one is already posted on ' . SUBMIT_SECTIONS[$section][0] . '.';
+            if ($kind === 'event') {
+                $extra['map_url'] = '/events/';
+                $extra['map_title'] = 'the Events Map';
+                $msg = 'Thanks! This one is already on the Events Map and on ' . SUBMIT_SECTIONS[$section][0] . '.';
+            }
+            submit_done(true, 'published', $msg, $section, 200, $extra);
         }
         submit_done(true, 'held', $heldMsg, $section);
     }
@@ -147,7 +162,16 @@ try {
         } catch (Throwable $e) {
             error_log('community.json write failed');
         }
-        submit_done(true, 'published', 'Thanks! Your ' . strtolower(SUBMIT_KINDS[$kind]) . ' is now posted on ' . SUBMIT_SECTIONS[$section][0] . '.', $section);
+        $newId = (int)$pdo->lastInsertId();
+        $extra = [];
+        $msg = 'Thanks! Your ' . strtolower(SUBMIT_KINDS[$kind]) . ' is now posted on ' . SUBMIT_SECTIONS[$section][0] . '.';
+        if ($kind === 'event') {
+            $extra['event_id'] = 'c' . $newId;
+            $extra['map_url'] = '/events/#ev-c' . $newId;
+            $extra['map_title'] = 'the Events Map';
+            $msg = 'Thanks! Your event is now on the Events Map and on ' . SUBMIT_SECTIONS[$section][0] . '.';
+        }
+        submit_done(true, 'published', $msg, $section, 200, $extra);
     }
     submit_done(true, 'held', $heldMsg, $section);
 } catch (Throwable $e) {

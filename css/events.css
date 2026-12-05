@@ -106,6 +106,7 @@
 .ev-tag--st-charles { background: var(--ev-stc); }
 .ev-tag--free { background: #E3F1E4; color: #1B5E20; }
 .ev-tag--family { background: #FFF1CF; color: #6B4E00; }
+.ev-tag--submitted { background: #F4EFE4; color: #5C4A2A; font-weight: 600; }
 .ev-card:has(.ev-tag--batavia) { border-left-color: var(--ev-batavia); }
 .ev-card:has(.ev-tag--geneva) { border-left-color: var(--ev-geneva); }
 .ev-card:has(.ev-tag--st-charles) { border-left-color: var(--ev-stc); }

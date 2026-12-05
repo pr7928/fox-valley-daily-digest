@@ -114,7 +114,25 @@
           var published = r.data.state === "published";
           label.textContent = published ? "Posted" : "Received";
           msg.textContent = r.data.message || "";
-          if (published && r.data.section_url) {
+          var sectionLink = thanks.querySelector("[data-thanks-section]");
+          if (sectionLink) sectionLink.hidden = true;
+          if (published && r.data.map_url) {
+            link.hidden = false;
+            link.setAttribute("href", r.data.map_url);
+            link.textContent = "See it on the Events Map";
+            if (r.data.section_url) {
+              if (!sectionLink) {
+                sectionLink = document.createElement("a");
+                sectionLink.className = "btn btn--gold";
+                sectionLink.setAttribute("data-thanks-section", "");
+                link.parentNode.insertBefore(document.createTextNode(" "), link.nextSibling);
+                link.parentNode.insertBefore(sectionLink, link.nextSibling.nextSibling || link.nextSibling);
+              }
+              sectionLink.hidden = false;
+              sectionLink.setAttribute("href", r.data.section_url + "#community");
+              sectionLink.textContent = "See it on " + (r.data.section_title || "the section page");
+            }
+          } else if (published && r.data.section_url) {
             link.hidden = false;
             link.setAttribute("href", r.data.section_url + "#community");
             link.textContent = "See it on " + (r.data.section_title || "the section page");
