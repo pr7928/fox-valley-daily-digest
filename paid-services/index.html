@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" id="top" tabindex="-1">
+<html lang="en" id="top" tabindex="-1" class="paidservices-html">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,11 +27,11 @@
   <meta property="og:title" content="Paid Services · Fox Valley Daily Digest">
   <meta property="og:description" content="Website design, business photography, short promo videos, event coverage, website health check reports, monthly website watch, and Founding Sponsor advertising for mom-and-pop shops in Batavia, Geneva and St. Charles, from the editor of the Fox Valley Daily Digest.">
   <meta property="og:image" content="https://foxvalleydailydigest.com/images/og-image.jpg">
-  <link rel="stylesheet" href="../css/styles.css?v=108">
-  <link rel="stylesheet" href="../css/webdesign.css?v=108">
-  <link rel="stylesheet" href="../css/paidservices.css?v=108">
-  <script src="../js/main.js?v=108" defer></script>
-  <script src="../js/webdesign.js?v=108" defer></script>
+  <link rel="stylesheet" href="../css/styles.css?v=109">
+  <link rel="stylesheet" href="../css/webdesign.css?v=109">
+  <link rel="stylesheet" href="../css/paidservices.css?v=109">
+  <script src="../js/main.js?v=109" defer></script>
+  <script src="../js/webdesign.js?v=109" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -39,7 +39,7 @@
     gtag('js', new Date());
     gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
   </script>
-  <link rel="stylesheet" href="../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../css/social.css?v=ce6af2c751"><link rel="stylesheet" href="../css/push.css?v=108"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=108" defer></script><script src="../js/legal-consent.js?v=108" defer></script>
+  <link rel="stylesheet" href="../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../css/social.css?v=ce6af2c751"><link rel="stylesheet" href="../css/push.css?v=109"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=109" defer></script><script src="../js/legal-consent.js?v=109" defer></script>
 </head>
 <body class="webdesign-page paidservices-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -367,7 +367,7 @@
             <h3 class="wd-sec-title" id="logo-form-title">Tell Me About Your Logo</h3>
             <p class="wd-sec-lead">Fill this in and I’ll get back to you. It takes a couple of minutes, and there’s no commitment.</p>
             <div class="wd-form-wrap">
-          <form class="submit-form" id="logo-form" data-wd-form method="post" action="/api/webdesign.php" novalidate>
+          <form class="submit-form" id="logo-form" data-wd-form method="post" action="/api/webdesign.php" enctype="multipart/form-data" novalidate>
             <input type="hidden" name="service" value="logo-design">
             <p class="submit-error" role="alert" hidden></p>
             <div class="submit-grid">
@@ -396,6 +396,23 @@
               </fieldset>
               <div class="sf sf--wide"><label for="logo-time">Best Time to Talk <span class="sf-opt">(optional)</span></label><input id="logo-time" name="best_time" type="text" maxlength="120" placeholder="Weekday mornings, or after 3 p.m."></div>
               <div class="sf sf--wide"><label for="logo-message">Anything Else You Want Me to Know? <span class="sf-opt">(optional)</span></label><textarea id="logo-message" name="message" rows="5" maxlength="1500" placeholder="Tell me a little about your business and what you have in mind for the logo."></textarea></div>
+              <fieldset class="wd-field sf--wide ps-inspo" id="logo-inspo">
+                <legend>Logos You Like (For Inspiration) <span class="sf-opt">(optional)</span></legend>
+                <p class="wd-help">Share a few logos you like for inspiration. I’ll design something original for your business, not a copy of someone else’s logo.</p>
+                <div class="sf">
+                  <label for="logo-inspo-images">Upload Up to 3 Images <span class="sf-opt">(optional, JPG, PNG or WebP, 5 MB each)</span></label>
+                  <input id="logo-inspo-images" name="inspo_images[]" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple data-wd-inspo-files>
+                  <p class="wd-help" data-wd-inspo-names hidden></p>
+                </div>
+                <div class="sf">
+                  <label for="logo-inspo-links">Links to Example Logos or Websites <span class="sf-opt">(optional)</span></label>
+                  <textarea id="logo-inspo-links" name="inspo_links" rows="3" maxlength="2000" placeholder="https://example.com/logo, or a website whose look you like"></textarea>
+                </div>
+                <div class="sf">
+                  <label for="logo-inspo-notes">What Do You Like About Them? <span class="sf-opt">(optional)</span></label>
+                  <textarea id="logo-inspo-notes" name="inspo_notes" rows="4" maxlength="1500" placeholder="Colors, style, fonts, or the overall feel."></textarea>
+                </div>
+              </fieldset>
             </div>
             <div class="wd-hp" aria-hidden="true"><label for="logo-hp">Leave this field blank</label><input type="text" id="logo-hp" name="hp_web" tabindex="-1" autocomplete="off"></div>
             <div class="legal-agree">

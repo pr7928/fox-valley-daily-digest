@@ -1,8 +1,9 @@
-/* Website Design, Photo/Video, and Website Care inquiry forms. ES5 for older iOS Safari.
+/* Website Design, Photo/Video, Website Care, and Logo Design inquiry forms. ES5 for older iOS Safari.
    Talks to /api/webdesign.php only. The form needs a signed token that is at least a few
    seconds old (bot check), so we fetch it on load. Photo/Video forms set a hidden
    service=photo-video field and omit the website questions. Website Care forms set
-   service=website-care and require a website address. */
+   service=website-care and require a website address. Logo Design forms may send optional
+   inspiration images as multipart/form-data. On /paid-services/, in-page scrolls are instant. */
 (function () {
   "use strict";
   var API = "/api/webdesign.php";
@@ -10,6 +11,14 @@
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function scrollBeh() {
+    return (document.body && document.body.classList.contains("paidservices-page")) ? "auto" : "smooth";
+  }
+  function scrollToEl(el, block) {
+    if (!el) return;
+    try { el.scrollIntoView({ block: block || "start", behavior: scrollBeh() }); } catch (e) { el.scrollIntoView(); }
+  }
 
   function bindForm(form) {
     var wrap = form.parentNode;
@@ -32,7 +41,7 @@
     function showError(msg, field) {
       errBox.textContent = msg;
       errBox.hidden = false;
-      try { errBox.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { errBox.scrollIntoView(); }
+      scrollToEl(errBox, "center");
       if (field) { try { field.focus({ preventScroll: true }); } catch (e) { field.focus(); } }
     }
     function clearError() { errBox.textContent = ""; errBox.hidden = true; }
@@ -84,6 +93,66 @@
       x.send(parts.join("&"));
     }
 
+    function sendForm(fields, fileInput, cb) {
+      var fd = new FormData();
+      Object.keys(fields).forEach(function (k) {
+        var v = fields[k];
+        if (v instanceof Array) { v.forEach(function (i) { fd.append(k + "[]", i); }); }
+        else { fd.append(k, v); }
+      });
+      if (fileInput && fileInput.files && fileInput.files.length) {
+        var i;
+        for (i = 0; i < fileInput.files.length; i++) {
+          fd.append("inspo_images[]", fileInput.files[i], fileInput.files[i].name);
+        }
+      }
+      var x = new XMLHttpRequest();
+      x.open("POST", API, true);
+      x.setRequestHeader("X-Requested-With", "XMLHttpRequest");
+      x.setRequestHeader("Accept", "application/json");
+      x.onreadystatechange = function () {
+        if (x.readyState !== 4) return;
+        var j = null;
+        try { j = JSON.parse(x.responseText); } catch (e) { j = null; }
+        cb(j || { ok: false, error: "We could not reach the server. Please try again." });
+      };
+      x.send(fd);
+    }
+
+    var fileInput = $("[data-wd-inspo-files]", form);
+    var fileNames = $("[data-wd-inspo-names]", form);
+    function syncInspoNames() {
+      if (!fileNames) return;
+      if (!fileInput || !fileInput.files || !fileInput.files.length) {
+        fileNames.textContent = "";
+        fileNames.hidden = true;
+        return;
+      }
+      var names = [];
+      var i;
+      for (i = 0; i < fileInput.files.length; i++) { names.push(fileInput.files[i].name); }
+      fileNames.textContent = names.join(", ");
+      fileNames.hidden = false;
+    }
+    if (fileInput) fileInput.addEventListener("change", syncInspoNames);
+    syncInspoNames();
+
+    function inspoFileError() {
+      if (!fileInput || !fileInput.files) return "";
+      var files = fileInput.files;
+      var allow = { "image/jpeg": 1, "image/png": 1, "image/webp": 1, "image/pjpeg": 1 };
+      var exts = /\.(jpe?g|png|webp)$/i;
+      if (files.length > 3) return "Please upload up to 3 inspiration images.";
+      var i;
+      for (i = 0; i < files.length; i++) {
+        var f = files[i];
+        if (f.size > 5 * 1024 * 1024) return "Each inspiration image needs to be 5 MB or smaller.";
+        var typ = (f.type || "").toLowerCase();
+        if (!allow[typ] && !exts.test(f.name || "")) return "Please use JPG, PNG or WebP images only.";
+      }
+      return "";
+    }
+
     var btn = $("button[type=submit]", form);
     function busy(on) { btn.disabled = on; btn.textContent = on ? "Sending…" : "Send My Note"; }
 
@@ -106,16 +175,22 @@
       if (!f.contact_method.value) return showError("Please choose how you would like to be reached.", $('input[name="contact_method"]', form));
       var cm = f.contact_method.value;
       if ((cm === "phone" || cm === "text") && val("phone").replace(/\D/g, "").length < 10) return showError("Please add a phone number so we can reach you that way, or pick email.", f.phone);
+      if (!f.legal_agree || !f.legal_agree.checked) return showError("Please agree to the Legal Statements before sending.", f.legal_agree);
+      var fileErr = inspoFileError();
+      if (fileErr) return showError(fileErr, fileInput);
       busy(true);
       var go = function () {
-        send({
+        var payload = {
           action: "inquiry", form_token: tok.value, legal_agree: "1", service: service,
           name: val("name"), business: val("business"), email: val("email"), phone: val("phone"), town: val("town"),
           has_site: f.has_site ? f.has_site.value : (val("site_url") ? "yes" : "no"),
           site_url: f.site_url ? val("site_url") : "", needs: needs, budget: f.budget ? val("budget") : "",
           contact_method: cm, best_time: val("best_time"), message: (f.message && f.message.value ? f.message.value : "").replace(/^\s+|\s+$/g, ""),
-          hp_web: f.hp_web ? f.hp_web.value : ""
-        }, function (j) {
+          hp_web: f.hp_web ? f.hp_web.value : "",
+          inspo_links: f.inspo_links ? (f.inspo_links.value || "").replace(/^\s+|\s+$/g, "") : "",
+          inspo_notes: f.inspo_notes ? (f.inspo_notes.value || "").replace(/^\s+|\s+$/g, "") : ""
+        };
+        var done = function (j) {
           busy(false);
           if (j.ok) {
             var who = thanks ? $("[data-wd-thanks-name]", thanks) : null;
@@ -123,17 +198,19 @@
             form.hidden = true;
             if (thanks) {
               thanks.hidden = false;
-              try { thanks.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (er) { thanks.scrollIntoView(); }
+              scrollToEl(thanks, "start");
               thanks.focus();
             }
             form.reset();
-            syncSite(); syncPhone();
+            syncSite(); syncPhone(); syncInspoNames();
             tok = { value: "", at: 0 };
           } else {
             showError(j.error || j.message || "Something went wrong. Please try again.");
             warm();
           }
-        });
+        };
+        if (fileInput) { sendForm(payload, fileInput, done); }
+        else { send(payload, done); }
       };
       var age = tok.at ? Date.now() - tok.at : 0;
       if (!tok.value) { warm(function () { setTimeout(go, MIN_AGE); }); }
@@ -146,7 +223,7 @@
       thanks.hidden = true;
       form.hidden = false;
       warm();
-      try { form.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) { form.scrollIntoView(); }
+      scrollToEl(form, "start");
     });
   }
 

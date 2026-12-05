@@ -41,6 +41,9 @@ function wd_admin_row(array $r): array {
         'budget' => $r['budget'] !== null ? (string)(WD_BUDGETS[$r['budget']] ?? $r['budget']) : '',
         'contact_method' => (string)(WD_CONTACT_METHODS[$r['contact_method']] ?? $r['contact_method']),
         'best_time' => (string)($r['best_time'] ?? ''), 'message' => (string)($r['message'] ?? ''),
+        'inspo_links' => (string)($r['inspo_links'] ?? ''),
+        'inspo_notes' => (string)($r['inspo_notes'] ?? ''),
+        'inspo_files' => wd_inspo_files_public($r),
         'created_at' => (string)$r['created_at'],
     ];
 }
@@ -73,11 +76,15 @@ if ($action === 'set_status') {
     poll_json(['ok' => true, 'updated' => $st->rowCount()]);
 }
 if ($action === 'purge_test') {
-    $ids = $pdo->query('SELECT id FROM webdesign_inquiries WHERE is_test = 1')->fetchAll(PDO::FETCH_COLUMN);
+    $ids = $pdo->query('SELECT id, inspo_files FROM webdesign_inquiries WHERE is_test = 1')->fetchAll();
+    foreach ($ids as $row) {
+        wd_delete_inspo_files(isset($row['inspo_files']) ? (string)$row['inspo_files'] : null);
+    }
+    $idList = array_map(static fn($row) => $row['id'], $ids);
     $n = (int)$pdo->exec('DELETE FROM webdesign_inquiries WHERE is_test = 1');
     try {
         legal_consent_ensure($pdo);
-        foreach ($ids as $tid) {
+        foreach ($idList as $tid) {
             $pdo->prepare("DELETE FROM legal_agreements WHERE source = 'webdesign' AND record_id = ?")->execute([(string)$tid]);
         }
     } catch (Throwable $e) {

@@ -29,6 +29,10 @@ if ($method !== 'POST') {
 if (!poll_origin_ok()) {
     wd_fail('Invalid request.', 403);
 }
+$len = (int)($_SERVER['CONTENT_LENGTH'] ?? 0);
+if ($len > WD_INSPO_POST_MAX || ($len > 0 && empty($_POST) && empty($_FILES))) {
+    wd_fail('That submission was too large. Please keep inspiration images to 5 MB each, up to 3 files.', 413);
+}
 // Honeypot: pretend success, store nothing.
 if (trim((string)($_POST['hp_web'] ?? '')) !== '') {
     poll_json(['ok' => true, 'message' => 'Thanks!']);
@@ -85,6 +89,9 @@ $budget = strtolower(trim((string)($_POST['budget'] ?? '')));
 $cm = strtolower(trim((string)($_POST['contact_method'] ?? '')));
 $bestTime = submit_clean((string)($_POST['best_time'] ?? ''), 120);
 $message = wd_clean_multiline((string)($_POST['message'] ?? ''), WD_MESSAGE_MAX);
+$inspoLinks = '';
+$inspoNotes = '';
+$inspoFilesJson = null;
 
 if ($name === '') {
     wd_fail('Please enter your name.');
@@ -151,12 +158,23 @@ if (($cm === 'phone' || $cm === 'text') && $phone === null) {
     wd_fail('Please add a phone number so we can reach you that way, or pick email.');
 }
 
-$p = ['name' => $name, 'business' => $business, 'best_time' => $bestTime, 'message' => $message, 'site_url' => $siteUrl];
+if ($service === 'logo-design') {
+    $inspoNotes = wd_clean_multiline((string)($_POST['inspo_notes'] ?? ''), WD_MESSAGE_MAX);
+    $parsedLinks = wd_parse_inspo_links((string)($_POST['inspo_links'] ?? ''));
+    if (!$parsedLinks['ok']) {
+        wd_fail((string)$parsedLinks['error']);
+    }
+    $inspoLinks = implode("\n", $parsedLinks['urls']);
+}
+$p = [
+    'name' => $name, 'business' => $business, 'best_time' => $bestTime, 'message' => $message,
+    'site_url' => $siteUrl, 'inspo_notes' => $inspoNotes, 'inspo_links' => $inspoLinks,
+];
 if (wd_screen($p)) {
-    wd_fail('That message could not be sent. Please keep it friendly, and put any website address in the website box instead of the message.');
+    wd_fail('That message could not be sent. Please keep it friendly, and put any website address in the website box or the inspiration links box instead of the message.');
 }
 
-$isTest = wd_is_test($name, $business, $message) ? 1 : 0;
+$isTest = wd_is_test($name, $business, $message, $inspoNotes) ? 1 : 0;
 
 // Same person sending the same thing twice: say thanks, store it once.
 $dup = $pdo->prepare('SELECT id FROM webdesign_inquiries WHERE LOWER(email) = ? AND LOWER(business) = ? AND created_at >= ? LIMIT 1');
@@ -170,13 +188,31 @@ if ((int)$flood->fetchColumn() >= WD_DAILY_CAP) {
     wd_fail('We’ve had a lot of messages today. Please try again tomorrow.', 429);
 }
 
-$pdo->prepare('INSERT INTO webdesign_inquiries (name, business, email, phone, town, has_site, site_url, needs, budget, contact_method, best_time, message, service, is_test, ip_hash, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
-    ->execute([
-        $name, $business, $email, $phone, $town, $hasSite, $siteUrl !== '' ? $siteUrl : null, implode(',', $needs),
-        $budget !== '' ? $budget : null, $cm, $bestTime !== '' ? $bestTime : null, $message !== '' ? $message : null,
-        $service, $isTest, $ipHash, wd_ts(),
-    ]);
-$id = (int)$pdo->lastInsertId();
+if ($service === 'logo-design') {
+    $stored = wd_inspo_store_uploads();
+    if (!$stored['ok']) {
+        wd_fail((string)$stored['error']);
+    }
+    if ($stored['files']) {
+        $inspoFilesJson = json_encode($stored['files'], JSON_UNESCAPED_SLASHES);
+    }
+}
+try {
+    $pdo->prepare('INSERT INTO webdesign_inquiries (name, business, email, phone, town, has_site, site_url, needs, budget, contact_method, best_time, message, service, is_test, ip_hash, created_at, inspo_links, inspo_notes, inspo_files) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+        ->execute([
+            $name, $business, $email, $phone, $town, $hasSite, $siteUrl !== '' ? $siteUrl : null, implode(',', $needs),
+            $budget !== '' ? $budget : null, $cm, $bestTime !== '' ? $bestTime : null, $message !== '' ? $message : null,
+            $service, $isTest, $ipHash, wd_ts(),
+            $inspoLinks !== '' ? $inspoLinks : null,
+            $inspoNotes !== '' ? $inspoNotes : null,
+            $inspoFilesJson,
+        ]);
+    $id = (int)$pdo->lastInsertId();
+} catch (Throwable $e) {
+    wd_delete_inspo_files($inspoFilesJson);
+    error_log('webdesign insert: ' . get_class($e));
+    wd_fail('This is temporarily unavailable. Please try again shortly.', 500);
+}
 legal_consent_record($pdo, 'webdesign', (string)$id, $ipHash);
 if (!$isTest) {
     wd_queue_webhook($pdo, $id, $town, $service);
