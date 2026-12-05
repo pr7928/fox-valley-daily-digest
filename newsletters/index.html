@@ -16,7 +16,7 @@
   <meta property="og:description" content="Choose which free Fox Valley Daily Digest newsletters you get: the Weekend Newsletter, Midweek Bites, and Best of the Fox Valley. Change or stop any of them anytime.">
   <meta property="og:image" content="https://foxvalleydailydigest.com/images/og-image.jpg">
   <link rel="stylesheet" href="../css/styles.css?v=103">
-  <link rel="stylesheet" href="../css/newsletters.css?v=103">
+  <link rel="stylesheet" href="../css/newsletters.css?v=104">
   <script src="../js/main.js?v=103" defer></script>
   <script src="../js/newsletters.js?v=103" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
@@ -63,11 +63,13 @@
   </header>
   <main id="main">
     <section class="section section--cream section--first">
-      <div class="wrap nl-wrap">
+      <div class="wrap nl-wrap nl-layout">
+        <div class="nl-intro">
         <p class="section__kicker">Free · Batavia · Geneva · St. Charles</p>
         <h1 class="today-title">Choose Your Newsletters</h1>
         <p class="nl-lead">We send three free emails, and you decide which ones reach your inbox. Pick any or all, and change your mind anytime.</p>
         <div class="nl-notice" data-nl-notice role="status" hidden></div>
+        </div>
         <section class="nl-card" id="signup" aria-labelledby="nl-signup-title">
           <div class="nl-card__head">
             <img src="../images/brand/river-fox-icon.svg" width="48" height="48" alt="">
@@ -97,23 +99,8 @@
           <p class="nl-fine">Free. We confirm your email first, so nobody can sign you up but you. Every email has an Unsubscribe link at the bottom.</p>
           <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
         </section>
-        <section class="nl-card nl-card--manage" id="manage" aria-labelledby="nl-manage-title">
-          <div class="nl-card__head">
-            <img src="../images/brand/river-fox-icon.svg" width="48" height="48" alt="">
-            <h2 class="nl-card__title" id="nl-manage-title">Manage My Newsletters</h2>
-          </div>
-          <p class="nl-card__lead">Already getting our emails? Turn any newsletter on or off, or stop them all. Enter your email and we will send you a private link that works for one hour.</p>
-          <form class="nl-form nl-form--manage" data-nl-form="manage" action="/api/newsletters.php" method="post" novalidate>
-            <input type="hidden" name="action" value="manage_link">
-            <label class="nl-label" for="nl-manage-email">Email Address</label>
-            <input class="nl-input" type="email" id="nl-manage-email" name="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="you@example.com">
-            <div class="nl-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-            <p class="legal-agree-note">By requesting a link, you agree to our <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</p>
-            <button class="btn nl-submit nl-submit--navy" type="submit">Email Me A Private Link</button>
-            <p class="nl-msg" data-nl-msg role="status" aria-live="polite"></p>
-          </form>
-          <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
-        </section>
+
+        <aside class="nl-sidebar" aria-label="How Opting Out Works, Your Privacy, and Read Before You Subscribe">
         <div class="nl-info">
           <section class="nl-info__card" aria-labelledby="nl-how">
             <h2 id="nl-how">How Opting Out Works</h2>
@@ -142,6 +129,24 @@
             </ul>
           </section>
         </div>
+        </aside>
+        <section class="nl-card nl-card--manage" id="manage" aria-labelledby="nl-manage-title">
+          <div class="nl-card__head">
+            <img src="../images/brand/river-fox-icon.svg" width="48" height="48" alt="">
+            <h2 class="nl-card__title" id="nl-manage-title">Manage My Newsletters</h2>
+          </div>
+          <p class="nl-card__lead">Already getting our emails? Turn any newsletter on or off, or stop them all. Enter your email and we will send you a private link that works for one hour.</p>
+          <form class="nl-form nl-form--manage" data-nl-form="manage" action="/api/newsletters.php" method="post" novalidate>
+            <input type="hidden" name="action" value="manage_link">
+            <label class="nl-label" for="nl-manage-email">Email Address</label>
+            <input class="nl-input" type="email" id="nl-manage-email" name="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="you@example.com">
+            <div class="nl-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <p class="legal-agree-note">By requesting a link, you agree to our <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</p>
+            <button class="btn nl-submit nl-submit--navy" type="submit">Email Me A Private Link</button>
+            <p class="nl-msg" data-nl-msg role="status" aria-live="polite"></p>
+          </form>
+          <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
+        </section>
       </div>
     </section>
   </main>
