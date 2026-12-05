@@ -51,21 +51,20 @@
 .nl-fine { font: 400 0.92rem/1.5 var(--font-body); color: var(--muted); margin: 0.9rem 0 0; }
 .nl-fine a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
 .nl-who { font: 600 1.05rem/1.4 var(--font-body); margin: 0 0 1rem; overflow-wrap: anywhere; }
-/* Cards use the shared .side-card.sx-card look (sidebar-extras.css). */
+/* Cards use the shared .side-card.sx-card look (sidebar-extras.css).
+   Do not restyle .sx-card / .sx-head / .sx-title / .sx-body / .sx-ev here. */
 .nl-info {
   margin: 0 0 1.4rem;
   width: 100%;
   box-sizing: border-box;
 }
-.nl-info .sx-body ul {
-  margin: 0;
-  padding-left: 1.1rem;
-  font: 500 0.88rem/1.4 var(--font-ui);
-  color: var(--navy);
-  display: grid;
-  gap: 0.28rem;
+.newsletters-page #manage { scroll-margin-top: calc(var(--header-h) + 1rem); }
+html:has(body.newsletters-page) { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html:has(body.newsletters-page) { scroll-behavior: auto; }
 }
-.nl-info .sx-body a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+/* Layout only: fill the sidebar column. Gold look comes from .btn--gold. */
+.nl-info > .btn--gold { width: 100%; box-sizing: border-box; }
 .newsletters-page .legal-agree-note { margin: 0.2rem 0 0.9rem; }
 @media (min-width: 640px) {
   .nl-card { padding: 1.8rem 2rem 1.5rem; }
