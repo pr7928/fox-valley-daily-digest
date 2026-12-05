@@ -102,6 +102,24 @@
     .about-page .about-block a:hover {
       color: #07283C;
     }
+    .about-page .about-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 0.75rem;
+      margin: 0 0 0.95rem;
+    }
+    .about-page .about-cta .btn {
+      min-height: 44px;
+      padding: 0.6rem 1.15rem;
+      font-size: 0.98rem;
+      text-decoration: none;
+      box-sizing: border-box;
+    }
+    .about-page .about-cta .btn:hover {
+      color: var(--navy-deep);
+      text-decoration: none;
+    }
     .about-page .about-legal-link {
       text-align: center;
       margin: 2.4rem 0 0;
@@ -126,6 +144,12 @@
       }
       .about-page .about-values {
         grid-template-columns: 1fr;
+      }
+      .about-page .about-cta {
+        flex-direction: column;
+      }
+      .about-page .about-cta .btn {
+        width: 100%;
       }
     }
   </style>
@@ -215,7 +239,12 @@
         </section>
         <section class="about-block" aria-labelledby="about-involved">
           <h2 id="about-involved">Get Involved</h2>
-          <p>Have a story tip, an event or a photo to share? <a href="../submit/">Submit it here</a>. <a href="../newsletters/">Subscribe free to our three newsletters</a>: the Weekend Newsletter every Friday, Midweek Bites every Wednesday, and Best of the Fox Valley at the end of each month.</p>
+          <p>Have a story tip, an event or a photo to share?</p>
+          <p class="about-cta">
+            <a class="btn btn--gold" href="../submit/">Submit a Tip or Event</a>
+            <a class="btn btn--gold" href="../photo/#submit">Submit Your Photo</a>
+          </p>
+          <p><a href="../newsletters/">Subscribe free to our three newsletters</a>: the Weekend Newsletter every Friday, Midweek Bites every Wednesday, and Best of the Fox Valley at the end of each month.</p>
           <p>You can also become a <a href="../correspondents/">Neighborhood Correspondent</a> and send a few lines each week from your own corner of town. Adults 18 and up sign up themselves. Kids ages 8 to 17 can join too: a parent or guardian signs them up, every dispatch is edited before it is posted, and they get a first-name byline.</p>
         </section>
         <p class="about-legal-link"><a href="../legal/">Read Our Legal Statements</a></p>
