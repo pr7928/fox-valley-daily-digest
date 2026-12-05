@@ -239,6 +239,7 @@
     a.appendChild(tags(e));
     if (e.description && !opts.popup) a.appendChild(el("p", { "class": "ev-card__desc", text: e.description }));
     var act = el("div", { "class": "ev-card__actions" });
+    if (e.page && !opts.popup) act.appendChild(el("a", { "class": "ev-btn ev-btn--gold", href: "../" + e.page }, ["Event Page", el("span", { "class": "visually-hidden", text: " for " + e.title })]));
     var dl = detailsLink(e); if (dl) act.appendChild(dl);
     if (!opts.popup && e.lat != null) {
       var b = el("button", { "class": "ev-btn ev-btn--line", type: "button", text: "Show on Map", "aria-label": "Show " + e.title + " on the map" });

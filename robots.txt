@@ -1,3 +1,7 @@
+# Fox Valley Daily Digest. Open to all crawlers, including AI assistants.
+# AI guide: https://foxvalleydailydigest.com/llms.txt
+# News feed (RSS): https://foxvalleydailydigest.com/feed.xml
+# Events calendar (iCalendar): https://foxvalleydailydigest.com/events.ics
 User-agent: *
 Allow: /
 Disallow: /screenshots/
@@ -5,3 +9,4 @@ Disallow: /files/test/
 Disallow: /email-assets/
 
 Sitemap: https://foxvalleydailydigest.com/sitemap.xml
+Sitemap: https://foxvalleydailydigest.com/feed.xml
