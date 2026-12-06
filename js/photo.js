@@ -310,8 +310,12 @@
         inView = !!(entry && entry.isIntersecting);
         if (inView) start();
         else stop();
-      }, { threshold: 0.25 });
-      io.observe(section);
+      }, { threshold: 0 });
+      // Observe the image box (not the whole rotator). On /photo/ the slideshow
+      // sits at the bottom of the form column, so the caption is often below
+      // the fold while the photo is clearly visible; a 0.25 ratio on the
+      // whole rotator was enough to keep autoplay from starting.
+      io.observe(media || section);
     }
     setToggle(quiet || manualPause);
     preload(slides[(index + 1) % slides.length], base);
