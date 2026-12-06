@@ -54,3 +54,6 @@ data/correspondents.json
 # Live For Sale By Owner feed and listing media are written on the server by api/fsbo*.php; never upload or commit a local copy
 data/fsbo.json
 images/fsbo/
+
+# Private Advertise With Us preview (the GitHub repo is public; never commit this folder)
+advertise-preview-*/
