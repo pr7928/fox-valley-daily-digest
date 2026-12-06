@@ -4,16 +4,17 @@ body.advertise-page { scroll-behavior: auto; }
 
 .adv-preview-banner {
   position: sticky;
-  top: 0;
-  z-index: 40;
+  top: var(--header-h, 4.25rem);
+  z-index: 30;
   margin: 0;
   padding: 0.4rem 1rem;
-  background: #0B3D5C;
-  color: #fff;
+  background: #e8b84a;
+  color: #0B3D5C;
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.01em;
   text-align: center;
+  box-shadow: 0 1px 0 rgba(11, 61, 92, 0.15);
 }
 
 .advertise-page .adv-hero { padding-bottom: 1.1rem; }
