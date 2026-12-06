@@ -6,6 +6,10 @@
    of the sidebar. */
 (function () {
   "use strict";
+  try {
+    var q = new URLSearchParams(window.location.search).get("fvdd_today");
+    if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) window.FVDD_TODAY = q;
+  } catch (e) {}
   var root = document.querySelector("[data-sx-root]");
   if (!root) return;
   var stick = root.querySelector(".side-extras__stick");
@@ -45,38 +49,179 @@
 
   /* ---- This Weekend ---- */
   var SHORT = /^(?:Fri|Sat|Sun)(?:\s*[&–-]\s*(?:Fri|Sat|Sun))*\s+(?=(?:Fri|Sat|Sun)\b)/;
+  var DAY_RANGE = /\b(Fri|Sat|Sun)\s*[–-]\s*(Fri|Sat|Sun)\b/gi;
+  var DAY_PAIR = /\b(Fri|Sat|Sun)\s*&\s*(Fri|Sat|Sun)\b/gi;
+  var DAY_ONE = /\b(Fri|Sat|Sun)\b/gi;
+  var DOW = { fri: 0, sat: 1, sun: 2 };
+  var TOWNS = ["Batavia", "Geneva", "St. Charles"];
   function shortWhen(w) {
     w = String(w || "").trim().replace(SHORT, "");
     return w.indexOf(" · ") > -1 ? w.split(" · ")[0].trim() : w;
   }
+  function chicagoToday() {
+    if (typeof window !== "undefined" && window.FVDD_TODAY) return String(window.FVDD_TODAY);
+    try { return new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" }); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  function addDays(iso, n) {
+    var p = String(iso).slice(0, 10).split("-").map(Number);
+    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + n));
+    return d.toISOString().slice(0, 10);
+  }
+  function eventDates(when, friday) {
+    if (!friday) return [];
+    var w = String(when || ""), offsets = {}, m, i;
+    DAY_RANGE.lastIndex = 0;
+    while ((m = DAY_RANGE.exec(w))) {
+      var a = DOW[m[1].toLowerCase()], b = DOW[m[2].toLowerCase()];
+      var lo = a < b ? a : b, hi = a < b ? b : a;
+      for (i = lo; i <= hi; i++) offsets[i] = 1;
+    }
+    DAY_PAIR.lastIndex = 0;
+    while ((m = DAY_PAIR.exec(w))) {
+      offsets[DOW[m[1].toLowerCase()]] = 1;
+      offsets[DOW[m[2].toLowerCase()]] = 1;
+    }
+    DAY_ONE.lastIndex = 0;
+    while ((m = DAY_ONE.exec(w))) offsets[DOW[m[1].toLowerCase()]] = 1;
+    var keys = Object.keys(offsets).map(Number).sort();
+    if (!keys.length) keys = [0, 1, 2];
+    return keys.map(function (off) { return addDays(friday, off); });
+  }
+  function datesOf(event, friday) {
+    var raw = event && event.dates, out = [], i;
+    if (Array.isArray(raw)) {
+      for (i = 0; i < raw.length; i++) {
+        var iso = String(raw[i] || "").slice(0, 10);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) out.push(iso);
+      }
+    }
+    if (out.length) return out;
+    if (event && event.date && /^\d{4}-\d{2}-\d{2}$/.test(String(event.date).slice(0, 10))) {
+      return [String(event.date).slice(0, 10)];
+    }
+    return eventDates(event && event.when, friday);
+  }
+  function endDate(event, friday) {
+    var days = datesOf(event, friday);
+    return days.length ? days[days.length - 1] : "";
+  }
+  function nextUpLabel(iso) {
+    var d = new Date(iso + "T12:00:00");
+    var label = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "America/Chicago" });
+    return "Next up: " + label;
+  }
+  function isPublic(event) {
+    if (!event) return false;
+    if (event.kind === "school") return false;
+    var cat = String(event.category || "").toLowerCase();
+    if (cat.indexOf("school") === 0) return false;
+    var title = event.title || "";
+    return String(title).trim() && title.indexOf("$") < 0;
+  }
+  function remainingWeekend(rows, friday, today, cap) {
+    cap = cap || 3;
+    var kept = [];
+    (rows || []).forEach(function (event, index) {
+      if (!isPublic(event)) return;
+      var days = datesOf(event, friday);
+      if (!days.length || days[days.length - 1] < today) return;
+      var start = days.filter(function (d) { return d >= today; })[0];
+      kept.push({ start: start, index: index, event: event });
+    });
+    kept.sort(function (a, b) { return a.start < b.start ? -1 : a.start > b.start ? 1 : a.index - b.index; });
+    var seen = {}, picked = [];
+    kept.forEach(function (item) {
+      var k = String(item.event.title || "").trim().toLowerCase();
+      if (!k || seen[k] || picked.length >= cap) return;
+      seen[k] = 1;
+      picked.push(item.event);
+    });
+    return picked;
+  }
+  function eventItem(event, kind, friday, hidden) {
+    var url = String(event.url || "").trim();
+    var name = /^https?:/i.test(url)
+      ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(event.title) + "</a>" : esc(event.title);
+    var end = endDate(event, friday) || String(event.date || "").slice(0, 10);
+    var venue = event.venue || "";
+    var body;
+    if (kind === "next" && end) {
+      body = '<span class="sx-ev__next">' + esc(nextUpLabel(end)) + '</span><span class="sx-ev__title">' + name + "</span>" +
+        (venue ? '<span class="sx-ev__meta">' + esc(venue) + "</span>" : "");
+    } else {
+      body = '<span class="sx-ev__title">' + name + '</span><span class="sx-ev__meta">' + esc([shortWhen(event.when), venue].filter(Boolean).join(" · ")) + "</span>";
+    }
+    return '<li data-date="' + esc(end) + '" data-sx-kind="' + kind + '"' + (hidden ? " hidden" : "") + ">" + body + "</li>";
+  }
+  function emptyItem(hidden) {
+    return '<li class="sx-ev--none" data-sx-kind="empty"' + (hidden ? " hidden" : "") + ">" +
+      'No upcoming events listed yet. <a href="/sections/city-events.html">See all upcoming events</a>.</li>';
+  }
+  function renderTowns(data, today) {
+    var friday = data && data.friday ? String(data.friday).slice(0, 10) : "";
+    today = today || chicagoToday();
+    var html = "";
+    TOWNS.forEach(function (town) {
+      var remaining = remainingWeekend((data.events || {})[town] || [], friday, today, 3);
+      var lis = remaining.map(function (e) { return eventItem(e, "weekend", friday, false); }).join("");
+      var shownNext = false;
+      ((data.upcoming || {})[town] || []).forEach(function (event) {
+        var day = endDate(event, friday) || String(event.date || "").slice(0, 10);
+        if (!day || day < today) return;
+        var hide = remaining.length > 0 || shownNext;
+        lis += eventItem(event, "next", friday, hide);
+        if (!hide) shownNext = true;
+      });
+      lis += emptyItem(remaining.length > 0 || shownNext);
+      html += '<div class="sx-town" data-sx-town="' + esc(town) + '"><h3 class="sx-town__name">' + esc(town) + '</h3><ul class="sx-ev">' + lis + "</ul></div>";
+    });
+    return html;
+  }
+  /* Hide past items on the baked markup, then reveal a Next up fallback if a town is empty. */
+  function pruneWeekend(card, today) {
+    if (!card) return;
+    today = today || chicagoToday();
+    var towns = card.querySelectorAll(".sx-town");
+    for (var i = 0; i < towns.length; i++) {
+      var town = towns[i], visible = 0, shownNext = 0;
+      var items = town.querySelectorAll('li[data-sx-kind="weekend"]');
+      for (var j = 0; j < items.length; j++) {
+        var iso = items[j].getAttribute("data-date") || "";
+        if (!iso || iso < today) items[j].hidden = true;
+        else { items[j].hidden = false; visible++; }
+      }
+      var nexts = town.querySelectorAll('li[data-sx-kind="next"]');
+      for (var k = 0; k < nexts.length; k++) {
+        var day = nexts[k].getAttribute("data-date") || "";
+        if (visible === 0 && shownNext === 0 && day && day >= today) {
+          nexts[k].hidden = false;
+          shownNext++;
+        } else nexts[k].hidden = true;
+      }
+      var empty = town.querySelector('li[data-sx-kind="empty"]');
+      if (empty) empty.hidden = visible > 0 || shownNext > 0;
+    }
+  }
   function loadWeekend() {
     var card = $('[data-sx="weekend"]');
     if (!card) return Promise.resolve();
+    pruneWeekend(card);
     return getJSON("/data/visit-weekend.json").then(function (d) {
       if (!d || !d.events) return;
-      var towns = ["Batavia", "Geneva", "St. Charles"], html = "", any = false;
-      towns.forEach(function (town) {
-        var rows = (d.events[town] || []).filter(function (e) { return e.kind !== "school" && (e.title || "").indexOf("$") < 0; });
-        var seen = {}, picked = [];
-        rows.forEach(function (e) {
-          var k = String(e.title || "").trim().toLowerCase();
-          if (!k || seen[k] || picked.length >= 3) return;
-          seen[k] = 1; picked.push(e);
-        });
-        var lis = picked.map(function (e) {
-          any = true;
-          var url = String(e.url || "").trim();
-          var name = /^https?:/i.test(url)
-            ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(e.title) + "</a>" : esc(e.title);
-          var meta = [shortWhen(e.when), e.venue].filter(Boolean).join(" · ");
-          return '<li><span class="sx-ev__title">' + name + '</span><span class="sx-ev__meta">' + esc(meta) + "</span></li>";
-        }).join("") || '<li class="sx-ev--none">Nothing listed yet. Check back soon.</li>';
-        html += '<div class="sx-town"><h3 class="sx-town__name">' + esc(town) + '</h3><ul class="sx-ev">' + lis + "</ul></div>";
-      });
-      if (!any) return; // keep the baked list
+      var html = renderTowns(d, chicagoToday());
+      if (!html) return;
       $("[data-sx-weekend]", card).innerHTML = html;
       var r = $("[data-sx-range]", card); if (r && d.range) r.textContent = d.range;
-    }).catch(function () {});
+      pruneWeekend(card);
+    }).catch(function () { pruneWeekend(card); });
+  }
+  if (typeof window !== "undefined") {
+    window.FVDDWeekend = {
+      chicagoToday: chicagoToday, eventDates: eventDates, datesOf: datesOf,
+      remainingWeekend: remainingWeekend, renderTowns: renderTowns, pruneWeekend: pruneWeekend,
+      nextUpLabel: nextUpLabel
+    };
   }
 
   /* ---- Local Deals: the newest three live deals ---- */
