@@ -1,5 +1,6 @@
 /* Fox Valley Daily Digest: Volunteer tab on the Community Board (/community/#volunteer).
-   Town, type and "I'm available" date filters (From/To, This Weekend, Next 7 Days, This Month; no past dates;
+   Keyword search (debounced, case-insensitive; quoted phrases; AND of words; simple plurals and synonyms),
+   town, type and "I'm available" date filters (From/To, This Weekend, Next 7 Days, This Month; no past dates;
    default is no date filter). Dated opportunities (soonest first; a dated card disappears after its last day at
    midnight Central, checked every 30 seconds), "Show More Dates", the Post a Volunteer Need form, and the posts
    organizations made themselves (/data/volunteer-community.json). Text only, all escaped. ES5 for older iOS Safari.
@@ -12,7 +13,7 @@
   var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   var EMPTY_DATED = "No upcoming dates match these filters. Try another town or type, or see the ongoing opportunities below.";
   var EMPTY_DATED_RANGE = "Nothing scheduled on those dates. Here are ongoing ways to help";
-  var town = "all", type = "all", from = "", to = "", expanded = false, comm = [];
+  var town = "all", type = "all", from = "", to = "", query = "", searchTimer = null, expanded = false, comm = [];
   var panel;
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -166,6 +167,189 @@
     if (from && from < today) setRange(from, to, "");
   }
 
+
+  /* ---------- keyword search ---------- */
+  var SYN = [
+    ["dog", "dogs", "animal", "animals", "pet", "pets"],
+    ["kid", "kids", "child", "children", "youth", "youths"],
+    ["senior", "seniors", "elderly", "elder", "elders"]
+  ];
+  function escRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function expandWord(word) {
+    var w = String(word || "").toLowerCase(), out = [], i, g, hit;
+    if (!w) return out;
+    out.push(w);
+    if (w.length > 3 && /ies$/.test(w)) out.push(w.slice(0, -3) + "y");
+    else if (w.length > 3 && /(?:s|x|z|ch|sh)es$/.test(w)) out.push(w.slice(0, -2));
+    else if (w.length > 2 && /s$/.test(w) && !/ss$/.test(w)) out.push(w.slice(0, -1));
+    else if (/y$/.test(w) && !/[aeiou]y$/.test(w)) out.push(w.slice(0, -1) + "ies");
+    else if (/(?:s|x|z|ch|sh)$/.test(w)) out.push(w + "es");
+    else out.push(w + "s");
+    for (i = 0; i < SYN.length; i++) {
+      g = SYN[i]; hit = false;
+      out.forEach(function (x) { if (g.indexOf(x) >= 0) hit = true; });
+      if (hit) g.forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); });
+    }
+    return out;
+  }
+  function parseQuery(q) {
+    var phrases = [], words = [], rest;
+    q = String(q || "").replace(/^\s+|\s+$/g, "");
+    rest = q.replace(/"([^"]+)"|'([^']+)'/g, function (_, a, b) {
+      var p = String(a || b || "").replace(/^\s+|\s+$/g, "");
+      if (p) phrases.push(p);
+      return " ";
+    });
+    rest.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "").split(" ").forEach(function (w) {
+      if (w) words.push(w);
+    });
+    return { raw: q, phrases: phrases, words: words };
+  }
+  function searchOn() {
+    var p = parseQuery(query);
+    return !!(p.phrases.length || p.words.length);
+  }
+  function quoted(s) {
+    var q = String(s || "").replace(/^\s+|\s+$/g, "");
+    var m = /^["']([^"']+)["']$/.exec(q);
+    return "\u201c" + (m ? m[1] : q) + "\u201d";
+  }
+  function cardText(c) {
+    var parts = [c.textContent || ""], typ = c.getAttribute("data-type") || "";
+    var towns = (c.getAttribute("data-towns") || "").split(" "), i;
+    if (TYPES[typ]) parts.push(TYPES[typ]);
+    for (i = 0; i < towns.length; i++) {
+      if (CITIES[towns[i]]) parts.push(CITIES[towns[i]], towns[i].replace(/-/g, " "));
+    }
+    if (c.getAttribute("data-start")) parts.push(c.getAttribute("data-start"), pretty(c.getAttribute("data-start")));
+    if (c.getAttribute("data-end")) parts.push(c.getAttribute("data-end"), pretty(c.getAttribute("data-end")));
+    return parts.join(" ").replace(/\s+/g, " ").toLowerCase();
+  }
+  function wordInHay(word, hay) {
+    var alts = expandWord(word), i, re;
+    for (i = 0; i < alts.length; i++) {
+      re = new RegExp("\\b" + escRe(alts[i]) + "\\b", "i");
+      if (re.test(hay)) return true;
+    }
+    return false;
+  }
+  function textMatches(c) {
+    if (!searchOn()) return true;
+    var p = parseQuery(query), hay = cardText(c), i;
+    for (i = 0; i < p.phrases.length; i++) {
+      if (hay.indexOf(p.phrases[i].toLowerCase()) < 0) return false;
+    }
+    for (i = 0; i < p.words.length; i++) {
+      if (!wordInHay(p.words[i], hay)) return false;
+    }
+    return true;
+  }
+  function highlightTerms() {
+    var p = parseQuery(query), terms = [], i, alts, j;
+    for (i = 0; i < p.phrases.length; i++) terms.push(p.phrases[i]);
+    for (i = 0; i < p.words.length; i++) {
+      alts = expandWord(p.words[i]);
+      for (j = 0; j < alts.length; j++) if (alts[j].length > 1) terms.push(alts[j]);
+    }
+    terms.sort(function (a, b) { return b.length - a.length; });
+    var seen = {}, out = [];
+    for (i = 0; i < terms.length; i++) {
+      if (!seen[terms[i].toLowerCase()]) { seen[terms[i].toLowerCase()] = 1; out.push(terms[i]); }
+    }
+    return out;
+  }
+  function unhighlight(c) {
+    $$("mark.vl-mark", c).forEach(function (m) {
+      var parent = m.parentNode;
+      if (!parent) return;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+  }
+  function highlightCard(c, re) {
+    unhighlight(c);
+    if (!re) return;
+    var roots = c.querySelectorAll(".nb-card__title, .vl-org, .nb-card__msg, .vl-line, .nb-chip");
+    var skip = { A: 1, BUTTON: 1, SCRIPT: 1, STYLE: 1, MARK: 1 };
+    Array.prototype.forEach.call(roots, function (root) {
+      var nodes = [];
+      (function collect(n) {
+        var i;
+        if (n.nodeType === 3) { nodes.push(n); return; }
+        if (n.nodeType !== 1 || skip[n.tagName]) return;
+        for (i = 0; i < n.childNodes.length; i++) collect(n.childNodes[i]);
+      })(root);
+      nodes.forEach(function (node) {
+        var text = node.nodeValue || "";
+        re.lastIndex = 0;
+        if (!text || !re.test(text)) return;
+        re.lastIndex = 0;
+        var frag = document.createDocumentFragment(), last = 0, m;
+        while ((m = re.exec(text))) {
+          if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+          var mark = document.createElement("mark");
+          mark.className = "vl-mark";
+          mark.appendChild(document.createTextNode(m[0]));
+          frag.appendChild(mark);
+          last = m.index + m[0].length;
+          if (!m[0].length) break;
+        }
+        if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+        if (node.parentNode) node.parentNode.replaceChild(frag, node);
+      });
+    });
+  }
+  function applyHighlights(cards) {
+    var terms = highlightTerms(), re = null;
+    if (terms.length) {
+      re = new RegExp(terms.map(function (t) {
+        return /\s/.test(t) ? escRe(t) : "\\b" + escRe(t) + "\\b";
+      }).join("|"), "gi");
+    }
+    cards.forEach(function (c) { highlightCard(c, re); });
+  }
+  function clearSearch() {
+    var input = $("[data-vl-search]", panel);
+    if (searchTimer) { clearTimeout(searchTimer); searchTimer = null; }
+    query = "";
+    if (input) input.value = "";
+    var clr = $("[data-vl-search-clear]", panel);
+    if (clr) clr.hidden = true;
+    expanded = false;
+    apply();
+  }
+  function initSearch() {
+    var form = $("[data-vl-search-form]", panel);
+    var input = $("[data-vl-search]", panel);
+    var clr = $("[data-vl-search-clear]", panel);
+    function armClear() { if (clr) clr.hidden = !(input && input.value.replace(/^\s+|\s+$/g, "")); }
+    function run(immediate) {
+      query = input ? String(input.value || "").replace(/^\s+|\s+$/g, "") : "";
+      armClear();
+      if (searchTimer) { clearTimeout(searchTimer); searchTimer = null; }
+      function go() { expanded = false; apply(); }
+      if (immediate) go();
+      else searchTimer = setTimeout(go, 250);
+    }
+    if (input) {
+      input.addEventListener("input", function () { run(false); });
+      input.addEventListener("change", function () { run(true); });
+    }
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        run(true);
+        if (input && input.blur) input.blur();
+        return false;
+      });
+    }
+    if (clr) clr.addEventListener("click", clearSearch);
+    var emptyClr = $("[data-vl-search-empty-clear]", panel);
+    if (emptyClr) emptyClr.addEventListener("click", clearSearch);
+    armClear();
+  }
+
   /* ---------- filters ---------- */
   function overlaps(c) {
     if (!dateFilterOn()) return true;
@@ -174,19 +358,21 @@
     var r = rangeFromTo();
     return !!(start && end && start <= r.to && end >= r.from);
   }
-  function matches(c, kind) {
+  function matches(c, kind, opts) {
     var towns = (c.getAttribute("data-towns") || "").split(" ");
     if (town !== "all" && towns.indexOf(town) < 0) return false;
     if (type !== "all" && c.getAttribute("data-type") !== type) return false;
     if (kind === "dated" && !overlaps(c)) return false;
+    if (!(opts && opts.skipSearch) && !textMatches(c)) return false;
     return true;
   }
   function apply() {
     dropPast();
     setRange(from, to, matchingQuick());
     var limit = +($('[data-vl-list="dated"]', panel).getAttribute("data-vl-initial") || 8);
-    var useLimit = !(expanded || dateFilterOn());
-    var total = 0, datedMatched = 0, ongoingMatched = 0;
+    var useLimit = !(expanded || dateFilterOn() || searchOn());
+    var total = 0, datedMatched = 0, ongoingMatched = 0, fallback = false;
+    $$(".vl-card", panel).forEach(unhighlight);
     ["dated", "ongoing"].forEach(function (k) {
       var shown = 0, matched = 0, hiddenByLimit = 0;
       $$('[data-vl-list="' + k + '"] .vl-card', panel).forEach(function (c) {
@@ -196,36 +382,78 @@
         if (ok && k === "dated" && useLimit && shown >= limit) { show = false; hiddenByLimit++; }
         if (show) shown++;
         c.hidden = !show;
+        c.removeAttribute("data-vl-fallback");
       });
       total += matched;
       if (k === "dated") datedMatched = matched; else ongoingMatched = matched;
       var empty = $('[data-vl-empty="' + k + '"]', panel);
       if (empty) {
         empty.hidden = matched > 0;
-        if (k === "dated") empty.textContent = dateFilterOn() ? EMPTY_DATED_RANGE : EMPTY_DATED;
+        if (k === "dated") {
+          empty.textContent = searchOn() && matched < 1
+            ? (dateFilterOn() ? EMPTY_DATED_RANGE : "No upcoming dates match " + quoted(parseQuery(query).raw) + ". See ongoing opportunities below.")
+            : (dateFilterOn() ? EMPTY_DATED_RANGE : EMPTY_DATED);
+        }
       }
       var cnt = $("[data-vl-count-" + k + "]", panel);
       if (cnt) cnt.textContent = String(matched);
       if (k === "dated") {
         var more = $("[data-vl-more]", panel);
         if (more) {
-          more.hidden = dateFilterOn() || (hiddenByLimit < 1 && !(expanded && matched > limit));
+          more.hidden = dateFilterOn() || searchOn() || (hiddenByLimit < 1 && !(expanded && matched > limit));
           more.textContent = expanded ? "Show Fewer Dates" : "Show More Dates (" + hiddenByLimit + " More)";
         }
       }
     });
+    if (searchOn() && total === 0) {
+      fallback = true;
+      ongoingMatched = 0;
+      $$('[data-vl-list="ongoing"] .vl-card', panel).forEach(function (c) {
+        var ok = matches(c, "ongoing", { skipSearch: true });
+        c.hidden = !ok;
+        if (ok) { c.setAttribute("data-vl-fallback", "1"); ongoingMatched++; }
+      });
+      var emptyOn = $('[data-vl-empty="ongoing"]', panel);
+      if (emptyOn) emptyOn.hidden = ongoingMatched > 0;
+      var cntOn = $("[data-vl-count-ongoing]", panel);
+      if (cntOn) cntOn.textContent = String(ongoingMatched);
+      var emptyD = $('[data-vl-empty="dated"]', panel);
+      if (emptyD) emptyD.hidden = true;
+    }
     var olabel = $("[data-vl-ongoing-label]", panel);
-    if (olabel) olabel.textContent = dateFilterOn() ? "Ongoing, any time" : "Ongoing Opportunities";
+    if (olabel) {
+      olabel.textContent = fallback ? "Ongoing ways to help" : (dateFilterOn() ? "Ongoing, any time" : "Ongoing Opportunities");
+    }
+    var shownTotal = fallback ? ongoingMatched : total;
     var cnt2 = $("[data-vl-count]", panel);
-    if (cnt2) cnt2.textContent = String(total);
+    if (cnt2) cnt2.textContent = String(shownTotal);
+    var banner = $("[data-vl-search-empty]", panel);
+    var bannerMsg = $("[data-vl-search-empty-msg]", panel);
+    if (banner) {
+      banner.hidden = !fallback;
+      if (fallback && bannerMsg) bannerMsg.textContent = "No matches for " + quoted(parseQuery(query).raw) + ". Here are ongoing ways to help.";
+    }
+    var highlightList = [];
+    if (searchOn() && !fallback) {
+      $$(".vl-card", panel).forEach(function (c) { if (!c.hidden) highlightList.push(c); });
+      applyHighlights(highlightList);
+    }
     var st = $("[data-vl-status]", panel);
     if (st) {
       var tn = town === "all" ? "all three towns" : CITIES[town];
       var ty = type === "all" ? "" : " in " + TYPES[type];
-      if (dateFilterOn()) {
+      var extra = (town === "all" && type === "all") ? "" : " for " + tn + ty;
+      if (fallback) {
+        st.textContent = "";
+      } else if (searchOn()) {
+        st.textContent = total + (total === 1 ? " opportunity matches " : " opportunities match ") +
+          quoted(parseQuery(query).raw) +
+          (dateFilterOn() ? " on " + shortRange(rangeFromTo().from, rangeFromTo().to) : "") +
+          extra + ".";
+      } else if (dateFilterOn()) {
         var r = rangeFromTo();
         st.textContent = "Showing " + datedMatched + (datedMatched === 1 ? " opportunity" : " opportunities") +
-          " on " + shortRange(r.from, r.to) + (town === "all" && type === "all" ? "" : " for " + tn + ty) +
+          " on " + shortRange(r.from, r.to) + extra +
           ", plus " + ongoingMatched + " ongoing, any time.";
       } else {
         st.textContent = "Showing " + total + (total === 1 ? " opportunity" : " opportunities") + " for " + tn + ty + ".";
@@ -346,6 +574,7 @@
     var more = $("[data-vl-more]", panel);
     if (more) more.addEventListener("click", function () { expanded = !expanded; apply(); });
     initDates();
+    initSearch();
     initForm();
     sortDated(); apply();
     openFormFromHash();
