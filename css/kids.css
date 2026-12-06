@@ -1,5 +1,9 @@
 /* Free & Fun for Kids (/kids/). Builds on css/volunteer.css (vl-*), css/neighbors.css (nb-*) and css/visit.css (hero, blocks). */
 html:has(body.kids-page) { scroll-behavior: auto !important; }
+/* The site header is position:fixed. Other first screens use .section--first or a
+   sponsor band to clear it; this page's hero starts at the top of <main>, so it
+   needs the header height in its padding or the title sits under the nav. */
+.kids-page .visit-hero { padding-top: calc(var(--header-h, 4.25rem) + 1.6rem); }
 .kids-page .kd-block { scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem); }
 .kids-page .kd-main > .kd-block + .kd-block { margin-top: 1.6rem; }
 .kd-weekend { padding: 1rem 1rem 0.2rem; border: 2px solid var(--gold, #E0A526); border-radius: var(--radius, 10px); background: #FFF8E6; }
