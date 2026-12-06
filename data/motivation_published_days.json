@@ -1,6 +1,6 @@
 {
   "timezone": "America/Chicago",
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "source": "Days recorded when the daily build published /motivation/, plus the verified first days from git and the live API.",
   "days": [
     {
@@ -36,6 +36,13 @@
       "id": "nature-hurry",
       "text": "Nature does not hurry, yet everything is accomplished.",
       "author": "Lao Tzu",
+      "origin": "curated"
+    },
+    {
+      "day": "2026-12-06",
+      "id": "age-is-mind",
+      "text": "Age is an issue of mind over matter. If you don’t mind, it doesn’t matter.",
+      "author": "Mark Twain",
       "origin": "curated"
     }
   ]

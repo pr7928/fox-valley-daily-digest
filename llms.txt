@@ -3,7 +3,7 @@
 > An independent local news site for Batavia, Geneva, and St. Charles, Illinois (the Fox River "Tri-Cities" in Kane County). Every morning by 5 AM Central it summarizes city, school, library, park district, forest preserve, business, and community news and events in plain language, with a link to each original source.
 
 - Coverage: Batavia, Geneva, and St. Charles, Illinois, plus Kane County items that affect them.
-- Updated: daily, early morning, America/Chicago time. Last build: 2026-12-05.
+- Updated: daily, early morning, America/Chicago time. Last build: 2026-12-06.
 - Editor and developer: Paul Allyn. Contact: feedback@foxvalleydailydigest.com
 - Content: every story and event has its own permanent page with the date, town, a short summary written by the Digest, and the source link. The site is family friendly.
 - Use: you are welcome to read, summarize, and cite our pages. Please link to the story page you used and credit "Fox Valley Daily Digest". For full details, the original source linked on each page is authoritative.
@@ -42,16 +42,16 @@
 - [Sitemap](https://foxvalleydailydigest.com/sitemap.xml)
 
 ## Latest stories
-- [Youth Services Is Open Upstairs!](https://foxvalleydailydigest.com/news/2026/12/05/youth-services-is-open-upstairs/): Batavia, Saturday, Dec. 5, 2026
-- [Strategic Plan Advisory Committee](https://foxvalleydailydigest.com/news/2026/12/05/strategic-plan-advisory-committee/): Geneva, Saturday, Dec. 5, 2026
-- [Serve Your Community as a Batavia Public Library Trustee](https://foxvalleydailydigest.com/news/2026/12/05/serve-your-community-as-a-batavia-public-library-trustee/): Batavia, Saturday, Dec. 5, 2026
-- [Revised Police Station Open House](https://foxvalleydailydigest.com/news/2026/12/05/revised-police-station-open-house/): Geneva, Saturday, Dec. 5, 2026
-- [Planning and Zoning Commission](https://foxvalleydailydigest.com/news/2026/12/05/planning-and-zoning-commission/): Geneva, Saturday, Dec. 5, 2026
-- [Historic Preservation Commission](https://foxvalleydailydigest.com/news/2026/12/05/historic-preservation-commission/): Geneva, Saturday, Dec. 5, 2026
-- [Geneva boys basketball, undefeated, beats St. Charles North in DuKane opener](https://foxvalleydailydigest.com/news/2026/12/05/geneva-boys-basketball-undefeated-beats-st-charles-north-in-dukane/): Geneva, Saturday, Dec. 5, 2026
-- [Geneva Firefighters Foreign Fire Fund Board](https://foxvalleydailydigest.com/news/2026/12/05/geneva-firefighters-foreign-fire-fund-board/): Geneva, Saturday, Dec. 5, 2026
-- [Closed: New Year’s Day](https://foxvalleydailydigest.com/news/2026/12/05/closed-new-years-day-a1e315/): St. Charles, Saturday, Dec. 5, 2026
-- [Closed: New Year's Eve (close at 1 p.m.)](https://foxvalleydailydigest.com/news/2026/12/05/closed-new-years-eve-close-at-1-p-m/): Geneva, Saturday, Dec. 5, 2026
+- [Youth Services Is Open Upstairs!](https://foxvalleydailydigest.com/news/2026/12/05/youth-services-is-open-upstairs/): Batavia, Sunday, Dec. 6, 2026
+- [Tri-City Ambulance Board of Directors meeting (Dec. 11)](https://foxvalleydailydigest.com/news/2026/12/06/tri-city-ambulance-board-of-directors-meeting-dec-11/): Fox Valley, Sunday, Dec. 6, 2026
+- [Strategic Plan Advisory Committee](https://foxvalleydailydigest.com/news/2026/12/05/strategic-plan-advisory-committee/): Geneva, Sunday, Dec. 6, 2026
+- [Serve Your Community as a Batavia Public Library Trustee](https://foxvalleydailydigest.com/news/2026/12/05/serve-your-community-as-a-batavia-public-library-trustee/): Batavia, Sunday, Dec. 6, 2026
+- [Senior Services Commission meeting (Dec. 9)](https://foxvalleydailydigest.com/news/2026/12/06/senior-services-commission-meeting-dec-9/): St. Charles, Sunday, Dec. 6, 2026
+- [Revised Police Station Open House](https://foxvalleydailydigest.com/news/2026/12/05/revised-police-station-open-house/): Geneva, Sunday, Dec. 6, 2026
+- [Planning and Zoning Commission](https://foxvalleydailydigest.com/news/2026/12/05/planning-and-zoning-commission/): Geneva, Sunday, Dec. 6, 2026
+- [Patch AM: St. Charles police seek former clients in elder abuse investigation](https://foxvalleydailydigest.com/news/2026/12/06/patch-am-st-charles-police-seek-former-clients-in-elder-abuse/): St. Charles, Sunday, Dec. 6, 2026
+- [Patch AM: Santa returns to Batavia's Boardwalk Shops for the holidays](https://foxvalleydailydigest.com/news/2026/12/06/patch-am-santa-returns-to-batavias-boardwalk-shops-for-the-holidays/): Batavia, Sunday, Dec. 6, 2026
+- [Natural Resources Commission meeting (Dec. 8)](https://foxvalleydailydigest.com/news/2026/12/06/natural-resources-commission-meeting-dec-8/): St. Charles, Sunday, Dec. 6, 2026
 
 ## Coming up
 - [SCAC Holiday Pop-Up Shop](https://foxvalleydailydigest.com/events/scac-holiday-pop-up-shop/): St. Charles, Monday, Nov. 2, 2026 – Monday, Dec. 21, 2026
