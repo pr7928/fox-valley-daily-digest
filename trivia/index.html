@@ -15,9 +15,9 @@
   <link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="../css/styles.css?v=110">
-  <link rel="stylesheet" href="../css/games.css?v=110">
-  <link rel="stylesheet" href="../css/trivia.css?v=110-timer3">
+  <link rel="stylesheet" href="../css/styles.css?v=113">
+  <link rel="stylesheet" href="../css/games.css?v=113">
+  <link rel="stylesheet" href="../css/trivia.css?v=113-timer3-hist">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Friday Fox Valley Trivia from the Fox Valley Daily Digest">
@@ -26,10 +26,8 @@
   <meta name="twitter:title" content="Friday Fox Valley Trivia · Fox Valley Daily Digest">
   <meta name="twitter:description" content="Five quick multiple-choice questions about Batavia, Geneva, and St. Charles every Friday. About 90 seconds, no sign-up, and a spoiler-free score to share.">
   <meta name="twitter:image" content="https://foxvalleydailydigest.com/images/trivia/og-card.png">
-  <script src="../js/trivia.js?v=110-timer3" defer></script>
-  <script src="../js/main.js?v=110" defer></script>
-  <link rel="alternate" type="application/rss+xml" title="Fox Valley Daily Digest news" href="https://foxvalleydailydigest.com/feed.xml"><link rel="alternate" type="text/calendar" title="Fox Valley Daily Digest events" href="https://foxvalleydailydigest.com/events.ics">
-  <script type="application/ld+json" data-fv="org">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://foxvalleydailydigest.com/#organization","name":"Fox Valley Daily Digest","url":"https://foxvalleydailydigest.com/","logo":{"@type":"ImageObject","url":"https://foxvalleydailydigest.com/images/icon-512.png","width":512,"height":512},"email":"feedback@foxvalleydailydigest.com","areaServed":[{"@type":"City","name":"Batavia, Illinois"},{"@type":"City","name":"Geneva, Illinois"},{"@type":"City","name":"St. Charles, Illinois"}],"description":"An independent daily briefing for Batavia, Geneva, and St. Charles, Illinois."},{"@type":"WebSite","@id":"https://foxvalleydailydigest.com/#website","url":"https://foxvalleydailydigest.com/","name":"Fox Valley Daily Digest","publisher":{"@id":"https://foxvalleydailydigest.com/#organization"},"inLanguage":"en-US","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://foxvalleydailydigest.com/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
+  <script src="../js/trivia.js?v=113-timer3" defer></script>
+  <script src="../js/main.js?v=113" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -37,7 +35,7 @@
     gtag('js', new Date());
     gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
   </script>
-  <link rel="stylesheet" href="../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../css/social.css?v=ce6af2c751"><link rel="stylesheet" href="../css/push.css?v=111"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=111" defer></script><script src="../js/legal-consent.js?v=111" defer></script>
+  <link rel="stylesheet" href="../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../css/social.css?v=ce6af2c751"><link rel="stylesheet" href="../css/push.css?v=113"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=113" defer></script><script src="../js/legal-consent.js?v=113" defer></script>
 </head>
 <body class="games-page trivia-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -148,6 +146,36 @@
             <p class="wg-credits">Every question is checked against a public source, which you can see after you answer. The bank has 55 questions, and a new set of five posts every Friday by 5 AM Central.</p>
           </section>
         </div>
+                <section class="tv-history wg-section" id="tv-history" aria-labelledby="tv-history-title">
+          <h2 class="wg-section__title" id="tv-history-title">Research Local History</h2>
+          <p class="tv-history__lead">Want to look up a town’s past? Choose Batavia, Geneva, or St. Charles for a short overview and links to museums, libraries, and archives. These are research starting points, not trivia answers.</p>
+          <div class="tv-history__btns"><button type="button" class="btn btn--city btn--batavia tv-history__btn" data-town="batavia" aria-expanded="false" aria-controls="tv-hist-batavia">Batavia Local History</button><button type="button" class="btn btn--city btn--geneva tv-history__btn" data-town="geneva" aria-expanded="false" aria-controls="tv-hist-geneva">Geneva Local History</button><button type="button" class="btn btn--city btn--stcharles tv-history__btn" data-town="st-charles" aria-expanded="false" aria-controls="tv-hist-st-charles">St. Charles Local History</button></div>
+          <div class="tv-history__panel" id="tv-hist-batavia" role="region" aria-labelledby="tv-hist-batavia-title" hidden><h3 class="tv-history__name" id="tv-hist-batavia-title">Batavia</h3><p class="tv-history__overview">Batavia is a Fox River town in Kane County, west of Chicago. It grew during the 1800s as mills and factories took root along the river, and much of that story is kept today in local museum exhibits and library collections.</p><ul class="tv-history__links"><li><a href="https://www.bataviahistoricalsociety.org/" target="_blank" rel="noopener">Batavia Historical Society at the Depot Museum</a> — Exhibits, research help, and visit information for the museum at 155 Houston Street.</li><li><a href="https://www.bataviapl.org/local-history" target="_blank" rel="noopener">Batavia Public Library Local History Room</a> — Printed and microfilm materials on Batavia and Kane County history, plus a path to the library’s digital archive.</li><li><a href="https://bataviahistory.org/local-history/" target="_blank" rel="noopener">Batavia History digital collections</a> — A joint Library and Historical Society archive of photographs, newspapers, and city and township records.</li><li><a href="https://www.idaillinois.org/" target="_blank" rel="noopener">Illinois Digital Archives</a> — Search digitized photos, documents, and local-history collections from libraries and museums across Illinois.</li><li><a href="https://kaneforest.com/cultural-historic-sites" target="_blank" rel="noopener">Kane County Forest Preserves historic sites</a> — Museums and historic sites in Kane County forest preserves.</li></ul></div><div class="tv-history__panel" id="tv-hist-geneva" role="region" aria-labelledby="tv-hist-geneva-title" hidden><h3 class="tv-history__name" id="tv-hist-geneva-title">Geneva</h3><p class="tv-history__overview">Geneva sits on the Fox River between Batavia and St. Charles, with a historic downtown along Third Street. The Geneva History Museum and the public library’s research databases are good starting points for anyone who wants to look into the town’s past.</p><ul class="tv-history__links"><li><a href="https://www.genevahistorymuseum.org/" target="_blank" rel="noopener">Geneva History Museum</a> — Exhibits, programs, and a research archive on Geneva’s past, at 113 South Third Street.</li><li><a href="https://www.genevahistorymuseum.org/research" target="_blank" rel="noopener">Geneva History Museum research</a> — How to request photographs, documents, and other materials from the museum’s collections.</li><li><a href="https://gpld.org/databases" target="_blank" rel="noopener">Geneva Public Library research databases</a> — Includes a searchable archive of the Geneva Republican and other history sources. Some may require a library card.</li><li><a href="https://www.geneva.il.us/320/History-of-Geneva" target="_blank" rel="noopener">History of Geneva, from the City of Geneva</a> — The city’s official brief history of the town, prepared with the Geneva History Museum.</li><li><a href="https://www.idaillinois.org/" target="_blank" rel="noopener">Illinois Digital Archives</a> — Search digitized photos, documents, and local-history collections from libraries and museums across Illinois.</li><li><a href="https://kaneforest.com/cultural-historic-sites" target="_blank" rel="noopener">Kane County Forest Preserves historic sites</a> — Museums and historic sites in Kane County forest preserves.</li></ul></div><div class="tv-history__panel" id="tv-hist-st-charles" role="region" aria-labelledby="tv-hist-st-charles-title" hidden><h3 class="tv-history__name" id="tv-hist-st-charles-title">St. Charles</h3><p class="tv-history__overview">St. Charles developed along the Fox River just north of Geneva, with a downtown and riverfront that have been a gathering place for generations. The St. Charles History Museum, the public library’s local history materials, and digitized local newspapers are solid places to begin research.</p><ul class="tv-history__links"><li><a href="https://www.stcmuseum.org/" target="_blank" rel="noopener">St. Charles History Museum</a> — Exhibits and a research archive on the city’s past, at 215 East Main Street.</li><li><a href="https://www.scpld.org/learn-research/research-materials/history-local/" target="_blank" rel="noopener">St. Charles Public Library local history</a> — The library’s local history research materials and related resources.</li><li><a href="https://stcharles.advantage-preservation.com/" target="_blank" rel="noopener">St. Charles Public Library digital newspaper archives</a> — Searchable historic newspapers, including the St. Charles Chronicle and Kane County Chronicle.</li><li><a href="https://www.stcharlesil.gov/About/St.-Charles-History" target="_blank" rel="noopener">St. Charles History, from the City of St. Charles</a> — The city’s official overview of local history and milestones.</li><li><a href="https://www.idaillinois.org/digital/collection/stc" target="_blank" rel="noopener">Illinois Digital Archives: St. Charles History — Then and Now</a> — A digitized collection of St. Charles photographs, documents, and compiled local history.</li><li><a href="https://kaneforest.com/cultural-historic-sites" target="_blank" rel="noopener">Kane County Forest Preserves historic sites</a> — Museums and historic sites in Kane County forest preserves.</li></ul></div>
+          <script>
+(function () {
+  var root = document.getElementById('tv-history');
+  if (!root) return;
+  var buttons = root.querySelectorAll('[data-town]');
+  function closeAll() {
+    buttons.forEach(function (btn) {
+      btn.setAttribute('aria-expanded', 'false');
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      if (panel) panel.hidden = true;
+    });
+  }
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      closeAll();
+      if (open) return;
+      btn.setAttribute('aria-expanded', 'true');
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      if (panel) panel.hidden = false;
+    });
+  });
+})();
+</script>
+        </section>
       </div>
     </section>
   </main>
@@ -162,16 +190,16 @@
         · <a href="../photos/">Reader Photos</a>
         · <a href="../photos/">Photo Gallery</a>
         · <a href="../events/">Events Map &amp; Calendar</a>
-            · <a href="../words-to-live-by/">Words to Live By</a>
-            · <a href="../around-the-valley/">Around the Valley</a>
+        · <a href="../words-to-live-by/">Words to Live By</a>
+        · <a href="../around-the-valley/">Around the Valley</a>
         · <a href="../games/">Games</a>
         · <a href="../connect/">Let’s Connect</a>
         · <a href="../jobs/">Local Jobs</a>
         · <a href="../real-estate/">Real Estate</a>
         · <a href="../building/">What’s Being Built?</a>
-            · <a href="../spotlight/">Business Spotlight</a>
-            · <a href="../web-design/">Website Design</a>
-            · <a href="../paid-services/">Paid Services</a>
+        · <a href="../spotlight/">Business Spotlight</a>
+        · <a href="../web-design/">Website Design</a>
+        · <a href="../paid-services/">Paid Services</a>
         · <a href="../newsletter.html">Weekend newsletter</a>
       </p>
       <div class="footer__legal">
