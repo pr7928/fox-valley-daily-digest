@@ -2,6 +2,11 @@
 html:has(body.advertise-page) { scroll-behavior: auto; }
 body.advertise-page { scroll-behavior: auto; }
 
+/* The site header is position:fixed. Other first screens use .section--first or a
+   sponsor band to clear it; this page's preview banner and hero start at the top
+   of the document, so they need the header height or they sit under the nav. */
+.advertise-page .visit-hero { padding-top: calc(var(--header-h, 4.25rem) + 1.6rem); }
+.advertise-page:has(.adv-preview-banner) .visit-hero { padding-top: 1.6rem; }
 .advertise-page .adv-block,
 .advertise-page .visit-hero,
 .advertise-page .adv-form-wrap {
@@ -12,7 +17,7 @@ body.advertise-page { scroll-behavior: auto; }
   position: sticky;
   top: var(--header-h, 4.25rem);
   z-index: 30;
-  margin: 0;
+  margin: var(--header-h, 4.25rem) 0 0;
   padding: 0.4rem 1rem;
   background: #e8b84a;
   color: #0B3D5C;
