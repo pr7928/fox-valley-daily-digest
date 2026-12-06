@@ -106,7 +106,16 @@ html:not(.gl-vote-on) .gl-vote { display: none; }
 .gl-vote:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 .gl-vote[aria-pressed="true"] { background: var(--navy); color: #FFFCF7; border-color: var(--navy); cursor: default; }
 .gl-vote[aria-pressed="true"] .gl-vote__icon { color: #E0C45A; }
-.gl-vote:disabled:not([aria-pressed="true"]) { opacity: 0.55; cursor: not-allowed; }
+.gl-vote[aria-disabled="true"]:not([aria-pressed="true"]) { opacity: 0.55; cursor: pointer; }
+.gl-vote-msg { display: none; margin: 0.45rem 0 0; padding: 0.35rem 0.55rem; border-radius: 8px; background: #FFFCF7; color: var(--navy); font: 600 0.82rem/1.35 var(--font-ui); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
+.gl-vote-msg.is-on { display: block; }
+.gl-vote-msg.is-error { color: #8B3044; }
+.gl-item > .gl-vote-msg { position: absolute; z-index: 3; top: 3.15rem; right: 0.6rem; left: 0.6rem; margin: 0; text-align: right; }
+.gl-lb__vote .gl-vote-msg { margin-top: 0.5rem; text-align: left; }
+.gl-cont__row > .gl-vote-msg { grid-column: 1 / -1; }
+@media (max-width: 620px) {
+  .gl-item > .gl-vote-msg { top: 3rem; right: 0.4rem; left: 0.4rem; font-size: 0.78rem; }
+}
 .gl-vote__n { min-width: 1.2em; text-align: center; font-variant-numeric: tabular-nums; }
 .gl-item > .gl-vote { position: absolute; z-index: 3; top: 0.6rem; right: 0.6rem; }
 .gl-vote--lb { margin-top: 0.6rem; background: #FFFCF7; }

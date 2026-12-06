@@ -1,8 +1,9 @@
 /* Fox Valley Daily Digest: Photo of the Month voting (/photos/).
    Talks to /api/photo-contest.php for the visitor's vote and token, and to
    /api/photo-contest-status.php (cached, about once a minute) for live Top 4 counts.
-   One vote per visitor per month is enforced on the server; this script shows the
-   four highest-voted photos. Readers vote for any eligible photo in the gallery below.
+   One vote per device per month, up to 4 per household (enforced on the server).
+   This script shows the four highest-voted photos. Readers vote for any eligible
+   photo in the gallery below. A tap always gets an inline reply — never silence.
    Plain ES5 so it runs in every browser. */
 (function () {
   "use strict";
@@ -14,7 +15,7 @@
   var STATUS = section ? (section.getAttribute("data-status-url") || "/api/photo-contest-status.php") : "/api/photo-contest-status.php";
   var REFRESH_MS = section ? (parseInt(section.getAttribute("data-refresh-ms"), 10) || 60000) : 60000;
   var TOP_N = section ? (parseInt(section.getAttribute("data-top-n"), 10) || 4) : 4;
-  var state = { counts: {}, total: 0, mine: null, tk: "", tkAt: 0, month: section ? section.getAttribute("data-month") : "", ready: false, busy: false };
+  var state = { counts: {}, total: 0, mine: null, householdCount: 0, householdCap: 4, householdFull: false, tk: "", tkAt: 0, month: section ? section.getAttribute("data-month") : "", ready: false, busy: false, lastBtn: null };
   var statusEl = section ? section.querySelector("[data-contest-status]") : null;
   var hp = section ? section.querySelector("[data-contest-hp]") : null;
   var refreshTimer = null;
@@ -78,9 +79,81 @@
   function apply(data) {
     applyCounts(data);
     if (data.mine !== undefined) { state.mine = data.mine || null; }
+    if (data.householdCount !== undefined) { state.householdCount = +data.householdCount || 0; }
+    if (data.householdCap) { state.householdCap = +data.householdCap || 4; }
+    if (data.householdFull !== undefined) { state.householdFull = !!data.householdFull; }
     if (data.tk) { state.tk = data.tk; state.tkAt = Date.now(); }
     state.ready = true;
     render();
+  }
+
+  function shortCaption(raw) {
+    var s = String(raw || "").replace(/\s+/g, " ").trim();
+    if (!s) { return ""; }
+    var parts = s.split(/\s+[\u2013\u2014-]\s+/);
+    return parts[0] || s;
+  }
+
+  function captionFor(key) {
+    if (!key) { return ""; }
+    var nodes = document.querySelectorAll("[data-vote-photo=\"" + key + "\"], .gl-link[data-key=\"" + key + "\"], [data-contender=\"" + key + "\"]");
+    var i, n, cap;
+    for (i = 0; i < nodes.length; i++) {
+      n = nodes[i];
+      cap = n.getAttribute("data-caption") || "";
+      if (!cap && n.querySelector) {
+        var el = n.querySelector(".gl-cont__cap, .gl-cap");
+        cap = el ? (el.textContent || "") : "";
+      }
+      cap = shortCaption(cap);
+      if (cap) { return cap; }
+    }
+    return "";
+  }
+
+  function resetWhen() {
+    var parts = (state.month || "").split("-");
+    var y = parseInt(parts[0], 10), mo = parseInt(parts[1], 10);
+    var names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    if (!y || !mo || mo < 1 || mo > 12) { return "when the next month starts"; }
+    return names[mo === 12 ? 0 : mo] + " 1";
+  }
+
+  function alreadyMsg() {
+    var cap = captionFor(state.mine);
+    if (cap) { return "You've already voted this month (for " + cap + "). Voting resets " + resetWhen() + "."; }
+    return "You've already voted this month. Voting resets " + resetWhen() + ".";
+  }
+
+  function householdMsg() {
+    return "This household has reached its 4 votes this month";
+  }
+
+  function msgHost(btn) {
+    if (!btn) { return null; }
+    if (btn.classList.contains("gl-vote--lb")) { return btn.parentNode; }
+    return btn.closest(".gl-item") || btn.closest(".gl-cont__row") || btn.parentNode;
+  }
+
+  function showInline(btn, text, isError) {
+    say(text, isError);
+    var host = msgHost(btn || state.lastBtn);
+    if (!host) { return; }
+    var el = null;
+    var kids = host.children;
+    var i;
+    for (i = 0; i < kids.length; i++) {
+      if (kids[i].classList && kids[i].classList.contains("gl-vote-msg")) { el = kids[i]; break; }
+    }
+    if (!el) {
+      el = document.createElement("p");
+      el.className = "gl-vote-msg";
+      el.setAttribute("role", "status");
+      host.appendChild(el);
+    }
+    el.textContent = text || "";
+    el.className = "gl-vote-msg" + (text ? " is-on" : "") + (isError ? " is-error" : "");
+    el.hidden = !text;
   }
 
   function paint(btn) {
@@ -89,11 +162,14 @@
     var cnt = btn.querySelector("[data-vote-count]");
     if (cnt) { cnt.textContent = n; }
     var mineHere = state.mine === iso;
+    var locked = (!!state.mine && !mineHere) || (!state.mine && state.householdFull);
     btn.setAttribute("aria-pressed", mineHere ? "true" : "false");
-    btn.disabled = !!state.mine && !mineHere;
+    btn.setAttribute("aria-disabled", locked ? "true" : "false");
+    if (btn.disabled) { btn.disabled = false; }
     var lab = btn.querySelector(".gl-vote__label");
-    if (lab) { lab.textContent = mineHere ? "Voted" : "Vote"; }
-    btn.setAttribute("aria-label", (mineHere ? "You voted for this photo: " : "Vote for this photo: ") + (btn.getAttribute("data-caption") || "") + ". " + plural(n));
+    if (lab && !state.busy) { lab.textContent = mineHere ? "Voted" : "Vote"; }
+    var lead = mineHere ? "You voted for this photo: " : (locked ? "Voting is not available for this photo: " : "Vote for this photo: ");
+    btn.setAttribute("aria-label", lead + (btn.getAttribute("data-caption") || "") + ". " + plural(n));
   }
 
   /* Most votes first; ties go to earlier data-at, then lower data-id, then the key.
@@ -173,30 +249,52 @@
     if (none) { none.className = "gl-cont__empty" + (state.total ? "" : " is-on"); }
   }
 
-  function vote(iso, caption) {
-    if (state.busy) { return; }
-    if (state.mine) { say("You already voted this month. One vote per visitor each month.", true); return; }
+  function replyFor(data, caption) {
+    if (!data || !data.ok) { return { text: (data && data.error) || "Your vote could not be saved.", err: true }; }
+    if (data.already) { return { text: alreadyMsg(), err: true }; }
+    if (data.household_full || data.householdFull) { return { text: householdMsg(), err: true }; }
+    return { text: "Thanks for voting for \u201c" + caption + "\u201d!", err: false };
+  }
+
+  function vote(iso, caption, btn) {
+    state.lastBtn = btn || state.lastBtn;
+    if (state.mine) { showInline(btn, alreadyMsg(), true); return; }
+    if (state.householdFull) { showInline(btn, householdMsg(), true); return; }
+    if (state.busy) { showInline(btn, "Voting\u2026", false); return; }
     state.busy = true;
-    var wait = Math.max(0, 2300 - (Date.now() - state.tkAt));
-    if (!state.tk) { wait = 0; }
-    say("Saving your vote\u2026", false);
+    showInline(btn, "Voting\u2026", false);
+    var lab = btn && btn.querySelector(".gl-vote__label");
+    if (lab) { lab.textContent = "Voting\u2026"; }
+    var tkAge = Date.now() - state.tkAt;
+    var stale = !state.tk || tkAge > 5 * 3600 * 1000;
+    var wait = stale ? 0 : Math.max(0, 2300 - tkAge);
     window.setTimeout(function () {
       function send() {
         post({ action: "vote", photo: iso, tk: state.tk, client: clientId(), website: hp ? hp.value : "" }, function (data) {
           state.busy = false;
           if (data && data.ok) {
             apply(data);
-            say(data.already ? data.message : "Thanks for voting for \u201c" + caption + "\u201d!", !!data.already);
+            var r = replyFor(data, caption);
+            showInline(btn, r.text, r.err);
           } else {
-            say((data && data.error) || "Your vote could not be saved.", true);
+            showInline(btn, (data && data.error) || "Your vote could not be saved.", true);
             tally();
           }
         });
       }
-      if (state.tk) { send(); return; }
-      post({ action: "tally", client: clientId() }, function (d) {
-        if (d && d.ok) { apply(d); window.setTimeout(send, 2300); } else { state.busy = false; say((d && d.error) || "Voting is unavailable right now.", true); }
-      });
+      function afterTally(d) {
+        if (d && d.ok) {
+          apply(d);
+          if (state.mine) { state.busy = false; showInline(btn, alreadyMsg(), true); return; }
+          if (state.householdFull) { state.busy = false; showInline(btn, householdMsg(), true); return; }
+          window.setTimeout(send, 2300);
+        } else {
+          state.busy = false;
+          showInline(btn, (d && d.error) || "Voting is unavailable right now.", true);
+        }
+      }
+      if (state.tk && !stale) { send(); return; }
+      post({ action: "tally", client: clientId() }, afterTally);
     }, wait);
   }
 
@@ -237,9 +335,10 @@
 
   function wire(btn, caption) {
     btn.setAttribute("data-caption", caption || "");
-    btn.addEventListener("click", function () {
-      if (btn.getAttribute("aria-pressed") === "true") { return; }
-      vote(btn.getAttribute("data-vote-photo"), caption || "this photo");
+    btn.addEventListener("click", function (event) {
+      if (event && event.preventDefault) { event.preventDefault(); }
+      if (event && event.stopPropagation) { event.stopPropagation(); }
+      vote(btn.getAttribute("data-vote-photo"), caption || "this photo", btn);
     });
   }
 

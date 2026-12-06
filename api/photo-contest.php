@@ -5,9 +5,9 @@
  * Only reader photos published during the current month can receive votes
  * (editorial photos are never eligible; photo-contest-data.php lists the eligible keys).
  *
- * One vote per visitor per month. A visitor is recognised by BOTH a hashed network
- * (IPv6 /64) and a browser id (HttpOnly cookie, falling back to a localStorage token).
- * Raw IPs are never stored.
+ * One vote per device (browser) per month, and up to 4 votes per household
+ * (hashed IPv6 /64 or IPv4) per month. A device is recognised by a hashed browser id
+ * (HttpOnly cookie, falling back to a localStorage token). Raw IPs are never stored.
  *
  * Winner: most votes; ties go to the earlier submission (published_at, then pipeline id).
  *
@@ -26,7 +26,8 @@
  *
  * Anti-abuse: same-site Origin check, honeypot field, a signed token that must be 2 seconds to
  * 6 hours old (so a vote cannot be scripted without first loading the page and waiting),
- * rate limit of 12 attempts/hour per network, unique keys on (month, ip) and (month, browser).
+ * rate limit of 24 attempts/hour per network, unique on (month, browser),
+ * and a cap of 4 votes per (month, hashed network).
  */
 declare(strict_types=1);
 define('FVDD_PHOTOVOTE', true);
@@ -180,6 +181,10 @@ if ($isPipe && preg_match('/^\d{4}-\d{2}$/', (string)($in['month'] ?? ''))) {
     $month = (string)$in['month'];  // test months for test-* photos only
 }
 $ipHash = poll_hmac(photo_ip_key(), 'photo-contest|' . $month);
+if ($isPipe && preg_match('/^[a-z0-9-]{4,32}$/', (string)($in['network'] ?? ''))) {
+    // Test hook: let pipeline tests share one fake household network without changing live votes.
+    $ipHash = poll_hmac('test-network|' . $in['network'], 'photo-contest|' . $month);
+}
 
 // Browser id: HttpOnly cookie first, localStorage token second. Both are hashed.
 $cookieId = preg_replace('/[^A-Za-z0-9_-]/', '', (string)($_COOKIE['fvdd_pc'] ?? '')) ?? '';
@@ -197,22 +202,28 @@ $cookieHash = poll_hmac($cookieId, 'photo-contest-client|' . $month);
 $localHash = strlen($localId) >= 12 ? poll_hmac($localId, 'photo-contest-client|' . $month) : '';
 $clientHash = $cookieHash;
 
-function pc_mine(PDO $pdo, string $month, string $ipHash, string $cookieHash, string $localHash): ?string {
-    $st = $pdo->prepare('SELECT photo FROM photo_contest_votes WHERE month = ? AND (ip_hash = ? OR client_hash = ? OR client_hash = ?) LIMIT 1');
-    $st->execute([$month, $ipHash, $cookieHash, $localHash === '' ? $cookieHash : $localHash]);
+function pc_mine(PDO $pdo, string $month, string $cookieHash, string $localHash): ?string {
+    // Per device only — a second device on the same network must be able to vote.
+    $second = $localHash === '' ? $cookieHash : $localHash;
+    $st = $pdo->prepare('SELECT photo FROM photo_contest_votes WHERE month = ? AND (client_hash = ? OR client_hash = ?) LIMIT 1');
+    $st->execute([$month, $cookieHash, $second]);
     $p = $st->fetchColumn();
     return $p === false ? null : (string)$p;
 }
 
 function pc_payload(PDO $pdo, string $month, string $ipHash, string $cookieHash, string $localHash, array $photos, array $extra = []): array {
     $c = pc_counts($pdo, $month);
+    $hh = pc_household_count($pdo, $month, $ipHash);
     return array_merge([
         'ok' => true,
         'month' => $month,
         'counts' => (object)$c,
         'total' => array_sum($c),
         'leader' => pc_winner($c, $photos, $month),
-        'mine' => pc_mine($pdo, $month, $ipHash, $cookieHash, $localHash),
+        'mine' => pc_mine($pdo, $month, $cookieHash, $localHash),
+        'householdCount' => $hh,
+        'householdCap' => PC_HOUSEHOLD_CAP,
+        'householdFull' => $hh >= PC_HOUSEHOLD_CAP,
         'daysLeft' => pc_days_left(),
         'tk' => pc_sign(time()),
     ], $extra);
@@ -244,25 +255,40 @@ if ($action === 'vote') {
     if (!$isTest && (!isset($photos[$photo]) || (string)($photos[$photo]['month'] ?? '') !== $month)) {
         pc_fail('Voting for that photo is closed. Only this month’s reader photos can get votes.', 400);
     }
-    if (!poll_rate_limit($pdo, poll_hmac(photo_ip_key(), 'photo-contest-rate'), 12, 3600)) {
+    if (!poll_rate_limit($pdo, poll_hmac(photo_ip_key(), 'photo-contest-rate'), 24, 3600)) {
         pc_fail('Too many tries from your network. Please try again later.', 429);
     }
-    $already = pc_mine($pdo, $month, $ipHash, $cookieHash, $localHash);
+    $already = pc_mine($pdo, $month, $cookieHash, $localHash);
     if ($already !== null) {
         poll_json(pc_payload($pdo, $month, $ipHash, $cookieHash, $localHash, $photos, [
             'already' => true,
-            'message' => 'You already voted this month. One vote per visitor each month.',
+            'message' => "You've already voted this month.",
         ]));
     }
     try {
+        $pdo->beginTransaction();
+        $lock = $pdo->prepare('SELECT id FROM photo_contest_votes WHERE month = ? AND ip_hash = ? FOR UPDATE');
+        $lock->execute([$month, $ipHash]);
+        $hh = pc_household_count($pdo, $month, $ipHash);
+        if ($hh >= PC_HOUSEHOLD_CAP) {
+            $pdo->rollBack();
+            poll_json(pc_payload($pdo, $month, $ipHash, $cookieHash, $localHash, $photos, [
+                'household_full' => true,
+                'message' => 'This household has reached its 4 votes this month',
+            ]));
+        }
         $pdo->prepare('INSERT INTO photo_contest_votes (photo, month, ip_hash, client_hash) VALUES (?, ?, ?, ?)')
             ->execute([$photo, $month, $ipHash, $clientHash]);
+        $pdo->commit();
         pc_cache_nudge($month);
     } catch (PDOException $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
         if ((int)($e->errorInfo[1] ?? 0) === 1062) {
             poll_json(pc_payload($pdo, $month, $ipHash, $cookieHash, $localHash, $photos, [
                 'already' => true,
-                'message' => 'You already voted this month. One vote per visitor each month.',
+                'message' => "You've already voted this month.",
             ]));
         }
         pc_fail('Your vote could not be saved. Please try again.', 500);

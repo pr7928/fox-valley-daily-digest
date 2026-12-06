@@ -60,7 +60,9 @@
     nextBtn.addEventListener("click", function () { go(1); });
     // Backdrop click: the dark area around the photo, caption, and buttons closes the viewer.
     lb.addEventListener("click", function (e) {
-      if (e.target === lb || e.target === stage || e.target === figure || e.target === info) { close(); }
+      var t = e.target;
+      if (t && t.closest && t.closest(".gl-vote, .gl-vote-msg, .gl-lb__vote")) { return; }
+      if (t === lb || t === stage || t === figure || t === info) { close(); }
     });
     lb.addEventListener("keydown", onKey);
     stage.addEventListener("touchstart", function (e) {

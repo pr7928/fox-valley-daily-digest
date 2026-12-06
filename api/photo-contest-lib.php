@@ -29,10 +29,32 @@ function pc_schema(PDO $pdo): void {
         ip_hash CHAR(64) NOT NULL,
         client_hash CHAR(64) NOT NULL,
         created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-        UNIQUE KEY uniq_month_ip (month, ip_hash),
         UNIQUE KEY uniq_month_client (month, client_hash),
-        KEY idx_month (month, photo)
+        KEY idx_month (month, photo),
+        KEY idx_month_ip (month, ip_hash)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    // Existing installs had UNIQUE(month, ip_hash), which blocked a second device on the same network.
+    // Paul (Dec 6, 2026): one vote per device, up to 4 per household (hashed IP) each month.
+    try {
+        $idx = $pdo->query("SHOW INDEX FROM photo_contest_votes WHERE Key_name = 'uniq_month_ip'");
+        if ($idx && $idx->fetch()) {
+            $pdo->exec('ALTER TABLE photo_contest_votes DROP INDEX uniq_month_ip');
+        }
+        $idx = $pdo->query("SHOW INDEX FROM photo_contest_votes WHERE Key_name = 'idx_month_ip'");
+        if (!$idx || !$idx->fetch()) {
+            $pdo->exec('ALTER TABLE photo_contest_votes ADD KEY idx_month_ip (month, ip_hash)');
+        }
+    } catch (Throwable $e) {
+        error_log('photo contest schema update skipped');
+    }
+}
+
+const PC_HOUSEHOLD_CAP = 4;
+
+function pc_household_count(PDO $pdo, string $month, string $ipHash): int {
+    $st = $pdo->prepare('SELECT COUNT(*) FROM photo_contest_votes WHERE month = ? AND ip_hash = ?');
+    $st->execute([$month, $ipHash]);
+    return (int)$st->fetchColumn();
 }
 
 function pc_counts(PDO $pdo, string $month): array {
