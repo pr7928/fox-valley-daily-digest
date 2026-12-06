@@ -1,0 +1,31 @@
+/* Free & Fun for Kids (/kids/). Builds on css/volunteer.css (vl-*), css/neighbors.css (nb-*) and css/visit.css (hero, blocks). */
+html:has(body.kids-page) { scroll-behavior: auto !important; }
+.kids-page .kd-block { scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem); }
+.kids-page .kd-main > .kd-block + .kd-block { margin-top: 1.6rem; }
+.kd-weekend { padding: 1rem 1rem 0.2rem; border: 2px solid var(--gold, #E0A526); border-radius: var(--radius, 10px); background: #FFF8E6; }
+.kd-weekend .visit-block__title { margin-top: 0; }
+.kd-weekend-range { margin: -0.2rem 0 0.8rem; font: 600 0.95rem/1.4 var(--font-ui); color: var(--navy); }
+.kd-weekend-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; align-items: stretch; }
+.kd-wk-card { display: flex; flex-direction: column; background: var(--paper, #fff); }
+.kd-wk-card .nb-card__body { display: flex; flex-direction: column; flex: 1 1 auto; }
+.kd-wk-card .nb-card__actions { margin-top: auto; padding-top: 0.8rem; }
+.kd-wk-card .nb-card__title { font-size: 1.08rem; }
+.kd-weekend-empty { margin: 0 0 0.8rem; }
+.kd-weekend-more { margin: 0.9rem 0 0; }
+.kd-weekend-more[hidden], .kd-weekend-empty[hidden] { display: none; }
+.kd-weekend .to-top { margin-bottom: 0.6rem; }
+.kd-chip--free { background: #EAF4EC; color: #1F5130; font-weight: 700; }
+.kd-chip--cheap { background: #FFF1CC; color: #6B4A00; font-weight: 700; }
+.kd-chip--age { background: #E7F0F7; color: #0B3D5C; }
+.kd-chip--reg { background: #F1ECF7; color: #4A2F73; }
+.kd-chip--season { background: #E4F3F6; color: #0E5566; }
+.kd-sources { margin: 0 0 0.9rem; padding-left: 1.2rem; }
+.kd-sources li { margin: 0.2rem 0; }
+.kd-sources a { overflow-wrap: anywhere; }
+.kd-card .nb-card__chips { flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .kd-filters { gap: 1rem; }
+  .kd-weekend { padding: 0.8rem 0.75rem 0.1rem; }
+  .kd-weekend-list { grid-template-columns: minmax(0, 1fr); }
+  .kd-weekend-more .nb-btn { width: 100%; }
+}
