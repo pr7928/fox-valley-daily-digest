@@ -89,7 +89,7 @@ if ($kind === 'nominate') {
         }
         $opt = $pdo->prepare('SELECT 1 FROM neighbor_profile_optout WHERE email_hash = ?');
         $opt->execute([$neHash]);
-        if ($opt->fetchColumn() && !$isTest) {
+        if ($opt->fetchColumn()) {
             // That neighbor said no before. Say nothing specific and send nothing.
             gtk_done(true, 'nominated', GTK_THANKS_NOMINATE);
         }

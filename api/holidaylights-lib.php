@@ -1,0 +1,453 @@
+<?php
+/**
+ * Shared helpers for the Holiday Lights map (/holiday-lights/).
+ * Neighbors list a Christmas or Halloween light display in Batavia, Geneva or St. Charles, either by exact address or
+ * by street and town only. A submission is stored as:
+ *   new     = screened clean, location checked server-side (geocoded inside the chosen town); waits for the
+ *             reader-submissions routine to look at the text and photo (then `holiday_lights.py approve`) or hold it.
+ *   held    = the family-friendly screen flagged it, or the location could not be placed; reported to Paul.
+ *   published / rejected / removed (the submitter used the private removal link, or Paul took it down).
+ * Only "published" rows in season are public. The submitter's email and name are NEVER public (no name is collected).
+ * Wakes the reader-submissions routine (event holidaylights.submitted). The only email sent is the submitter's own
+ * private removal link, through the site's mail switch (logged only while the switch is off).
+ */
+declare(strict_types=1);
+
+require_once __DIR__ . '/volunteer-lib.php';      // poll, vl_clean, vl_screen, vl_is_test, webhook plumbing
+require_once __DIR__ . '/photo-lib.php';          // sniff + re-encode (EXIF stripped, 1600 px + thumb)
+require_once __DIR__ . '/building-lib.php';       // building_write_webp()
+require_once __DIR__ . '/newsletters-lib.php';    // nl_send_mail() (private removal link)
+
+const HL_TOWNS = ['batavia' => 'Batavia', 'geneva' => 'Geneva', 'st-charles' => 'St. Charles'];
+const HL_HOLIDAYS = ['christmas' => 'Christmas', 'halloween' => 'Halloween'];
+/** Default seasons (month, day). The site build writes data/holiday-lights-config.json from holiday_lights.py SEASONS; that file wins. */
+const HL_SEASONS_DEFAULT = [
+    'christmas' => ['start' => [11, 15], 'end' => [1, 6]],
+    'halloween' => ['start' => [10, 1], 'end' => [11, 1]],
+];
+const HL_LEAD_DAYS = 30;           // a holiday can take listings this many days before its season opens
+const HL_DESC_MAX = 300;
+const HL_VIEW_MAX = 160;
+const HL_STREET_MAX = 100;
+const HL_ADDR_MAX = 120;
+const HL_EMAIL_MAX = 120;
+const HL_MUSIC_MAX = 40;
+const HL_DONATE_MAX = 100;
+const HL_PER_DAY = 3;
+const HL_BURST_MAX = 5;
+const HL_BURST_WINDOW = 3600;
+const HL_PHOTO_MAX_BYTES = 10485760;
+const HL_PHOTO_MIN_EDGE = 300;
+const HL_STATUSES = ['new', 'published', 'held', 'rejected', 'removed'];
+const HL_SITE = 'https://foxvalleydailydigest.com';
+const HL_BOUNDS = ['s' => 41.80, 'n' => 41.99, 'w' => -88.45, 'e' => -88.20];
+const HL_THANKS = "Thank you! We'll check the location and look over your listing, then add it to the Holiday Lights map. Keep your private removal link: it lets you take the listing down any time.";
+const HL_HELD_THANKS = "Thank you! Your listing was received and is waiting for a quick review before it can go on the map. Keep your private removal link: it lets you take the listing down any time.";
+const HL_REPORT_THANKS = "Thank you. Your request was received and will be reviewed. Nothing changes on the map until we have looked at it.";
+
+function hl_init_schema(PDO $pdo): void {
+    $pdo->exec("CREATE TABLE IF NOT EXISTS holiday_lights (
+        id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        holiday VARCHAR(12) NOT NULL,
+        town VARCHAR(16) NOT NULL,
+        mode VARCHAR(8) NOT NULL DEFAULT 'exact',
+        address VARCHAR(120) NULL,
+        street VARCHAR(100) NULL,
+        label VARCHAR(140) NOT NULL,
+        description VARCHAR(300) NOT NULL,
+        viewing VARCHAR(160) NOT NULL DEFAULT '',
+        x_music VARCHAR(40) NULL,
+        x_donation VARCHAR(100) NULL,
+        x_walk TINYINT(1) NOT NULL DEFAULT 0,
+        lat DOUBLE NULL,
+        lng DOUBLE NULL,
+        precision_kind VARCHAR(8) NOT NULL DEFAULT 'street',
+        geo_town VARCHAR(16) NULL,
+        photo_ref CHAR(16) NULL,
+        file_sha CHAR(64) NULL,
+        width INT UNSIGNED NOT NULL DEFAULT 0,
+        height INT UNSIGNED NOT NULL DEFAULT 0,
+        contact_email VARCHAR(120) NOT NULL,
+        removal_hash CHAR(64) NOT NULL,
+        season_year SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+        ip_hash CHAR(64) NOT NULL,
+        status VARCHAR(12) NOT NULL DEFAULT 'new',
+        hold_reason VARCHAR(240) NULL,
+        verify_note VARCHAR(400) NULL,
+        is_test TINYINT(1) NOT NULL DEFAULT 0,
+        webhook_fired_at DATETIME NULL DEFAULT NULL,
+        created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        published_at DATETIME NULL DEFAULT NULL,
+        removed_at DATETIME NULL DEFAULT NULL,
+        KEY idx_hl_status (status, created_at),
+        KEY idx_hl_ip (ip_hash, created_at),
+        KEY idx_hl_removal (removal_hash),
+        KEY idx_hl_sha (file_sha)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS holiday_light_reports (
+        id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        ref VARCHAR(60) NOT NULL,
+        reason VARCHAR(20) NOT NULL,
+        details VARCHAR(400) NOT NULL DEFAULT '',
+        contact_email VARCHAR(120) NULL,
+        ip_hash CHAR(64) NOT NULL,
+        status VARCHAR(12) NOT NULL DEFAULT 'new',
+        note VARCHAR(240) NULL,
+        is_test TINYINT(1) NOT NULL DEFAULT 0,
+        webhook_fired_at DATETIME NULL DEFAULT NULL,
+        created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        KEY idx_hlr_status (status, created_at),
+        KEY idx_hlr_ip (ip_hash, created_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS holiday_light_geo (
+        qkey CHAR(40) NOT NULL PRIMARY KEY,
+        query VARCHAR(200) NOT NULL,
+        result TEXT NOT NULL,
+        created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+}
+
+/* ------------------------------------------------------------------ seasons */
+
+function hl_seasons(): array {
+    static $cfg = null;
+    if ($cfg !== null) return $cfg;
+    $cfg = HL_SEASONS_DEFAULT;
+    $doc = rtrim((string)($_SERVER['DOCUMENT_ROOT'] ?? ''), '/');
+    $path = ($doc !== '' ? $doc : dirname(__DIR__)) . '/data/holiday-lights-config.json';
+    $raw = is_readable($path) ? json_decode((string)file_get_contents($path), true) : null;
+    foreach ((array)($raw['seasons'] ?? []) as $k => $s) {
+        if (isset(HL_HOLIDAYS[$k]) && is_array($s['start'] ?? null) && is_array($s['end'] ?? null)
+            && count($s['start']) === 2 && count($s['end']) === 2) {
+            $cfg[$k] = ['start' => array_map('intval', $s['start']), 'end' => array_map('intval', $s['end'])];
+        }
+    }
+    return $cfg;
+}
+
+/** [start, end] dates (Y-m-d strings) of the season that starts in $year. */
+function hl_season_span(string $holiday, int $year): array {
+    $s = hl_seasons()[$holiday];
+    $endYear = ($s['end'][0] < $s['start'][0]) ? $year + 1 : $year;
+    return [sprintf('%04d-%02d-%02d', $year, $s['start'][0], $s['start'][1]), sprintf('%04d-%02d-%02d', $endYear, $s['end'][0], $s['end'][1])];
+}
+
+/** Season start-year that is in season today, or (with $lead) opens within HL_LEAD_DAYS; null when neither. */
+function hl_season_year(string $holiday, DateTimeImmutable $now, bool $lead = false): ?int {
+    if (!isset(HL_HOLIDAYS[$holiday])) return null;
+    $today = $now->format('Y-m-d');
+    $y = (int)$now->format('Y');
+    foreach ([$y, $y - 1] as $cand) {
+        [$a, $b] = hl_season_span($holiday, $cand);
+        if ($today >= $a && $today <= $b) return $cand;
+    }
+    if ($lead) {
+        foreach ([$y, $y + 1] as $cand) {
+            [$a] = hl_season_span($holiday, $cand);
+            $from = (new DateTimeImmutable($a, $now->getTimezone()))->modify('-' . HL_LEAD_DAYS . ' days')->format('Y-m-d');
+            if ($today >= $from && $today < $a) return $cand;
+        }
+    }
+    return null;
+}
+
+/* ------------------------------------------------------------------ geocoding (Nominatim, cached, 1 request per second) */
+
+function hl_norm_town(string $v): string {
+    $v = trim(str_ireplace(['Saint ', 'St ', 'St. '], 'St. ', $v . ' '));
+    $v = trim($v);
+    foreach (HL_TOWNS as $slug => $name) {
+        if (strcasecmp($v, $name) === 0) return $slug;
+    }
+    return '';
+}
+
+function hl_street_variants(string $street): array {
+    $s = trim(preg_replace('/\s+/', ' ', $street) ?? '');
+    $out = [$s];
+    $ord = ['first' => '1st', 'second' => '2nd', 'third' => '3rd', 'fourth' => '4th', 'fifth' => '5th', 'sixth' => '6th', 'seventh' => '7th',
+            'eighth' => '8th', 'ninth' => '9th', 'tenth' => '10th', 'eleventh' => '11th', 'twelfth' => '12th'];
+    $n = $s;
+    foreach ($ord as $w => $d) $n = preg_replace('/\b' . $w . '\b/i', $d, $n) ?? $n;
+    $abbr = ['Street' => 'St', 'Avenue' => 'Ave', 'Road' => 'Rd', 'Drive' => 'Dr', 'Lane' => 'Ln', 'Court' => 'Ct', 'Boulevard' => 'Blvd', 'Place' => 'Pl', 'Circle' => 'Cir', 'Terrace' => 'Ter', 'Parkway' => 'Pkwy'];
+    $nn = $n;
+    foreach ($abbr as $w => $d) $nn = preg_replace('/\b' . $w . '\b/i', $d, $nn) ?? $nn;
+    foreach ([$n, $nn, $s] as $v) if (!in_array($v, $out, true)) $out[] = $v;
+    return $out;
+}
+
+function hl_nominatim_throttle(): void {
+    $dir = sys_get_temp_dir();
+    $f = @fopen($dir . '/fvdd-hl-nominatim.lock', 'c+');
+    if (!$f) { usleep(1100000); return; }
+    @flock($f, LOCK_EX);
+    $last = (float)trim((string)stream_get_contents($f));
+    $wait = 1.1 - (microtime(true) - $last);
+    if ($wait > 0) usleep((int)($wait * 1000000));
+    ftruncate($f, 0); rewind($f); fwrite($f, (string)microtime(true));
+    @flock($f, LOCK_UN); fclose($f);
+}
+
+/** One Nominatim search. Returns list of candidates, or null when the service could not be reached (never cached). */
+function hl_nominatim(string $q): ?array {
+    hl_nominatim_throttle();
+    $url = 'https://nominatim.openstreetmap.org/search?' . http_build_query([
+        'q' => $q, 'format' => 'jsonv2', 'addressdetails' => 1, 'limit' => 10, 'countrycodes' => 'us',
+        'viewbox' => '-88.45,41.99,-88.20,41.80',
+    ]);
+    $ctx = stream_context_create([
+        'http' => ['method' => 'GET', 'timeout' => 12,
+            'header' => "User-Agent: FoxValleyDailyDigest/1.0 (https://foxvalleydailydigest.com/holiday-lights/)\r\nAccept: application/json\r\nAccept-Language: en\r\n"],
+        'ssl' => ['verify_peer' => true, 'verify_peer_name' => true],
+    ]);
+    $raw = @file_get_contents($url, false, $ctx);
+    if ($raw === false || $raw === '') return null;
+    $rows = json_decode($raw, true);
+    if (!is_array($rows)) return null;
+    $out = [];
+    foreach ($rows as $r) {
+        $addr = is_array($r['address'] ?? null) ? $r['address'] : [];
+        $town = '';
+        foreach (['city', 'town', 'village', 'municipality', 'hamlet'] as $k) {
+            if (!empty($addr[$k])) { $town = (string)$addr[$k]; break; }
+        }
+        $out[] = ['lat' => (float)($r['lat'] ?? 0), 'lng' => (float)($r['lon'] ?? 0), 'category' => (string)($r['category'] ?? ''),
+                  'type' => (string)($r['type'] ?? ''), 'addresstype' => (string)($r['addresstype'] ?? ''),
+                  'town_raw' => $town, 'town' => hl_norm_town($town), 'house' => (string)($addr['house_number'] ?? ''),
+                  'road' => (string)($addr['road'] ?? '')];
+    }
+    return $out;
+}
+
+function hl_geo_cached(PDO $pdo, string $q): ?array {
+    $key = sha1(strtolower($q));
+    $st = $pdo->prepare('SELECT result FROM holiday_light_geo WHERE qkey = ?');
+    $st->execute([$key]);
+    $v = $st->fetchColumn();
+    if ($v === false) return null;
+    $d = json_decode((string)$v, true);
+    return is_array($d) ? $d : null;
+}
+
+function hl_geo_search(PDO $pdo, string $q): ?array {
+    $hit = hl_geo_cached($pdo, $q);
+    if ($hit !== null) return $hit;
+    $res = hl_nominatim($q);
+    if ($res === null) return null;
+    $pdo->prepare('REPLACE INTO holiday_light_geo (qkey, query, result) VALUES (?,?,?)')->execute([sha1(strtolower($q)), mb_substr($q, 0, 200), json_encode($res)]);
+    return $res;
+}
+
+/**
+ * Place a location. $mode 'exact' (house address) or 'street'. Returns
+ *   ['ok'=>true,'lat','lng','precision'=>'exact'|'street','town'=>slug]
+ *   ['ok'=>false,'code'=>'outside'|'wrongtown'|'notfound'|'unavailable','town'=>slug|'' ,'message'=>...]
+ */
+function hl_geocode(PDO $pdo, string $mode, string $line, string $townSlug): array {
+    $townName = HL_TOWNS[$townSlug];
+    $seen = false;   // service answered at least once
+    $other = '';     // a different valid town the location seems to be in
+    $outside = false;
+    $queries = [];
+    if ($mode === 'exact') {
+        foreach (hl_street_variants($line) as $v) $queries[] = $v . ', ' . $townName . ', IL';
+    } else {
+        foreach (hl_street_variants($line) as $v) $queries[] = $v . ', ' . $townName . ', IL';
+    }
+    foreach ($queries as $q) {
+        $res = hl_geo_search($pdo, $q);
+        if ($res === null) continue;
+        $seen = true;
+        foreach ($res as $c) {
+            if ($c['lat'] < HL_BOUNDS['s'] || $c['lat'] > HL_BOUNDS['n'] || $c['lng'] < HL_BOUNDS['w'] || $c['lng'] > HL_BOUNDS['e']) { $outside = true; continue; }
+            if ($c['town'] === '') { if ($c['town_raw'] !== '') $outside = true; continue; }
+            if ($c['town'] !== $townSlug) { $other = $c['town']; continue; }
+            $isHouse = in_array($c['addresstype'], ['house', 'building', 'place', 'amenity', 'shop', 'tourism', 'leisure', 'office', 'craft'], true)
+                || $c['house'] !== '' || $c['category'] === 'building';
+            if ($mode === 'street' && $c['category'] !== 'highway') continue;
+            $precision = ($mode === 'exact' && $isHouse) ? 'exact' : 'street';
+            return ['ok' => true, 'lat' => round($c['lat'], 6), 'lng' => round($c['lng'], 6), 'precision' => $precision, 'town' => $townSlug];
+        }
+    }
+    if (!$seen) return ['ok' => false, 'code' => 'unavailable', 'town' => '', 'message' => 'We could not reach the map service just now.'];
+    if ($other !== '') return ['ok' => false, 'code' => 'wrongtown', 'town' => $other, 'message' => 'That location looks like it is in ' . HL_TOWNS[$other] . ', not ' . $townName . '.'];
+    if ($outside) return ['ok' => false, 'code' => 'outside', 'town' => '', 'message' => 'Holiday Lights lists displays in Batavia, Geneva and St. Charles only, and that location looks like it is somewhere else.'];
+    return ['ok' => false, 'code' => 'notfound', 'town' => '', 'message' => 'We could not find that ' . ($mode === 'exact' ? 'address' : 'street') . ' in ' . $townName . '. Please check the spelling.'];
+}
+
+/* ------------------------------------------------------------------ rows */
+
+function hl_docroot(): string {
+    $doc = rtrim((string)($_SERVER['DOCUMENT_ROOT'] ?? ''), '/');
+    return $doc !== '' ? $doc : dirname(__DIR__);
+}
+
+function hl_photo_public(?string $ref, int $w, int $h): ?array {
+    if (!$ref || !preg_match('/^[a-f0-9]{16}$/', $ref)) return null;
+    $pub = hl_docroot() . '/images/holiday-lights';
+    $full = is_file("$pub/$ref.webp") ? "/images/holiday-lights/$ref.webp" : (is_file("$pub/$ref.jpg") ? "/images/holiday-lights/$ref.jpg" : '');
+    if ($full === '') return null;
+    $thumb = is_file("$pub/$ref-thumb.webp") ? "/images/holiday-lights/$ref-thumb.webp" : (is_file("$pub/$ref-thumb.jpg") ? "/images/holiday-lights/$ref-thumb.jpg" : $full);
+    return ['src' => $full, 'thumb' => $thumb, 'w' => $w, 'h' => $h];
+}
+
+/** Public row: never the email, name, IP, or removal token. */
+function hl_public_row(array $r): array {
+    return [
+        'id' => 'c' . (int)$r['id'],
+        'holiday' => (string)$r['holiday'],
+        'town' => (string)$r['town'],
+        'mode' => (string)$r['precision_kind'] === 'exact' ? 'exact' : 'general',
+        'label' => (string)$r['label'],
+        'lat' => $r['lat'] === null ? null : (float)$r['lat'],
+        'lng' => $r['lng'] === null ? null : (float)$r['lng'],
+        'desc' => (string)$r['description'],
+        'viewing' => (string)$r['viewing'],
+        'music' => (string)($r['x_music'] ?? ''),
+        'donation' => (string)($r['x_donation'] ?? ''),
+        'walk' => (int)$r['x_walk'] === 1,
+        'photo' => hl_photo_public($r['photo_ref'] ?? null, (int)$r['width'], (int)$r['height']),
+        'season' => (int)$r['season_year'],
+        'added' => substr((string)($r['published_at'] ?: $r['created_at']), 0, 10),
+    ];
+}
+
+function hl_admin_row(array $r): array {
+    return hl_public_row($r) + [
+        'num' => (int)$r['id'],
+        'status' => (string)$r['status'],
+        'entry_mode' => (string)$r['mode'],
+        'address' => (string)($r['address'] ?? ''),
+        'street' => (string)($r['street'] ?? ''),
+        'has_photo' => !empty($r['photo_ref']),
+        'hold_reason' => (string)($r['hold_reason'] ?? ''),
+        'verify_note' => (string)($r['verify_note'] ?? ''),
+        'contact_email' => (string)($r['contact_email'] ?? ''),
+        'is_test' => (int)($r['is_test'] ?? 0) === 1,
+        'created_at' => (string)$r['created_at'],
+    ];
+}
+
+function hl_live_rows(PDO $pdo): array {
+    $st = $pdo->query("SELECT * FROM holiday_lights WHERE status = 'published' AND is_test = 0 AND lat IS NOT NULL ORDER BY town, label LIMIT 600");
+    return array_map('hl_public_row', $st ? ($st->fetchAll(PDO::FETCH_ASSOC) ?: []) : []);
+}
+
+function hl_json_path(): string {
+    return hl_docroot() . '/data/holiday-lights-community.json';
+}
+
+function hl_write_json(PDO $pdo): int {
+    $rows = hl_live_rows($pdo);
+    $payload = json_encode(['updated' => poll_now()->format(DATE_ATOM), 'items' => $rows],
+        JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
+    $path = hl_json_path();
+    if (!is_dir(dirname($path))) @mkdir(dirname($path), 0755, true);
+    $tmp = $path . '.' . bin2hex(random_bytes(4)) . '.tmp';
+    if (file_put_contents($tmp, (string)$payload, LOCK_EX) === false || !rename($tmp, $path)) {
+        @unlink($tmp);
+        throw new RuntimeException('could not write holiday-lights-community.json');
+    }
+    @chmod($path, 0644);
+    return count($rows);
+}
+
+/* ------------------------------------------------------------------ photos */
+
+function hl_private_dir(): string {
+    $doc = rtrim((string)($_SERVER['DOCUMENT_ROOT'] ?? ''), '/');
+    $cands = [];
+    if ($doc !== '') $cands[] = dirname($doc) . '/fvdd-holiday-photos';
+    $cands[] = __DIR__ . '/../private-uploads/holiday-photos';
+    foreach ($cands as $dir) {
+        if (!is_dir($dir)) @mkdir($dir, 0750, true);
+        if (is_dir($dir) && is_writable($dir)) {
+            $ht = $dir . '/.htaccess';
+            if (!is_file($ht)) @file_put_contents($ht, "Require all denied\nDeny from all\nOptions -Indexes -ExecCGI\n");
+            if (!is_file($dir . '/index.html')) @file_put_contents($dir . '/index.html', '');
+            return $dir;
+        }
+    }
+    throw new RuntimeException('no writable holiday photo store');
+}
+
+function hl_private_paths(string $ref): array {
+    $dir = hl_private_dir();
+    return [$dir . '/' . $ref . '-1600.jpg', $dir . '/' . $ref . '-thumb.jpg'];
+}
+
+function hl_public_dir(): string {
+    $dir = hl_docroot() . '/images/holiday-lights';
+    if (!is_dir($dir)) @mkdir($dir, 0755, true);
+    $ht = $dir . '/.htaccess';
+    if (!is_file($ht)) @file_put_contents($ht, "Options -Indexes -ExecCGI\n<IfModule mod_php.c>\nphp_flag engine off\n</IfModule>\nRemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phar\nRemoveType .php .phtml .php3 .php4 .php5 .php7 .php8 .phar\n");
+    if (!is_file($dir . '/index.html')) @file_put_contents($dir . '/index.html', '');
+    if (!is_dir($dir) || !is_writable($dir)) throw new RuntimeException('no writable public holiday photo dir');
+    return $dir;
+}
+
+function hl_publish_photo(string $ref): void {
+    if (!preg_match('/^[a-f0-9]{16}$/', $ref)) return;
+    [$web, $thumb] = hl_private_paths($ref);
+    if (!is_file($web)) return;
+    $pub = hl_public_dir();
+    foreach ([[$web, "$pub/$ref"], [is_file($thumb) ? $thumb : $web, "$pub/$ref-thumb"]] as [$src, $base]) {
+        if (!building_write_webp($src, $base . '.webp')) {
+            @copy($src, $base . '.jpg');
+            @chmod($base . '.jpg', 0644);
+        } else {
+            @chmod($base . '.webp', 0644);
+        }
+    }
+}
+
+function hl_unpublish_photo(?string $ref): void {
+    if (!$ref || !preg_match('/^[a-f0-9]{16}$/', $ref)) return;
+    foreach (glob(hl_docroot() . '/images/holiday-lights/' . $ref . '*') ?: [] as $p) @unlink($p);
+}
+
+function hl_delete_photo(?string $ref): void {
+    if (!$ref || !preg_match('/^[a-f0-9]{16}$/', $ref)) return;
+    hl_unpublish_photo($ref);
+    try {
+        foreach (hl_private_paths($ref) as $p) if (is_file($p)) @unlink($p);
+    } catch (Throwable $e) { /* continue */ }
+}
+
+/* ------------------------------------------------------------------ removal + webhooks */
+
+function hl_removal_url(string $token): string {
+    return HL_SITE . '/api/holidaylights-remove.php?t=' . $token;
+}
+
+function hl_take_down(PDO $pdo, array $row, string $status = 'removed', ?string $note = null): void {
+    hl_delete_photo($row['photo_ref'] ?? null);
+    $pdo->prepare("UPDATE holiday_lights SET status = ?, removed_at = NOW(), published_at = NULL, photo_ref = NULL, hold_reason = COALESCE(?, hold_reason) WHERE id = ?")
+        ->execute([$status, $note, (int)$row['id']]);
+    try { hl_write_json($pdo); } catch (Throwable $e) { error_log('holiday lights json: ' . $e->getMessage()); }
+}
+
+/** Fire-and-forget wake (event holidaylights.submitted); once per row, never for TEST rows. $kind: listing | report */
+function hl_queue_webhook(PDO $pdo, int $id, string $kind = 'listing'): void {
+    try {
+        aal_webhook_boot();
+        $table = $kind === 'report' ? 'holiday_light_reports' : 'holiday_lights';
+        $st = $pdo->prepare("SELECT is_test, status FROM $table WHERE id = ?");
+        $st->execute([$id]);
+        $row = $st->fetch(PDO::FETCH_ASSOC);
+        if (!$row || (int)$row['is_test'] === 1) return;
+        $claim = $pdo->prepare("UPDATE $table SET webhook_fired_at = ? WHERE id = ? AND webhook_fired_at IS NULL");
+        $claim->execute([poll_now()->format('Y-m-d H:i:s'), $id]);
+        if ($claim->rowCount() < 1) return;
+        $GLOBALS['aal_pending_webhooks'] = (array)($GLOBALS['aal_pending_webhooks'] ?? []);
+        $GLOBALS['aal_pending_webhooks'][] = ['event' => 'holidaylights.submitted', 'kind' => $kind, 'id' => $id, 'status' => (string)$row['status']];
+    } catch (Throwable $e) {
+        error_log('holiday lights webhook queue failed');
+    }
+}
+
+function hl_rate_ok(PDO $pdo, string $ipHash, string $table = 'holiday_lights', int $max = HL_PER_DAY): bool {
+    $st = $pdo->prepare("SELECT COUNT(*) FROM $table WHERE ip_hash = ? AND created_at >= (NOW() - INTERVAL 1 DAY)");
+    $st->execute([$ipHash]);
+    return (int)$st->fetchColumn() < $max;
+}

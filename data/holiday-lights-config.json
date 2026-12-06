@@ -1,0 +1,1 @@
+{"seasons": {"christmas": {"label": "Christmas", "start": [11, 15], "end": [1, 6], "back": "November"}, "halloween": {"label": "Halloween", "start": [10, 1], "end": [11, 1], "back": "October"}}, "leadDays": 30, "maxStops": 10}
