@@ -10,6 +10,7 @@
  * Statuses: new -> reviewed | queued | declined | archived.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require_once __DIR__ . '/spotlight-lib.php';
 
 
@@ -240,6 +241,7 @@ if (str_starts_with($action, 'media_')) {
             $pdo->prepare("UPDATE spotlight_media SET status = 'rejected', reason = ? WHERE id = ?")->execute([$reason !== '' ? $reason : 'rejected', $id]);
             $new = 'rejected';
         }
+        if ($new === 'flagged' || $new === 'rejected') { if (function_exists('ntfy_submission')) { ntfy_submission('Spotlight ' . ($kind === 'video' ? 'video' : 'photo'), $new, ['force_status' => $new === 'flagged' ? 'held' : 'rejected', 'url' => '/spotlight/']); } }
         poll_json(['ok' => true, 'id' => $id, 'status' => $new, 'reason' => $reason, 'live' => $live()]);
     }
 

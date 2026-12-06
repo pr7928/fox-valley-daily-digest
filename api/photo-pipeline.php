@@ -6,6 +6,7 @@
  * Statuses: new (unscreened) -> published | rejected (reason; files deleted). Legacy: shortlisted, featured, declined.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/photo-lib.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
@@ -138,6 +139,7 @@ if ($action === 'photo_status') {
         }
         $stmt = $pdo->prepare("UPDATE photo_submissions SET status = 'rejected', reject_reason = ? WHERE id = ?");
         $stmt->execute([$reason, $id]);
+        if (function_exists('ntfy_submission')) { ntfy_submission('Photo upload', 'rejected', ['force_status' => 'rejected', 'town' => ntfy_town_label((string)($row['city'] ?? '')), 'url' => '/photos/']); }
         poll_json(['ok' => true, 'updated' => $stmt->rowCount(), 'files_removed' => $removed, 'was' => $was]);
     }
     if ($status === 'published') {
@@ -146,6 +148,7 @@ if ($action === 'photo_status') {
         }
         $stmt = $pdo->prepare("UPDATE photo_submissions SET status = 'published', published_at = COALESCE(published_at, ?) WHERE id = ?");
         $stmt->execute([poll_now()->format('Y-m-d H:i:s'), $id]);
+        if ($was !== 'published' && $was !== 'featured' && !(int)($row['is_test'] ?? 0)) { if (function_exists('ntfy_submission')) { ntfy_submission('Photo upload', 'published', ['force_status' => 'posted', 'town' => ntfy_town_label((string)($row['city'] ?? '')), 'url' => '/photos/']); } }
         poll_json(['ok' => true, 'updated' => $stmt->rowCount(), 'was' => $was]);
     }
     $stmt = $pdo->prepare('UPDATE photo_submissions SET status = ? WHERE id = ?');

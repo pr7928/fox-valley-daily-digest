@@ -5,6 +5,7 @@
  * published from here and no email is sent.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/building-lib.php';
 require_once __DIR__ . '/legal-consent.php';
 
@@ -15,6 +16,7 @@ function bld_h(string $s): string {
 }
 
 function bld_done(bool $ok, string $message, int $code = 200): void {
+    if ($ok) { if (function_exists('ntfy_submission')) { ntfy_submission('What’s Being Built update', 'held', ['url' => '/building/']); } }
     if (poll_wants_json()) {
         poll_json(['ok' => $ok, 'state' => $ok ? 'held' : 'error', 'message' => $message], $ok ? 200 : $code);
     }

@@ -7,6 +7,7 @@
  * report  : a reader flags a listing (back on hold at once). concern: "Report a Concern" form (stored for Paul).
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/babysitter-lib.php';
 require_once __DIR__ . '/legal-consent.php';
 
@@ -30,6 +31,7 @@ function bs_page(string $title, string $bodyHtml, int $code = 200): void {
 }
 
 function bs_done(bool $ok, string $state, string $message, int $code = 200, array $extra = []): void {
+    if ($ok) { if (function_exists('ntfy_submission')) { ntfy_submission(isset($_POST['relay_id']) ? 'Babysitter message' : (isset($_POST['concern']) ? 'Babysitter safety concern' : 'Babysitter listing'), $state, ['title_keys' => [], 'town_keys' => ['city'], 'url' => '/community/#need-a-babysitter']); } }
     if (poll_wants_json()) {
         poll_json(['ok' => $ok, 'state' => $state, 'message' => $message] + $extra, $ok ? 200 : $code);
     }

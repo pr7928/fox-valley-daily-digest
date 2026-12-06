@@ -6,6 +6,7 @@
  * No email is sent.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require_once __DIR__ . '/ask-lib.php';
 require_once __DIR__ . '/legal-consent.php';
 
@@ -163,6 +164,7 @@ try {
     if ($status === 'published') {
         ask_queue_question_webhook($pdo, $id);
     }
+    if (function_exists('ntfy_submission')) { ntfy_submission('Ask the Digest question', $status, ['title_keys' => ['question'], 'town_keys' => ['city'], 'url' => '/ask/']); }
     ask_done(true, $thanks, 200, ['id' => $id, 'status' => $status]);
 } catch (Throwable $e) {
     error_log('ask submit failed');
@@ -208,6 +210,7 @@ function ask_handle_reader_action(string $action): void {
                 ask_done(true, 'Thanks. We will take a look.', 200, ['id' => $id]);
             }
             $pdo->prepare('UPDATE ask_answers SET report_count = report_count + 1 WHERE id = ?')->execute([$id]);
+            if (function_exists('ntfy_submission')) { ntfy_submission('Ask the Digest tip', 'reported', ['url' => '/ask/']); }
             $count = (int)$row['report_count'] + 1;
             if ($count >= 3) {
                 $pdo->prepare("UPDATE ask_answers SET status = 'hidden' WHERE id = ? AND is_official = 0")->execute([$id]);
@@ -280,6 +283,7 @@ function ask_post_reader(PDO $pdo): void {
     ]);
     $id = (int)$pdo->lastInsertId();
     legal_consent_record($pdo, 'ask_answer', (string)$id, $ipHash);
+    if (function_exists('ntfy_submission')) { ntfy_submission('Ask the Digest tip', $status, ['title_keys' => ['body', 'answer'], 'town_keys' => ['city'], 'url' => '/ask/']); }
     if ($status !== 'published') {
         ask_done(true, 'Thanks. We received your tip. It needs a quick review before it appears.', 200, ['id' => $id, 'status' => $status]);
     }

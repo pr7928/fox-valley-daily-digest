@@ -5,6 +5,7 @@
  * screen is held for review. No email is sent.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/realestate-lib.php';
 require_once __DIR__ . '/legal-consent.php';
 
@@ -14,6 +15,7 @@ function re_h(string $s): string {
 
 /** Finish the request: JSON for the enhanced form, a small HTML page for no-JS posts. */
 function re_done(bool $ok, string $state, string $message, int $code = 200): void {
+    if ($ok) { if (function_exists('ntfy_submission')) { ntfy_submission('Real Estate listing', $state, ['title_keys' => ['title'], 'town_keys' => ['city'], 'url' => '/real-estate/']); } }
     if (poll_wants_json()) {
         poll_json([
             'ok' => $ok,

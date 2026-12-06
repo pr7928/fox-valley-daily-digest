@@ -6,6 +6,7 @@
  * "Report this listing" pulls a published listing back to held. No email is sent.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/contractors-lib.php';
 require_once __DIR__ . '/legal-consent.php';
 
@@ -14,6 +15,7 @@ function ctr_h(string $s): string {
 }
 
 function ctr_done(bool $ok, string $state, string $message, int $code = 200): void {
+    if ($ok) { if (function_exists('ntfy_submission')) { ntfy_submission('Local Contractor sign-up', $state, ['title_keys' => ['business_name'], 'town_keys' => ['city'], 'url' => '/contractors/']); } }
     if (poll_wants_json()) {
         poll_json(['ok' => $ok, 'state' => $state, 'message' => $message], $ok ? 200 : $code);
     }

@@ -9,6 +9,7 @@
  * Replies never reveal whether an address is already subscribed. See newsletters-lib.php for the trust model.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require_once __DIR__ . '/newsletters-lib.php';
 
 header('Cache-Control: no-store');
@@ -103,6 +104,7 @@ try {
             if ((int)$st->fetchColumn() < 3) {
                 $pdo->prepare("INSERT INTO nl_queue (email, mode, ids, verified, ip_hash) VALUES (?, 'new', ?, 0, ?)")
                     ->execute([$email, implode(',', $ids), $ipHash]);
+                if (function_exists('ntfy_submission')) { ntfy_submission('Newsletter sign-up', 'received', ['title_keys' => [], 'url' => '/newsletters/']); }
             }
         }
         nl_reply(true, 'check-email', $generic);

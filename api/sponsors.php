@@ -4,6 +4,7 @@
  * Saves each request to MySQL as status "new". Never sends email.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/sponsors-lib.php';
 require_once __DIR__ . '/legal-consent.php';
 
@@ -12,6 +13,7 @@ function sponsor_h(string $s): string {
 }
 
 function sponsor_done(bool $ok, string $state, string $message, int $code = 200): void {
+    if ($ok) { if (function_exists('ntfy_submission')) { ntfy_submission('Sponsor inquiry', $state, ['title_keys' => ['business_name'], 'title_on_received' => true, 'town_keys' => ['town'], 'url' => '/sponsor/']); } }
     if (poll_wants_json()) {
         poll_json([
             'ok' => $ok,

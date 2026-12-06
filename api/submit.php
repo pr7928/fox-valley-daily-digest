@@ -5,6 +5,7 @@
  * anything that trips the spam screen is held for review. No email is sent.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/submit-lib.php';
 require_once __DIR__ . '/legal-consent.php';
 
@@ -15,6 +16,7 @@ function submit_h(string $s): string {
 /** Finish the request: JSON for the enhanced form, a small HTML page for no-JS posts. */
 function submit_done(bool $ok, string $state, string $message, string $section = '', int $code = 200, array $extra = []): void {
     $page = ($section !== '' && isset(SUBMIT_SECTIONS[$section])) ? SUBMIT_SECTIONS[$section] : null;
+    if ($ok) { if (function_exists('ntfy_submission')) { ntfy_submission('Event/Tip', $state, ['url' => $page[1] ?? '/submit/', 'title_keys' => ['title']]); } }
     $payload = array_merge([
         'ok' => $ok,
         'state' => $state,

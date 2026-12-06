@@ -7,6 +7,7 @@
  * Fail closed: flagged or unscreenable text is refused and nothing is stored.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/webdesign-lib.php';
 
 $method = $_SERVER['REQUEST_METHOD'] ?? '';
@@ -222,4 +223,5 @@ if ($service === 'web-design') {
 } else {
     $thanks = 'Thanks! Your note is in. You will hear back soon.';
 }
+if (function_exists('ntfy_submission')) { ntfy_submission('Web design inquiry', 'received', ['title_keys' => [], 'town_keys' => ['town'], 'url' => '/web-design/']); }
 poll_json(['ok' => true, 'message' => $thanks]);

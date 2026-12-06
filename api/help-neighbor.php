@@ -8,6 +8,7 @@
  * manage  : the poster's private link (confirm, open again, remove). report: a reader flags a post (held at once).
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/help-neighbor-lib.php';
 require_once __DIR__ . '/legal-consent.php';
 
@@ -30,6 +31,7 @@ function hn_page(string $title, string $bodyHtml, int $code = 200): void {
 }
 
 function hn_done(bool $ok, string $state, string $message, int $code = 200, array $extra = []): void {
+    if ($ok) { if (function_exists('ntfy_submission')) { ntfy_submission(isset($_POST['relay_id']) ? 'Help a Neighbor message' : (strtolower((string)($_POST['kind'] ?? '')) === 'request' ? 'Help a Neighbor request' : 'Help a Neighbor offer'), $state, ['title_keys' => [], 'town_keys' => ['city'], 'url' => '/community/']); } }
     if (poll_wants_json()) {
         poll_json(['ok' => $ok, 'state' => $state, 'message' => $message] + $extra, $ok ? 200 : $code);
     }

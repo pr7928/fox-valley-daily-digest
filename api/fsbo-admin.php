@@ -8,6 +8,7 @@
  * or from Paul's explicit set_status published.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/fsbo-lib.php';
 
 $cfg = poll_config();
@@ -206,6 +207,7 @@ if ($action === 'media_result') {
         @unlink($p['src']); // the original is not needed once the web copy exists
     }
     $listingStatus = fsbo_reconcile($pdo, (int)$l['id']);
+    if ($new === 'flagged' || $new === 'rejected') { if (function_exists('ntfy_submission')) { ntfy_submission('For Sale By Owner ' . ($m['kind'] === 'video' ? 'video' : 'photo'), $new, ['force_status' => $new === 'flagged' ? 'held' : 'rejected', 'town' => ntfy_town_label((string)($l['city'] ?? '')), 'url' => '/real-estate/']); } }
     poll_json(['ok' => true, 'media_status' => $new, 'reason' => $reason, 'listing_status' => $listingStatus]);
 }
 

@@ -6,6 +6,7 @@
  * spot; anything else is declined (row kept for audit). Never sends email.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/deals-lib.php';
 require_once __DIR__ . '/legal-consent.php';
 
@@ -14,6 +15,7 @@ function deal_h(string $s): string {
 }
 
 function deal_done(bool $ok, string $state, string $message, int $code = 200): void {
+    if ($ok || $state === 'declined') { if (function_exists('ntfy_submission')) { ntfy_submission('Local Deal', $state, ['title_keys' => ['offer_headline'], 'town_keys' => ['town'], 'url' => '/deals/']); } }
     if (poll_wants_json()) {
         poll_json([
             'ok' => $ok,

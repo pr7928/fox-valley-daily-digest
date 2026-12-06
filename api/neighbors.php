@@ -7,6 +7,7 @@
  * relay messages to a pet poster, and click-to-reveal email. Sends no email.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/neighbors-lib.php';
 require_once __DIR__ . '/legal-consent.php';
 
@@ -15,6 +16,7 @@ function nb_h(string $s): string {
 }
 
 function nb_done(bool $ok, string $state, string $message, int $code = 200, array $extra = []): void {
+    if ($ok) { if (function_exists('ntfy_submission')) { ntfy_submission(isset($_POST['relay_id']) ? 'Community Board message' : (NB_BOARDS[strtolower(trim((string)($_POST['board'] ?? '')))] ?? 'Community Board post'), $state, ['title_keys' => ['pet_name', 'honoree', 'message'], 'town_keys' => ['city'], 'url' => '/community/']); } }
     if (poll_wants_json()) {
         poll_json(['ok' => $ok, 'state' => $state, 'message' => $message] + $extra, $ok ? 200 : $code);
     }

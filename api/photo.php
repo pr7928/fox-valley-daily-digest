@@ -6,6 +6,7 @@
  * After the row is saved, the screening routine is woken (event photo.submitted).
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/photo-lib.php';
 require_once __DIR__ . '/legal-consent.php';
 
@@ -172,6 +173,7 @@ try {
     $id = (int)$pdo->lastInsertId();
     legal_consent_record($pdo, 'photo', (string)$id, $ipHash);
     photo_queue_webhook($pdo, $id);
+    if (function_exists('ntfy_submission')) { ntfy_submission('Photo upload', 'received', ['title_keys' => [], 'town_keys' => ['city'], 'url' => '/photos/']); }
     photo_done(true, PHOTO_THANKS);
 } catch (Throwable $e) {
     error_log('photo submit failed: ' . get_class($e));

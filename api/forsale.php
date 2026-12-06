@@ -6,6 +6,7 @@
  * held for review. No email is sent.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/forsale-lib.php';
 require_once __DIR__ . '/legal-consent.php';
 
@@ -14,6 +15,7 @@ function fs_h(string $s): string {
 }
 
 function fs_done(bool $ok, string $state, string $message, int $code = 200): void {
+    if ($ok) { if (function_exists('ntfy_submission')) { ntfy_submission((isset($_POST['garage_sale']) && (string)$_POST['garage_sale'] !== '' && (string)$_POST['garage_sale'] !== '0') ? 'Garage Sale listing' : 'For Sale listing', $state, ['title_keys' => ['title'], 'town_keys' => ['city'], 'url' => '/for-sale/']); } }
     if (poll_wants_json()) {
         poll_json([
             'ok' => $ok,

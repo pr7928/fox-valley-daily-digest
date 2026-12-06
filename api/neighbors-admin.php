@@ -7,6 +7,7 @@
  * Shout-Out videos: env_probe, video_fetch, video_put (raw body), video_result (ok|flag|reject), video_approve, video_reject.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/neighbors-lib.php';
 
 /** Raw-body upload from the box: the transcoded web copy (part=video) or its poster (part=poster). Token already checked. */
@@ -284,6 +285,7 @@ if ($action === 'flag_photo') {
     $note = mb_substr('photo flagged: ' . $reason, 0, 250);
     $pdo->prepare("UPDATE neighbors_posts SET photo_status = 'flagged', hold_reason = ? WHERE id = ?")
         ->execute([$note, $id]);
+    if (function_exists('ntfy_submission')) { ntfy_submission('Community Board photo', 'held', ['force_status' => 'held', 'url' => '/community/']); }
     poll_json(['ok' => true, 'id' => $id, 'photo_status' => 'flagged', 'reason' => $reason, 'live' => nb_write_json($pdo)]);
 }
 
@@ -387,6 +389,7 @@ if ($action === 'video_result') {
         $n = nbv_delete_files($id);
         $pdo->prepare("UPDATE neighbors_posts SET video = NULL, video_status = 'rejected', hold_reason = ? WHERE id = ?")
             ->execute([mb_substr('video rejected' . ($reason !== '' ? ': ' . $reason : ''), 0, 250), $id]);
+        if (function_exists('ntfy_submission')) { ntfy_submission('Shout-Out video', 'rejected', ['force_status' => 'rejected', 'url' => '/community/']); }
         poll_json(['ok' => true, 'id' => $id, 'video_status' => 'rejected', 'files_removed' => $n, 'live' => nb_write_json($pdo)]);
     }
     if ($verdict === 'flag') {
@@ -396,6 +399,7 @@ if ($action === 'video_result') {
         }
         $pdo->prepare("UPDATE neighbors_posts SET video = ?, video_status = 'flagged', hold_reason = ? WHERE id = ?")
             ->execute([json_encode($meta), mb_substr('video flagged' . ($reason !== '' ? ': ' . $reason : ''), 0, 250), $id]);
+        if (function_exists('ntfy_submission')) { ntfy_submission('Shout-Out video', 'held', ['force_status' => 'held', 'url' => '/community/']); }
         poll_json(['ok' => true, 'id' => $id, 'video_status' => 'flagged', 'reason' => $reason, 'live' => nb_write_json($pdo)]);
     }
     if ($verdict !== 'ok') {

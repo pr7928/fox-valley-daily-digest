@@ -4,10 +4,12 @@
  * POST: queue one suggestion (status "new"). Never adds to the wheel. Sends no email.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require_once __DIR__ . '/restaurant-suggest-lib.php';
 require_once __DIR__ . '/legal-consent.php';
 
 function rs_done(bool $ok, string $state, string $message, int $code = 200): void {
+    if ($ok) { if (function_exists('ntfy_submission')) { ntfy_submission('Restaurant suggestion', $state, ['title_keys' => ['restaurant'], 'title_on_received' => true, 'town_keys' => ['town'], 'url' => '/games/dinner/']); } }
     if (poll_wants_json()) {
         poll_json(['ok' => $ok, 'state' => $state, 'message' => $message], $ok ? 200 : $code);
     }

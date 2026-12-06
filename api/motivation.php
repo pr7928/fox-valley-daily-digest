@@ -7,6 +7,7 @@
  * Sends no email.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require_once __DIR__ . '/motivation-lib.php';
 require_once __DIR__ . '/legal-consent.php';
 
@@ -15,6 +16,7 @@ function mot_h(string $s): string {
 }
 
 function mot_done(bool $ok, string $state, string $message, int $code = 200, array $extra = []): void {
+    if ($ok) { if (function_exists('ntfy_submission')) { ntfy_submission('Motivation note', $state, ['title_keys' => ['body'], 'town_keys' => ['town'], 'url' => '/motivation/']); } }
     if (poll_wants_json()) {
         poll_json(['ok' => $ok, 'state' => $state, 'message' => $message] + $extra, $ok ? 200 : $code);
     }

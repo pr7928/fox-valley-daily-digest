@@ -92,6 +92,30 @@ if ($action === 'install_webhook') {
     poll_json(['ok' => true, 'installed' => true]);
 }
 
+/* Phone alerts (ntfy): store the secret topic beside polls-config.php, and send the one-time test push. */
+if ($action === 'install_ntfy') {
+    $topic = trim((string)($body['topic'] ?? ''));
+    if (!preg_match('/^[A-Za-z0-9_-]{16,64}$/', $topic)) {
+        poll_json(['ok' => false, 'error' => 'The topic is invalid.'], 400);
+    }
+    $r = aal_install_outside_webroot('ntfy-topic.txt', $topic, 16);
+    if (empty($r['ok'])) {
+        poll_json(['ok' => false, 'error' => (string)($r['error'] ?? 'Install failed')], 500);
+    }
+    poll_json(['ok' => true, 'installed' => true]);
+}
+
+if ($action === 'ntfy_test') {
+    @include_once __DIR__ . '/ntfy-lib.php';
+    $configured = function_exists('ntfy_topic') && ntfy_topic() !== '';
+    $sent = $configured && ntfy_publish([
+        'title' => 'Fox Valley Daily Digest alerts are set up ✓',
+        'message' => 'You will get a push like this for every form, comment and upload on foxvalleydailydigest.com. Items that need your review arrive as high priority.',
+        'priority' => 3, 'tags' => ['white_check_mark'], 'click' => NTFY_SITE . '/',
+    ]);
+    poll_json(['ok' => $sent, 'configured' => $configured]);
+}
+
 if ($action === 'set_status') {
     $id = (int)($body['id'] ?? 0);
     $kind = (string)($body['kind'] ?? '');

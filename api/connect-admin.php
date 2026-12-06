@@ -7,6 +7,7 @@
  *   flyer_result (ok | flag | reject from the box check), flyer_approve (Paul's override), flyer_reject (takedown).
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/connect-lib.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
@@ -161,6 +162,7 @@ if (str_starts_with($action, 'flyer_')) {
             $pdo->prepare("UPDATE connect_posts SET flyer_status = 'rejected', flyer_reason = ?, flyer_meta = NULL WHERE id = ?")->execute([$reason !== '' ? $reason : 'rejected', $id]);
             $new = 'rejected';
         }
+        if ($new === 'flagged' || $new === 'rejected') { if (function_exists('ntfy_submission')) { ntfy_submission('Let’s Connect flyer', $new, ['force_status' => $new === 'flagged' ? 'held' : 'rejected', 'url' => '/connect/']); } }
         poll_json(['ok' => true, 'id' => $id, 'flyer_status' => $new, 'reason' => $reason, 'live' => $live()]);
     }
 

@@ -7,6 +7,7 @@
  * guard_scan (text recheck), logo_queue + logo_set (held logo review).
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/deals-lib.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
@@ -265,6 +266,7 @@ if ($action === 'logo_set') {
         deals_delete_logo((string)$row['logo_ref'], (string)$row['logo_type']);
         $upd = $pdo->prepare("UPDATE deals SET logo_state = 'rejected', logo_ref = NULL, logo_bytes = NULL WHERE id = ?");
         $upd->execute([$id]);
+        if (function_exists('ntfy_submission')) { ntfy_submission('Local Deal logo', 'rejected', ['force_status' => 'rejected', 'url' => '/deals/']); }
     }
     poll_json(['ok' => true, 'id' => $id, 'logo_state' => $state]);
 }

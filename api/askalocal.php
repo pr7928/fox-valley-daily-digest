@@ -9,6 +9,7 @@
  * Sends no email.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require_once __DIR__ . '/askalocal-lib.php';
 require_once __DIR__ . '/legal-consent.php';
 
@@ -17,6 +18,7 @@ function aal_h(string $s): string {
 }
 
 function aal_done(bool $ok, string $state, string $message, int $code = 200, array $extra = []): void {
+    if ($ok) { if (function_exists('ntfy_submission')) { ntfy_submission(isset($_POST['question_id']) ? 'Ask a Local answer' : 'Ask a Local question', $state, ['title_keys' => ['body'], 'town_keys' => ['town'], 'url' => '/visit/']); } }
     if (poll_wants_json()) {
         poll_json(['ok' => $ok, 'state' => $state, 'message' => $message] + $extra, $ok ? 200 : $code);
     }

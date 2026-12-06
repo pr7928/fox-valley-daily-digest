@@ -7,6 +7,7 @@
  * before it appears (see connect-lib.php); the listing itself does not wait for it.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/connect-lib.php';
 require_once __DIR__ . '/legal-consent.php';
 
@@ -16,6 +17,7 @@ function connect_h(string $s): string {
 
 /** Finish the request: JSON for the enhanced form, a small HTML page for no-JS posts. */
 function connect_done(bool $ok, string $state, string $message, int $code = 200): void {
+    if ($ok) { if (function_exists('ntfy_submission')) { ntfy_submission('Let’s Connect post', $state, ['title_keys' => ['title'], 'town_keys' => ['city'], 'url' => '/connect/']); } }
     if (poll_wants_json()) {
         poll_json([
             'ok' => $ok,

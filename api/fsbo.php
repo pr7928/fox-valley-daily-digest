@@ -12,6 +12,7 @@
  * Nothing posts here: a listing goes live only after the box check says every photo/video is clean.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/fsbo-lib.php';
 
 @set_time_limit(300);
@@ -257,6 +258,7 @@ if ($action === 'finish') {
     if (!(int)$l['is_test']) {
         fsbo_queue_webhook($pdo, 'fsbo.submitted', (int)$l['id'], 'fsbo_listings', ['held' => !$clean]);
     }
+    if (function_exists('ntfy_submission')) { ntfy_submission('For Sale By Owner listing', $status, ['town' => ntfy_town_label((string)($l['city'] ?? '')), 'title_keys' => [], 'url' => '/real-estate/', 'force_status' => $clean ? 'received' : 'held']); }
     $msg = $clean
         ? 'Thank you! We’re checking your photos and videos now. If everything is clean, your listing posts automatically, usually within about 15 minutes.'
         : 'Thank you! Your listing needs a quick review before it appears. We’ll post it once it’s checked.';
@@ -307,6 +309,7 @@ if ($action === 'contact') {
     $pdo->prepare('INSERT INTO fsbo_messages (listing_id, buyer_name, buyer_email, buyer_phone, body, ip_hash, created_at) VALUES (?,?,?,?,?,?,?)')
         ->execute([(int)$l['id'], $name, $email, $phone, $body, $ipHash, fsbo_ts()]);
     legal_consent_record($pdo, 'fsbo-contact', (string)$pdo->lastInsertId(), $ipHash);
+    if (function_exists('ntfy_submission')) { ntfy_submission('For Sale By Owner buyer message', 'received', ['title_keys' => [], 'url' => '/real-estate/']); }
     poll_json(['ok' => true, 'message' => 'Thanks! Your message was saved for the seller. They’ll see it when they check their listing and can reply to you directly.']);
 }
 
@@ -362,6 +365,7 @@ if ($action === 'help') {
         ->execute([$name, $email, $phone, $city, implode(',', $needs), $dates !== '' ? $dates : null, $notes !== '' ? $notes : null, $isTest, $ipHash, fsbo_ts()]);
     $hid = (int)$pdo->lastInsertId();
     legal_consent_record($pdo, 'fsbo-help', (string)$hid, $ipHash);
+    if (function_exists('ntfy_submission')) { ntfy_submission('Photo/video help request', 'received', ['town' => ntfy_town_label((string)$city), 'title_keys' => [], 'url' => '/real-estate/']); }
     if (!$isTest) {
         fsbo_queue_webhook($pdo, 'fsbo.help_requested', $hid, 'fsbo_help', ['town' => $city]);
     }
@@ -380,6 +384,7 @@ if ($action === 'report') {
         $c->execute([(int)$l['id']]);
         $n = (int)$c->fetchColumn();
         $pdo->prepare('UPDATE fsbo_listings SET report_count = ? WHERE id = ?')->execute([$n, (int)$l['id']]);
+        if (function_exists('ntfy_submission')) { ntfy_submission('For Sale By Owner listing', 'reported', ['town' => ntfy_town_label((string)($l['city'] ?? '')), 'url' => '/real-estate/']); }
         if ($n >= 2) {
             fsbo_take_down($pdo, $l, 'held', 'reported by readers');
         }

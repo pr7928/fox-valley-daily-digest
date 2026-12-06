@@ -8,6 +8,7 @@
  * GET ?media=1 serves that public list (data/spotlight-media.json), nothing else.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require_once __DIR__ . '/spotlight-lib.php';
 require_once __DIR__ . '/legal-consent.php';
 
@@ -215,4 +216,5 @@ if (($mediaSaved ?? 0) > 0) {
 } elseif (($mediaFailed ?? 0) > 0) {
     $thanks .= ' We couldn’t save your upload, so it was left off. You can send it again with another nomination.';
 }
+if (function_exists('ntfy_submission')) { ntfy_submission(($mediaSaved ?? 0) > 0 ? 'Spotlight nomination with upload' : 'Spotlight nomination', 'received', ['title_keys' => ['business_name'], 'title_on_received' => true, 'town_keys' => ['town'], 'url' => '/spotlight/']); }
 spl_done(true, $thanks);

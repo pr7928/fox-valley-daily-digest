@@ -1,0 +1,395 @@
+<?php
+/**
+ * Instant phone alerts for the owner through ntfy (https://ntfy.sh), the free push-notification service.
+ *
+ * Called by every public submission endpoint right after a submission is stored (see ntfy_submission()).
+ *
+ * Privacy: ntfy.sh is a public server, so an alert carries ONLY the kind of submission, the town if known, the
+ * status (posted automatically / HELD for review / reported / rejected) and, for items that were posted
+ * automatically, a short title with e-mail addresses, phone numbers, links, handles and street addresses removed.
+ * Held, reported and rejected items never include any submitted text. Names, e-mails, phone numbers, addresses and
+ * uploaded images are never sent.
+ *
+ * The topic (a long random string that acts as the password for the alert feed) lives in ntfy-topic.txt beside
+ * polls-config.php, outside public_html. It is never in any public file. Without that file this library does nothing.
+ *
+ * Safety: the alert is sent AFTER the visitor's response has been delivered (fastcgi_finish_request /
+ * litespeed_finish_request), with short timeouts. Every error is swallowed and logged with error_log().
+ * Nothing in here can throw into, delay, or change a form submission.
+ *
+ * Flood control: more than NTFY_BURST_MAX alerts in NTFY_BURST_WINDOW seconds are collapsed into one summary
+ * alert; the next alert after the burst is preceded by a "N more arrived" summary. Identical alerts inside
+ * NTFY_DEDUPE_SECONDS are dropped.
+ */
+declare(strict_types=1);
+
+const NTFY_SITE = 'https://foxvalleydailydigest.com';
+const NTFY_DEFAULT_BASE = 'https://ntfy.sh';
+const NTFY_BURST_MAX = 10;
+const NTFY_BURST_WINDOW = 300;
+const NTFY_DEDUPE_SECONDS = 60;
+const NTFY_CONNECT_TIMEOUT_MS = 1500;
+const NTFY_TIMEOUT_MS = 3000;
+const NTFY_TOWNS = ['batavia' => 'Batavia', 'geneva' => 'Geneva', 'st-charles' => 'St. Charles'];
+
+/** Candidate locations of a file that sits beside polls-config.php, never inside the web root. */
+function ntfy_outside_paths(string $filename): array {
+    $doc = rtrim((string)($_SERVER['DOCUMENT_ROOT'] ?? ''), '/');
+    $paths = [];
+    if ($doc !== '') {
+        $parent = dirname($doc);
+        if ($parent !== '' && $parent !== '/' && $parent !== $doc) {
+            $paths[] = $parent . '/' . $filename;
+            $paths[] = $parent . '/private/' . $filename;
+        }
+    }
+    $paths[] = '/home/box/.polls-secrets/' . $filename; // build box only, never deployed
+    return $paths;
+}
+
+/** The secret topic, or '' when alerts are not set up (then everything below is a no-op). */
+function ntfy_topic(): string {
+    static $topic = null;
+    if ($topic !== null) {
+        return $topic;
+    }
+    $topic = '';
+    foreach (ntfy_outside_paths('ntfy-topic.txt') as $path) {
+        if (is_readable($path)) {
+            $t = trim((string)@file_get_contents($path));
+            if (preg_match('/^[A-Za-z0-9_-]{16,64}$/', $t)) {
+                $topic = $t;
+                break;
+            }
+        }
+    }
+    return $topic;
+}
+
+function ntfy_base(): string {
+    $b = (string)(getenv('FVDD_NTFY_BASE') ?: '');   // test hook; never set on the web server
+    return $b !== '' ? rtrim($b, '/') : NTFY_DEFAULT_BASE;
+}
+
+function ntfy_state_path(): string {
+    foreach (ntfy_outside_paths('ntfy-topic.txt') as $path) {
+        if (is_readable($path)) {
+            $dir = dirname($path);
+            if (is_writable($dir)) {
+                return $dir . '/ntfy-state.json';
+            }
+        }
+    }
+    return rtrim(sys_get_temp_dir(), '/') . '/fvdd-ntfy-state.json';
+}
+
+function ntfy_log(string $msg): void {
+    error_log('ntfy: ' . $msg);
+}
+
+/** Short, safe text for the public ntfy server: no e-mails, links, phone numbers, handles or street addresses. */
+function ntfy_safe_text(string $s, int $max = 60): string {
+    $s = strip_tags($s);
+    $s = preg_replace('~https?://\S+|www\.\S+|\b[\w.+-]+@[\w-]+(\.[\w-]+)+\b~iu', ' ', $s) ?? '';
+    $s = preg_replace('/(?<!\w)@\w+/u', ' ', $s) ?? '';
+    $s = preg_replace('/\+?\(?\d[\d\s().-]{6,}\d/', ' ', $s) ?? '';
+    $s = preg_replace('/\b\d{1,6}\s+(?:[NSEW]\.?\s+)?[A-Za-z0-9.\']+(?:\s+[A-Za-z0-9.\']+){0,2}\s+(?:st|street|ave|avenue|rd|road|blvd|boulevard|dr|drive|ln|lane|ct|court|way|pkwy|parkway|pl|place|cir|circle|trl|trail)\b\.?/iu', ' ', $s) ?? '';
+    $s = preg_replace('/\(\s*\)/u', ' ', $s) ?? '';
+    $s = trim((string)preg_replace('/[\x00-\x1F\x7F\s]+/u', ' ', $s));
+    $s = trim((string)preg_replace('/\s+([,.;:])/u', '$1', $s), " ,;:-–");
+    if (mb_strlen($s) > $max) {
+        $s = rtrim(mb_substr($s, 0, $max - 1)) . '…';
+    }
+    return $s;
+}
+
+function ntfy_town_label(string $raw): string {
+    $r = strtolower(trim($raw));
+    if ($r === '') {
+        return '';
+    }
+    if (preg_match('/st\.?[\s-]*charles/', $r)) {
+        return 'St. Charles';
+    }
+    if (str_contains($r, 'batavia')) {
+        return 'Batavia';
+    }
+    if (str_contains($r, 'geneva')) {
+        return 'Geneva';
+    }
+    return '';
+}
+
+/** First recognisable town found in the POST fields named in $keys. */
+function ntfy_post_town(array $keys): string {
+    foreach ($keys as $k) {
+        $v = $_POST[$k] ?? '';
+        if (is_array($v)) {
+            $v = implode(' ', array_map('strval', $v));
+        }
+        $t = ntfy_town_label((string)$v);
+        if ($t !== '') {
+            return $t;
+        }
+    }
+    return '';
+}
+
+function ntfy_post_title(array $keys, int $max = 60): string {
+    foreach ($keys as $k) {
+        $v = $_POST[$k] ?? '';
+        if (is_string($v) && trim($v) !== '') {
+            $t = ntfy_safe_text($v, $max);
+            if ($t !== '') {
+                return $t;
+            }
+        }
+    }
+    return '';
+}
+
+/** Map an endpoint's state word to one of: posted, held, reported, received, rejected, or '' (do not alert). */
+function ntfy_map_state(string $state): string {
+    $s = strtolower($state);
+    return match (true) {
+        in_array($s, ['published', 'posted', 'approved', 'live'], true) => 'posted',
+        in_array($s, ['held', 'screening', 'flagged', 'hold'], true) => 'held',
+        in_array($s, ['reported', 'concern'], true) => 'reported',
+        in_array($s, ['rejected', 'declined', 'blocked'], true) => 'rejected',
+        in_array($s, ['received', 'relayed', 'joined', 'claimed', 'new', 'queued', 'sent', 'ok', 'pending', 'subscribed'], true) => 'received',
+        default => '',
+    };
+}
+
+/** True when the request looks like a bot (honeypot filled or posted faster than a person can type). */
+function ntfy_is_bot_post(): bool {
+    foreach (['website', 'website_url', '_honey', 'hp_web', 'fax'] as $hp) {
+        if (isset($_POST[$hp]) && is_string($_POST[$hp]) && trim($_POST[$hp]) !== '') {
+            return true;
+        }
+    }
+    $started = (int)($_POST['started'] ?? 0);
+    return $started > 0 && (time() * 1000 - $started) < 3000;
+}
+
+/**
+ * Queue one alert for a stored submission.
+ *
+ * @param string $kind   what was submitted, e.g. 'Shout-Out' or 'Local Deal'
+ * @param string $state  the endpoint's own state word (published, held, received, reported, ...)
+ * @param array  $o      optional: town (label), title (already chosen), title_keys (POST keys to read), town_keys,
+ *                       url (site path or full URL the tap opens), force_status (posted|held|reported|received|rejected)
+ */
+function ntfy_submission(string $kind, string $state, array $o = []): void {
+    try {
+        if (ntfy_topic() === '' || ntfy_is_bot_post()) {
+            return;
+        }
+        $status = (string)($o['force_status'] ?? ntfy_map_state($state));
+        if ($status === '') {
+            return;
+        }
+        $town = (string)($o['town'] ?? '');
+        if ($town === '') {
+            $town = ntfy_post_town((array)($o['town_keys'] ?? ['city', 'town', 'towns']));
+        }
+        $title = '';
+        if ($status === 'posted' || ($status === 'received' && !empty($o['title_on_received']))) {
+            $title = isset($o['title']) ? ntfy_safe_text((string)$o['title']) : ntfy_post_title((array)($o['title_keys'] ?? ['title']));
+        }
+        ntfy_queue([
+            'kind' => $kind, 'status' => $status, 'town' => $town, 'title' => $title,
+            'url' => (string)($o['url'] ?? '/'),
+        ]);
+    } catch (Throwable $e) {
+        ntfy_log('submission hook failed: ' . get_class($e));
+    }
+}
+
+function ntfy_queue(array $alert): void {
+    static $registered = false;
+    $GLOBALS['ntfy_pending'][] = $alert;
+    if (!$registered) {
+        $registered = true;
+        register_shutdown_function('ntfy_flush');
+    }
+}
+
+/** Runs after the visitor has their response. Sends every queued alert, swallowing all errors. */
+function ntfy_flush(): void {
+    $queue = $GLOBALS['ntfy_pending'] ?? [];
+    $GLOBALS['ntfy_pending'] = [];
+    if (!$queue) {
+        return;
+    }
+    try {
+        @ignore_user_abort(true);
+        @set_time_limit(20);
+        if (function_exists('fastcgi_finish_request')) {
+            @fastcgi_finish_request();
+        } elseif (function_exists('litespeed_finish_request')) {
+            @litespeed_finish_request();
+        }
+        foreach ($queue as $alert) {
+            ntfy_dispatch($alert);
+        }
+    } catch (Throwable $e) {
+        ntfy_log('flush failed: ' . get_class($e));
+    }
+}
+
+/** Turn an alert into the message ntfy shows. */
+function ntfy_render(array $a): array {
+    $kind = (string)$a['kind'];
+    $town = (string)($a['town'] ?? '');
+    $where = $town !== '' ? ' · ' . $town : '';
+    $title = (string)($a['title'] ?? '');
+    $url = (string)($a['url'] ?? '/');
+    $click = preg_match('~^https?://~', $url) ? $url : NTFY_SITE . '/' . ltrim($url, '/');
+    switch ($a['status']) {
+        case 'held':
+            return ['title' => 'Needs your review: ' . $kind . $where, 'priority' => 4, 'tags' => ['warning'], 'click' => $click,
+                'message' => 'HELD for review. This ' . $kind . ($town !== '' ? ' from ' . $town : '') . ' is not live until you approve it.'];
+        case 'reported':
+            return ['title' => 'Needs your review: reader report on ' . $kind . $where, 'priority' => 4, 'tags' => ['warning'], 'click' => $click,
+                'message' => 'A reader reported this ' . $kind . ' item. Please take a look.'];
+        case 'rejected':
+            return ['title' => $kind . ' rejected' . $where, 'priority' => 3, 'tags' => ['no_entry_sign'], 'click' => $click,
+                'message' => 'Rejected automatically under the site rules. Nothing was posted.'];
+        case 'received':
+            return ['title' => 'New ' . $kind . $where, 'priority' => 3, 'tags' => ['inbox_tray'], 'click' => $click,
+                'message' => 'Received' . ($title !== '' ? ': ' . $title : '') . '.'];
+        default:
+            return ['title' => 'New ' . $kind . ' posted' . $where, 'priority' => 3, 'tags' => ['white_check_mark'], 'click' => $click,
+                'message' => 'Posted automatically' . ($title !== '' ? ': “' . $title . '”' : '') . '.'];
+    }
+}
+
+/**
+ * Rate-limit and dedupe, then publish. Runs under an exclusive lock on the state file so two simultaneous
+ * submissions cannot both slip past the burst limit.
+ */
+function ntfy_dispatch(array $alert): void {
+    $now = time();
+    $path = ntfy_state_path();
+    $fh = @fopen($path, 'c+');
+    if ($fh === false) {
+        ntfy_publish(ntfy_render($alert)); // no state file: send plainly
+        return;
+    }
+    $outgoing = [];
+    try {
+        if (!@flock($fh, LOCK_EX)) {
+            ntfy_publish(ntfy_render($alert));
+            return;
+        }
+        $st = json_decode((string)stream_get_contents($fh), true);
+        if (!is_array($st)) {
+            $st = [];
+        }
+        $win = array_values(array_filter((array)($st['win'] ?? []), static fn($t) => is_int($t) && $t > $now - NTFY_BURST_WINDOW));
+        $seen = array_filter((array)($st['seen'] ?? []), static fn($t) => is_int($t) && $t > $now - NTFY_DEDUPE_SECONDS);
+        $sup = (int)($st['sup'] ?? 0);
+        $supHeld = (int)($st['sup_held'] ?? 0);
+        $summarySent = !empty($st['summary_sent']);
+        $held = in_array($alert['status'], ['held', 'reported'], true);
+
+        $key = sha1($alert['kind'] . '|' . $alert['status'] . '|' . ($alert['town'] ?? '') . '|' . ($alert['title'] ?? ''));
+        if (!$held && isset($seen[$key])) {
+            $alert = null;
+        } elseif (count($win) >= NTFY_BURST_MAX) {
+            $sup++;
+            $supHeld += $held ? 1 : 0;
+            if (!$summarySent) {
+                $summarySent = true;
+                $outgoing[] = ['title' => 'Busy: lots of submissions', 'priority' => $held ? 4 : 3, 'tags' => ['bell'],
+                    'click' => NTFY_SITE . '/', 'message' => 'More than ' . NTFY_BURST_MAX . ' submissions in 5 minutes. Further alerts are being combined into one summary.'];
+            }
+            $alert = null;
+        } else {
+            if ($sup > 0) {
+                $outgoing[] = ['title' => $supHeld > 0 ? 'Needs your review: ' . $supHeld . ' held item' . ($supHeld === 1 ? '' : 's') : 'Busy spell summary',
+                    'priority' => $supHeld > 0 ? 4 : 3, 'tags' => [$supHeld > 0 ? 'warning' : 'bell'], 'click' => NTFY_SITE . '/',
+                    'message' => $sup . ' more submission' . ($sup === 1 ? '' : 's') . ' arrived during a busy spell'
+                        . ($supHeld > 0 ? ', ' . $supHeld . ' of them held for review.' : '.')];
+                $sup = 0;
+                $supHeld = 0;
+            }
+            $summarySent = false;
+            $win[] = $now;
+            if (!$held) {
+                $seen[$key] = $now;
+            }
+            $outgoing[] = ntfy_render($alert);
+        }
+        $new = json_encode(['win' => $win, 'seen' => $seen, 'sup' => $sup, 'sup_held' => $supHeld, 'summary_sent' => $summarySent]);
+        @ftruncate($fh, 0);
+        @rewind($fh);
+        @fwrite($fh, (string)$new);
+        @fflush($fh);
+        @flock($fh, LOCK_UN);
+    } catch (Throwable $e) {
+        ntfy_log('state error: ' . get_class($e));
+    } finally {
+        @fclose($fh);
+    }
+    foreach ($outgoing as $msg) {
+        ntfy_publish($msg);
+    }
+}
+
+/** POST one message (JSON publish, so UTF-8 titles are fine). Returns true when ntfy accepted it. Never throws. */
+function ntfy_publish(array $msg): bool {
+    try {
+        $topic = ntfy_topic();
+        if ($topic === '') {
+            return false;
+        }
+        $body = json_encode([
+            'topic' => $topic,
+            'title' => mb_substr((string)$msg['title'], 0, 120),
+            'message' => mb_substr((string)$msg['message'], 0, 400),
+            'priority' => (int)($msg['priority'] ?? 3),
+            'tags' => array_values((array)($msg['tags'] ?? [])),
+            'click' => (string)($msg['click'] ?? NTFY_SITE . '/'),
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        $url = ntfy_base() . '/';
+        if (function_exists('curl_init')) {
+            $ch = curl_init($url);
+            curl_setopt_array($ch, [
+                CURLOPT_POST => true,
+                CURLOPT_POSTFIELDS => $body,
+                CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_CONNECTTIMEOUT_MS => NTFY_CONNECT_TIMEOUT_MS,
+                CURLOPT_TIMEOUT_MS => NTFY_TIMEOUT_MS,
+                CURLOPT_NOSIGNAL => true,
+            ]);
+            curl_exec($ch);
+            $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+            $err = curl_errno($ch);
+            curl_close($ch);
+        } else {
+            $ctx = stream_context_create(['http' => [
+                'method' => 'POST', 'header' => "Content-Type: application/json\r\n", 'content' => $body,
+                'timeout' => NTFY_TIMEOUT_MS / 1000, 'ignore_errors' => true,
+            ]]);
+            @file_get_contents($url, false, $ctx);
+            $code = 0;
+            foreach ($http_response_header ?? [] as $h) {
+                if (preg_match('~^HTTP/\S+\s+(\d{3})~', $h, $m)) {
+                    $code = (int)$m[1];
+                }
+            }
+            $err = $code === 0 ? 1 : 0;
+        }
+        if ($err !== 0 || $code < 200 || $code >= 300) {
+            ntfy_log('publish failed (http ' . $code . ', curl ' . $err . ')');
+            return false;
+        }
+        return true;
+    } catch (Throwable $e) {
+        ntfy_log('publish error: ' . get_class($e));
+        return false;
+    }
+}

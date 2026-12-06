@@ -10,6 +10,7 @@
  * Emails are never returned. Sends no email.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require_once __DIR__ . '/passport-lib.php';
 require_once __DIR__ . '/legal-consent.php';
 
@@ -18,6 +19,7 @@ function pp_h(string $s): string {
 }
 
 function pp_done(bool $ok, string $state, string $message, int $code = 200, array $extra = []): void {
+    if ($ok && in_array($state, ['joined', 'claimed'], true)) { if (function_exists('ntfy_submission')) { ntfy_submission($state === 'joined' ? 'Passport shop inquiry' : 'Passport prize claim', 'received', ['title_keys' => [], 'town_keys' => ['town'], 'url' => '/passport/']); } }
     if (poll_wants_json()) {
         poll_json(['ok' => $ok, 'state' => $state, 'message' => $message] + $extra, $ok ? 200 : $code);
     }

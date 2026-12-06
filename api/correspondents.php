@@ -8,6 +8,7 @@
  * Honeypot, too-fast check, hashed-IP rate limits, spam flags. Sends no email.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/correspondents-lib.php';
 require_once __DIR__ . '/legal-consent.php';
 
@@ -16,6 +17,7 @@ function cr_h(string $s): string {
 }
 
 function cr_done(bool $ok, string $state, string $message, int $code = 200, array $extra = []): void {
+    if ($ok) { if (function_exists('ntfy_submission')) { ntfy_submission(['volunteer' => 'Correspondent sign-up', 'kid_signup' => 'Kid Correspondent sign-up', 'dispatch' => 'Correspondent dispatch'][(string)($_POST['action'] ?? '')] ?? 'Correspondent form', $state, ['title_keys' => [], 'town_keys' => ['town'], 'url' => '/correspondents/']); } }
     if (poll_wants_json()) {
         poll_json(['ok' => $ok, 'state' => $state, 'message' => $message] + $extra, $ok ? 200 : $code);
     }

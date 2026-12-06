@@ -5,6 +5,7 @@
  * spam screen is held for review. No email is sent.
  */
 declare(strict_types=1);
+@include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/jobs-lib.php';
 require_once __DIR__ . '/legal-consent.php';
 
@@ -13,6 +14,7 @@ function jobs_h(string $s): string {
 }
 
 function jobs_done(bool $ok, string $state, string $message, int $code = 200): void {
+    if ($ok) { if (function_exists('ntfy_submission')) { ntfy_submission('Local Job listing', $state, ['title_keys' => ['title'], 'town_keys' => ['city'], 'url' => '/jobs/']); } }
     if (poll_wants_json()) {
         poll_json([
             'ok' => $ok,
