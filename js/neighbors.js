@@ -1,11 +1,11 @@
 /* Fox Valley Daily Digest: Community Board (/community/).
-   Tabs (deep-linkable: #shout-outs, #milestones, #pets, #need-a-babysitter (tab: Babysitters & Nannies; also #home-from-college), #help-a-neighbor; the Need a Babysitter or Nanny? panel is js/babysitter.js + js/college-sitter.js, the Help a Neighbor panel is js/help-neighbor.js), the lost-pet
+   Tabs (deep-linkable: #shout-outs, #milestones, #pets, #need-a-babysitter (tab: Babysitters & Nannies; also #home-from-college), #help-a-neighbor, #volunteer (js/volunteer.js); the Need a Babysitter or Nanny? panel is js/babysitter.js + js/college-sitter.js, the Help a Neighbor panel is js/help-neighbor.js), the lost-pet
    map, forms, relay messages, click-to-reveal email, and reports.
    The daily build bakes the posts into the page; this refreshes them from
    /data/neighbors.json so new pet posts appear right away. Text only, all escaped. */
 (function () {
   "use strict";
-  var TABS = ["shout-outs", "milestones", "pets", "need-a-babysitter", "help-a-neighbor"];
+  var TABS = ["shout-outs", "milestones", "pets", "need-a-babysitter", "help-a-neighbor", "volunteer"];
   var BOARD_TAB = { shoutout: "shout-outs", pet: "pets", milestone: "milestones" };
   var CITIES = { batavia: "Batavia", geneva: "Geneva", "st-charles": "St. Charles" };
   var SPECIES = { dog: "Dog", cat: "Cat", bird: "Bird", rabbit: "Rabbit", other: "Other" };
@@ -41,6 +41,7 @@
     if (h === "post-milestone") return "milestones";
     if (h === "post-babysitter" || h === "bs-sitters" || h === "bs-safety" || h === "bs-working-minors" || h === "bs-report-concern" || /^bs-\d+$/.test(h) ||
         h === "home-from-college" || h === "post-college-sitter" || h === "cs-sitters" || /^cs-\d+$/.test(h)) return "need-a-babysitter";
+    if (h === "post-volunteer-need" || /^vl-/.test(h)) return "volunteer";
     if (h === "post-help-request" || h === "post-help-offer" || h === "hn-requests" || h === "hn-offers" || /^hn-\d+$/.test(h)) return "help-a-neighbor";
     var m = /^nb-(\d+)$/.exec(h);
     if (m) {

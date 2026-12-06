@@ -2,7 +2,7 @@
 .nb-hero { padding-bottom: 0.4rem; }
 .nb-lede { max-width: 46rem; margin: 0.4rem 0 1.1rem; font-size: 1.05rem; line-height: 1.55; color: var(--muted); }
 .nb-tabs {
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.4rem;
   margin: 0; padding: 0.35rem; background: var(--paper); border: 1px solid var(--card-border); border-radius: 999px;
 }
 .nb-tab {
@@ -132,14 +132,13 @@ html:not(.nb-js) .nb-panel { scroll-margin-top: calc(var(--header-h) + 1rem); }
 @media (max-width: 720px) {
   .nb-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); border-radius: 18px; }
   .nb-tab { grid-column: span 2; }
-  .nb-tab:nth-child(n+4) { grid-column: span 3; }
   .nb-tab { white-space: normal; }
   .nb-list, .nb-row { grid-template-columns: minmax(0, 1fr); }
   .nb-card--pet { flex-direction: column; }
   .nb-card--pet .nb-card__photo { width: 100%; }
 }
-/* Phones only (iPhone 360/390/430 and similar). 768px+ stays 5-across;
-   601-720px keeps the 3+2 wrap above. Fifth tab spans both columns. */
+/* Phones only (iPhone 360/390/430 and similar). 768px+ stays one row (6 tabs);
+   601-720px wraps 3+3 above. Phones: 2 columns, 3 rows. */
 @media (max-width: 600px) {
   .nb-tabs {
     display: -ms-grid;
@@ -150,8 +149,7 @@ html:not(.nb-js) .nb-panel { scroll-margin-top: calc(var(--header-h) + 1rem); }
     padding: 8px;
     border-radius: 18px;
   }
-  .nb-tab,
-  .nb-tab:nth-child(n+4) {
+  .nb-tab {
     grid-column: auto;
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
@@ -173,9 +171,6 @@ html:not(.nb-js) .nb-panel { scroll-margin-top: calc(var(--header-h) + 1rem); }
     overflow-wrap: break-word;
     word-wrap: break-word;
     text-wrap: pretty;
-  }
-  .nb-tab:nth-child(5) {
-    grid-column: 1 / -1;
   }
 }
 @media (max-width: 380px) {

@@ -1,0 +1,36 @@
+/* Volunteer tab on the Community Board (/community/#volunteer). Builds on css/neighbors.css (nb-*, hn-sub, hn-note) and
+   css/babysitter.css (bs-intro, bs-jump). Jumps are instant: no smooth scroll (html:has(body.nb-page) is scroll-behavior:auto). */
+.vl-panel .bs-intro { margin-bottom: 0.4rem; }
+#vl-dated, #vl-ongoing, #post-volunteer-need { scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem); }
+.vl-filters { display: grid; gap: 0.5rem; margin: 0.4rem 0 0.8rem; padding: 0.75rem 0.9rem; border: 1px solid var(--card-border); border-radius: var(--radius, 10px); background: var(--paper, #fff); }
+.vl-filter-row { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 0.6rem; align-items: start; }
+.vl-filter-label { padding-top: 0.55rem; font: 700 0.8rem/1.2 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-text, #8a6d10); }
+.vl-filter { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; }
+.vl-filter .nb-filter__btn { min-height: 40px; }
+.vl-status { margin: 0 0 0.4rem; min-height: 1.4em; font: 600 0.92rem/1.4 var(--font-ui); color: var(--muted); }
+.vl-note { margin: -0.4rem 0 0.8rem; font-size: 0.92rem; color: var(--muted); }
+.vl-list { align-items: stretch; }
+.vl-card[hidden] { display: none !important; }
+.vl-card .nb-card__title { font-size: 1.12rem; }
+.vl-org { margin: -0.2rem 0 0.45rem; font: 600 0.88rem/1.35 var(--font-ui); color: var(--muted); }
+.vl-line { margin: 0.35rem 0 0; font-size: 0.94rem; line-height: 1.5; }
+.vl-line strong { color: var(--navy); }
+.vl-card .nb-card__body { display: flex; flex-direction: column; flex: 1 1 auto; }
+.vl-card .nb-card__actions { margin-top: auto; padding-top: 0.8rem; }
+.vl-chip--date { background: var(--gold); color: var(--navy); }
+.vl-chip--type { background: #FCE9D6; color: #7A3E0A; }
+.vl-chip--posted { background: #EAF4EC; color: #1F5130; }
+.vl-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.vl-more-row { margin: 0 0 1.6rem; }
+.vl-more[hidden] { display: none; }
+.vl-disclaimer { margin: 1.4rem 0; }
+.vl-form .nb-row[hidden] { display: none; }
+.vl-thanks { margin-top: 1rem; }
+@media (max-width: 720px) {
+  .vl-filter-row { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  .vl-filter-label { padding-top: 0; }
+  .vl-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 380px) {
+  .vl-filter .nb-filter__btn { padding: 0.3rem 0.75rem; font-size: 0.84rem; }
+}
