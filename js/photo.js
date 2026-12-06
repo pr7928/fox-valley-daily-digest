@@ -123,11 +123,18 @@
   });
 })();
 
-/* Homepage Reader Snapshots: cycle through every approved gallery photo
-   in gallery order, once every 6.5 seconds, then wrap to the first.
-   Metadata is embedded; images are loaded only when a slide is shown.
-   Autoplay pauses when the tab is hidden or the section is off-screen,
-   and for prefers-reduced-motion (use Previous/Next in that case). */
+/* Homepage Reader Snapshots and /photo/ featured slideshow: cycle through
+   every approved gallery photo in gallery order, once every 6.5 seconds,
+   then wrap to the first. Metadata is embedded; images are loaded only
+   when a slide is shown.
+
+   Autoplay starts when any pixel of the photo (or the rotator block) is
+   on screen, pauses when it leaves, when the tab is hidden, or when
+   prefers-reduced-motion is on (use Previous/Next in that case). It
+   restarts after the tab or window regains focus, including iOS
+   back-forward cache restores. start() will not reset a timer that is
+   already running, so repeated IntersectionObserver or layout callbacks
+   cannot postpone the next slide forever. */
 (function () {
   var INTERVAL = 6500;
   var SIZES = "(max-width: 1023px) 94vw, 816px";
@@ -181,6 +188,15 @@
     }
   }
 
+  function anyPixelVisible(el) {
+    if (!el || !el.getBoundingClientRect) return false;
+    var r = el.getBoundingClientRect();
+    if (!r || r.width <= 0 || r.height <= 0) return false;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    var vw = window.innerWidth || document.documentElement.clientWidth || 0;
+    return r.bottom > 0 && r.right > 0 && r.top < vh && r.left < vw;
+  }
+
   function enhanceRotator(section) {
     var dataEl = section.querySelector("#rp-home-data, [data-rp-slides]");
     var figure = section.querySelector("[data-rp-figure]");
@@ -210,7 +226,7 @@
     var timer = null;
     var fadeTimer = null;
     var manualPause = false;
-    var inView = true;
+    var inView = false;
     var quiet = reduceMotion();
 
     function setToggle(paused) {
@@ -267,12 +283,21 @@
       return !quiet && !manualPause && inView && slides.length >= 2 && !document.hidden;
     }
 
+    // Do not clear a timer that is already running. Repeated IntersectionObserver
+    // or layout callbacks (seen in WebKit homepage grid loops) used to call
+    // start() in a way that reset the 6.5s interval and the slideshow never advanced.
     function start() {
-      stop();
-      if (!canPlay()) return;
+      if (!canPlay()) { stop(); return; }
+      if (timer) return;
       timer = window.setInterval(function () {
         show(index + 1, false);
       }, INTERVAL);
+    }
+
+    function syncView() {
+      inView = anyPixelVisible(media) || anyPixelVisible(section);
+      if (inView) start();
+      else stop();
     }
 
     prevBtn.addEventListener("click", function () { show(index - 1, true); start(); });
@@ -301,29 +326,43 @@
     }
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) stop();
-      else start();
+      else syncView();
     });
+    window.addEventListener("pageshow", function () { syncView(); });
+    window.addEventListener("focus", function () { syncView(); });
+    var raf = 0;
+    function onScrollOrResize() {
+      if (raf) return;
+      raf = window.requestAnimationFrame(function () {
+        raf = 0;
+        syncView();
+      });
+    }
+    window.addEventListener("scroll", onScrollOrResize, { passive: true, capture: true });
+    window.addEventListener("resize", onScrollOrResize);
     if (typeof IntersectionObserver === "function") {
-      inView = false;
-      var io = new IntersectionObserver(function (entries) {
-        var entry = entries && entries[0];
-        inView = !!(entry && entry.isIntersecting);
-        if (inView) start();
-        else stop();
+      var io = new IntersectionObserver(function () {
+        syncView();
       }, { threshold: 0 });
       // Observe the image box (not the whole rotator). On /photo/ the slideshow
       // sits at the bottom of the form column, so the caption is often below
       // the fold while the photo is clearly visible; a 0.25 ratio on the
-      // whole rotator was enough to keep autoplay from starting.
+      // whole rotator was enough to keep autoplay from starting. Threshold 0
+      // plus a getBoundingClientRect fallback means any visible pixel counts.
       io.observe(media || section);
     }
     setToggle(quiet || manualPause);
     preload(slides[(index + 1) % slides.length], base);
-    if (!quiet) start();
+    syncView();
   }
 
   ready(function () {
     var sections = document.querySelectorAll("[data-rp-rotator]");
-    for (var n = 0; n < sections.length; n++) enhanceRotator(sections[n]);
+    for (var n = 0; n < sections.length; n++) {
+      try { enhanceRotator(sections[n]); }
+      catch (err) {
+        if (window.console && console.warn) console.warn("photo rotator failed to start", err);
+      }
+    }
   });
 })();
