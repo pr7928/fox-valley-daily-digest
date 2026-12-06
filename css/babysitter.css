@@ -76,7 +76,7 @@ html:has(body.nb-page) { scroll-behavior: auto; }
 .cs-note p { margin: 0; font-size: 0.97rem; line-height: 1.55; }
 .cs-filter { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.5rem; }
 .cs-card[hidden] { display: none !important; }
-.cs-list > .to-top { grid-column: 1 / -1; margin: 0.2rem 0 0.15rem; }
+.bs-panel > .to-top, .cs-section > .to-top { margin-top: 0.9rem; }
 .cs-chip--svc { background: #EEF2FA; border-color: #C4D0EA; color: #1C3566; }
 .cs-chip--college { background: #FFF6DB; border-color: #E6D08A; color: #5B4708; }
 .cs-wins-show { margin: 0.5rem 0 0.7rem; padding: 0.6rem 0.8rem; border: 1px solid #E6D08A; border-radius: 8px; background: #FFFBEE; }

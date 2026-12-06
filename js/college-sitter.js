@@ -92,12 +92,8 @@
     var rows = items.filter(function (it) { return active(it, t).length; }).sort(function (a, b) {
       return nextDate(a, t).localeCompare(nextDate(b, t)) || String(active(a, t)[0].start).localeCompare(String(active(b, t)[0].start)) || (+a.id) - (+b.id);
     });
-    var html = "", ev = 6, top = '<p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>';
-    rows.forEach(function (it, i) {
-      html += card(it, t);
-      if ((i + 1) % ev === 0 && i + 1 < rows.length) html += top;
-    });
-    list.innerHTML = html;
+    list.innerHTML = rows.map(function (it) { return card(it, t); }).join("");
+
     applyTown();
   }
 
