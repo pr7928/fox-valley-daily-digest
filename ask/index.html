@@ -165,15 +165,6 @@
   box-shadow: 0 8px 20px rgba(11, 61, 92, 0.06);
   padding: var(--sidebar-pad-y, 0.4rem) var(--sidebar-pad, 0.75rem) 0.65rem;
 }
-.ask-page .ask-side-card__kicker {
-  margin: 0 0 0.15rem;
-  font-family: var(--font-ui);
-  font-weight: 700;
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gold-text, #8a6a12);
-}
 .ask-page .ask-side-card__title {
   margin: 0 0 0.4rem;
   font-family: var(--font-display);
@@ -193,8 +184,7 @@
   gap: 0.15rem;
 }
 .ask-page .ask-side-card__list a,
-.ask-page .ask-side-card__more,
-.ask-page .ask-side-card__go {
+.ask-page .ask-side-card__more {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -206,23 +196,20 @@
   line-height: 1.3;
   text-decoration: none;
 }
-.ask-page .ask-side-card__go,
 .ask-page .ask-side-card__more {
   flex-direction: row;
   align-items: center;
   gap: 0.25rem;
 }
 .ask-page .ask-side-card__list a:hover,
-.ask-page .ask-side-card__more:hover,
-.ask-page .ask-side-card__go:hover { color: var(--river); text-decoration: underline; text-underline-offset: 2px; }
+.ask-page .ask-side-card__more:hover { color: var(--river); text-decoration: underline; text-underline-offset: 2px; }
 .ask-page .ask-side-card__meta {
   display: block;
   font-weight: 500;
   font-size: 0.75rem;
   color: var(--muted);
 }
-.ask-page .ask-side-card__empty,
-.ask-page .ask-side-card__lede {
+.ask-page .ask-side-card__empty {
   margin: 0 0 0.45rem;
   font-size: 0.85rem;
   line-height: 1.4;
@@ -259,19 +246,6 @@
   font-size: 0.88rem;
   margin: 0 0 0.1rem;
 }
-.ask-page .ask-side-card--promo {
-  background: var(--navy);
-  border-color: var(--gold);
-  color: var(--paper);
-}
-.ask-page .ask-side-card--promo .ask-side-card__kicker { color: var(--gold-on-navy, var(--gold)); }
-.ask-page .ask-side-card--promo .ask-side-card__title { color: #FFFCF7; margin-bottom: 0.3rem; }
-.ask-page .ask-side-card--promo .ask-side-card__lede { color: rgba(255,252,247,0.85); }
-.ask-page .ask-side-card--promo .ask-side-card__go {
-  color: var(--gold-on-navy, var(--gold));
-  font-weight: 700;
-}
-.ask-page .ask-side-card--promo .ask-side-card__go:hover { color: #fff; }
 .ask-page .ask-side-card__steps a {
   color: var(--navy);
   font-weight: 600;
@@ -422,7 +396,7 @@
           </div>
           </div>
         </div>
-        <aside class="sidebar" aria-label="Advertisements and Ask the Digest guides"><div class="sidebar-stack"><section class="side-card ask-side-card" aria-labelledby="ask-side-how-title"><h2 class="ask-side-card__title" id="ask-side-how-title">How <span class="atd-q">Ask the Digest</span> Works</h2><ol class="ask-side-card__steps"><li><strong>Send Your Question</strong>Tell us the town and what you want to know.</li><li><strong>We Check the Public Record</strong>We look up official sources, not rumors.</li><li><strong>We Post a Sourced Answer</strong>Answers usually arrive within minutes and appear on this page.</li><li><strong>Neighbors Chime In</strong>Local residents can <a href="#answers">add their own tip</a> to any question, too.</li></ol></section><section class="side-card ask-side-card" aria-labelledby="ask-side-recent-title"><h2 class="ask-side-card__title" id="ask-side-recent-title">Recent Answered Questions</h2><div class="ask-side-filter"><label for="ask-cat-filter">Filter by Category</label><select id="ask-cat-filter" name="cat"><option value="">All Categories</option><option value="arts-culture">Arts &amp; Culture</option><option value="business-shopping">Business &amp; Shopping</option><option value="city-services-utilities">City Services &amp; Utilities</option><option value="community-volunteering">Community &amp; Volunteering</option><option value="development-construction">Development &amp; Construction</option><option value="education-schools">Education &amp; Schools</option><option value="events-festivals">Events &amp; Festivals</option><option value="government-elections">Government &amp; Elections</option><option value="health-wellness">Health &amp; Wellness</option><option value="history-landmarks">History &amp; Landmarks</option><option value="home-property">Home &amp; Property</option><option value="jobs-economy">Jobs &amp; Economy</option><option value="parks-recreation">Parks &amp; Recreation</option><option value="pets-animals">Pets &amp; Animals</option><option value="public-safety">Public Safety</option><option value="real-estate-housing">Real Estate &amp; Housing</option><option value="restaurants-food">Restaurants &amp; Food</option><option value="seniors">Seniors</option><option value="sports">Sports</option><option value="taxes-fees">Taxes &amp; Fees</option><option value="traffic-roads-transit">Traffic, Roads &amp; Transit</option><option value="weather-environment">Weather &amp; Environment</option><option value="youth-families">Youth &amp; Families</option><option value="other">Other</option></select></div><p class="ask-side-count" id="ask-recent-count" aria-live="polite" hidden></p><ul class="ask-side-card__list" id="ask-recent-list"><li data-category="restaurants-food"><a href="#ask-2">Where is the new Texas Roadhouse restaurant being built?<span class="ask-side-card__meta">Batavia</span><span class="ask-cat">Restaurants &amp; Food</span></a></li></ul><p class="ask-side-card__empty" id="ask-recent-empty" hidden role="status">No answers in this category yet. Ask one above!</p><a class="ask-side-card__more" href="#answers">See All Answers <span aria-hidden="true">→</span></a></section><div class="side-card side-card--ad side-card--house-ad"><a class="ad-slot house-ad ad--rect" href="/sponsor/?placement=sidebar-square" aria-label="Become a Founding Sponsor: limited spots for Batavia, Geneva and St. Charles businesses. Lock in your launch rate."><img class="house-ad__mark" src="../images/brand/river-fox-icon.svg" width="44" height="44" alt=""><span class="house-ad__kicker">Fox Valley Daily Digest</span><span class="house-ad__title">Become a Founding Sponsor</span><span class="house-ad__lede">Limited spots for Batavia, Geneva and St. Charles businesses. Lock in your launch rate.</span><span class="house-ad__btn">Learn More <span aria-hidden="true">→</span></span><svg class="house-ad__wave" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 22 C40 8 80 8 120 22 S200 36 240 22 S290 10 300 14 V40 H0z" fill="currentColor" opacity=".18"/><path d="M0 30 C50 18 90 18 140 30 S230 42 300 26 V40 H0z" fill="currentColor" opacity=".32"/></svg></a></div><section class="side-card ask-side-card ask-side-card--promo" aria-labelledby="ask-side-sponsor-title"><p class="ask-side-card__kicker">Local Businesses</p><h2 class="ask-side-card__title" id="ask-side-sponsor-title">Become a Founding Sponsor</h2><p class="ask-side-card__lede">Limited spots for Batavia, Geneva and St. Charles businesses. Lock in your launch rate.</p><a class="ask-side-card__go" href="../sponsor/?placement=sidebar">Learn More <span aria-hidden="true">→</span></a></section><section class="side-card ask-side-card ask-side-card--promo" aria-labelledby="ask-side-paid-title"><p class="ask-side-card__kicker">For Local Businesses</p><h2 class="ask-side-card__title" id="ask-side-paid-title">Paid Services</h2><p class="ask-side-card__lede">Website design, photos, and short videos. The first meeting is easygoing, with no commitment.</p><a class="ask-side-card__go" href="../paid-services/">See Paid Services <span aria-hidden="true">→</span></a></section><div class="ask-side-stick"><section class="side-card ask-side-card" aria-labelledby="ask-side-loop-title"><h2 class="ask-side-card__title" id="ask-side-loop-title">Stay in the Loop</h2><p class="ask-side-card__lede">Morning and weekend editions for Batavia, Geneva, and St. Charles.</p><a class="ask-side-card__go" href="../newsletters/">See the Newsletters <span aria-hidden="true">→</span></a></section><div class="side-card side-card--ad side-card--house-ad"><a class="ad-slot house-ad ad--half" href="/sponsor/?placement=sidebar-tall" aria-label="Become a Founding Sponsor: limited spots for Batavia, Geneva and St. Charles businesses. Lock in your launch rate."><img class="house-ad__mark" src="../images/brand/river-fox-icon.svg" width="44" height="44" alt=""><span class="house-ad__kicker">Fox Valley Daily Digest</span><span class="house-ad__title">Become a Founding Sponsor</span><span class="house-ad__lede">Limited spots for Batavia, Geneva and St. Charles businesses. Lock in your launch rate.</span><ul class="house-ad__list"><li>Homepage &amp; Section Pages</li><li>Batavia, Geneva &amp; St. Charles Readers</li><li>Local Businesses, Events &amp; Nonprofits</li></ul><span class="house-ad__btn">Learn More <span aria-hidden="true">→</span></span><svg class="house-ad__wave" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 22 C40 8 80 8 120 22 S200 36 240 22 S290 10 300 14 V40 H0z" fill="currentColor" opacity=".18"/><path d="M0 30 C50 18 90 18 140 30 S230 42 300 26 V40 H0z" fill="currentColor" opacity=".32"/></svg></a></div></div></div></aside>
+        <aside class="sidebar" aria-label="Advertisements and Ask the Digest guides"><div class="sidebar-stack"><section class="side-card ask-side-card" aria-labelledby="ask-side-how-title"><h2 class="ask-side-card__title" id="ask-side-how-title">How <span class="atd-q">Ask the Digest</span> Works</h2><ol class="ask-side-card__steps"><li><strong>Send Your Question</strong>Tell us the town and what you want to know.</li><li><strong>We Check the Public Record</strong>We look up official sources, not rumors.</li><li><strong>We Post a Sourced Answer</strong>Answers usually arrive within minutes and appear on this page.</li><li><strong>Neighbors Chime In</strong>Local residents can <a href="#answers">add their own tip</a> to any question, too.</li></ol></section><section class="side-card ask-side-card" aria-labelledby="ask-side-recent-title"><h2 class="ask-side-card__title" id="ask-side-recent-title">Recent Answered Questions</h2><div class="ask-side-filter"><label for="ask-cat-filter">Filter by Category</label><select id="ask-cat-filter" name="cat"><option value="">All Categories</option><option value="arts-culture">Arts &amp; Culture</option><option value="business-shopping">Business &amp; Shopping</option><option value="city-services-utilities">City Services &amp; Utilities</option><option value="community-volunteering">Community &amp; Volunteering</option><option value="development-construction">Development &amp; Construction</option><option value="education-schools">Education &amp; Schools</option><option value="events-festivals">Events &amp; Festivals</option><option value="government-elections">Government &amp; Elections</option><option value="health-wellness">Health &amp; Wellness</option><option value="history-landmarks">History &amp; Landmarks</option><option value="home-property">Home &amp; Property</option><option value="jobs-economy">Jobs &amp; Economy</option><option value="parks-recreation">Parks &amp; Recreation</option><option value="pets-animals">Pets &amp; Animals</option><option value="public-safety">Public Safety</option><option value="real-estate-housing">Real Estate &amp; Housing</option><option value="restaurants-food">Restaurants &amp; Food</option><option value="seniors">Seniors</option><option value="sports">Sports</option><option value="taxes-fees">Taxes &amp; Fees</option><option value="traffic-roads-transit">Traffic, Roads &amp; Transit</option><option value="weather-environment">Weather &amp; Environment</option><option value="youth-families">Youth &amp; Families</option><option value="other">Other</option></select></div><p class="ask-side-count" id="ask-recent-count" aria-live="polite" hidden></p><ul class="ask-side-card__list" id="ask-recent-list"><li data-category="restaurants-food"><a href="#ask-2">Where is the new Texas Roadhouse restaurant being built?<span class="ask-side-card__meta">Batavia</span><span class="ask-cat">Restaurants &amp; Food</span></a></li></ul><p class="ask-side-card__empty" id="ask-recent-empty" hidden role="status">No answers in this category yet. Ask one above!</p><a class="ask-side-card__more" href="#answers">See All Answers <span aria-hidden="true">→</span></a></section><div class="side-card side-card--ad side-card--house-ad"><a class="ad-slot house-ad ad--rect" href="/sponsor/?placement=sidebar-square" aria-label="Become a Founding Sponsor: limited spots for Batavia, Geneva and St. Charles businesses. Lock in your launch rate."><img class="house-ad__mark" src="../images/brand/river-fox-icon.svg" width="44" height="44" alt=""><span class="house-ad__kicker">Fox Valley Daily Digest</span><span class="house-ad__title">Become a Founding Sponsor</span><span class="house-ad__lede">Limited spots for Batavia, Geneva and St. Charles businesses. Lock in your launch rate.</span><span class="house-ad__btn">Learn More <span aria-hidden="true">→</span></span><svg class="house-ad__wave" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 22 C40 8 80 8 120 22 S200 36 240 22 S290 10 300 14 V40 H0z" fill="currentColor" opacity=".18"/><path d="M0 30 C50 18 90 18 140 30 S230 42 300 26 V40 H0z" fill="currentColor" opacity=".32"/></svg></a></div><div class="ask-side-stick"><div class="side-card side-card--ad side-card--house-ad"><a class="ad-slot house-ad ad--half" href="/sponsor/?placement=sidebar-tall" aria-label="Become a Founding Sponsor: limited spots for Batavia, Geneva and St. Charles businesses. Lock in your launch rate."><img class="house-ad__mark" src="../images/brand/river-fox-icon.svg" width="44" height="44" alt=""><span class="house-ad__kicker">Fox Valley Daily Digest</span><span class="house-ad__title">Become a Founding Sponsor</span><span class="house-ad__lede">Limited spots for Batavia, Geneva and St. Charles businesses. Lock in your launch rate.</span><ul class="house-ad__list"><li>Homepage &amp; Section Pages</li><li>Batavia, Geneva &amp; St. Charles Readers</li><li>Local Businesses, Events &amp; Nonprofits</li></ul><span class="house-ad__btn">Learn More <span aria-hidden="true">→</span></span><svg class="house-ad__wave" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 22 C40 8 80 8 120 22 S200 36 240 22 S290 10 300 14 V40 H0z" fill="currentColor" opacity=".18"/><path d="M0 30 C50 18 90 18 140 30 S230 42 300 26 V40 H0z" fill="currentColor" opacity=".32"/></svg></a></div></div></div></aside>
       </div>
         <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
         </section>
