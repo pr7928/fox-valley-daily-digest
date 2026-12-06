@@ -20,6 +20,8 @@
  * X-Pipeline-Token only:
  *   {action:"results", month:"YYYY-MM"}               -> counts + winner for a month
  *   {action:"purge_test", minutes?:N}                 -> deletes test-* votes, and (test cleanup) every vote from the last N minutes
+ *   {action:"export_month", month:"YYYY-MM"}          -> all vote rows for that month, plus today's vote_hits (backup)
+ *   {action:"reset_month", month:"YYYY-MM", confirm:"reset"} -> deletes that month's votes, today's vote_hits, and the live tally snapshot
  *   (the token holder may also pass month:"YYYY-MM" to vote/tally in a test month for test-* photos)
  *
  * Anti-abuse: same-site Origin check, honeypot field, a signed token that must be 2 seconds to
@@ -88,6 +90,85 @@ if ($isPipe && $action === 'purge_test') {
         $pdo->exec('DELETE FROM vote_hits WHERE window_start >= ' . (time() - 7200));  // rate-limit counters from the same test window
     }
     poll_json(['ok' => true, 'deleted' => $n]);
+}
+
+function pc_hits_cutoff(): int {
+    return (new DateTimeImmutable('today', new DateTimeZone('America/Chicago')))->getTimestamp();
+}
+
+if ($isPipe && $action === 'export_month') {
+    $month = preg_match('/^\d{4}-\d{2}$/', (string)($in['month'] ?? '')) ? (string)$in['month'] : '';
+    if ($month === '') {
+        pc_fail('month required', 400);
+    }
+    $st = $pdo->prepare('SELECT id, photo, month, ip_hash, client_hash, created_at FROM photo_contest_votes WHERE month = ? ORDER BY id');
+    $st->execute([$month]);
+    $votes = $st->fetchAll();
+    $counts = [];
+    foreach ($votes as $row) {
+        $k = (string)$row['photo'];
+        $counts[$k] = ($counts[$k] ?? 0) + 1;
+    }
+    $cutoff = pc_hits_cutoff();
+    $hitsSt = $pdo->prepare('SELECT ip_hash, window_start, hits FROM vote_hits WHERE window_start >= ? ORDER BY window_start, ip_hash');
+    $hitsSt->execute([$cutoff]);
+    $hits = $hitsSt->fetchAll();
+    $otherSt = $pdo->query('SELECT month, COUNT(*) AS n FROM photo_contest_votes WHERE month <> ' . $pdo->quote($month) . ' GROUP BY month');
+    $other = [];
+    foreach ($otherSt as $r) {
+        $other[(string)$r['month']] = (int)$r['n'];
+    }
+    poll_json([
+        'ok' => true,
+        'month' => $month,
+        'exported_at' => poll_now()->format(DateTimeInterface::ATOM),
+        'votes' => $votes,
+        'counts' => (object)$counts,
+        'total' => count($votes),
+        'vote_hits' => $hits,
+        'vote_hits_cutoff' => $cutoff,
+        'other_months' => (object)$other,
+    ]);
+}
+
+if ($isPipe && $action === 'reset_month') {
+    $month = preg_match('/^\d{4}-\d{2}$/', (string)($in['month'] ?? '')) ? (string)$in['month'] : '';
+    if ($month === '') {
+        pc_fail('month required', 400);
+    }
+    if ((string)($in['confirm'] ?? '') !== 'reset') {
+        pc_fail('confirm=reset required', 400);
+    }
+    $countSt = $pdo->prepare('SELECT photo, COUNT(*) AS n FROM photo_contest_votes WHERE month = ? GROUP BY photo');
+    $countSt->execute([$month]);
+    $before = [];
+    foreach ($countSt as $r) {
+        $before[(string)$r['photo']] = (int)$r['n'];
+    }
+    $del = $pdo->prepare('DELETE FROM photo_contest_votes WHERE month = ?');
+    $del->execute([$month]);
+    $deletedVotes = $del->rowCount();
+    $cutoff = pc_hits_cutoff();
+    $hitsDel = $pdo->prepare('DELETE FROM vote_hits WHERE window_start >= ?');
+    $hitsDel->execute([$cutoff]);
+    $deletedHits = $hitsDel->rowCount();
+    $cacheFile = pc_cache_file($month);
+    $cacheDropped = false;
+    if ($cacheFile !== null && is_file($cacheFile)) {
+        $cacheDropped = @unlink($cacheFile);
+    }
+    $leftSt = $pdo->prepare('SELECT COUNT(*) FROM photo_contest_votes WHERE month = ?');
+    $leftSt->execute([$month]);
+    $left = (int)$leftSt->fetchColumn();
+    poll_json([
+        'ok' => true,
+        'month' => $month,
+        'deleted_votes' => $deletedVotes,
+        'deleted_by_photo' => (object)$before,
+        'deleted_vote_hits' => $deletedHits,
+        'votes_remaining' => $left,
+        'cache_dropped' => $cacheDropped,
+    ]);
 }
 
 if (!poll_origin_ok() && !$isPipe) {
