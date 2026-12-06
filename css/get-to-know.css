@@ -1,0 +1,105 @@
+/* Fox Valley Daily Digest: Get to Know Your Neighbors (/get-to-know/), the Neighbor of the Week homepage box (.gtk-box)
+   and the private nominee / review pages. Builds on css/neighbors.css, css/babysitter.css and css/volunteer.css
+   (nb-*, vl-*, bs-jump). No smooth scroll (body.nb-page). */
+body.gtk-page .page-shell,
+body.gtk-page .page-shell:not(.page-shell--section) {
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--sidebar-w); grid-template-rows: auto;
+  column-gap: 1.5rem; row-gap: 0; align-items: start;
+}
+body.gtk-page .page-shell > .main-col,
+body.gtk-page .page-shell:not(.page-shell--section) > .main-col { display: block; grid-column: 1; grid-row: 1; min-width: 0; }
+body.gtk-page .page-shell > .sidebar,
+body.gtk-page .page-shell:not(.page-shell--section) > .sidebar { grid-column: 2; grid-row: 1; min-width: 0; align-self: start; }
+@media (max-width: 1023px) {
+  body.gtk-page .page-shell,
+  body.gtk-page .page-shell:not(.page-shell--section) { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; }
+  body.gtk-page .page-shell > .main-col,
+  body.gtk-page .page-shell:not(.page-shell--section) > .main-col { grid-column: 1; grid-row: 1; }
+  body.gtk-page .page-shell > .sidebar,
+  body.gtk-page .page-shell:not(.page-shell--section) > .sidebar { grid-column: 1; grid-row: 2; }
+}
+.gtk-lead { margin: 0.4rem 0 0.6rem; color: var(--muted); font-size: 1.05rem; max-width: 42rem; }
+.gtk-note { margin: 0 0 0.9rem; color: var(--muted); font-size: 0.92rem; max-width: 42rem; }
+.gtk-page .gtk-section { margin: 0 0 1.4rem; }
+.gtk-page .gtk-section > .hn-sub:first-child { margin-top: 1.4rem; }
+.gtk-section[hidden] { display: none; }
+#gtk-feature, #gtk-list, #tell-your-story, #nominate { scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem); }
+.gtk-card { scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem); }
+.gtk-jump { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 600px) { .gtk-jump { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- cards ---- */
+.gtk-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0 0 1.2rem; align-items: start; }
+.gtk-list:empty { display: none; }
+.gtk-card { flex-direction: row; align-items: stretch; }
+.gtk-card[hidden] { display: none; }
+.gtk-card:target { box-shadow: 0 0 0 3px var(--gold); }
+.gtk-card.is-open { grid-column: 1 / -1; }
+.gtk-card__media { flex: 0 0 7.5rem; display: flex; align-items: flex-start; justify-content: center; padding: 0.9rem 0 0.9rem 0.9rem; }
+.gtk-card__photo { display: block; width: 6.6rem; height: 6.6rem; object-fit: cover; border-radius: 12px; background: var(--cream); }
+.gtk-card.is-open .gtk-card__photo { width: 9rem; height: 9rem; }
+.gtk-card__initial {
+  display: inline-flex; align-items: center; justify-content: center; width: 6.6rem; height: 6.6rem; border-radius: 12px;
+  background: var(--navy); color: var(--gold, #E0C45A); font: 700 2.6rem/1 var(--font-display);
+}
+.gtk-card__body { min-width: 0; flex: 1 1 auto; padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.gtk-card__name { margin: 0; font: 700 1.2rem/1.25 var(--font-display); color: var(--navy); overflow-wrap: anywhere; }
+.gtk-card__headline { margin: 0; font: 700 0.98rem/1.35 var(--font-ui); color: var(--gold-text, #8a6d10); overflow-wrap: anywhere; }
+.gtk-card__excerpt { margin: 0; color: var(--ink, #1d2733); line-height: 1.5; overflow-wrap: anywhere; }
+.gtk-card.is-open .gtk-card__excerpt { display: none; }
+.gtk-card__more[hidden] { display: none; }
+.gtk-card__full p { margin: 0 0 0.65rem; line-height: 1.55; overflow-wrap: anywhere; }
+.gtk-fact { margin: 0 0 0.45rem; line-height: 1.5; overflow-wrap: anywhere; }
+.gtk-links { margin: 0.2rem 0 0.6rem; padding-left: 1.1rem; }
+.gtk-links a { overflow-wrap: anywhere; }
+.gtk-video { display: block; width: 100%; max-width: 32rem; max-height: 22rem; margin: 0.6rem 0 0.4rem; border-radius: 12px; background: #000; }
+.gtk-card__toggle { align-self: flex-start; margin-top: 0.25rem; }
+.gtk-chip--week { background: var(--gold); color: var(--navy); }
+.gtk-card--feature { box-shadow: 0 0 0 3px var(--gold), 0 8px 22px rgba(11, 61, 92, 0.08); }
+.gtk-card--feature .gtk-card__photo, .gtk-card--feature .gtk-card__initial { width: 9rem; height: 9rem; }
+.gtk-card--feature .gtk-card__media { flex-basis: 10.5rem; }
+.gtk-empty p { margin: 0 0 0.6rem; }
+.gtk-empty__links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.gtk-empty[hidden], .gtk-page .vl-thanks[hidden] { display: none; }
+.gtk-form[hidden] { display: none; }
+.gtk-form > .legal-agree { margin-top: 0; }
+.gtk-check { display: flex; align-items: flex-start; gap: 0.5rem; font: 600 0.92rem/1.4 var(--font-ui); color: var(--navy); }
+.gtk-check input { margin-top: 0.2rem; }
+@media (max-width: 760px) { .gtk-list { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) {
+  .gtk-card, .gtk-card--feature { flex-direction: column; }
+  .gtk-card__media, .gtk-card--feature .gtk-card__media { flex-basis: auto; justify-content: flex-start; padding: 0.9rem 1rem 0; }
+}
+
+/* ---- private nominee + review pages ---- */
+.gtk-nominee__wrap { max-width: 46rem; }
+.gtk-reassure { margin: 0 0 1rem; padding: 0.7rem 0.9rem; border-radius: 10px; background: #E3ECF1; color: var(--navy); line-height: 1.5; }
+.gtk-note { overflow-wrap: anywhere; }
+blockquote.gtk-note { margin: 0 0 1rem; padding: 0.6rem 0.9rem; border-left: 4px solid var(--gold); background: var(--paper); font-style: italic; color: var(--ink, #1d2733); }
+blockquote.gtk-note p { margin: 0; } blockquote.gtk-note footer { margin-top: 0.3rem; font-style: normal; font-size: 0.85rem; color: var(--muted); }
+.gtk-form--nominee, .gtk-decline { margin: 0 0 1.4rem; padding-bottom: 0.4rem; }
+.gtk-decline { padding: 0 1.2rem 1.2rem; }
+
+/* ---- homepage sidebar box ---- */
+.gtk-box {
+  display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; padding: 0.6rem var(--sidebar-pad, 0.75rem) 0.55rem;
+  background: var(--paper); border: 2px solid var(--gold); border-radius: var(--radius, 14px);
+  box-shadow: 0 10px 26px rgba(11, 61, 92, 0.08);
+}
+.gtk-box[hidden] { display: none; }
+.gtk-box__kicker { margin: 0; font: 700 0.74rem/1.2 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-text, #8a6d10); }
+.gtk-box__link { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; min-width: 0; }
+.gtk-box__photo, .gtk-box__initial { flex: 0 0 56px; width: 56px; height: 56px; border-radius: 10px; object-fit: cover; }
+.gtk-box__initial { display: inline-flex; align-items: center; justify-content: center; background: var(--navy); color: var(--gold, #E0C45A); font: 700 1.5rem/1 var(--font-display); }
+.gtk-box__text { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.gtk-box__name { font: 700 1rem/1.25 var(--font-display); color: var(--navy); overflow-wrap: anywhere; }
+.gtk-box__link:hover .gtk-box__name, .gtk-box__link:focus-visible .gtk-box__name { text-decoration: underline; }
+.gtk-box__line { font: 400 0.86rem/1.35 var(--font-ui); color: var(--ink, #1d2733); overflow-wrap: anywhere; }
+.gtk-box__more { font: 700 0.82rem/1.2 var(--font-ui); color: var(--navy); text-decoration: none; padding-top: 0.15rem; border-top: 1px solid var(--card-border); }
+.gtk-box__more:hover, .gtk-box__more:focus-visible { text-decoration: underline; }
+
+/* checkboxes inside .nb-form: undo the full-width text-input rule */
+.nb-form.gtk-form input[type="checkbox"]:not([type="radio"]):not([type="file"]) { width: 1.2rem; height: 1.2rem; min-height: 0; padding: 0; flex: none; margin: 0.15rem 0 0; accent-color: var(--navy); }
+.gtk-form .legal-agree { margin: 0; }
+.gtk-form .legal-agree__label { min-height: 0; padding: 0.15rem 0; align-items: flex-start; }
+.gtk-form .gtk-check { padding: 0.15rem 0; }
