@@ -4,7 +4,17 @@
    "date": "2026-12-04",
    "events": 45,
    "campaign": "c395c945-89a1-4180-982b-b1a657031e28",
-   "published": "2026-12-04T12:07:31-06:00"
+   "published": "2026-12-04T12:07:31-06:00",
+   "type": "weekend",
+   "slug": "2026-12-04",
+   "title": "This weekend in the Fox Valley · December 4–6, 2026",
+   "summary": "45 things to do in Batavia, Geneva, and St. Charles, December 4–6, 2026.",
+   "highlights": [
+    "Batavia: Live Music 'Fireside' - The DBs Duo",
+    "Geneva: Friends Christmas Walk Book Sale",
+    "St. Charles: New Year, New You"
+   ],
+   "towns": "BGS"
   }
  ]
 }
