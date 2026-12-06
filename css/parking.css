@@ -1,0 +1,139 @@
+/* Fox Valley Daily Digest: Downtown Parking Guide (/parking/). Builds on css/neighbors.css, css/babysitter.css and
+   css/volunteer.css (nb-*, vl-*, bs-*). The map matches the Events Map (css/events.css). No smooth scroll (body.nb-page).
+   The fixed header is cleared by .section--first. */
+.pk-page { --pk-batavia: var(--batavia, #0B6E6B); --pk-geneva: var(--geneva, #8B3044); --pk-stc: var(--stcharles, #1B4F91); --pk-town: var(--pk-batavia); }
+.pk-page main { overflow-x: clip; }
+.pk-lead { margin: 0.4rem 0 0.7rem; color: var(--muted); font-size: 1.05rem; max-width: 46rem; }
+.pk-notice { margin: 0 0 0.9rem; padding: 0.75rem 1rem; border: 1px solid #E6D3A0; border-left: 5px solid var(--gold); border-radius: var(--radius-sm, 8px); background: #FFF7E3; color: var(--navy); max-width: 46rem; }
+.pk-notice p { margin: 0; font: 400 0.98rem/1.45 var(--font-ui); }
+.pk-notice__main { color: var(--navy); }
+.pk-notice__date { margin-top: 0.3rem !important; font-size: 0.88rem !important; color: var(--muted); }
+.pk-tonight { margin: 0 0 1rem; padding: 0.8rem 1rem; border: 2px solid var(--navy); border-left-width: 8px; border-radius: var(--radius-sm, 8px); background: var(--paper); max-width: 46rem; }
+.pk-tonight[hidden], .pk-panel[hidden], .pk-tipspanel[hidden], .pk-card[hidden], .pk-empty[hidden], .pk-thanks[hidden], .pk-form[hidden], .pk-map-empty[hidden], .pk-map-fail[hidden] { display: none; }
+.pk-tonight__title { margin: 0 0 0.3rem; font: 700 1.05rem/1.3 var(--font-display); color: var(--navy); }
+.pk-tonight__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.pk-tonight__list li { font: 400 0.95rem/1.45 var(--font-ui); }
+.pk-tonight__list a { color: var(--navy); font-weight: 700; }
+.pk-jump { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 44rem; }
+.pk-section { margin: 0 0 1.6rem; }
+.pk-section > .hn-sub:first-child { margin-top: 1.4rem; }
+#pk-map, #pk-tips, #correction, #pk-about { scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem); }
+
+/* Tabs: instant switching */
+.pk-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin: 0.4rem 0 0.8rem; }
+.pk-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; min-height: 56px; padding: 0.5rem 0.4rem; border: 2px solid var(--navy); border-radius: var(--radius-sm, 10px); background: var(--paper); color: var(--navy); font: 700 1.05rem/1.2 var(--font-ui); cursor: pointer; text-align: center; }
+.pk-tab__n { font: 500 0.74rem/1.2 var(--font-ui); opacity: 0.85; }
+.pk-tab[aria-selected="true"] { color: #fff; border-color: var(--pk-town-sel, var(--navy)); background: var(--pk-town-sel, var(--navy)); }
+.pk-tab--batavia { --pk-town-sel: var(--pk-batavia); }
+.pk-tab--geneva { --pk-town-sel: var(--pk-geneva); }
+.pk-tab--st-charles { --pk-town-sel: var(--pk-stc); }
+.pk-tab:focus-visible { outline: none; box-shadow: var(--focus); }
+.pk-filters { margin-top: 0; }
+.pk-filter-note { margin: 0 0 0.5rem; font-size: 0.85rem; color: var(--muted); max-width: 46rem; }
+.pk-status { margin: 0.3rem 0 0.5rem; }
+
+/* Map + list: side by side on laptops, stacked on phones */
+.pk-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.1rem; align-items: start; }
+.pk-mapcol { position: sticky; top: calc(var(--header-h, 4.25rem) + 0.75rem); min-width: 0; }
+.pk-listcol { min-width: 0; max-height: min(74vh, 700px); overflow-y: auto; padding-right: 0.3rem; position: relative; overscroll-behavior: contain; }
+.pk-intro { margin: 0 0 0.7rem; font-size: 0.93rem; line-height: 1.5; color: var(--muted); }
+.pk-list { display: grid; gap: 0.8rem; position: relative; }
+.pk-list:empty { display: none; }
+.pk-map-wrap { position: relative; }
+.pk-map { position: relative; width: 100%; height: min(64vh, 580px); min-height: 380px; border-radius: var(--radius); border: 1px solid var(--card-border); overflow: hidden; background: #E8EEF0; z-index: 0; }
+.pk-map .leaflet-control-attribution { font-size: 0.72rem; }
+.pk-map .leaflet-control-attribution a { color: var(--navy); }
+.pk-map .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; font-size: 1.4rem; color: var(--navy); }
+.pk-map:focus-visible, .pk-map .leaflet-container:focus-visible { outline: none; box-shadow: var(--focus); }
+.pk-map__hint { position: absolute; left: 50%; bottom: 2rem; transform: translateX(-50%); z-index: 500; pointer-events: none; background: rgba(7, 40, 60, 0.88); color: var(--paper); font: 600 0.82rem/1.2 var(--font-ui); padding: 0.5rem 0.8rem; border-radius: 999px; opacity: 0; transition: opacity 0.2s ease; white-space: nowrap; }
+.pk-map__hint.is-on { opacity: 1; }
+.pk-map__lock { position: absolute; inset: 0; z-index: 600; border: 0; margin: 0; padding: 0 0 1.2rem; background: rgba(7, 40, 60, 0.06); cursor: pointer; touch-action: pan-y pan-x; display: flex; align-items: flex-end; justify-content: center; -webkit-tap-highlight-color: transparent; width: 100%; }
+.pk-map__pill { background: rgba(7, 40, 60, 0.9); color: var(--paper); padding: 0 1.1rem; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center; font: 700 0.9rem/1 var(--font-ui); }
+.pk-map__lock[hidden], .pk-map__done[hidden] { display: none !important; }
+.pk-map__done { position: absolute; top: 10px; right: 10px; z-index: 650; min-height: 44px; min-width: 64px; padding: 0 1rem; border-radius: 999px; border: 2px solid var(--paper); background: var(--navy); color: var(--paper); font: 700 0.9rem/1 var(--font-ui); cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
+.pk-map-empty, .pk-map-fail { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 700; background: var(--paper); border: 1px solid var(--card-border); border-radius: var(--radius-sm); padding: 0.9rem 1.2rem; font: 600 0.95rem/1.35 var(--font-ui); color: var(--navy); text-align: center; max-width: calc(100% - 2rem); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); }
+.pk-legend { list-style: none; margin: 0.7rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font: 600 0.84rem/1.2 var(--font-ui); color: var(--navy); }
+.pk-legend li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.pk-key { display: inline-flex; align-items: center; justify-content: center; width: 1.3rem; height: 1.3rem; background: var(--navy); color: #fff; font: 800 0.72rem/1 var(--font-ui); border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+.pk-key--lot { border-radius: 50%; }
+.pk-key--garage { border-radius: 3px; }
+.pk-key--street { border-radius: 999px; width: 1.7rem; background: #5A6772; }
+
+/* Pins */
+.pk-pin-wrap, .pk-cluster { background: none; border: 0; }
+.pk-pin { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: 3px; background: var(--pk-c, var(--navy)); border: 2.5px solid #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35); color: #fff; font: 800 0.9rem/1 var(--font-ui); }
+.pk-pin--lot { border-radius: 50%; }
+.pk-pin--garage { border-radius: 6px; }
+.pk-pin--street { border-radius: 999px; width: 40px; height: 26px; margin: 8px 3px; background: #5A6772; }
+.pk-pin--batavia { --pk-c: var(--pk-batavia); }
+.pk-pin--geneva { --pk-c: var(--pk-geneva); }
+.pk-pin--st-charles { --pk-c: var(--pk-stc); }
+.pk-pin--street.pk-pin--batavia, .pk-pin--street.pk-pin--geneva, .pk-pin--street.pk-pin--st-charles { background: #5A6772; }
+.pk-pin-wrap:focus .pk-pin, .pk-pin-wrap:focus-visible .pk-pin, .pk-pin-wrap.is-active .pk-pin { box-shadow: 0 0 0 3px var(--cream), 0 0 0 6px var(--gold); }
+.pk-cluster span { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--navy); border: 3px solid var(--gold); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35); }
+.pk-cluster b { color: #fff; font: 700 0.9rem/1 var(--font-ui); }
+
+/* Popup + cards */
+.pk-popup .leaflet-popup-content { margin: 0.8rem 0.9rem; width: min(290px, 68vw) !important; font-family: var(--font-body); }
+.pk-popup .leaflet-popup-content p { margin: 0 0 0.35rem; }
+.pk-popup .leaflet-popup-close-button { width: 44px; height: 44px; font-size: 1.6rem; line-height: 44px; padding: 0; color: var(--navy); }
+.pk-pop { touch-action: manipulation; }
+.pk-pop__name { margin: 0.2rem 1.4rem 0.3rem 0; font: 700 1.02rem/1.25 var(--font-display); color: var(--navy); }
+.pk-pop__line { font-size: 0.9rem; line-height: 1.4; }
+.pk-pop__btns { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+.pk-card { padding: 0.85rem 0.95rem 0.9rem; background: var(--paper); border: 1px solid var(--card-border); border-left: 6px solid var(--pk-town); border-radius: var(--radius-sm, 10px); scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem); }
+.pk-card[data-pk-town="batavia"] { --pk-town: var(--pk-batavia); }
+.pk-card[data-pk-town="geneva"] { --pk-town: var(--pk-geneva); }
+.pk-card[data-pk-town="st-charles"] { --pk-town: var(--pk-stc); }
+.pk-card.is-active, .pk-card:target { box-shadow: 0 0 0 3px var(--gold); }
+.pk-card__kind { margin: 0 0 0.15rem; font: 700 0.72rem/1.2 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pk-town); }
+.pk-card__name { margin: 0 0 0.25rem; font: 700 1.08rem/1.3 var(--font-display); color: var(--navy); }
+.pk-card__show { display: block; width: 100%; min-height: 44px; margin: -0.3rem 0 -0.2rem; padding: 0.3rem 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(11, 61, 92, 0.3); text-underline-offset: 3px; }
+.pk-card__show:hover, .pk-card__show:focus-visible { text-decoration-color: var(--navy); }
+.pk-card__where { margin: 0 0 0.4rem; font: 600 0.88rem/1.35 var(--font-ui); color: var(--gold-text, #7A5C0E); }
+.pk-card__chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 0.5rem; padding: 0; }
+.pk-card__chips li { padding: 0.12rem 0.6rem; border-radius: 999px; background: #EAF4EC; border: 1px solid #B9D8C0; color: #1F5130; font: 600 0.78rem/1.3 var(--font-ui); }
+.pk-card__facts { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 0.2rem 0.6rem; margin: 0 0 0.5rem; font-size: 0.92rem; line-height: 1.4; }
+.pk-card__facts dt { font: 700 0.76rem/1.5 var(--font-ui); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.pk-card__facts dd { margin: 0; overflow-wrap: anywhere; }
+.pk-card__rules { margin: 0 0 0.5rem; padding-left: 1.1rem; font-size: 0.88rem; line-height: 1.45; color: var(--muted); }
+.pk-card__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin: 0; font-size: 0.82rem; }
+.pk-card__src, .pk-card__fix { color: var(--muted); text-decoration: underline; }
+
+/* Event tips and winter rules */
+.pk-tips-intro { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.95rem; }
+.pk-tipbox { margin: 0 0 1rem; padding: 0.9rem 1rem 1rem; background: var(--paper); border: 1px solid var(--card-border); border-left: 6px solid var(--gold); border-radius: var(--radius-sm, 10px); max-width: 52rem; }
+.pk-tipbox--winter { border-left-color: var(--navy); }
+.pk-tipbox__h { margin: 0 0 0.5rem; font: 700 1.1rem/1.3 var(--font-display); color: var(--navy); }
+.pk-tiplist { margin: 0; padding-left: 1.15rem; }
+.pk-tiplist li { margin: 0 0 0.65rem; font-size: 0.95rem; line-height: 1.5; }
+.pk-tiplist a { color: var(--navy); }
+.pk-sources { margin: 0 0 0.5rem; max-width: 52rem; font-size: 0.9rem; }
+.pk-sources summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; color: var(--navy); }
+.pk-sources ul { margin: 0.2rem 0 0; padding-left: 1.15rem; }
+.pk-sources li { margin: 0.25rem 0; }
+.pk-about { margin: 0 0 0.5rem; padding-left: 1.15rem; max-width: 46rem; }
+.pk-about li { margin: 0.4rem 0; font-size: 0.98rem; line-height: 1.5; }
+.pk-form .legal-agree { margin-top: 0; }
+.pk-page .pk-form .legal-agree__label { display: flex; align-items: flex-start; justify-content: flex-start; gap: 0.6rem; text-align: left; min-height: 44px; }
+.pk-page .pk-form .legal-agree__input { flex: 0 0 20px; width: 20px !important; height: 20px; min-height: 0; margin: 0.15rem 0 0; padding: 0; }
+.pk-page .pk-form .legal-agree__text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 1023px) {
+  .pk-split { grid-template-columns: minmax(0, 1fr); }
+  .pk-mapcol { position: static; }
+  .pk-listcol { max-height: none; overflow: visible; padding-right: 0; }
+  .pk-map { height: 56vh; min-height: 340px; }
+}
+@media (max-width: 700px) {
+  .pk-jump { grid-template-columns: minmax(0, 1fr); }
+  .pk-tab { font-size: 0.95rem; }
+  .pk-tab__n { display: none; }
+  .pk-card__facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .pk-card__facts dt { margin-top: 0.3rem; }
+}
+@media (prefers-reduced-motion: reduce) { .pk-map__hint { transition: none; } }
+
+/* Directions buttons: readable inside the map popup (Leaflet link color) and on cards */
+.pk-page a.btn.pk-dir, .pk-popup .leaflet-popup-content a.btn.pk-dir { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.1rem; color: var(--navy); font: 700 0.9rem/1 var(--font-ui); text-decoration: none; border-radius: 999px; }
+.pk-popup .leaflet-popup-content .nb-filter__btn { min-height: 44px; }
