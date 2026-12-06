@@ -79,7 +79,7 @@
 .tv-timer__end { display: inline-flex; align-items: center; gap: 0.15rem; }
 .tv-timer__secs {
   font: 700 1.35rem/1 var(--font-ui); font-variant-numeric: tabular-nums;
-  color: var(--navy); min-width: 2ch; text-align: right;
+  color: var(--navy); min-width: 5ch; text-align: right;
 }
 .tv-timer__mute {
   display: inline-flex; align-items: center; justify-content: center;

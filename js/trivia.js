@@ -1,6 +1,6 @@
 /* Friday Fox Valley Trivia (/trivia/). Answers come from /api/trivia.php one at a
    time; nothing in this file or the page knows them in advance. One play per issue,
-   saved in localStorage. A single 60-second countdown covers all five questions. */
+   saved in localStorage. A single 90-second countdown covers all five questions. */
 (function () {
   'use strict';
   var cfgEl = document.getElementById('trivia-config');
@@ -9,7 +9,7 @@
   try { cfg = JSON.parse(cfgEl.textContent); } catch (e) { return; }
   var KEY = 'fvdd-trivia-v1';
   var PER = 5;
-  var DEFAULT_LIMIT = 60;
+  var DEFAULT_LIMIT = 90;
   function $(id) { return document.getElementById(id); }
 
   function load() {
@@ -42,7 +42,7 @@
     if (savedSound === 'off') soundOn = false;
   } catch (e) { /* private mode: default on */ }
 
-  // Shorter limits are for verification only and never extend the 60-second clock.
+  // Shorter limits are for verification only and never extend the 90-second clock.
   function testLimit() {
     var tm = /[?&]tvsec=(\d+)/.exec(location.search);
     if (!tm) return 0;
@@ -262,7 +262,7 @@
     var ms = remainingMs();
     var sec = ms <= 0 ? 0 : Math.ceil(ms / 1000);
     var max = limit();
-    secsEl.textContent = String(sec);
+    secsEl.textContent = Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2);
     bar.style.width = ((ms / (max * 1000)) * 100) + '%';
     bar.setAttribute('aria-valuenow', String(sec));
     bar.setAttribute('aria-valuemax', String(max));
@@ -599,8 +599,8 @@
     qi = PER;
     showScore(false);
   } else if (play.t0 || play.picks.length) {
-    // Resume mid-quiz. The original 60-second window is kept (refresh does not reset it).
-    // Plays that started before the timer existed get a fresh 60 seconds from now.
+    // Resume mid-quiz. The original 90-second window is kept (refresh does not reset it).
+    // Plays that started before the timer existed get a fresh 90 seconds from now.
     if (!play.t0) {
       play.limit = DEFAULT_LIMIT;
       play.t0 = Date.now();
