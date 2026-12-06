@@ -32,6 +32,15 @@
   var pendingTimeout = false;
   var timerId = null;
   var lastAnnounced = null;
+  var SOUND_KEY = 'fvdd-trivia-sound';
+  var audioCtx = null;
+  var soundTimers = [];
+  var activeSources = [];
+  var soundOn = true;
+  try {
+    var savedSound = localStorage.getItem(SOUND_KEY);
+    if (savedSound === 'off') soundOn = false;
+  } catch (e) { /* private mode: default on */ }
 
   // Shorter limits are for verification only and never extend the 60-second clock.
   function testLimit() {
@@ -72,6 +81,168 @@
     return Math.max(0, play.t0 + limit() * 1000 - Date.now());
   }
 
+
+  function soundLog(kind, sec, played, reason) {
+    var ev = { kind: kind, sec: sec, played: !!played, reason: reason || '', at: Date.now() };
+    if (!window.__tvSoundLog) window.__tvSoundLog = [];
+    window.__tvSoundLog.push(ev);
+    if (typeof window.__tvOnSound === 'function') window.__tvOnSound(ev);
+  }
+
+  function tabHidden() {
+    return typeof document.hidden === 'boolean' && document.hidden;
+  }
+
+  function canPlaySound() {
+    if (!soundOn) return 'muted';
+    if (tabHidden()) return 'hidden';
+    if (play.done && !play.timedOut) return 'finished';
+    return '';
+  }
+
+  function unlockAudio() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) {
+      try { audioCtx = new AC(); } catch (e) { return null; }
+    }
+    if (audioCtx.state === 'suspended') {
+      try { audioCtx.resume(); } catch (e) { /* needs a user gesture */ }
+    }
+    return audioCtx;
+  }
+
+  function rememberSource(src) {
+    activeSources.push(src);
+    src.onended = function () {
+      var i = activeSources.indexOf(src);
+      if (i >= 0) activeSources.splice(i, 1);
+    };
+  }
+
+  function stopSources() {
+    var list = activeSources.slice();
+    activeSources = [];
+    for (var i = 0; i < list.length; i++) {
+      try { list[i].stop(); } catch (e) {}
+      try { list[i].disconnect(); } catch (e) {}
+    }
+  }
+
+  function clearSoundTimers() {
+    for (var i = 0; i < soundTimers.length; i++) clearTimeout(soundTimers[i]);
+    soundTimers = [];
+  }
+
+  function stopSounds() {
+    clearSoundTimers();
+    stopSources();
+  }
+
+  function playTick(sec) {
+    var blocked = canPlaySound();
+    if (blocked) { soundLog('tick', sec, false, blocked); return; }
+    var ctx = unlockAudio();
+    if (!ctx || ctx.state === 'suspended') { soundLog('tick', sec, false, 'no-audio'); return; }
+    var step = sec <= 3 ? (4 - sec) : 0;
+    var freq = 880 + step * 140;
+    var peak = 0.08 + step * 0.013;
+    var t0 = ctx.currentTime;
+    var dur = 0.06;
+    try {
+      var osc = ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, t0);
+      var og = ctx.createGain();
+      og.gain.setValueAtTime(peak * 0.85, t0);
+      og.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.07);
+      osc.connect(og);
+      og.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + 0.08);
+      rememberSource(osc);
+
+      var len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+      var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      var noise = ctx.createBufferSource();
+      noise.buffer = buf;
+      var bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(freq, t0);
+      bp.Q.setValueAtTime(8, t0);
+      var ng = ctx.createGain();
+      ng.gain.setValueAtTime(peak * 0.55, t0);
+      ng.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      noise.connect(bp);
+      bp.connect(ng);
+      ng.connect(ctx.destination);
+      noise.start(t0);
+      noise.stop(t0 + dur);
+      rememberSource(noise);
+    } catch (e) { soundLog('tick', sec, false, 'error'); return; }
+    soundLog('tick', sec, true, '');
+  }
+
+  function playTone(ctx, freq, start, dur, peak) {
+    var osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, start);
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.exponentialRampToValueAtTime(peak, start + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(start);
+    osc.stop(start + dur + 0.02);
+    rememberSource(osc);
+  }
+
+  function playChime() {
+    var blocked = canPlaySound();
+    if (blocked && blocked !== 'finished') { soundLog('chime', 0, false, blocked); return; }
+    if (blocked === 'finished') { soundLog('chime', 0, false, 'finished'); return; }
+    var ctx = unlockAudio();
+    if (!ctx || ctx.state === 'suspended') { soundLog('chime', 0, false, 'no-audio'); return; }
+    try {
+      var t0 = ctx.currentTime;
+      playTone(ctx, 659.25, t0, 0.38, 0.11);
+      playTone(ctx, 523.25, t0 + 0.28, 0.45, 0.105);
+    } catch (e) { soundLog('chime', 0, false, 'error'); return; }
+    soundLog('chime', 0, true, '');
+  }
+
+  function scheduleSounds() {
+    clearSoundTimers();
+    if (!play.t0 || play.done) return;
+    var deadline = play.t0 + limit() * 1000;
+    var now = Date.now();
+    for (var s = 10; s >= 1; s--) {
+      var wait = deadline - s * 1000 - now;
+      if (wait < -40) continue;
+      (function (sec, delay) {
+        soundTimers.push(setTimeout(function () { playTick(sec); }, delay));
+      })(s, Math.max(0, wait));
+    }
+  }
+
+  function syncMuteButton() {
+    var btn = $('tv-timer-mute');
+    if (!btn) return;
+    btn.classList.toggle('is-muted', !soundOn);
+    btn.setAttribute('aria-pressed', soundOn ? 'false' : 'true');
+    btn.setAttribute('aria-label', soundOn ? 'Mute timer sound' : 'Unmute timer sound');
+  }
+
+  function setSoundOn(on) {
+    soundOn = !!on;
+    try { localStorage.setItem(SOUND_KEY, soundOn ? 'on' : 'off'); } catch (e) {}
+    syncMuteButton();
+    if (!soundOn) stopSources();
+  }
+
   function reducedMotion() {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
@@ -105,6 +276,7 @@
 
   function stopClock() {
     if (timerId) { clearInterval(timerId); timerId = null; }
+    clearSoundTimers();
   }
 
   function startClock() {
@@ -113,6 +285,7 @@
     paintTimer();
     stopClock();
     if (remainingMs() <= 0) { timeUp(); return; }
+    scheduleSounds();
     timerId = setInterval(function () {
       paintTimer();
       if (remainingMs() <= 0) timeUp();
@@ -148,6 +321,7 @@
     qi = PER;
     save(store);
     stopClock();
+    playChime();
     paintTimer();
     var opts = $('tv-opts');
     if (opts) {
@@ -164,6 +338,7 @@
   }
 
   function beginQuiz() {
+    unlockAudio();
     if (play.done || play.t0) return;
     var test = testLimit();
     play.limit = test || DEFAULT_LIMIT;
@@ -222,12 +397,25 @@
   var startBtn = $('tv-start-btn');
   if (startBtn) startBtn.addEventListener('click', beginQuiz);
 
+  syncMuteButton();
+  var muteBtn = $('tv-timer-mute');
+  if (muteBtn) {
+    muteBtn.addEventListener('click', function () {
+      unlockAudio();
+      setSoundOn(!soundOn);
+    });
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) unlockAudio();
+  });
+
   $('tv-opts').addEventListener('click', function (ev) {
     var b = ev.target.closest ? ev.target.closest('.tv-opt') : null;
     if (!b || b.disabled || busy || play.done || play.picks.length > qi) return;
     if (play.t0 && remainingMs() <= 0) { timeUp(); return; }
     var choice = +b.getAttribute('data-choice');
     busy = true;
+    unlockAudio();
     if (!play.t0) {
       play.limit = testLimit() || DEFAULT_LIMIT;
       play.t0 = Date.now();
@@ -298,6 +486,7 @@
 
   function showScore(fresh) {
     stopClock();
+    if (!play.timedOut) stopSources();
     var s = score();
     $('tv-quiz').hidden = true;
     var box = $('tv-score');
