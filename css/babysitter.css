@@ -40,8 +40,34 @@
 }
 
 /* Home From College: Sitters Available (js/college-sitter.js, college_sitter.py). Paul, Dec. 6, 2026 (t813u). */
-.bs-jump { font-size: 0.95rem; }
-.bs-jump a { color: var(--navy); font-weight: 700; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+/* Jump buttons under Need a Babysitter or Nanny? (Paul, Dec. 6, 2026, t817u). Instant jumps: no smooth scroll. */
+html:has(body.nb-page) { scroll-behavior: auto; }
+.bs-jump {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  align-items: stretch;
+  grid-auto-rows: 1fr;
+  width: 100%;
+  margin: 0 0 1.25rem;
+}
+.bs-jump .btn {
+  width: 100%;
+  height: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.75rem;
+  box-sizing: border-box;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+#bs-sitters, #post-babysitter, #post-college-sitter, #home-from-college, #bs-safety {
+  scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem);
+}
+@media (max-width: 1024px) {
+  .bs-jump { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .cs-section { margin: 0 0 1.6rem; padding: 1rem 1.1rem 1.2rem; border: 1px solid var(--card-border); border-left: 5px solid var(--gold); border-radius: var(--radius, 10px); background: var(--paper, #fff); scroll-margin-top: 90px; }
 .cs-section + .bs-note, .bs-intro + .cs-section { margin-top: 0.2rem; }
 .cs-title { margin-top: 0; }
