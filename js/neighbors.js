@@ -152,6 +152,12 @@
     var posted = pretty(it.posted);
     if (posted) meta.push("Posted " + esc(posted));
     var by = it.from ? '<p class="nb-card__from">From ' + esc(it.from) + "</p>" : "";
+    var replyHtml = "";
+    if (it.reply && typeof it.reply === "object" && String(it.reply.text || "").trim()) {
+      var rby = "Paul, Fox Valley Daily Digest";
+      replyHtml = '<aside class="nb-card__reply" aria-label="Reply from ' + esc(rby) + '"><p class="nb-card__reply-text">' +
+        esc(String(it.reply.text).trim()) + '</p><p class="nb-card__reply-by">\u2014 ' + esc(rby) + "</p></aside>";
+    }
     var actions = "";
     if (board === "pet" && !it.reunited) {
       if (it.contact === "phone" && it.phone) {
@@ -170,7 +176,7 @@
       '" data-city="' + esc(it.city || "") + '" data-kind="' + esc(it.kind || "") + '">' + fig +
       '<div class="nb-card__body"><p class="nb-card__chips">' + chips.join("") + '</p><h3 class="nb-card__title">' + title + "</h3>" +
       (meta.length ? '<p class="nb-card__meta">' + meta.join(" · ") + "</p>" : "") +
-      '<p class="nb-card__msg">' + esc(it.message || "") + "</p>" + by + '<div class="nb-card__actions">' + actions + "</div></div></article>";
+      '<p class="nb-card__msg">' + esc(it.message || "") + "</p>" + by + replyHtml + '<div class="nb-card__actions">' + actions + "</div></div></article>";
   }
 
   function render() {

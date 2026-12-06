@@ -2,7 +2,7 @@
 /**
  * Token-protected moderation hook for the Community Board.
  * Used by fox-valley-digest/neighbors_queue.py and the daily build. Sends no email.
- * Actions: export, messages, message_status, published, set_status (optional alt for a photo), photo_fetch,
+ * Actions: export, messages, message_status, published, set_status, backfill_replies (optional alt for a photo), photo_fetch,
  *          reject_photo, flag_photo, publish_photo, reunited, refresh, purge_test.
  * Shout-Out videos: env_probe, video_fetch, video_put (raw body), video_result (ok|flag|reject), video_approve, video_reject.
  */
@@ -229,7 +229,15 @@ if ($action === 'set_status') {
     } catch (Throwable $e) {
         error_log('neighbors photo sync failed: ' . $e->getMessage());
     }
-    poll_json(['ok' => true, 'id' => $id, 'status' => $status, 'live' => nb_write_json($pdo)]);
+    $replyAttached = false;
+    if ($status === 'published') {
+        try {
+            $replyAttached = nb_maybe_attach_editor_reply($pdo, $id);
+        } catch (Throwable $e) {
+            error_log('neighbors editor reply failed: ' . $e->getMessage());
+        }
+    }
+    poll_json(['ok' => true, 'id' => $id, 'status' => $status, 'reply_attached' => $replyAttached, 'live' => nb_write_json($pdo)]);
 }
 
 /* Screening copy of a held photo (private web-size JPEG, base64) so the reviewer can look at it. */
@@ -467,6 +475,10 @@ if ($action === 'reunited') {
 
 if ($action === 'refresh') {
     poll_json(['ok' => true, 'live' => nb_write_json($pdo)]);
+}
+
+if ($action === 'backfill_replies') {
+    poll_json(['ok' => true] + nb_backfill_editor_replies($pdo));
 }
 
 if ($action === 'purge_test') {

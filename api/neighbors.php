@@ -432,6 +432,13 @@ try {
         $extra['reunite_url'] = 'https://foxvalleydailydigest.com/api/neighbors.php?action=reunite&id=' . $id . '&t=' . $token;
     }
     if ($status === 'published') {
+        if ($board === 'shoutout') {
+            try {
+                nb_maybe_attach_editor_reply($pdo, $id);
+            } catch (Throwable $ex) {
+                error_log('neighbors editor reply failed');
+            }
+        }
         try {
             nb_write_json($pdo);
         } catch (Throwable $ex) {

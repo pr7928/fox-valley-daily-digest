@@ -48,6 +48,18 @@ html:not(.nb-js) .nb-panel { scroll-margin-top: calc(var(--header-h) + 1rem); }
 .nb-card__meta { margin: 0; font: 600 0.85rem/1.4 var(--font-ui); color: var(--muted); }
 .nb-card__msg { margin: 0; font-size: 1rem; line-height: 1.55; overflow-wrap: anywhere; }
 .nb-card__from { margin: 0; font-style: italic; color: var(--muted); }
+.nb-card__reply {
+  margin: 0.1rem 0 0.1rem 0.85rem;
+  padding: 0.55rem 0.75rem 0.5rem 0.8rem;
+  border-left: 3px solid var(--gold);
+  background: var(--cream);
+  border-radius: 0 8px 8px 0;
+}
+.nb-card__reply-text { margin: 0; font-size: 0.95rem; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
+.nb-card__reply-by { margin: 0.3rem 0 0; font: 700 0.82rem/1.35 var(--font-ui); color: var(--navy); }
+@media (max-width: 720px) {
+  .nb-card__reply { margin-left: 0.55rem; padding: 0.5rem 0.7rem 0.45rem 0.7rem; }
+}
 .nb-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin-top: auto; padding-top: 0.3rem; }
 .nb-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0.4rem 1rem; border: 1.5px solid var(--navy); border-radius: 999px; background: var(--paper); color: var(--navy); font: 700 0.9rem/1.2 var(--font-ui); text-decoration: none; cursor: pointer; }
 .nb-btn:hover { background: var(--navy); color: #FFFCF7; }

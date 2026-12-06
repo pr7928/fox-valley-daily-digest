@@ -8,6 +8,9 @@
  *   disrespectful language). A photo is held privately, checked for nudity on the box,
  *   then published automatically or left for review if it is flagged.
  *   Flagged Shout-Outs stay held (never public) and wake the screening routine.
+ *   When a published Shout-Out is clearly aimed at Paul Allyn or at the website,
+ *   a short public thank-you from Paul is stored on the post and shown under it.
+ *   Held posts never get a reply until they are published. No email is sent.
  *   Milestones are always held for review. Milestone photos are held with the post.
  *   Lost & Found Pets publish at once when the screen is clean (they're urgent);
  *   a pet photo is always held and appears only after approval.
@@ -21,6 +24,7 @@ require_once __DIR__ . '/submit-lib.php';
 require_once __DIR__ . '/photo-lib.php';
 require_once __DIR__ . '/deals-guard.php';
 require_once __DIR__ . '/neighbors-video-lib.php';
+require_once __DIR__ . '/shoutout-reply.php';
 
 const NB_BOARDS = ['shoutout' => 'Shout-Out', 'pet' => 'Lost & Found Pet', 'milestone' => 'Milestone'];
 const NB_CITIES = ['batavia' => 'Batavia', 'geneva' => 'Geneva', 'st-charles' => 'St. Charles'];
@@ -115,6 +119,9 @@ function nb_init_schema(PDO $pdo): void {
         }
         if (function_exists('aal_has_column') && !aal_has_column($pdo, 'neighbors_posts', 'video_status')) {
             $pdo->exec("ALTER TABLE neighbors_posts ADD COLUMN video TEXT NULL, ADD COLUMN video_status VARCHAR(12) NOT NULL DEFAULT 'none'");
+        }
+        if (function_exists('aal_has_column') && !aal_has_column($pdo, 'neighbors_posts', 'editor_reply')) {
+            $pdo->exec("ALTER TABLE neighbors_posts ADD COLUMN editor_reply TEXT NULL DEFAULT NULL, ADD COLUMN editor_reply_at DATETIME NULL DEFAULT NULL");
         }
     } catch (Throwable $e) {
         error_log('neighbors schema migration skipped');
@@ -444,6 +451,12 @@ function nb_public_row(array $r, DateTimeImmutable $now): array {
         'posted' => substr((string)$r['created_at'], 0, 10),
         'posted_at' => str_replace(' ', 'T', (string)$r['created_at']),
     ];
+    if ($board === 'shoutout') {
+        $reply = nb_editor_reply_public(isset($r['editor_reply']) ? (string)$r['editor_reply'] : null);
+        if ($reply) {
+            $out['reply'] = $reply;
+        }
+    }
     if ($board === 'pet') {
         $lat = $r['lat'] !== null && $r['lat'] !== '' ? (float)$r['lat'] : null;
         $lng = $r['lng'] !== null && $r['lng'] !== '' ? (float)$r['lng'] : null;
@@ -483,6 +496,45 @@ function nb_live_rows(PDO $pdo, DateTimeImmutable $now): array {
 function nb_site_base(): string {
     $doc = rtrim((string)($_SERVER['DOCUMENT_ROOT'] ?? ''), '/');
     return $doc !== '' ? $doc : dirname(__DIR__);
+}
+
+function nb_maybe_attach_editor_reply(PDO $pdo, int $id): bool {
+    $st = $pdo->prepare('SELECT id, board, status, title, message, from_name, editor_reply FROM neighbors_posts WHERE id = ?');
+    $st->execute([$id]);
+    $r = $st->fetch(PDO::FETCH_ASSOC);
+    if (!$r) {
+        return false;
+    }
+    if ((string)$r['board'] !== 'shoutout' || (string)$r['status'] !== 'published') {
+        return false;
+    }
+    if (trim((string)($r['editor_reply'] ?? '')) !== '') {
+        return false;
+    }
+    if (!nb_is_editor_shoutout((string)$r['title'], (string)$r['message'])) {
+        return false;
+    }
+    $parts = nb_editor_reply_text((string)($r['from_name'] ?? ''), $id);
+    $blob = json_encode($parts, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    $upd = $pdo->prepare('UPDATE neighbors_posts SET editor_reply = ?, editor_reply_at = NOW() WHERE id = ? AND (editor_reply IS NULL OR editor_reply = \'\')');
+    $upd->execute([$blob, $id]);
+    return $upd->rowCount() > 0;
+}
+
+/** Attach missing thank-you replies on already-published Shout-Outs. */
+function nb_backfill_editor_replies(PDO $pdo): array {
+    $ids = $pdo->query("SELECT id FROM neighbors_posts WHERE board = 'shoutout' AND status = 'published' AND (editor_reply IS NULL OR editor_reply = '')")->fetchAll(PDO::FETCH_COLUMN);
+    $attached = [];
+    foreach ($ids as $id) {
+        if (nb_maybe_attach_editor_reply($pdo, (int)$id)) {
+            $attached[] = (int)$id;
+        }
+    }
+    $live = 0;
+    if ($attached) {
+        $live = nb_write_json($pdo);
+    }
+    return ['scanned' => count($ids), 'attached' => count($attached), 'ids' => $attached, 'live' => $live];
 }
 
 function nb_write_json(PDO $pdo): int {
