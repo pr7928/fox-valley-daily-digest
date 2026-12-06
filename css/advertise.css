@@ -2,6 +2,12 @@
 html:has(body.advertise-page) { scroll-behavior: auto; }
 body.advertise-page { scroll-behavior: auto; }
 
+.advertise-page .adv-block,
+.advertise-page .visit-hero,
+.advertise-page .adv-form-wrap {
+  scroll-margin-top: calc(var(--header-h, 4.25rem) + 2.75rem);
+}
+
 .adv-preview-banner {
   position: sticky;
   top: var(--header-h, 4.25rem);
