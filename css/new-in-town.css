@@ -79,3 +79,10 @@ body.nit-page .page-shell:not(.page-shell--section) > .sidebar { grid-column: 2;
 .nit-box__more:hover, .nit-box__more:focus-visible { text-decoration: underline; }
 .nit-box[hidden] { display: none; }
 .nit-box__controls[hidden] { display: none; }
+
+/* Sponsor strip: under the heading and intro, above the filters. Same size as
+   other section banners; tight gap like the Around the Valley fix (no under-header band). */
+.nit-page .nit-sponsor-wrap { margin: 0.55rem 0 0.75rem; }
+@media (max-width: 720px) {
+  .nit-page .nit-sponsor-wrap { margin: 0.4rem 0 0.55rem; }
+}
