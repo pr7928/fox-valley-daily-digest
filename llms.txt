@@ -16,6 +16,7 @@
 - [Search](https://foxvalleydailydigest.com/search/): add ?q=your+words
 - [Local Deals](https://foxvalleydailydigest.com/deals/): offers from independent, locally owned businesses
 - [Local Contractors](https://foxvalleydailydigest.com/contractors/)
+- [New in Town](https://foxvalleydailydigest.com/new-in-town/): real businesses that opened in Batavia, Geneva and St. Charles in the last 90 days, with a form to tell us about a new opening.
 - [Visiting the Fox Valley](https://foxvalleydailydigest.com/visit/)
 - [Around the Valley](https://foxvalleydailydigest.com/around-the-valley/): 10–15 minute ambient video tours of Batavia, Geneva, and St. Charles — the river, parks, birds, and downtown streets, often without narration.
 - [Weekend newsletter](https://foxvalleydailydigest.com/newsletter.html)
