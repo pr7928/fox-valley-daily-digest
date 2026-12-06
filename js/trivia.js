@@ -484,6 +484,36 @@
     return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
   }
 
+  // "Learn more" links for missed questions. Fetched only here, after the game is over
+  // (never during play, never in the page), then added to the review under each missed question.
+  function addLearn(li, link) {
+    if (!li || !link || !/^https?:\/\//i.test(link.url || '') || li.querySelector('.tv-learn')) return;
+    var p = document.createElement('p'); p.className = 'tv-recap__learn';
+    var a = document.createElement('a'); a.className = 'tv-learn'; a.href = link.url;
+    a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.setAttribute('aria-label', 'Learn more: ' + (link.label || 'read about this topic') + ' (opens in a new tab)');
+    var go = document.createElement('span'); go.className = 'tv-learn__go'; go.textContent = 'Learn more \u2192';
+    var lb = document.createElement('span'); lb.className = 'tv-learn__label'; lb.textContent = link.label || '';
+    a.appendChild(go); if (link.label) a.appendChild(lb);
+    p.appendChild(a); li.appendChild(p);
+  }
+
+  function loadLearn(missedLi) {
+    var idx = Object.keys(missedLi).map(Number);
+    if (!idx.length) return;
+    var cache = play.learn || {};
+    var need = idx.filter(function (i) { return cache[i] === undefined; });
+    idx.forEach(function (i) { if (cache[i]) addLearn(missedLi[i], cache[i]); });
+    if (!need.length) return;
+    post({ action: 'learn', issue: n, qs: need }).then(function (j) {
+      var links = (j && j.links) || {};
+      play.learn = play.learn || {};
+      need.forEach(function (i) { play.learn[i] = links[i] || ''; });
+      save(store);
+      need.forEach(function (i) { if (links[i]) addLearn(missedLi[i], links[i]); });
+    }, function () { /* links are optional; try again next visit */ });
+  }
+
   function showScore(fresh) {
     stopClock();
     if (!play.timedOut) stopSources();
@@ -510,6 +540,7 @@
     $('tv-score-meta').textContent = meta.join(' · ');
     var list = $('tv-recap');
     list.innerHTML = '';
+    var missedLi = {};
     issue.questions.forEach(function (q, i) {
       var a = play.ans[i] || {};
       var answered = play.picks[i] !== null && play.picks[i] !== undefined;
@@ -526,7 +557,9 @@
       if (a.s) { var l = document.createElement('a'); l.href = a.s; l.target = '_blank'; l.rel = 'noopener noreferrer'; l.textContent = 'Source'; f.appendChild(l); }
       li.appendChild(h); li.appendChild(p); if (a.f || a.s) li.appendChild(f);
       list.appendChild(li);
+      if (!play.right[i]) { missedLi[i] = li; }
     });
+    loadLearn(missedLi);
     var body = fresh && !play.sent ? { action: 'score', issue: n, score: s } : { action: 'stats', issue: n };
     post(body).then(function (j) {
       if (body.action === 'score') { play.sent = true; save(store); }

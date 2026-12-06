@@ -3,6 +3,7 @@
  * Friday Fox Valley Trivia answer checker (/trivia/).
  * POST JSON:
  *   {action:"check", issue, q (0-4), choice (0-3)} -> right/wrong, correct index, answer text, fun fact, source
+ *   {action:"learn", issue, qs:[0..4]}              -> post-game "Learn more" links for the missed questions (only requested indexes that have one)
  *   {action:"score", issue, score (0-5)}           -> records one score per IP per issue (current issue only), returns average
  *   {action:"stats", issue}                         -> average score for an issue
  * The answer key (trivia-data.php) is written by trivia.py and holds only the
@@ -79,6 +80,24 @@ if ($action === 'check') {
         'correct' => (int)$c === (int)$item['c'],
         'answer' => ['index' => (int)$item['c'], 'text' => $item['a'], 'fact' => $item['f'], 'source' => $item['s']],
     ]);
+}
+
+if ($action === 'learn') {
+    // Called by js/trivia.js only after the game is over, for missed/unanswered questions.
+    // Links are never part of the page, the question list, or the "check" response.
+    $out = [];
+    $qs = is_array($in['qs'] ?? null) ? array_slice($in['qs'], 0, 5) : [];
+    foreach ($qs as $qi) {
+        $qi = filter_var($qi, FILTER_VALIDATE_INT);
+        if ($qi === false || $qi < 0 || $qi >= count($iss['q'])) {
+            continue;
+        }
+        $l = $iss['q'][$qi]['l'] ?? null;
+        if (is_array($l) && !empty($l['u']) && !empty($l['t']) && preg_match('#^https?://#i', (string)$l['u'])) {
+            $out[(string)$qi] = ['url' => (string)$l['u'], 'label' => (string)$l['t']];
+        }
+    }
+    poll_json(['ok' => true, 'issue' => (int)$issue, 'links' => (object)$out]);
 }
 
 if ($action === 'score' || $action === 'stats') {

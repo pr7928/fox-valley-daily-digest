@@ -55,6 +55,11 @@
 .tv-recap__q { margin: 0; font-weight: 700; line-height: 1.4; }
 .tv-recap__a, .tv-recap__f { margin: 0.2rem 0 0; line-height: 1.45; }
 .tv-recap__f { color: var(--muted); font-size: 0.95rem; }
+.tv-recap__learn { margin: 0.35rem 0 0; }
+.tv-learn { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.5rem; max-width: 100%; min-height: 44px; box-sizing: border-box; padding: 0.4rem 0.75rem; border: 1px solid var(--card-border); border-radius: var(--radius-sm); background: var(--cream); color: var(--navy); text-decoration: none; font: 0.88rem/1.35 var(--font-ui); align-content: center; }
+.tv-learn:hover, .tv-learn:focus-visible { border-color: var(--navy); }
+.tv-learn__go { font-weight: 700; white-space: nowrap; }
+.tv-learn__label { color: var(--muted); overflow-wrap: anywhere; }
 
 .tv-lower { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; align-items: start; }
 .tv-past-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
