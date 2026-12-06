@@ -173,6 +173,30 @@ function ntfy_is_bot_post(): bool {
 }
 
 /**
+ * True for the site's own test submissions ("TEST:" / "[test]" text, or an @example.test style address): the
+ * endpoints already treat these as is_test rows that never wake anything, so they do not buzz the owner's phone
+ * either. The owner's verification script can force an alert by sending X-Ntfy-Verify (sha256 of the topic).
+ */
+function ntfy_is_test_post(): bool {
+    $verify = (string)($_SERVER['HTTP_X_NTFY_VERIFY'] ?? '');
+    if ($verify !== '' && ntfy_topic() !== '' && hash_equals(hash('sha256', ntfy_topic()), $verify)) {
+        return false;
+    }
+    foreach ($_POST as $k => $v) {
+        if (!is_string($v)) {
+            continue;
+        }
+        if (preg_match('/^\s*(test:|\[test\])/i', $v)) {
+            return true;
+        }
+        if (stripos((string)$k, 'email') !== false && preg_match('/@[^@\s]*\.test\s*$/i', trim($v))) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/**
  * Queue one alert for a stored submission.
  *
  * @param string $kind   what was submitted, e.g. 'Shout-Out' or 'Local Deal'
@@ -182,7 +206,7 @@ function ntfy_is_bot_post(): bool {
  */
 function ntfy_submission(string $kind, string $state, array $o = []): void {
     try {
-        if (ntfy_topic() === '' || ntfy_is_bot_post()) {
+        if (ntfy_topic() === '' || ntfy_is_bot_post() || ntfy_is_test_post()) {
             return;
         }
         $status = (string)($o['force_status'] ?? ntfy_map_state($state));
