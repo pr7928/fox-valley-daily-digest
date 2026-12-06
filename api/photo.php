@@ -80,12 +80,24 @@ $handle = photo_clean((string)($_POST['handle'] ?? ''), 120);
 $email = trim((string)($_POST['email'] ?? ''));
 $tookIt = (string)($_POST['took_it'] ?? '') === 'yes';
 $permission = (string)($_POST['permission'] ?? '') === 'yes';
+$category = strtolower(trim((string)($_POST['category'] ?? '')));
+$peopleConsent = (string)($_POST['people_consent'] ?? '') === 'yes';
+const PHOTO_CATEGORIES = ['landscapes' => 'Landscapes & Places', 'pets' => 'Pets', 'people' => 'People & Community'];
 
 if ($caption === '' || mb_strlen($caption) < 3) {
     photo_done(false, 'Please add a short caption (what are we looking at?).', 400);
 }
 if (!isset(PHOTO_CITIES[$city])) {
     photo_done(false, 'Please choose Batavia, Geneva, St. Charles, or Outside the Tri-Cities.', 400);
+}
+if (!isset(PHOTO_CATEGORIES[$category])) {
+    photo_done(false, 'Please choose a category: Landscapes & Places, Pets, or People & Community.', 400);
+}
+if ($category === 'people' && !$peopleConsent) {
+    photo_done(false, 'For People & Community photos, please confirm everyone pictured agreed to have the photo posted (a parent or guardian for anyone under 18).', 400);
+}
+if ($category !== 'people') {
+    $peopleConsent = false;
 }
 if ($credit === '') {
     photo_done(false, 'Please tell us the name to credit the photo to.', 400);
@@ -166,10 +178,10 @@ try {
         @unlink($thumbOut);
         photo_done(false, 'That photo is too small to feature. Please send one at least 600 pixels wide.', 400);
     }
-    $stmt = $pdo->prepare('INSERT INTO photo_submissions (ref, caption, city, spot, credit_name, handle, email, ip_hash, file_sha, src_type, width, height, status, is_test)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+    $stmt = $pdo->prepare('INSERT INTO photo_submissions (ref, caption, city, spot, credit_name, handle, email, ip_hash, file_sha, src_type, width, height, status, is_test, category, people_consent)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
     $stmt->execute([$ref, $caption, $city, $spot !== '' ? $spot : null, $credit, $handle !== '' ? $handle : null,
-        $email, $ipHash, $sha, $type, $w, $h, 'new', $isTest]);
+        $email, $ipHash, $sha, $type, $w, $h, 'new', $isTest, $category, (int)$peopleConsent]);
     $id = (int)$pdo->lastInsertId();
     legal_consent_record($pdo, 'photo', (string)$id, $ipHash);
     photo_queue_webhook($pdo, $id);

@@ -5,29 +5,33 @@
  * Only reader photos published during the current month can receive votes
  * (editorial photos are never eligible; photo-contest-data.php lists the eligible keys).
  *
- * One vote per device (browser) per month, and up to 4 votes per household
- * (hashed IPv6 /64 or IPv4) per month. A device is recognised by a hashed browser id
+ * Three categories (Landscapes & Places, Pets, People & Community; Paul, Dec 6, 2026).
+ * One vote per device (browser) per category per month, and up to 4 votes per household
+ * (hashed IPv6 /64 or IPv4) per category per month. A vote in one category never blocks or
+ * replaces a vote in another. A photo's category comes from photo-contest-data.php. A device is recognised by a hashed browser id
  * (HttpOnly cookie, falling back to a localStorage token). Raw IPs are never stored.
  *
- * Winner: most votes; ties go to the earlier submission (published_at, then pipeline id).
+ * Winner (per category): most votes; ties go to the earlier submission (published_at, then pipeline id).
+ * Month-end rollup (fewer than 3 entries in a category) is applied by photo.py finalize_closed_months.
  *
  * Live Top 4 counts for the gallery are served by GET /api/photo-contest-status.php
  * (cached to one database read per minute). A successful vote drops that snapshot.
  *
  * POST (JSON or form):
- *   {action:"tally", client?}                         -> counts, mine, daysLeft, tk (signed timer token)
+ *   {action:"tally", client?}                         -> counts, mine {category: photo|null}, household per category, daysLeft, tk
  *   {action:"vote", photo, tk, client?, website?}     -> records one vote
  * X-Pipeline-Token only:
  *   {action:"results", month:"YYYY-MM"}               -> counts + winner for a month
  *   {action:"purge_test", minutes?:N}                 -> deletes test-* votes, and (test cleanup) every vote from the last N minutes
  *   {action:"export_month", month:"YYYY-MM"}          -> all vote rows for that month, plus today's vote_hits (backup)
  *   {action:"reset_month", month:"YYYY-MM", confirm:"reset"} -> deletes that month's votes, today's vote_hits, and the live tally snapshot
- *   (the token holder may also pass month:"YYYY-MM" to vote/tally in a test month for test-* photos)
+ *   (the token holder may also pass month:"YYYY-MM" to vote/tally in a test month for test-* photos,
+ *    and category:KEY to place a test-* photo in a category)
  *
  * Anti-abuse: same-site Origin check, honeypot field, a signed token that must be 2 seconds to
  * 6 hours old (so a vote cannot be scripted without first loading the page and waiting),
- * rate limit of 24 attempts/hour per network, unique on (month, browser),
- * and a cap of 4 votes per (month, hashed network).
+ * rate limit of 24 attempts/hour per network, unique on (month, category, browser),
+ * and a cap of 4 votes per (month, category, hashed network).
  */
 declare(strict_types=1);
 define('FVDD_PHOTOVOTE', true);
@@ -80,7 +84,12 @@ if ($isPipe && $action === 'results') {
         pc_fail('month required', 400);
     }
     $c = pc_counts($pdo, $month);
-    poll_json(['ok' => true, 'month' => $month, 'counts' => (object)$c, 'winner' => pc_winner($c, $photos, $month)]);
+    $byCat = [];
+    foreach (array_keys(PC_CATEGORIES) as $cat) {
+        $byCat[$cat] = pc_winner($c, $photos, $month, $cat);
+    }
+    poll_json(['ok' => true, 'month' => $month, 'counts' => (object)$c, 'winner' => pc_winner($c, $photos, $month),
+        'winners' => (object)$byCat]);
 }
 if ($isPipe && $action === 'purge_test') {
     $n = (int)$pdo->exec("DELETE FROM photo_contest_votes WHERE photo LIKE 'test-%'");
@@ -102,7 +111,7 @@ if ($isPipe && $action === 'export_month') {
     if ($month === '') {
         pc_fail('month required', 400);
     }
-    $st = $pdo->prepare('SELECT id, photo, month, ip_hash, client_hash, created_at FROM photo_contest_votes WHERE month = ? ORDER BY id');
+    $st = $pdo->prepare('SELECT id, photo, month, category, ip_hash, client_hash, created_at FROM photo_contest_votes WHERE month = ? ORDER BY id');
     $st->execute([$month]);
     $votes = $st->fetchAll();
     $counts = [];
@@ -190,7 +199,8 @@ if ($isPipe && preg_match('/^[a-z0-9-]{4,32}$/', (string)($in['network'] ?? ''))
 $cookieId = preg_replace('/[^A-Za-z0-9_-]/', '', (string)($_COOKIE['fvdd_pc'] ?? '')) ?? '';
 $localId = preg_replace('/[^A-Za-z0-9_-]/', '', (string)($in['client'] ?? '')) ?? '';
 if (strlen($cookieId) < 16) {
-    $cookieId = bin2hex(random_bytes(16));
+    // No cookie yet (or it was cleared): reuse this browser's localStorage id so the device keeps its votes.
+    $cookieId = strlen($localId) >= 16 ? substr($localId, 0, 64) : bin2hex(random_bytes(16));
     if (!headers_sent()) {
         setcookie('fvdd_pc', $cookieId, [
             'expires' => time() + 60 * 86400, 'path' => '/', 'secure' => true,
@@ -202,28 +212,42 @@ $cookieHash = poll_hmac($cookieId, 'photo-contest-client|' . $month);
 $localHash = strlen($localId) >= 12 ? poll_hmac($localId, 'photo-contest-client|' . $month) : '';
 $clientHash = $cookieHash;
 
-function pc_mine(PDO $pdo, string $month, string $cookieHash, string $localHash): ?string {
-    // Per device only — a second device on the same network must be able to vote.
+/** @return array<string,?string> this device's pick in each category this month (null = not voted yet). */
+function pc_mine_all(PDO $pdo, string $month, string $cookieHash, string $localHash): array {
+    // Per device only; a second device on the same network must be able to vote.
     $second = $localHash === '' ? $cookieHash : $localHash;
-    $st = $pdo->prepare('SELECT photo FROM photo_contest_votes WHERE month = ? AND (client_hash = ? OR client_hash = ?) LIMIT 1');
+    $out = array_fill_keys(array_keys(PC_CATEGORIES), null);
+    $st = $pdo->prepare('SELECT category, photo FROM photo_contest_votes WHERE month = ? AND (client_hash = ? OR client_hash = ?) ORDER BY id');
     $st->execute([$month, $cookieHash, $second]);
-    $p = $st->fetchColumn();
-    return $p === false ? null : (string)$p;
+    foreach ($st as $r) {
+        $c = (string)$r['category'];
+        if (array_key_exists($c, $out) && $out[$c] === null) {
+            $out[$c] = (string)$r['photo'];
+        }
+    }
+    return $out;
 }
 
 function pc_payload(PDO $pdo, string $month, string $ipHash, string $cookieHash, string $localHash, array $photos, array $extra = []): array {
     $c = pc_counts($pdo, $month);
-    $hh = pc_household_count($pdo, $month, $ipHash);
+    $hh = pc_household_counts($pdo, $month, $ipHash);
+    $full = array_map(static fn(int $n): bool => $n >= PC_HOUSEHOLD_CAP, $hh);
+    $leaders = [];
+    foreach (array_keys(PC_CATEGORIES) as $cat) {
+        $leaders[$cat] = pc_winner($c, $photos, $month, $cat);
+    }
     return array_merge([
         'ok' => true,
         'month' => $month,
+        'categories' => PC_CATEGORIES,
         'counts' => (object)$c,
         'total' => array_sum($c),
         'leader' => pc_winner($c, $photos, $month),
-        'mine' => pc_mine($pdo, $month, $cookieHash, $localHash),
-        'householdCount' => $hh,
+        'leaders' => (object)$leaders,
+        'mine' => (object)pc_mine_all($pdo, $month, $cookieHash, $localHash),
+        'householdCount' => (object)$hh,
         'householdCap' => PC_HOUSEHOLD_CAP,
-        'householdFull' => $hh >= PC_HOUSEHOLD_CAP,
+        'householdFull' => (object)$full,
         'daysLeft' => pc_days_left(),
         'tk' => pc_sign(time()),
     ], $extra);
@@ -258,27 +282,32 @@ if ($action === 'vote') {
     if (!poll_rate_limit($pdo, poll_hmac(photo_ip_key(), 'photo-contest-rate'), 24, 3600)) {
         pc_fail('Too many tries from your network. Please try again later.', 429);
     }
-    $already = pc_mine($pdo, $month, $cookieHash, $localHash);
+    $category = pc_category_of($photos, $photo);
+    if ($isTest && isset(PC_CATEGORIES[(string)($in['category'] ?? '')])) {
+        $category = (string)$in['category'];
+    }
+    $catName = PC_CATEGORIES[$category];
+    $already = pc_mine_all($pdo, $month, $cookieHash, $localHash)[$category];
+    $alreadyMsg = "You've already voted in {$catName} this month.";
     if ($already !== null) {
         poll_json(pc_payload($pdo, $month, $ipHash, $cookieHash, $localHash, $photos, [
-            'already' => true,
-            'message' => "You've already voted this month.",
+            'already' => true, 'category' => $category, 'message' => $alreadyMsg,
         ]));
     }
     try {
         $pdo->beginTransaction();
-        $lock = $pdo->prepare('SELECT id FROM photo_contest_votes WHERE month = ? AND ip_hash = ? FOR UPDATE');
-        $lock->execute([$month, $ipHash]);
-        $hh = pc_household_count($pdo, $month, $ipHash);
+        $lock = $pdo->prepare('SELECT id FROM photo_contest_votes WHERE month = ? AND category = ? AND ip_hash = ? FOR UPDATE');
+        $lock->execute([$month, $category, $ipHash]);
+        $hh = pc_household_count($pdo, $month, $category, $ipHash);
         if ($hh >= PC_HOUSEHOLD_CAP) {
             $pdo->rollBack();
             poll_json(pc_payload($pdo, $month, $ipHash, $cookieHash, $localHash, $photos, [
-                'household_full' => true,
-                'message' => 'This household has reached its 4 votes this month',
+                'household_full' => true, 'category' => $category,
+                'message' => "This household has reached its 4 {$catName} votes this month. You can still vote in the other categories.",
             ]));
         }
-        $pdo->prepare('INSERT INTO photo_contest_votes (photo, month, ip_hash, client_hash) VALUES (?, ?, ?, ?)')
-            ->execute([$photo, $month, $ipHash, $clientHash]);
+        $pdo->prepare('INSERT INTO photo_contest_votes (photo, month, category, ip_hash, client_hash) VALUES (?, ?, ?, ?, ?)')
+            ->execute([$photo, $month, $category, $ipHash, $clientHash]);
         $pdo->commit();
         pc_cache_nudge($month);
     } catch (PDOException $e) {
@@ -287,13 +316,13 @@ if ($action === 'vote') {
         }
         if ((int)($e->errorInfo[1] ?? 0) === 1062) {
             poll_json(pc_payload($pdo, $month, $ipHash, $cookieHash, $localHash, $photos, [
-                'already' => true,
-                'message' => "You've already voted this month.",
+                'already' => true, 'category' => $category, 'message' => $alreadyMsg,
             ]));
         }
         pc_fail('Your vote could not be saved. Please try again.', 500);
     }
-    poll_json(pc_payload($pdo, $month, $ipHash, $cookieHash, $localHash, $photos, ['message' => 'Thanks for voting!', 'voted' => $photo]));
+    poll_json(pc_payload($pdo, $month, $ipHash, $cookieHash, $localHash, $photos,
+        ['message' => 'Thanks for voting!', 'voted' => $photo, 'category' => $category]));
 }
 
 pc_fail('Unknown action.', 400);

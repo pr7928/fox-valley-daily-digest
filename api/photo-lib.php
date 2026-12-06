@@ -49,6 +49,8 @@ function photo_init_schema(PDO $pdo): void {
             'webhook_fired_at' => 'DATETIME NULL DEFAULT NULL',
             'published_at' => 'DATETIME NULL DEFAULT NULL',
             'reject_reason' => 'VARCHAR(20) NULL DEFAULT NULL',
+            'category' => "VARCHAR(16) NULL DEFAULT NULL",  // landscapes|pets|people (Paul, Dec 6, 2026)
+            'people_consent' => 'TINYINT(1) NOT NULL DEFAULT 0',  // everyone pictured agreed (guardian for under 18)
         ] as $col => $def) {
             if (!aal_has_column($pdo, 'photo_submissions', $col)) {
                 $pdo->exec("ALTER TABLE photo_submissions ADD COLUMN {$col} {$def}");

@@ -68,6 +68,8 @@ function photo_row(array $row, bool $withThumb): array {
         'src_type' => (string)$row['src_type'],
         'status' => (string)$row['status'],
         'is_test' => (bool)$row['is_test'],
+        'category' => (string)($row['category'] ?? ''),
+        'people_consent' => (bool)($row['people_consent'] ?? false),
         'created_at' => (string)$row['created_at'],
         'reject_reason' => (string)($row['reject_reason'] ?? ''),
     ];

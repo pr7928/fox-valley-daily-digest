@@ -57,3 +57,6 @@ images/fsbo/
 
 # Private Advertise With Us preview (the GitHub repo is public; never commit this folder)
 advertise-preview-*/
+
+# Private Photo Gallery category preview (the GitHub repo is public; never commit this folder)
+photos-preview-*/

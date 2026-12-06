@@ -196,3 +196,232 @@ html:not(.gl-vote-on) .gl-vote { display: none; }
 .gl-badge--win { background: var(--navy); color: #E0C45A; }
 @media (max-width: 1199px) { .gl-pw-list > li { flex-basis: calc((100% - 2 * 1rem) / 3); max-width: calc((100% - 2 * 1rem) / 3); } }
 @media (max-width: 620px) { .gl-pw-list { gap: 0.65rem; } .gl-pw-list > li { flex-basis: calc((100% - 0.65rem) / 2); max-width: calc((100% - 0.65rem) / 2); } }
+
+/* ---- Photo of the Month by category (Dec 2026) ---- */
+html:has(body.photo-page) { scroll-behavior: auto !important; }
+#winners, #contest, #gallery, #past-winners, .glp-tablist { scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem); }
+.glp-panel { scroll-margin-top: calc(var(--header-h, 4.25rem) + var(--glp-tabs-h, 3.5rem) + 1.6rem); }
+.glp-jump {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem 0.7rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.glp-jump a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--navy);
+  font: 600 0.88rem var(--font-ui);
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(11, 61, 92, 0.06);
+}
+.glp-jump a:hover { border-color: var(--gold); color: var(--navy); }
+.glp-jump a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@media (pointer: coarse) { .glp-jump a { min-height: 44px; } }
+
+.glp-note {
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  text-align: center;
+}
+.glp-rules {
+  margin: 0.7rem auto 0;
+  max-width: 46rem;
+  padding: 0.75rem 1rem;
+  background: var(--paper);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgba(11, 61, 92, 0.05);
+}
+.glp-rules p { margin: 0 0 0.45rem; color: var(--ink); font-size: 0.95rem; line-height: 1.5; }
+.glp-rules p:last-child { margin-bottom: 0; }
+
+/* Last month's winners: three columns on desktop, stack on a phone. */
+.glp-winners {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.glp-win {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--paper);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(11, 61, 92, 0.07);
+}
+.glp-win__link { display: block; color: inherit; text-decoration: none; }
+.glp-win__link:hover { color: inherit; }
+.glp-win__link:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+.glp-win__media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--navy-deep);
+}
+.glp-win__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.glp-win__body { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.7rem 0.85rem 0.9rem; }
+.glp-win__cat {
+  font: 700 0.72rem var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+.glp-win__cap { margin: 0; font-family: var(--font-display); color: var(--navy); font-size: 1.05rem; line-height: 1.25; overflow-wrap: anywhere; }
+.glp-win__credit { margin: 0; font-size: 0.88rem; color: var(--muted); overflow-wrap: anywhere; }
+.glp-win--empty {
+  border-style: dashed;
+  background: #fbfaf6;
+  min-height: 12rem;
+  justify-content: center;
+  padding: 1.1rem 1rem;
+  text-align: center;
+}
+.glp-win--empty .glp-win__body { padding: 0; }
+.glp-win--empty p { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+
+@media (max-width: 899px) {
+  .glp-winners { grid-template-columns: 1fr; }
+}
+
+/* Contest tabs */
+.glp-tabs { margin-top: 0.2rem; }
+.glp-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.85rem;
+  padding: 0;
+}
+.glp-tab {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--navy);
+  font: 700 0.9rem var(--font-ui);
+  cursor: pointer;
+}
+.glp-tab:hover { border-color: var(--gold); }
+.glp-tab:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.glp-tab[aria-selected="true"] {
+  background: var(--navy);
+  color: #FFFCF7;
+  border-color: var(--navy);
+}
+.glp-panel[hidden] { display: none; }
+.glp-empty {
+  text-align: center;
+  padding: 1.6rem 1rem;
+  background: var(--paper);
+  border: 1px dashed var(--card-border);
+  border-radius: var(--radius);
+}
+.glp-empty p { margin: 0; color: var(--ink); line-height: 1.5; }
+.glp-status {
+  margin: 0.6rem 0 0;
+  min-height: 1.3em;
+  color: var(--muted);
+  font: 600 0.88rem var(--font-ui);
+  text-align: center;
+}
+
+/* Category filter pills */
+.glp-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 0.45rem;
+  margin: 0.9rem 0 0;
+}
+.glp-filter__label { font: 600 0.95rem var(--font-ui); color: var(--navy); margin-right: 0.25rem; }
+.glp-chip {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--navy);
+  font: 600 0.88rem var(--font-ui);
+  cursor: pointer;
+}
+.glp-chip:hover { border-color: var(--gold); }
+.glp-chip:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.glp-chip[aria-pressed="true"] {
+  background: var(--navy);
+  color: #FFFCF7;
+  border-color: var(--navy);
+}
+.gl-cat {
+  position: absolute;
+  z-index: 1;
+  top: 0.6rem;
+  left: 0.6rem;
+  display: inline-flex;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(11, 61, 92, 0.88);
+  color: #FFFCF7;
+  font: 700 0.68rem var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@media (max-width: 620px) {
+  .gl-cat { top: 0.4rem; left: 0.4rem; font-size: 0.62rem; padding: 0.15rem 0.4rem; }
+}
+
+.glp-win__note { font-size: 0.82rem; color: var(--gold-text); font-weight: 600; }
+.glp-filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem 1.2rem; margin: 0 0 1rem; }
+.glp-filters .glp-filter { margin: 0; }
+.glp-filters .gl-filter { margin: 0; }
+.glp-tab { gap: 0.45rem; }
+.glp-tab__n { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5em; padding: 0 0.35rem; border-radius: 999px; background: var(--gold-soft, #f4e6bd); color: var(--navy); font-size: 0.78rem; }
+.glp-tab[aria-selected="true"] .glp-tab__n { background: rgba(255, 252, 247, 0.2); color: #FFFCF7; }
+.glp-tab__done { color: #1d7a3e; font-weight: 800; }
+.glp-tab[aria-selected="true"] .glp-tab__done { color: #E0C45A; }
+.glp-tab__done[hidden] { display: none; }
+.glp-progress { margin: 0.85rem 0 0.6rem; padding: 0.55rem 0.8rem; border-radius: 8px; background: #eef4f8; border: 1px solid #cfe0ea; color: var(--navy); font: 500 0.95rem/1.45 var(--font-ui); }
+.glp-progress[hidden] { display: none; }
+.glp-progress a { font-weight: 700; color: var(--navy); }
+.glp-pick { margin: 0 0 0.75rem; color: var(--muted); font: 500 0.95rem var(--font-ui); }
+.glp-pick strong { color: var(--navy); }
+.glp-pick.is-picked { color: var(--navy); }
+.glp-pick.is-picked strong::before { content: "\2713  "; color: #1d7a3e; }
+.glp-roll { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+.glp-empty .btn { margin-top: 0.8rem; }
+.glp-gallery .gl-filter-empty { text-align: center; }
+.gl-vote-next { display: inline-block; margin-left: 0.2rem; color: var(--navy); font-weight: 800; text-decoration: underline; }
+.gl-item > .gl-vote-msg { pointer-events: auto; }
+.gl-contest .gl-cont__status { text-align: center; margin-top: 0.6rem; }
+@media (max-width: 620px) {
+  .glp-tab { padding: 0.35rem 0.7rem; font-size: 0.85rem; }
+  .glp-filters { justify-content: flex-start; }
+}

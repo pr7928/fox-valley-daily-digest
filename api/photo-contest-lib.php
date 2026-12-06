@@ -21,28 +21,55 @@ function pc_days_left(): int {
     return $last - (int)$now->format('j') + 1;
 }
 
+/** Photo of the Month categories (Paul, Dec 6, 2026, t878u-t888u). Keys are stored on every vote. */
+const PC_CATEGORIES = ['landscapes' => 'Landscapes & Places', 'pets' => 'Pets', 'people' => 'People & Community'];
+const PC_DEFAULT_CATEGORY = 'landscapes';
+
+function pc_category_of(array $photos, string $photo): string {
+    $c = (string)($photos[$photo]['category'] ?? PC_DEFAULT_CATEGORY);
+    return isset(PC_CATEGORIES[$c]) ? $c : PC_DEFAULT_CATEGORY;
+}
+
 function pc_schema(PDO $pdo): void {
+    static $done = false;
+    if ($done) {
+        return;
+    }
+    $done = true;
     $pdo->exec("CREATE TABLE IF NOT EXISTS photo_contest_votes (
         id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
         photo VARCHAR(24) NOT NULL,
         month CHAR(7) NOT NULL,
+        category VARCHAR(16) NOT NULL DEFAULT 'landscapes',
         ip_hash CHAR(64) NOT NULL,
         client_hash CHAR(64) NOT NULL,
         created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-        UNIQUE KEY uniq_month_client (month, client_hash),
+        UNIQUE KEY uniq_month_cat_client (month, category, client_hash),
         KEY idx_month (month, photo),
-        KEY idx_month_ip (month, ip_hash)
+        KEY idx_month_cat_ip (month, category, ip_hash)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
-    // Existing installs had UNIQUE(month, ip_hash), which blocked a second device on the same network.
-    // Paul (Dec 6, 2026): one vote per device, up to 4 per household (hashed IP) each month.
+    // Migrations for existing installs. Paul (Dec 6, 2026): one vote per device and up to 4 per
+    // household (hashed IP) each month IN EACH CATEGORY. Votes cast before categories existed were all
+    // for Landscapes & Places photos, so the column default puts them there unchanged.
     try {
-        $idx = $pdo->query("SHOW INDEX FROM photo_contest_votes WHERE Key_name = 'uniq_month_ip'");
-        if ($idx && $idx->fetch()) {
-            $pdo->exec('ALTER TABLE photo_contest_votes DROP INDEX uniq_month_ip');
+        $col = $pdo->query("SHOW COLUMNS FROM photo_contest_votes LIKE 'category'");
+        if (!$col || !$col->fetch()) {
+            $pdo->exec("ALTER TABLE photo_contest_votes ADD COLUMN category VARCHAR(16) NOT NULL DEFAULT 'landscapes' AFTER month");
         }
-        $idx = $pdo->query("SHOW INDEX FROM photo_contest_votes WHERE Key_name = 'idx_month_ip'");
-        if (!$idx || !$idx->fetch()) {
-            $pdo->exec('ALTER TABLE photo_contest_votes ADD KEY idx_month_ip (month, ip_hash)');
+        $has = static function (string $name) use ($pdo): bool {
+            $idx = $pdo->query("SHOW INDEX FROM photo_contest_votes WHERE Key_name = " . $pdo->quote($name));
+            return (bool)($idx && $idx->fetch());
+        };
+        if (!$has('uniq_month_cat_client')) {
+            $pdo->exec('ALTER TABLE photo_contest_votes ADD UNIQUE KEY uniq_month_cat_client (month, category, client_hash)');
+        }
+        if (!$has('idx_month_cat_ip')) {
+            $pdo->exec('ALTER TABLE photo_contest_votes ADD KEY idx_month_cat_ip (month, category, ip_hash)');
+        }
+        foreach (['uniq_month_ip', 'uniq_month_client', 'idx_month_ip'] as $old) {
+            if ($has($old)) {
+                $pdo->exec('ALTER TABLE photo_contest_votes DROP INDEX ' . $old);
+            }
         }
     } catch (Throwable $e) {
         error_log('photo contest schema update skipped');
@@ -51,10 +78,25 @@ function pc_schema(PDO $pdo): void {
 
 const PC_HOUSEHOLD_CAP = 4;
 
-function pc_household_count(PDO $pdo, string $month, string $ipHash): int {
-    $st = $pdo->prepare('SELECT COUNT(*) FROM photo_contest_votes WHERE month = ? AND ip_hash = ?');
-    $st->execute([$month, $ipHash]);
+/** Votes this household (hashed network) has cast this month in one category. */
+function pc_household_count(PDO $pdo, string $month, string $category, string $ipHash): int {
+    $st = $pdo->prepare('SELECT COUNT(*) FROM photo_contest_votes WHERE month = ? AND category = ? AND ip_hash = ?');
+    $st->execute([$month, $category, $ipHash]);
     return (int)$st->fetchColumn();
+}
+
+/** @return array<string,int> household votes per category this month (every category present). */
+function pc_household_counts(PDO $pdo, string $month, string $ipHash): array {
+    $out = array_fill_keys(array_keys(PC_CATEGORIES), 0);
+    $st = $pdo->prepare('SELECT category, COUNT(*) AS n FROM photo_contest_votes WHERE month = ? AND ip_hash = ? GROUP BY category');
+    $st->execute([$month, $ipHash]);
+    foreach ($st as $r) {
+        $c = (string)$r['category'];
+        if (isset($out[$c])) {
+            $out[$c] = (int)$r['n'];
+        }
+    }
+    return $out;
 }
 
 function pc_counts(PDO $pdo, string $month): array {
@@ -68,8 +110,8 @@ function pc_counts(PDO $pdo, string $month): array {
 }
 
 /** Most votes; ties go to the earlier submission, then the lower pipeline id, then the key. */
-function pc_winner(array $counts, array $photos, string $month): ?string {
-    $ranked = pc_rank_photos($counts, $photos, $month, true);
+function pc_winner(array $counts, array $photos, string $month, ?string $category = null): ?string {
+    $ranked = pc_rank_photos($counts, $photos, $month, true, $category);
     return $ranked[0] ?? null;
 }
 
@@ -79,10 +121,13 @@ function pc_winner(array $counts, array $photos, string $month): ?string {
  *
  * @return list<string>
  */
-function pc_rank_photos(array $counts, array $photos, string $month, bool $requireVotes = false): array {
+function pc_rank_photos(array $counts, array $photos, string $month, bool $requireVotes = false, ?string $category = null): array {
     $keys = [];
     foreach ($photos as $p => $meta) {
         $p = (string)$p;
+        if ($category !== null && pc_category_of($photos, $p) !== $category) {
+            continue;
+        }
         $test = str_starts_with($p, 'test-');
         if (!$test && (string)($meta['month'] ?? '') !== $month) {
             continue;
@@ -176,6 +221,8 @@ function pc_live_status(PDO $pdo, string $month, array $photos): ?array {
         'counts' => $counts,
         'total' => (int)array_sum($counts),
         'leader' => pc_winner($counts, $photos, $month),
+        'leaders' => (object)array_map(static fn(string $c): ?string => pc_winner($counts, $photos, $month, $c),
+            array_combine(array_keys(PC_CATEGORIES), array_keys(PC_CATEGORIES))),
         'top' => $top,
         'updated' => time(),
     ];

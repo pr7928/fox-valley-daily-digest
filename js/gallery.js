@@ -226,28 +226,29 @@
   });
 
 
-  // Location filter: All Locations, the three towns, and Outside the Tri-Cities.
+  // Gallery filters: category chips (All, Landscapes, Pets, People) plus the Location menu.
+  // Only the gallery grid is filtered; the voting tabs above always show every entry.
   (function enhanceFilter() {
     var sel = document.getElementById("gl-filter-city");
-    if (!sel) return;
-    var empty = document.querySelector("[data-gl-empty]");
+    var chips = Array.prototype.slice.call(document.querySelectorAll("[data-gl-cat]"));
+    if (!sel && !chips.length) return;
+    var scope = document.getElementById("gallery") || document;
+    var empty = scope.querySelector("[data-gl-empty]");
+    var cat = "";
     function apply() {
-      var v = sel.value;
-      var tiles = document.querySelectorAll(".gl-item");
+      var v = sel ? sel.value : "";
       var shown = 0;
-      Array.prototype.forEach.call(tiles, function (item) {
-        var hide = !!(v && (item.getAttribute("data-city") || "") !== v);
+      Array.prototype.forEach.call(scope.querySelectorAll(".gl-item"), function (item) {
+        var hide = !!(v && (item.getAttribute("data-city") || "") !== v) ||
+                   !!(cat && (item.getAttribute("data-category") || "landscapes") !== cat);
         item.hidden = hide;
         if (!hide) shown += 1;
       });
-      Array.prototype.forEach.call(document.querySelectorAll(".gl-month"), function (sec) {
+      Array.prototype.forEach.call(scope.querySelectorAll(".gl-month"), function (sec) {
         sec.hidden = !sec.querySelector(".gl-item:not([hidden])");
       });
-      Array.prototype.forEach.call(document.querySelectorAll(".gl-cont__row"), function (row) {
-        row.hidden = !!(v && (row.getAttribute("data-city") || "") !== v);
-      });
       if (empty) empty.hidden = shown !== 0;
-      var jump = document.querySelector(".gl-jump");
+      var jump = scope.querySelector(".gl-jump");
       if (jump) {
         Array.prototype.forEach.call(jump.querySelectorAll("a[href^='#']"), function (a) {
           var id = (a.getAttribute("href") || "").slice(1);
@@ -256,21 +257,28 @@
         });
       }
     }
-    sel.addEventListener("change", apply);
+    chips.forEach(function (c) {
+      c.addEventListener("click", function () {
+        cat = c.getAttribute("data-gl-cat") || "";
+        chips.forEach(function (o) { o.setAttribute("aria-pressed", o === c ? "true" : "false"); });
+        apply();
+      });
+    });
+    if (sel) sel.addEventListener("change", apply);
     apply();
   })();
 
   // Deep links: /photos/#photo-KEY, /photos/#KEY and /photos/?open=KEY scroll to the photo and open it.
   // Month anchors (#2026-12), the contest, and the winner banner are ordinary page jumps.
   var rawHash = (location.hash || "").replace(/^#/, "");
-  var pageJump = /^\d{4}-\d{2}$/.test(rawHash) || rawHash === "contest" || rawHash === "photo-of-the-month";
+  var pageJump = /^\d{4}-\d{2}$/.test(rawHash) || /^(contest|contest-[a-z]+|winners|gallery|past-winners|photo-of-the-month)$/.test(rawHash);
   var key = pageJump ? "" : rawHash.replace(/^photo-/, "");
   var qm = /[?&]open=([^&#]+)/.exec(location.search || "");
   if (!key && qm) { try { key = decodeURIComponent(qm[1]).replace(/^photo-/, ""); } catch (err) { key = ""; } }
   if (key && Object.prototype.hasOwnProperty.call(indexOf, key)) {
     var tile = document.getElementById("photo-" + key);
     if (tile && tile.scrollIntoView) {
-      try { tile.scrollIntoView({ block: "center" }); } catch (err) { tile.scrollIntoView(); }
+      try { tile.scrollIntoView({ block: "center", behavior: "auto" }); } catch (err) { tile.scrollIntoView(); }
     }
     open(indexOf[key], (tile && tile.querySelector(".gl-link")) || links[indexOf[key]]);
   }

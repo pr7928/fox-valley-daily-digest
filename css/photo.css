@@ -326,3 +326,7 @@ a.rp-thumb { /* leftover if any remain */ }
   .rp-form-wrap > .rp-form, .rp-form-wrap > .rp-thanks { grid-row: 1 / span 2; }
   .rp-form-intro .rp-rotator .rp-feature__media { aspect-ratio: 16 / 10; }
 }
+/* Category picker and the People & Community consent box */
+.rp-check[hidden] { display: none !important; }
+.rp-check--consent { background: #fff7ec; border: 1px solid #f2c48d; border-radius: 8px; padding: 0.6rem 0.75rem !important; margin: 0.25rem 0 0.5rem; }
+.rp-opt { color: var(--muted, #5a6472); font-size: 0.9em; }

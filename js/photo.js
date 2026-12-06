@@ -28,10 +28,23 @@
     var file = form.querySelector("input[type=file]");
     var preview = form.querySelector(".rp-preview");
     var url = null;
+    // People & Community needs the consent box; the other categories hide it.
+    var catSel = form.querySelector("#rp-category");
+    var consent = form.querySelector("[data-people-consent]");
+    if (catSel && consent) {
+      var box = consent.querySelector("input[type=checkbox]");
+      var syncConsent = function () {
+        var people = catSel.value === "people";
+        consent.hidden = !people;
+        if (box) { box.required = people; if (!people) box.checked = false; }
+      };
+      catSel.addEventListener("change", syncConsent);
+      syncConsent();
+    }
     function fail(msg) {
       err.hidden = false;
       err.textContent = msg;
-      err.scrollIntoView({ block: "center", behavior: "smooth" });
+      err.scrollIntoView({ block: "center", behavior: "auto" });
     }
     if (file) {
       file.addEventListener("change", function () {
