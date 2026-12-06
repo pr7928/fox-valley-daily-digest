@@ -35,8 +35,9 @@ html:has(body.kids-page) { scroll-behavior: auto !important; }
 }
 
 /* Sidebar layout trial (Paul, Dec. 6, 2026): Coming Up filters live in a compact
-   "Find Kids' Activities" card under Search the Digest. On narrow screens the
-   same card is moved into Coming Up so filters stay above the list. */
+   "Find Kids' Activities" card as the first right-hand sidebar box, top-aligned
+   with the first main-column box. Search the Digest is omitted on /kids/ only.
+   On narrow screens the same card is moved into Coming Up so filters stay above the list. */
 .kd-filters-home:empty { display: none; }
 .kd-filters-toggle-row { display: none; margin: 0 0 0.6rem; }
 .kd-filters-toggle { min-height: 40px; }
@@ -47,6 +48,19 @@ html.kd-filters-narrow .kd-filters-toggle-row { display: block; }
 html.kd-filters-wide .kd-filters-toggle-row { display: none; }
 html.kd-filters-wide [data-kd-filters-dock] { display: none; }
 html.kd-filters-narrow.kd-filters-collapsed [data-kd-filters-box] { display: none; }
+
+/* Desktop: no extra top inset on the sidebar, so Find Kids' Activities
+   lines up with This Weekend (or whatever is first in the main column). */
+@media (min-width: 1024px) {
+  .kids-page--sidebar .page-shell > .sidebar,
+  .kids-page--sidebar .sidebar-stack,
+  .kids-page--sidebar .kd-filters-home {
+    margin-top: 0;
+    padding-top: 0;
+  }
+  .kids-page--sidebar .page-shell > .sidebar { align-self: start; }
+  .kids-page--sidebar .sidebar .kd-find { margin-top: 0; }
+}
 
 .kd-find {
   margin: 0;
