@@ -136,3 +136,4 @@
 .hl-page .hl-form .legal-agree__text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
 .hl-page .hl-form [data-hl-owner][hidden] { display: none; }
 .hl-mode__help { margin: 0.4rem 0 0.9rem; }
+.hl-page [data-hl-street] .field + .field { margin-top: 0.55rem; }

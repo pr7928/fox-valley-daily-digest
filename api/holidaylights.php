@@ -52,6 +52,7 @@ $town = strtolower(trim((string)($_POST['town'] ?? '')));
 $mode = strtolower(trim((string)($_POST['mode'] ?? 'exact')));
 $addr = vl_clean((string)($_POST['address'] ?? ''), HL_ADDR_MAX);
 $street = vl_clean((string)($_POST['street'] ?? ''), HL_STREET_MAX);
+$cross = vl_clean((string)($_POST['cross_street'] ?? ''), HL_CROSS_MAX);
 $desc = vl_clean((string)($_POST['description'] ?? ''), HL_DESC_MAX);
 $viewing = vl_clean((string)($_POST['viewing'] ?? ''), HL_VIEW_MAX);
 $music = isset($_POST['x_music_on']) ? vl_clean((string)($_POST['x_music'] ?? ''), HL_MUSIC_MAX) : '';
@@ -68,6 +69,8 @@ if ($mode === 'exact') {
     $label = $addr;
 } else {
     if (mb_strlen($street) < 3 || preg_match('/^\d/', $street)) hl_done(false, 'error', 'Please enter just the street name, like Elm Street, without a house number.', 400);
+    if ($cross !== '' && preg_match('/^\d/', $cross)) hl_done(false, 'error', 'Please enter just the nearest cross street, like Oak St, without a house number.', 400);
+    if ($cross !== '' && mb_strtolower($cross) === mb_strtolower($street)) $cross = '';
     $line = $street;
     $label = $street;
 }
@@ -101,7 +104,7 @@ if ($hasPhoto) {
     if ($ptype === 'heic' && !photo_heic_supported()) hl_done(false, 'error', "We can't read HEIC files yet. On iPhone, choose Most Compatible in Settings > Camera > Formats, or send a JPEG.", 415);
 }
 
-$screenText = implode(' ', [$label, $desc, $viewing, $music, $donation]);
+$screenText = implode(' ', [$label, $cross, $desc, $viewing, $music, $donation]);
 $reason = vl_screen($screenText);
 $isTest = vl_is_test([$desc, $label]) ? 1 : 0;
 
@@ -114,7 +117,7 @@ try {
     if (!hl_rate_ok($pdo, $ipHash)) hl_done(false, 'error', 'You can add up to three displays a day. Please come back tomorrow.', 429);
 
     // Location check: must geocode inside the chosen town.
-    $geo = hl_geocode($pdo, $mode, $line, $town);
+    $geo = hl_geocode($pdo, $mode, $line, $town, $mode === 'street' ? $cross : '');
     $lat = $lng = null;
     $precision = 'street';
     $status = $reason === null ? 'new' : 'held';
@@ -150,11 +153,12 @@ try {
         }
     }
     $token = bin2hex(random_bytes(24));
+    $crossStore = ($mode === 'street' && $cross !== '') ? $cross : null;
     $st = $pdo->prepare('INSERT INTO holiday_lights
-        (holiday, town, mode, address, street, label, description, viewing, x_music, x_donation, x_walk, lat, lng, precision_kind, geo_town,
+        (holiday, town, mode, address, street, cross_street, label, description, viewing, x_music, x_donation, x_walk, lat, lng, precision_kind, geo_town,
          photo_ref, file_sha, width, height, contact_email, removal_hash, season_year, ip_hash, status, hold_reason, is_test)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
-    $st->execute([$holiday, $town, $mode, $mode === 'exact' ? $addr : null, $mode === 'street' ? $street : null, $label, $desc, $viewing,
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+    $st->execute([$holiday, $town, $mode, $mode === 'exact' ? $addr : null, $mode === 'street' ? $street : null, $crossStore, $label, $desc, $viewing,
         $music !== '' ? $music : null, $donation !== '' ? $donation : null, $walk, $lat, $lng, $precision, $geo['ok'] ? $town : null,
         $ref, $sha, $w, $h, $email, hash('sha256', $token), $season, $ipHash, $status, $reason, $isTest]);
     $id = (int)$pdo->lastInsertId();

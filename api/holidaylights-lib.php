@@ -29,6 +29,7 @@ const HL_LEAD_DAYS = 30;           // a holiday can take listings this many days
 const HL_DESC_MAX = 300;
 const HL_VIEW_MAX = 160;
 const HL_STREET_MAX = 100;
+const HL_CROSS_MAX = 60;
 const HL_ADDR_MAX = 120;
 const HL_EMAIL_MAX = 120;
 const HL_MUSIC_MAX = 40;
@@ -53,6 +54,7 @@ function hl_init_schema(PDO $pdo): void {
         mode VARCHAR(8) NOT NULL DEFAULT 'exact',
         address VARCHAR(120) NULL,
         street VARCHAR(100) NULL,
+        cross_street VARCHAR(60) NULL,
         label VARCHAR(140) NOT NULL,
         description VARCHAR(300) NOT NULL,
         viewing VARCHAR(160) NOT NULL DEFAULT '',
@@ -105,6 +107,9 @@ function hl_init_schema(PDO $pdo): void {
         result TEXT NOT NULL,
         created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    try {
+        $pdo->exec("ALTER TABLE holiday_lights ADD COLUMN cross_street VARCHAR(60) NULL AFTER street");
+    } catch (Throwable $e) { /* already present on existing databases */ }
 }
 
 /* ------------------------------------------------------------------ seasons */
@@ -243,17 +248,60 @@ function hl_geo_search(PDO $pdo, string $q): ?array {
  *   ['ok'=>true,'lat','lng','precision'=>'exact'|'street','town'=>slug]
  *   ['ok'=>false,'code'=>'outside'|'wrongtown'|'notfound'|'unavailable','town'=>slug|'' ,'message'=>...]
  */
-function hl_geocode(PDO $pdo, string $mode, string $line, string $townSlug): array {
+/** Intersection query strings for Nominatim (unique, capped). */
+function hl_intersection_queries(string $street, string $cross, string $townName): array {
+    $suffix = ', ' . $townName . ', IL';
+    $out = [];
+    foreach (hl_street_variants($street) as $s) {
+        foreach (hl_street_variants($cross) as $c) {
+            foreach ([$s . ' & ' . $c, $c . ' & ' . $s, $s . ' and ' . $c] as $q) {
+                $full = $q . $suffix;
+                if (!in_array($full, $out, true)) $out[] = $full;
+            }
+        }
+    }
+    return array_slice($out, 0, 8);
+}
+
+/**
+ * Try to place a street-and-cross-street intersection in the chosen town.
+ * Returns the same shape as hl_geocode. A miss is code 'notfound' so the caller can fall back to the street.
+ */
+function hl_geocode_intersection(PDO $pdo, string $street, string $cross, string $townSlug): array {
     $townName = HL_TOWNS[$townSlug];
+    $seen = false;
+    foreach (hl_intersection_queries($street, $cross, $townName) as $q) {
+        $res = hl_geo_search($pdo, $q);
+        if ($res === null) continue;
+        $seen = true;
+        foreach ($res as $c) {
+            if ($c['lat'] < HL_BOUNDS['s'] || $c['lat'] > HL_BOUNDS['n'] || $c['lng'] < HL_BOUNDS['w'] || $c['lng'] > HL_BOUNDS['e']) continue;
+            if ($c['town'] !== $townSlug) continue;
+            return ['ok' => true, 'lat' => round($c['lat'], 6), 'lng' => round($c['lng'], 6), 'precision' => 'street', 'town' => $townSlug, 'intersection' => true];
+        }
+    }
+    return ['ok' => false, 'code' => $seen ? 'notfound' : 'unavailable', 'town' => '', 'message' => ''];
+}
+
+/**
+ * Place a location. $mode 'exact' (house address) or 'street'. Optional $cross is a nearest cross street
+ * used only in street mode: the pin is placed at the intersection when Nominatim can find it, otherwise
+ * on the street. Returns
+ *   ['ok'=>true,'lat','lng','precision'=>'exact'|'street','town'=>slug, 'intersection'=>bool]
+ *   ['ok'=>false,'code'=>'outside'|'wrongtown'|'notfound'|'unavailable','town'=>slug|'' ,'message'=>...]
+ */
+function hl_geocode(PDO $pdo, string $mode, string $line, string $townSlug, string $cross = ''): array {
+    $townName = HL_TOWNS[$townSlug];
+    if ($mode !== 'exact' && $cross !== '') {
+        $hit = hl_geocode_intersection($pdo, $line, $cross, $townSlug);
+        if ($hit['ok']) return $hit;
+        // Intersection not found (or outside the town): fall back to the street midpoint.
+    }
     $seen = false;   // service answered at least once
     $other = '';     // a different valid town the location seems to be in
     $outside = false;
     $queries = [];
-    if ($mode === 'exact') {
-        foreach (hl_street_variants($line) as $v) $queries[] = $v . ', ' . $townName . ', IL';
-    } else {
-        foreach (hl_street_variants($line) as $v) $queries[] = $v . ', ' . $townName . ', IL';
-    }
+    foreach (hl_street_variants($line) as $v) $queries[] = $v . ', ' . $townName . ', IL';
     foreach ($queries as $q) {
         $res = hl_geo_search($pdo, $q);
         if ($res === null) continue;
@@ -299,6 +347,7 @@ function hl_public_row(array $r): array {
         'town' => (string)$r['town'],
         'mode' => (string)$r['precision_kind'] === 'exact' ? 'exact' : 'general',
         'label' => (string)$r['label'],
+        'cross' => trim((string)($r['cross_street'] ?? '')),
         'lat' => $r['lat'] === null ? null : (float)$r['lat'],
         'lng' => $r['lng'] === null ? null : (float)$r['lng'],
         'desc' => (string)$r['description'],
@@ -319,6 +368,7 @@ function hl_admin_row(array $r): array {
         'entry_mode' => (string)$r['mode'],
         'address' => (string)($r['address'] ?? ''),
         'street' => (string)($r['street'] ?? ''),
+        'cross_street' => trim((string)($r['cross_street'] ?? '')),
         'has_photo' => !empty($r['photo_ref']),
         'hold_reason' => (string)($r['hold_reason'] ?? ''),
         'verify_note' => (string)($r['verify_note'] ?? ''),

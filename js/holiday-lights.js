@@ -66,8 +66,13 @@
         return x < y ? -1 : x > y ? 1 : 0;
       });
   }
+  function crossOf(i) { return String(i.cross || i.cross_street || "").trim(); }
   function titleOf(i) { return i.name || i.label; }
-  function whereLine(i) { return i.mode === "general" ? i.label + ", " + TOWNS[i.town] + ", look along the street" : i.label + ", " + TOWNS[i.town] + ", IL"; }
+  function whereLine(i) {
+    var town = TOWNS[i.town], cross = crossOf(i);
+    if (i.mode === "general") return cross ? (i.label + " near " + cross + ", " + town) : (i.label + ", " + town + ", look along the street");
+    return i.label + ", " + town + ", IL";
+  }
   function extrasOf(i) {
     var o = [];
     if (i.music) o.push(/fm|am|\d/i.test(i.music) ? "Music on " + i.music : "Music: " + i.music);
@@ -165,7 +170,7 @@
     var box = el("div", { "class": forPopup ? "hl-pop" : "nb-card__body" });
     box.appendChild(chipsFor(i));
     box.appendChild(el("h3", { "class": forPopup ? "hl-pop__name" : "nb-card__title", text: titleOf(i) }));
-    box.appendChild(el("p", { "class": "hl-card__where", text: i.name ? whereLine(i) : TOWNS[i.town] + (i.mode === "general" ? ", look along the street" : ", IL") }));
+    box.appendChild(el("p", { "class": "hl-card__where", text: whereLine(i) }));
     if (i.mode === "general") box.appendChild(el("p", { "class": "hl-card__area", text: "General area on the map. Look along the street for the display." }));
     box.appendChild(el("p", { "class": forPopup ? "hl-pop__desc" : "nb-card__msg", text: i.desc }));
     box.appendChild(el("p", { "class": "hl-card__when" }, [el("strong", { text: "Best viewing: " }), i.viewing]));
@@ -382,12 +387,14 @@
     if (!form) return;
     var exactBox = $("[data-hl-exact]", form), streetBox = $("[data-hl-street]", form);
     var addr = $('input[name="address"]', form), street = $('input[name="street"]', form);
+    var cross = $('input[name="cross_street"]', form);
     var ownerBox = $("[data-hl-owner]", form), owner = $('input[name="homeowner_ok"]', form);
     function mode() {
       var r = $('input[data-hl-mode]:checked', form), m = r ? r.value : "exact";
       exactBox.hidden = m !== "exact"; streetBox.hidden = m !== "street";
       addr.required = m === "exact"; street.required = m === "street";
       addr.disabled = m !== "exact"; street.disabled = m !== "street";
+      if (cross) { cross.disabled = m !== "street"; if (m !== "street") cross.value = ""; }
       /* Homeowner permission applies only to an exact house address; a passerby can share a street. */
       if (ownerBox && owner) { ownerBox.hidden = m !== "exact"; owner.required = m === "exact"; owner.disabled = m !== "exact"; if (m !== "exact") owner.checked = false; }
     }

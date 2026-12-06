@@ -84,7 +84,7 @@ if ($action === 'geocode') {
     $row = $get($pdo, $id);
     if (!$row) poll_json(['ok' => false, 'error' => 'Not found'], 404);
     $line = (string)($row['mode'] === 'exact' ? $row['address'] : $row['street']);
-    $geo = hl_geocode($pdo, (string)$row['mode'], $line, (string)$row['town']);
+    $geo = hl_geocode($pdo, (string)$row['mode'], $line, (string)$row['town'], (string)($row['cross_street'] ?? ''));
     if (!$geo['ok']) poll_json(['ok' => false, 'error' => $geo['code'] . ': ' . $geo['message']], 422);
     $pdo->prepare('UPDATE holiday_lights SET lat = ?, lng = ?, precision_kind = ?, geo_town = ? WHERE id = ?')
         ->execute([$geo['lat'], $geo['lng'], $geo['precision'], $geo['town'], $id]);
