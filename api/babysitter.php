@@ -25,8 +25,8 @@ function bs_page(string $title, string $bodyHtml, int $code = 200): void {
         . '<link rel="icon" href="/images/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/styles.css?v=' . (int)@filemtime(dirname(__DIR__) . '/css/styles.css') . '">'
         . '<link rel="stylesheet" href="/css/babysitter.css?v=' . (int)@filemtime(dirname(__DIR__) . '/css/babysitter.css') . '"></head>'
         . '<body class="submit-page"><main id="main" class="section section--cream section--first"><div class="wrap submit-result bs-result">'
-        . '<p class="section__kicker">Need a Babysitter</p><h1 class="today-title">' . bs_h($title) . '</h1>' . $bodyHtml
-        . '<p class="submit-result__links"><a class="btn btn--gold" href="/community/#need-a-babysitter">Back to Need a Babysitter</a> <a href="/">Home</a></p></div></main></body></html>';
+        . '<p class="section__kicker">Need a Babysitter or Nanny?</p><h1 class="today-title">' . bs_h($title) . '</h1>' . $bodyHtml
+        . '<p class="submit-result__links"><a class="btn btn--gold" href="/community/#need-a-babysitter">Back to Babysitters &amp; Nannies</a> <a href="/">Home</a></p></div></main></body></html>';
     exit;
 }
 

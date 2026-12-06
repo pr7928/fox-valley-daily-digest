@@ -38,3 +38,50 @@
 @media (max-width: 380px) {
   .bs-filter .nb-filter__btn { padding: 0.3rem 0.75rem; font-size: 0.84rem; }
 }
+
+/* Home From College: Sitters Available (js/college-sitter.js, college_sitter.py). Paul, Dec. 6, 2026 (t813u). */
+.bs-jump { font-size: 0.95rem; }
+.bs-jump a { color: var(--navy); font-weight: 700; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.cs-section { margin: 0 0 1.6rem; padding: 1rem 1.1rem 1.2rem; border: 1px solid var(--card-border); border-left: 5px solid var(--gold); border-radius: var(--radius, 10px); background: var(--paper, #fff); scroll-margin-top: 90px; }
+.cs-section + .bs-note, .bs-intro + .cs-section { margin-top: 0.2rem; }
+.cs-title { margin-top: 0; }
+.cs-lede { margin: 0 0 0.8rem; font-size: 1.02rem; line-height: 1.6; max-width: 70ch; }
+.cs-note { margin: 0 0 0.9rem; }
+.cs-note p { margin: 0; font-size: 0.97rem; line-height: 1.55; }
+.cs-filter { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.5rem; }
+.cs-card[hidden] { display: none !important; }
+.cs-chip--svc { background: #EEF2FA; border-color: #C4D0EA; color: #1C3566; }
+.cs-chip--college { background: #FFF6DB; border-color: #E6D08A; color: #5B4708; }
+.cs-wins-show { margin: 0.5rem 0 0.7rem; padding: 0.6rem 0.8rem; border: 1px solid #E6D08A; border-radius: 8px; background: #FFFBEE; }
+.cs-wins-title { margin: 0 0 0.35rem; font: 700 0.9rem/1.2 var(--font-ui); color: var(--navy); text-transform: none; }
+.cs-win-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.3rem; }
+.cs-win-item { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.6rem; font-size: 1rem; line-height: 1.35; }
+.cs-win-dates { font-weight: 700; color: var(--ink, #1d2733); }
+.cs-win-label { padding: 0.05rem 0.55rem; border-radius: 999px; background: var(--navy); color: #fff; font: 700 0.76rem/1.5 var(--font-ui); letter-spacing: 0.02em; }
+.cs-win-now { padding: 0.05rem 0.55rem; border-radius: 999px; background: #EAF4EC; border: 1px solid #B9D8C0; color: #1F5130; font: 700 0.76rem/1.5 var(--font-ui); }
+.cs-win-item--now .cs-win-dates { color: #1F5130; }
+.cs-wins { display: grid; gap: 0.6rem; margin: 0.4rem 0 0.5rem; }
+.cs-win { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 0.5rem 0.7rem; align-items: end; padding: 0.6rem 0.7rem; border: 1px dashed var(--card-border); border-radius: 8px; background: rgba(0,0,0,0.015); }
+.cs-win label { display: grid; gap: 0.25rem; font: 700 0.88rem/1.2 var(--font-ui); color: var(--navy); }
+.cs-win input, .cs-win select { width: 100%; min-width: 0; min-height: 44px; font: 400 1rem/1.2 var(--font-body, inherit); }
+.cs-win-remove { min-height: 44px; padding: 0 0.9rem; border: 1px solid var(--card-border); border-radius: 8px; background: #fff; color: #8a1f1f; font: 700 0.9rem/1 var(--font-ui); cursor: pointer; }
+.cs-win-remove[hidden] { display: none; }
+.cs-add-wrap { margin: 0.3rem 0 0; }
+.cs-add[disabled] { opacity: 0.55; cursor: not-allowed; }
+.cs-relay > .legal-agree { margin: 0; }
+.cs-relay > .legal-agree + .legal-agree { margin-top: 2px; }
+@media (max-width: 720px) {
+  .cs-section { padding: 0.85rem 0.8rem 1rem; border-left-width: 4px; }
+  .cs-win { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cs-win > label:first-child { grid-column: 1 / -1; }
+  .cs-win-remove { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .cs-win { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 380px) {
+  .cs-filter .nb-filter__btn { padding: 0.3rem 0.75rem; font-size: 0.84rem; }
+}
+.cs-form .nb-row { align-items: start; }
+.cs-form .nb-row > .field { align-self: start; }
+.cs-win label > span:first-child { display: block; }
