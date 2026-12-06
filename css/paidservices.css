@@ -81,6 +81,9 @@ html:has(body.paidservices-page) { scroll-behavior: auto !important; }
   margin: 0;
 }
 .paidservices-page .wd-contact { margin-top: 1.4rem; }
+/* Headings sit above the form+next grid so the What Happens Next box lines up with the form card. */
+.paidservices-page .ps-contact-block { margin-top: 1.4rem; }
+.paidservices-page .ps-contact-block .wd-contact { margin-top: 0; }
 @media (max-width: 700px) {
   .paidservices-page .ps-compare { grid-template-columns: 1fr; }
 }
