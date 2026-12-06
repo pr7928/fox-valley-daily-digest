@@ -128,13 +128,14 @@
    then wrap to the first. Metadata is embedded; images are loaded only
    when a slide is shown.
 
-   Autoplay starts when any pixel of the photo (or the rotator block) is
-   on screen, pauses when it leaves, when the tab is hidden, or when
-   prefers-reduced-motion is on (use Previous/Next in that case). It
-   restarts after the tab or window regains focus, including iOS
-   back-forward cache restores. start() will not reset a timer that is
-   already running, so repeated IntersectionObserver or layout callbacks
-   cannot postpone the next slide forever. */
+   Autoplay ALWAYS runs from page load: one steady 6.5 second tick that is
+   never cleared. At each tick the slideshow advances unless the reader
+   pressed Pause, the tab is hidden, or the photo is completely off screen
+   (checked live with getBoundingClientRect, so it does not depend on
+   IntersectionObserver, scrolling, focus or pageshow events firing).
+   prefers-reduced-motion (Reduce Motion on iPhone/Mac) does NOT stop the
+   slideshow (Paul wants it to keep rotating); it only swaps the picture
+   instantly instead of with a short fade. */
 (function () {
   var INTERVAL = 6500;
   var SIZES = "(max-width: 1023px) 94vw, 816px";
@@ -226,8 +227,7 @@
     var timer = null;
     var fadeTimer = null;
     var manualPause = false;
-    var inView = false;
-    var quiet = reduceMotion();
+    var quiet = reduceMotion(); // only removes the fade; never stops autoplay
 
     function setToggle(paused) {
       if (!toggle) return;
@@ -275,30 +275,17 @@
       }
     }
 
-    function stop() {
-      if (timer) { window.clearInterval(timer); timer = null; }
+    // One steady interval for the life of the page. Never cleared, so no event
+    // quirk (IntersectionObserver, bfcache, focus, reduced motion) can leave it stopped.
+    function tick() {
+      if (manualPause || document.hidden || slides.length < 2) return;
+      if (!anyPixelVisible(media) && !anyPixelVisible(section)) return;
+      show(index + 1, false);
     }
-
-    function canPlay() {
-      return !quiet && !manualPause && inView && slides.length >= 2 && !document.hidden;
-    }
-
-    // Do not clear a timer that is already running. Repeated IntersectionObserver
-    // or layout callbacks (seen in WebKit homepage grid loops) used to call
-    // start() in a way that reset the 6.5s interval and the slideshow never advanced.
     function start() {
-      if (!canPlay()) { stop(); return; }
-      if (timer) return;
-      timer = window.setInterval(function () {
-        show(index + 1, false);
-      }, INTERVAL);
+      if (!timer) timer = window.setInterval(tick, INTERVAL);
     }
-
-    function syncView() {
-      inView = anyPixelVisible(media) || anyPixelVisible(section);
-      if (inView) start();
-      else stop();
-    }
+    function syncView() { start(); }
 
     prevBtn.addEventListener("click", function () { show(index - 1, true); start(); });
     nextBtn.addEventListener("click", function () { show(index + 1, true); start(); });
@@ -306,8 +293,7 @@
       toggle.addEventListener("click", function () {
         manualPause = !manualPause;
         setToggle(manualPause);
-        if (manualPause) stop();
-        else start();
+        start();
       });
     }
     section.addEventListener("keydown", function (event) {
@@ -316,42 +302,16 @@
     });
     if (window.matchMedia) {
       var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-      var onChange = function () {
-        quiet = !!mq.matches;
-        if (quiet) { stop(); setToggle(true); }
-        else if (!manualPause) { setToggle(false); start(); }
-      };
+      var onChange = function () { quiet = !!mq.matches; };
       if (mq.addEventListener) mq.addEventListener("change", onChange);
       else if (mq.addListener) mq.addListener(onChange);
     }
     document.addEventListener("visibilitychange", function () {
-      if (document.hidden) stop();
-      else syncView();
+      if (!document.hidden) syncView();
     });
     window.addEventListener("pageshow", function () { syncView(); });
     window.addEventListener("focus", function () { syncView(); });
-    var raf = 0;
-    function onScrollOrResize() {
-      if (raf) return;
-      raf = window.requestAnimationFrame(function () {
-        raf = 0;
-        syncView();
-      });
-    }
-    window.addEventListener("scroll", onScrollOrResize, { passive: true, capture: true });
-    window.addEventListener("resize", onScrollOrResize);
-    if (typeof IntersectionObserver === "function") {
-      var io = new IntersectionObserver(function () {
-        syncView();
-      }, { threshold: 0 });
-      // Observe the image box (not the whole rotator). On /photo/ the slideshow
-      // sits at the bottom of the form column, so the caption is often below
-      // the fold while the photo is clearly visible; a 0.25 ratio on the
-      // whole rotator was enough to keep autoplay from starting. Threshold 0
-      // plus a getBoundingClientRect fallback means any visible pixel counts.
-      io.observe(media || section);
-    }
-    setToggle(quiet || manualPause);
+    setToggle(manualPause);
     preload(slides[(index + 1) % slides.length], base);
     syncView();
   }
