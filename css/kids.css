@@ -33,3 +33,73 @@ html:has(body.kids-page) { scroll-behavior: auto !important; }
   .kd-weekend-list { grid-template-columns: minmax(0, 1fr); }
   .kd-weekend-more .nb-btn { width: 100%; }
 }
+
+/* Sidebar layout trial (Paul, Dec. 6, 2026): Coming Up filters live in a compact
+   "Find Kids' Activities" card under Search the Digest. On narrow screens the
+   same card is moved into Coming Up so filters stay above the list. */
+.kd-filters-home:empty { display: none; }
+.kd-filters-toggle-row { display: none; margin: 0 0 0.6rem; }
+.kd-filters-toggle { min-height: 40px; }
+html.kd-filters-narrow .kd-filters-toggle-row { display: block; }
+@media (max-width: 1023px) {
+  .kids-page--sidebar .kd-filters-toggle-row { display: block; }
+}
+html.kd-filters-wide .kd-filters-toggle-row { display: none; }
+html.kd-filters-wide [data-kd-filters-dock] { display: none; }
+html.kd-filters-narrow.kd-filters-collapsed [data-kd-filters-box] { display: none; }
+
+.kd-find {
+  margin: 0;
+  padding: 12px 14px 14px;
+}
+.kd-find__head { margin: 0 0 10px; }
+.kd-find__kicker {
+  margin: 0 0 0.15rem;
+  font: 700 0.72rem/1.2 var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-text, #8a6d10);
+}
+.kd-find__title {
+  margin: 0;
+  font: 700 1.05rem/1.25 var(--font-ui, inherit);
+  color: var(--navy, #0B3D5C);
+}
+.kd-find .vl-filters {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.kd-find .vl-filter-row,
+.kd-find .vl-filter-row--search,
+.kd-find .vl-filter-row--dates {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem;
+  align-items: start;
+  width: 100%;
+}
+.kd-find .vl-filter-label {
+  width: auto;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.kd-find .vl-filter,
+.kd-find .vl-search,
+.kd-find .vl-dates { width: 100%; }
+.kd-find .vl-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: end;
+}
+.kd-find .vl-date-field { flex: 1 1 calc(50% - 0.4rem); min-width: 0; }
+.kd-find .vl-dates .nb-filter__btn { flex: 1 1 auto; }
+.sidebar .kd-find { /* hugs its content; the stack gap already separates boxes */ }
+
+@media (max-width: 640px) {
+  .kd-find { padding: 12px 12px 14px; }
+}

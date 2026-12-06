@@ -509,8 +509,48 @@
   }
 
 
+  function placeFilters() {
+    var box = document.querySelector("[data-kd-filters-box]");
+    var home = document.querySelector("[data-kd-filters-home]");
+    var dock = document.querySelector("[data-kd-filters-dock]");
+    if (!box || !home || !dock) return;
+    var narrow = window.matchMedia("(max-width: 1023px)").matches;
+    var dest = narrow ? dock : home;
+    if (box.parentNode !== dest) dest.appendChild(box);
+    var root = document.documentElement;
+    var btn = document.querySelector("[data-kd-filters-toggle]");
+    if (narrow) {
+      root.classList.add("kd-filters-narrow");
+      root.classList.remove("kd-filters-wide");
+    } else {
+      root.classList.add("kd-filters-wide");
+      root.classList.remove("kd-filters-narrow");
+      root.classList.remove("kd-filters-collapsed");
+      if (btn) { btn.setAttribute("aria-expanded", "true"); btn.textContent = "Filters"; }
+    }
+  }
+
+  function initFilterToggle() {
+    var btn = document.querySelector("[data-kd-filters-toggle]");
+    if (!btn || btn.getAttribute("data-kd-bound") === "1") return;
+    btn.setAttribute("data-kd-bound", "1");
+    btn.addEventListener("click", function () {
+      var root = document.documentElement;
+      var collapsed = root.classList.toggle("kd-filters-collapsed");
+      btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      btn.textContent = collapsed ? "Show Filters" : "Filters";
+    });
+  }
+
   function init() {
     panel = document.getElementById("kids");
+    placeFilters();
+    initFilterToggle();
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(max-width: 1023px)");
+      if (mq.addEventListener) mq.addEventListener("change", placeFilters);
+      else if (mq.addListener) mq.addListener(placeFilters);
+    }
     if (!panel) return;
     [["town", function (v) { town = v; }], ["age", function (v) { age = v; }], ["cost", function (v) { cost = v; }]].forEach(function (pair) {
       $$("[data-kd-" + pair[0] + "]", panel).forEach(function (b) {
