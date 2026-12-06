@@ -1,0 +1,121 @@
+/* Local Election Guide (/elections/). Builds on css/visit.css (hero, blocks) and the site variables. */
+html:has(body.elections-page) { scroll-behavior: auto !important; }
+.elections-page .visit-hero { padding-top: calc(var(--header-h, 4.25rem) + 1.6rem); }
+.elections-page .el-block { scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem); }
+.elections-page .el-main > .el-block + .el-block { margin-top: 1.6rem; }
+.el-hero-disclaimer { margin: .9rem 0 0; font-size: .88rem; color: #F3EDE3; font-style: italic; }
+.el-sub { margin: 1.4rem 0 .3rem; font-family: var(--font-display); font-size: 1.2rem; color: var(--navy); }
+.el-src { font-size: .88em; overflow-wrap: anywhere; }
+.el-chip { display: inline-block; background: #E7F0F7; color: var(--navy); font: 700 .78rem/1 var(--font-ui); padding: .28rem .55rem; border-radius: 999px; }
+.el-chip--closed { background: #ECE7DD; color: #5b5448; }
+
+/* Spotlight */
+.el-spot__card { background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 100%); color: var(--paper); border: 2px solid var(--gold, #E0A526); border-radius: var(--radius, 10px); padding: 1.1rem 1.1rem 1.2rem; text-align: center; }
+.el-spot__kicker { margin: 0; font: 700 .78rem/1.2 var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-on-navy, #E0C45A); }
+.el-spot__name { margin: .25rem 0 .1rem; font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2rem); color: var(--paper); }
+.el-spot__date { margin: 0; font: 700 1.1rem/1.3 var(--font-ui); }
+.el-spot__polls { margin: .15rem 0 .8rem; color: #F3EDE3; font-size: .95rem; }
+.el-count__tiles { list-style: none; margin: 0 auto .8rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 5.5rem)); gap: .6rem; justify-content: center; }
+.el-count__tiles li { background: rgba(7,40,60,.55); border: 1px solid rgba(224,196,90,.5); border-radius: 8px; padding: .55rem .2rem .45rem; display: flex; flex-direction: column; align-items: center; }
+.el-count__n { font: 800 clamp(1.5rem, 5vw, 2.1rem)/1.1 var(--font-display); color: var(--gold-on-navy, #E0C45A); font-variant-numeric: tabular-nums; }
+.el-count__l { font: 600 .7rem/1.2 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; color: #F3EDE3; }
+.el-count__static { display: none; margin: 0 0 .8rem; font: 800 1.6rem/1.2 var(--font-display); color: var(--gold-on-navy, #E0C45A); }
+.el-count.is-static .el-count__static { display: block; }
+.el-count.is-static .el-count__tiles { display: none; }
+.el-count__done { margin: 0 0 .8rem; font: 700 1.1rem/1.3 var(--font-ui); color: var(--gold-on-navy, #E0C45A); }
+.el-count__done[hidden] { display: none; }
+.el-spot__what { margin: 0; color: #F3EDE3; font-size: .95rem; }
+
+/* Deadlines */
+.el-dls, .el-cal { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
+.el-dl { display: grid; grid-template-columns: 4.1rem minmax(0, 1fr); gap: .8rem; align-items: start; background: var(--paper, #fff); border: 1px solid #E3DCCB; border-radius: var(--radius, 10px); padding: .7rem .8rem; }
+.el-dl[hidden], .el-cal__row[hidden] { display: none; }
+.el-dl__date { display: flex; flex-direction: column; align-items: center; background: var(--navy); color: var(--paper); border-radius: 8px; padding: .35rem 0 .3rem; line-height: 1.05; }
+.el-dl__mon { font: 700 .72rem/1.1 var(--font-ui); text-transform: uppercase; letter-spacing: .08em; color: var(--gold-on-navy, #E0C45A); }
+.el-dl__day { font: 800 1.55rem/1.1 var(--font-display); }
+.el-dl__yr { font: 600 .68rem/1.1 var(--font-ui); opacity: .85; }
+.el-dl__title { margin: 0 0 .15rem; font: 700 1.02rem/1.3 var(--font-ui); color: var(--navy); }
+.el-dl__meta { margin: 0 0 .25rem; display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; }
+.el-dl__dow { font-size: .85rem; color: #5b5448; }
+.el-dl__detail { margin: 0; font-size: .95rem; }
+.el-closed { margin: .8rem 0 0; padding: .6rem .9rem .6rem 1.6rem; background: #F4EFE4; border-radius: 8px; font-size: .92rem; color: #4d473c; }
+.el-closed li { margin: .15rem 0; }
+
+/* Calendar */
+.el-cycles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .8rem; margin: .6rem 0 0; }
+.el-cycle { background: var(--paper, #fff); border: 1px solid #E3DCCB; border-top: 4px solid var(--gold, #E0A526); border-radius: var(--radius, 10px); padding: .7rem .85rem .8rem; }
+.el-cycle__title { margin: 0 0 .3rem; font: 700 1rem/1.3 var(--font-ui); color: var(--navy); }
+.el-cycle p { margin: 0; font-size: .94rem; }
+.el-cal__row { background: var(--paper, #fff); border: 1px solid #E3DCCB; border-radius: var(--radius, 10px); padding: .7rem .85rem; }
+.el-cal__when { font-size: 1rem; color: var(--navy); margin-bottom: .2rem; display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: center; }
+.el-cal__name { margin: 0 0 .15rem; font: 700 1.05rem/1.3 var(--font-ui); color: var(--navy); }
+.el-cal__kind { display: inline-block; margin-left: .3rem; font: 600 .78rem/1 var(--font-ui); color: #6b5a1f; background: #FFF1CC; padding: .22rem .5rem; border-radius: 999px; vertical-align: middle; }
+.el-cal__what p { margin: 0; font-size: .95rem; }
+
+/* Ballot */
+.el-status { background: #FFF8E6; border: 2px solid var(--gold, #E0A526); border-radius: var(--radius, 10px); padding: .8rem 1rem; margin: .6rem 0 .9rem; }
+.el-status__head { margin: 0 0 .25rem; font: 700 1.05rem/1.3 var(--font-ui); color: var(--navy); }
+.el-status p { margin: 0 0 .4rem; font-size: .95rem; }
+.el-status__src { margin: .4rem 0 0; font-size: .9rem; }
+.el-filter { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 .9rem; }
+.el-filter[hidden] { display: none; }
+.el-btn { min-height: 44px; padding: .4rem 1rem; border: 2px solid var(--navy); background: var(--paper, #fff); color: var(--navy); border-radius: 999px; font: 700 .92rem/1 var(--font-ui); cursor: pointer; }
+.el-btn[aria-pressed="true"] { background: var(--navy); color: var(--paper, #fff); }
+.el-btn:focus-visible { outline: 3px solid var(--gold, #E0A526); outline-offset: 2px; }
+.el-town { margin: 0 0 1.1rem; }
+.el-town[hidden] { display: none; }
+.el-town__name { margin: 0 0 .2rem; padding-bottom: .3rem; border-bottom: 3px solid var(--gold, #E0A526); font: 800 1.35rem/1.2 var(--font-display); color: var(--navy); }
+.el-town__county { font: 600 .82rem/1 var(--font-ui); color: #5b5448; margin-left: .35rem; }
+.el-town__links { margin: .35rem 0 .6rem; font-size: .9rem; }
+.el-races { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap: .7rem; }
+.el-race { background: var(--paper, #fff); border: 1px solid #E3DCCB; border-radius: var(--radius, 10px); padding: .65rem .8rem .7rem; }
+.el-race__office { margin: 0; font: 700 1rem/1.3 var(--font-ui); color: var(--navy); }
+.el-race__meta { margin: .1rem 0 .4rem; font-size: .84rem; color: #5b5448; }
+.el-race__count { margin: 0 0 .2rem; font: 700 .82rem/1.3 var(--font-ui); color: #6b5a1f; }
+.el-race__list { margin: 0; padding-left: 1.15rem; }
+.el-race__list li { margin: .1rem 0; }
+.el-race__note { margin: 0; font-size: .9rem; }
+.el-race__src { margin: .5rem 0 0; font-size: .76rem; color: #6b6558; }
+.el-note { margin: .6rem 0 0; padding: .55rem .8rem; background: #F4EFE4; border-radius: 8px; font-size: .92rem; }
+.el-note--county { background: #E7F0F7; }
+
+/* Referendums */
+.el-refs { list-style: none; margin: .4rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
+.el-ref { background: var(--paper, #fff); border: 1px solid #E3DCCB; border-left: 4px solid var(--navy); border-radius: var(--radius, 10px); padding: .65rem .9rem; }
+.el-ref__title { margin: 0 0 .15rem; font: 700 1rem/1.3 var(--font-ui); color: var(--navy); }
+.el-ref__date { margin: 0 0 .25rem; font-size: .85rem; color: #5b5448; }
+.el-ref p { margin: 0 0 .3rem; font-size: .95rem; }
+
+/* How to vote */
+.el-steps { list-style: none; margin: .4rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .7rem; }
+.el-step { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: .75rem; background: var(--paper, #fff); border: 1px solid #E3DCCB; border-radius: var(--radius, 10px); padding: .7rem .85rem; scroll-margin-top: calc(var(--header-h, 4.25rem) + .75rem); }
+.el-step__n { display: inline-flex; align-items: center; justify-content: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--navy); color: var(--gold-on-navy, #E0C45A); font: 800 1.05rem/1 var(--font-display); }
+.el-step__title { margin: 0 0 .15rem; font: 700 1.02rem/1.3 var(--font-ui); color: var(--navy); }
+.el-step p { margin: 0 0 .35rem; font-size: .95rem; }
+.el-step__links { display: flex; flex-wrap: wrap; gap: .45rem; }
+.el-linkbtn { display: inline-block; padding: .5rem .85rem; min-height: 40px; border: 2px solid var(--navy); border-radius: 999px; background: var(--paper, #fff); color: var(--navy); font: 700 .86rem/1.2 var(--font-ui); text-decoration: none; }
+.el-linkbtn:hover { background: var(--navy); color: var(--paper, #fff); }
+.el-contact { margin: .9rem 0 0; background: #E7F0F7; border-radius: var(--radius, 10px); padding: .75rem 1rem; }
+.el-contact__name { margin: 0 0 .2rem; font: 700 1.02rem/1.3 var(--font-ui); color: var(--navy); }
+.el-contact p { margin: 0 0 .2rem; font-size: .95rem; }
+
+/* Sources */
+.el-sources { margin: .3rem 0 .6rem; padding-left: 1.2rem; }
+.el-sources li { margin: .2rem 0; }
+.el-sources a { overflow-wrap: anywhere; }
+.el-updated { margin: .8rem 0 .3rem; }
+.el-disclaimer { margin: 0; padding: .55rem .8rem; background: #FFF8E6; border-left: 4px solid var(--gold, #E0A526); border-radius: 6px; font-size: .92rem; }
+
+@media (max-width: 640px) {
+  .el-count__tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+  .el-dl { grid-template-columns: 3.4rem minmax(0, 1fr); gap: .6rem; padding: .6rem .6rem; }
+  .el-dl__day { font-size: 1.3rem; }
+  .el-races { grid-template-columns: minmax(0, 1fr); }
+  .el-step { grid-template-columns: 1.9rem minmax(0, 1fr); gap: .55rem; }
+  .el-step__n { width: 1.9rem; height: 1.9rem; font-size: .95rem; }
+  .el-linkbtn { width: 100%; text-align: center; }
+  .el-filter .el-btn { flex: 1 1 calc(50% - .5rem); }
+}
+
+/* Screen-reader-only text (the "(opens in a new tab)" hints on external links). */
+.elections-page .vl-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
