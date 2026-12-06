@@ -1,6 +1,6 @@
 /* Friday Fox Valley Trivia (/trivia/). Answers come from /api/trivia.php one at a
    time; nothing in this file or the page knows them in advance. One play per issue,
-   saved in localStorage. */
+   saved in localStorage. A single 60-second countdown covers all five questions. */
 (function () {
   'use strict';
   var cfgEl = document.getElementById('trivia-config');
@@ -9,6 +9,7 @@
   try { cfg = JSON.parse(cfgEl.textContent); } catch (e) { return; }
   var KEY = 'fvdd-trivia-v1';
   var PER = 5;
+  var DEFAULT_LIMIT = 60;
   function $(id) { return document.getElementById(id); }
 
   function load() {
@@ -28,6 +29,21 @@
   store.plays[n] = play;
   var qi = play.picks.length;
   var busy = false;
+  var pendingTimeout = false;
+  var timerId = null;
+  var lastAnnounced = null;
+
+  // Shorter limits are for verification only and never extend the 60-second clock.
+  function testLimit() {
+    var tm = /[?&]tvsec=(\d+)/.exec(location.search);
+    if (!tm) return 0;
+    var sec = +tm[1];
+    return (sec >= 1 && sec < DEFAULT_LIMIT) ? sec : 0;
+  }
+  function limit() {
+    if (play.limit && play.limit > 0) return play.limit;
+    return DEFAULT_LIMIT;
+  }
 
   function setMsg(t, err) { var el = $('tv-msg'); el.textContent = t || ''; el.className = 'wg-msg' + (err ? ' is-error' : ''); }
 
@@ -49,6 +65,116 @@
     for (var i = 0; i < ds.length; i++) {
       ds[i].className = 'tv-dot' + (i < play.right.length ? (play.right[i] ? ' is-right' : ' is-wrong') : (i === qi && !play.done ? ' is-now' : ''));
     }
+  }
+
+  function remainingMs() {
+    if (!play.t0) return limit() * 1000;
+    return Math.max(0, play.t0 + limit() * 1000 - Date.now());
+  }
+
+  function reducedMotion() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function announce(sec) {
+    var live = $('tv-timer-live');
+    if (!live) return;
+    if (sec === 0) live.textContent = 'Time’s up!';
+    else if (sec === 20 || sec === 10) live.textContent = sec + ' seconds left';
+  }
+
+  function paintTimer() {
+    var wrap = $('tv-timer');
+    var bar = $('tv-timer-bar');
+    var secsEl = $('tv-timer-secs');
+    if (!wrap || !bar || !secsEl) return;
+    var ms = remainingMs();
+    var sec = ms <= 0 ? 0 : Math.ceil(ms / 1000);
+    var max = limit();
+    secsEl.textContent = String(sec);
+    bar.style.width = ((ms / (max * 1000)) * 100) + '%';
+    bar.setAttribute('aria-valuenow', String(sec));
+    bar.setAttribute('aria-valuemax', String(max));
+    bar.setAttribute('aria-valuetext', sec === 1 ? '1 second left' : sec + ' seconds left');
+    wrap.classList.toggle('is-warn', sec <= 20 && sec > 10);
+    wrap.classList.toggle('is-urgent', sec <= 10);
+    if (sec === 20 || sec === 10 || sec === 0) {
+      if (lastAnnounced !== sec) { lastAnnounced = sec; announce(sec); }
+    }
+  }
+
+  function stopClock() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+  }
+
+  function startClock() {
+    var wrap = $('tv-timer');
+    if (wrap) wrap.hidden = false;
+    paintTimer();
+    stopClock();
+    if (remainingMs() <= 0) { timeUp(); return; }
+    timerId = setInterval(function () {
+      paintTimer();
+      if (remainingMs() <= 0) timeUp();
+    }, reducedMotion() ? 1000 : 200);
+  }
+
+  function showPlay() {
+    var quiz = $('tv-quiz');
+    if (quiz) quiz.classList.add('is-on');
+  }
+
+  function fillMissed() {
+    while (play.picks.length < PER) {
+      play.picks.push(null);
+      play.right.push(false);
+      play.ans.push({});
+    }
+  }
+
+  function finalizeTimeout() {
+    if (play.picks.length >= PER) {
+      play.done = true;
+      if (!play.t1) play.t1 = Date.now();
+      save(store);
+      stopClock();
+      showScore(true);
+      return;
+    }
+    play.timedOut = true;
+    play.done = true;
+    play.t1 = play.t0 ? play.t0 + limit() * 1000 : Date.now();
+    fillMissed();
+    qi = PER;
+    save(store);
+    stopClock();
+    paintTimer();
+    var opts = $('tv-opts');
+    if (opts) {
+      var btns = opts.querySelectorAll('.tv-opt');
+      for (var i = 0; i < btns.length; i++) btns[i].disabled = true;
+    }
+    showScore(true);
+  }
+
+  function timeUp() {
+    if (play.done) { stopClock(); return; }
+    if (busy) { pendingTimeout = true; stopClock(); paintTimer(); return; }
+    finalizeTimeout();
+  }
+
+  function beginQuiz() {
+    if (play.done || play.t0) return;
+    var test = testLimit();
+    play.limit = test || DEFAULT_LIMIT;
+    play.t0 = Date.now();
+    save(store);
+    showPlay();
+    startClock();
+    qi = play.picks.length;
+    renderQuestion();
+    var first = $('tv-opts') && $('tv-opts').querySelector('.tv-opt');
+    if (first) first.focus({ preventScroll: true });
   }
 
   function renderQuestion() {
@@ -88,17 +214,26 @@
       a.href = res.answer.source; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Source';
       f.appendChild(a);
     }
-    $('tv-nextq').textContent = qi >= PER - 1 ? 'See My Score' : 'Next Question';
+    $('tv-nextq').textContent = qi >= PER - 1 || play.picks.length >= PER ? 'See My Score' : 'Next Question';
     $('tv-feedback').hidden = false;
     $('tv-nextq').focus({ preventScroll: true });
   }
 
+  var startBtn = $('tv-start-btn');
+  if (startBtn) startBtn.addEventListener('click', beginQuiz);
+
   $('tv-opts').addEventListener('click', function (ev) {
     var b = ev.target.closest ? ev.target.closest('.tv-opt') : null;
     if (!b || b.disabled || busy || play.done || play.picks.length > qi) return;
+    if (play.t0 && remainingMs() <= 0) { timeUp(); return; }
     var choice = +b.getAttribute('data-choice');
     busy = true;
-    if (!play.t0) play.t0 = Date.now();
+    if (!play.t0) {
+      play.limit = testLimit() || DEFAULT_LIMIT;
+      play.t0 = Date.now();
+      save(store);
+      startClock();
+    }
     b.className += ' is-picked';
     setMsg('Checking…');
     post({ action: 'check', issue: n, q: qi, choice: choice }).then(function (res) {
@@ -106,19 +241,22 @@
       setMsg('');
       play.picks.push(choice); play.right.push(!!res.correct);
       play.ans.push({ i: res.answer.index, t: res.answer.text, f: res.answer.fact, s: res.answer.source });
-      if (play.picks.length >= PER) { play.done = true; play.t1 = Date.now(); }
+      if (play.picks.length >= PER) { play.done = true; play.t1 = Date.now(); stopClock(); }
       save(store);
       dots();
       showFeedback(choice, res);
+      if (pendingTimeout || (!play.done && remainingMs() <= 0)) finalizeTimeout();
     }, function (err) {
       busy = false;
       b.className = b.className.replace(' is-picked', '');
       setMsg((err && err.message ? err.message : 'Could not check that answer.') + ' Please try again.', true);
+      if (pendingTimeout || remainingMs() <= 0) timeUp();
     });
   });
 
   $('tv-nextq').addEventListener('click', function () {
     if (play.done) { showScore(true); return; }
+    if (remainingMs() <= 0) { timeUp(); return; }
     qi = play.picks.length;
     renderQuestion();
     var first = $('tv-opts').querySelector('.tv-opt');
@@ -159,31 +297,45 @@
   }
 
   function showScore(fresh) {
+    stopClock();
     var s = score();
     $('tv-quiz').hidden = true;
     var box = $('tv-score');
     box.hidden = false;
     box.className = 'tv-card tv-score tv-score--' + s;
+    var timesup = $('tv-score-timesup');
+    if (timesup) timesup.hidden = !play.timedOut;
     $('tv-score-kicker').textContent = 'Trivia #' + n + ' · Your Score';
     $('tv-score-num').textContent = s + '/' + PER;
     $('tv-score-row').textContent = row();
     $('tv-score-rank').textContent = cfg.ranks[s];
     var meta = [];
-    if (play.t0 && play.t1) meta.push('Finished in ' + fmtTime(play.t1 - play.t0));
+    if (play.timedOut) {
+      meta.push('Unanswered questions count as missed.');
+    } else if (play.t0 && play.t1) {
+      meta.push('Finished in ' + fmtTime(play.t1 - play.t0));
+      var left = Math.max(0, Math.round((play.t0 + limit() * 1000 - play.t1) / 1000));
+      if (left > 0) meta.push(left + (left === 1 ? ' second left' : ' seconds left'));
+    }
     meta.push(n === cfg.current ? 'Next trivia posts ' + cfg.nextLabel + '.' : 'This is a past quiz. This week’s is Trivia #' + cfg.current + '.');
     $('tv-score-meta').textContent = meta.join(' · ');
     var list = $('tv-recap');
     list.innerHTML = '';
     issue.questions.forEach(function (q, i) {
       var a = play.ans[i] || {};
+      var answered = play.picks[i] !== null && play.picks[i] !== undefined;
       var li = document.createElement('li');
       li.className = play.right[i] ? 'is-right' : 'is-wrong';
       var h = document.createElement('p'); h.className = 'tv-recap__q'; h.textContent = q.q;
       var p = document.createElement('p'); p.className = 'tv-recap__a';
-      p.textContent = (play.right[i] ? '🟢 ' : '🔴 You picked ' + (q.options[play.picks[i]] || '—') + '. ') + 'Answer: ' + (a.t || '') + '.';
+      if (!answered) {
+        p.textContent = 'Time ran out — this one wasn’t answered.';
+      } else {
+        p.textContent = (play.right[i] ? '🟢 ' : '🔴 You picked ' + (q.options[play.picks[i]] || '—') + '. ') + 'Answer: ' + (a.t || '') + '.';
+      }
       var f = document.createElement('p'); f.className = 'tv-recap__f'; f.textContent = (a.f || '') + ' ';
       if (a.s) { var l = document.createElement('a'); l.href = a.s; l.target = '_blank'; l.rel = 'noopener noreferrer'; l.textContent = 'Source'; f.appendChild(l); }
-      li.appendChild(h); li.appendChild(p); li.appendChild(f);
+      li.appendChild(h); li.appendChild(p); if (a.f || a.s) li.appendChild(f);
       list.appendChild(li);
     });
     var body = fresh && !play.sent ? { action: 'score', issue: n, score: s } : { action: 'stats', issue: n };
@@ -257,8 +409,24 @@
   if (play.done) {
     qi = PER;
     showScore(false);
+  } else if (play.t0 || play.picks.length) {
+    // Resume mid-quiz. The original 60-second window is kept (refresh does not reset it).
+    // Plays that started before the timer existed get a fresh 60 seconds from now.
+    if (!play.t0) {
+      play.limit = DEFAULT_LIMIT;
+      play.t0 = Date.now();
+      save(store);
+    }
+    showPlay();
+    startClock();
+    if (play.picks.length) {
+      qi = play.picks.length;
+      renderQuestion();
+      setMsg('Welcome back. Pick up where you left off.');
+    } else {
+      renderQuestion();
+    }
   } else {
-    if (play.picks.length || n !== cfg.current) renderQuestion(); else dots();
-    if (play.picks.length) setMsg('Welcome back. Pick up where you left off.');
+    dots();
   }
 })();

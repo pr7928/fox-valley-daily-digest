@@ -17,7 +17,7 @@
   <link rel="manifest" href="/manifest.json">
   <link rel="stylesheet" href="../css/styles.css?v=110">
   <link rel="stylesheet" href="../css/games.css?v=110">
-  <link rel="stylesheet" href="../css/trivia.css?v=110">
+  <link rel="stylesheet" href="../css/trivia.css?v=110-timer">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Friday Fox Valley Trivia from the Fox Valley Daily Digest">
@@ -26,7 +26,7 @@
   <meta name="twitter:title" content="Friday Fox Valley Trivia · Fox Valley Daily Digest">
   <meta name="twitter:description" content="Five quick multiple-choice questions about Batavia, Geneva, and St. Charles every Friday. About 60 seconds, no sign-up, and a spoiler-free score to share.">
   <meta name="twitter:image" content="https://foxvalleydailydigest.com/images/trivia/og-card.png">
-  <script src="../js/trivia.js?v=110" defer></script>
+  <script src="../js/trivia.js?v=110-timer" defer></script>
   <script src="../js/main.js?v=110" defer></script>
   <link rel="stylesheet" href="../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../css/social.css?v=ce6af2c751"><link rel="stylesheet" href="../css/push.css?v=110"><script src="../js/nav-more.js?v=0f4075f126" defer></script><script src="../js/push.js?v=110" defer></script><script src="../js/legal-consent.js?v=110" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
@@ -80,12 +80,27 @@
           <div>
             <p class="section__kicker" id="tv-kicker">Trivia #2 · <time datetime="2026-12-04">Friday, December 4, 2026</time></p>
             <h1 class="today-title">Friday Fox Valley Trivia</h1>
-            <p class="wg-lead">Five questions about Batavia, Geneva, and St. Charles. It takes about 60 seconds, there’s no sign-up, and you get one try per quiz.</p>
+            <p class="wg-lead">Five questions about Batavia, Geneva, and St. Charles. You have 60 seconds, there’s no sign-up, and you get one try per quiz.</p>
           </div>
           <div class="tv-next" aria-live="off"><span class="tv-next__label">Next Trivia</span><span class="tv-next__when" id="tv-next-when">Friday, Dec. 11, 2026</span><span class="tv-next__count" id="tv-next-count"></span></div>
         </div>
         <section class="tv-card" id="tv-quiz" aria-labelledby="tv-q">
           <div class="tv-progress"><span class="tv-progress__label" id="tv-qnum">Question 1 of 5</span><span class="tv-dots" id="tv-dots"><span class="tv-dot" data-dot="0" aria-hidden="true"></span><span class="tv-dot" data-dot="1" aria-hidden="true"></span><span class="tv-dot" data-dot="2" aria-hidden="true"></span><span class="tv-dot" data-dot="3" aria-hidden="true"></span><span class="tv-dot" data-dot="4" aria-hidden="true"></span></span></div>
+          <div class="tv-timer" id="tv-timer" hidden>
+            <div class="tv-timer__row">
+              <span class="tv-timer__label" id="tv-timer-label">Time left</span>
+              <span class="tv-timer__secs" id="tv-timer-secs">60</span>
+            </div>
+            <div class="tv-timer__track">
+              <div class="tv-timer__bar" id="tv-timer-bar" role="progressbar" aria-labelledby="tv-timer-label" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60" aria-valuetext="60 seconds left"></div>
+            </div>
+            <p class="visually-hidden" id="tv-timer-live" role="status" aria-live="polite"></p>
+          </div>
+          <div class="tv-start" id="tv-start">
+            <p class="tv-start__lead">You have 60 seconds for all five questions. Ready?</p>
+            <button class="btn btn--gold tv-start__btn" type="button" id="tv-start-btn">Start Trivia</button>
+          </div>
+          <div class="tv-play" id="tv-play">
           <p class="tv-town" id="tv-town">Batavia</p>
           <h2 class="tv-q" id="tv-q">Bernard Cigrand, a dentist who practiced in Batavia, is called the father of which holiday?</h2>
           <div class="wg-opts tv-opts" id="tv-opts"><button class="wg-opt tv-opt" type="button" data-choice="0"><span class="wg-opt__key" aria-hidden="true">A</span><span class="wg-opt__label">Mother’s Day</span></button><button class="wg-opt tv-opt" type="button" data-choice="1"><span class="wg-opt__key" aria-hidden="true">B</span><span class="wg-opt__label">Labor Day</span></button><button class="wg-opt tv-opt" type="button" data-choice="2"><span class="wg-opt__key" aria-hidden="true">C</span><span class="wg-opt__label">Flag Day</span></button><button class="wg-opt tv-opt" type="button" data-choice="3"><span class="wg-opt__key" aria-hidden="true">D</span><span class="wg-opt__label">Arbor Day</span></button></div>
@@ -94,10 +109,12 @@
             <p class="tv-fact" id="tv-fact"></p>
             <button class="btn btn--gold tv-nextq" type="button" id="tv-nextq">Next Question</button>
           </div>
+          </div>
           <p class="wg-msg" id="tv-msg" role="status" aria-live="polite"></p>
           <noscript><p class="wg-msg">This quiz needs JavaScript to check answers.</p></noscript>
         </section>
         <section class="tv-card tv-score" id="tv-score" hidden aria-labelledby="tv-score-num">
+          <p class="tv-score__timesup" id="tv-score-timesup" hidden>Time’s up! Here’s how you did.</p>
           <p class="tv-score__kicker" id="tv-score-kicker">Your Score</p>
           <p class="tv-score__num" id="tv-score-num"></p>
           <p class="tv-score__row" id="tv-score-row" aria-hidden="true"></p>
@@ -118,6 +135,7 @@
             <h2 class="wg-section__title" id="tv-how-title">How to Play</h2>
             <ul class="wg-how__list">
               <li><strong>Five questions, four choices each.</strong> Tap an answer to lock it in. Green means right, red means wrong, and every answer comes with a quick fun fact.</li>
+              <li><strong>Sixty seconds on the clock.</strong> A bar at the top counts down from 60. If time runs out, any questions you haven’t answered count as missed.</li>
               <li><strong>One try per quiz.</strong> Your score is saved on this device, so come back next Friday for a new one.</li>
               <li><strong>Share without spoilers.</strong> Your scorecard shows colored dots, not the questions or answers.</li>
             </ul>
