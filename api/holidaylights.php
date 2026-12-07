@@ -62,8 +62,23 @@ $email = vl_clean((string)($_POST['contact_email'] ?? ''), HL_EMAIL_MAX);
 
 if (!isset(HL_HOLIDAYS[$holiday])) hl_done(false, 'error', 'Please choose Christmas or Halloween.', 400);
 if (!isset(HL_TOWNS[$town])) hl_done(false, 'error', 'Please choose a town: Batavia, Geneva or St. Charles.', 400);
-if (!in_array($mode, ['exact', 'street'], true)) hl_done(false, 'error', 'Please choose Exact address or Street and town only.', 400);
-if ($mode === 'exact') {
+if (!in_array($mode, ['exact', 'street', 'hood'], true)) hl_done(false, 'error', 'Please choose Exact address, Street and town only, or Whole neighborhood.', 400);
+$hoodName = '';
+$area = null;
+$pin = null;
+if ($mode === 'hood') {
+    // Whole neighborhood: a name plus an outline drawn on the map. No house number, no homeowner checkbox.
+    $hoodName = vl_clean((string)($_POST['neighborhood'] ?? ''), HL_HOOD_NAME_MAX);
+    if (mb_strlen($hoodName) < 3) hl_done(false, 'error', 'Please enter the neighborhood name, like Mill Creek.', 400);
+    if (preg_match('/^\s*\d/u', $hoodName) || preg_match('/\d{3,}/u', $hoodName)) hl_done(false, 'error', 'Please enter just the neighborhood name, like Mill Creek, without a house number.', 400);
+    if ($cross !== '' && preg_match('/^\d/', $cross)) $cross = '';
+    $chk = hl_check_area((string)($_POST['area'] ?? ''), $town);
+    if (!$chk['ok']) hl_done(false, 'error', (string)$chk['message'], 400);
+    $area = $chk;
+    $line = $street;
+    $label = $hoodName;
+    $cross = '';
+} elseif ($mode === 'exact') {
     if (!preg_match('/^\d{1,6}\s+\S+/u', $addr)) hl_done(false, 'error', 'Please enter the street address with the house number, like 123 Main Street. Or choose "Street and town only".', 400);
     $line = $addr;
     $label = $addr;
@@ -73,6 +88,15 @@ if ($mode === 'exact') {
     if ($cross !== '' && mb_strtolower($cross) === mb_strtolower($street)) $cross = '';
     $line = $street;
     $label = $street;
+}
+if ($mode !== 'hood') {
+    // Optional pin dropped on the map (single display): it places the listing, after an in-town check.
+    try { $pin = hl_parse_pin($_POST['pin_lat'] ?? '', $_POST['pin_lng'] ?? ''); } catch (InvalidArgumentException $e) { hl_done(false, 'error', $e->getMessage(), 400); }
+    if ($pin !== null) {
+        $pc = hl_point_check($pin[0], $pin[1], $town);
+        if (!$pc['ok']) hl_done(false, 'error', (string)$pc['message'], 400);
+        $pinUnverified = !empty($pc['unverified']);
+    }
 }
 if (mb_strlen($desc) < 15) hl_done(false, 'error', 'Please describe the display in a sentence or two (at least 15 characters).', 400);
 if (mb_strlen($viewing) < 3) hl_done(false, 'error', 'Please tell us the best viewing hours or dates, like "Nightly 5 to 10 PM".', 400);
@@ -116,19 +140,37 @@ try {
     $ipHash = poll_hmac($ip, 'hl');
     if (!hl_rate_ok($pdo, $ipHash)) hl_done(false, 'error', 'You can add up to three displays a day. Please come back tomorrow.', 429);
 
-    // Location check: must geocode inside the chosen town.
-    $geo = hl_geocode($pdo, $mode, $line, $town, $mode === 'street' ? $cross : '');
+    // Location check: a neighborhood outline or dropped pin was already checked against the town boundary; otherwise geocode inside the chosen town.
     $lat = $lng = null;
     $precision = 'street';
     $status = $reason === null ? 'new' : 'held';
-    if ($geo['ok']) {
-        $lat = $geo['lat']; $lng = $geo['lng']; $precision = $geo['precision'];
-    } elseif ($geo['code'] === 'unavailable') {
-        // Map service down: keep the listing, hold it so the box can place it later (holiday_lights.py geocode ID).
-        $status = 'held';
-        $reason = $reason ?? 'location not placed yet (map service unavailable)';
+    if ($mode === 'hood') {
+        [$lat, $lng] = $area['centroid'];
+        $precision = 'area';
+        if (!empty($area['unverified'])) { $status = 'held'; $reason = $reason ?? 'town boundary file unavailable: check the outline is inside ' . HL_TOWNS[$town]; }
+    } elseif ($pin !== null) {
+        [$lat, $lng] = $pin;
+        $precision = $mode === 'exact' ? 'exact' : 'street';
+        if (!empty($pinUnverified)) { $status = 'held'; $reason = $reason ?? 'town boundary file unavailable: check the pin is inside ' . HL_TOWNS[$town]; }
+        if ($mode === 'exact') {
+            // Sanity check the dropped pin against the typed address (soft: only holds for a look).
+            $g2 = hl_geocode($pdo, $mode, $line, $town, '');
+            if ($g2['ok'] && hl_distance_m($lat, $lng, (float)$g2['lat'], (float)$g2['lng']) > HL_PIN_MISMATCH_M) {
+                $status = 'held';
+                $reason = $reason ?? 'pin is about ' . (int)round(hl_distance_m($lat, $lng, (float)$g2['lat'], (float)$g2['lng']), -1) . ' m from the typed address: check the location';
+            }
+        }
     } else {
-        hl_done(false, 'error', (string)$geo['message'], 400);
+        $geo = hl_geocode($pdo, $mode, $line, $town, $mode === 'street' ? $cross : '');
+        if ($geo['ok']) {
+            $lat = $geo['lat']; $lng = $geo['lng']; $precision = $geo['precision'];
+        } elseif ($geo['code'] === 'unavailable') {
+            // Map service down: keep the listing, hold it so the box can place it later (holiday_lights.py geocode ID).
+            $status = 'held';
+            $reason = $reason ?? 'location not placed yet (map service unavailable)';
+        } else {
+            hl_done(false, 'error', (string)$geo['message'], 400);
+        }
     }
 
     $ref = null; $sha = null; $w = 0; $h = 0;
@@ -156,11 +198,12 @@ try {
     $crossStore = ($mode === 'street' && $cross !== '') ? $cross : null;
     $st = $pdo->prepare('INSERT INTO holiday_lights
         (holiday, town, mode, address, street, cross_street, label, description, viewing, x_music, x_donation, x_walk, lat, lng, precision_kind, geo_town,
-         photo_ref, file_sha, width, height, contact_email, removal_hash, season_year, ip_hash, status, hold_reason, is_test)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
-    $st->execute([$holiday, $town, $mode, $mode === 'exact' ? $addr : null, $mode === 'street' ? $street : null, $crossStore, $label, $desc, $viewing,
-        $music !== '' ? $music : null, $donation !== '' ? $donation : null, $walk, $lat, $lng, $precision, $geo['ok'] ? $town : null,
-        $ref, $sha, $w, $h, $email, hash('sha256', $token), $season, $ipHash, $status, $reason, $isTest]);
+         photo_ref, file_sha, width, height, contact_email, removal_hash, season_year, ip_hash, status, hold_reason, is_test, area_json, pin_used)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+    $st->execute([$holiday, $town, $mode, $mode === 'exact' ? $addr : null, ($mode === 'street' || ($mode === 'hood' && $street !== '')) ? $street : null, $crossStore, $label, $desc, $viewing,
+        $music !== '' ? $music : null, $donation !== '' ? $donation : null, $walk, $lat, $lng, $precision, $lat !== null ? $town : null,
+        $ref, $sha, $w, $h, $email, hash('sha256', $token), $season, $ipHash, $status, $reason, $isTest,
+        $mode === 'hood' ? json_encode($area['pts']) : null, ($mode !== 'hood' && $pin !== null) ? 1 : 0]);
     $id = (int)$pdo->lastInsertId();
     legal_consent_record($pdo, 'holiday-lights', (string)$id, $ipHash);
     hl_queue_webhook($pdo, $id, 'listing');
@@ -171,7 +214,7 @@ try {
         nl_init_schema($pdo);
         $townName = HL_TOWNS[$town];
         nl_send_mail($pdo, $email, 'Your Holiday Lights listing: private removal link',
-            "Hello,\n\nThanks for adding your " . HL_HOLIDAYS[$holiday] . " display (" . $label . ", " . $townName . ") to the Fox Valley Daily Digest Holiday Lights map.\n\n"
+            "Hello,\n\nThanks for adding your " . HL_HOLIDAYS[$holiday] . ($mode === 'hood' ? " neighborhood" : " display") . " (" . $label . ", " . $townName . ") to the Fox Valley Daily Digest Holiday Lights map.\n\n"
             . "We look over every listing before it goes on the map. If you ever want to take your listing down, open this private link and confirm. Please do not share it:\n\n"
             . $removeUrl . "\n\nYour email is never shown on the site.\n\nFox Valley Daily Digest\nBatavia · Geneva · St. Charles\n" . HL_SITE . "/holiday-lights/\n");
     } catch (Throwable $e) {
@@ -184,6 +227,6 @@ try {
     if ($tmp !== '') @unlink($tmp);
 }
 $msg = $status === 'held' ? HL_HELD_THANKS : HL_THANKS;
-$extra = ['remove_url' => $removeUrl, 'precision' => $precision];
+$extra = ['remove_url' => $removeUrl, 'precision' => $precision, 'kind' => $mode === 'hood' ? 'neighborhood' : 'display'];
 if ($isTest) hl_done(true, 'quiet', $msg, 200, $extra);
 hl_done(true, $status === 'held' ? 'held' : 'received', $msg, 200, $extra);

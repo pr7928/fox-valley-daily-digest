@@ -83,6 +83,7 @@ if ($action === 'set_fields') {
 if ($action === 'geocode') {
     $row = $get($pdo, $id);
     if (!$row) poll_json(['ok' => false, 'error' => 'Not found'], 404);
+    if ((string)$row['mode'] === 'hood') poll_json(['ok' => false, 'error' => 'A neighborhood is placed by the outline its submitter drew, so there is nothing to geocode.'], 422);
     $line = (string)($row['mode'] === 'exact' ? $row['address'] : $row['street']);
     $geo = hl_geocode($pdo, (string)$row['mode'], $line, (string)$row['town'], (string)($row['cross_street'] ?? ''));
     if (!$geo['ok']) poll_json(['ok' => false, 'error' => $geo['code'] . ': ' . $geo['message']], 422);

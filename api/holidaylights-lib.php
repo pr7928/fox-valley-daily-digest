@@ -39,6 +39,13 @@ const HL_BURST_MAX = 5;
 const HL_BURST_WINDOW = 3600;
 const HL_PHOTO_MAX_BYTES = 10485760;
 const HL_PHOTO_MIN_EDGE = 300;
+const HL_HOOD_NAME_MAX = 60;
+const HL_HOOD_MIN_PTS = 3;
+const HL_HOOD_MAX_PTS = 30;
+const HL_HOOD_MAX_M2 = 2500000;     // about 2.5 square km
+const HL_HOOD_MIN_M2 = 1500;        // too small to be an area (a line or a dot)
+const HL_TOWN_TOL_M = 250;          // a point this close to the chosen town's edge still counts as in town
+const HL_PIN_MISMATCH_M = 600;      // exact address vs dropped pin farther apart than this is held for a look
 const HL_STATUSES = ['new', 'published', 'held', 'rejected', 'removed'];
 const HL_SITE = 'https://foxvalleydailydigest.com';
 const HL_BOUNDS = ['s' => 41.80, 'n' => 41.99, 'w' => -88.45, 'e' => -88.20];
@@ -110,6 +117,10 @@ function hl_init_schema(PDO $pdo): void {
     try {
         $pdo->exec("ALTER TABLE holiday_lights ADD COLUMN cross_street VARCHAR(60) NULL AFTER street");
     } catch (Throwable $e) { /* already present on existing databases */ }
+    foreach (["ALTER TABLE holiday_lights ADD COLUMN area_json TEXT NULL",
+              "ALTER TABLE holiday_lights ADD COLUMN pin_used TINYINT(1) NOT NULL DEFAULT 0"] as $alter) {
+        try { $pdo->exec($alter); } catch (Throwable $e) { /* already present */ }
+    }
 }
 
 /* ------------------------------------------------------------------ seasons */
@@ -323,6 +334,177 @@ function hl_geocode(PDO $pdo, string $mode, string $line, string $townSlug, stri
     return ['ok' => false, 'code' => 'notfound', 'town' => '', 'message' => 'We could not find that ' . ($mode === 'exact' ? 'address' : 'street') . ' in ' . $townName . '. Please check the spelling.'];
 }
 
+/* ------------------------------------------------------------------ map placement: pins and neighborhood outlines */
+
+/** Municipal boundaries (OpenStreetMap): data/holiday-lights-towns.json => ['towns' => slug => [ring => [[lat,lng],...]]]. */
+function hl_towns_geo(): ?array {
+    static $g = false;
+    if ($g !== false) return $g;
+    $path = hl_docroot() . '/data/holiday-lights-towns.json';
+    $raw = is_readable($path) ? json_decode((string)file_get_contents($path), true) : null;
+    $g = (is_array($raw) && is_array($raw['towns'] ?? null)) ? $raw['towns'] : null;
+    return $g;
+}
+
+function hl_in_ring(float $lat, float $lng, array $ring): bool {
+    $in = false;
+    $n = count($ring);
+    for ($i = 0, $j = $n - 1; $i < $n; $j = $i++) {
+        $yi = (float)$ring[$i][0]; $xi = (float)$ring[$i][1];
+        $yj = (float)$ring[$j][0]; $xj = (float)$ring[$j][1];
+        if ((($yi > $lat) !== ($yj > $lat)) && ($lng < ($xj - $xi) * ($lat - $yi) / (($yj - $yi) ?: 1e-12) + $xi)) $in = !$in;
+    }
+    return $in;
+}
+
+/** Distance in meters from a point to the nearest edge of a ring. */
+function hl_ring_dist_m(float $lat, float $lng, array $ring): float {
+    $kx = 111320.0 * cos(deg2rad($lat)); $ky = 110540.0;
+    $best = INF;
+    $n = count($ring);
+    for ($i = 0, $j = $n - 1; $i < $n; $j = $i++) {
+        $ax = ((float)$ring[$j][1] - $lng) * $kx; $ay = ((float)$ring[$j][0] - $lat) * $ky;
+        $bx = ((float)$ring[$i][1] - $lng) * $kx; $by = ((float)$ring[$i][0] - $lat) * $ky;
+        $dx = $bx - $ax; $dy = $by - $ay;
+        $len2 = $dx * $dx + $dy * $dy;
+        $t = $len2 > 0 ? max(0.0, min(1.0, -($ax * $dx + $ay * $dy) / $len2)) : 0.0;
+        $px = $ax + $t * $dx; $py = $ay + $t * $dy;
+        $d = sqrt($px * $px + $py * $py);
+        if ($d < $best) $best = $d;
+    }
+    return $best;
+}
+
+/**
+ * Is this point in the chosen town (or within HL_TOWN_TOL_M of its edge)?
+ * Returns ['ok'=>true] | ['ok'=>true,'unverified'=>true] (no boundary file) | ['ok'=>false,'code'=>'wrongtown'|'outside','town'=>slug,'message'=>...]
+ */
+function hl_point_check(float $lat, float $lng, string $townSlug): array {
+    if ($lat < HL_BOUNDS['s'] || $lat > HL_BOUNDS['n'] || $lng < HL_BOUNDS['w'] || $lng > HL_BOUNDS['e']) {
+        return ['ok' => false, 'code' => 'outside', 'town' => '', 'message' => 'Holiday Lights lists displays in Batavia, Geneva and St. Charles only, and part of what you marked on the map looks like it is somewhere else.'];
+    }
+    $g = hl_towns_geo();
+    if ($g === null || !isset($g[$townSlug])) return ['ok' => true, 'unverified' => true];
+    foreach ($g[$townSlug] as $ring) if (hl_in_ring($lat, $lng, $ring)) return ['ok' => true];
+    foreach ($g as $slug => $rings) {
+        if ($slug === $townSlug || !isset(HL_TOWNS[$slug])) continue;
+        foreach ($rings as $ring) {
+            if (hl_in_ring($lat, $lng, $ring)) {
+                return ['ok' => false, 'code' => 'wrongtown', 'town' => $slug, 'message' => 'Part of what you marked on the map looks like it is in ' . HL_TOWNS[$slug] . ', not ' . HL_TOWNS[$townSlug] . '. Please choose the right town, or keep everything inside one town.'];
+            }
+        }
+    }
+    foreach ($g[$townSlug] as $ring) if (hl_ring_dist_m($lat, $lng, $ring) <= HL_TOWN_TOL_M) return ['ok' => true];
+    return ['ok' => false, 'code' => 'outside', 'town' => '', 'message' => 'Part of what you marked on the map looks like it is outside ' . HL_TOWNS[$townSlug] . '. Holiday Lights lists displays in Batavia, Geneva and St. Charles only.'];
+}
+
+/** Parse a dropped pin. Returns [lat, lng] or null when absent; throws InvalidArgumentException when present but bad. */
+function hl_parse_pin($latRaw, $lngRaw): ?array {
+    $latRaw = trim((string)$latRaw); $lngRaw = trim((string)$lngRaw);
+    if ($latRaw === '' && $lngRaw === '') return null;
+    if (!is_numeric($latRaw) || !is_numeric($lngRaw)) throw new InvalidArgumentException('The pin on the map did not come through. Please drop it again.');
+    return [round((float)$latRaw, 6), round((float)$lngRaw, 6)];
+}
+
+/** Parse a neighborhood outline from JSON [[lat,lng],...]. Returns list of [lat,lng] (6 decimals, repeated closing point dropped). Throws InvalidArgumentException with a reader-friendly message. */
+function hl_parse_area(string $json): array {
+    $d = json_decode($json, true);
+    if (!is_array($d) || !isset($d[0]) || !is_array($d[0])) throw new InvalidArgumentException('Please outline the neighborhood on the map: tap at least three points around it, then choose Finish outline.');
+    if (count($d) > HL_HOOD_MAX_PTS + 1) throw new InvalidArgumentException('That outline has too many points. Please use ' . HL_HOOD_MAX_PTS . ' or fewer.');
+    $pts = [];
+    foreach ($d as $p) {
+        if (!is_array($p) || count($p) !== 2 || !is_numeric($p[0] ?? null) || !is_numeric($p[1] ?? null)) throw new InvalidArgumentException('The outline on the map did not come through. Please draw it again.');
+        $lat = round((float)$p[0], 6); $lng = round((float)$p[1], 6);
+        if ($lat < -90 || $lat > 90 || $lng < -180 || $lng > 180) throw new InvalidArgumentException('The outline on the map did not come through. Please draw it again.');
+        if ($pts && $pts[count($pts) - 1] === [$lat, $lng]) continue;
+        $pts[] = [$lat, $lng];
+    }
+    if (count($pts) > 1 && $pts[0] === $pts[count($pts) - 1]) array_pop($pts);
+    if (count($pts) < HL_HOOD_MIN_PTS) throw new InvalidArgumentException('Please outline the neighborhood with at least three different points, then choose Finish outline.');
+    if (count($pts) > HL_HOOD_MAX_PTS) throw new InvalidArgumentException('That outline has too many points. Please use ' . HL_HOOD_MAX_PTS . ' or fewer.');
+    return $pts;
+}
+
+/** Local projection to meters around the polygon's first vertex. */
+function hl_project(array $pts): array {
+    $lat0 = (float)$pts[0][0]; $lng0 = (float)$pts[0][1];
+    $kx = 111320.0 * cos(deg2rad($lat0)); $ky = 110540.0;
+    return array_map(static fn($p) => [((float)$p[1] - $lng0) * $kx, ((float)$p[0] - $lat0) * $ky], $pts);
+}
+
+/** Polygon area in square meters. */
+function hl_poly_area_m2(array $pts): float {
+    $q = hl_project($pts); $n = count($q); $a = 0.0;
+    for ($i = 0, $j = $n - 1; $i < $n; $j = $i++) $a += $q[$j][0] * $q[$i][1] - $q[$i][0] * $q[$j][1];
+    return abs($a) / 2.0;
+}
+
+/** Area centroid [lat, lng] (falls back to the vertex average for a degenerate shape). */
+function hl_poly_centroid(array $pts): array {
+    $q = hl_project($pts); $n = count($q); $a = 0.0; $cx = 0.0; $cy = 0.0;
+    for ($i = 0, $j = $n - 1; $i < $n; $j = $i++) {
+        $f = $q[$j][0] * $q[$i][1] - $q[$i][0] * $q[$j][1];
+        $a += $f; $cx += ($q[$j][0] + $q[$i][0]) * $f; $cy += ($q[$j][1] + $q[$i][1]) * $f;
+    }
+    $lat0 = (float)$pts[0][0]; $lng0 = (float)$pts[0][1];
+    if (abs($a) < 1e-6) {
+        $sy = array_sum(array_column($pts, 0)) / $n; $sx = array_sum(array_column($pts, 1)) / $n;
+        return [round($sy, 6), round($sx, 6)];
+    }
+    $cx /= (3 * $a); $cy /= (3 * $a);
+    return [round($lat0 + $cy / 110540.0, 6), round($lng0 + $cx / (111320.0 * cos(deg2rad($lat0))), 6)];
+}
+
+/** Basic self-intersection test: any two non-adjacent edges that cross. */
+function hl_poly_self_intersects(array $pts): bool {
+    $q = hl_project($pts); $n = count($q);
+    $orient = static fn($a, $b, $c) => ($b[0] - $a[0]) * ($c[1] - $a[1]) - ($b[1] - $a[1]) * ($c[0] - $a[0]);
+    for ($i = 0; $i < $n; $i++) {
+        $a = $q[$i]; $b = $q[($i + 1) % $n];
+        for ($j = $i + 1; $j < $n; $j++) {
+            if ($j === $i || ($j + 1) % $n === $i || ($i + 1) % $n === $j) continue;
+            $c = $q[$j]; $d = $q[($j + 1) % $n];
+            $o1 = $orient($a, $b, $c); $o2 = $orient($a, $b, $d); $o3 = $orient($c, $d, $a); $o4 = $orient($c, $d, $b);
+            if ((($o1 > 0) !== ($o2 > 0)) && (($o3 > 0) !== ($o4 > 0)) && $o1 != 0 && $o2 != 0 && $o3 != 0 && $o4 != 0) return true;
+            if (abs($o1) < 1e-9 || abs($o2) < 1e-9 || abs($o3) < 1e-9 || abs($o4) < 1e-9) {
+                // collinear touching counts when the segments overlap
+                $on = static fn($p, $r, $s) => min($p[0], $r[0]) - 1e-9 <= $s[0] && $s[0] <= max($p[0], $r[0]) + 1e-9 && min($p[1], $r[1]) - 1e-9 <= $s[1] && $s[1] <= max($p[1], $r[1]) + 1e-9;
+                if ((abs($o1) < 1e-9 && $on($a, $b, $c)) || (abs($o2) < 1e-9 && $on($a, $b, $d)) || (abs($o3) < 1e-9 && $on($c, $d, $a)) || (abs($o4) < 1e-9 && $on($c, $d, $b))) return true;
+            }
+        }
+    }
+    return false;
+}
+
+/** Validate a neighborhood outline for a town. Returns ['ok'=>true,'pts'=>..,'centroid'=>[lat,lng],'m2'=>float,'unverified'=>bool] or ['ok'=>false,'message'=>..]. */
+function hl_check_area(string $json, string $townSlug): array {
+    try { $pts = hl_parse_area($json); } catch (InvalidArgumentException $e) { return ['ok' => false, 'message' => $e->getMessage()]; }
+    $m2 = hl_poly_area_m2($pts);
+    if ($m2 > HL_HOOD_MAX_M2) return ['ok' => false, 'message' => 'That outline is too large for one neighborhood (the limit is about 2.5 square kilometers, roughly a mile across). Please outline a smaller area, or add a few separate neighborhoods.'];
+    if (hl_poly_self_intersects($pts)) return ['ok' => false, 'message' => 'The outline crosses over itself. Please choose Clear and trace around the neighborhood without crossing lines.'];
+    if ($m2 < HL_HOOD_MIN_M2) return ['ok' => false, 'message' => 'That outline is too small to be an area. Please spread the points out around the neighborhood.'];
+    $centroid = hl_poly_centroid($pts);
+    $unverified = false;
+    foreach (array_merge($pts, [$centroid]) as $p) {
+        $c = hl_point_check((float)$p[0], (float)$p[1], $townSlug);
+        if (!$c['ok']) return ['ok' => false, 'message' => (string)$c['message']];
+        if (!empty($c['unverified'])) $unverified = true;
+    }
+    return ['ok' => true, 'pts' => $pts, 'centroid' => $centroid, 'm2' => $m2, 'unverified' => $unverified];
+}
+
+function hl_distance_m(float $lat1, float $lng1, float $lat2, float $lng2): float {
+    $kx = 111320.0 * cos(deg2rad(($lat1 + $lat2) / 2)); $ky = 110540.0;
+    return sqrt((($lng2 - $lng1) * $kx) ** 2 + (($lat2 - $lat1) * $ky) ** 2);
+}
+
+/** Decoded outline stored on a row, or null. */
+function hl_row_area(array $r): ?array {
+    if ((string)($r['mode'] ?? '') !== 'hood' || empty($r['area_json'])) return null;
+    $d = json_decode((string)$r['area_json'], true);
+    return is_array($d) && count($d) >= HL_HOOD_MIN_PTS ? $d : null;
+}
+
 /* ------------------------------------------------------------------ rows */
 
 function hl_docroot(): string {
@@ -345,7 +527,8 @@ function hl_public_row(array $r): array {
         'id' => 'c' . (int)$r['id'],
         'holiday' => (string)$r['holiday'],
         'town' => (string)$r['town'],
-        'mode' => (string)$r['precision_kind'] === 'exact' ? 'exact' : 'general',
+        'mode' => (string)($r['mode'] ?? '') === 'hood' ? 'neighborhood' : ((string)$r['precision_kind'] === 'exact' ? 'exact' : 'general'),
+        'area' => hl_row_area($r),
         'label' => (string)$r['label'],
         'cross' => trim((string)($r['cross_street'] ?? '')),
         'lat' => $r['lat'] === null ? null : (float)$r['lat'],
@@ -370,6 +553,10 @@ function hl_admin_row(array $r): array {
         'street' => (string)($r['street'] ?? ''),
         'cross_street' => trim((string)($r['cross_street'] ?? '')),
         'has_photo' => !empty($r['photo_ref']),
+        'kind' => (string)$r['mode'] === 'hood' ? 'neighborhood' : 'display',
+        'pin_used' => (int)($r['pin_used'] ?? 0) === 1,
+        'area_points' => ($a = hl_row_area($r)) ? count($a) : 0,
+        'area_m2' => ($a ?? null) ? (int)round(hl_poly_area_m2($a)) : 0,
         'hold_reason' => (string)($r['hold_reason'] ?? ''),
         'verify_note' => (string)($r['verify_note'] ?? ''),
         'contact_email' => (string)($r['contact_email'] ?? ''),
@@ -482,7 +669,7 @@ function hl_queue_webhook(PDO $pdo, int $id, string $kind = 'listing'): void {
     try {
         aal_webhook_boot();
         $table = $kind === 'report' ? 'holiday_light_reports' : 'holiday_lights';
-        $st = $pdo->prepare("SELECT is_test, status FROM $table WHERE id = ?");
+        $st = $pdo->prepare("SELECT is_test, status" . ($kind === 'report' ? '' : ', mode') . " FROM $table WHERE id = ?");
         $st->execute([$id]);
         $row = $st->fetch(PDO::FETCH_ASSOC);
         if (!$row || (int)$row['is_test'] === 1) return;
@@ -490,7 +677,7 @@ function hl_queue_webhook(PDO $pdo, int $id, string $kind = 'listing'): void {
         $claim->execute([poll_now()->format('Y-m-d H:i:s'), $id]);
         if ($claim->rowCount() < 1) return;
         $GLOBALS['aal_pending_webhooks'] = (array)($GLOBALS['aal_pending_webhooks'] ?? []);
-        $GLOBALS['aal_pending_webhooks'][] = ['event' => 'holidaylights.submitted', 'kind' => $kind, 'id' => $id, 'status' => (string)$row['status']];
+        $GLOBALS['aal_pending_webhooks'][] = ['event' => 'holidaylights.submitted', 'kind' => ($kind === 'listing' && (string)($row['mode'] ?? '') === 'hood') ? 'neighborhood' : $kind, 'id' => $id, 'status' => (string)$row['status']];
     } catch (Throwable $e) {
         error_log('holiday lights webhook queue failed');
     }
