@@ -1158,6 +1158,10 @@ a.edition:hover {
   color: #fff;
   background: var(--city, var(--navy));
 }
+.sub__note {
+  margin: -0.25rem 0 0.55rem;
+  font-size: 0.88rem;
+}
 .story-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.65rem; }
 .story {
   background: #fff;

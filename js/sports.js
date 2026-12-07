@@ -41,6 +41,12 @@
   function tLabel(t) { if (!t) return 'Time TBA'; var h = +t.slice(0, 2), m = t.slice(3); return ((h % 12) || 12) + ':' + m + (h < 12 ? ' AM' : ' PM'); }
   function clock(iso) { var d = new Date(iso); return d.toLocaleTimeString('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' }) + ' CT'; }
   function today() { return ctDate(new Date()); }
+  // One rule for the sidebar count and the Today + Town filter: Central date, not canceled,
+  // each level is one game/meet, and a cross-listed game counts for both towns.
+  function isTodayGame(g, town) {
+    return !!g && g.d === today() && !g.canc && (!town || (g.ts && g.ts.indexOf(town) >= 0));
+  }
+  function todayGamesForTown(town) { return GAMES.filter(function (g) { return isTodayGame(g, town); }); }
 
   function short(sid) { return SCH[sid] ? SCH[sid].short : sid; }
   var NOT_TEAM = /invit|invite|tournament|tourney|classic|showcase|relays|\bmeet\b|\bbowl\b|\btba\b|\btbd\b|conference|sectional|regional|festival|competition/i;
@@ -74,7 +80,7 @@
     if (s.level && g.cl !== s.level) return false;
     if (s.kind && g.kind !== s.kind && !(s.kind === 'tournament' && g.kind === 'postseason')) return false;
     var t = today();
-    if (s.when === 'today' && g.d !== t) return false;
+    if (s.when === 'today' && !isTodayGame(g, s.town || '')) return false;
     if (s.when === 'week' && (g.d < t || g.d > addDays(t, 6))) return false;
     if (s.when === 'weekend') { var w = dow(t), fri = addDays(t, (5 - w + 7) % 7), sun = addDays(fri, 2); if (w === 6) { fri = addDays(t, -1); sun = addDays(t, 1); } if (w === 0) { fri = addDays(t, -2); sun = t; } if (g.d < fri || g.d > sun) return false; }
     if (s.when === 'range') { if (s.from && g.d < s.from) return false; if (s.to && g.d > s.to) return false; }
@@ -147,7 +153,7 @@
 
   function render() {
     var t = today(), f = GAMES.filter(matches);
-    var todayL = f.filter(function (g) { return g.d === t; }).slice().sort(byWhen);
+    var todayL = f.filter(function (g) { return g.d === t && !g.canc; }).slice().sort(byWhen);
     var up = f.filter(function (g) { return g.d > t; }).slice().sort(byWhen);
     var tour = f.filter(function (g) { return g.d >= t && (g.kind === 'tournament' || g.kind === 'postseason'); }).slice().sort(byWhen);
     var res = f.filter(function (g) { return (g.d < t || (g.d === t && g.res)) && (g.res || REPORTS[g.id]); }).slice().sort(byWhen).reverse();
@@ -208,8 +214,9 @@
   function sidebar() {
     var t = today(), ul = $('[data-sp-sidetowns]');
     if (ul) ul.innerHTML = Object.keys(TOWN).map(function (tw) {
-      var n = GAMES.filter(function (g) { return g.d === t && g.ts.indexOf(tw) >= 0 && !g.canc; }).length;
-      return '<li><button type="button" class="sp-linkbtn" data-sp-sidetown="' + tw + '">' + esc(TOWN[tw]) + '</button> <span>' + n + ' game' + (n === 1 ? '' : 's') + ' and meets today</span></li>';
+      var n = todayGamesForTown(tw).length;
+      var label = n === 1 ? '1 game or meet today' : (n + ' games and meets today');
+      return '<li><button type="button" class="sp-linkbtn" data-sp-sidetown="' + tw + '">' + esc(TOWN[tw]) + '</button> <span>' + label + '</span></li>';
     }).join('');
     var live = $('[data-sp-sidelive]'), empty = $('[data-sp-sidelive-empty]'), cut = Date.now() - 2 * 3600e3, seen = {}, items = [];
     ALLREP.forEach(function (r) { if (new Date(r.at).getTime() >= cut && !seen[r.game_id]) { seen[r.game_id] = 1; items.push(r); } });
@@ -479,7 +486,14 @@
         $('#report-score').scrollIntoView(); var h = $('#sp-f-h'); if (h) h.focus({ preventScroll: true }); return;
       }
     });
-    document.addEventListener('click', function (e) { var b = e.target.closest('[data-sp-sidetown]'); if (b) { setState('town', b.getAttribute('data-sp-sidetown')); $('#today').scrollIntoView(); } });
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-sp-sidetown]'); if (!b) return;
+      Object.keys(state).forEach(function (k) { state[k] = ''; });
+      state.town = b.getAttribute('data-sp-sidetown');
+      state.when = 'today';
+      syncControls(); writeState(); render();
+      var u = $('#today'); if (u) u.scrollIntoView();
+    });
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a[href="#today"]'); if (!a || !page.contains(a)) return;
       if (state.when || state.from || state.to) { state.when = state.from = state.to = ''; syncControls(); writeState(); render(); }

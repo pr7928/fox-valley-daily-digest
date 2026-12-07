@@ -2,12 +2,9 @@
 /**
  * Fox Valley School Sports: fan-reported scores and in-game updates (text only).
  *
- * PRIVATE PREVIEW (Paul, pt1019u, Dec 7, 2026; go-live only after he approves). While SPORTS_PREVIEW_ONLY is true:
- *   - sports-scores.php only accepts a POST, and only serves the feed, with the preview key (an HMAC of the pipeline token
- *     that only the private preview page carries), so nobody can write or read rows by hitting the endpoint directly;
- *   - every row is stamped is_preview = 1 (purge with the CLI `sports_hub.py purge-preview`);
- *   - no routine webhook and no ntfy push fire.
- * Go-live = set SPORTS_PREVIEW_ONLY false (webhook + ntfy constants are already true), see reports/sports-go-live.md.
+ * Live (Paul, pt1041u, Dec 7, 2026). SPORTS_PREVIEW_ONLY is false: the public /sports/ page can post and read the feed
+ * without a preview key. New rows are not stamped is_preview. Webhook event sportsscore.held and ntfy are on
+ * (never for TEST rows). See reports/sports-go-live.md.
  *
  * Statuses: published (shown at once, labeled "Fan reported"), held (word screen / unlisted game / odd score; NEVER shown until
  * someone publishes it), hidden (taken down), rejected. Official results from the schools always override fan reports (the page does it).
@@ -17,7 +14,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/profiles-lib.php';   // volunteer-lib (poll db, vl_* text helpers, webhook plumbing) + gtk_flags
 
-const SPORTS_PREVIEW_ONLY = true;
+const SPORTS_PREVIEW_ONLY = false;
 const SPORTS_WEBHOOK_ENABLED = true;   // event sportsscore.held, once per held row; never for TEST or preview rows
 const SPORTS_NTFY_ENABLED = true;      // push Paul a notification (posted = default, held = high); never TEST or preview
 const SPORTS_STATUSES = ['published', 'held', 'hidden', 'rejected'];
