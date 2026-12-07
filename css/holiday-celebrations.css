@@ -1,19 +1,25 @@
-/* Holiday Celebrations (/holiday-celebrations/), Paul pt957u, Dec. 6, 2026 */
+/* Holiday Celebrations (/holiday-celebrations/), Paul pt957u, Dec. 6, 2026; sidebar aligned with jump buttons, pt962u */
 html:has(body.hc-page) { scroll-behavior: auto !important; }
+/* Desktop: heading/lead stay in the left column; the first sidebar box
+   lines up with the top edge of the first row of gold holiday buttons. */
 body.hc-page .page-shell,
 body.hc-page .page-shell:not(.page-shell--section) {
-  display: grid; grid-template-columns: minmax(0, 1fr) var(--sidebar-w); grid-template-rows: auto;
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--sidebar-w); grid-template-rows: auto auto;
   column-gap: 1.5rem; row-gap: 0; align-items: start;
 }
+body.hc-page .page-shell > .hc-intro { grid-column: 1; grid-row: 1; min-width: 0; }
 body.hc-page .page-shell > .main-col,
-body.hc-page .page-shell:not(.page-shell--section) > .main-col { display: block; grid-column: 1; grid-row: 1; min-width: 0; }
+body.hc-page .page-shell:not(.page-shell--section) > .main-col { display: block; grid-column: 1; grid-row: 2; min-width: 0; }
 body.hc-page .page-shell > .sidebar,
-body.hc-page .page-shell:not(.page-shell--section) > .sidebar { grid-column: 2; grid-row: 1; min-width: 0; align-self: start; }
+body.hc-page .page-shell:not(.page-shell--section) > .sidebar { grid-column: 2; grid-row: 2; min-width: 0; align-self: start; margin-top: 0; }
 @media (max-width: 1023px) {
   body.hc-page .page-shell,
-  body.hc-page .page-shell:not(.page-shell--section) { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; }
+  body.hc-page .page-shell:not(.page-shell--section) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; row-gap: 1.5rem; }
+  body.hc-page .page-shell > .hc-intro { grid-column: 1; grid-row: 1; }
+  body.hc-page .page-shell > .main-col,
+  body.hc-page .page-shell:not(.page-shell--section) > .main-col { grid-column: 1; grid-row: 2; }
   body.hc-page .page-shell > .sidebar,
-  body.hc-page .page-shell:not(.page-shell--section) > .sidebar { grid-column: 1; grid-row: 2; }
+  body.hc-page .page-shell:not(.page-shell--section) > .sidebar { grid-column: 1; grid-row: 3; }
 }
 .hc-lead { margin: 0.4rem 0 1rem; font-size: 1.08rem; line-height: 1.55; color: var(--ink); }
 .hc-alerts { margin: 0 0 1.1rem; padding: 0.9rem 1.1rem; border: 2px solid #B54708; border-left-width: 8px; border-radius: var(--radius, 10px); background: #FFF4E5; color: #3D1F00; }
@@ -22,7 +28,7 @@ body.hc-page .page-shell:not(.page-shell--section) > .sidebar { grid-column: 2; 
 .hc-alerts__list { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; line-height: 1.45; }
 .hc-alerts__list a { color: inherit; font-weight: 700; }
 .hc-alerts__foot { margin: 0.5rem 0 0; font-size: 0.86rem; opacity: 0.9; }
-.hc-jump { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.2rem, 1fr)); gap: 0.5rem; margin: 0 0 1rem; }
+.hc-jump { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.2rem, 1fr)); gap: 0.5rem; margin: 0 0 1rem; } /* margin-top 0: top edge lines up with the first sidebar box */
 .hc-jump__btn { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.35rem 0.6rem; border-radius: 8px; background: var(--gold); color: var(--navy-deep); font: 800 0.9rem/1.15 var(--font-ui); text-align: center; text-decoration: none; box-shadow: 0 2px 0 var(--gold-deep); }
 .hc-jump__btn:hover, .hc-jump__btn:focus-visible { background: var(--gold-hover); color: var(--navy-deep); }
 .hc-jump__btn.is-empty { opacity: 0.45; }
