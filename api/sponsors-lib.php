@@ -50,6 +50,7 @@ const SPONSOR_BEST_TIMES = [
 const SPONSOR_PLACEMENTS = [
     'homepage' => 'Homepage Sponsor Strip',
     'newsletter' => 'Our Newsletters',
+    'midweek' => 'Midweek Bites Newsletter',
     'sections' => 'Specific Section Page(s)',
     'event' => 'Event/Seasonal Sponsorship',
     'sidebar-square' => 'Sidebar Ad (Square)',
@@ -60,6 +61,8 @@ const SPONSOR_PLACEMENTS = [
     'deals' => 'Local Deals Page Banner',
     'attractions' => 'Attractions Page Banner',
     'contractors' => 'Local Contractors Directory Sponsor',
+    'new-in-town' => 'New Businesses Page Banner',
+    'sports' => 'School Sports Presenting Sponsor',
 ];
 
 const SPONSOR_SECTIONS = [
