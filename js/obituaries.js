@@ -96,6 +96,28 @@
     if (back) back.addEventListener("click", function () { form.hidden = false; $("[data-obit-thanks]").hidden = true; });
   }
 
-  function boot() { initFilters(); pruneUpcoming(); initForm(); setInterval(pruneUpcoming, 60000); }
+  
+  function initDirectory() {
+    $$("[data-dir-section]").forEach(function (sec) {
+      var cards = $$("[data-dir-card]", sec), town = "all";
+      function run() {
+        var n = 0, towns = {};
+        cards.forEach(function (c) {
+          var ok = town === "all" || c.getAttribute("data-town") === town;
+          c.hidden = !ok; if (ok) { n++; towns[c.closest("[data-dir-town]") && c.closest("[data-dir-town]").getAttribute("data-dir-town")] = true; }
+        });
+        $$("[data-dir-town]", sec).forEach(function (g) { g.hidden = town !== "all" && !towns[g.getAttribute("data-dir-town")]; });
+        var e = $("[data-dir-empty]", sec); if (e) e.hidden = n > 0;
+      }
+      $$("[data-dir-town-btn]", sec).forEach(function (b) {
+        b.addEventListener("click", function () {
+          town = b.getAttribute("data-dir-town-btn");
+          $$("[data-dir-town-btn]", sec).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          run();
+        });
+      });
+    });
+  }
+  function boot() { initFilters(); pruneUpcoming(); initForm(); initDirectory(); setInterval(pruneUpcoming, 60000); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
