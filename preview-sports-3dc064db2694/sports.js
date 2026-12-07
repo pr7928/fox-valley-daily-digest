@@ -1,0 +1,316 @@
+/* Fox Valley School Sports: filters, game lists, live fan scores, share text. No social posting: Share only copies text or opens the device share sheet. */
+(function () {
+  'use strict';
+  var me = document.currentScript;
+  var DATA_URL = me && me.getAttribute('data-sp-data');
+  var API = me && me.getAttribute('data-sp-api');
+  var page, DATA, SCH = {}, GAMES = [], BYID = {}, REPORTS = {}, ALLREP = [], LASTID = 0, PK = '';
+  var PAGE = 40, shown = { upcoming: PAGE, tournaments: PAGE, results: PAGE };
+  var TOWN = { 'batavia': 'Batavia', 'geneva': 'Geneva', 'st-charles': 'St. Charles' };
+  var state = { town: '', school: '', sport: '', level: '', kind: '', when: '', from: '', to: '', q: '' };
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function ctDate(d) {
+    var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d || new Date());
+    var o = {}; p.forEach(function (x) { o[x.type] = x.value; }); return o.year + '-' + o.month + '-' + o.day;
+  }
+  function addDays(iso, n) { var d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function dow(iso) { return new Date(iso + 'T12:00:00Z').getUTCDay(); }
+  var MON = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
+  var DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  function dLabel(iso) { var d = new Date(iso + 'T12:00:00Z'); return DAY[d.getUTCDay()] + ', ' + MON[d.getUTCMonth()] + ' ' + d.getUTCDate(); }
+  function tLabel(t) { if (!t) return 'Time TBA'; var h = +t.slice(0, 2), m = t.slice(3); return ((h % 12) || 12) + ':' + m + (h < 12 ? ' AM' : ' PM'); }
+  function clock(iso) { var d = new Date(iso); return d.toLocaleTimeString('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' }) + ' CT'; }
+  function today() { return ctDate(new Date()); }
+
+  function short(sid) { return SCH[sid] ? SCH[sid].short : sid; }
+  var NOT_TEAM = /invit|invite|tournament|tourney|classic|showcase|relays|\bmeet\b|\bbowl\b|\btba\b|\btbd\b|conference|sectional|regional|festival|competition/i;
+  function h2h(g) { if (g.kind === 'game' || g.also) return true; var team = !!g.opp && !NOT_TEAM.test(g.opp); if (g.kind === 'tournament') return team; return g.kind === 'meet' && team && !NOT_TEAM.test(g.ttl || ''); }
+  function teams(g) { // [home, away] exactly as sports_hub.team_names()
+    var meN = short(g.sid), opp = g.also ? short(g.also.sid) : (g.opp || 'Opponent');
+    if (!h2h(g)) return [meN, g.ttl || g.opp || 'Field'];
+    return g.place === 'A' ? [opp, meN] : [meN, opp];
+  }
+  function matchup(g) {
+    var meN = short(g.sid);
+    if (h2h(g)) { var t = teams(g), nm = g.also ? short(g.also.sid) : (g.opp || 'TBA'); return (g.place ? esc(t[1]) + ' <span class="sp-at">at</span> ' + esc(t[0]) : esc(meN) + ' <span class="sp-at">vs</span> ' + esc(nm)) + (g.kind !== 'game' && g.ttl ? ' <span class="sp-at">· ' + esc(g.ttl) + '</span>' : ''); }
+    var also = g.also ? ' &amp; ' + esc(short(g.also.sid)) : '';
+    return esc(meN) + also + ' <span class="sp-at">·</span> ' + esc(g.ttl || (g.opp ? 'at ' + g.opp : 'Meet'));
+  }
+  function official(g) { // {h, a, txt}
+    var r = g.res; if (!r) return null;
+    if (r.txt) return { txt: r.txt, src: r.src };
+    if (r.us == null) return { txt: r.o === 'W' ? 'Won' : r.o === 'L' ? 'Lost' : 'Tied', src: r.src };
+    var homeIsMe = !h2h(g) || g.place !== 'A';
+    return { h: homeIsMe ? r.us : r.them, a: homeIsMe ? r.them : r.us, o: r.o, src: r.src, u: r.u };
+  }
+  function srcName(s) { return { school: 'school', Bound: 'Bound', MaxPreps: 'MaxPreps', ihsa: 'IHSA' }[s] || s; }
+  function latestFan(id) { var l = REPORTS[id]; return l && l.length ? l[0] : null; }
+
+  function matches(g) {
+    var s = state;
+    if (s.town && g.ts.indexOf(s.town) < 0) return false;
+    if (s.school && g.ss.indexOf(s.school) < 0) return false;
+    if (s.sport && g.sp !== s.sport) return false;
+    if (s.level && g.cl !== s.level) return false;
+    if (s.kind && g.kind !== s.kind && !(s.kind === 'tournament' && g.kind === 'postseason')) return false;
+    var t = today();
+    if (s.when === 'today' && g.d !== t) return false;
+    if (s.when === 'week' && (g.d < t || g.d > addDays(t, 6))) return false;
+    if (s.when === 'weekend') { var w = dow(t), fri = addDays(t, (5 - w + 7) % 7), sun = addDays(fri, 2); if (w === 6) { fri = addDays(t, -1); sun = addDays(t, 1); } if (w === 0) { fri = addDays(t, -2); sun = t; } if (g.d < fri || g.d > sun) return false; }
+    if (s.when === 'range') { if (s.from && g.d < s.from) return false; if (s.to && g.d > s.to) return false; }
+    if (s.q) { var hay = (g.sp + ' ' + g.lv + ' ' + g.opp + ' ' + (g.ttl || '') + ' ' + (g.loc || '') + ' ' + g.ss.map(short).join(' ')).toLowerCase(); if (hay.indexOf(s.q.toLowerCase()) < 0) return false; }
+    return true;
+  }
+
+  function shareText(g) {
+    var t = teams(g), o = official(g), f = latestFan(g.id), what = g.sp + ' (' + g.lv + ')', url = location.origin + location.pathname + '#g-' + g.id;
+    var line;
+    if (o && o.h != null) line = 'Final: ' + t[0] + ' ' + o.h + ', ' + t[1] + ' ' + o.a + ' · ' + what + ' · ' + dLabel(g.d);
+    else if (f) line = (f.period === 'Final' ? 'Final (fan reported): ' : 'Live (fan reported, ' + f.period + '): ') + t[0] + ' ' + f.h + ', ' + t[1] + ' ' + f.a + ' · ' + what;
+    else line = (g.d === today() ? 'Game day: ' : 'Coming up: ') + matchup(g).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&') + ' · ' + what + ' · ' + dLabel(g.d) + ', ' + tLabel(g.tm) + (g.loc ? ' at ' + g.loc : '');
+    return line + ' · Follow along on Fox Valley Daily Digest: ' + url;
+  }
+
+  function row(g) {
+    var t = today(), o = official(g), f = latestFan(g.id), tags = [];
+    var towns = g.ss.map(function (x) { return '<span class="sp-town sp-town--' + SCH[x].town + '">' + esc(short(x)) + '</span>'; }).join('');
+    if (g.kind === 'tournament') tags.push('Tournament / Invite');
+    if (g.kind === 'postseason') tags.push('IHSA Postseason');
+    if (g.kind === 'meet') tags.push('Meet');
+    if (g.conf) tags.push('DuKane opponent');
+    if (g.place === 'H' && !g.also) tags.push('Home');
+    if (g.place === 'A' && !g.also) tags.push('Away');
+    if (g.canc) tags.push('Canceled');
+    var res = '';
+    if (o) res = '<p class="sp-res sp-res--official">' + (o.h != null ? '<strong>Final' + (o.o ? ' · ' + esc(short(g.sid)) + ' ' + ({ W: 'won', L: 'lost', T: 'tied' }[o.o] || '') : '') + ':</strong> ' + esc(teams(g)[0]) + ' ' + o.h + ', ' + esc(teams(g)[1]) + ' ' + o.a : '<strong>Result:</strong> ' + esc(o.txt)) + ' <span class="sp-src">Official (' + esc(srcName(o.src)) + ')</span></p>';
+    if (f && !(o && o.h != null)) res += '<p class="sp-res sp-res--fan"><span class="sp-fan">Fan reported</span> <strong>' + esc(f.period) + ':</strong> ' + esc(f.hn || teams(g)[0]) + ' ' + f.h + ', ' + esc(f.an || teams(g)[1]) + ' ' + f.a + ' <span class="sp-src">' + esc(clock(f.at)) + (f.corrected ? ' · corrected' : '') + '</span></p>';
+    var hist = REPORTS[g.id] || [];
+    var histH = hist.length ? '<details class="sp-hist"><summary>' + hist.length + ' fan update' + (hist.length > 1 ? 's' : '') + (o && o.h != null ? ' during the game' : '') + '</summary><ul>' + hist.map(function (r) {
+      return '<li><span class="sp-src">' + esc(clock(r.at)) + '</span> ' + esc(r.period) + ': ' + r.h + '–' + r.a + (r.note ? ' · ' + esc(r.note) : '') + ' <span class="sp-src">' + esc(r.name || 'a fan') + '</span></li>';
+    }).join('') + '</ul></details>' : '';
+    var canReport = !g.canc && g.d <= t && g.d >= addDays(t, -3) && g.kind !== 'postseason';
+    return '<article class="sp-game' + (g.canc ? ' is-canc' : '') + (f && !o ? ' is-live' : '') + '" id="g-' + g.id + '">' +
+      '<div class="sp-when"><span class="sp-day">' + esc(dLabel(g.d)) + '</span><span class="sp-time">' + esc(tLabel(g.tm)) + '</span></div>' +
+      '<div class="sp-body"><p class="sp-meta">' + towns + '<span class="sp-sport">' + esc(g.sp) + '</span><span class="sp-lv">' + esc(g.lv) + '</span></p>' +
+      '<h3 class="sp-match">' + matchup(g) + '</h3>' +
+      (g.loc ? '<p class="sp-loc">' + esc(g.loc) + '</p>' : '') +
+      (tags.length ? '<p class="sp-tags">' + tags.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</p>' : '') + res + histH +
+      '<p class="sp-actions">' + (canReport ? '<button type="button" class="sp-linkbtn" data-sp-report="' + g.id + '">Report score</button>' : '') +
+      '<button type="button" class="sp-linkbtn" data-sp-share="' + g.id + '">Share</button>' +
+      '<a href="' + esc(g.url) + '" target="_blank" rel="noopener">Source</a>' + (g.also ? '<a href="' + esc(g.also.url) + '" target="_blank" rel="noopener">' + esc(short(g.also.sid)) + ' listing</a>' : '') + '</p></div></article>';
+  }
+
+  function renderList(name, list, more) {
+    var box = $('[data-sp-list="' + name + '"]'); if (!box) return;
+    var lim = shown[name] || 1e9, html = '', lastD = '';
+    list.slice(0, lim).forEach(function (g) {
+      if (name !== 'today' && g.d !== lastD) { html += '<h3 class="sp-date">' + esc(dLabel(g.d)) + '</h3>'; lastD = g.d; }
+      html += row(g);
+    });
+    box.innerHTML = html || '<p class="sp-empty">' + (name === 'today' ? 'No games or meets today match these filters.' : 'Nothing matches these filters.') + '</p>';
+    var btn = $('[data-sp-more="' + name + '"]');
+    if (btn) { btn.hidden = list.length <= lim; btn.textContent = 'Show more (' + (list.length - lim) + ' more)'; }
+  }
+
+  function render() {
+    var t = today(), f = GAMES.filter(matches);
+    var todayL = f.filter(function (g) { return g.d === t; });
+    var up = f.filter(function (g) { return g.d > t; });
+    var tour = f.filter(function (g) { return g.d >= t && (g.kind === 'tournament' || g.kind === 'postseason'); });
+    var res = f.filter(function (g) { return (g.d < t || (g.d === t && g.res)) && (g.res || REPORTS[g.id]); }).slice().reverse();
+    renderList('today', todayL); renderList('upcoming', up); renderList('tournaments', tour); renderList('results', res);
+    var c = $('[data-sp-count]'); if (c) c.textContent = todayL.length + ' today · ' + up.length + ' upcoming · ' + res.length + ' results';
+  }
+
+  function readState() {
+    var p = new URLSearchParams(location.search);
+    Object.keys(state).forEach(function (k) { state[k] = p.get(k) || ''; });
+  }
+  function writeState() {
+    var p = new URLSearchParams(location.search);
+    Object.keys(state).forEach(function (k) { if (state[k]) p.set(k, state[k]); else p.delete(k); });
+    var qs = p.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+  }
+  function syncControls() {
+    $$('[data-sp-town]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sp-town') === state.town ? 'true' : 'false'); });
+    ['school', 'sport', 'level', 'kind', 'when', 'from', 'to', 'q'].forEach(function (k) { var el = $('[data-sp-' + k + ']'); if (el) el.value = state[k]; });
+    $$('[data-sp-range]').forEach(function (el) { el.hidden = state.when !== 'range'; });
+    $$('[data-sp-school] option').forEach(function (o) { var tw = o.getAttribute('data-town'); o.hidden = !!(state.town && tw && tw !== state.town); });
+  }
+  function setState(k, v) { state[k] = v; if (k === 'school' && v && SCH[v]) state.town = ''; if (k === 'town' && state.school && SCH[state.school] && SCH[state.school].town !== v && v) state.school = ''; shown.upcoming = shown.tournaments = shown.results = PAGE; syncControls(); writeState(); render(); }
+
+  function schoolsHtml() {
+    var html = '';
+    Object.keys(TOWN).forEach(function (tw) {
+      html += '<div class="sp-town-block sp-town-block--' + tw + '"><h3 class="sp-town-h">' + esc(TOWN[tw]) + '</h3>';
+      DATA.schools.filter(function (s) { return s.town === tw; }).forEach(function (s) {
+        var n = GAMES.filter(function (g) { return g.ss.indexOf(s.id) >= 0 && g.d >= today(); }).length;
+        var teamsH = (s.teams || []).map(function (t) {
+          var link = (t.links || []).filter(function (l) { return l.ok !== false && !/\.pdf|forms\.gle|docs\.google|drive\.google/i.test(l.url); })[0];
+          return '<li><button type="button" class="sp-team" data-sp-team="' + esc(s.id) + '|' + esc(t.sp) + '">' + esc(t.sp) + '</button><span class="sp-team-lv">' + esc(t.levels.join(', ')) + '</span>' +
+            (link ? ' <a class="sp-team-site" href="' + esc(link.url) + '" target="_blank" rel="noopener">Team site</a>' : '') + '</li>';
+        }).join('');
+        var tier = s.tier === 'hs' ? 'High school' : s.tier === 'ms' ? 'Middle school' : 'Private school, grades 5–8';
+        html += '<details class="sp-school"' + (s.tier === 'hs' ? ' open' : '') + '><summary><span class="sp-school-n">' + esc(s.name) + '</span><span class="sp-school-m">' + esc([s.mascot, tier, s.conf].filter(Boolean).join(' · ')) + '</span>' +
+          '<span class="sp-school-c">' + (s.tier === 'private' ? 'No public schedule' : n + ' upcoming') + '</span></summary>' +
+          '<p class="sp-school-links">' + (s.site ? '<a href="' + esc(s.site) + '" target="_blank" rel="noopener">Official athletics site</a>' : '') +
+          (s.school_site ? '<a href="' + esc(s.school_site) + '" target="_blank" rel="noopener">School athletics page</a>' : '') +
+          (s.social && s.social.instagramUrl ? '<a href="' + esc(s.social.instagramUrl) + '" target="_blank" rel="noopener">Instagram</a>' : '') +
+          (s.tier !== 'private' ? '<button type="button" class="sp-linkbtn" data-sp-team="' + esc(s.id) + '|">All ' + esc(s.short) + ' games</button>' : '') + '</p>' +
+          (s.sports_note ? '<p class="sp-sub">' + esc(s.sports_note) + ' Fans can report these games with “A game that isn’t listed.”</p>' : '') +
+          (teamsH ? '<ul class="sp-teams">' + teamsH + '</ul>' : '') + '</details>';
+      });
+      html += '</div>';
+    });
+    return html;
+  }
+
+  function headsHtml() {
+    var h = DATA.headlines || [];
+    if (!h.length) return '<li class="sp-sub">No recent headlines naming our schools.</li>';
+    return h.map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title) + '</a> <span class="sp-src">' + esc(x.src) + (x.d ? ' · ' + esc(dLabel(x.d)) : '') + '</span></li>'; }).join('');
+  }
+
+  function sidebar() {
+    var t = today(), ul = $('[data-sp-sidetowns]');
+    if (ul) ul.innerHTML = Object.keys(TOWN).map(function (tw) {
+      var n = GAMES.filter(function (g) { return g.d === t && g.ts.indexOf(tw) >= 0 && !g.canc; }).length;
+      return '<li><button type="button" class="sp-linkbtn" data-sp-sidetown="' + tw + '">' + esc(TOWN[tw]) + '</button> <span>' + n + ' game' + (n === 1 ? '' : 's') + ' and meets today</span></li>';
+    }).join('');
+    var live = $('[data-sp-sidelive]'), empty = $('[data-sp-sidelive-empty]'), cut = Date.now() - 2 * 3600e3, seen = {}, items = [];
+    ALLREP.forEach(function (r) { if (new Date(r.at).getTime() >= cut && !seen[r.game_id]) { seen[r.game_id] = 1; items.push(r); } });
+    if (live) live.innerHTML = items.slice(0, 6).map(function (r) {
+      return '<li><a href="#g-' + esc(r.game_id) + '">' + esc((r.hn || '') + ' ' + r.h + ', ' + (r.an || '') + ' ' + r.a) + '</a><span>' + esc(r.period) + ' · ' + esc(clock(r.at)) + '</span></li>';
+    }).join('');
+    if (empty) empty.hidden = items.length > 0;
+  }
+
+  function ticker() {
+    var el = $('[data-sp-ticker]'); if (!el) return;
+    var t = today(), items = [];
+    ALLREP.slice(0, 8).forEach(function (r) { var g = BYID[r.game_id]; items.push('<li><span class="sp-fan">Fan</span> <a href="#g-' + esc(r.game_id) + '">' + esc((r.hn || '') + ' ' + r.h + ', ' + (r.an || '') + ' ' + r.a) + '</a> <span class="sp-src">' + esc((g ? g.sp + ' · ' : '') + r.period + ' · ' + clock(r.at)) + '</span></li>'); });
+    GAMES.filter(function (g) { return (g.d === t || g.d === addDays(t, -1)) && g.res && g.res.us != null; }).slice(-8).reverse().forEach(function (g) {
+      var o = official(g), tm = teams(g); items.push('<li><span class="sp-off">Final</span> <a href="#g-' + g.id + '">' + esc(tm[0] + ' ' + o.h + ', ' + tm[1] + ' ' + o.a) + '</a> <span class="sp-src">' + esc(g.sp + ' · ' + g.lv) + '</span></li>');
+    });
+    if (!items.length) { var nxt = GAMES.filter(function (g) { return g.d >= t && !g.canc; }).slice(0, 4); nxt.forEach(function (g) { items.push('<li><span class="sp-off">Next</span> <a href="#g-' + g.id + '">' + matchup(g) + '</a> <span class="sp-src">' + esc(g.sp + ' · ' + dLabel(g.d) + ' ' + tLabel(g.tm)) + '</span></li>'); }); }
+    el.innerHTML = items.join('') || '<li>No live updates yet today.</li>';
+  }
+
+  // ---------------------------------------------------------------- fan feed
+  function ingest(list, liveIds) {
+    list.forEach(function (r) { if (!ALLREP.some(function (x) { return x.id === r.id; })) ALLREP.push(r); if (r.id > LASTID) LASTID = r.id; });
+    if (liveIds) { var keep = {}; liveIds.forEach(function (i) { keep[i] = 1; }); ALLREP = ALLREP.filter(function (r) { return keep[r.id]; }); }
+    ALLREP.sort(function (a, b) { return b.id - a.id; });
+    REPORTS = {}; ALLREP.forEach(function (r) { (REPORTS[r.game_id] = REPORTS[r.game_id] || []).push(r); });
+  }
+  var busy = false;
+  function poll(full) {
+    if (!API || busy || document.hidden) return;
+    busy = true;
+    fetch(API + '?feed=1' + (PK ? '&pk=' + encodeURIComponent(PK) : '') + '&t=' + Date.now(), { headers: { Accept: 'application/json' }, credentials: 'same-origin', cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.ok) { ingest(d.reports || [], d.live_ids || []); render(); ticker(); sidebar(); } })
+      .catch(function () { })
+      .then(function () { busy = false; });
+  }
+
+  // ---------------------------------------------------------------- form
+  function fillGameSelect() {
+    var sel = $('[data-sp-fgame]'), ss = $('[data-sp-fschool]'); if (!sel) return;
+    var t = today(), sid = ss ? ss.value : '';
+    var list = GAMES.filter(function (g) { return !g.canc && g.kind !== 'postseason' && g.d <= t && g.d >= addDays(t, -2) && (!sid || g.ss.indexOf(sid) >= 0); }).reverse();
+    var cur = sel.value;
+    sel.innerHTML = '<option value="">Choose the game…</option>' + list.map(function (g) {
+      return '<option value="' + g.id + '">' + esc((g.d === t ? 'Today ' : dLabel(g.d) + ' ') + tLabel(g.tm) + ' · ' + g.sp + ' (' + g.lv + ') · ' + matchup(g).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&')) + '</option>';
+    }).join('') + '<option value="other">A game that isn’t listed…</option>';
+    if (cur && sel.querySelector('option[value="' + cur + '"]')) sel.value = cur;
+    labels();
+  }
+  function labels() {
+    var sel = $('[data-sp-fgame]'), g = sel && BYID[sel.value], o = $('[data-sp-other]');
+    if (o) o.hidden = !(sel && sel.value === 'other');
+    var tm = g ? teams(g) : ['Home', 'Away'];
+    if (g && !g.place && h2h(g)) tm = [short(g.sid), g.also ? short(g.also.sid) : (g.opp || 'Opponent')];
+    $('[data-sp-hl]').textContent = (g ? tm[0] : 'Home') + ' score';
+    $('[data-sp-al]').textContent = (g ? tm[1] : 'Away') + ' score';
+  }
+  function bindForm() {
+    var form = $('[data-sp-form]'); if (!form) return;
+    PK = (form.querySelector('[name="pk"]') || {}).value || '';
+    var started = $('[data-sp-started]'); if (started) started.value = String(Date.now());
+    var ss = $('[data-sp-fschool]');
+    if (ss) { ss.innerHTML = '<option value="">Any school</option>' + DATA.schools.filter(function (s) { return s.tier !== 'private'; }).map(function (s) { return '<option value="' + s.id + '">' + esc(s.short) + '</option>'; }).join(''); ss.addEventListener('change', fillGameSelect); }
+    $('[data-sp-fgame]').addEventListener('change', labels);
+    fillGameSelect();
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var msg = $('[data-sp-msg]'), btn = form.querySelector('button[type="submit"]');
+      if (!form.game_id.value) { msg.textContent = 'Please pick the game.'; return; }
+      if (!/^\d{1,3}$/.test(form.home_score.value) || !/^\d{1,3}$/.test(form.away_score.value)) { msg.textContent = 'Please enter both scores as numbers.'; return; }
+      if (!form.period.value) { msg.textContent = 'Please choose the game status.'; return; }
+      if (!form.agree.checked) { msg.textContent = 'Please check the box to confirm.'; return; }
+      btn.disabled = true; msg.textContent = 'Posting…';
+      fetch(API, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+        .then(function (r) { return r.json().catch(function () { return { ok: false, message: 'Something went wrong. Please try again.' }; }); })
+        .then(function (d) {
+          msg.textContent = d.message || d.error || (d.ok ? 'Thanks!' : 'Please try again.');
+          if (d.ok) { if (d.report) { ingest([d.report]); render(); ticker(); sidebar(); } form.home_score.value = ''; form.away_score.value = ''; form.note.value = ''; started.value = String(Date.now() - 3000); }
+        })
+        .catch(function () { msg.textContent = 'Could not reach the site. Please try again.'; })
+        .then(function () { btn.disabled = false; });
+    });
+  }
+
+  function copy(text, btn) {
+    function done() { var o = btn.textContent; btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = o; }, 1600); }
+    if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) { navigator.share({ text: text }).catch(function () { }); return; }
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, function () { prompt('Copy this:', text); }); return; }
+    prompt('Copy this:', text);
+  }
+
+  function bind() {
+    page.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-sp-town')) return setState('town', b.getAttribute('data-sp-town'));
+      if (b.hasAttribute('data-sp-more')) { var n = b.getAttribute('data-sp-more'); shown[n] += PAGE; render(); return; }
+      if (b.hasAttribute('data-sp-reset')) { Object.keys(state).forEach(function (k) { state[k] = ''; }); syncControls(); writeState(); render(); return; }
+      if (b.hasAttribute('data-sp-copylink')) return copy(location.href, b);
+      if (b.hasAttribute('data-sp-share')) { var g = BYID[b.getAttribute('data-sp-share')]; if (g) copy(shareText(g), b); return; }
+      if (b.hasAttribute('data-sp-team')) {
+        var p = b.getAttribute('data-sp-team').split('|'); state.town = ''; state.school = p[0]; state.sport = p[1] || ''; state.level = state.kind = state.when = state.q = '';
+        syncControls(); writeState(); render(); var u = $('#today'); if (u) u.scrollIntoView(); return;
+      }
+      if (b.hasAttribute('data-sp-report')) {
+        var id = b.getAttribute('data-sp-report'), gg = BYID[id], ss = $('[data-sp-fschool]');
+        if (ss) ss.value = gg ? gg.sid : ''; fillGameSelect(); $('[data-sp-fgame]').value = id; labels();
+        $('#report-score').scrollIntoView(); var h = $('#sp-f-h'); if (h) h.focus({ preventScroll: true }); return;
+      }
+    });
+    document.addEventListener('click', function (e) { var b = e.target.closest('[data-sp-sidetown]'); if (b) { setState('town', b.getAttribute('data-sp-sidetown')); $('#today').scrollIntoView(); } });
+    ['school', 'sport', 'level', 'kind', 'when', 'from', 'to'].forEach(function (k) { var el = $('[data-sp-' + k + ']'); if (el) el.addEventListener('change', function () { setState(k, el.value); }); });
+    var q = $('[data-sp-q]'), tmr; if (q) q.addEventListener('input', function () { clearTimeout(tmr); tmr = setTimeout(function () { setState('q', q.value.trim()); }, 220); });
+  }
+
+  function init() {
+    page = $('[data-sp-page]'); if (!page || !DATA_URL) return;
+    fetch(DATA_URL, { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d) {
+      DATA = d; d.schools.forEach(function (s) { SCH[s.id] = s; });
+      GAMES = d.games.map(function (g) {
+        g.ss = [g.sid].concat(g.also ? [g.also.sid] : []); g.ts = g.ss.map(function (x) { return SCH[x] ? SCH[x].town : ''; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+        g.t = g.ts[0]; g.cl = g.cl || g.lv; g.kind = g.kind || 'game'; g.src = g.src || 'snap'; g.opp = g.opp || '';
+        if (g.url && g.url.charAt(0) === '/') g.url = 'https://schools.snap.app' + g.url;
+        if (g.also && g.also.url && g.also.url.charAt(0) === '/') g.also.url = 'https://schools.snap.app' + g.also.url;
+        BYID[g.id] = g; return g; });
+      readState(); syncControls();
+      $('[data-sp-schools]').innerHTML = schoolsHtml(); $('[data-sp-heads]').innerHTML = headsHtml();
+      bind(); bindForm(); render(); ticker(); sidebar();
+      if (location.hash && location.hash.indexOf('#g-') === 0) { var el = $(location.hash); if (el) el.scrollIntoView(); }
+      poll(true); setInterval(poll, 30000);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) poll(); });
+    }).catch(function () { var c = $('[data-sp-count]'); if (c) c.textContent = 'The schedule could not load. Please refresh the page.'; });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
