@@ -21,23 +21,8 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:stc-santas-cottage-2026-12-06@foxvalleydailydigest.com
-DTSTAMP:20261207T025844Z
-DTSTART;TZID=America/Chicago:20261206T130000
-DTEND;TZID=America/Chicago:20261206T160000
-SUMMARY:Santa’s Cottage on 1st Street Plaza (St. Charles)
-LOCATION:Santa’s Cottage\, 1st Street Plaza\, downtown St. Charles\, 1st
-  Street Plaza\, St. Charles\, IL 60174
-DESCRIPTION:Saturdays and Sundays\, 1–4 p.m.\nKids can visit Santa at hi
- s cottage\, drop off letters\, share wish lists and take photos. Part of S
- t. Charles Holiday Homecoming.\nOfficial info: https://www.stcholidayhomec
- oming.com/\nCheck the organizer before you go. Listed by Fox Valley Daily 
- Digest: https://foxvalleydailydigest.com/holiday-celebrations/
-URL:https://www.stcholidayhomecoming.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:stc-santas-cottage-2026-12-12@foxvalleydailydigest.com
-DTSTAMP:20261207T025844Z
+DTSTAMP:20261207T102530Z
 DTSTART;TZID=America/Chicago:20261212T130000
 DTEND;TZID=America/Chicago:20261212T160000
 SUMMARY:Santa’s Cottage on 1st Street Plaza (St. Charles)
@@ -52,7 +37,7 @@ URL:https://www.stcholidayhomecoming.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:stc-santas-cottage-2026-12-13@foxvalleydailydigest.com
-DTSTAMP:20261207T025844Z
+DTSTAMP:20261207T102530Z
 DTSTART;TZID=America/Chicago:20261213T130000
 DTEND;TZID=America/Chicago:20261213T160000
 SUMMARY:Santa’s Cottage on 1st Street Plaza (St. Charles)
@@ -67,7 +52,7 @@ URL:https://www.stcholidayhomecoming.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:stc-santas-cottage-2026-12-19@foxvalleydailydigest.com
-DTSTAMP:20261207T025844Z
+DTSTAMP:20261207T102530Z
 DTSTART;TZID=America/Chicago:20261219T130000
 DTEND;TZID=America/Chicago:20261219T160000
 SUMMARY:Santa’s Cottage on 1st Street Plaza (St. Charles)
@@ -82,7 +67,7 @@ URL:https://www.stcholidayhomecoming.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:stc-santas-cottage-2026-12-20@foxvalleydailydigest.com
-DTSTAMP:20261207T025844Z
+DTSTAMP:20261207T102530Z
 DTSTART;TZID=America/Chicago:20261220T130000
 DTEND;TZID=America/Chicago:20261220T160000
 SUMMARY:Santa’s Cottage on 1st Street Plaza (St. Charles)
