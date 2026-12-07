@@ -13,8 +13,25 @@
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function ctDate(d) {
-    var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d || new Date());
-    var o = {}; p.forEach(function (x) { o[x.type] = x.value; }); return o.year + '-' + o.month + '-' + o.day;
+    d = d || new Date();
+    function pad(n) { return ('0' + n).slice(-2); }
+    try {
+      var s = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+      var m = String(s).match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+      if (m) return m[1] + '-' + pad(m[2]) + '-' + pad(m[3]);
+    } catch (err) {}
+    try {
+      var p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d);
+      var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
+      if (o.year && o.month && o.day) return o.year + '-' + pad(o.month) + '-' + pad(o.day);
+    } catch (err2) {}
+    if (DATA && DATA.today && /^\d{4}-\d{2}-\d{2}$/.test(DATA.today)) return DATA.today;
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function byWhen(a, b) {
+    if (a.d !== b.d) return a.d < b.d ? -1 : 1;
+    var at = a.tm || '99:99', bt = b.tm || '99:99';
+    return at < bt ? -1 : at > bt ? 1 : 0;
   }
   function addDays(iso, n) { var d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
   function dow(iso) { return new Date(iso + 'T12:00:00Z').getUTCDay(); }
@@ -106,22 +123,36 @@
   function renderList(name, list, more) {
     var box = $('[data-sp-list="' + name + '"]'); if (!box) return;
     var lim = shown[name] || 1e9, html = '', lastD = '';
-    list.slice(0, lim).forEach(function (g) {
-      if (name !== 'today' && g.d !== lastD) { html += '<h3 class="sp-date">' + esc(dLabel(g.d)) + '</h3>'; lastD = g.d; }
-      html += row(g);
-    });
-    box.innerHTML = html || '<p class="sp-empty">' + (name === 'today' ? 'No games or meets today match these filters.' : 'Nothing matches these filters.') + '</p>';
+    function addRows(items, withDates, cap) {
+      items.slice(0, cap).forEach(function (g) {
+        if (withDates && g.d !== lastD) { html += '<h3 class="sp-date">' + esc(dLabel(g.d)) + '</h3>'; lastD = g.d; }
+        html += row(g);
+      });
+    }
+    if (name === 'today' && !list.length) {
+      var filtered = !!(state.town || state.school || state.sport || state.level || state.kind || state.when || state.q);
+      html = '<p class="sp-empty">' + (filtered ? 'No games today match these filters.' : 'No games today.') + '</p>';
+      if (more && more.length) {
+        html += '<p class="sp-sub">Next upcoming games, soonest first:</p>';
+        lastD = '';
+        addRows(more, true, PAGE);
+      }
+    } else {
+      addRows(list, name !== 'today', lim);
+    }
+    box.innerHTML = html || '<p class="sp-empty">Nothing matches these filters.</p>';
     var btn = $('[data-sp-more="' + name + '"]');
     if (btn) { btn.hidden = list.length <= lim; btn.textContent = 'Show more (' + (list.length - lim) + ' more)'; }
   }
 
   function render() {
     var t = today(), f = GAMES.filter(matches);
-    var todayL = f.filter(function (g) { return g.d === t; });
-    var up = f.filter(function (g) { return g.d > t; });
-    var tour = f.filter(function (g) { return g.d >= t && (g.kind === 'tournament' || g.kind === 'postseason'); });
-    var res = f.filter(function (g) { return (g.d < t || (g.d === t && g.res)) && (g.res || REPORTS[g.id]); }).slice().reverse();
-    renderList('today', todayL); renderList('upcoming', up); renderList('tournaments', tour); renderList('results', res);
+    var todayL = f.filter(function (g) { return g.d === t; }).slice().sort(byWhen);
+    var up = f.filter(function (g) { return g.d > t; }).slice().sort(byWhen);
+    var tour = f.filter(function (g) { return g.d >= t && (g.kind === 'tournament' || g.kind === 'postseason'); }).slice().sort(byWhen);
+    var res = f.filter(function (g) { return (g.d < t || (g.d === t && g.res)) && (g.res || REPORTS[g.id]); }).slice().sort(byWhen).reverse();
+    var th = $('#sp-today-h'); if (th) th.textContent = 'Today — ' + dLabel(t);
+    renderList('today', todayL, up); renderList('upcoming', up); renderList('tournaments', tour); renderList('results', res);
     var c = $('[data-sp-count]'); if (c) c.textContent = todayL.length + ' today · ' + up.length + ' upcoming · ' + res.length + ' results';
   }
 
@@ -290,6 +321,12 @@
       }
     });
     document.addEventListener('click', function (e) { var b = e.target.closest('[data-sp-sidetown]'); if (b) { setState('town', b.getAttribute('data-sp-sidetown')); $('#today').scrollIntoView(); } });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href="#today"]'); if (!a || !page.contains(a)) return;
+      if (state.when || state.from || state.to) { state.when = state.from = state.to = ''; syncControls(); writeState(); render(); }
+      e.preventDefault();
+      var u = $('#today'); if (u) { if (history.replaceState) history.replaceState(null, '', location.pathname + location.search + '#today'); u.scrollIntoView(); }
+    });
     ['school', 'sport', 'level', 'kind', 'when', 'from', 'to'].forEach(function (k) { var el = $('[data-sp-' + k + ']'); if (el) el.addEventListener('change', function () { setState(k, el.value); }); });
     var q = $('[data-sp-q]'), tmr; if (q) q.addEventListener('input', function () { clearTimeout(tmr); tmr = setTimeout(function () { setState('q', q.value.trim()); }, 220); });
   }
@@ -307,7 +344,8 @@
       readState(); syncControls();
       $('[data-sp-schools]').innerHTML = schoolsHtml(); $('[data-sp-heads]').innerHTML = headsHtml();
       bind(); bindForm(); render(); ticker(); sidebar();
-      if (location.hash && location.hash.indexOf('#g-') === 0) { var el = $(location.hash); if (el) el.scrollIntoView(); }
+      if (location.hash === '#today') { var tod = $('#today'); if (tod) tod.scrollIntoView(); }
+      else if (location.hash && location.hash.indexOf('#g-') === 0) { var el = $(location.hash); if (el) el.scrollIntoView(); }
       poll(true); setInterval(poll, 30000);
       document.addEventListener('visibilitychange', function () { if (!document.hidden) poll(); });
     }).catch(function () { var c = $('[data-sp-count]'); if (c) c.textContent = 'The schedule could not load. Please refresh the page.'; });
