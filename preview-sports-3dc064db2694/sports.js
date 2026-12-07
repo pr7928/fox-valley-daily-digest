@@ -219,15 +219,174 @@
     if (empty) empty.hidden = items.length > 0;
   }
 
+  function sidFromOpp(name) {
+    var n = (name || '').toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ').trim();
+    if (!n) return '';
+    var exact = '', fuzzy = '', fl = 0;
+    Object.keys(SCH).forEach(function (id) {
+      var s = SCH[id];
+      [s.short, s.name].forEach(function (x) {
+        var k = (x || '').toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ').trim();
+        if (!k) return;
+        if (n === k) exact = id;
+        else if (!exact && (n.indexOf(k) >= 0 || k.indexOf(n) >= 0) && k.length > fl) { fuzzy = id; fl = k.length; }
+      });
+    });
+    return exact || fuzzy;
+  }
+  function matchKey(g) {
+    var other = (g.also && g.also.sid) || sidFromOpp(g.opp) || ('opp:' + (g.opp || g.ttl || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim());
+    var pair = [g.sid, other].sort().join('|');
+    return (g.d || '') + '::' + (g.sp || '') + '::' + pair;
+  }
+  function lvRank(lv) {
+    var s = (lv || '').toLowerCase();
+    if (s.indexOf('var') >= 0) return 10;
+    if (/\bjv\b/.test(s) || s === 'jv') return 20;
+    if (s.indexOf('soph') >= 0) return 30 + (/b/.test(s) ? 1 : 0);
+    if (s.indexOf('fresh') >= 0) return 40 + (/b/.test(s) ? 1 : 0);
+    if (s.indexOf('8') >= 0) return 50;
+    if (s.indexOf('7') >= 0) return 51;
+    if (s.indexOf('6') >= 0) return 52;
+    return 80;
+  }
+  function lvAbbrev(lv) {
+    var s = lv || '';
+    if (/varsit/i.test(s)) return 'Varsity';
+    if (/\bjv\b/i.test(s) || /^jv$/i.test(s)) return 'JV';
+    if (/soph/i.test(s)) return /b/i.test(s) ? 'So B' : 'So';
+    if (/fresh/i.test(s)) return /b/i.test(s) ? 'Fr B' : 'Fr';
+    return s.replace(/grade/ig, '').replace(/\s+/g, ' ').trim() || s;
+  }
+  function isHs(g) { return SCH[g.sid] && SCH[g.sid].tier === 'hs'; }
+  function groupGames(list) {
+    var map = {}, order = [];
+    list.forEach(function (g) {
+      var k = matchKey(g);
+      if (!map[k]) { map[k] = []; order.push(k); }
+      var dup = map[k].some(function (x) { return x.id === g.id || (x.lv === g.lv && (x.tm || '') === (g.tm || '')); });
+      if (!dup) map[k].push(g);
+    });
+    return order.map(function (k) { return map[k]; });
+  }
+  function homeVsLabel(games) {
+    var g = games.filter(function (x) { return x.also; })[0] || games.filter(function (x) { return x.place === 'H'; })[0] || games[0];
+    if (g.also || g.place === 'A' || g.place === 'H') {
+      if (g.place === 'A') return short(g.sid) + ' at ' + (g.also ? short(g.also.sid) : (g.opp || 'Opponent'));
+      return short(g.sid) + ' vs. ' + (g.also ? short(g.also.sid) : (g.opp || 'Opponent'));
+    }
+    return short(g.sid) + ' vs. ' + (g.opp || 'Opponent');
+  }
+  function levelTimes(games) {
+    var byT = {};
+    games.slice().sort(function (a, b) {
+      var at = a.tm || '99:99', bt = b.tm || '99:99';
+      if (at !== bt) return at < bt ? -1 : 1;
+      return lvRank(a.lv) - lvRank(b.lv);
+    }).forEach(function (g) {
+      var k = g.tm || '';
+      (byT[k] = byT[k] || []).push(lvAbbrev(g.lv));
+    });
+    return Object.keys(byT).sort(function (a, b) { return (a || '99:99') < (b || '99:99') ? -1 : 1; }).map(function (tm) {
+      return byT[tm].join('/') + (tm ? ' ' + tLabel(tm) : '');
+    }).join(', ');
+  }
+  function bestGame(games) {
+    return games.slice().sort(function (a, b) { return lvRank(a.lv) - lvRank(b.lv) || ((a.tm || '99') < (b.tm || '99') ? -1 : 1); })[0];
+  }
   function ticker() {
     var el = $('[data-sp-ticker]'); if (!el) return;
-    var t = today(), items = [];
-    ALLREP.slice(0, 8).forEach(function (r) { var g = BYID[r.game_id]; items.push('<li><span class="sp-fan">Fan</span> <a href="#g-' + esc(r.game_id) + '">' + esc((r.hn || '') + ' ' + r.h + ', ' + (r.an || '') + ' ' + r.a) + '</a> <span class="sp-src">' + esc((g ? g.sp + ' · ' : '') + r.period + ' · ' + clock(r.at)) + '</span></li>'); });
-    GAMES.filter(function (g) { return (g.d === t || g.d === addDays(t, -1)) && g.res && g.res.us != null; }).slice(-8).reverse().forEach(function (g) {
-      var o = official(g), tm = teams(g); items.push('<li><span class="sp-off">Final</span> <a href="#g-' + g.id + '">' + esc(tm[0] + ' ' + o.h + ', ' + tm[1] + ' ' + o.a) + '</a> <span class="sp-src">' + esc(g.sp + ' · ' + g.lv) + '</span></li>');
+    var t = today(), yest = addDays(t, -1), cap = 6, kindOrder = { fan: 0, final: 1, next: 2 };
+
+    function makeCand(kind, games, report) {
+      var g0 = bestGame(games), towns = [];
+      games.forEach(function (g) { (g.ts || []).forEach(function (tw) { if (tw && towns.indexOf(tw) < 0) towns.push(tw); }); });
+      var html, href = '#g-' + g0.id, label = homeVsLabel(games), sp = g0.sp || '';
+      if (kind === 'fan' && report) {
+        html = '<li><span class="sp-fan">Fan</span> <a href="' + href + '">' + esc((report.hn || '') + ' ' + report.h + ', ' + (report.an || '') + ' ' + report.a) + '</a> <span class="sp-src">' + esc(sp + (g0.lv ? ' · ' + lvAbbrev(g0.lv) : '') + ' · ' + report.period + ' · ' + clock(report.at)) + '</span></li>';
+      } else if (kind === 'final') {
+        var bits = games.slice().sort(function (a, b) { return lvRank(a.lv) - lvRank(b.lv); }).map(function (g) {
+          var o = official(g);
+          if (!o) return '';
+          if (o.h != null) return lvAbbrev(g.lv) + ' ' + o.h + '\u2013' + o.a;
+          return lvAbbrev(g.lv) + (o.txt ? ' ' + o.txt : '');
+        }).filter(Boolean);
+        html = '<li><span class="sp-off">Final</span> <a href="' + href + '">' + esc(label) + '</a> <span class="sp-src">' + esc(sp + (bits.length ? ' · ' + bits.join(', ') : '')) + '</span></li>';
+      } else {
+        var when = (g0.d !== t ? dLabel(g0.d) + ' · ' : '') + levelTimes(games);
+        html = '<li><span class="sp-off">Next</span> <a href="' + href + '">' + esc(label) + '</a> <span class="sp-src">' + esc(sp + (when ? ' · ' + when : '')) + '</span></li>';
+      }
+      return { key: kind + ':' + matchKey(g0) + (report ? ':' + report.id : ''), kind: kind, games: games, towns: towns, hs: games.some(isHs), varsity: games.some(function (g) { return lvRank(g.lv) === 10; }), d: g0.d, tm: g0.tm || '99:99', html: html };
+    }
+
+    var cands = [];
+    var seenFan = {};
+    ALLREP.forEach(function (r) {
+      if (seenFan[r.game_id]) return;
+      var g = BYID[r.game_id]; if (!g) return;
+      seenFan[r.game_id] = 1;
+      if (g.d !== t && g.d !== yest) return;
+      if (g.d !== t && new Date(r.at).getTime() < Date.now() - 2 * 3600e3) return;
+      cands.push(makeCand('fan', [g], r));
     });
-    if (!items.length) { var nxt = GAMES.filter(function (g) { return g.d >= t && !g.canc; }).slice(0, 4); nxt.forEach(function (g) { items.push('<li><span class="sp-off">Next</span> <a href="#g-' + g.id + '">' + matchup(g) + '</a> <span class="sp-src">' + esc(g.sp + ' · ' + dLabel(g.d) + ' ' + tLabel(g.tm)) + '</span></li>'); }); }
-    el.innerHTML = items.join('') || '<li>No live updates yet today.</li>';
+    var finals = GAMES.filter(function (g) {
+      if (g.canc || (g.d !== t && g.d !== yest)) return false;
+      var o = official(g); return !!(o && (o.h != null || o.txt));
+    });
+    groupGames(finals).forEach(function (grp) { cands.push(makeCand('final', grp)); });
+    var todayUp = GAMES.filter(function (g) {
+      if (g.canc || g.d !== t) return false;
+      var o = official(g); return !(o && o.h != null);
+    });
+    groupGames(todayUp).forEach(function (grp) { cands.push(makeCand('next', grp)); });
+    Object.keys(TOWN).forEach(function (tw) {
+      var covered = todayUp.some(function (g) { return (g.ts || []).indexOf(tw) >= 0; }) ||
+        cands.some(function (c) { return c.kind !== 'next' && c.towns.indexOf(tw) >= 0 && c.d === t; });
+      if (covered) return;
+      var nxt = GAMES.filter(function (g) { return !g.canc && g.d >= t && (g.ts || []).indexOf(tw) >= 0; }).slice().sort(byWhen);
+      if (!nxt.length) return;
+      var day = nxt[0].d;
+      var groups = groupGames(nxt.filter(function (g) { return g.d === day; }));
+      groups.sort(function (a, b) { return (isHs(bestGame(b)) ? 1 : 0) - (isHs(bestGame(a)) ? 1 : 0) || lvRank(bestGame(a).lv) - lvRank(bestGame(b).lv); });
+      cands.push(makeCand('next', groups[0]));
+    });
+
+    cands.sort(function (a, b) {
+      if (kindOrder[a.kind] !== kindOrder[b.kind]) return kindOrder[a.kind] - kindOrder[b.kind];
+      if (a.hs !== b.hs) return a.hs ? -1 : 1;
+      if (a.varsity !== b.varsity) return a.varsity ? -1 : 1;
+      if (a.d !== b.d) return a.d < b.d ? -1 : 1;
+      if (a.tm !== b.tm) return a.tm < b.tm ? -1 : 1;
+      return 0;
+    });
+
+    var picked = [], used = {};
+    function add(c) { if (!c || used[c.key] || picked.length >= cap) return false; used[c.key] = 1; picked.push(c); return true; }
+    cands.forEach(add);
+    Object.keys(TOWN).forEach(function (tw) {
+      if (picked.some(function (c) { return c.towns.indexOf(tw) >= 0; })) return;
+      var cand = cands.filter(function (c) { return !used[c.key] && c.towns.indexOf(tw) >= 0; }).sort(function (a, b) {
+        if (a.hs !== b.hs) return a.hs ? -1 : 1;
+        if (a.varsity !== b.varsity) return a.varsity ? -1 : 1;
+        return (a.d + a.tm) < (b.d + b.tm) ? -1 : 1;
+      })[0];
+      if (!cand) return;
+      if (add(cand)) return;
+      var evictAt = -1;
+      for (var i = picked.length - 1; i >= 0; i--) {
+        var p = picked[i];
+        var sole = p.towns.filter(function (tw2) { return !picked.some(function (c, j) { return j !== i && c.towns.indexOf(tw2) >= 0; }); });
+        if (!sole.length) { evictAt = i; break; }
+      }
+      if (evictAt < 0) {
+        for (var j = picked.length - 1; j >= 0; j--) {
+          if (!picked[j].hs && picked[j].kind === 'next') { evictAt = j; break; }
+        }
+      }
+      if (evictAt >= 0) { used[picked[evictAt].key] = 0; picked.splice(evictAt, 1); add(cand); }
+    });
+
+    el.innerHTML = picked.map(function (c) { return c.html; }).join('') || '<li>No live updates yet today.</li>';
   }
 
   // ---------------------------------------------------------------- fan feed

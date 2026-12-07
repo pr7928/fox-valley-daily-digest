@@ -1,13 +1,18 @@
 /* Fox Valley Daily Digest: Fox Valley School Sports. Builds on css/neighbors.css (nb-filter__btn), css/babysitter.css (bs-jump), css/volunteer.css (form fields). */
 html:has(body.sp-page) { scroll-behavior: auto !important; }
-body.sp-page .page-shell, body.sp-page .page-shell:not(.page-shell--section) { display: grid; grid-template-columns: minmax(0, 1fr) var(--sidebar-w); column-gap: 1.5rem; row-gap: 0; align-items: start; }
-body.sp-page .page-shell > .main-col { grid-column: 1; grid-row: 1; min-width: 0; display: block; }
-body.sp-page .page-shell > .sidebar { grid-column: 2; grid-row: 1; min-width: 0; align-self: start; }
-body.sp-page .page-shell > .sp-foot-note { grid-column: 1 / -1; margin: 1.15rem 0 0; padding: 0.85rem 0 0; border-top: 1px solid var(--light-line); color: var(--muted); font-size: 0.82rem; line-height: 1.45; max-width: none; }
+body.sp-page .page-shell, body.sp-page .page-shell:not(.page-shell--section) { display: grid; grid-template-columns: minmax(0, 1fr) var(--sidebar-w); column-gap: 1.5rem; row-gap: 0.5rem; align-items: start; }
+body.sp-page .page-shell > .sp-intro { grid-column: 1; grid-row: 1; min-width: 0; }
+body.sp-page .sp-intro .sp-lead { margin-bottom: 0; }
+body.sp-page .page-shell > .main-col { grid-column: 1; grid-row: 2; min-width: 0; display: block; }
+body.sp-page .page-shell > .sidebar { grid-column: 2; grid-row: 2; min-width: 0; align-self: start; }
+body.sp-page .page-shell > .sp-foot-note { grid-column: 1 / -1; grid-row: 3; margin: 1.15rem 0 0; padding: 0.85rem 0 0; border-top: 1px solid var(--light-line); color: var(--muted); font-size: 0.82rem; line-height: 1.45; max-width: none; }
 @media (max-width: 1023px) {
-  body.sp-page .page-shell, body.sp-page .page-shell:not(.page-shell--section) { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; }
-  body.sp-page .page-shell > .sidebar { grid-column: 1; grid-row: 2; }
-  body.sp-page .page-shell > .sp-foot-note { grid-row: 3; }
+  body.sp-page .page-shell, body.sp-page .page-shell:not(.page-shell--section) { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  body.sp-page .page-shell > .sp-intro { grid-column: 1; grid-row: 1; }
+  body.sp-page .sp-intro .sp-lead { margin-bottom: 0.5rem; }
+  body.sp-page .page-shell > .main-col { grid-column: 1; grid-row: 2; }
+  body.sp-page .page-shell > .sidebar { grid-column: 1; grid-row: 3; margin-top: 1.5rem; }
+  body.sp-page .page-shell > .sp-foot-note { grid-row: 4; }
 }
 .sp-section, .sp-game, #report-score { scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem); }
 .sp-preview-banner { margin: 0 0 0.8rem; padding: 0.6rem 1rem; background: #FFF1D6; color: #5a3d00; border: 2px dashed #C58A00; border-radius: 10px; font: 600 0.92rem/1.4 var(--font-ui); }
@@ -20,7 +25,7 @@ body.sp-page .page-shell > .sp-foot-note { grid-column: 1 / -1; margin: 1.15rem 
 /* live ticker: a wrapping strip, no auto-scrolling motion */
 .sp-ticker { display: flex; gap: 0.6rem; align-items: flex-start; margin: 0 0 0.9rem; padding: 0.65rem 0.85rem; background: var(--navy); color: #fff; border-radius: 10px; }
 .sp-ticker__label { flex: none; padding: 0.1rem 0.5rem; border-radius: 999px; background: #C8102E; font: 700 0.75rem/1.4 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; }
-.sp-ticker__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; font: 600 0.86rem/1.45 var(--font-ui); min-width: 0; flex: 1; }
+.sp-ticker__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; flex-wrap: nowrap; gap: 0.28rem; font: 600 0.86rem/1.45 var(--font-ui); min-width: 0; flex: 1; }
 .sp-ticker__list a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,.45); }
 .sp-ticker .sp-src { color: #D9E4EC; font-weight: 500; }
 .sp-ticker .sp-off { color: var(--gold-on-navy); font-weight: 700; }
