@@ -13,6 +13,7 @@
 - [All Stories (every story page)](https://foxvalleydailydigest.com/news/)
 - [Upcoming Events (soonest first)](https://foxvalleydailydigest.com/events/list/)
 - [Events Map & Calendar](https://foxvalleydailydigest.com/events/)
+- [Nearby Towns](https://foxvalleydailydigest.com/nearby-towns/): what is worth the drive in Aurora, North Aurora, Elburn, South Elgin, West Chicago and Wayne — upcoming events and official town, park, library and attraction links.
 - [Search](https://foxvalleydailydigest.com/search/): add ?q=your+words
 - [Local Deals](https://foxvalleydailydigest.com/deals/): offers from independent, locally owned businesses
 - [Local Contractors](https://foxvalleydailydigest.com/contractors/)
