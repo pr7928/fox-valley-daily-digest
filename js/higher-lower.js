@@ -32,6 +32,9 @@
   var locked = false;
   var maps = [];
   var reduceMotion = false;
+  var celeTimer = null;
+  var CHEERS = ["Nice!", "You got it!", "That's right!", "Well done!", "Yes!"];
+  var CONFETTI_COLORS = ["#0B3D5C", "#E87722", "#C9A227"];
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -357,6 +360,52 @@
     }, fallback);
   }
 
+
+  function clearCelebrate() {
+    if (celeTimer) { clearTimeout(celeTimer); celeTimer = null; }
+    var root = $("hl-celebrate");
+    if (!root) return;
+    root.hidden = true;
+    root.innerHTML = "";
+    var wrap = document.querySelector(".hl-wrap");
+    if (wrap) wrap.classList.remove("is-flash");
+  }
+
+  function celebrate() {
+    var root = $("hl-celebrate");
+    if (!root) return;
+    clearCelebrate();
+    var msg = CHEERS[Math.floor(Math.random() * CHEERS.length)];
+    var html = '<p class="hl-celebrate__msg">' + esc(msg) + "</p>";
+    if (!reduceMotion) {
+      var bits = [];
+      var n = 42;
+      for (var i = 0; i < n; i++) {
+        var left = (Math.random() * 100).toFixed(2);
+        var dx = (Math.random() * 140 - 70).toFixed(1);
+        var delay = (Math.random() * 0.22).toFixed(2);
+        var dur = (1.55 + Math.random() * 0.45).toFixed(2);
+        var w = (6 + Math.random() * 7).toFixed(1);
+        var h = (w * (1.15 + Math.random() * 0.5)).toFixed(1);
+        var color = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
+        var r0 = (Math.random() * 360).toFixed(0);
+        var r1 = (360 + Math.random() * 480).toFixed(0);
+        bits.push(
+          '<span class="hl-confetti" style="left:' + left + "%;width:" + w + "px;height:" + h +
+          "px;background:" + color + ";animation-delay:" + delay + "s;animation-duration:" + dur +
+          "s;--hl-dx:" + dx + "px;--hl-r0:" + r0 + "deg;--hl-r1:" + r1 + 'deg"></span>'
+        );
+      }
+      html += bits.join("");
+    } else {
+      var wrap = document.querySelector(".hl-wrap");
+      if (wrap) wrap.classList.add("is-flash");
+    }
+    root.innerHTML = html;
+    root.hidden = false;
+    celeTimer = setTimeout(clearCelebrate, 2000);
+  }
+
   function markUsed(pair) {
     for (var i = 0; i < pair.length; i++) {
       if (!used[pair[i].id]) { used[pair[i].id] = 1; usedCount += 1; }
@@ -368,6 +417,7 @@
   }
 
   function nextRound() {
+    clearCelebrate();
     locked = false;
     $("hl-result").hidden = true;
     $("hl-result").innerHTML = "";
@@ -405,6 +455,7 @@
     updateStats();
     reveal(pair, slot, correct);
     showResult(correct, pair, slot);
+    if (correct) celebrate();
   }
 
   function onTown(next) {
@@ -416,6 +467,7 @@
     rebuildPool();
     streak = 0;
     updateStats();
+    clearCelebrate();
     if (pool.length < 2) {
       destroyMaps();
       $("hl-board").innerHTML = "";
