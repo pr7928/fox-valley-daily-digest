@@ -9,8 +9,9 @@
 #     and search-manifest.json), images/city, images/maps, images/brand,
 #     images/watch-learn/ (live Words to Live By thumbnails only),
 #     words-to-live-by/, around-the-valley/, around-town/ (301), icons, photo/ and images/reader/
-#     (approved Reader Photos of the Day only)
-#   * never staged or uploaded: data/river.json, images/where/, reverts/
+#     (approved Reader Photos of the Day only), images/where/ (Where in the Fox Valley?
+#     crop and reveal photos)
+#   * never staged or uploaded: data/river.json, reverts/
 #   * uploaded only (gitignored, change daily, pruned after ~14 days):
 #     images/stories/ and images/og/  - tracked in .hostinger/uploaded-state.json
 #
@@ -60,7 +61,7 @@ for p in manifest.json sections index.html newsletter.html newsletter sitemap.xm
          site.webmanifest manifest.webmanifest sw.js alerts favicon.ico data css js api polls photo \
          submit games trivia jobs real-estate for-sale ask building connect correspondents community sponsor motivation deals visit web-design paid-services fonts vendor .htaccess files \
          about contractors legal newsletters photos welcome spotlight quiz-bowl passport \
-         images/city images/maps images/brand images/reader images/for-sale search \
+         images/city images/maps images/brand images/reader images/for-sale images/where search \
          images/watch-learn words-to-live-by around-the-valley around-town \
          news events feed.xml events.ics llms.txt \
          images/edition-cover.jpg images/edition-cover.webp images/equal-housing.svg \
@@ -75,14 +76,13 @@ untracked_dirs=(images/stories images/og)
 # Never stage these, even when they sit under an otherwise-included path (data/).
 exclude=(
   ':!data/river.json'
-  ':!images/where'
   ':!reverts'
   ':(exclude,glob)**/*.bak-*'
 )
 
 excluded_path() {
   case "$1" in
-    data/river.json|images/where|images/where/*|reverts|reverts/*|*.bak-*) return 0 ;;
+    data/river.json|reverts|reverts/*|*.bak-*) return 0 ;;
     *) return 1 ;;
   esac
 }
@@ -100,7 +100,7 @@ if [[ "$in_git" -eq 1 && "$DRY_RUN" == "1" ]]; then
   )
 elif [[ "$in_git" -eq 1 ]]; then
   git add -A -- "${paths[@]}" "${exclude[@]}"
-  git reset -q -- data/river.json images/where reverts 2>/dev/null || true
+  git reset -q -- data/river.json reverts 2>/dev/null || true
   if ! git diff --cached --quiet; then
     # Deleted files are committed but not uploaded (upload needs a local file).
     mapfile -t changed < <(git diff --cached --name-only --diff-filter=d -- "${paths[@]}" | while IFS= read -r f; do
@@ -171,14 +171,14 @@ skip_files = {"deploy.sh", "publish.sh", "README.md", ".gitignore"}
 skip_file_rels = {Path("data/river.json")}
 for dirpath, dirnames, filenames in os.walk(src):
     rel_dir = Path(dirpath).resolve().relative_to(src)
-    dirnames[:] = [d for d in dirnames if d not in skip_dirs and not (rel_dir == Path("images") and d == "where")]
+    dirnames[:] = [d for d in dirnames if d not in skip_dirs]
     for name in filenames:
         if name in skip_files or name.endswith(".log"):
             continue
         rel = rel_dir / name if rel_dir != Path(".") else Path(name)
         if any(part in skip_dirs for part in rel.parts):
             continue
-        if rel in skip_file_rels or rel.parts[:2] == ("images", "where"):
+        if rel in skip_file_rels:
             continue
         target = dest / rel
         target.parent.mkdir(parents=True, exist_ok=True)

@@ -234,12 +234,30 @@
       b.classList.toggle('is-wrong', play.mode === 'choice' && i === play.choice && i !== a.index);
     });
 
-    // Reveal the full photo with credit.
+    // Reveal the full photo with credit. If the large file 404s, fall back to
+    // the 640px version and then to the crop already on the page.
     var ph = a.photo;
     if (ph && ph.src1200) {
       var img = $('wg-img');
-      img.src = '/' + ph.src1200.replace(/^\/+/, '');
-      img.srcset = '/' + ph.src640 + ' 640w, /' + ph.src1200 + ' 1200w';
+      var cropSrc = img.getAttribute('src') || img.src || '';
+      var src1200 = '/' + ph.src1200.replace(/^\/+/, '');
+      var src640 = ph.src640 ? '/' + String(ph.src640).replace(/^\/+/, '') : '';
+      img.onerror = function () {
+        if (src640 && this.getAttribute('data-fb') !== '640' && this.getAttribute('data-fb') !== 'crop' && this.src.indexOf(src640) === -1) {
+          this.setAttribute('data-fb', '640');
+          this.removeAttribute('srcset');
+          this.src = src640;
+          return;
+        }
+        this.onerror = null;
+        this.removeAttribute('srcset');
+        if (cropSrc) {
+          this.setAttribute('data-fb', 'crop');
+          this.src = cropSrc;
+        }
+      };
+      img.src = src1200;
+      img.srcset = (src640 ? src640 + ' 640w, ' : '') + src1200 + ' 1200w';
       img.sizes = '(max-width: 900px) 92vw, 560px';
       img.width = ph.w; img.height = ph.h;
       img.alt = (a.name || 'Answer') + ', ' + (a.city || '');
