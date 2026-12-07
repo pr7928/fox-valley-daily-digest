@@ -193,6 +193,7 @@
   }
   function syncControls() {
     $$('[data-sp-town]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sp-town') === state.town ? 'true' : 'false'); });
+    $$('[data-sp-sidetown]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sp-sidetown') === state.town ? 'true' : 'false'); });
     ['school', 'sport', 'level', 'kind', 'when', 'from', 'to', 'q'].forEach(function (k) { var el = $('[data-sp-' + k + ']'); if (el) el.value = state[k]; });
     $$('[data-sp-range]').forEach(function (el) { el.hidden = state.when !== 'range'; });
     $$('[data-sp-school] option').forEach(function (o) { var tw = o.getAttribute('data-town'); o.hidden = !!(state.town && tw && tw !== state.town); });
@@ -235,8 +236,12 @@
     var t = today(), ul = $('[data-sp-sidetowns]');
     if (ul) ul.innerHTML = Object.keys(TOWN).map(function (tw) {
       var n = todayGamesForTown(tw).length;
-      var label = n === 1 ? '1 game or meet today' : (n + ' games and meets today');
-      return '<li><button type="button" class="sp-linkbtn" data-sp-sidetown="' + tw + '">' + esc(TOWN[tw]) + '</button> <span>' + label + '</span></li>';
+      var unit = n === 1 ? 'game or meet today' : 'games and meets today';
+      var pressed = state.town === tw ? 'true' : 'false';
+      return '<li><button type="button" class="sp-town-chip sp-town-chip--' + tw + '" data-sp-sidetown="' + tw + '" aria-pressed="' + pressed + '">'
+        + '<span class="sp-town-chip__name">' + esc(TOWN[tw]) + '</span>'
+        + '<span class="sp-town-chip__meta"><strong class="sp-town-chip__n">' + n + '</strong> ' + unit + '</span>'
+        + '</button></li>';
     }).join('');
     var live = $('[data-sp-sidelive]'), empty = $('[data-sp-sidelive-empty]'), cut = Date.now() - 2 * 3600e3, seen = {}, items = [];
     ALLREP.forEach(function (r) { if (new Date(r.at).getTime() >= cut && !seen[r.game_id]) { seen[r.game_id] = 1; items.push(r); } });

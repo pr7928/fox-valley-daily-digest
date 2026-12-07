@@ -126,10 +126,71 @@ body.sp-page .page-shell > .sp-foot-note { grid-column: 1 / -1; grid-row: 3; mar
 .sp-side-card p { margin: 0 0 0.5rem; font-size: 0.9rem; line-height: 1.4; }
 .sp-side-card__sub { color: var(--muted); font-size: 0.84rem !important; }
 .sp-side-card__sub[hidden] { display: none; }
-.sp-side-live, .sp-side-towns { list-style: none; margin: 0 0 0.3rem; padding: 0; font-size: 0.86rem; line-height: 1.35; }
-.sp-side-live li, .sp-side-towns li { margin: 0 0 0.35rem; }
+.sp-side-live { list-style: none; margin: 0 0 0.3rem; padding: 0; font-size: 0.86rem; line-height: 1.35; }
+.sp-side-live li { margin: 0 0 0.35rem; }
 .sp-side-live span { display: block; color: var(--muted); font-size: 0.78rem; }
-.sp-side-towns span { color: var(--muted); font-size: 0.82rem; }
+
+/* Today by Town: cream card, navy header with gold accent, clickable town chips (pt1056u). */
+.sp-side-card--towns {
+  background: var(--cream);
+  border: 1px solid var(--card-border);
+  padding: 0 0 0.5rem;
+  overflow: hidden;
+}
+.sp-side-card--towns .sp-side-card__title {
+  margin: 0 0 0.45rem;
+  padding: 0.42rem 0.7rem 0.38rem;
+  background: var(--navy);
+  color: var(--paper);
+  border-bottom: 3px solid var(--gold);
+  font: 700 0.95rem/1.25 var(--font-display);
+}
+.sp-side-towns {
+  list-style: none;
+  margin: 0;
+  padding: 0 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+.sp-side-towns li { margin: 0; }
+.sp-town-chip {
+  appearance: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem 0.6rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.38rem 0.55rem;
+  min-height: var(--tap, 44px);
+  box-sizing: border-box;
+  border: 1px solid var(--card-border);
+  border-left-width: 4px;
+  border-radius: 8px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sp-town-chip--batavia { border-left-color: var(--batavia); }
+.sp-town-chip--geneva { border-left-color: var(--geneva); }
+.sp-town-chip--st-charles { border-left-color: var(--stcharles); }
+.sp-town-chip__name { font: 700 0.92rem/1.2 var(--font-display); color: var(--navy); }
+.sp-town-chip__meta { font: 600 0.78rem/1.3 var(--font-ui); color: var(--muted); text-align: right; }
+.sp-town-chip__n { font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; }
+.sp-town-chip:hover, .sp-town-chip:focus-visible {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+}
+.sp-town-chip:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.sp-town-chip[aria-pressed="true"] {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
 
 /* Presenting-sponsor banner sits in .sp-intro (grid row 1, main column only),
    so the right sidebar still lines up with the top of the LIVE box on row 2. */
