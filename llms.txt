@@ -22,6 +22,7 @@
 - [Holiday Lights Map](https://foxvalleydailydigest.com/holiday-lights/): Christmas and Halloween light displays in Batavia, Geneva and St. Charles, with filters by holiday and town, a route planner, and a form to add a display.
 - [Downtown Parking Guide](https://foxvalleydailydigest.com/parking/): Public lots, garages and street parking in downtown Batavia, Geneva and St. Charles with a map, filters, event-day tips and winter parking rules.
 - [Obituaries](https://foxvalleydailydigest.com/obituaries/): recent obituaries for Batavia, Geneva and St. Charles residents (name, age, town, date of passing, visitation and service times) with links to each funeral home's full obituary
+- [Senior & Family Resources](https://foxvalleydailydigest.com/senior-resources/): estate planning and elder law attorneys, senior living, home care, hospice and free public services for older adults and their families in Batavia, Geneva and St. Charles
 - [Visiting the Fox Valley](https://foxvalleydailydigest.com/visit/)
 - [Around the Valley](https://foxvalleydailydigest.com/around-the-valley/): 10–15 minute ambient video tours of Batavia, Geneva, and St. Charles — the river, parks, birds, and downtown streets, often without narration.
 - [Weekend newsletter](https://foxvalleydailydigest.com/newsletter.html)

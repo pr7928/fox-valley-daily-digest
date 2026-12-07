@@ -1,0 +1,58 @@
+/* Fox Valley Daily Digest: Senior & Family Resources (/senior-resources/). Navy/cream, matches Obituaries and Contractors.
+   Builds on css/neighbors.css, css/babysitter.css (bs-jump) and css/volunteer.css (filters). Jumps are instant (no smooth scroll). */
+html:has(body.sr-page) { scroll-behavior: auto !important; }
+body.sr-page .page-shell,
+body.sr-page .page-shell:not(.page-shell--section) {
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--sidebar-w); grid-template-rows: auto;
+  column-gap: 1.5rem; row-gap: 0; align-items: start;
+}
+body.sr-page .page-shell > .main-col,
+body.sr-page .page-shell:not(.page-shell--section) > .main-col { display: block; grid-column: 1; grid-row: 1; min-width: 0; }
+body.sr-page .page-shell > .sidebar,
+body.sr-page .page-shell:not(.page-shell--section) > .sidebar { grid-column: 2; grid-row: 1; min-width: 0; align-self: start; }
+@media (max-width: 1023px) {
+  body.sr-page .page-shell,
+  body.sr-page .page-shell:not(.page-shell--section) { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; }
+  body.sr-page .page-shell > .sidebar,
+  body.sr-page .page-shell:not(.page-shell--section) > .sidebar { grid-column: 1; grid-row: 2; }
+}
+.sr-lead { margin: 0.4rem 0 0.5rem; color: var(--navy); font-family: var(--font-display); font-size: 1.15rem; max-width: 40rem; }
+.sr-note { margin: 0 0 0.9rem; color: var(--muted); font-size: 0.92rem; max-width: 42rem; }
+.sr-note--sec { margin: 0 0 0.8rem; }
+.sr-note strong { color: var(--ink); }
+.sr-jump { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 700px) { .sr-jump { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; } .sr-jump .btn { font-size: 0.92rem; padding-left: 0.4rem; padding-right: 0.4rem; } }
+.sr-section { margin: 0 0 1.4rem; scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem); }
+.sr-section[hidden] { display: none; }
+.sr-filters { margin: 0 0 0.6rem; }
+.sr-filters .vl-filter-row { margin-bottom: 0.5rem; }
+.sr-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin: 0 0 1rem; }
+@media (max-width: 700px) { .sr-list { grid-template-columns: minmax(0, 1fr); } }
+.sr-card { display: flex; flex-direction: column; min-width: 0; padding: 0.95rem 1rem 0.85rem; background: #FFFCF7;
+  border: 1px solid var(--card-border, #E2DACB); border-top: 3px solid var(--navy); border-radius: var(--radius, 10px); }
+.sr-card[hidden] { display: none; }
+.sr-card__name { margin: 0 0 0.2rem; font-family: var(--font-display); font-size: 1.12rem; line-height: 1.25; color: var(--navy); overflow-wrap: anywhere; }
+.sr-card__meta { margin: 0 0 0.45rem; font: 600 0.88rem/1.35 var(--font-ui); color: var(--muted); }
+.sr-card__area { display: inline-block; margin-left: 0.3rem; padding: 0.05rem 0.5rem; border: 1px solid var(--card-border, #E2DACB); border-radius: 999px; font-size: 0.78rem; color: var(--navy); }
+.sr-card__levels { list-style: none; margin: 0 0 0.5rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.sr-card__levels li { padding: 0.12rem 0.55rem; border-radius: 999px; background: #EEF1F7; color: var(--navy); font: 600 0.78rem/1.3 var(--font-ui); }
+.sr-card__addr, .sr-card__phone { margin: 0 0 0.2rem; font-size: 0.9rem; line-height: 1.4; color: var(--ink); overflow-wrap: anywhere; }
+.sr-card__phone a { font-weight: 700; color: var(--navy); }
+.sr-card__note { margin: 0.4rem 0 0; font-size: 0.86rem; line-height: 1.45; color: var(--ink); }
+.sr-card__ardc { margin: 0.35rem 0 0; font-size: 0.8rem; line-height: 1.4; color: var(--muted); }
+.sr-card__links { margin: auto 0 0; padding-top: 0.65rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+.sr-card__links a { font: 700 0.86rem/1.2 var(--font-ui); color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+.sr-card__links a:hover, .sr-card__links a:focus-visible { color: var(--gold-text, #7A5C0E); }
+/* sidebar: compact, clearly separated boxes */
+.sr-side { display: grid; gap: 0.9rem; }
+.sr-side-card, .sr-side-slot { margin: 0; }
+.sr-side-card { padding: 0.85rem 0.95rem; background: #FFFCF7; border: 1px solid var(--card-border, #E2DACB); border-radius: var(--radius, 10px); font-size: 0.9rem; }
+.sr-side-card p { margin: 0 0 0.5rem; }
+.sr-side-card > :last-child { margin-bottom: 0; }
+.sr-side-card__title { margin: 0 0 0.3rem; font-family: var(--font-display); font-size: 1.1rem; color: var(--navy); }
+.sr-side-card__title--small { margin: 0 0 0.25rem; font: 700 0.78rem/1.2 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-text, #8a6d10); }
+.sr-side-card__sub { color: var(--muted); font-size: 0.84rem; }
+.sr-side-btn { display: block; text-align: center; }
+.sr-src { margin: 0 0 0.5rem; padding-left: 1.1rem; }
+.sr-src li { margin: 0 0 0.25rem; }
+.sr-src a { color: var(--navy); font-weight: 600; }
