@@ -2164,6 +2164,13 @@ a.edition:hover {
 .poll-week .poll-top3__row { font-size: 1rem; }
 .poll-week .poll-top3 .poll-logo, .poll-all .poll-logo { width: 36px; height: 36px; font-size: 0.82rem; }
 .poll-week .poll-live__meta { font-size: 0.8rem; }
+
+.poll-week .poll-form { max-width: 40rem; margin: 0; }
+.poll-week .poll-options--rows { gap: 0.5rem; }
+.poll-week .poll-options--rows button.poll-opt {
+  min-height: 54px; padding: 0.5rem 0.7rem; font-size: 0.95rem; border-radius: 10px;
+}
+.poll-week .legal-agree-note { max-width: 40rem; margin-top: 0.7rem; font-size: 0.82rem; color: var(--muted); }
 .poll-all { list-style: none; margin: 0; padding: 0; max-width: 40rem; display: flex; flex-direction: column; gap: 0.5rem; }
 .poll-all__row { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.65rem; background: #fff; border: 1px solid rgba(11, 61, 92, 0.14); border-radius: 10px; }
 .poll-all__row[data-rank] { border-color: var(--gold); }

@@ -3,7 +3,9 @@
    - the live Top 3 and every choice's percent load from /api/status.php,
    - they refresh every 5 minutes (no page reload), pause while the tab is hidden,
      catch up when the tab returns, and keep the last numbers if a fetch fails,
-   - voting happens in place and the full choice list stays visible. */
+   - voting happens in place and the full choice list stays visible,
+   - a baked teaser flips to an open vote form at the poll's open time (Chicago)
+     without waiting for a rebuild, and a closed poll stops taking votes. */
 (function () {
   "use strict";
   var REFRESH_MS = 300000;   // 5 minutes
@@ -82,6 +84,153 @@
       return "Updated " + s.replace(/[\u202f\u00a0]/g, " ");
     }
   }
+
+
+  /* ---------------------------------------------------------------- open/close window (America/Chicago) */
+  function chicagoOffsetMinutes(ms) {
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Chicago", timeZoneName: "shortOffset",
+        hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+      }).formatToParts(new Date(ms));
+      var tz = "";
+      for (var i = 0; i < parts.length; i++) if (parts[i].type === "timeZoneName") tz = parts[i].value;
+      var m = tz.match(/GMT([+-])(\d{1,2})(?::?(\d{2}))?/i);
+      if (!m) return -6 * 60;
+      var sign = m[1] === "-" ? -1 : 1;
+      return sign * (parseInt(m[2], 10) * 60 + parseInt(m[3] || "0", 10));
+    } catch (e) {
+      return -6 * 60;
+    }
+  }
+  function parseChicago(raw) {
+    var s = String(raw || "").trim();
+    if (!s) return null;
+    if (/Z$|[+-]\d{2}:\d{2}$/.test(s)) {
+      var d0 = new Date(s);
+      return isNaN(d0.getTime()) ? null : d0;
+    }
+    var m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?/);
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3], h = +(m[4] || 0), mi = +(m[5] || 0), se = +(m[6] || 0);
+    var utcGuess = Date.UTC(y, mo - 1, d, h, mi, se);
+    var off = chicagoOffsetMinutes(utcGuess);
+    var instant = utcGuess - off * 60000;
+    var off2 = chicagoOffsetMinutes(instant);
+    if (off2 !== off) instant = utcGuess - off2 * 60000;
+    return new Date(instant);
+  }
+  function windowStatus(opens, closes, now) {
+    now = now != null ? now : Date.now();
+    var o = parseChicago(opens), c = parseChicago(closes);
+    if (o && now < o.getTime()) return "teaser";
+    if (c && now < c.getTime()) return "open";
+    if (o && !c && now >= o.getTime()) return "open";
+    if (o || c) return "closed";
+    return "";
+  }
+
+  function flipRootToOpen(root) {
+    if (!root) return;
+    root.setAttribute("data-poll-state", "open");
+    var vote = root.querySelector("[data-poll-vote]");
+    if (vote) vote.hidden = false;
+    var teaser = root.querySelectorAll("[data-poll-teaser]");
+    for (var i = 0; i < teaser.length; i++) teaser[i].hidden = true;
+    var live = root.querySelector("[data-poll-live]");
+    if (live) live.hidden = false;
+    if (root.classList.contains("poll-week--upcoming")) {
+      root.classList.remove("poll-week--upcoming");
+      var title = root.querySelector(".section__title, .poll-week__q");
+      // Keep the question; the "Up Next" heading sits outside this section.
+    }
+  }
+
+  function flipRootToClosed(root, text) {
+    if (!root) return;
+    root.setAttribute("data-poll-state", "closed");
+    var buttons = root.querySelectorAll("form.poll-form button");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = true;
+      buttons[i].setAttribute("aria-disabled", "true");
+    }
+    var msg = text || "Voting has closed. Final results are published Sunday morning.";
+    var live = root.querySelector("[data-poll-live]");
+    var m = root.querySelector("[data-poll-msg]");
+    if (live) live.hidden = false;
+    if (m) { m.hidden = false; m.textContent = msg; }
+    var prompt = root.querySelector(".poll-card__prompt");
+    if (prompt) prompt.textContent = "Voting closed · Results Sunday morning";
+  }
+
+  function applyTemplate(root, tpl, pollId) {
+    var prefix = root.getAttribute("data-prefix") || "";
+    var attrs = ["data-poll-id", "data-opens", "data-closes", "data-status-url", "data-vote-url", "data-prefix", "data-refresh-ms"];
+    for (var i = 0; i < attrs.length; i++) {
+      var v = tpl.getAttribute(attrs[i]);
+      if (v != null && v !== "") root.setAttribute(attrs[i], v);
+    }
+    if (pollId) root.setAttribute("data-poll-id", pollId);
+    root.setAttribute("data-poll-state", "open");
+    var body = root.querySelector(".poll-card__body") || root;
+    var qEl = tpl.content ? tpl.content.querySelector(".poll-next-q") : tpl.querySelector(".poll-next-q");
+    var q = qEl ? qEl.textContent : "";
+    var headQ = root.querySelector("#poll-title, .poll-card__head h2, .poll-week__q");
+    if (headQ && q) headQ.textContent = q;
+    var html = tpl.innerHTML || (tpl.content ? tpl.innerHTML : "");
+    // template.innerHTML includes the vote block; drop the hidden question helper
+    var hold = document.createElement("div");
+    hold.innerHTML = html;
+    var drop = hold.querySelector(".poll-next-q");
+    if (drop && drop.parentNode) drop.parentNode.removeChild(drop);
+    // Replace body contents but keep the root.
+    if (root.querySelector(".poll-card__body")) {
+      body.innerHTML = hold.innerHTML;
+    } else {
+      // week section: keep the heading, replace the rest after the title
+      var voteWrap = document.createElement("div");
+      voteWrap.innerHTML = hold.innerHTML;
+      var oldForm = root.querySelector("form.poll-form");
+      var oldLive = root.querySelector("[data-poll-live]");
+      var oldPrompt = root.querySelector(".poll-card__prompt");
+      // For week upcoming, unhide data-poll-vote instead if present after swap
+      var teaser = root.querySelector("[data-poll-teaser]");
+      if (teaser) teaser.hidden = true;
+      var existing = root.querySelector("[data-poll-vote]");
+      if (existing) {
+        existing.hidden = false;
+      }
+    }
+  }
+
+  function swapInNext(root) {
+    var tpl = root.querySelector("template[data-poll-next]");
+    if (!tpl) return false;
+    var newId = tpl.getAttribute("data-poll-id");
+    var prefix = tpl.getAttribute("data-prefix") || root.getAttribute("data-prefix") || "";
+    var attrs = ["data-poll-id", "data-opens", "data-closes", "data-status-url", "data-vote-url", "data-prefix", "data-refresh-ms"];
+    for (var i = 0; i < attrs.length; i++) {
+      var v = tpl.getAttribute(attrs[i]);
+      if (v != null && v !== "") root.setAttribute(attrs[i], v);
+    }
+    root.setAttribute("data-poll-state", "open");
+    var qEl = tpl.content.querySelector(".poll-next-q");
+    var q = qEl ? qEl.textContent : "";
+    var headQ = root.querySelector("#poll-title, .poll-card__head h2, .poll-week__q");
+    if (headQ && q) headQ.textContent = q;
+    var body = root.querySelector(".poll-card__body");
+    if (body) {
+      var html = "";
+      var nodes = tpl.content.childNodes;
+      for (var n = 0; n < nodes.length; n++) {
+        if (nodes[n].classList && nodes[n].classList.contains("poll-next-q")) continue;
+        html += nodes[n].outerHTML || (nodes[n].nodeType === 3 ? nodes[n].textContent : "");
+      }
+      body.innerHTML = html;
+    }
+    return true;
+  }
+
 
   /* ---------------------------------------------------------------- rendering */
   function renderTop3(root, results) {
@@ -165,10 +314,19 @@
       .then(function (json) {
         var poll = json && json.ok && json.poll;
         if (!poll) throw new Error("bad payload");
+        if (poll.status === "teaser") {
+          return;
+        }
         if (poll.status && poll.status !== "open") {
           stop(ctrl);
+          for (var c = 0; c < ctrl.roots.length; c++) flipRootToClosed(ctrl.roots[c]);
           setMsg(ctrl, "Voting has closed. Final results are published Sunday morning.");
+          adoptNextPoll(ctrl);
           return;
+        }
+        // API says this poll is open: reveal a baked teaser form if the page is still stale.
+        for (var r = 0; r < ctrl.roots.length; r++) {
+          if (ctrl.roots[r].getAttribute("data-poll-state") !== "open") flipRootToOpen(ctrl.roots[r]);
         }
         if (poll.results) {
           ctrl.data = poll.results;
@@ -288,31 +446,120 @@
 
   /* ---------------------------------------------------------------- start up */
   var controllers = [];
+
+  function startController(pollId, group) {
+    if (!pollId || !group || !group.length) return null;
+    for (var i = 0; i < controllers.length; i++) {
+      if (controllers[i].id === pollId) return controllers[i];
+    }
+    var ctrl = {
+      id: pollId, roots: group, busy: false, timer: null, last: 0, data: null,
+      url: group[0].getAttribute("data-status-url") || ("/api/status.php?poll=" + encodeURIComponent(pollId)),
+      ms: parseInt(group[0].getAttribute("data-refresh-ms"), 10) || REFRESH_MS
+    };
+    controllers.push(ctrl);
+    for (var g = 0; g < group.length; g++) {
+      var live = group[g].querySelector("[data-poll-live]");
+      if (live && group[g].getAttribute("data-poll-state") === "open") live.hidden = false;
+      enhanceForm(group[g], ctrl);
+    }
+    fetchStatus(ctrl);
+    if (!document.hidden) start(ctrl);
+    return ctrl;
+  }
+
+  function adoptNextPoll(oldCtrl) {
+    // 1) A baked next poll on this page (Up Next section, or a <template> on the card).
+    var swapped = [];
+    if (oldCtrl) {
+      for (var i = 0; i < oldCtrl.roots.length; i++) {
+        if (swapInNext(oldCtrl.roots[i])) swapped.push(oldCtrl.roots[i]);
+      }
+    }
+    var teasers = document.querySelectorAll("[data-poll-root][data-poll-state='teaser']");
+    var byId = {};
+    for (var t = 0; t < teasers.length; t++) {
+      var st = windowStatus(teasers[t].getAttribute("data-opens"), teasers[t].getAttribute("data-closes"));
+      if (st !== "open") continue;
+      flipRootToOpen(teasers[t]);
+      var id = teasers[t].getAttribute("data-poll-id");
+      (byId[id] = byId[id] || []).push(teasers[t]);
+    }
+    for (var s = 0; s < swapped.length; s++) {
+      var sid = swapped[s].getAttribute("data-poll-id");
+      (byId[sid] = byId[sid] || []).push(swapped[s]);
+    }
+    for (var pollId in byId) {
+      if (Object.prototype.hasOwnProperty.call(byId, pollId)) startController(pollId, byId[pollId]);
+    }
+    if (Object.keys(byId).length) return;
+    // 2) Ask the API which poll is open now and swap a stale card if we have a template.
+    var probe = (oldCtrl && oldCtrl.roots[0]) || document.querySelector("[data-poll-root]");
+    if (!probe) return;
+    var prefix = probe.getAttribute("data-prefix") || "";
+    fetch(prefix + "api/status.php", { credentials: "same-origin", cache: "no-store", headers: { Accept: "application/json" } })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (json) {
+        var poll = json && json.ok && json.poll;
+        if (!poll || poll.status !== "open") return;
+        if (oldCtrl && poll.id === oldCtrl.id) return;
+        var ready = document.querySelectorAll("[data-poll-root][data-poll-id='" + poll.id + "']");
+        if (ready.length) {
+          var group = [];
+          for (var r = 0; r < ready.length; r++) {
+            flipRootToOpen(ready[r]);
+            group.push(ready[r]);
+          }
+          startController(poll.id, group);
+        }
+      })
+      .catch(function () { /* keep the closed state; the next rebuild will catch up */ });
+  }
+
+  function scheduleWindow(root) {
+    var opens = parseChicago(root.getAttribute("data-opens"));
+    var closes = parseChicago(root.getAttribute("data-closes"));
+    var now = Date.now();
+    function later(at, fn) {
+      var wait = at - Date.now();
+      if (wait <= 0) { fn(); return; }
+      if (wait > 2147483647) wait = 2147483647; // setTimeout cap
+      setTimeout(fn, wait + 50);
+    }
+    var baked = root.getAttribute("data-poll-state");
+    if (opens && now < opens.getTime()) {
+      later(opens.getTime(), function () {
+        if (windowStatus(root.getAttribute("data-opens"), root.getAttribute("data-closes")) !== "open") return;
+        flipRootToOpen(root);
+        startController(root.getAttribute("data-poll-id"), [root]);
+      });
+    } else if (baked !== "open" && windowStatus(root.getAttribute("data-opens"), root.getAttribute("data-closes")) === "open") {
+      flipRootToOpen(root);
+    }
+    if (closes && now < closes.getTime()) {
+      later(closes.getTime(), function () {
+        if (windowStatus(root.getAttribute("data-opens"), root.getAttribute("data-closes")) !== "closed") return;
+        flipRootToClosed(root);
+        adoptNextPoll({ id: root.getAttribute("data-poll-id"), roots: [root] });
+      });
+    }
+  }
+
   ready(function () {
     checkLogos(document);
     var roots = document.querySelectorAll("[data-poll-root][data-poll-id]");
     var byId = {};
     for (var r = 0; r < roots.length; r++) {
+      scheduleWindow(roots[r]);
+      var computed = windowStatus(roots[r].getAttribute("data-opens"), roots[r].getAttribute("data-closes"));
+      if (computed === "open") flipRootToOpen(roots[r]);
+      if (computed === "closed") { flipRootToClosed(roots[r]); continue; }
+      if (computed !== "open" && roots[r].getAttribute("data-poll-state") !== "open") continue;
       var id = roots[r].getAttribute("data-poll-id");
-      if (roots[r].getAttribute("data-poll-state") !== "open") continue;
       (byId[id] = byId[id] || []).push(roots[r]);
     }
     for (var pollId in byId) {
-      if (!Object.prototype.hasOwnProperty.call(byId, pollId)) continue;
-      var group = byId[pollId];
-      var ctrl = {
-        id: pollId, roots: group, busy: false, timer: null, last: 0, data: null,
-        url: group[0].getAttribute("data-status-url") || ("/api/status.php?poll=" + encodeURIComponent(pollId)),
-        ms: parseInt(group[0].getAttribute("data-refresh-ms"), 10) || REFRESH_MS
-      };
-      controllers.push(ctrl);
-      for (var g = 0; g < group.length; g++) {
-        var live = group[g].querySelector("[data-poll-live]");
-        if (live) live.hidden = false;
-        enhanceForm(group[g], ctrl);
-      }
-      fetchStatus(ctrl);
-      if (!document.hidden) start(ctrl);
+      if (Object.prototype.hasOwnProperty.call(byId, pollId)) startController(pollId, byId[pollId]);
     }
   });
 
