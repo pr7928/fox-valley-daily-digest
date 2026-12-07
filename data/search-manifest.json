@@ -1,12 +1,12 @@
 {
   "ok": true,
-  "built_at": "2026-12-07T06:49:41-06:00",
+  "built_at": "2026-12-07T08:30:46-06:00",
   "timezone": "America/Chicago",
   "asset_v": "118",
   "index_version": "118",
   "index_url": "/data/search-index.json?v=118",
-  "entries": 2009,
-  "pages": 658,
+  "entries": 2010,
+  "pages": 659,
   "urls": [
     "/",
     "/city-hall-recap/",
@@ -633,6 +633,7 @@
     "photo/archive/",
     "photos/",
     "polls/",
+    "preview-sports-3dc064db2694/",
     "quiz-bowl/",
     "real-estate/",
     "real-estate/for-sale-by-owner/",
