@@ -151,7 +151,7 @@
   }
   function syncAdd(form) {
     var n = $$("[data-cs-win]", form).length, b = $("[data-cs-add]", form);
-    if (b) { b.disabled = n >= MAX_WINDOWS; b.textContent = n >= MAX_WINDOWS ? "Up to " + MAX_WINDOWS + " breaks" : "Add another break"; }
+    if (b) { b.disabled = n >= MAX_WINDOWS; b.textContent = n >= MAX_WINDOWS ? "Up to " + MAX_WINDOWS + " Breaks" : "Add Another Break"; }
   }
   function minDates(root) { var t = today(); $$("input[type=date]", root).forEach(function (i) { i.min = t; }); }
 

@@ -533,7 +533,7 @@
     }
     function problem() {
       if (pts.length < AREA_MIN_PTS) return "Add at least " + AREA_MIN_PTS + " points around the neighborhood.";
-      if (selfCrosses(pts)) return "The outline crosses over itself. Choose Undo last point or Clear, and trace around the neighborhood without crossing lines.";
+      if (selfCrosses(pts)) return "The outline crosses over itself. Choose Undo Last Point or Clear, and trace around the neighborhood without crossing lines.";
       var m2 = areaM2(pts);
       if (m2 > AREA_MAX_M2) return "That outline is too large for one neighborhood (the limit is about 2.5 square kilometers, roughly a mile across). Please outline a smaller area.";
       if (m2 < AREA_MIN_M2) return "That outline is too small to be an area. Spread the points out around the neighborhood.";
@@ -543,14 +543,14 @@
       if (!pts.length) { say("Tap the map to add the first point of the outline. You can add up to " + AREA_MAX_PTS + "."); return; }
       if (closed) {
         var c = centroid(pts);
-        say("Outline finished with " + pts.length + " points. Drag a point to adjust it, or choose Undo last point to keep editing." + townNote(c[0], c[1]));
+        say("Outline finished with " + pts.length + " points. Drag a point to adjust it, or choose Undo Last Point to keep editing." + townNote(c[0], c[1]));
         return;
       }
-      say(pts.length + " point" + (pts.length === 1 ? "" : "s") + " so far" + (pts.length < AREA_MIN_PTS ? ". Add at least " + AREA_MIN_PTS + " to make an area." : ". Add more, or choose Finish outline.") );
+      say(pts.length + " point" + (pts.length === 1 ? "" : "s") + " so far" + (pts.length < AREA_MIN_PTS ? ". Add at least " + AREA_MIN_PTS + " to make an area." : ". Add more, or choose Finish Outline.") );
     }
     function addPoint(ll) {
-      if (closed) { say("The outline is finished. Choose Undo last point to keep editing, or Clear to start over."); return; }
-      if (pts.length >= AREA_MAX_PTS) { say("That is the most points an outline can have (" + AREA_MAX_PTS + "). Choose Finish outline."); return; }
+      if (closed) { say("The outline is finished. Choose Undo Last Point to keep editing, or Clear to start over."); return; }
+      if (pts.length >= AREA_MAX_PTS) { say("That is the most points an outline can have (" + AREA_MAX_PTS + "). Choose Finish Outline."); return; }
       pts.push([ll.lat, ll.lng]); drawShape(); writeArea(); reportArea(false);
     }
     function undo() { if (!pts.length) return; closed = false; pts.pop(); drawShape(); writeArea(); reportArea(false); }
@@ -602,7 +602,7 @@
       barDisplay.hidden = kind !== "display"; barHood.hidden = kind !== "neighborhood";
       if (kind === "neighborhood") {
         titleEl.textContent = "Outline the neighborhood on the map";
-        helpEl.textContent = "Zoom in to the neighborhood, then tap around its edge to add points (3 to " + AREA_MAX_PTS + "). Choose Finish outline when the shaded shape covers it. Drag a point to adjust it.";
+        helpEl.textContent = "Zoom in to the neighborhood, then tap around its edge to add points (3 to " + AREA_MAX_PTS + "). Choose Finish Outline when the shaded shape covers it. Drag a point to adjust it.";
         if (pin) { /* keep the pin value out of a neighborhood entry */ latIn.value = ""; lngIn.value = ""; }
       } else {
         titleEl.innerHTML = "";
@@ -622,7 +622,7 @@
       /* Returns "" when fine, else a message. An unfinished outline with 3+ good points is finished for the person. */
       check: function () {
         if (kind !== "neighborhood") return "";
-        if (!closed) { if (pts.length < AREA_MIN_PTS) return "Please outline the neighborhood on the map: tap at least three points around it, then choose Finish outline."; if (!finish()) return statusEl2.textContent; }
+        if (!closed) { if (pts.length < AREA_MIN_PTS) return "Please outline the neighborhood on the map: tap at least three points around it, then choose Finish Outline."; if (!finish()) return statusEl2.textContent; }
         var p = problem();
         return p;
       },

@@ -1,11 +1,11 @@
 {
   "ok": true,
-  "built_at": "2026-12-07T05:02:12-06:00",
+  "built_at": "2026-12-07T05:34:35-06:00",
   "timezone": "America/Chicago",
-  "asset_v": "117",
-  "index_version": "117",
-  "index_url": "/data/search-index.json?v=117",
-  "entries": 1999,
+  "asset_v": "118",
+  "index_version": "118",
+  "index_url": "/data/search-index.json?v=118",
+  "entries": 1998,
   "pages": 647,
   "urls": [
     "/",
