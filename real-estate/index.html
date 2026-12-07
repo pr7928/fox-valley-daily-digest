@@ -15,14 +15,15 @@
   <link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="../css/styles.css?v=115">
-  <link rel="stylesheet" href="../css/fsbo.css?v=115">
-  <link rel="stylesheet" href="../css/realestate-extras.css?v=115">
-  <script src="../js/realestate.js?v=115" defer></script>
-  <script src="../js/realestate-extras.js?v=115" defer></script>
-  <script src="../js/fsbo.js?v=115" defer></script>
-  <script src="../js/main.js?v=115" defer></script>
+  <link rel="stylesheet" href="../css/styles.css?v=116">
+  <link rel="stylesheet" href="../css/fsbo.css?v=116">
+  <link rel="stylesheet" href="../css/realestate-extras.css?v=116">
+  <script src="../js/realestate.js?v=116" defer></script>
+  <script src="../js/realestate-extras.js?v=116" defer></script>
+  <script src="../js/fsbo.js?v=116" defer></script>
+  <script src="../js/main.js?v=116" defer></script>
   <style>
+    html:has(body.re-page) { scroll-behavior: auto; }
     .re-page #board,
     .re-page #post,
     .re-page #open-houses,
@@ -51,7 +52,7 @@
       .re-jumps { grid-template-columns: 1fr; }
     }
   </style>
-  <link rel="stylesheet" href="../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../css/nav-groups.css?v=7398e174a6"><link rel="stylesheet" href="../css/social.css?v=ce6af2c751"><link rel="stylesheet" href="../css/push.css?v=115"><script src="../js/nav-groups.js?v=89888257a4" defer></script><script src="../js/push.js?v=115" defer></script><script src="../js/legal-consent.js?v=115" defer></script>
+  <link rel="stylesheet" href="../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../css/nav-groups.css?v=7398e174a6"><link rel="stylesheet" href="../css/social.css?v=ce6af2c751"><link rel="stylesheet" href="../css/push.css?v=116"><script src="../js/nav-groups.js?v=89888257a4" defer></script><script src="../js/push.js?v=116" defer></script><script src="../js/legal-consent.js?v=116" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -100,7 +101,7 @@
       <div class="wrap submit-wrap">
         <p class="section__kicker">Batavia · Geneva · St. Charles</p>
         <h1 class="today-title">Real Estate</h1>
-        <p class="submit-lead">Browse Current Listings, see this weekend’s Open Houses, find a local agent, or <a href="#post">list your home</a> free. Agents and owners post their own listings, and they stay up for 60 days. Selling your own home with photos and video? See <a href="#for-sale-by-owner">For Sale By Owner</a>.</p>
+        <p class="submit-lead">Browse Current Listings, see this weekend’s Open Houses, find a local agent, or <a href="#post">list a home</a> free. Agents and landlords post their own listings, and they stay up for 60 days. Selling your own home with photos and video? See <a href="for-sale-by-owner/#list">For Sale By Owner</a>.</p>
         <nav class="re-jumps" aria-label="On this page">
           <a class="btn btn--gold btn--lg" href="#board">Current Listings</a>
           <a class="btn btn--gold btn--lg" href="#open-houses">Open Houses</a>
@@ -115,8 +116,8 @@
       <div class="wrap submit-wrap">
         <p class="section__kicker">The board</p>
         <h2 class="today-title" id="board-title">Current Listings</h2>
-        <p class="submit-lead">Homes for sale and for rent in Batavia, Geneva and St. Charles, listed by local agents and owners. Newest first.</p>
-<div class="re-search" aria-labelledby="re-search-title"><h3 class="re-search__title" id="re-search-title">See every home for sale right now</h3><p class="re-search__lead">These buttons open live for-sale searches for each town on Zillow, Redfin and Realtor.com in a new tab.</p><div class="re-search__row"><p class="re-search__town">Batavia</p><div class="re-search__btns"><a class="btn re-search__btn" href="https://www.zillow.com/batavia-il/" target="_blank" rel="noopener noreferrer">Zillow<span class="visually-hidden"> homes for sale in Batavia (opens in a new tab)</span></a><a class="btn re-search__btn" href="https://www.redfin.com/city/29463/IL/Batavia" target="_blank" rel="noopener noreferrer">Redfin<span class="visually-hidden"> homes for sale in Batavia (opens in a new tab)</span></a><a class="btn re-search__btn" href="https://www.realtor.com/realestateandhomes-search/Batavia_IL" target="_blank" rel="noopener noreferrer">Realtor.com<span class="visually-hidden"> homes for sale in Batavia (opens in a new tab)</span></a></div></div><div class="re-search__row"><p class="re-search__town">Geneva</p><div class="re-search__btns"><a class="btn re-search__btn" href="https://www.zillow.com/geneva-il/" target="_blank" rel="noopener noreferrer">Zillow<span class="visually-hidden"> homes for sale in Geneva (opens in a new tab)</span></a><a class="btn re-search__btn" href="https://www.redfin.com/city/7356/IL/Geneva" target="_blank" rel="noopener noreferrer">Redfin<span class="visually-hidden"> homes for sale in Geneva (opens in a new tab)</span></a><a class="btn re-search__btn" href="https://www.realtor.com/realestateandhomes-search/Geneva_IL" target="_blank" rel="noopener noreferrer">Realtor.com<span class="visually-hidden"> homes for sale in Geneva (opens in a new tab)</span></a></div></div><div class="re-search__row"><p class="re-search__town">St. Charles</p><div class="re-search__btns"><a class="btn re-search__btn" href="https://www.zillow.com/st-charles-il/" target="_blank" rel="noopener noreferrer">Zillow<span class="visually-hidden"> homes for sale in St. Charles (opens in a new tab)</span></a><a class="btn re-search__btn" href="https://www.redfin.com/city/29514/IL/St-Charles" target="_blank" rel="noopener noreferrer">Redfin<span class="visually-hidden"> homes for sale in St. Charles (opens in a new tab)</span></a><a class="btn re-search__btn" href="https://www.realtor.com/realestateandhomes-search/St.-Charles_IL" target="_blank" rel="noopener noreferrer">Realtor.com<span class="visually-hidden"> homes for sale in St. Charles (opens in a new tab)</span></a></div></div><p class="re-search__cta">Selling a home? <a class="btn btn--gold" href="#post">List your home here, free</a></p></div>
+        <p class="submit-lead">Homes for sale and for rent in Batavia, Geneva and St. Charles, listed by local agents and landlords. Newest first.</p>
+<div class="re-search" aria-labelledby="re-search-title"><h3 class="re-search__title" id="re-search-title">See every home for sale right now</h3><p class="re-search__lead">These buttons open live for-sale searches for each town on Zillow, Redfin and Realtor.com in a new tab.</p><div class="re-search__row"><p class="re-search__town">Batavia</p><div class="re-search__btns"><a class="btn re-search__btn" href="https://www.zillow.com/batavia-il/" target="_blank" rel="noopener noreferrer">Zillow<span class="visually-hidden"> homes for sale in Batavia (opens in a new tab)</span></a><a class="btn re-search__btn" href="https://www.redfin.com/city/29463/IL/Batavia" target="_blank" rel="noopener noreferrer">Redfin<span class="visually-hidden"> homes for sale in Batavia (opens in a new tab)</span></a><a class="btn re-search__btn" href="https://www.realtor.com/realestateandhomes-search/Batavia_IL" target="_blank" rel="noopener noreferrer">Realtor.com<span class="visually-hidden"> homes for sale in Batavia (opens in a new tab)</span></a></div></div><div class="re-search__row"><p class="re-search__town">Geneva</p><div class="re-search__btns"><a class="btn re-search__btn" href="https://www.zillow.com/geneva-il/" target="_blank" rel="noopener noreferrer">Zillow<span class="visually-hidden"> homes for sale in Geneva (opens in a new tab)</span></a><a class="btn re-search__btn" href="https://www.redfin.com/city/7356/IL/Geneva" target="_blank" rel="noopener noreferrer">Redfin<span class="visually-hidden"> homes for sale in Geneva (opens in a new tab)</span></a><a class="btn re-search__btn" href="https://www.realtor.com/realestateandhomes-search/Geneva_IL" target="_blank" rel="noopener noreferrer">Realtor.com<span class="visually-hidden"> homes for sale in Geneva (opens in a new tab)</span></a></div></div><div class="re-search__row"><p class="re-search__town">St. Charles</p><div class="re-search__btns"><a class="btn re-search__btn" href="https://www.zillow.com/st-charles-il/" target="_blank" rel="noopener noreferrer">Zillow<span class="visually-hidden"> homes for sale in St. Charles (opens in a new tab)</span></a><a class="btn re-search__btn" href="https://www.redfin.com/city/29514/IL/St-Charles" target="_blank" rel="noopener noreferrer">Redfin<span class="visually-hidden"> homes for sale in St. Charles (opens in a new tab)</span></a><a class="btn re-search__btn" href="https://www.realtor.com/realestateandhomes-search/St.-Charles_IL" target="_blank" rel="noopener noreferrer">Realtor.com<span class="visually-hidden"> homes for sale in St. Charles (opens in a new tab)</span></a></div></div><p class="re-search__cta">Listing as an agent or landlord? <a class="btn btn--gold" href="#post">List your home here, free</a>. Selling your own home? <a href="for-sale-by-owner/#list">Use our For Sale By Owner form</a>.</p></div>
         <div class="re-filters" role="group" aria-label="Filter listings">
           <div class="re-filter">
             <label for="re-filter-city">Town</label>
@@ -170,16 +171,16 @@
             </select>
           </div>
         </div>
-<div class="cn-board re-board" id="re-board"><p class="re-count" id="re-count" aria-live="polite"></p><div class="cn-empty re-empty"><p>No agent or owner listings are posted yet. Be the first: it takes about two minutes and it is free. In the meantime, use the search buttons above to see every home for sale right now.</p><p><a class="btn btn--gold" href="#post">List your home here, free</a></p></div><div class="cn-list re-list"></div></div>
-        <p class="re-disclaimer"><strong>About these listings.</strong> Listings are submitted by agents and owners. Fox Valley Daily Digest does not verify them, and a listing here is not an endorsement. Prices, details and availability can change, so confirm with the listing agent. We never copy listings from the MLS or other sites. Equal Housing Opportunity: all listings are subject to the federal Fair Housing Act.</p>
+<div class="cn-board re-board" id="re-board"><p class="re-count" id="re-count" aria-live="polite"></p><div class="cn-empty re-empty"><p>No agent or landlord listings are posted yet. Be the first: it takes about two minutes and it is free. In the meantime, use the search buttons above to see every home for sale right now.</p><p><a class="btn btn--gold" href="#post">List your home here, free</a></p></div><div class="cn-list re-list"></div></div>
+        <p class="re-disclaimer"><strong>About these listings.</strong> Listings are submitted by agents and landlords. Fox Valley Daily Digest does not verify them, and a listing here is not an endorsement. Prices, details and availability can change, so confirm with the listing agent. We never copy listings from the MLS or other sites. Equal Housing Opportunity: all listings are subject to the federal Fair Housing Act.</p>
         <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
       </div>
     </section>
     <section class="section section--cream" id="post" aria-labelledby="post-title">
       <div class="wrap submit-wrap">
-        <p class="section__kicker">For agents and owners</p>
+        <p class="section__kicker">For agents and landlords</p>
         <h2 class="today-title" id="post-title">List Your Home</h2>
-        <p class="submit-lead">Free for real estate agents, and owners selling their own home. Clean listings go up right away; anything that looks incomplete, off-area, or against the Fair Housing Act is held for a quick review. After you post, you get a private link to renew, mark it sold, or remove it.</p>
+        <p class="submit-lead">Free for real estate agents and landlords. Selling your own home? <a href="for-sale-by-owner/#list">Use our For Sale By Owner form</a>. Clean listings go up right away; anything that looks incomplete, off-area, or against the Fair Housing Act is held for a quick review. After you post, you get a private link to renew, mark it sold, or remove it.</p>
         <form class="submit-form" id="re-form" method="post" action="/api/realestate.php" enctype="multipart/form-data" novalidate>
           <p class="submit-error" role="alert" hidden></p>
           <div class="submit-grid">
@@ -187,9 +188,10 @@
               <label for="re-poster-type">I am the</label>
               <select id="re-poster-type" name="poster_type" required>
                 <option value="agent">Listing agent</option>
-                <option value="owner">Owner</option>
                 <option value="landlord">Landlord</option>
+                <option value="owner">I’m the owner selling my home</option>
               </select>
+              <p class="sf-hint">Selling your own home? <a href="for-sale-by-owner/#list">Use our For Sale By Owner form</a>. Choosing “I’m the owner” takes you there.</p>
             </div>
             <fieldset class="submit-kinds">
               <legend>Listing type</legend>
@@ -289,7 +291,7 @@
             <span>This listing is real, and I am authorized to advertise it.</span>
           </label>
           <p class="submit-privacy re-fair"><strong>Fair Housing.</strong> All listings are subject to the federal Fair Housing Act. Do not include preferences based on race, color, religion, sex, national origin, familial status, or disability. Listings that do are held for review.</p>
-          <p class="submit-privacy"><strong>About these listings.</strong> Listings are submitted by agents and owners. The Digest does not verify them, and a listing is not an endorsement. We don’t arrange showings or sales. Your private email is never published, and we don’t sell, rent, or share your information.</p>
+          <p class="submit-privacy"><strong>About these listings.</strong> Listings are submitted by agents and landlords. The Digest does not verify them, and a listing is not an endorsement. We don’t arrange showings or sales. Your private email is never published, and we don’t sell, rent, or share your information.</p>
 <div class="legal-agree">
   <label class="legal-agree__label" for="legal-agree-realestate">
     <input class="legal-agree__input" type="checkbox" id="legal-agree-realestate" name="legal_agree" value="1" required aria-describedby="legal-agree-realestate-error">
@@ -373,7 +375,7 @@
       </p>
       <div class="footer__legal">
         <p>© 2026 Fox Valley Daily Digest · America/Chicago · <a href="../legal/">Legal</a></p>
-        <p>Not an official publication of any city government. Real Estate listings are submitted by agents and owners and are not verified by the Digest.</p>
+        <p>Not an official publication of any city government. Real Estate listings are submitted by agents and landlords and are not verified by the Digest.</p>
       </div>
     </div>
   </footer>

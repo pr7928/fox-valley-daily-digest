@@ -121,13 +121,21 @@ $rightsOk = isset($_POST['rights_ok']) && in_array(strtolower((string)$_POST['ri
 
 $err = function (string $m): void { re_done(false, 'error', $m, 400); };
 
+if ($posterType === 'owner') {
+    $err('Selling your own home? Please use our For Sale By Owner form at /real-estate/for-sale-by-owner/#list. This form is for real estate agents and landlords.');
+}
+if ($posterType !== 'agent' && $posterType !== 'landlord') {
+    $err('Please tell us whether you are the listing agent or the landlord.');
+}
+if ($posterType === 'landlord') {
+    $kind = 'rent';
+}
 if (!isset(RE_KINDS[$kind])) $err('Please choose whether this is for sale or for rent.');
 if (!isset(RE_TYPES[$type])) $err('Please choose a property type.');
 if (!isset(RE_CITIES[$city])) $err('Please choose a town: Batavia, Geneva, or St. Charles.');
 if ($address === '' || mb_strlen($address) > 160) $err('Please enter the street address (160 characters or fewer).');
 if ($price === null) $err($kind === 'rent' ? 'Please enter the monthly rent as a number.' : 'Please enter the price as a number.');
 if ($desc === '' || mb_strlen($desc) > RE_DESC_MAX) $err('Please enter a short description of 300 characters or fewer.');
-if (!isset(RE_POSTERS[$posterType])) $err('Please tell us whether you are the agent, the owner, or the landlord.');
 if ($email === '' || strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) $err('Please enter a valid email address. It stays private.');
 if ($posterName === '') $err($posterType === 'agent' ? 'Please enter the listing agent’s name. It is shown as “Listed by”.' : 'Please enter your name. It is shown as “Listed by”.');
 if (mb_strlen($posterName) > 80) $err('Please keep the name under 80 characters.');

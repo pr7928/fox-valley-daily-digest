@@ -15,7 +15,7 @@
   var POSTERS = { owner: "owner", agent: "agent", landlord: "landlord" };
   var MAX_PHOTOS = 3;
   var MAX_BYTES = 8 * 1024 * 1024;
-  var EMPTY_TEXT = "No agent or owner listings are posted yet. Be the first: it takes about two minutes and it is free. In the meantime, use the search buttons above to see every home for sale right now.";
+  var EMPTY_TEXT = "No agent or landlord listings are posted yet. Be the first: it takes about two minutes and it is free. In the meantime, use the search buttons above to see every home for sale right now.";
 
   function ready(fn) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
@@ -344,14 +344,32 @@
     for (var j = 0; j < kindRadios.length; j++) kindRadios[j].addEventListener("change", syncKind);
     syncKind();
 
+    var FSBO_FORM = "for-sale-by-owner/#list";
+    function goFsbo() {
+      window.location.href = FSBO_FORM;
+    }
     function syncPoster() {
-      var agent = !posterSel || posterSel.value === "agent";
-      if (nameLabel) nameLabel.textContent = agent ? "Listing agent name" : "Your name";
+      var type = posterSel ? posterSel.value : "agent";
+      if (type === "owner") {
+        posterSel.value = "agent";
+        goFsbo();
+        return;
+      }
+      var agent = type === "agent";
+      if (nameLabel) nameLabel.textContent = agent ? "Listing agent name" : "Landlord name";
       if (brokerageInput) {
         brokerageInput.required = agent;
         var wrap = brokerageInput.closest(".sf");
         if (wrap) wrap.style.display = agent ? "" : "none";
       }
+      for (var k = 0; k < kindRadios.length; k++) {
+        kindRadios[k].disabled = type === "landlord" && kindRadios[k].value === "sale";
+      }
+      if (type === "landlord") {
+        var rent = form.querySelector("[name='listing_kind'][value='rent']");
+        if (rent) rent.checked = true;
+      }
+      syncKind();
     }
     if (posterSel) posterSel.addEventListener("change", syncPoster);
     syncPoster();
