@@ -7,6 +7,7 @@
 declare(strict_types=1);
 @include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/realestate-lib.php';
+require_once __DIR__ . '/realestate-extras-lib.php';
 require_once __DIR__ . '/legal-consent.php';
 
 function re_h(string $s): string {
@@ -14,20 +15,20 @@ function re_h(string $s): string {
 }
 
 /** Finish the request: JSON for the enhanced form, a small HTML page for no-JS posts. */
-function re_done(bool $ok, string $state, string $message, int $code = 200): void {
+function re_done(bool $ok, string $state, string $message, int $code = 200, array $extra = []): void {
     if ($ok) { if (function_exists('ntfy_submission')) { ntfy_submission('Real Estate listing', $state, ['title_keys' => ['title'], 'town_keys' => ['city'], 'url' => '/real-estate/']); } }
     if (poll_wants_json()) {
         poll_json([
             'ok' => $ok,
             'state' => $state,
             'message' => $message,
-        ], $ok ? 200 : $code);
+        ] + $extra, $ok ? 200 : $code);
     }
     http_response_code($ok ? 200 : $code);
     header('Content-Type: text/html; charset=utf-8');
     header('Cache-Control: no-store');
-    $title = $ok ? ($state === 'published' ? 'Posted — thank you!' : 'Received — thank you!') : 'Please check your listing';
-    $links = '<a class="btn btn--gold" href="/real-estate/">' . ($ok ? 'Post another' : 'Go back to the form') . '</a>';
+    $title = $ok ? ($state === 'published' ? 'Listed — thank you!' : 'Received — thank you!') : 'Please check your listing';
+    $links = '<a class="btn btn--gold" href="/real-estate/#post">' . ($ok ? 'List another home' : 'Go back to the form') . '</a>';
     if ($ok && $state === 'published') {
         $links = '<a class="btn btn--gold" href="/real-estate/#board">See it on the board</a> ' . $links;
     }
@@ -41,7 +42,9 @@ function re_done(bool $ok, string $state, string $message, int $code = 200): voi
         . '<link rel="icon" href="/images/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/styles.css?v=' . (int)@filemtime(dirname(__DIR__) . '/css/styles.css') . '"></head>'
         . '<body class="submit-page"><main id="main" class="section section--cream section--first"><div class="wrap submit-result">'
         . '<p class="section__kicker">Fox Valley Daily Digest</p><h1 class="today-title">' . re_h($title) . '</h1>'
-        . '<p class="submit-result__msg">' . re_h($message) . '</p>' . $back
+        . '<p class="submit-result__msg">' . re_h($message) . '</p>'
+        . (!empty($extra['manage_url']) ? '<p class="submit-result__msg"><strong>Your private link</strong> to renew, mark sold or remove this listing. Save it; it is shown only once:<br><a href="' . re_h((string)$extra['manage_url']) . '" rel="noopener">' . re_h((string)$extra['manage_url']) . '</a></p>' : '')
+        . $back
         . '<p class="submit-result__links">' . $links . ' <a href="/">Home</a></p></div></main></body></html>';
     exit;
 }
@@ -97,7 +100,7 @@ if (!legal_consent_accepted()) {
     re_done(false, 'error', LEGAL_AGREE_ERROR, 400);
 }
 
-$kind = strtolower(trim((string)($_POST['listing_kind'] ?? '')));
+$kind = strtolower(trim((string)($_POST['listing_kind'] ?? 'sale')));
 $type = strtolower(trim((string)($_POST['property_type'] ?? '')));
 $city = strtolower(trim((string)($_POST['city'] ?? '')));
 $address = submit_clean((string)($_POST['address'] ?? ''), 200);
@@ -112,39 +115,35 @@ $brokerage = submit_clean((string)($_POST['brokerage'] ?? ''), 80);
 $posterType = strtolower(trim((string)($_POST['poster_type'] ?? '')));
 $email = trim((string)($_POST['email'] ?? ''));
 $phoneRaw = trim((string)($_POST['phone'] ?? ''));
-$sharePhone = isset($_POST['share_phone']) && (string)$_POST['share_phone'] !== '' && (string)$_POST['share_phone'] !== '0';
+$agentEmail = trim((string)($_POST['agent_email'] ?? ''));
+$authOk = isset($_POST['auth_ok']) && in_array(strtolower((string)$_POST['auth_ok']), ['1', 'on', 'yes', 'true'], true);
+$rightsOk = isset($_POST['rights_ok']) && in_array(strtolower((string)$_POST['rights_ok']), ['1', 'on', 'yes', 'true'], true);
 
 $err = function (string $m): void { re_done(false, 'error', $m, 400); };
 
 if (!isset(RE_KINDS[$kind])) $err('Please choose whether this is for sale or for rent.');
 if (!isset(RE_TYPES[$type])) $err('Please choose a property type.');
 if (!isset(RE_CITIES[$city])) $err('Please choose a town: Batavia, Geneva, or St. Charles.');
-if ($address === '' || mb_strlen($address) > 160) $err('Please enter a street address or general area (160 characters or fewer).');
+if ($address === '' || mb_strlen($address) > 160) $err('Please enter the street address (160 characters or fewer).');
 if ($price === null) $err($kind === 'rent' ? 'Please enter the monthly rent as a number.' : 'Please enter the price as a number.');
 if ($desc === '' || mb_strlen($desc) > RE_DESC_MAX) $err('Please enter a short description of 300 characters or fewer.');
-if (!isset(RE_POSTERS[$posterType])) $err('Please tell us whether you are the owner, an agent, or the landlord.');
+if (!isset(RE_POSTERS[$posterType])) $err('Please tell us whether you are the agent, the owner, or the landlord.');
 if ($email === '' || strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) $err('Please enter a valid email address. It stays private.');
+if ($posterName === '') $err($posterType === 'agent' ? 'Please enter the listing agent’s name. It is shown as “Listed by”.' : 'Please enter your name. It is shown as “Listed by”.');
 if (mb_strlen($posterName) > 80) $err('Please keep the name under 80 characters.');
+if ($posterType === 'agent' && $brokerage === '') $err('Please enter the brokerage name. It is shown as “Listed by”.');
 if (mb_strlen($brokerage) > 80) $err('Please keep the brokerage name under 80 characters.');
+if (!$authOk) $err('Please confirm the listing is real and you are authorized to advertise it.');
 
 $beds = null;
 $baths = null;
-if (realestate_is_residential($type)) {
-    if ($bedsRaw === '') $err('Please enter the number of bedrooms (use 0 for a studio).');
+if ($bedsRaw !== '') {
     $beds = realestate_parse_half($bedsRaw, 20);
-    if ($beds === null) $err('Please enter bedrooms as a number, with an optional .5.');
-    if ($bathsRaw === '') $err('Please enter the number of bathrooms.');
+    if ($beds === null) $err('Please enter bedrooms as a number, with an optional .5, or leave it blank.');
+}
+if ($bathsRaw !== '') {
     $baths = realestate_parse_half($bathsRaw, 20);
-    if ($baths === null || $baths <= 0) $err('Please enter bathrooms as a number, with an optional .5.');
-} else {
-    if ($bedsRaw !== '') {
-        $beds = realestate_parse_half($bedsRaw, 20);
-        if ($beds === null) $err('Please enter bedrooms as a number, with an optional .5, or leave it blank.');
-    }
-    if ($bathsRaw !== '') {
-        $baths = realestate_parse_half($bathsRaw, 20);
-        if ($baths === null) $err('Please enter bathrooms as a number, with an optional .5, or leave it blank.');
-    }
+    if ($baths === null) $err('Please enter bathrooms as a number, with an optional .5, or leave it blank.');
 }
 
 $sqft = null;
@@ -155,30 +154,29 @@ if ($sqftRaw !== '') {
     if ($sqft < 1 || $sqft > 1000000) $err('That square footage does not look right. Please check it, or leave it blank.');
 }
 
+// A phone number you type in is the public contact number; leave it blank to keep it off the listing.
 $phone = null;
-if ($sharePhone) {
-    if ($phoneRaw === '') $err('Enter the phone number you want to share, or uncheck “Show this phone number on the listing.”');
+if ($phoneRaw !== '') {
     $phone = realestate_normalize_phone($phoneRaw);
     if ($phone === null) $err('Please enter a 10-digit U.S. phone number, or leave it blank.');
-} elseif ($phoneRaw !== '') {
-    // Filled in but not explicitly shared — do not publish or store it.
-    $phone = null;
+}
+if ($agentEmail !== '' && (strlen($agentEmail) > 254 || !filter_var($agentEmail, FILTER_VALIDATE_EMAIL))) {
+    $err('Please enter a valid public contact email, or leave it blank.');
 }
 
-if ($link !== '') {
-    if (!preg_match('~^https?://~i', $link)) {
-        $link = 'https://' . $link;
-    }
-    $scheme = strtolower((string)parse_url($link, PHP_URL_SCHEME));
-    $host = (string)parse_url($link, PHP_URL_HOST);
-    if (strlen($link) > 400 || !filter_var($link, FILTER_VALIDATE_URL) || !in_array($scheme, ['http', 'https'], true) || !str_contains($host, '.')) {
-        $err('That listing link does not look like a web address. Leave it blank, or try again.');
-    }
+$linkClean = rex_clean_link($link);
+if ($linkClean === null) $err('That listing link does not look like a web address. Leave it blank, or try again.');
+$link = (string)$linkClean;
+if ($link === '' && $phone === null && $agentEmail === '') {
+    $err('Please give buyers a way to reach you: add a listing link, a public phone number, or a public contact email.');
 }
 
 $incoming = realestate_incoming_files();
 if (count($incoming) > RE_MAX_PHOTOS) {
     $err('Please attach up to 3 photos.');
+}
+if ($incoming && !$rightsOk) {
+    $err('Please confirm you own the photo or have the right to use it.');
 }
 foreach ($incoming as $f) {
     $e = (int)$f['error'];
@@ -192,21 +190,12 @@ foreach ($incoming as $f) {
 
 $publicBlob = $address . ' ' . $desc . ' ' . $posterName . ' ' . $brokerage;
 $hadContact = realestate_has_contact($publicBlob);
-// If the only phone in the public text is the one they opted to share, don't treat that as a hold.
-if ($hadContact && $phone) {
-    $digitsPub = preg_replace('/\D/', '', $publicBlob) ?? '';
-    $digitsPhone = preg_replace('/\D/', '', $phone) ?? '';
-    $strippedTest = realestate_strip_contacts($publicBlob);
-    if ($digitsPhone !== '' && str_contains($digitsPub, $digitsPhone) && !preg_match('/[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}/i', $publicBlob) && !realestate_has_contact($strippedTest . ' ')) {
-        $hadContact = false;
-    }
-}
 $address = realestate_strip_contacts($address);
 $desc = realestate_strip_contacts($desc);
 $posterName = realestate_strip_contacts($posterName);
 $brokerage = realestate_strip_contacts($brokerage);
-if ($address === '') $err('Please enter a street address or general area that does not include an email or phone number.');
-if ($desc === '') $err('Please enter a short description that does not include an email or phone number.');
+if ($address === '') $err('Please enter a street address that does not include an email or phone number.');
+if ($desc === '') $err('Please enter a short description that does not include an email or phone number. Use the contact fields for those.');
 
 $title = realestate_make_title($kind, $type, $city, $beds, $address . ' ' . $desc);
 if (preg_match('/^\s*(test:|\[test\])/i', $desc) && !preg_match('/^\s*(test:|\[test\])/i', $title)) {
@@ -272,7 +261,7 @@ try {
     if ($prev !== false) {
         foreach ($encoded as $enc) { @unlink($enc[0]); @unlink($enc[1]); }
         if ($prev === 'published') {
-            re_done(true, 'published', 'Thanks! This one is already on the Real Estate board.');
+            re_done(true, 'published', 'Thanks! This one is already on the Current Listings board.');
         }
         re_done(true, 'held', $heldMsg);
     }
@@ -280,7 +269,9 @@ try {
     $reasons = realestate_screen($pdo, $post, $now);
     $status = $reasons ? 'held' : 'published';
     $expires = $now->modify('+' . RE_EXPIRE_DAYS . ' days');
-    $stmt = $pdo->prepare('INSERT INTO realestate_posts (title, title_key, listing_kind, property_type, city, address, price, beds, baths, sqft, description, listing_link, poster_name, brokerage, poster_type, phone, photos, email, ip_hash, status, hold_reason, expires_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+    [$manageKey, $manageHash] = rex_new_key('l');
+    $photoStatus = $encoded ? 'pending' : 'none';
+    $stmt = $pdo->prepare('INSERT INTO realestate_posts (title, title_key, listing_kind, property_type, city, address, price, beds, baths, sqft, description, listing_link, poster_name, brokerage, poster_type, phone, photos, email, ip_hash, status, hold_reason, expires_at, agent_email, manage_hash, rights_ok, auth_ok, photo_status, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
     $stmt->execute([
         $title, $post['title_key'], $kind, $type, $city, $address, $price,
         $beds, $baths, $sqft, $desc,
@@ -292,6 +283,7 @@ try {
         null,
         $email, $ipHash, $status, $reasons ? mb_substr(implode(', ', $reasons), 0, 250) : null,
         $expires->format('Y-m-d H:i:s'),
+        $agentEmail !== '' ? $agentEmail : null, $manageHash, $rightsOk ? 1 : 0, 1, $photoStatus, $now->format('Y-m-d H:i:s'),
     ]);
     $id = (int)$pdo->lastInsertId();
     legal_consent_record($pdo, 'realestate', (string)$id, $ipHash);
@@ -301,35 +293,51 @@ try {
             realestate_store_private($id, $i + 1, $enc[0], $enc[1]);
             $photoMeta[] = ['w' => $enc[2], 'h' => $enc[3]];
         }
-        $publicPhotos = [];
-        if ($status === 'published' && $photoMeta) {
-            $publicPhotos = realestate_publish_photos($id, $photoMeta);
-        } else {
-            $publicPhotos = $photoMeta; // private-only records; public JSON filters non-public paths
-        }
+        // Photos stay private until the box nudity/text check passes (realestate_queue.py photos).
         if ($photoMeta) {
             $up = $pdo->prepare('UPDATE realestate_posts SET photos = ? WHERE id = ?');
-            $up->execute([json_encode($publicPhotos, JSON_UNESCAPED_SLASHES), $id]);
+            $up->execute([json_encode($photoMeta, JSON_UNESCAPED_SLASHES), $id]);
         }
     } catch (Throwable $e) {
         error_log('realestate photos failed: ' . $e->getMessage());
         foreach ($encoded as $enc) { @unlink($enc[0]); @unlink($enc[1]); }
-        if ($status === 'published') {
-            $pdo->prepare("UPDATE realestate_posts SET status = 'held', hold_reason = 'photo could not be stored' WHERE id = ?")->execute([$id]);
-            $status = 'held';
-        }
+        realestate_delete_photos($id);
+        $pdo->prepare("UPDATE realestate_posts SET photo_status = 'none', photos = NULL WHERE id = ?")->execute([$id]);
+        $photoMeta = [];
     }
+    if ($photoMeta && !preg_match('/^\s*(test:|\[test\])/i', $desc)) {
+        re_queue_photo_webhook($pdo, $id);
+    }
+    $extra = ['manage_url' => rex_manage_url($manageKey)];
     if ($status === 'published') {
-        try {
-            realestate_write_json($pdo);
-        } catch (Throwable $e) {
-            error_log('realestate.json write failed');
+        rex_rewrite_all($pdo);
+        $msg = 'Thanks! Your listing is now on the Current Listings board. It stays up for ' . RE_EXPIRE_DAYS . ' days; use your private link to renew it or mark it sold.';
+        if ($photoMeta) {
+            $msg .= ' Your photo will appear after a quick automatic check.';
         }
-        re_done(true, 'published', 'Thanks! Your listing is now on the Real Estate board. It will stay up for 45 days.');
+        re_done(true, 'published', $msg, 200, $extra);
     }
-    re_done(true, 'held', $heldMsg);
+    re_done(true, 'held', $heldMsg . ' Keep your private link to renew, mark sold or remove it later.', 200, $extra);
 } catch (Throwable $e) {
     foreach ($encoded as $enc) { @unlink($enc[0]); @unlink($enc[1]); }
     error_log('realestate failed: ' . get_class($e) . ' ' . $e->getMessage());
     re_done(false, 'error', 'Your listing could not be saved just now. Please try again shortly.', 500);
+}
+
+/** Wake the owner's routine so the box can check a new photo (fire-and-forget, once per listing). */
+function re_queue_photo_webhook(PDO $pdo, int $id): void {
+    try {
+        aal_webhook_boot();
+        $claim = $pdo->prepare('UPDATE realestate_posts SET webhook_fired_at = ? WHERE id = ? AND webhook_fired_at IS NULL');
+        $claim->execute([poll_now()->format('Y-m-d H:i:s'), $id]);
+        if ($claim->rowCount() < 1) {
+            return;
+        }
+        if (!isset($GLOBALS['aal_pending_webhooks']) || !is_array($GLOBALS['aal_pending_webhooks'])) {
+            $GLOBALS['aal_pending_webhooks'] = [];
+        }
+        $GLOBALS['aal_pending_webhooks'][] = ['event' => 'realestate.photo', 'id' => $id];
+    } catch (Throwable $e) {
+        error_log('realestate webhook queue failed');
+    }
 }

@@ -58,5 +58,21 @@ images/fsbo/
 # Private Advertise With Us preview (the GitHub repo is public; never commit this folder)
 advertise-preview-*/
 
+# Private More-menu grouped preview (the GitHub repo is public; never commit this folder)
+nav-preview-*/
+
 # Private Photo Gallery category preview (the GitHub repo is public; never commit this folder)
 photos-preview-*/
+
+# Private Meet a Local Business Owner preview (the GitHub repo is public; never commit this folder)
+preview-bizqa-*/
+
+# Business Q&A endpoint is private until Paul says go (remove these lines at go-live)
+api/bizqa*.php
+
+# Private Nearby Towns preview (the GitHub repo is public; never commit this folder)
+nearby-preview-*/
+
+# Live Open Houses and Local Agent feeds are written on the server by api/realestate-extras.php; never upload or commit a local copy
+data/re-openhouses.json
+data/re-agents.json

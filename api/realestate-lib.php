@@ -7,6 +7,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/submit-lib.php';
 require_once __DIR__ . '/photo-lib.php';
+require_once __DIR__ . '/deals-guard.php';
 
 const RE_KINDS = [
     'sale' => 'For sale',
@@ -31,7 +32,8 @@ const RE_POSTERS = [
     'landlord' => 'Landlord',
 ];
 const RE_DESC_MAX = 300;
-const RE_EXPIRE_DAYS = 45;
+const RE_EXPIRE_DAYS = 60;
+const RE_RENEW_GRACE_DAYS = 30; // an expired listing can still be renewed this long
 const RE_DAILY_AUTOPUBLISH = 25;
 const RE_MAX_PHOTOS = 3;
 const RE_PHOTO_MAX_BYTES = 8388608; // 8 MB
@@ -70,6 +72,91 @@ function realestate_init_schema(PDO $pdo): void {
         KEY idx_re_title (title_key),
         KEY idx_re_ip (ip_hash, created_at)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    realestate_migrate($pdo);
+}
+
+/** Add the agent-form columns once. Safe to call on every request (one cheap SHOW COLUMNS). */
+function realestate_migrate(PDO $pdo): void {
+    static $done = false;
+    if ($done) {
+        return;
+    }
+    $done = true;
+    $have = [];
+    foreach ($pdo->query('SHOW COLUMNS FROM realestate_posts')->fetchAll(PDO::FETCH_ASSOC) as $c) {
+        $have[(string)$c['Field']] = true;
+    }
+    $add = [
+        'agent_email' => 'VARCHAR(254) NULL',
+        'manage_hash' => 'CHAR(64) NULL',
+        'rights_ok' => 'TINYINT(1) NOT NULL DEFAULT 0',
+        'auth_ok' => 'TINYINT(1) NOT NULL DEFAULT 0',
+        'photo_status' => "VARCHAR(12) NOT NULL DEFAULT 'none'",
+        'photo_note' => 'VARCHAR(255) NULL',
+        'webhook_fired_at' => 'DATETIME NULL',
+        'sold_at' => 'DATETIME NULL',
+        'renewed_at' => 'DATETIME NULL',
+        'renew_count' => 'INT UNSIGNED NOT NULL DEFAULT 0',
+    ];
+    foreach ($add as $col => $def) {
+        if (!isset($have[$col])) {
+            $pdo->exec("ALTER TABLE realestate_posts ADD COLUMN {$col} {$def}");
+            if ($col === 'photo_status') {
+                // listings that already show photos were published before the box check existed
+                $pdo->exec("UPDATE realestate_posts SET photo_status = 'ok' WHERE photos LIKE '%/images/real-estate/%'");
+            }
+        }
+    }
+    if (!isset($have['manage_hash'])) {
+        try {
+            $pdo->exec('ALTER TABLE realestate_posts ADD KEY idx_re_manage (manage_hash)');
+        } catch (Throwable $e) {
+            // key may already exist
+        }
+    }
+}
+
+const RE_VIOLENT = [
+    'kill', 'kills', 'killed', 'killing', 'murder', 'shoot', 'shooting', 'stab', 'stabbing', 'blood', 'bloody', 'gore',
+    'violence', 'violent', 'bomb', 'terror', 'terrorist', 'weapon', 'weapons', 'firearm', 'firearms', 'drug', 'drugs',
+    'marijuana', 'cannabis',
+];
+const RE_INSULTS = ['idiot', 'idiots', 'stupid', 'dumb', 'moron', 'morons', 'loser', 'losers', 'jerk', 'jerks', 'scumbag', 'suck', 'sucks', 'hate', 'ugly'];
+
+/** Strict family-friendly + professional text screen shared by listings, open houses and agents. Returns hold reasons. */
+function realestate_text_reasons(array $fields): array {
+    $why = [];
+    $clean = [];
+    foreach ($fields as $k => $v) {
+        $v = preg_replace('/^\s*(test:|\[test\])\s*/i', '', (string)$v) ?? (string)$v;
+        $clean[$k] = $v;
+    }
+    foreach (deals_guard_text($clean) as $hit) {
+        $why[] = [
+            'vulgar' => 'vulgar language', 'sexual' => 'sexual language', 'hate' => 'hateful language',
+            'political' => 'political content', 'unsafe' => 'unsafe or spam content',
+        ][(string)($hit['category'] ?? '')] ?? 'flagged language';
+    }
+    $blob = ' ' . mb_strtolower(implode(' ', $clean)) . ' ';
+    foreach (RE_VIOLENT as $w) {
+        if (preg_match('/(?<![\p{L}\p{N}])' . preg_quote($w, '/') . '(?![\p{L}\p{N}])/u', $blob)) {
+            $why[] = 'violent or unprofessional language';
+            break;
+        }
+    }
+    foreach (RE_INSULTS as $w) {
+        if (preg_match('/(?<![\p{L}\p{N}])' . preg_quote($w, '/') . '(?![\p{L}\p{N}])/u', $blob)) {
+            $why[] = 'disrespectful language';
+            break;
+        }
+    }
+    foreach (SUBMIT_BANNED as $w) {
+        if (preg_match('/(?<![\p{L}\p{N}])' . preg_quote($w, '/') . '(?![\p{L}\p{N}])/u', $blob)) {
+            $why[] = 'banned word';
+            break;
+        }
+    }
+    return array_values(array_unique($why));
 }
 
 function realestate_has_contact(string $s): bool {
@@ -207,6 +294,11 @@ function realestate_screen(PDO $pdo, array $p, DateTimeImmutable $now): array {
     if (!empty($p['had_contact'])) {
         $why[] = 'contact info in public text';
     }
+
+    $why = array_merge($why, realestate_text_reasons([
+        'address' => (string)($p['address'] ?? ''), 'description' => (string)($p['description'] ?? ''),
+        'agent' => (string)($p['poster_name'] ?? ''), 'brokerage' => (string)($p['brokerage'] ?? ''),
+    ]));
 
     $fhWhy = realestate_fair_housing_reasons($lower, $text);
     $why = array_merge($why, $fhWhy);
@@ -404,6 +496,7 @@ function realestate_public_row(array $r): array {
         'brokerage' => realestate_strip_contacts((string)($r['brokerage'] ?? '')),
         'poster_type' => (string)$r['poster_type'],
         'phone' => (string)($r['phone'] ?? ''),
+        'agent_email' => (string)($r['agent_email'] ?? ''),
         'photos' => $photos,
         'posted' => substr((string)$r['created_at'], 0, 10),
         'expires' => substr((string)$r['expires_at'], 0, 10),
@@ -632,9 +725,13 @@ function realestate_delete_photos(int $id): void {
 }
 
 function realestate_sync_photos_for_status(PDO $pdo, int $id, string $status): void {
-    $stmt = $pdo->prepare('SELECT photos FROM realestate_posts WHERE id = ?');
+    $stmt = $pdo->prepare('SELECT photos, photo_status FROM realestate_posts WHERE id = ?');
     $stmt->execute([$id]);
-    $raw = $stmt->fetchColumn();
+    $prow = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
+    $raw = $prow['photos'] ?? null;
+    if ($status === 'published' && (string)($prow['photo_status'] ?? 'none') !== 'ok') {
+        return; // photos go public only after the nudity/text check (or Paul's manual OK)
+    }
     $meta = [];
     if (is_string($raw) && $raw !== '') {
         $decoded = json_decode($raw, true);

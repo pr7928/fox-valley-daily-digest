@@ -1,0 +1,86 @@
+/* Real Estate page: town search buttons, five uniform filters, open houses, agent directory, manage-link box. */
+
+/* five filters, all the same size */
+.re-page .re-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.re-page .re-filters--one { grid-template-columns: minmax(0, 20rem); }
+.re-count { margin: 0.5rem 0 0; font-size: 0.92rem; color: var(--muted); }
+.re-count[hidden] { display: none; }
+.re-empty p { margin: 0 0 0.6rem; }
+.re-card__by { margin: 0.35rem 0 0; font-size: 0.95rem; }
+.re-disclaimer { margin: 1.1rem 0 0; font-size: 0.88rem; color: var(--muted); line-height: 1.5; max-width: 46rem; }
+.re-contact.btn { min-height: 44px; padding: 0.35rem 1rem; font-size: 0.95rem; }
+
+/* per-town outbound searches */
+.re-search {
+  margin: 0.4rem 0 1.1rem;
+  padding: 0.9rem 1rem 1rem;
+  background: var(--paper);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 20px rgba(11, 61, 92, 0.06);
+}
+.re-search__title { margin: 0; font-family: var(--font-display); font-size: 1.2rem; color: var(--navy-deep); }
+.re-search__lead { margin: 0.25rem 0 0.7rem; font-size: 0.93rem; color: var(--muted); }
+.re-search__row { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0.5rem 0.9rem; align-items: center; padding: 0.35rem 0; border-top: 1px solid var(--card-border); }
+.re-search__town { margin: 0; font-family: var(--font-ui); font-weight: 700; color: var(--navy); }
+.re-search__btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.re-search__btn { min-height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; box-sizing: border-box; padding: 0.3rem 0.5rem; font-size: 0.95rem; }
+.re-search__cta { margin: 0.8rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; font-family: var(--font-ui); font-weight: 600; }
+
+/* "List your home" manage-link box */
+.re-manage { margin: 0.8rem 0; padding: 0.8rem 1rem; background: #fff7e0; border: 1px solid #ecd48a; border-radius: 10px; }
+.re-manage p { margin: 0 0 0.5rem; }
+.re-manage__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; margin: 0; }
+.re-manage__row input { min-height: 44px; width: 100%; box-sizing: border-box; padding: 0.4rem 0.6rem; border: 1px solid var(--line, #d8d0c4); border-radius: 8px; font: inherit; font-size: 0.85rem; }
+
+/* collapsible add forms */
+.re-add { margin: 1.1rem 0 0; }
+.re-add > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 48px; }
+.re-add > summary::-webkit-details-marker { display: none; }
+.re-add[open] > summary { margin-bottom: 0.9rem; }
+.re-extra-form { margin-top: 0.4rem; }
+.re-check--inline { display: inline-flex; margin: 0.3rem 1.1rem 0.3rem 0; }
+.re-towns { border: 0; padding: 0; margin: 0; min-width: 0; }
+.re-towns legend { font-weight: 600; font-size: 0.92rem; padding: 0; margin-bottom: 0.2rem; }
+
+/* open houses */
+.re-oh-day { margin: 1.2rem 0 0.4rem; font-family: var(--font-display); font-size: 1.15rem; color: var(--navy-deep); }
+.re-oh-day:first-child { margin-top: 0.6rem; }
+.re-oh-day__cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.8rem; }
+.re-oh-card__time { margin: 0 0 0.2rem; font-family: var(--font-ui); font-weight: 700; color: var(--navy); }
+.re-oh-card .cn-card__title { font-size: 1.08rem; }
+
+/* agent directory */
+.re-ag__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.8rem; margin-top: 0.8rem; }
+.re-ag-card .cn-card__title { margin-bottom: 0.1rem; font-size: 1.12rem; }
+.re-ag-card .cn-card__chips { margin: 0.35rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+
+@media (max-width: 720px) {
+  .re-page .re-filters { grid-template-columns: 1fr; }
+  .re-page .re-filters--one { grid-template-columns: 1fr; }
+  .re-search__row { grid-template-columns: 1fr; }
+  .re-manage__row { grid-template-columns: 1fr; }
+}
+
+/* secondary (outlined) buttons: the base .btn has no fill or border. Scoped so the For Sale By Owner section is untouched. */
+.re-page .re-jumps .btn:not(.btn--gold),
+.re-page #board .btn:not(.btn--gold),
+.re-page #post .btn:not(.btn--gold),
+.re-page #open-houses .btn:not(.btn--gold),
+.re-page #agents .btn:not(.btn--gold) {
+  background: #fff;
+  border-color: var(--navy);
+  color: var(--navy);
+  padding: 0.35rem 1rem;
+}
+.re-page .re-jumps .btn:not(.btn--gold):hover,
+.re-page #board .btn:not(.btn--gold):hover,
+.re-page #post .btn:not(.btn--gold):hover,
+.re-page #open-houses .btn:not(.btn--gold):hover,
+.re-page #agents .btn:not(.btn--gold):hover,
+.re-page .re-jumps .btn:not(.btn--gold):focus-visible,
+.re-page #board .btn:not(.btn--gold):focus-visible,
+.re-page #post .btn:not(.btn--gold):focus-visible,
+.re-page #open-houses .btn:not(.btn--gold):focus-visible,
+.re-page #agents .btn:not(.btn--gold):focus-visible { background: var(--navy); color: #fff; }
+.re-page .re-jumps .btn:not(.btn--gold) { padding: 0.95rem 1.55rem; font-size: 1.05rem; }

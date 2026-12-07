@@ -1,4 +1,4 @@
-/* Fox Valley Daily Digest — Real Estate form + live board.
+/* Fox Valley Daily Digest — Real Estate: Current Listings board + List Your Home form.
    The form works without this file (plain POST to /api/realestate.php). */
 (function () {
   "use strict";
@@ -12,16 +12,17 @@
   };
   var CITIES = { batavia: "Batavia", geneva: "Geneva", "st-charles": "St. Charles" };
   var KINDS = { sale: "For sale", rent: "For rent" };
-  var POSTERS = { owner: "Owner", agent: "Agent", landlord: "Landlord" };
+  var POSTERS = { owner: "owner", agent: "agent", landlord: "landlord" };
   var MAX_PHOTOS = 3;
   var MAX_BYTES = 8 * 1024 * 1024;
+  var EMPTY_TEXT = "No agent or owner listings are posted yet. Be the first: it takes about two minutes and it is free. In the meantime, use the search buttons above to see every home for sale right now.";
 
   function ready(fn) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
     else fn();
   }
   function esc(s) {
-    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    return String(s === null || s === undefined ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
   function safeLink(url) {
     url = String(url || "").trim();
@@ -31,28 +32,50 @@
     url = String(url || "").trim();
     return /^\/images\/real-estate\/[0-9]+-[0-9]+(?:-thumb)?\.(?:webp|jpg|jpeg)$/i.test(url) ? url : "";
   }
+  function safeEmail(e) {
+    e = String(e || "").trim();
+    return /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(e) ? e : "";
+  }
   function numLabel(n, singular) {
     if (n === null || n === undefined || n === "") return "";
     var v = Number(n);
     if (isNaN(v)) return "";
-    var s = v % 1 === 0 ? String(v) : String(v);
-    return s + " " + (v === 1 ? singular : singular + "s");
+    return String(v) + " " + (v === 1 ? singular : singular + "s");
+  }
+  var MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+  function parseDate(iso) {
+    var s = String(iso || "");
+    if (!s) return null;
+    var d = new Date(s.length === 10 ? s + "T12:00:00" : s.replace(" ", "T"));
+    return isNaN(d.getTime()) ? null : d;
   }
   function postedLabel(iso) {
-    var s = String(iso || "");
-    if (!s) return "";
-    var d = new Date(s.length === 10 ? s + "T12:00:00" : s.replace(" ", "T"));
-    if (isNaN(d.getTime())) return "";
-    var months = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
-    return "Posted " + months[d.getMonth()] + " " + d.getDate();
+    var d = parseDate(iso);
+    return d ? "Posted " + MONTHS[d.getMonth()] + " " + d.getDate() : "";
   }
   function expiresLabel(iso) {
-    var s = String(iso || "");
-    if (!s) return "";
-    var d = new Date(s.length === 10 ? s + "T12:00:00" : s.replace(" ", "T"));
-    if (isNaN(d.getTime())) return "";
-    var months = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
-    return "through " + months[d.getMonth()] + " " + d.getDate();
+    var d = parseDate(iso);
+    return d ? "through " + MONTHS[d.getMonth()] + " " + d.getDate() : "";
+  }
+  // Expiry is enforced at read time too: a listing whose 60 days ended is never drawn, even from a stale feed.
+  function todayIso() {
+    var n = new Date();
+    var m = n.getMonth() + 1, d = n.getDate();
+    return n.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (d < 10 ? "0" : "") + d;
+  }
+  function notExpired(item) {
+    var e = String(item.expires || "").slice(0, 10);
+    return !e || e >= todayIso();
+  }
+
+  function listedBy(item) {
+    var name = String(item.poster_name || "").trim();
+    var brokerage = String(item.brokerage || "").trim();
+    if (!name && !brokerage) return "";
+    var who = name ? esc(name) : "";
+    if (brokerage) who = (who ? who + ", " : "") + esc(brokerage);
+    if (item.poster_type === "owner" || item.poster_type === "landlord") who += " (" + esc(POSTERS[item.poster_type]) + ")";
+    return '<p class="re-card__by">Listed by <strong>' + who + "</strong></p>";
   }
 
   function renderItem(item) {
@@ -64,6 +87,7 @@
     var link = safeLink(item.listing_link);
     var phone = String(item.phone || "").trim();
     var phoneHref = phone.replace(/[^\d+]/g, "");
+    var email = safeEmail(item.agent_email);
     var id = String(item.id || "");
     var photos = Array.isArray(item.photos) ? item.photos : [];
     var fig = "";
@@ -98,21 +122,21 @@
     var posted = postedLabel(item.posted);
     var until = expiresLabel(item.expires);
     if (posted) meta.push("<span>" + esc(posted) + (until ? " · " + until : "") + "</span>");
-    var by = [];
-    if (item.poster_name) by.push(esc(item.poster_name));
-    if (item.brokerage) by.push(esc(item.brokerage));
-    if (item.poster_type && POSTERS[item.poster_type]) by.push(esc(POSTERS[item.poster_type]));
-    if (by.length) meta.push("<span>" + by.join(" · ") + "</span>");
     var contact = "";
     if (link) {
-      contact += '<a class="cn-join re-contact" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer nofollow ugc">Contact</a>';
+      contact += '<a class="btn btn--gold re-contact" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer nofollow ugc">View listing</a>';
     }
     if (phone && phoneHref.length >= 10) {
       contact += ' <a class="re-phone" href="tel:+1' + esc(phoneHref.slice(-10)) + '">' + esc(phone) + "</a>";
     }
+    if (email) {
+      contact += ' <a class="re-phone" href="mailto:' + esc(email) + '">Email</a>';
+    }
     return (
       '<article class="cn-card re-card" data-id="' + esc(id) + '" data-city="' + esc(item.city || "") +
-        '" data-kind="' + esc(item.listing_kind || "") + '" data-type="' + esc(item.property_type || "") + '">' +
+        '" data-kind="' + esc(item.listing_kind || "") + '" data-type="' + esc(item.property_type || "") +
+        '" data-price="' + esc(item.price || 0) + '" data-beds="' + esc(item.beds === null || item.beds === undefined ? "" : item.beds) +
+        '" data-expires="' + esc(item.expires || "") + '">' +
         fig +
         '<div class="re-card__body">' +
           '<p class="cn-card__chips"><span class="cm-chip">' + esc(kind) + "</span>" +
@@ -122,11 +146,12 @@
           (price ? '<p class="re-card__price">' + price + "</p>" : "") +
           (facts.length ? '<p class="re-card__facts">' + facts.join(' <span aria-hidden="true">·</span> ') + "</p>" : "") +
           (meta.length ? '<p class="cn-card__meta">' + meta.join(' <span aria-hidden="true">·</span> ') + "</p>" : "") +
+          listedBy(item) +
           (item.description ? '<p class="cn-card__desc">' + esc(item.description) + "</p>" : "") +
           '<p class="cn-card__actions">' + contact +
             '<form class="cn-report" method="post" action="/api/realestate.php">' +
               '<input type="hidden" name="report_id" value="' + esc(id) + '">' +
-              '<button type="submit" class="cn-report__btn">Report</button>' +
+              '<button type="submit" class="cn-report__btn">Report a problem</button>' +
             "</form></p>" +
           '<p class="cn-report__done" hidden>Thanks. We’ll take a look.</p>' +
         "</div>" +
@@ -134,40 +159,63 @@
     );
   }
 
+  function val(id) {
+    var el = document.getElementById(id);
+    return el ? el.value : "";
+  }
   function currentFilters() {
-    var city = document.getElementById("re-filter-city");
-    var kind = document.getElementById("re-filter-kind");
-    var type = document.getElementById("re-filter-type");
     return {
-      city: city ? city.value : "",
-      kind: kind ? kind.value : "",
-      type: type ? type.value : ""
+      city: val("re-filter-city"),
+      kind: val("re-filter-kind"),
+      type: val("re-filter-type"),
+      price: Number(val("re-filter-price")) || 0,
+      beds: Number(val("re-filter-beds")) || 0
     };
   }
+  function anyFilter(f) {
+    return !!(f.city || f.kind || f.type || f.price || f.beds);
+  }
+  function passes(f, it) {
+    if (f.city && it.city !== f.city) return false;
+    if (f.kind && it.listing_kind !== f.kind) return false;
+    if (f.type && it.property_type !== f.type) return false;
+    if (f.price && it.listing_kind !== "rent" && Number(it.price) > f.price) return false;
+    if (f.beds && (it.beds === null || it.beds === undefined || Number(it.beds) < f.beds)) return false;
+    return true;
+  }
 
-  function applyFilters(items) {
-    var f = currentFilters();
-    return (items || []).filter(function (it) {
-      if (f.city && it.city !== f.city) return false;
-      if (f.kind && it.listing_kind !== f.kind) return false;
-      if (f.type && it.property_type !== f.type) return false;
-      return true;
-    });
+  function setEmpty(empty, text) {
+    if (!empty) return;
+    var p = empty.querySelector("p");
+    if (p) p.textContent = text;
+    var cta = empty.querySelector("a");
+    if (cta) cta.hidden = text !== EMPTY_TEXT;
+  }
+
+  function setCount(n, total) {
+    var c = document.getElementById("re-count");
+    if (!c) return;
+    if (!total) { c.textContent = ""; c.hidden = true; return; }
+    c.hidden = false;
+    c.textContent = "Showing " + n + " of " + total + (total === 1 ? " listing" : " listings");
   }
 
   function renderBoard(items) {
     var board = document.getElementById("re-board");
-    var empty = document.querySelector(".re-empty, .cn-empty");
+    var empty = document.querySelector("#re-board .re-empty");
     var list = document.querySelector("#re-board .cn-list, .re-list");
     if (!board || !list) return;
-    var shown = applyFilters(items);
+    var live = (items || []).filter(notExpired);
+    var f = currentFilters();
+    var shown = live.filter(function (it) { return passes(f, it); });
+    setCount(shown.length, live.length);
     if (!shown.length) {
       list.innerHTML = "";
       if (empty) {
         empty.hidden = false;
-        empty.textContent = (items && items.length)
-          ? "No listings match those filters. Try another town, type, or listing kind."
-          : "No listings are posted right now. New for-sale and for-rent listings in Batavia, Geneva, and St. Charles are free to post — use the form below.";
+        setEmpty(empty, live.length && anyFilter(f)
+          ? "No listings match those filters. Try another town, price, or type."
+          : EMPTY_TEXT);
       }
       return;
     }
@@ -178,6 +226,8 @@
   function bindReports(root) {
     var forms = (root || document).querySelectorAll(".cn-report");
     for (var i = 0; i < forms.length; i++) {
+      if (forms[i].getAttribute("data-bound")) continue;
+      forms[i].setAttribute("data-bound", "1");
       forms[i].addEventListener("submit", function (event) {
         event.preventDefault();
         var form = event.currentTarget;
@@ -209,14 +259,18 @@
 
   function maybeEmpty() {
     var list = document.querySelector("#re-board .cn-list, .re-list");
-    var empty = document.querySelector(".re-empty, .cn-empty");
-    if (list && empty && !list.querySelector(".cn-card")) empty.hidden = false;
+    var empty = document.querySelector("#re-board .re-empty");
+    if (list && empty && !list.querySelector(".cn-card")) {
+      empty.hidden = false;
+      setEmpty(empty, EMPTY_TEXT);
+      setCount(0, 0);
+    }
   }
 
   var cachedItems = null;
 
   function loadBoard() {
-    fetch("/data/realestate.json", { credentials: "same-origin", cache: "no-store" })
+    return fetch("/data/realestate.json", { credentials: "same-origin", cache: "no-store" })
       .then(function (res) { return res.ok ? res.json() : null; })
       .then(function (data) {
         if (!data || !Array.isArray(data.items)) return;
@@ -232,8 +286,7 @@
     bindReports(document.getElementById("re-board"));
     loadBoard();
 
-    var filterIds = ["re-filter-city", "re-filter-kind", "re-filter-type"];
-    filterIds.forEach(function (id) {
+    ["re-filter-city", "re-filter-kind", "re-filter-type", "re-filter-price", "re-filter-beds"].forEach(function (id) {
       var el = document.getElementById(id);
       if (!el) return;
       el.addEventListener("change", function () {
@@ -246,30 +299,37 @@
           var shown = 0;
           for (var i = 0; i < cards.length; i++) {
             var c = cards[i];
-            var ok = (!f.city || c.getAttribute("data-city") === f.city)
-              && (!f.kind || c.getAttribute("data-kind") === f.kind)
-              && (!f.type || c.getAttribute("data-type") === f.type);
+            var it = {
+              city: c.getAttribute("data-city"), listing_kind: c.getAttribute("data-kind"), property_type: c.getAttribute("data-type"),
+              price: c.getAttribute("data-price"), beds: c.getAttribute("data-beds") === "" ? null : c.getAttribute("data-beds")
+            };
+            var ok = passes(f, it);
             c.hidden = !ok;
             if (ok) shown++;
           }
-          var empty = document.querySelector(".re-empty, .cn-empty");
-          if (empty) empty.hidden = shown > 0;
+          var empty = document.querySelector("#re-board .re-empty");
+          if (empty) {
+            empty.hidden = shown > 0;
+            if (!shown) setEmpty(empty, "No listings match those filters. Try another town, price, or type.");
+          }
         }
       });
     });
 
     if (!form) return;
-    var thanks = document.querySelector(".submit-thanks");
+    var thanks = document.querySelector("#post .submit-thanks");
     var err = form.querySelector(".submit-error");
     var desc = form.querySelector("[name='description']");
     var count = form.querySelector("[data-desc-count]");
     var kindRadios = form.querySelectorAll("[name='listing_kind']");
     var priceLabel = form.querySelector("[data-price-label]");
     var priceInput = form.querySelector("[name='price']");
-    var typeSel = form.querySelector("[name='property_type']");
-    var bedsInput = form.querySelector("[name='beds']");
-    var bathsInput = form.querySelector("[name='baths']");
+    var posterSel = form.querySelector("[name='poster_type']");
+    var nameLabel = form.querySelector("[data-name-label]");
+    var brokerageInput = form.querySelector("[name='brokerage']");
     var photoInput = form.querySelector("[name='photos[]']");
+    var rightsLabel = form.querySelector("[data-re-rights]");
+    var rightsInput = form.querySelector("[name='rights_ok']");
     var previews = form.querySelector("[data-re-previews]");
 
     function listingKind() {
@@ -284,17 +344,17 @@
     for (var j = 0; j < kindRadios.length; j++) kindRadios[j].addEventListener("change", syncKind);
     syncKind();
 
-    function isResidential(t) {
-      return t === "single-family" || t === "townhome-condo" || t === "multi-family" || t === "apartment";
+    function syncPoster() {
+      var agent = !posterSel || posterSel.value === "agent";
+      if (nameLabel) nameLabel.textContent = agent ? "Listing agent name" : "Your name";
+      if (brokerageInput) {
+        brokerageInput.required = agent;
+        var wrap = brokerageInput.closest(".sf");
+        if (wrap) wrap.style.display = agent ? "" : "none";
+      }
     }
-    function syncType() {
-      var t = typeSel ? typeSel.value : "";
-      var need = isResidential(t);
-      if (bedsInput) bedsInput.required = need;
-      if (bathsInput) bathsInput.required = need;
-    }
-    if (typeSel) typeSel.addEventListener("change", syncType);
-    syncType();
+    if (posterSel) posterSel.addEventListener("change", syncPoster);
+    syncPoster();
 
     if (desc && count) {
       var upd = function () { count.textContent = String((desc.value || "").length); };
@@ -306,6 +366,8 @@
       if (!photoInput || !previews) return;
       var files = photoInput.files ? Array.prototype.slice.call(photoInput.files, 0) : [];
       previews.innerHTML = "";
+      if (rightsLabel) rightsLabel.hidden = !files.length;
+      if (rightsInput) rightsInput.required = !!files.length;
       if (!files.length) { previews.hidden = true; return; }
       previews.hidden = false;
       files.slice(0, MAX_PHOTOS).forEach(function (file) {
@@ -313,6 +375,12 @@
         li.textContent = file.name + " (" + Math.round(file.size / 1024) + " KB)";
         previews.appendChild(li);
       });
+    }
+    function showError(msg, field) {
+      err.hidden = false;
+      err.textContent = msg;
+      if (field && field.focus) field.focus();
+      else err.scrollIntoView({ block: "center" });
     }
     if (photoInput) {
       photoInput.addEventListener("change", function () {
@@ -335,47 +403,55 @@
       });
     }
 
-    function showError(msg, field) {
-      err.hidden = false;
-      err.textContent = msg;
-      if (field && field.focus) field.focus();
-      else err.scrollIntoView({ block: "center" });
-    }
-
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       err.hidden = true;
-      syncType();
       var fields = form.querySelectorAll("input[required], select[required], textarea[required]");
       for (var f = 0; f < fields.length; f++) {
         var el = fields[f];
         if (el.type === "radio" || el.type === "checkbox" || el.type === "file") continue;
-        if (el.disabled || el.closest("[hidden]")) continue;
+        if (el.disabled || el.closest("[hidden]") || (el.closest(".sf") && el.closest(".sf").style.display === "none")) continue;
         if (!String(el.value || "").trim()) {
           var lab = form.querySelector("label[for='" + el.id + "']");
-          var name = lab ? lab.textContent.replace(/\s+/g, " ").trim() : "This field";
+          var name = lab ? lab.textContent.replace(/\s*\((optional|public|private)[^)]*\)/g, "").replace(/\s+/g, " ").trim() : "This field";
           showError("Please fill in: " + name + ".", el);
           return;
         }
-      }
-      var kindChecked = form.querySelector("[name='listing_kind']:checked");
-      if (!kindChecked) {
-        showError("Please choose whether this is for sale or for rent.");
-        return;
       }
       var email = form.querySelector("[name='email']");
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
         showError("Please enter a valid email address. It stays private.", email);
         return;
       }
-      var share = form.querySelector("[name='share_phone']");
+      var pub = form.querySelector("[name='agent_email']");
+      if (pub && pub.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(pub.value.trim())) {
+        showError("Please enter a valid public contact email, or leave it blank.", pub);
+        return;
+      }
+      var link = form.querySelector("[name='listing_link']");
       var phone = form.querySelector("[name='phone']");
-      if (share && share.checked && phone && !String(phone.value || "").trim()) {
-        showError("Enter the phone number you want to share, or uncheck “Show this phone number on the listing.”", phone);
+      if (!(link && link.value.trim()) && !(phone && phone.value.trim()) && !(pub && pub.value.trim())) {
+        showError("Please give buyers a way to reach you: add a listing link, a public phone number, or a public contact email.", link);
         return;
       }
       if (photoInput && photoInput.files && photoInput.files.length > MAX_PHOTOS) {
         showError("Please choose up to 3 photos.", photoInput);
+        return;
+      }
+      if (photoInput && photoInput.files && photoInput.files.length && rightsInput && !rightsInput.checked) {
+        showError("Please confirm you took the photo or have the right to use it.", rightsInput);
+        return;
+      }
+      var auth = form.querySelector("[name='auth_ok']");
+      if (auth && !auth.checked) {
+        showError("Please confirm the listing is real and you are authorized to advertise it.", auth);
+        return;
+      }
+      var agree = form.querySelector(".legal-agree__input[name='legal_agree']");
+      if (agree && !agree.checked) {
+        var ae = form.querySelector(".legal-agree__error");
+        if (ae) ae.hidden = false;
+        showError("Please confirm you have read and agree to the Legal Statements.", agree);
         return;
       }
       var btn = form.querySelector("[type='submit']");
@@ -402,14 +478,20 @@
           thanks.hidden = false;
           var label = thanks.querySelector("[data-thanks-label]");
           var msg = thanks.querySelector("[data-thanks-message]");
-          var link = thanks.querySelector("[data-thanks-link]");
+          var link2 = thanks.querySelector("[data-thanks-link]");
           var published = r.data.state === "published";
-          label.textContent = published ? "Posted" : "Received";
+          label.textContent = published ? "Listed" : "Received";
           msg.textContent = r.data.message || "";
-          if (published && link) {
-            link.hidden = false;
-            link.setAttribute("href", "/real-estate/#board");
-            link.textContent = "See it on the board";
+          var box = thanks.querySelector("[data-thanks-manage]");
+          if (box && r.data.manage_url) {
+            box.hidden = false;
+            var inp = box.querySelector("[data-thanks-manage-url]");
+            if (inp) inp.value = r.data.manage_url;
+          }
+          if (published && link2) {
+            link2.hidden = false;
+            link2.setAttribute("href", "#board");
+            link2.textContent = "See it on the board";
           }
           if (published) loadBoard();
           thanks.focus();
@@ -418,8 +500,39 @@
         .catch(function () {
           btn.disabled = false;
           btn.textContent = prev;
-          form.submit();
+          showError("We couldn’t reach the server. Please check your connection and try again.");
         });
     });
+
+    var again = thanks && thanks.querySelector("[data-thanks-again]");
+    if (again) {
+      again.addEventListener("click", function (e) {
+        e.preventDefault();
+        form.reset();
+        syncKind(); syncPoster(); showPreviews();
+        var btn2 = form.querySelector("[type='submit']");
+        btn2.disabled = false;
+        btn2.textContent = "List This Home";
+        thanks.hidden = true;
+        var box = thanks.querySelector("[data-thanks-manage]");
+        if (box) box.hidden = true;
+        form.hidden = false;
+        form.scrollIntoView({ block: "start" });
+      });
+    }
+
+    var copy = thanks && thanks.querySelector("[data-thanks-copy]");
+    if (copy) {
+      copy.addEventListener("click", function () {
+        var inp = thanks.querySelector("[data-thanks-manage-url]");
+        if (!inp) return;
+        inp.select();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value);
+          else document.execCommand("copy");
+          copy.textContent = "Copied";
+        } catch (e) { /* select-only fallback */ }
+      });
+    }
   });
 })();

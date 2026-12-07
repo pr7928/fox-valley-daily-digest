@@ -15,47 +15,43 @@
   <link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="../css/styles.css?v=110">
-  <link rel="stylesheet" href="../css/fsbo.css?v=110">
-  <script src="../js/realestate.js?v=110" defer></script>
-  <script src="../js/fsbo.js?v=110" defer></script>
-  <script src="../js/main.js?v=110" defer></script>
+  <link rel="stylesheet" href="../css/styles.css?v=115">
+  <link rel="stylesheet" href="../css/fsbo.css?v=115">
+  <link rel="stylesheet" href="../css/realestate-extras.css?v=115">
+  <script src="../js/realestate.js?v=115" defer></script>
+  <script src="../js/realestate-extras.js?v=115" defer></script>
+  <script src="../js/fsbo.js?v=115" defer></script>
+  <script src="../js/main.js?v=115" defer></script>
   <style>
     .re-page #board,
     .re-page #post,
+    .re-page #open-houses,
+    .re-page #agents,
     .re-page #for-sale-by-owner {
       scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem);
     }
     .re-jumps {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.7rem;
       margin: 1.2rem 0 0;
     }
     .re-jumps .btn {
-      flex: 1 1 14rem;
       min-height: 52px;
       text-align: center;
       box-sizing: border-box;
-    }
-    .re-jumps__more {
-      margin: 0.55rem 0 0;
-      font-family: var(--font-ui);
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-    .re-jumps__more a {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      min-height: 44px;
+      justify-content: center;
     }
-    @media (max-width: 639px) {
-      .re-jumps { flex-direction: column; }
-      .re-jumps .btn { width: 100%; flex-basis: auto; }
+    @media (max-width: 899px) {
+      .re-jumps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 559px) {
+      .re-jumps { grid-template-columns: 1fr; }
     }
   </style>
-  <link rel="alternate" type="application/rss+xml" title="Fox Valley Daily Digest news" href="https://foxvalleydailydigest.com/feed.xml"><link rel="alternate" type="text/calendar" title="Fox Valley Daily Digest events" href="https://foxvalleydailydigest.com/events.ics">
-  <script type="application/ld+json" data-fv="org">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://foxvalleydailydigest.com/#organization","name":"Fox Valley Daily Digest","url":"https://foxvalleydailydigest.com/","logo":{"@type":"ImageObject","url":"https://foxvalleydailydigest.com/images/icon-512.png","width":512,"height":512},"email":"feedback@foxvalleydailydigest.com","areaServed":[{"@type":"City","name":"Batavia, Illinois"},{"@type":"City","name":"Geneva, Illinois"},{"@type":"City","name":"St. Charles, Illinois"}],"description":"An independent daily briefing for Batavia, Geneva, and St. Charles, Illinois."},{"@type":"WebSite","@id":"https://foxvalleydailydigest.com/#website","url":"https://foxvalleydailydigest.com/","name":"Fox Valley Daily Digest","publisher":{"@id":"https://foxvalleydailydigest.com/#organization"},"inLanguage":"en-US","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://foxvalleydailydigest.com/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
+  <link rel="stylesheet" href="../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../css/nav-groups.css?v=7398e174a6"><link rel="stylesheet" href="../css/social.css?v=ce6af2c751"><link rel="stylesheet" href="../css/push.css?v=115"><script src="../js/nav-groups.js?v=89888257a4" defer></script><script src="../js/push.js?v=115" defer></script><script src="../js/legal-consent.js?v=115" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -63,7 +59,8 @@
     gtag('js', new Date());
     gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
   </script>
-  <link rel="stylesheet" href="../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../css/nav-groups.css?v=7398e174a6"><link rel="stylesheet" href="../css/social.css?v=ce6af2c751"><link rel="stylesheet" href="../css/push.css?v=114"><script src="../js/nav-groups.js?v=89888257a4" defer></script><script src="../js/push.js?v=114" defer></script><script src="../js/legal-consent.js?v=114" defer></script>
+  <link rel="alternate" type="application/rss+xml" title="Fox Valley Daily Digest news" href="https://foxvalleydailydigest.com/feed.xml"><link rel="alternate" type="text/calendar" title="Fox Valley Daily Digest events" href="https://foxvalleydailydigest.com/events.ics">
+  <script type="application/ld+json" data-fv="org">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://foxvalleydailydigest.com/#organization","name":"Fox Valley Daily Digest","url":"https://foxvalleydailydigest.com/","logo":{"@type":"ImageObject","url":"https://foxvalleydailydigest.com/images/icon-512.png","width":512,"height":512},"email":"feedback@foxvalleydailydigest.com","areaServed":[{"@type":"City","name":"Batavia, Illinois"},{"@type":"City","name":"Geneva, Illinois"},{"@type":"City","name":"St. Charles, Illinois"}],"description":"An independent daily briefing for Batavia, Geneva, and St. Charles, Illinois."},{"@type":"WebSite","@id":"https://foxvalleydailydigest.com/#website","url":"https://foxvalleydailydigest.com/","name":"Fox Valley Daily Digest","publisher":{"@id":"https://foxvalleydailydigest.com/#organization"},"inLanguage":"en-US","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://foxvalleydailydigest.com/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
 </head>
 <body class="re-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -103,20 +100,23 @@
       <div class="wrap submit-wrap">
         <p class="section__kicker">Batavia · Geneva · St. Charles</p>
         <h1 class="today-title">Real Estate</h1>
-        <p class="submit-lead">Free to post new for-sale and for-rent listings in the Tri-Cities. Browse what’s on the board, or <a href="#post">share a listing</a> of your own. Listings stay up for 45 days. Selling your own home? See <a href="#for-sale-by-owner">For Sale By Owner</a>.</p>
+        <p class="submit-lead">Browse Current Listings, see this weekend’s Open Houses, find a local agent, or <a href="#post">list your home</a> free. Agents and owners post their own listings, and they stay up for 60 days. Selling your own home with photos and video? See <a href="#for-sale-by-owner">For Sale By Owner</a>.</p>
         <nav class="re-jumps" aria-label="On this page">
-          <a class="btn btn--gold btn--lg" href="#board">Local Real Estate Listings</a>
+          <a class="btn btn--gold btn--lg" href="#board">Current Listings</a>
+          <a class="btn btn--gold btn--lg" href="#open-houses">Open Houses</a>
+          <a class="btn btn--gold btn--lg" href="#agents">Find a Local Agent</a>
           <a class="btn btn--gold btn--lg" href="#for-sale-by-owner">For Sale By Owner</a>
           <a class="btn btn--gold btn--lg" href="sales/">Recent Property Sales</a>
+          <a class="btn btn--lg" href="#post">List Your Home, Free</a>
         </nav>
-        <p class="re-jumps__more"><a href="#post">Share a Listing</a></p>
       </div>
     </section>
     <section class="section section--paper" id="board" aria-labelledby="board-title">
       <div class="wrap submit-wrap">
         <p class="section__kicker">The board</p>
         <h2 class="today-title" id="board-title">Current Listings</h2>
-        <p class="submit-lead">Newest first. Filter by town, for sale or for rent, and property type.</p>
+        <p class="submit-lead">Homes for sale and for rent in Batavia, Geneva and St. Charles, listed by local agents and owners. Newest first.</p>
+<div class="re-search" aria-labelledby="re-search-title"><h3 class="re-search__title" id="re-search-title">See every home for sale right now</h3><p class="re-search__lead">These buttons open live for-sale searches for each town on Zillow, Redfin and Realtor.com in a new tab.</p><div class="re-search__row"><p class="re-search__town">Batavia</p><div class="re-search__btns"><a class="btn re-search__btn" href="https://www.zillow.com/batavia-il/" target="_blank" rel="noopener noreferrer">Zillow<span class="visually-hidden"> homes for sale in Batavia (opens in a new tab)</span></a><a class="btn re-search__btn" href="https://www.redfin.com/city/29463/IL/Batavia" target="_blank" rel="noopener noreferrer">Redfin<span class="visually-hidden"> homes for sale in Batavia (opens in a new tab)</span></a><a class="btn re-search__btn" href="https://www.realtor.com/realestateandhomes-search/Batavia_IL" target="_blank" rel="noopener noreferrer">Realtor.com<span class="visually-hidden"> homes for sale in Batavia (opens in a new tab)</span></a></div></div><div class="re-search__row"><p class="re-search__town">Geneva</p><div class="re-search__btns"><a class="btn re-search__btn" href="https://www.zillow.com/geneva-il/" target="_blank" rel="noopener noreferrer">Zillow<span class="visually-hidden"> homes for sale in Geneva (opens in a new tab)</span></a><a class="btn re-search__btn" href="https://www.redfin.com/city/7356/IL/Geneva" target="_blank" rel="noopener noreferrer">Redfin<span class="visually-hidden"> homes for sale in Geneva (opens in a new tab)</span></a><a class="btn re-search__btn" href="https://www.realtor.com/realestateandhomes-search/Geneva_IL" target="_blank" rel="noopener noreferrer">Realtor.com<span class="visually-hidden"> homes for sale in Geneva (opens in a new tab)</span></a></div></div><div class="re-search__row"><p class="re-search__town">St. Charles</p><div class="re-search__btns"><a class="btn re-search__btn" href="https://www.zillow.com/st-charles-il/" target="_blank" rel="noopener noreferrer">Zillow<span class="visually-hidden"> homes for sale in St. Charles (opens in a new tab)</span></a><a class="btn re-search__btn" href="https://www.redfin.com/city/29514/IL/St-Charles" target="_blank" rel="noopener noreferrer">Redfin<span class="visually-hidden"> homes for sale in St. Charles (opens in a new tab)</span></a><a class="btn re-search__btn" href="https://www.realtor.com/realestateandhomes-search/St.-Charles_IL" target="_blank" rel="noopener noreferrer">Realtor.com<span class="visually-hidden"> homes for sale in St. Charles (opens in a new tab)</span></a></div></div><p class="re-search__cta">Selling a home? <a class="btn btn--gold" href="#post">List your home here, free</a></p></div>
         <div class="re-filters" role="group" aria-label="Filter listings">
           <div class="re-filter">
             <label for="re-filter-city">Town</label>
@@ -130,7 +130,7 @@
           <div class="re-filter">
             <label for="re-filter-kind">Listing type</label>
             <select id="re-filter-kind" data-re-filter="kind">
-              <option value="">For sale &amp; for rent</option>
+              <option value="">Sale &amp; rent</option>
               <option value="sale">For sale</option>
               <option value="rent">For rent</option>
             </select>
@@ -138,7 +138,7 @@
           <div class="re-filter">
             <label for="re-filter-type">Property type</label>
             <select id="re-filter-type" data-re-filter="type">
-              <option value="">All property types</option>
+              <option value="">All types</option>
               <option value="single-family">Single-family</option>
               <option value="townhome-condo">Townhome / condo</option>
               <option value="multi-family">Multi-family</option>
@@ -147,20 +147,51 @@
               <option value="commercial">Commercial</option>
             </select>
           </div>
+          <div class="re-filter">
+            <label for="re-filter-price">Price (for sale)</label>
+            <select id="re-filter-price" data-re-filter="price">
+              <option value="">Any price</option>
+              <option value="300000">Up to $300,000</option>
+              <option value="400000">Up to $400,000</option>
+              <option value="500000">Up to $500,000</option>
+              <option value="750000">Up to $750,000</option>
+              <option value="1000000">Up to $1,000,000</option>
+            </select>
+          </div>
+          <div class="re-filter">
+            <label for="re-filter-beds">Bedrooms</label>
+            <select id="re-filter-beds" data-re-filter="beds">
+              <option value="">Any beds</option>
+              <option value="1">1+ beds</option>
+              <option value="2">2+ beds</option>
+              <option value="3">3+ beds</option>
+              <option value="4">4+ beds</option>
+              <option value="5">5+ beds</option>
+            </select>
+          </div>
         </div>
-<div class="cn-board re-board" id="re-board"><p class="cn-empty re-empty">No listings are posted right now. New for-sale and for-rent listings in Batavia, Geneva, and St. Charles are free to post — use the form below.</p><div class="cn-list re-list"></div></div>
+<div class="cn-board re-board" id="re-board"><p class="re-count" id="re-count" aria-live="polite"></p><div class="cn-empty re-empty"><p>No agent or owner listings are posted yet. Be the first: it takes about two minutes and it is free. In the meantime, use the search buttons above to see every home for sale right now.</p><p><a class="btn btn--gold" href="#post">List your home here, free</a></p></div><div class="cn-list re-list"></div></div>
+        <p class="re-disclaimer"><strong>About these listings.</strong> Listings are submitted by agents and owners. Fox Valley Daily Digest does not verify them, and a listing here is not an endorsement. Prices, details and availability can change, so confirm with the listing agent. We never copy listings from the MLS or other sites. Equal Housing Opportunity: all listings are subject to the federal Fair Housing Act.</p>
         <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
       </div>
     </section>
     <section class="section section--cream" id="post" aria-labelledby="post-title">
       <div class="wrap submit-wrap">
-        <p class="section__kicker">Post a listing</p>
-        <h2 class="today-title" id="post-title">Share a For-Sale or For-Rent Listing</h2>
-        <p class="submit-lead">It’s free. We review listings that look incomplete, off-area, or against the Fair Housing Act before they go up.</p>
+        <p class="section__kicker">For agents and owners</p>
+        <h2 class="today-title" id="post-title">List Your Home</h2>
+        <p class="submit-lead">Free for real estate agents, and owners selling their own home. Clean listings go up right away; anything that looks incomplete, off-area, or against the Fair Housing Act is held for a quick review. After you post, you get a private link to renew, mark it sold, or remove it.</p>
         <form class="submit-form" id="re-form" method="post" action="/api/realestate.php" enctype="multipart/form-data" novalidate>
           <p class="submit-error" role="alert" hidden></p>
           <div class="submit-grid">
-            <fieldset class="submit-kinds sf--wide">
+            <div class="sf">
+              <label for="re-poster-type">I am the</label>
+              <select id="re-poster-type" name="poster_type" required>
+                <option value="agent">Listing agent</option>
+                <option value="owner">Owner</option>
+                <option value="landlord">Landlord</option>
+              </select>
+            </div>
+            <fieldset class="submit-kinds">
               <legend>Listing type</legend>
               <div class="submit-kinds__row">
                 <label class="kind-pill"><input type="radio" name="listing_kind" value="sale" required checked><span>For sale</span></label>
@@ -189,24 +220,24 @@
               </select>
             </div>
             <div class="sf sf--wide">
-              <label for="re-address">Street address or general area</label>
-              <input id="re-address" name="address" type="text" required maxlength="160" autocomplete="street-address" placeholder="Near downtown Batavia, or 100 N Island Ave">
+              <label for="re-address">Street address</label>
+              <input id="re-address" name="address" type="text" required maxlength="160" autocomplete="off" placeholder="100 N Island Ave">
             </div>
             <div class="sf">
               <label for="re-price"><span data-price-label>Price</span></label>
               <input id="re-price" name="price" type="text" inputmode="decimal" required maxlength="16" placeholder="$425,000">
             </div>
-            <div class="sf" data-re-beds>
-              <label for="re-beds">Bedrooms</label>
-              <input id="re-beds" name="beds" type="text" inputmode="decimal" maxlength="4" placeholder="3">
-            </div>
-            <div class="sf" data-re-baths>
-              <label for="re-baths">Bathrooms</label>
-              <input id="re-baths" name="baths" type="text" inputmode="decimal" maxlength="4" placeholder="2.5">
-            </div>
             <div class="sf">
               <label for="re-sqft">Approx. square feet <span class="sf-opt">(optional)</span></label>
               <input id="re-sqft" name="sqft" type="text" inputmode="numeric" maxlength="8" placeholder="1,800">
+            </div>
+            <div class="sf" data-re-beds>
+              <label for="re-beds">Bedrooms <span class="sf-opt">(optional)</span></label>
+              <input id="re-beds" name="beds" type="text" inputmode="decimal" maxlength="4" placeholder="3">
+            </div>
+            <div class="sf" data-re-baths>
+              <label for="re-baths">Bathrooms <span class="sf-opt">(optional)</span></label>
+              <input id="re-baths" name="baths" type="text" inputmode="decimal" maxlength="4" placeholder="2.5">
             </div>
             <div class="sf sf--wide">
               <label for="re-description">Short description</label>
@@ -214,51 +245,51 @@
               <p class="sf-count"><span data-desc-count>0</span>/300</p>
             </div>
             <div class="sf sf--wide">
-              <label for="re-photos">Photos <span class="sf-opt">(optional, up to 3)</span></label>
+              <label for="re-link">Listing link <span class="sf-opt">(your own site or a public MLS page)</span></label>
+              <input id="re-link" name="listing_link" type="text" inputmode="url" maxlength="400" autocomplete="url" placeholder="https://youragentsite.com/123-main-st">
+            </div>
+            <div class="sf sf--wide">
+              <label for="re-photos">Photo <span class="sf-opt">(optional, up to 3)</span></label>
               <input id="re-photos" name="photos[]" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif,.jpg,.jpeg,.png,.webp" multiple>
-              <p class="sf-hint">JPEG, PNG, HEIC, or WebP. 8 MB or smaller each. Location data is removed before a photo is stored.</p>
+              <p class="sf-hint">JPEG, PNG, HEIC, or WebP. 8 MB or smaller each. Location data is removed. Photos appear after a quick automatic check.</p>
               <ul class="re-previews" data-re-previews hidden></ul>
-            </div>
-            <div class="sf sf--wide">
-              <label for="re-link">Listing link <span class="sf-opt">(optional)</span></label>
-              <input id="re-link" name="listing_link" type="text" inputmode="url" maxlength="400" autocomplete="url" placeholder="MLS, agent site, or Zillow page">
-            </div>
-            <div class="sf">
-              <label for="re-poster">Your name <span class="sf-opt">(optional, public)</span></label>
-              <input id="re-poster" name="poster_name" type="text" maxlength="80" autocomplete="name" placeholder="Alex Rivera">
-            </div>
-            <div class="sf">
-              <label for="re-brokerage">Brokerage <span class="sf-opt">(optional, public)</span></label>
-              <input id="re-brokerage" name="brokerage" type="text" maxlength="80" placeholder="If you are an agent">
-            </div>
-            <div class="sf">
-              <label for="re-poster-type">I am the</label>
-              <select id="re-poster-type" name="poster_type" required>
-                <option value="">Choose one</option>
-                <option value="owner">Owner</option>
-                <option value="agent">Agent</option>
-                <option value="landlord">Landlord</option>
-              </select>
-            </div>
-            <div class="sf">
-              <label for="re-email">Your email <span class="sf-opt">(private, required)</span></label>
-              <input id="re-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email">
-            </div>
-            <div class="sf sf--wide">
-              <label for="re-phone">Public phone <span class="sf-opt">(optional)</span></label>
-              <input id="re-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="(630) 555-0100">
-              <label class="re-check" for="re-share-phone">
-                <input id="re-share-phone" name="share_phone" type="checkbox" value="1">
-                <span>Show this phone number on the listing</span>
+              <label class="re-check" for="re-rights" data-re-rights hidden>
+                <input id="re-rights" name="rights_ok" type="checkbox" value="1">
+                <span>I took this photo or have the right to use it.</span>
               </label>
+            </div>
+            <div class="sf">
+              <label for="re-poster"><span data-name-label>Listing agent name</span> <span class="sf-opt">(public)</span></label>
+              <input id="re-poster" name="poster_name" type="text" required maxlength="80" autocomplete="name" placeholder="Alex Rivera">
+            </div>
+            <div class="sf" data-re-brokerage>
+              <label for="re-brokerage">Brokerage <span class="sf-opt">(public)</span></label>
+              <input id="re-brokerage" name="brokerage" type="text" maxlength="80" placeholder="Fox Valley Realty">
+            </div>
+            <div class="sf">
+              <label for="re-phone">Public phone <span class="sf-opt">(optional, shown on listing)</span></label>
+              <input id="re-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="(630) 555-0100">
+            </div>
+            <div class="sf">
+              <label for="re-agent-email">Public contact email <span class="sf-opt">(optional, shown on listing)</span></label>
+              <input id="re-agent-email" name="agent_email" type="email" maxlength="254" inputmode="email" placeholder="alex@example.com">
+            </div>
+            <div class="sf sf--wide">
+              <label for="re-email">Your email <span class="sf-opt">(private, never shown)</span></label>
+              <input id="re-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email">
+              <p class="sf-hint">Add a listing link, a public phone, or a public email so buyers can reach you.</p>
             </div>
           </div>
           <div class="ask-hp" aria-hidden="true">
             <label for="re-website">Leave this field blank</label>
             <input type="text" id="re-website" name="website" tabindex="-1" autocomplete="off">
           </div>
-          <p class="submit-privacy re-fair"><strong>Fair Housing.</strong> All listings are subject to the federal Fair Housing Act. Do not include preferences based on race, color, religion, sex, national origin, familial status, or disability. Listings that do may be held for review.</p>
-          <p class="submit-privacy"><strong>A note about these listings.</strong> The Digest does not verify listings, prices, or availability, and we don’t arrange showings or sales. We don’t sell, rent, or share the personal information you give us. Your email is never published. A public “Contact” option appears only when you add a listing link, or a phone number you explicitly choose to share.</p>
+          <label class="re-check" for="re-auth">
+            <input id="re-auth" name="auth_ok" type="checkbox" value="1" required>
+            <span>This listing is real, and I am authorized to advertise it.</span>
+          </label>
+          <p class="submit-privacy re-fair"><strong>Fair Housing.</strong> All listings are subject to the federal Fair Housing Act. Do not include preferences based on race, color, religion, sex, national origin, familial status, or disability. Listings that do are held for review.</p>
+          <p class="submit-privacy"><strong>About these listings.</strong> Listings are submitted by agents and owners. The Digest does not verify them, and a listing is not an endorsement. We don’t arrange showings or sales. Your private email is never published, and we don’t sell, rent, or share your information.</p>
 <div class="legal-agree">
   <label class="legal-agree__label" for="legal-agree-realestate">
     <input class="legal-agree__input" type="checkbox" id="legal-agree-realestate" name="legal_agree" value="1" required aria-describedby="legal-agree-realestate-error">
@@ -266,16 +297,22 @@
   </label>
   <p class="legal-agree__error" id="legal-agree-realestate-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p>
 </div>
-          <button class="btn btn--gold submit-btn" type="submit">Post This Listing</button>
+          <button class="btn btn--gold submit-btn" type="submit">List This Home</button>
         </form>
         <div class="submit-thanks" hidden tabindex="-1">
-          <p class="submit-thanks__label" data-thanks-label>Posted</p>
+          <p class="submit-thanks__label" data-thanks-label>Listed</p>
           <p data-thanks-message></p>
-          <p class="submit-thanks__links"><a class="btn btn--gold" data-thanks-link href="#board" hidden>See it on the board</a> <a class="btn submit-again" href="./#post" data-thanks-again>Post another</a></p>
+          <div class="re-manage" data-thanks-manage hidden>
+            <p><strong>Your private link.</strong> Use it to renew, mark this listing sold, or remove it. It is shown only once, so save it.</p>
+            <p class="re-manage__row"><input type="text" readonly data-thanks-manage-url aria-label="Your private manage link"> <button class="btn" type="button" data-thanks-copy>Copy link</button></p>
+          </div>
+          <p class="submit-thanks__links"><a class="btn btn--gold" data-thanks-link href="#board" hidden>See it on the board</a> <a class="btn submit-again" href="./#post" data-thanks-again>List another home</a></p>
         </div>
         <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
       </div>
     </section>
+<section class="section section--paper" id="open-houses" aria-labelledby="oh-title"><div class="wrap submit-wrap"><p class="section__kicker">This weekend and beyond</p><h2 class="today-title" id="oh-title">Open Houses</h2><p class="submit-lead">Open houses in Batavia, Geneva and St. Charles, soonest first. Past open houses drop off by themselves. Agents: add yours free.</p><div class="re-filters re-filters--one" role="group" aria-label="Filter open houses"><div class="re-filter"><label for="re-oh-city">Town</label><select id="re-oh-city"><option value="">All Towns</option><option value="batavia">Batavia</option><option value="geneva">Geneva</option><option value="st-charles">St. Charles</option></select></div></div><div class="re-oh" id="re-oh"><p class="cn-empty re-oh__empty" id="re-oh-empty">No open houses are listed right now. Agents, add yours below and it shows here until it ends.</p><div id="re-oh-list"></div><noscript><p class="cn-empty">Turn on JavaScript to see the open house list.</p></noscript></div><details class="re-add" id="oh-add"><summary class="btn btn--gold">Add an Open House</summary><form class="submit-form re-extra-form" id="re-oh-form" method="post" action="/api/realestate-extras.php" novalidate><input type="hidden" name="kind" value="openhouse"><p class="submit-error" role="alert" hidden></p><div class="submit-grid"><div class="sf"><label for="oh-city">Town</label><select id="oh-city" name="city" required><option value="">Choose a town</option><option value="batavia">Batavia</option><option value="geneva">Geneva</option><option value="st-charles">St. Charles</option></select></div><div class="sf"><label for="oh-address">Street address</label><input id="oh-address" name="address" type="text" required maxlength="160" autocomplete="off" placeholder="100 N Island Ave"></div><div class="sf"><label for="oh-date">Date</label><input id="oh-date" name="date" type="date" required></div><div class="sf"><label for="oh-price">Price <span class="sf-opt">(optional)</span></label><input id="oh-price" name="price" type="text" inputmode="decimal" maxlength="16" placeholder="$425,000"></div><div class="sf"><label for="oh-start">Starts</label><input id="oh-start" name="start" type="time" required value="13:00"></div><div class="sf"><label for="oh-end">Ends</label><input id="oh-end" name="end" type="time" required value="15:00"></div><div class="sf sf--wide"><label for="oh-link">Listing link <span class="sf-opt">(optional)</span></label><input id="oh-link" name="link" type="text" inputmode="url" maxlength="400" placeholder="https://youragentsite.com/123-main-st"></div><div class="sf sf--wide"><label for="oh-note">Short note <span class="sf-opt">(optional)</span></label><input id="oh-note" name="note" type="text" maxlength="140" placeholder="Refreshments, parking on Main St."></div><div class="sf"><label for="oh-agent">Hosting agent <span class="sf-opt">(public)</span></label><input id="oh-agent" name="agent_name" type="text" required maxlength="80" autocomplete="name"></div><div class="sf"><label for="oh-brokerage">Brokerage <span class="sf-opt">(public)</span></label><input id="oh-brokerage" name="brokerage" type="text" maxlength="80"></div><div class="sf sf--wide"><label for="oh-email">Your email <span class="sf-opt">(private, never shown)</span></label><input id="oh-email" name="email" type="email" required maxlength="254" autocomplete="email"></div></div><div class="ask-hp" aria-hidden="true"><label for="oh-hp">Leave this field blank</label><input type="text" id="oh-hp" name="website_hp" tabindex="-1" autocomplete="off"></div><label class="re-check" for="oh-auth"><input id="oh-auth" name="auth_ok" type="checkbox" value="1" required><span>This open house is real, and I am authorized to advertise it.</span></label><p class="submit-privacy re-fair"><strong>Fair Housing.</strong> Open houses are open to everyone. Entries with discriminatory wording are held for review.</p><div class="legal-agree"><label class="legal-agree__label" for="legal-agree-realestate-oh"><input class="legal-agree__input" type="checkbox" id="legal-agree-realestate-oh" name="legal_agree" value="1" required aria-describedby="legal-agree-realestate-oh-error"><span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span></label><p class="legal-agree__error" id="legal-agree-realestate-oh-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p></div><button class="btn btn--gold submit-btn" type="submit">Add This Open House</button></form><div class="submit-thanks re-extra-thanks" hidden tabindex="-1"><p class="submit-thanks__label">Thank you</p><p data-thanks-message></p><div class="re-manage" data-thanks-manage hidden><p><strong>Your private link.</strong> Use it to remove this open house early. Shown only once, so save it.</p><p class="re-manage__row"><input type="text" readonly data-thanks-manage-url aria-label="Your private manage link"> <button class="btn" type="button" data-thanks-copy>Copy link</button></p></div><p class="submit-thanks__links"><button class="btn submit-again" type="button" data-thanks-again>Add another</button></p></div></details><p class="re-disclaimer">Open houses are submitted by agents. The Digest does not verify them. Confirm the time with the listing agent.</p><p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p></div></section>
+<section class="section section--cream" id="agents" aria-labelledby="agents-title"><div class="wrap submit-wrap"><p class="section__kicker">Free directory</p><h2 class="today-title" id="agents-title">Find a Local Agent</h2><p class="submit-lead">Real estate agents who serve Batavia, Geneva and St. Charles. Agents join free and are listed in alphabetical order. The Digest does not endorse or rank anyone.</p><div class="re-filters re-filters--one" role="group" aria-label="Filter agents"><div class="re-filter"><label for="re-ag-city">Town served</label><select id="re-ag-city"><option value="">All Towns</option><option value="batavia">Batavia</option><option value="geneva">Geneva</option><option value="st-charles">St. Charles</option></select></div></div><div class="re-ag" id="re-ag"><p class="cn-empty re-ag__empty" id="re-ag-empty">No agents have joined yet. Agents, add yourself below. It’s free.</p><div class="re-ag__list" id="re-ag-list"></div><noscript><p class="cn-empty">Turn on JavaScript to see the agent directory.</p></noscript></div><details class="re-add" id="agent-add"><summary class="btn btn--gold">Add Yourself, Free</summary><form class="submit-form re-extra-form" id="re-agent-form" method="post" action="/api/realestate-extras.php" novalidate><input type="hidden" name="kind" value="agent"><p class="submit-error" role="alert" hidden></p><div class="submit-grid"><div class="sf"><label for="ag-name">Your name <span class="sf-opt">(public)</span></label><input id="ag-name" name="name" type="text" required maxlength="80" autocomplete="name"></div><div class="sf"><label for="ag-brokerage">Brokerage <span class="sf-opt">(public)</span></label><input id="ag-brokerage" name="brokerage" type="text" required maxlength="80"></div><fieldset class="sf sf--wide re-towns"><legend>Towns you serve</legend><label class="re-check re-check--inline" for="ag-town-batavia"><input id="ag-town-batavia" type="checkbox" name="towns[]" value="batavia"><span>Batavia</span></label><label class="re-check re-check--inline" for="ag-town-geneva"><input id="ag-town-geneva" type="checkbox" name="towns[]" value="geneva"><span>Geneva</span></label><label class="re-check re-check--inline" for="ag-town-st-charles"><input id="ag-town-st-charles" type="checkbox" name="towns[]" value="st-charles"><span>St. Charles</span></label></fieldset><div class="sf"><label for="ag-phone">Phone <span class="sf-opt">(public)</span></label><input id="ag-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="(630) 555-0100"></div><div class="sf"><label for="ag-site">Website <span class="sf-opt">(public)</span></label><input id="ag-site" name="site_link" type="text" inputmode="url" maxlength="400" placeholder="https://youragentsite.com"></div><div class="sf sf--wide"><label for="ag-bio">Short intro <span class="sf-opt">(optional)</span></label><textarea id="ag-bio" name="bio" maxlength="200" rows="3" placeholder="Helping Fox Valley families buy and sell since 2012."></textarea></div><div class="sf sf--wide"><label for="ag-email">Your email <span class="sf-opt">(private, never shown)</span></label><input id="ag-email" name="email" type="email" required maxlength="254" autocomplete="email"><p class="sf-hint">Add a phone number or a website so people can reach you.</p></div></div><div class="ask-hp" aria-hidden="true"><label for="ag-hp">Leave this field blank</label><input type="text" id="ag-hp" name="website_hp" tabindex="-1" autocomplete="off"></div><label class="re-check" for="ag-auth"><input id="ag-auth" name="auth_ok" type="checkbox" value="1" required><span>This information is accurate, and I am authorized to list myself here.</span></label><div class="legal-agree"><label class="legal-agree__label" for="legal-agree-realestate-agent"><input class="legal-agree__input" type="checkbox" id="legal-agree-realestate-agent" name="legal_agree" value="1" required aria-describedby="legal-agree-realestate-agent-error"><span class="legal-agree__text">I have read and agree to the <a href="/legal/" target="_blank" rel="noopener">Legal Statements</a>.</span></label><p class="legal-agree__error" id="legal-agree-realestate-agent-error" hidden role="alert">Please confirm you have read and agree to the Legal Statements.</p></div><button class="btn btn--gold submit-btn" type="submit">Add Me to the Directory</button></form><div class="submit-thanks re-extra-thanks" hidden tabindex="-1"><p class="submit-thanks__label">Thank you</p><p data-thanks-message></p><div class="re-manage" data-thanks-manage hidden><p><strong>Your private link.</strong> Use it to renew your entry each year or remove it. Shown only once, so save it.</p><p class="re-manage__row"><input type="text" readonly data-thanks-manage-url aria-label="Your private manage link"> <button class="btn" type="button" data-thanks-copy>Copy link</button></p></div><p class="submit-thanks__links"><button class="btn submit-again" type="button" data-thanks-again>Add another</button></p></div></details><p class="re-disclaimer">Agents list themselves. The Digest does not verify licenses or credentials, and a listing here is not an endorsement. Check any agent’s license with the Illinois Department of Financial and Professional Regulation.</p><p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p></div></section>
     <section class="section section--paper" id="for-sale-by-owner" aria-labelledby="fsbo-title">
       <div class="wrap fsbo-wrap">
         <div class="fsbo-sec__head">
@@ -329,22 +366,14 @@
         · <a href="../submit/">Submit an event or tip</a>
         · <a href="../photos/">Reader Photos</a>
         · <a href="../photos/">Photo Gallery</a>
-        · <a href="../events/">Events Map &amp; Calendar</a>
-            · <a href="../words-to-live-by/">Words to Live By</a>
-            · <a href="../around-the-valley/">Around the Valley</a>
-            · <a href="../games/">Games</a>
         · <a href="../connect/">Let’s Connect</a>
         · <a href="../jobs/">Local Jobs</a>
         · <a href="./">Real Estate</a>
-            · <a href="../building/">What’s Being Built?</a>
-            · <a href="../spotlight/">Business Spotlight</a>
-            · <a href="../web-design/">Website Design</a>
-            · <a href="../paid-services/">Paid Services</a>
         · <a href="../newsletter.html">Weekend newsletter</a>
       </p>
       <div class="footer__legal">
         <p>© 2026 Fox Valley Daily Digest · America/Chicago · <a href="../legal/">Legal</a></p>
-        <p>Not an official publication of any city government. Real Estate listings are posted by readers and are not verified by the Digest.</p>
+        <p>Not an official publication of any city government. Real Estate listings are submitted by agents and owners and are not verified by the Digest.</p>
       </div>
     </div>
   </footer>
