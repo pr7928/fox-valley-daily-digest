@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" role="img" aria-label="Fox Valley Word Search">
+  <rect width="640" height="480" fill="#0B3D5C"/>
+  <rect y="336" width="640" height="144" fill="#07283C"/>
+  <rect y="332" width="640" height="8" fill="#C9A227"/>
+  <g font-family="Outfit, Source Sans 3, Arial, sans-serif" font-weight="700" text-anchor="middle">
+    <text x="320" y="372" font-size="22" fill="#F7F3EB">FOX VALLEY WORD SEARCH</text>
+    <text x="320" y="400" font-size="16" fill="#E0C45A">A new local puzzle every morning</text>
+  </g>
+</svg>

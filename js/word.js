@@ -185,8 +185,10 @@
 
   /* ---------- page ---------- */
   var TOWN_NAME = { B: "Batavia", G: "Geneva", S: "St. Charles", A: "Fox Valley" };
-  var STORE = "fvdd.ws.v1.";
-  var STATS = "fvdd.ws.stats.v1";
+  var STORE = "fvdd.ws.v2.";
+  var STORE_OLD = "fvdd.ws.v1.";
+  var DEFAULT_LIMIT = 5 * 60 * 1000;
+  var STATS = "fvdd.ws.stats.v2";
   var puzzle = null, state = null, els = {};
   var cells = [];
   var anchor = null;       // {r,c} first tap or key press
@@ -207,23 +209,57 @@
     return v.hour * 3600 + v.minute * 60 + v.second;
   }
   function fmtTime(ms) {
-    var s = Math.floor(ms / 1000), m = Math.floor(s / 60);
+    var s = Math.max(0, Math.floor(ms / 1000)), m = Math.floor(s / 60);
     return m + ":" + ("0" + (s % 60)).slice(-2);
+  }
+  function limitMs() {
+    if (typeof root.FVDD_WS_LIMIT === "number" && root.FVDD_WS_LIMIT > 0) return root.FVDD_WS_LIMIT;
+    return DEFAULT_LIMIT;
+  }
+  function scoreOf() { return state.locked ? state.lockedFound : state.found.length; }
+  function remainingMs() {
+    if (!state.startedAt) return limitMs();
+    var end = state.lockedAt || Date.now();
+    return Math.max(0, limitMs() - (end - state.startedAt));
+  }
+  function usedMs() {
+    if (!state.startedAt) return 0;
+    var end = state.lockedAt || Date.now();
+    return Math.min(limitMs(), Math.max(0, end - state.startedAt));
   }
   function longDate(ds) {
     var p = ds.split("-").map(Number);
     return new Date(Date.UTC(p[0], p[1] - 1, p[2], 12)).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric", year: "numeric" });
   }
 
+  function normalizeState(s, ds) {
+    var st = {
+      d: ds,
+      found: s.found || [],
+      hints: s.hints || 0,
+      started: !!s.started,
+      locked: !!(s.locked || s.done),
+      done: !!(s.locked || s.done),
+      revealed: !!s.revealed,
+      timedOut: !!s.timedOut,
+      fun: !!s.fun,
+      scored: !!s.scored,
+      startedAt: s.startedAt || 0,
+      lockedAt: s.lockedAt || 0,
+      lockedFound: (s.lockedFound != null) ? s.lockedFound : ((s.locked || s.done) ? (s.found || []).length : null)
+    };
+    if (!st.startedAt && s.ms && st.started) st.startedAt = Date.now() - s.ms;
+    return st;
+  }
   function loadState(ds) {
     try {
-      var raw = localStorage.getItem(STORE + ds);
+      var raw = localStorage.getItem(STORE + ds) || localStorage.getItem(STORE_OLD + ds);
       if (raw) {
         var s = JSON.parse(raw);
-        if (s && s.d === ds) return { d: ds, found: s.found || [], ms: s.ms || 0, hints: s.hints || 0, done: !!s.done, started: !!s.started };
+        if (s && s.d === ds) return normalizeState(s, ds);
       }
     } catch (e) { /* storage blocked */ }
-    return { d: ds, found: [], ms: 0, hints: 0, done: false, started: false };
+    return normalizeState({ d: ds }, ds);
   }
   function saveState() {
     try { localStorage.setItem(STORE + state.d, JSON.stringify(state)); } catch (e) { /* ignore */ }
@@ -240,9 +276,19 @@
       }
     } catch (e) { /* ignore */ }
   }
+  function defaultStats() { return { played: 0, foundTotal: 0, best: 0, streak: 0, last: "" }; }
   function loadStats() {
-    try { return Object.assign({ solved: 0, best: 0, streak: 0, last: "" }, JSON.parse(localStorage.getItem(STATS) || "{}")); }
-    catch (e) { return { solved: 0, best: 0, streak: 0, last: "" }; }
+    try { return Object.assign(defaultStats(), JSON.parse(localStorage.getItem(STATS) || "{}")); }
+    catch (e) { return defaultStats(); }
+  }
+  function avgFound(st) {
+    if (!st.played) return "0";
+    var a = st.foundTotal / st.played;
+    return (Math.round(a * 10) / 10).toString();
+  }
+  function yesterdayOf(ds) {
+    var y = new Date(Date.UTC.apply(null, ds.split("-").map(function (v, i) { return i === 1 ? v - 1 : +v; })) - 864e5);
+    return y.getUTCFullYear() + "-" + ("0" + (y.getUTCMonth() + 1)).slice(-2) + "-" + ("0" + y.getUTCDate()).slice(-2);
   }
 
   function key(r, c) { return r + "," + c; }
@@ -272,20 +318,53 @@
     }
   }
 
-  function buildList() {
-    els.list.textContent = "";
-    puzzle.words.forEach(function (w, i) {
-      var li = document.createElement("li");
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "ws-word"; b.dataset.i = i;
-      b.setAttribute("aria-disabled", "true");
-      b.innerHTML = '<span class="ws-word__name"></span><span class="ws-chip ws-chip--' + w.t + '"></span>';
-      b.querySelector(".ws-word__name").textContent = w.l;
-      b.querySelector(".ws-chip").textContent = TOWN_NAME[w.t];
-      li.appendChild(b);
-      els.list.appendChild(li);
-    });
-    els.total.textContent = String(puzzle.words.length);
+  function updateCount() {
+    var n = puzzle.words.length, score = scoreOf(), shown = state.found.length, left = n - score;
+    if (state.fun && shown > score) {
+      els.count.textContent = "Found " + shown + " of " + n + " (today’s score is " + score + " of " + n + ")";
+    } else if (state.locked && state.revealed && left) {
+      els.count.textContent = "Found " + score + " of " + n + ", " + left + " missed";
+    } else if (state.locked && !left) {
+      els.count.textContent = "Found " + score + " of " + n;
+    } else {
+      els.count.textContent = "Found " + score + " of " + n + ", " + left + " left to find";
+    }
+    if (els.empty) els.empty.hidden = shown > 0 || !!state.revealed;
+    if (els.reveal) els.reveal.hidden = !!state.locked;
+    if (els.hint) els.hint.disabled = !!(state.locked && !state.fun);
+  }
+  function wordButton(i, kind) {
+    var existing = els.list.querySelector('.ws-word[data-i="' + i + '"]');
+    if (existing) {
+      existing.classList.remove("is-found", "is-missed");
+      existing.classList.add("is-" + kind);
+      existing.setAttribute("aria-disabled", "false");
+      return existing;
+    }
+    var w = puzzle.words[i];
+    var li = document.createElement("li");
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "ws-word is-" + kind; b.dataset.i = i;
+    b.setAttribute("aria-disabled", "false");
+    b.innerHTML = '<span class="ws-word__name"></span><span class="ws-word__meta"></span>';
+    b.querySelector(".ws-word__name").textContent = w.l;
+    var meta = b.querySelector(".ws-word__meta");
+    var chip = document.createElement("span");
+    chip.className = "ws-chip ws-chip--" + w.t;
+    chip.textContent = TOWN_NAME[w.t];
+    meta.appendChild(chip);
+    if (kind === "missed") {
+      var miss = document.createElement("span");
+      miss.className = "ws-word__status";
+      miss.textContent = "Missed";
+      meta.appendChild(miss);
+    }
+    var label = w.l + ", " + TOWN_NAME[w.t] + ", " + (kind === "missed" ? "missed" : "found") + ". Press to read a fact.";
+    b.setAttribute("aria-label", label);
+    if (kind === "found") b.dataset.color = colorFor(i);
+    li.appendChild(b);
+    els.list.appendChild(li);
+    return b;
   }
 
   function clearSel() {
@@ -347,16 +426,23 @@
     w.cells.forEach(function (p) {
       var el = cells[p[0]][p[1]];
       el.classList.add("is-found");
+      el.classList.remove("is-missed");
       for (var k = 0; k < 6; k++) el.classList.remove("f" + k);
       el.classList.add("f" + colorFor(i));
     });
-    var btn = els.list.querySelectorAll(".ws-word")[i];
-    btn.classList.add("is-found");
-    btn.setAttribute("aria-disabled", "false");
-    btn.setAttribute("aria-label", w.l + ", " + TOWN_NAME[w.t] + ", found. Press to read a fact.");
+    var btn = wordButton(i, "found");
     btn.dataset.color = colorFor(i);
-    els.found.textContent = String(state.found.length);
+    updateCount();
     if (announce) showFact(i);
+  }
+  function markMissed(i) {
+    var w = puzzle.words[i];
+    w.cells.forEach(function (p) {
+      var el = cells[p[0]][p[1]];
+      if (!el.classList.contains("is-found")) el.classList.add("is-missed");
+    });
+    wordButton(i, "missed");
+    updateCount();
   }
   function showFact(i) {
     var w = puzzle.words[i];
@@ -367,18 +453,50 @@
   }
 
   function ensureTimer() {
-    if (state.done || timerId) return;
-    state.started = true;
-    lastTick = Date.now();
-    timerId = root.setInterval(tick, 500);
+    if (state.locked && !state.fun) return;
+    if (!state.startedAt && !state.locked) {
+      state.startedAt = Date.now();
+      state.started = true;
+      saveState();
+    }
+    if (!timerId && !state.locked) timerId = root.setInterval(tick, 250);
+    paintTimer();
   }
   function stopTimer() { if (timerId) { root.clearInterval(timerId); timerId = null; } }
+  function paintTimer() {
+    var left = remainingMs();
+    var wrap = els.timerWrap;
+    var warn = state.started && !state.fun && !state.timedOut && left > 0 && left <= 30000;
+    var up = !!state.timedOut || (state.locked && !state.fun && state.started && left === 0 && scoreOf() < puzzle.words.length);
+    if (els.timer) {
+      if (state.locked && scoreOf() === puzzle.words.length && !state.timedOut) els.timer.textContent = fmtTime(usedMs());
+      else els.timer.textContent = fmtTime(state.fun ? 0 : left);
+    }
+    if (els.timerLabel) {
+      els.timerLabel.textContent = (state.locked && scoreOf() === puzzle.words.length && !state.timedOut) ? "Finished in" : (state.fun || up ? "Time left" : "Time left");
+      if (state.locked && scoreOf() === puzzle.words.length && !state.timedOut) els.timerLabel.textContent = "Finished in";
+    }
+    if (wrap) {
+      wrap.classList.toggle("is-warn", warn);
+      wrap.classList.toggle("is-up", up);
+      var label = "Time left, " + fmtTime(left);
+      if (warn) label = "30 seconds left, " + fmtTime(left) + " remaining";
+      if (up) label = "Time’s up";
+      if (state.locked && scoreOf() === puzzle.words.length && !state.timedOut) label = "Finished in " + fmtTime(usedMs());
+      if (state.fun) label = "Just for fun. Today’s score is locked.";
+      wrap.setAttribute("aria-label", label);
+    }
+    if (els.timerNote) {
+      if (state.fun) els.timerNote.textContent = "Just for fun";
+      else if (up) els.timerNote.textContent = "Time’s up";
+      else if (warn) els.timerNote.textContent = "30 seconds left";
+      else els.timerNote.textContent = "";
+    }
+  }
   function tick() {
-    var now = Date.now();
-    if (!document.hidden) state.ms += now - lastTick;
-    lastTick = now;
-    els.timer.textContent = fmtTime(state.ms);
-    if (Math.floor(state.ms / 1000) % 5 === 0) saveState();
+    paintTimer();
+    if (remainingMs() <= 0 && !state.locked) timeUp();
+    if (Math.floor(Date.now() / 1000) % 5 === 0) saveState();
     checkRollover();
   }
 
@@ -394,45 +512,128 @@
       return;
     }
     if (state.found.indexOf(i) !== -1) { setMsg("You already found " + puzzle.words[i].l + ".", false); showFact(i); return; }
+    if (state.locked && !state.fun) return;
     ensureTimer();
     state.found.push(i);
     clearHint();
     markFound(i, true);
-    setMsg("Found " + puzzle.words[i].l + "! " + (puzzle.words.length - state.found.length) + " to go.", false);
+    var left = puzzle.words.length - state.found.length;
+    if (state.fun) {
+      setMsg("Found " + puzzle.words[i].l + " — just for fun. Today’s score stays " + state.lockedFound + " of " + puzzle.words.length + ".", false);
+      saveState();
+      return;
+    }
+    setMsg("Found " + puzzle.words[i].l + "! " + left + (left === 1 ? " left to find." : " left to find."), false);
     saveState();
-    if (state.found.length === puzzle.words.length) finish(true);
+    if (left === 0) lockScore(true, "complete");
   }
 
-  function finish(fresh) {
-    stopTimer();
-    var wasDone = state.done;
-    state.done = true;
-    saveState();
-    els.timer.textContent = fmtTime(state.ms);
-    if (fresh && !wasDone) {
-      var st = loadStats();
-      st.solved += 1;
-      if (!st.best || state.ms < st.best) st.best = state.ms;
-      var y = new Date(Date.UTC.apply(null, puzzle.date.split("-").map(function (v, i) { return i === 1 ? v - 1 : +v; })) - 864e5);
-      var yd = y.getUTCFullYear() + "-" + ("0" + (y.getUTCMonth() + 1)).slice(-2) + "-" + ("0" + y.getUTCDate()).slice(-2);
+  function recordStats() {
+    if (state.scored) return;
+    state.scored = true;
+    var n = puzzle.words.length, f = scoreOf();
+    var st = loadStats();
+    st.played += 1;
+    st.foundTotal += f;
+    var yd = yesterdayOf(puzzle.date);
+    if (f === n) {
+      var used = usedMs();
+      if (!st.best || used < st.best) st.best = used;
       st.streak = st.last === yd ? st.streak + 1 : (st.last === puzzle.date ? st.streak : 1);
-      st.last = puzzle.date;
-      try { localStorage.setItem(STATS, JSON.stringify(st)); } catch (e) { /* ignore */ }
+    } else {
+      st.streak = 0;
     }
+    st.last = puzzle.date;
+    try { localStorage.setItem(STATS, JSON.stringify(st)); } catch (e) { /* ignore */ }
+  }
+  function paintResult(reason, fresh) {
+    var n = puzzle.words.length, f = scoreOf();
     var stats = loadStats();
     els.result.hidden = false;
-    els.resultline.textContent = "All " + puzzle.words.length + " words in " + fmtTime(state.ms) +
-      (state.hints ? " (" + state.hints + (state.hints === 1 ? " hint" : " hints") + ")" : "") +
-      ". Solved " + stats.solved + (stats.solved === 1 ? " puzzle" : " puzzles") + " on this device · best " + fmtTime(stats.best || state.ms) +
-      " · streak " + stats.streak + (stats.streak === 1 ? " day" : " days") + ".";
-    setMsg("You found them all!", false);
-    if (fresh && !wasDone) { try { els.result.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" }); } catch (e) { /* ignore */ } }
+    if (state.timedOut && f < n) {
+      els.verdict.textContent = "Time’s up! You found " + f + " of " + n;
+    } else if (f === n) {
+      els.verdict.textContent = "You found them all!";
+    } else {
+      els.verdict.textContent = "Found " + f + " of " + n;
+    }
+    var line = "Found " + f + " of " + n;
+    if (f === n && !state.timedOut) line += " in " + fmtTime(usedMs());
+    else line += " (5-minute challenge)";
+    if (state.hints) line += " (" + state.hints + (state.hints === 1 ? " hint" : " hints") + ")";
+    line += ". Played " + stats.played + (stats.played === 1 ? " puzzle" : " puzzles") +
+      " · average " + avgFound(stats) + " of " + n +
+      " · all-10 streak " + stats.streak + (stats.streak === 1 ? " day" : " days");
+    if (stats.best) line += " · best " + fmtTime(stats.best);
+    els.resultline.textContent = line + ".";
+    var showChoices = reason === "timeout" && !state.revealed && f < n && !state.fun;
+    if (els.choices) {
+      els.choices.hidden = !showChoices && !(state.fun && !state.revealed && f < n);
+      if (els.showMissed) els.showMissed.hidden = !!(state.revealed || f === n);
+      if (els.funBtn) els.funBtn.hidden = !!(!showChoices || state.fun);
+      if (state.fun && !state.revealed && f < n) {
+        els.choices.hidden = false;
+        if (els.showMissed) els.showMissed.hidden = false;
+        if (els.funBtn) els.funBtn.hidden = true;
+      }
+    }
+    if (reason === "timeout" && !state.revealed) setMsg("Time’s up! You found " + f + " of " + n + ".", false);
+    else if (f === n) setMsg("You found them all!", false);
+    else if (state.revealed) setMsg("Found " + f + " of " + n + ".", false);
+    paintTimer();
     paintCountdown();
+    if (fresh) { try { els.result.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" }); } catch (e) { /* ignore */ } }
+  }
+  function lockScore(fresh, reason) {
+    var n = puzzle.words.length;
+    var was = state.locked;
+    if (!state.locked) {
+      if (state.startedAt) state.lockedAt = Math.min(Date.now(), state.startedAt + limitMs());
+      else { state.startedAt = Date.now(); state.lockedAt = state.startedAt; }
+      state.locked = true;
+      state.done = true;
+      state.lockedFound = state.found.length;
+      if (reason === "timeout") state.timedOut = true;
+    }
+    if ((reason === "giveup" || reason === "complete") && !state.fun) {
+      if (reason === "giveup") showMissedWords();
+    }
+    if (reason === "complete") state.revealed = true;
+    stopTimer();
+    if (fresh && !was) recordStats();
+    updateCount();
+    paintResult(reason, fresh && !was);
+    saveState();
+  }
+  function timeUp() { if (!state.locked) lockScore(true, "timeout"); }
+  function showMissedWords() {
+    state.revealed = true;
+    puzzle.words.forEach(function (w, i) { if (state.found.indexOf(i) === -1) markMissed(i); });
+    updateCount();
+    paintResult(state.timedOut ? "timeout" : "giveup", false);
+    saveState();
+  }
+  function keepSearching() {
+    state.fun = true;
+    updateCount();
+    paintResult("timeout", false);
+    setMsg("Keep looking — it won’t change today’s score.", false);
+    saveState();
+  }
+  function reveal() {
+    if (state.locked) {
+      if (!state.revealed) showMissedWords();
+      return;
+    }
+    var left = puzzle.words.length - state.found.length;
+    if (left && !root.confirm("End today’s five-minute challenge and reveal the remaining " + left + (left === 1 ? " word" : " words") + "?")) return;
+    if (!state.startedAt) { state.startedAt = Date.now(); state.started = true; }
+    lockScore(true, left === 0 ? "complete" : "giveup");
   }
 
   function clearHint() { if (hintCell) { hintCell.classList.remove("is-hint"); hintCell = null; } }
   function giveHint() {
-    if (state.done) return;
+    if (state.locked && !state.fun) return;
     var left = [];
     puzzle.words.forEach(function (w, i) { if (state.found.indexOf(i) === -1) left.push(i); });
     if (!left.length) return;
@@ -444,12 +645,15 @@
     state.hints += 1;
     ensureTimer();
     saveState();
-    setMsg("Hint: " + puzzle.words[i].l + " starts at the ringed letter (row " + (p[0] + 1) + ", column " + (p[1] + 1) + ").", false);
+    setMsg("Hint: a word starts at the ringed letter (row " + (p[0] + 1) + ", column " + (p[1] + 1) + ").", false);
   }
 
   function shareText() {
-    return "Fox Valley Word Search #" + puzzle.n + " 🔎\nFound all " + puzzle.words.length + " words in " + fmtTime(state.ms) +
-      (state.hints ? " (" + state.hints + (state.hints === 1 ? " hint" : " hints") + ")" : "") + "\n" + SHARE_URL;
+    var n = puzzle.words.length, f = scoreOf();
+    var line = "Fox Valley Word Search #" + puzzle.n + " 🔎\nFound " + f + " of " + n;
+    if (f === n && !state.timedOut) line += " in " + fmtTime(usedMs());
+    else line += " (5-minute challenge)";
+    return line + "\n" + SHARE_URL;
   }
   function copyShare() {
     var text = shareText();
@@ -484,7 +688,7 @@
     return { r: Math.max(0, Math.min(SIZE - 1, r)), c: Math.max(0, Math.min(SIZE - 1, c)) };
   }
   function onDown(ev) {
-    if (state.done || (ev.pointerType === "mouse" && ev.button !== 0)) return;
+    if ((state.locked && !state.fun) || (ev.pointerType === "mouse" && ev.button !== 0)) return;
     ev.preventDefault();
     var p = cellAt(ev);
     focusCell(p.r, p.c, false);
@@ -544,7 +748,7 @@
       case "Escape": anchor = null; clearSel(); setMsg("Selection cleared."); return;
       case "Enter": case " ":
         ev.preventDefault();
-        if (state.done) return;
+        if (state.locked && !state.fun) return;
         if (!anchor) {
           anchor = { r: r, c: c }; paintAnchor(anchor); ensureTimer();
           setMsg("First letter chosen at row " + (r + 1) + ", column " + (c + 1) + ". Move to the last letter and press Enter.", false);
@@ -577,21 +781,34 @@
     anchor = null; drag = null; hintCell = null;
     els.num.textContent = "Puzzle #" + puzzle.n;
     els.date.textContent = longDate(ds);
-    buildGrid(); buildList();
+    buildGrid();
+    els.list.textContent = "";
     els.fact.hidden = true; els.result.hidden = true;
-    els.found.textContent = "0";
+    if (els.choices) els.choices.hidden = true;
+    updateCount();
     state.found.forEach(function (i) { if (puzzle.words[i]) markFound(i, false); });
-    els.found.textContent = String(state.found.length);
-    els.timer.textContent = fmtTime(state.ms);
-    setMsg(state.found.length ? "Welcome back. " + (puzzle.words.length - state.found.length) + " words to go." : "");
+    if (state.revealed) showMissedWords();
+    paintTimer();
+    var left = puzzle.words.length - scoreOf();
     stopTimer();
-    if (state.found.length === puzzle.words.length) finish(false);
-    else if (state.started) { lastTick = Date.now(); timerId = root.setInterval(tick, 500); }
-    els.hint.disabled = state.done;
+    if (state.locked) {
+      var reason = (scoreOf() === puzzle.words.length && !state.timedOut) ? "complete" : (state.timedOut ? "timeout" : "giveup");
+      paintResult(reason, false);
+      if (state.fun) setMsg("Keep looking — it won’t change today’s score.", false);
+    } else if (state.startedAt) {
+      if (remainingMs() <= 0) timeUp();
+      else {
+        timerId = root.setInterval(tick, 250);
+        setMsg(state.found.length ? "Welcome back. " + left + (left === 1 ? " word left to find." : " words left to find.") : "Welcome back. Your five minutes are still running.");
+      }
+    }
+    updateCount();
+    paintTimer();
   }
 
   function boot() {
-    ["grid", "msg", "list", "found", "total", "timer", "fact", "result", "resultline", "countdown", "share", "hint", "num", "date"].forEach(function (id) { els[id] = $("ws-" + id); });
+    ["grid", "msg", "list", "count", "empty", "timer", "fact", "result", "resultline", "verdict", "countdown", "share", "hint", "reveal", "num", "date", "choices"].forEach(function (id) { els[id] = $("ws-" + id); });
+    els.timerWrap = $("ws-timer-wrap"); els.timerLabel = document.querySelector(".ws-timer__label"); els.timerNote = $("ws-timer-note"); els.showMissed = $("ws-show-missed"); els.funBtn = $("ws-fun");
     els.how = $("ws-how"); els.howBtn = $("ws-how-btn");
     els.grid.addEventListener("pointerdown", onDown);
     els.grid.addEventListener("pointermove", onMove);
@@ -601,16 +818,19 @@
     els.grid.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     els.list.addEventListener("click", function (e) {
       var b = e.target.closest(".ws-word");
-      if (b && b.classList.contains("is-found")) showFact(+b.dataset.i);
+      if (b && (b.classList.contains("is-found") || b.classList.contains("is-missed"))) showFact(+b.dataset.i);
     });
-    els.hint.addEventListener("click", function () { giveHint(); els.hint.disabled = state.done; });
+    els.hint.addEventListener("click", function () { giveHint(); });
+    els.reveal.addEventListener("click", reveal);
+    if (els.showMissed) els.showMissed.addEventListener("click", showMissedWords);
+    if (els.funBtn) els.funBtn.addEventListener("click", keepSearching);
     els.share.addEventListener("click", copyShare);
     els.howBtn.addEventListener("click", function () {
       els.how.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
       var h = $("ws-how-title"); h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true });
     });
-    document.addEventListener("visibilitychange", function () { lastTick = Date.now(); if (!document.hidden) checkRollover(); });
-    root.setInterval(function () { if (state && state.done) paintCountdown(); }, 1000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) { checkRollover(); if (state && state.startedAt && !state.locked && remainingMs() <= 0) timeUp(); paintTimer(); } });
+    root.setInterval(function () { if (state && state.locked) paintCountdown(); }, 1000);
     init();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
