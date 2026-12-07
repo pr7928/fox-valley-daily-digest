@@ -16,7 +16,7 @@ body.sr-page .page-shell:not(.page-shell--section) > .sidebar { grid-column: 2; 
   body.sr-page .page-shell > .sidebar,
   body.sr-page .page-shell:not(.page-shell--section) > .sidebar { grid-column: 1; grid-row: 2; }
 }
-.sr-lead { margin: 0.4rem 0 0.5rem; color: var(--navy); font-family: var(--font-display); font-size: 1.15rem; max-width: 40rem; }
+.sr-lead { margin: 0.4rem 0 0.75rem; color: var(--navy); font-family: var(--font-display); font-size: 1.15rem; max-width: 40rem; }
 .sr-note { margin: 0 0 0.9rem; color: var(--muted); font-size: 0.92rem; max-width: 42rem; }
 .sr-note--sec { margin: 0 0 0.8rem; }
 .sr-note strong { color: var(--ink); }
@@ -56,3 +56,7 @@ body.sr-page .page-shell:not(.page-shell--section) > .sidebar { grid-column: 2; 
 .sr-src { margin: 0 0 0.5rem; padding-left: 1.1rem; }
 .sr-src li { margin: 0 0 0.25rem; }
 .sr-src a { color: var(--navy); font-weight: 600; }
+
+/* Disclaimer, at the bottom of the page just above the site footer (Paul, pt963u). */
+.sr-sources { grid-column: 1 / -1; margin: 1.1rem 0 0; padding-top: 0.7rem; border-top: 1px solid var(--light-line); color: var(--muted); font-size: 0.8rem; line-height: 1.45; max-width: 48rem; }
+@media (max-width: 1023px) { .sr-sources { margin-top: 0.4rem; } }
