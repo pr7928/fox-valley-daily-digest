@@ -2182,12 +2182,13 @@ a.edition:hover {
 .poll-all__top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; font-family: var(--font-ui); font-weight: 600; font-size: 0.95rem; color: var(--navy); }
 .poll-all__pct { flex: none; font-weight: 700; color: var(--gold-text); }
 .poll-all .poll-bar__track { height: 0.5rem; margin-top: 0.25rem; }
-/* Leading option's vote count: a red pill that pulses by color and glow.
-   Color/opacity/box-shadow only — no scale or movement — so it can keep
-   running under prefers-reduced-motion. The sitewide rule at ~line 976
-   sets `* { animation: none !important }` when Reduce Motion is on, so
-   this animation uses !important to override that for this one badge. */
-.poll-opt__pct.poll-opt__votes--lead,
+/* Leading vote count in the Live Top 3 only: a slow, gentle red glow
+   (~2.8s). Choice rows below the Top 3 stay still — do not attach
+   .poll-opt__votes--lead there. Color/opacity/box-shadow only, no scale
+   or movement. The sitewide rule at ~line 976 sets
+   `* { animation: none !important }` when Reduce Motion is on, so this
+   animation has no !important and goes still with Reduce Motion. The
+   red pill itself stays so the leader is still easy to see. */
 .poll-top3__pct.poll-opt__votes--lead {
   display: inline-block;
   box-sizing: border-box;
@@ -2199,28 +2200,24 @@ a.edition:hover {
   color: #c8102e;
   background: #fde6ea;
   box-shadow: 0 0 0 2px rgba(200, 16, 46, 0.28);
-  animation: poll-lead-pulse 1.35s ease-in-out infinite !important;
+  animation: poll-lead-pulse 2.8s ease-in-out infinite;
   transform: none;
 }
 @keyframes poll-lead-pulse {
   0%, 100% {
-    color: #c8102e;
     background: #fde6ea;
-    box-shadow: 0 0 0 2px rgba(200, 16, 46, 0.25), 0 0 0 0 rgba(200, 16, 46, 0);
+    box-shadow: 0 0 0 2px rgba(200, 16, 46, 0.22), 0 0 0 0 rgba(200, 16, 46, 0);
   }
   50% {
-    color: #fff;
-    background: #c8102e;
-    box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.5), 0 0 10px 2px rgba(200, 16, 46, 0.55);
+    background: #f7c2cb;
+    box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.32), 0 0 10px 2px rgba(200, 16, 46, 0.25);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .poll-bar__fill { transition: none; }
-  .poll-opt__pct.poll-opt__votes--lead,
   .poll-top3__pct.poll-opt__votes--lead {
-    /* Keep the color/glow fade; do not scale or translate. */
-    animation: poll-lead-pulse 1.35s ease-in-out infinite !important;
-    transform: none !important;
+    animation: none;
+    transform: none;
   }
 }
 

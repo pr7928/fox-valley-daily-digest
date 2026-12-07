@@ -1,7 +1,8 @@
 /* Fox Valley Daily Digest — weekly poll: voting + live results.
    The vote form already works without this file (POST + redirect). With it:
    - the live Top 3 and every choice's vote count load from /api/status.php,
-   - the leading count (ties included) pulses red, unless reduced motion is on,
+   - the Live Top 3 leading count (ties included) pulses slowly in red,
+     and the choice list below stays still; Reduce Motion turns the pulse off,
    - they refresh every 5 minutes (no page reload), pause while the tab is hidden,
      catch up when the tab returns, and keep the last numbers if a fetch fails,
    - voting happens in place and the full choice list stays visible,
@@ -323,8 +324,8 @@
         var p = rows[k].querySelector("[data-opt-pct]");
         if (p) {
           p.textContent = total ? voteLabel(votes) : "";
-          if (isLead) p.classList.add("poll-opt__votes--lead");
-          else p.classList.remove("poll-opt__votes--lead");
+          /* Pulse lives only on the Live Top 3 leader row, not on these choices. */
+          p.classList.remove("poll-opt__votes--lead");
         }
         var f = rows[k].querySelector("[data-opt-fill]");
         if (f) f.style.width = (total ? pct : 0) + "%";
