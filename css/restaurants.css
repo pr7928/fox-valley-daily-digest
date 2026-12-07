@@ -13,7 +13,7 @@ body.rd-page .page-shell > .sidebar { grid-column: 2; grid-row: 1; min-width: 0;
   body.rd-page .page-shell > .main-col { grid-column: 1; grid-row: 1; }
   body.rd-page .page-shell > .sidebar { grid-column: 1; grid-row: 2; }
 }
-.rd-lead { margin: 0.4rem 0 0.6rem; color: var(--muted); font-size: 1.05rem; max-width: 42rem; }
+.rd-lead { margin: 0.4rem 0 0.75rem; color: var(--muted); font-size: 1.05rem; max-width: 42rem; }
 .rd-note { margin: 0 0 0.9rem; color: var(--muted); font-size: 0.92rem; max-width: 42rem; }
 .rd-page .rd-section { margin: 0 0 1.4rem; }
 .rd-page .rd-section > .hn-sub:first-child { margin-top: 1.4rem; }
@@ -163,3 +163,7 @@ a.rd-side--link:focus-visible { outline: 3px solid var(--gold); outline-offset: 
   .dn-sg__form { padding: 0.9rem; }
   .dn-sg__actions .btn { flex: 1 1 auto; text-align: center; }
 }
+
+/* Sources / methodology, at the bottom of the page just above the site footer (Paul, pt961u). */
+.rd-sources { grid-column: 1 / -1; margin: 1.1rem 0 0; padding-top: 0.7rem; border-top: 1px solid var(--light-line); color: var(--muted); font-size: 0.8rem; line-height: 1.45; max-width: 48rem; }
+@media (max-width: 1023px) { .rd-sources { margin-top: 0.4rem; } }
