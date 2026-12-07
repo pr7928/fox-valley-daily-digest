@@ -165,3 +165,7 @@ html:has(body.newsletters-page) { scroll-behavior: auto !important; }
   .nl-item { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
   .nl-item__sample { margin-left: 0; justify-self: end; padding: 0 0.4rem; }
 }
+
+/* Newsletter Archives link in the navy sidebar header: gold, readable. */
+#nl-archive a, #nl-archive a:visited { color: #F4B942; text-decoration: underline; text-underline-offset: 3px; }
+#nl-archive a:hover, #nl-archive a:focus-visible { color: #FFFCF7; }
