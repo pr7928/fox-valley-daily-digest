@@ -1,496 +1,618 @@
-/* Fox Valley Word of the Day. Answers come only from /api/word.php. */
-(function () {
+/* Fox Valley Word Search (/games/word/). The puzzle is generated in the browser from the Central-time date. */
+(function (root) {
   "use strict";
-  var API = "/api/word.php";
+  var SIZE = 12;
+  var WORDS_PER_DAY = 10;
+  var START = Date.UTC(2026, 11, 6); // puzzle #1
   var SHARE_URL = "foxvalleydailydigest.com/games/word/";
-  var STORE = "fvdd-word-v1";
-  var ROWS = 6;
-  var COLS = 5;
-  var KEYS = ["QWERTYUIOP", "ASDFGHJKL", "↵ZXCVBNM⌫"];
+  var TZ = "America/Chicago";
+  var BLOCK = ["ASS", "SEX", "TIT", "CUM", "FUCK", "SHIT", "PISS", "CUNT", "DICK", "COCK", "CRAP", "DAMN", "HELL",
+    "BUTT", "FART", "POO", "PEE", "NUDE", "KILL", "DIE", "RAPE", "SLUT", "WHORE", "BITCH", "ANUS", "PORN", "NAZI",
+    "KKK", "TRUMP", "BIDEN", "GUN"];
+  var DIRS_FWD = [[0, 1], [1, 0], [1, 1], [-1, 1]];
+  var DIRS_BACK = [[0, -1], [-1, 0], [-1, -1], [1, -1]];
+  var ALL_DIRS = DIRS_FWD.concat(DIRS_BACK);
 
-  var state = {
-    date: "",
-    n: 0,
-    nextAt: "",
-    guesses: [],
-    tiles: [],
-    status: "playing", // playing | won | lost
-    current: "",
-    hard: false,
-    answer: "",
-    title: "",
-    blurb: "",
-    url: "",
-    msg: "",
-    stats: null
-  };
-  var els = {};
-
-  function chicagoToday() {
-    return new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
-  }
-  function $(id) { return document.getElementById(id); }
-
-  function defaultStats() {
-    return { played: 0, wins: 0, streak: 0, maxStreak: 0, dist: [0, 0, 0, 0, 0, 0], lastDate: "", lastN: 0 };
-  }
-  function loadStore() {
-    try {
-      var raw = localStorage.getItem(STORE);
-      if (!raw) return { stats: defaultStats(), game: null, hard: false };
-      var data = JSON.parse(raw);
-      return {
-        stats: Object.assign(defaultStats(), data.stats || {}),
-        game: data.game || null,
-        hard: !!data.hard
-      };
-    } catch (e) {
-      return { stats: defaultStats(), game: null, hard: false };
+  /* ---------- deterministic engine (also used by the node tests) ---------- */
+  function xmur3(str) {
+    var h = 1779033703 ^ str.length;
+    for (var i = 0; i < str.length; i++) {
+      h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+      h = (h << 13) | (h >>> 19);
     }
-  }
-  function saveStore() {
-    var payload = {
-      stats: state.stats,
-      hard: state.hard,
-      game: {
-        date: state.date,
-        n: state.n,
-        guesses: state.guesses,
-        tiles: state.tiles,
-        status: state.status,
-        answer: state.answer,
-        title: state.title,
-        blurb: state.blurb,
-        url: state.url
-      }
+    return function () {
+      h = Math.imul(h ^ (h >>> 16), 2246822507);
+      h = Math.imul(h ^ (h >>> 13), 3266489909);
+      return (h ^= h >>> 16) >>> 0;
     };
-    try { localStorage.setItem(STORE, JSON.stringify(payload)); } catch (e) {}
+  }
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function rngFor(label) { return mulberry32(xmur3(label)()); }
+  function shuffle(arr, rng) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rng() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function mod(a, n) { return ((a % n) + n) % n; }
+
+  function dayNumber(dateStr) {
+    var p = dateStr.split("-").map(Number);
+    return Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - START) / 864e5) + 1;
   }
 
-  function setMsg(text, isError) {
-    state.msg = text || "";
-    if (!els.msg) return;
-    els.msg.textContent = state.msg;
-    els.msg.classList.toggle("is-error", !!isError);
+  // Rotating picks: every town cycles through its own shuffled list, so a word returns only after the whole list.
+  function cyclePick(list, town, index) {
+    var cycle = Math.floor(index / list.length);
+    var order = shuffle(list, rngFor("fvdd-ws-" + town + "-" + cycle));
+    return order[mod(index, list.length)];
   }
-
-  function paintStats() {
-    var s = state.stats || defaultStats();
-    var played = s.played || 0;
-    var winPct = played ? Math.round((s.wins / played) * 100) : 0;
-    var map = { "wd-stat-played": played, "wd-stat-win": winPct, "wd-stat-streak": s.streak || 0, "wd-stat-best": s.maxStreak || 0 };
-    Object.keys(map).forEach(function (id) {
-      var nodes = document.querySelectorAll("#" + id + ", .js-copy-" + id.replace("wd-stat-", ""));
-      for (var i = 0; i < nodes.length; i++) nodes[i].textContent = String(map[id]);
+  function pickWords(bank, n, attempt) {
+    var by = { B: [], G: [], S: [], A: [] };
+    bank.forEach(function (e) { by[e.t].push(e); });
+    var picks = [];
+    var perTown = [["B", 3], ["G", 3], ["S", 3]];
+    perTown.forEach(function (pt) {
+      for (var k = 0; k < pt[1]; k++) picks.push(cyclePick(by[pt[0]], pt[0], n * pt[1] + k));
     });
+    picks.push(cyclePick(by.A, "A", n));
+    if (attempt > 0) { // rare retry: swap in different words, still 3 + 3 + 3 + 1
+      var rng = rngFor("fvdd-ws-retry-" + n + "-" + attempt);
+      picks = [];
+      [["B", 3], ["G", 3], ["S", 3], ["A", 1]].forEach(function (pt) {
+        shuffle(by[pt[0]], rng).slice(0, pt[1]).forEach(function (e) { picks.push(e); });
+      });
+    }
+    return picks;
   }
 
-  function paintBoard() {
-    var board = els.board;
-    if (!board) return;
-    var rows = board.querySelectorAll(".wd-row");
-    for (var r = 0; r < ROWS; r++) {
-      var guess = state.guesses[r] || (r === state.guesses.length && state.status === "playing" ? state.current : "");
-      var tiles = state.tiles[r] || [];
-      var cells = rows[r].querySelectorAll(".wd-tile");
-      for (var c = 0; c < COLS; c++) {
-        var ch = (guess.charAt(c) || "").toUpperCase();
-        var kind = tiles[c] || "";
-        cells[c].textContent = ch;
-        cells[c].className = "wd-tile" + (ch && !kind ? " is-filled" : "") + (kind ? " is-" + kind : "");
-        cells[c].setAttribute("aria-label", ch ? (ch + (kind ? ", " + kind : "")) : "empty");
+  function lineStrings(grid) {
+    var out = [];
+    ALL_DIRS.forEach(function (d) {
+      for (var r = 0; r < SIZE; r++) {
+        for (var c = 0; c < SIZE; c++) {
+          var pr = r - d[0], pc = c - d[1];
+          if (pr >= 0 && pr < SIZE && pc >= 0 && pc < SIZE) continue; // not a line start
+          var s = "", rr = r, cc = c;
+          while (rr >= 0 && rr < SIZE && cc >= 0 && cc < SIZE) { s += grid[rr][cc]; rr += d[0]; cc += d[1]; }
+          out.push(s);
+        }
       }
-    }
-  }
-
-  function bestKeyColor(letter) {
-    var rank = { correct: 3, present: 2, absent: 1 };
-    var best = "";
-    for (var i = 0; i < state.tiles.length; i++) {
-      var g = state.guesses[i] || "";
-      var t = state.tiles[i] || [];
-      for (var c = 0; c < COLS; c++) {
-        if (g.charAt(c) === letter && rank[t[c]] > (rank[best] || 0)) best = t[c];
-      }
-    }
-    return best;
-  }
-
-  function paintKeys() {
-    var keys = document.querySelectorAll(".wd-key[data-key]");
-    for (var i = 0; i < keys.length; i++) {
-      var letter = keys[i].getAttribute("data-key");
-      var kind = bestKeyColor(letter);
-      keys[i].className = "wd-key" + (keys[i].classList.contains("wd-key--wide") ? " wd-key--wide" : "") + (kind ? " is-" + kind : "");
-    }
-  }
-
-  function paintResult() {
-    if (!els.result) return;
-    var done = state.status === "won" || state.status === "lost";
-    els.result.hidden = !done;
-    if (!done) return;
-    if (els.verdict) els.verdict.textContent = state.status === "won" ? "You got it." : "Today’s word.";
-    if (els.answer) {
-      els.answer.innerHTML = "The word is <strong>" + escapeHtml(state.answer) + "</strong>" +
-        (state.title ? " — " + escapeHtml(state.title) : "") + ".";
-    }
-    if (els.blurb) {
-      var html = escapeHtml(state.blurb);
-      if (state.url) {
-        html += ' <a href="' + escapeHtml(state.url) + '">Learn more</a>';
-      }
-      els.blurb.innerHTML = html;
-    }
-  }
-
-  function escapeHtml(s) {
-    return String(s || "").replace(/[&<>"']/g, function (ch) {
-      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch];
     });
+    return out;
+  }
+  function countOccurrences(lines, word) {
+    var n = 0;
+    lines.forEach(function (s) {
+      var i = s.indexOf(word);
+      while (i !== -1) { n++; i = s.indexOf(word, i + 1); }
+    });
+    return n;
   }
 
-  function validSet() {
-    return window.FVDD_WORD_GUESSES || null;
-  }
-
-  function isValidGuess(word) {
-    var w = (word || "").toLowerCase();
-    if (!/^[a-z]{5}$/.test(w)) return false;
-    var set = validSet();
-    if (set && typeof set.has === "function") return set.has(w);
-    return true;
-  }
-
-  function hardModeError(guess) {
-    if (!state.hard || !state.guesses.length) return "";
-    var mustPos = [null, null, null, null, null];
-    var mustHave = {};
-    for (var i = 0; i < state.tiles.length; i++) {
-      var g = state.guesses[i];
-      var t = state.tiles[i];
-      for (var c = 0; c < COLS; c++) {
-        if (t[c] === "correct") mustPos[c] = g.charAt(c);
-        if (t[c] === "present" || t[c] === "correct") mustHave[g.charAt(c)] = true;
+  function tryBuild(entries, rng) {
+    var grid = [];
+    for (var r = 0; r < SIZE; r++) { grid.push([]); for (var c = 0; c < SIZE; c++) grid[r].push(""); }
+    var order = entries.slice().sort(function (a, b) { return b.w.length - a.w.length || (a.w < b.w ? -1 : 1); });
+    var placed = [];
+    var backs = 0;
+    for (var i = 0; i < order.length; i++) {
+      var word = order[i].w, ok = false;
+      var back = backs < 2 && rng() < 0.25;
+      var avail = (back ? DIRS_BACK : DIRS_FWD).slice();
+      while (avail.length && !ok) {
+        // pick a direction first (so diagonals are as common as straight lines), then any spot where the word fits
+        var d = avail.splice(Math.floor(rng() * avail.length), 1)[0];
+        var spots = [];
+        for (var r0 = 0; r0 < SIZE; r0++) {
+          for (var c0 = 0; c0 < SIZE; c0++) {
+            var r1 = r0 + d[0] * (word.length - 1), c1 = c0 + d[1] * (word.length - 1);
+            if (r1 < 0 || r1 >= SIZE || c1 < 0 || c1 >= SIZE) continue;
+            var fits = true;
+            for (var k = 0; k < word.length; k++) {
+              var cur = grid[r0 + d[0] * k][c0 + d[1] * k];
+              if (cur !== "" && cur !== word[k]) { fits = false; break; }
+            }
+            if (fits) spots.push([r0, c0]);
+          }
+        }
+        if (!spots.length) continue;
+        var sp = spots[Math.floor(rng() * spots.length)];
+        var cells = [];
+        for (var k2 = 0; k2 < word.length; k2++) {
+          grid[sp[0] + d[0] * k2][sp[1] + d[1] * k2] = word[k2];
+          cells.push([sp[0] + d[0] * k2, sp[1] + d[1] * k2]);
+        }
+        if (back) backs++;
+        placed.push({ w: word, l: order[i].l, t: order[i].t, f: order[i].f, cells: cells, back: back });
+        ok = true;
       }
+      if (!ok) return null;
     }
-    for (var p = 0; p < COLS; p++) {
-      if (mustPos[p] && guess.charAt(p) !== mustPos[p]) {
-        return "Hard mode: letter " + (p + 1) + " must be " + mustPos[p] + ".";
+    var pool = entries.map(function (e) { return e.w; }).join("");
+    var ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    for (var pass = 0; pass < 300; pass++) {
+      var g2 = grid.map(function (row) { return row.slice(); });
+      for (var r2 = 0; r2 < SIZE; r2++) {
+        for (var c2 = 0; c2 < SIZE; c2++) {
+          if (g2[r2][c2] === "") g2[r2][c2] = rng() < 0.55 ? pool[Math.floor(rng() * pool.length)] : ABC[Math.floor(rng() * 26)];
+        }
       }
-    }
-    for (var letter in mustHave) {
-      if (Object.prototype.hasOwnProperty.call(mustHave, letter) && guess.indexOf(letter) === -1) {
-        return "Hard mode: you have to use " + letter + ".";
+      var lines = lineStrings(g2);
+      var good = placed.every(function (p) { return countOccurrences(lines, p.w) === 1; });
+      if (good) {
+        var joined = lines.join("|");
+        good = BLOCK.every(function (b) { return joined.indexOf(b) === -1; });
       }
+      if (good) return { grid: g2, words: placed };
     }
-    return "";
+    return null;
   }
 
-  function finishGame(win, payload) {
-    state.status = win ? "won" : "lost";
-    if (payload) {
-      state.answer = (payload.answer || "").toUpperCase();
-      state.title = payload.title || "";
-      state.blurb = payload.blurb || "";
-      state.url = payload.url || "";
-    }
-    var s = state.stats;
-    if (s.lastDate !== state.date) {
-      s.played += 1;
-      if (win) {
-        s.wins += 1;
-        s.streak = (s.lastDate && nextDay(s.lastDate) === state.date) ? s.streak + 1 : 1;
-        if (s.streak > s.maxStreak) s.maxStreak = s.streak;
-        var n = state.guesses.length;
-        if (n >= 1 && n <= 6) s.dist[n - 1] += 1;
-      } else {
-        s.streak = 0;
-      }
-      s.lastDate = state.date;
-      s.lastN = state.n;
-    }
-    paintStats();
-    paintResult();
-    paintBoard();
-    paintKeys();
-    saveStore();
-  }
-
-  function nextDay(iso) {
-    var p = iso.split("-").map(Number);
-    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + 1));
-    return d.toISOString().slice(0, 10);
-  }
-
-  function submitGuess() {
-    if (state.status !== "playing") return;
-    var guess = state.current.toUpperCase();
-    if (guess.length < 5) { setMsg("Not enough letters.", true); return; }
-    if (!isValidGuess(guess)) { setMsg("Not in the word list.", true); return; }
-    var hardErr = hardModeError(guess);
-    if (hardErr) { setMsg(hardErr, true); return; }
-    setMsg("Checking…", false);
-    fetch(API, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ date: state.date, guess: guess, guesses: state.guesses })
-    }).then(function (res) { return res.json().then(function (data) { return { res: res, data: data }; }); })
-      .then(function (pack) {
-        var data = pack.data || {};
-        if (!data.ok && data.error) { setMsg(data.error, true); return; }
-        if (data.valid === false) { setMsg(data.error || "Not in the word list.", true); return; }
-        state.guesses.push(guess);
-        state.tiles.push(data.tiles || []);
-        state.current = "";
-        setMsg("", false);
-        paintBoard();
-        paintKeys();
-        if (data.win || data.done) finishGame(!!data.win, data);
-        else saveStore();
-      })
-      .catch(function () { setMsg("Couldn’t reach the server. Please try again.", true); });
-  }
-
-  function addLetter(ch) {
-    if (state.status !== "playing") return;
-    if (state.current.length >= 5) return;
-    state.current += ch;
-    setMsg("", false);
-    paintBoard();
-  }
-  function backspace() {
-    if (state.status !== "playing") return;
-    state.current = state.current.slice(0, -1);
-    paintBoard();
-  }
-
-  function onKey(letter) {
-    if (letter === "ENTER" || letter === "↵") submitGuess();
-    else if (letter === "BACK" || letter === "⌫") backspace();
-    else if (/^[A-Z]$/.test(letter)) addLetter(letter);
-  }
-
-  function buildKeyboard() {
-    var root = els.kbd;
-    if (!root) return;
-    root.innerHTML = "";
-    KEYS.forEach(function (row) {
-      var div = document.createElement("div");
-      div.className = "wd-kbd__row";
-      for (var i = 0; i < row.length; i++) {
-        var ch = row.charAt(i);
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "wd-key" + (ch === "↵" || ch === "⌫" ? " wd-key--wide" : "");
-        if (ch === "↵") { btn.textContent = "Enter"; btn.setAttribute("data-key", "ENTER"); }
-        else if (ch === "⌫") { btn.textContent = "Back"; btn.setAttribute("data-key", "BACK"); }
-        else { btn.textContent = ch; btn.setAttribute("data-key", ch); }
-        btn.addEventListener("click", function (ev) {
-          onKey(ev.currentTarget.getAttribute("data-key"));
+  function generate(bank, dateStr) {
+    var n = dayNumber(dateStr);
+    for (var attempt = 0; attempt < 60; attempt++) {
+      var entries = pickWords(bank, n, attempt);
+      var rng = rngFor("fvdd-ws-grid-" + dateStr + "-" + attempt);
+      var total = entries.reduce(function (s, e) { return s + e.w.length; }, 0);
+      if (total > 104 && attempt < 40) continue; // keep the grid from getting crowded
+      var res = tryBuild(entries, rng);
+      if (res) {
+        res.words = shuffle(res.words, rngFor("fvdd-ws-list-" + dateStr)).sort(function (a, b) {
+          var ta = "BGSA".indexOf(a.t), tb = "BGSA".indexOf(b.t);
+          return ta - tb || (a.w < b.w ? -1 : 1);
         });
-        div.appendChild(btn);
+        res.n = n; res.date = dateStr; res.attempt = attempt;
+        return res;
       }
-      root.appendChild(div);
-    });
+    }
+    throw new Error("could not build a puzzle for " + dateStr);
   }
 
-  function buildBoard() {
-    var board = els.board;
-    if (!board) return;
-    board.innerHTML = "";
-    for (var r = 0; r < ROWS; r++) {
-      var row = document.createElement("div");
-      row.className = "wd-row";
-      row.setAttribute("aria-label", "Guess " + (r + 1));
-      for (var c = 0; c < COLS; c++) {
-        var tile = document.createElement("div");
-        tile.className = "wd-tile";
-        tile.setAttribute("role", "img");
-        tile.setAttribute("aria-label", "empty");
-        row.appendChild(tile);
+  var API = { generate: generate, dayNumber: dayNumber, lineStrings: lineStrings, countOccurrences: countOccurrences, SIZE: SIZE };
+  if (typeof module !== "undefined" && module.exports) { module.exports = API; }
+  if (typeof document === "undefined") { return; }
+  root.FVDD_WS = API;
+
+  /* ---------- page ---------- */
+  var TOWN_NAME = { B: "Batavia", G: "Geneva", S: "St. Charles", A: "Fox Valley" };
+  var STORE = "fvdd.ws.v1.";
+  var STATS = "fvdd.ws.stats.v1";
+  var puzzle = null, state = null, els = {};
+  var cells = [];
+  var anchor = null;       // {r,c} first tap or key press
+  var drag = null;         // {r,c,end:{r,c},moved}
+  var timerId = null, lastTick = 0, hintCell = null, focusRC = { r: 0, c: 0 };
+  var reduceMotion = root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function $(id) { return document.getElementById(id); }
+  function centralDate() {
+    var q = /[?&]date=(\d{4}-\d{2}-\d{2})/.exec(root.location.search);
+    if (q) return q[1];
+    return new Date().toLocaleDateString("en-CA", { timeZone: TZ });
+  }
+  function centralSecondsIntoDay() {
+    var parts = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+    var v = {};
+    parts.forEach(function (p) { v[p.type] = parseInt(p.value, 10); });
+    return v.hour * 3600 + v.minute * 60 + v.second;
+  }
+  function fmtTime(ms) {
+    var s = Math.floor(ms / 1000), m = Math.floor(s / 60);
+    return m + ":" + ("0" + (s % 60)).slice(-2);
+  }
+  function longDate(ds) {
+    var p = ds.split("-").map(Number);
+    return new Date(Date.UTC(p[0], p[1] - 1, p[2], 12)).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  }
+
+  function loadState(ds) {
+    try {
+      var raw = localStorage.getItem(STORE + ds);
+      if (raw) {
+        var s = JSON.parse(raw);
+        if (s && s.d === ds) return { d: ds, found: s.found || [], ms: s.ms || 0, hints: s.hints || 0, done: !!s.done, started: !!s.started };
       }
-      board.appendChild(row);
+    } catch (e) { /* storage blocked */ }
+    return { d: ds, found: [], ms: 0, hints: 0, done: false, started: false };
+  }
+  function saveState() {
+    try { localStorage.setItem(STORE + state.d, JSON.stringify(state)); } catch (e) { /* ignore */ }
+  }
+  function pruneOld(ds) {
+    try {
+      var cutoff = dayNumber(ds) - 30;
+      for (var i = localStorage.length - 1; i >= 0; i--) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(STORE) === 0) {
+          var d = k.slice(STORE.length);
+          if (/^\d{4}-\d{2}-\d{2}$/.test(d) && dayNumber(d) < cutoff) localStorage.removeItem(k);
+        }
+      }
+    } catch (e) { /* ignore */ }
+  }
+  function loadStats() {
+    try { return Object.assign({ solved: 0, best: 0, streak: 0, last: "" }, JSON.parse(localStorage.getItem(STATS) || "{}")); }
+    catch (e) { return { solved: 0, best: 0, streak: 0, last: "" }; }
+  }
+
+  function key(r, c) { return r + "," + c; }
+  function setMsg(text, bad) { els.msg.textContent = text || ""; els.msg.className = "ws-msg" + (bad ? " is-error" : ""); }
+
+  function buildGrid() {
+    els.grid.textContent = "";
+    cells = [];
+    for (var r = 0; r < SIZE; r++) {
+      var row = document.createElement("div");
+      row.className = "ws-row"; row.setAttribute("role", "row");
+      cells.push([]);
+      for (var c = 0; c < SIZE; c++) {
+        var cell = document.createElement("div");
+        cell.className = "ws-cell"; cell.setAttribute("role", "gridcell");
+        cell.setAttribute("tabindex", r === 0 && c === 0 ? "0" : "-1");
+        cell.setAttribute("aria-label", "Row " + (r + 1) + ", column " + (c + 1) + ", " + puzzle.grid[r][c]);
+        cell.dataset.r = r; cell.dataset.c = c;
+        var span = document.createElement("span");
+        span.textContent = puzzle.grid[r][c];
+        span.setAttribute("aria-hidden", "true");
+        cell.appendChild(span);
+        row.appendChild(cell);
+        cells[r].push(cell);
+      }
+      els.grid.appendChild(row);
     }
+  }
+
+  function buildList() {
+    els.list.textContent = "";
+    puzzle.words.forEach(function (w, i) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "ws-word"; b.dataset.i = i;
+      b.setAttribute("aria-disabled", "true");
+      b.innerHTML = '<span class="ws-word__name"></span><span class="ws-chip ws-chip--' + w.t + '"></span>';
+      b.querySelector(".ws-word__name").textContent = w.l;
+      b.querySelector(".ws-chip").textContent = TOWN_NAME[w.t];
+      li.appendChild(b);
+      els.list.appendChild(li);
+    });
+    els.total.textContent = String(puzzle.words.length);
+  }
+
+  function clearSel() {
+    for (var r = 0; r < SIZE; r++) for (var c = 0; c < SIZE; c++) {
+      cells[r][c].classList.remove("is-sel", "is-anchor");
+    }
+  }
+  function lineCells(a, b) {
+    // snap the end point to the nearest straight line from a; returns array of {r,c}
+    var dr = b.r - a.r, dc = b.c - a.c;
+    if (dr === 0 && dc === 0) return [{ r: a.r, c: a.c }];
+    var ang = Math.atan2(dr, dc);
+    var step = Math.round(ang / (Math.PI / 4));
+    var sr = [0, 1, 1, 1, 0, -1, -1, -1][mod(step, 8)];
+    var sc = [1, 1, 0, -1, -1, -1, 0, 1][mod(step, 8)];
+    var len = Math.round((dr * sr + dc * sc) / (sr * sr + sc * sc));
+    if (len < 0) len = 0;
+    while (len > 0) {
+      var er = a.r + sr * len, ec = a.c + sc * len;
+      if (er >= 0 && er < SIZE && ec >= 0 && ec < SIZE) break;
+      len--;
+    }
+    var out = [];
+    for (var k = 0; k <= len; k++) out.push({ r: a.r + sr * k, c: a.c + sc * k });
+    return out;
+  }
+  function exactLine(a, b) {
+    var dr = b.r - a.r, dc = b.c - a.c;
+    if (dr === 0 && dc === 0) return null;
+    if (dr !== 0 && dc !== 0 && Math.abs(dr) !== Math.abs(dc)) return null;
+    var n = Math.max(Math.abs(dr), Math.abs(dc)), out = [];
+    for (var k = 0; k <= n; k++) out.push({ r: a.r + Math.sign(dr) * k, c: a.c + Math.sign(dc) * k });
+    return out;
+  }
+  function paintSel(line) {
+    clearSel();
+    line.forEach(function (p) { cells[p.r][p.c].classList.add("is-sel"); });
+  }
+  function paintAnchor(a) {
+    clearSel();
+    if (a) cells[a.r][a.c].classList.add("is-sel", "is-anchor");
+  }
+
+  function wordIndexFor(line) {
+    if (line.length < 2) return -1;
+    var a = line[0], b = line[line.length - 1];
+    for (var i = 0; i < puzzle.words.length; i++) {
+      var cs = puzzle.words[i].cells, s = cs[0], e = cs[cs.length - 1];
+      if (cs.length !== line.length) continue;
+      if ((s[0] === a.r && s[1] === a.c && e[0] === b.r && e[1] === b.c) ||
+          (s[0] === b.r && s[1] === b.c && e[0] === a.r && e[1] === a.c)) return i;
+    }
+    return -1;
+  }
+
+  function colorFor(i) { return i % 6; }
+  function markFound(i, announce) {
+    var w = puzzle.words[i];
+    w.cells.forEach(function (p) {
+      var el = cells[p[0]][p[1]];
+      el.classList.add("is-found");
+      for (var k = 0; k < 6; k++) el.classList.remove("f" + k);
+      el.classList.add("f" + colorFor(i));
+    });
+    var btn = els.list.querySelectorAll(".ws-word")[i];
+    btn.classList.add("is-found");
+    btn.setAttribute("aria-disabled", "false");
+    btn.setAttribute("aria-label", w.l + ", " + TOWN_NAME[w.t] + ", found. Press to read a fact.");
+    btn.dataset.color = colorFor(i);
+    els.found.textContent = String(state.found.length);
+    if (announce) showFact(i);
+  }
+  function showFact(i) {
+    var w = puzzle.words[i];
+    els.fact.hidden = false;
+    els.fact.innerHTML = '<p class="ws-fact__kicker"></p><p class="ws-fact__text"></p>';
+    els.fact.querySelector(".ws-fact__kicker").textContent = w.l + " · " + TOWN_NAME[w.t];
+    els.fact.querySelector(".ws-fact__text").textContent = w.f;
+  }
+
+  function ensureTimer() {
+    if (state.done || timerId) return;
+    state.started = true;
+    lastTick = Date.now();
+    timerId = root.setInterval(tick, 500);
+  }
+  function stopTimer() { if (timerId) { root.clearInterval(timerId); timerId = null; } }
+  function tick() {
+    var now = Date.now();
+    if (!document.hidden) state.ms += now - lastTick;
+    lastTick = now;
+    els.timer.textContent = fmtTime(state.ms);
+    if (Math.floor(state.ms / 1000) % 5 === 0) saveState();
+    checkRollover();
+  }
+
+  function attempt(line) {
+    clearSel();
+    var i = wordIndexFor(line);
+    if (i === -1) {
+      setMsg("Not one of today’s words. Keep looking!", false);
+      if (!reduceMotion) {
+        line.forEach(function (p) { cells[p.r][p.c].classList.add("is-miss"); });
+        root.setTimeout(function () { line.forEach(function (p) { cells[p.r][p.c].classList.remove("is-miss"); }); }, 350);
+      }
+      return;
+    }
+    if (state.found.indexOf(i) !== -1) { setMsg("You already found " + puzzle.words[i].l + ".", false); showFact(i); return; }
+    ensureTimer();
+    state.found.push(i);
+    clearHint();
+    markFound(i, true);
+    setMsg("Found " + puzzle.words[i].l + "! " + (puzzle.words.length - state.found.length) + " to go.", false);
+    saveState();
+    if (state.found.length === puzzle.words.length) finish(true);
+  }
+
+  function finish(fresh) {
+    stopTimer();
+    var wasDone = state.done;
+    state.done = true;
+    saveState();
+    els.timer.textContent = fmtTime(state.ms);
+    if (fresh && !wasDone) {
+      var st = loadStats();
+      st.solved += 1;
+      if (!st.best || state.ms < st.best) st.best = state.ms;
+      var y = new Date(Date.UTC.apply(null, puzzle.date.split("-").map(function (v, i) { return i === 1 ? v - 1 : +v; })) - 864e5);
+      var yd = y.getUTCFullYear() + "-" + ("0" + (y.getUTCMonth() + 1)).slice(-2) + "-" + ("0" + y.getUTCDate()).slice(-2);
+      st.streak = st.last === yd ? st.streak + 1 : (st.last === puzzle.date ? st.streak : 1);
+      st.last = puzzle.date;
+      try { localStorage.setItem(STATS, JSON.stringify(st)); } catch (e) { /* ignore */ }
+    }
+    var stats = loadStats();
+    els.result.hidden = false;
+    els.resultline.textContent = "All " + puzzle.words.length + " words in " + fmtTime(state.ms) +
+      (state.hints ? " (" + state.hints + (state.hints === 1 ? " hint" : " hints") + ")" : "") +
+      ". Solved " + stats.solved + (stats.solved === 1 ? " puzzle" : " puzzles") + " on this device · best " + fmtTime(stats.best || state.ms) +
+      " · streak " + stats.streak + (stats.streak === 1 ? " day" : " days") + ".";
+    setMsg("You found them all!", false);
+    if (fresh && !wasDone) { try { els.result.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" }); } catch (e) { /* ignore */ } }
+    paintCountdown();
+  }
+
+  function clearHint() { if (hintCell) { hintCell.classList.remove("is-hint"); hintCell = null; } }
+  function giveHint() {
+    if (state.done) return;
+    var left = [];
+    puzzle.words.forEach(function (w, i) { if (state.found.indexOf(i) === -1) left.push(i); });
+    if (!left.length) return;
+    clearHint();
+    var i = left[Math.floor(Math.random() * left.length)];
+    var p = puzzle.words[i].cells[0];
+    hintCell = cells[p[0]][p[1]];
+    hintCell.classList.add("is-hint");
+    state.hints += 1;
+    ensureTimer();
+    saveState();
+    setMsg("Hint: " + puzzle.words[i].l + " starts at the ringed letter (row " + (p[0] + 1) + ", column " + (p[1] + 1) + ").", false);
   }
 
   function shareText() {
-    var n = state.status === "won" ? String(state.guesses.length) : "X";
-    var hard = state.hard ? "*" : "";
-    var lines = ["Fox Valley Word of the Day #" + state.n + " " + n + "/6" + hard, ""];
-    var map = { correct: "🟩", present: "🟨", absent: "⬛" };
-    for (var i = 0; i < state.tiles.length; i++) {
-      lines.push((state.tiles[i] || []).map(function (t) { return map[t] || "⬛"; }).join(""));
-    }
-    lines.push("", SHARE_URL);
-    return lines.join("\n");
+    return "Fox Valley Word Search #" + puzzle.n + " 🔎\nFound all " + puzzle.words.length + " words in " + fmtTime(state.ms) +
+      (state.hints ? " (" + state.hints + (state.hints === 1 ? " hint" : " hints") + ")" : "") + "\n" + SHARE_URL;
   }
-
   function copyShare() {
     var text = shareText();
-    function ok() { setMsg("Result copied.", false); }
+    function ok() { els.share.textContent = "Copied!"; root.setTimeout(function () { els.share.textContent = "Copy My Result"; }, 2000); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(ok).catch(function () { fallbackCopy(text, ok); });
-    } else fallbackCopy(text, ok);
-  }
-  function fallbackCopy(text, ok) {
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.left = "-9999px";
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand("copy"); ok(); } catch (e) { setMsg("Copy failed. You can select the text and copy it.", true); }
-    document.body.removeChild(ta);
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); ok(); } catch (e) { setMsg(text, false); }
+      document.body.removeChild(ta);
+    }
   }
 
-  function pad(n) { return n < 10 ? "0" + n : String(n); }
-  function tickCountdown() {
-    if (!els.countdown) return;
-    var target = state.nextAt ? Date.parse(state.nextAt) : 0;
-    if (!target) { els.countdown.textContent = ""; return; }
-    var ms = target - Date.now();
-    if (ms <= 0) {
-      els.countdown.textContent = "0:00:00";
-      maybeRollover();
+  function paintCountdown() {
+    var left = 86400 - centralSecondsIntoDay();
+    var h = Math.floor(left / 3600), m = Math.floor((left % 3600) / 60), s = left % 60;
+    els.countdown.textContent = h + "h " + ("0" + m).slice(-2) + "m " + ("0" + s).slice(-2) + "s";
+  }
+  function checkRollover() {
+    if (/[?&]date=/.test(root.location.search)) return;
+    if (centralDate() !== puzzle.date) { stopTimer(); init(); }
+  }
+
+  /* ---------- input ---------- */
+  function cellAt(ev) {
+    var rect = els.grid.getBoundingClientRect();
+    var x = (ev.clientX - rect.left) / rect.width, y = (ev.clientY - rect.top) / rect.height;
+    var c = Math.floor(x * SIZE), r = Math.floor(y * SIZE);
+    return { r: Math.max(0, Math.min(SIZE - 1, r)), c: Math.max(0, Math.min(SIZE - 1, c)) };
+  }
+  function onDown(ev) {
+    if (state.done || (ev.pointerType === "mouse" && ev.button !== 0)) return;
+    ev.preventDefault();
+    var p = cellAt(ev);
+    focusCell(p.r, p.c, false);
+    if (anchor) { // second tap of tap-start / tap-end
+      var line = lineCells(anchor, p);
+      var a = anchor; anchor = null; clearSel();
+      if (line.length > 1) { ensureTimer(); attempt(line); drag = null; return; }
+      if (a.r === p.r && a.c === p.c) { setMsg(""); drag = null; return; }
+    }
+    try { els.grid.setPointerCapture(ev.pointerId); } catch (e) { /* ignore */ }
+    drag = { r: p.r, c: p.c, end: p, moved: false, id: ev.pointerId };
+    paintSel([p]);
+    ensureTimer();
+  }
+  function onMove(ev) {
+    if (!drag || ev.pointerId !== drag.id) return;
+    var p = cellAt(ev);
+    var line = lineCells({ r: drag.r, c: drag.c }, p);
+    var last = line[line.length - 1];
+    if (last.r !== drag.r || last.c !== drag.c) drag.moved = true;
+    drag.end = last;
+    paintSel(line);
+  }
+  function onUp(ev) {
+    if (!drag || ev.pointerId !== drag.id) return;
+    var d = drag; drag = null;
+    try { els.grid.releasePointerCapture(ev.pointerId); } catch (e) { /* ignore */ }
+    if (!d.moved) { // a plain tap: wait for the second tap
+      anchor = { r: d.r, c: d.c };
+      paintAnchor(anchor);
+      setMsg("First letter chosen. Tap the last letter of the word.", false);
       return;
     }
-    var s = Math.floor(ms / 1000);
-    var h = Math.floor(s / 3600);
-    var m = Math.floor((s % 3600) / 60);
-    var sec = s % 60;
-    els.countdown.textContent = h + ":" + pad(m) + ":" + pad(sec);
+    attempt(lineCells({ r: d.r, c: d.c }, d.end));
   }
+  function onCancel() { drag = null; anchor = null; clearSel(); }
 
-  function maybeRollover() {
-    var today = chicagoToday();
-    if (state.date && today !== state.date) {
-      window.location.reload();
+  function focusCell(r, c, doFocus) {
+    var old = cells[focusRC.r][focusRC.c];
+    old.setAttribute("tabindex", "-1");
+    focusRC = { r: r, c: c };
+    var el = cells[r][c];
+    el.setAttribute("tabindex", "0");
+    if (doFocus) el.focus({ preventScroll: false });
+  }
+  function onKey(ev) {
+    var t = ev.target;
+    if (!t || !t.classList || !t.classList.contains("ws-cell")) return;
+    var r = +t.dataset.r, c = +t.dataset.c, nr = r, nc = c;
+    switch (ev.key) {
+      case "ArrowRight": nc = Math.min(SIZE - 1, c + 1); break;
+      case "ArrowLeft": nc = Math.max(0, c - 1); break;
+      case "ArrowDown": nr = Math.min(SIZE - 1, r + 1); break;
+      case "ArrowUp": nr = Math.max(0, r - 1); break;
+      case "Home": nc = 0; break;
+      case "End": nc = SIZE - 1; break;
+      case "Escape": anchor = null; clearSel(); setMsg("Selection cleared."); return;
+      case "Enter": case " ":
+        ev.preventDefault();
+        if (state.done) return;
+        if (!anchor) {
+          anchor = { r: r, c: c }; paintAnchor(anchor); ensureTimer();
+          setMsg("First letter chosen at row " + (r + 1) + ", column " + (c + 1) + ". Move to the last letter and press Enter.", false);
+        } else if (anchor.r === r && anchor.c === c) {
+          anchor = null; clearSel(); setMsg("Selection cleared.");
+        } else {
+          var line = exactLine(anchor, { r: r, c: c });
+          anchor = null;
+          if (!line) { clearSel(); setMsg("Those two letters are not in a straight line. Try again.", true); }
+          else attempt(line);
+        }
+        return;
+      default: return;
+    }
+    ev.preventDefault();
+    focusCell(nr, nc, true);
+    if (anchor) {
+      var ln = exactLine(anchor, { r: nr, c: nc });
+      if (ln) paintSel(ln); else paintAnchor(anchor);
     }
   }
 
-  function openStats() {
-    paintDist();
-    if (els.modal) {
-      els.modal.hidden = false;
-      var close = $("wd-stats-close");
-      if (close) close.focus();
-    }
-  }
-  function closeStats() {
-    if (els.modal) els.modal.hidden = true;
-  }
-  function paintDist() {
-    var box = $("wd-dist");
-    if (!box || !state.stats) return;
-    var dist = state.stats.dist || [0, 0, 0, 0, 0, 0];
-    var max = Math.max.apply(null, dist.concat([1]));
-    var winRow = state.status === "won" ? state.guesses.length : -1;
-    box.innerHTML = "";
-    for (var i = 0; i < 6; i++) {
-      var row = document.createElement("div");
-      row.className = "wd-dist__row";
-      var n = dist[i] || 0;
-      var bar = document.createElement("div");
-      bar.className = "wd-dist__bar" + (n === 0 ? " is-zero" : "") + (winRow === i + 1 ? " is-win" : "");
-      bar.style.width = (n === 0 ? 8 : Math.max(12, Math.round((n / max) * 100))) + "%";
-      bar.textContent = String(n);
-      row.innerHTML = "<span>" + (i + 1) + "</span>";
-      row.appendChild(bar);
-      box.appendChild(row);
-    }
+  function init() {
+    var bank = root.FVDD_WS_BANK;
+    if (!bank || !bank.length) { setMsg("The puzzle could not load.", true); return; }
+    var ds = centralDate();
+    puzzle = generate(bank, ds);
+    state = loadState(ds);
+    pruneOld(ds);
+    anchor = null; drag = null; hintCell = null;
+    els.num.textContent = "Puzzle #" + puzzle.n;
+    els.date.textContent = longDate(ds);
+    buildGrid(); buildList();
+    els.fact.hidden = true; els.result.hidden = true;
+    els.found.textContent = "0";
+    state.found.forEach(function (i) { if (puzzle.words[i]) markFound(i, false); });
+    els.found.textContent = String(state.found.length);
+    els.timer.textContent = fmtTime(state.ms);
+    setMsg(state.found.length ? "Welcome back. " + (puzzle.words.length - state.found.length) + " words to go." : "");
+    stopTimer();
+    if (state.found.length === puzzle.words.length) finish(false);
+    else if (state.started) { lastTick = Date.now(); timerId = root.setInterval(tick, 500); }
+    els.hint.disabled = state.done;
   }
 
-  function toggleHard() {
-    if (state.guesses.length && state.status === "playing") {
-      setMsg("Hard mode can be changed before your first guess.", true);
-      if (els.hard) els.hard.setAttribute("aria-pressed", state.hard ? "true" : "false");
-      return;
-    }
-    state.hard = !state.hard;
-    if (els.hard) els.hard.setAttribute("aria-pressed", state.hard ? "true" : "false");
-    saveStore();
-    setMsg(state.hard ? "Hard mode is on." : "Hard mode is off.", false);
-  }
-
-  function bind() {
-    document.addEventListener("keydown", function (ev) {
-      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
-      var tag = (ev.target && ev.target.tagName) || "";
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-      if (ev.key === "Enter") { ev.preventDefault(); onKey("ENTER"); }
-      else if (ev.key === "Backspace") { ev.preventDefault(); onKey("BACK"); }
-      else if (/^[a-zA-Z]$/.test(ev.key)) { ev.preventDefault(); onKey(ev.key.toUpperCase()); }
-      else if (ev.key === "Escape") closeStats();
+  function boot() {
+    ["grid", "msg", "list", "found", "total", "timer", "fact", "result", "resultline", "countdown", "share", "hint", "num", "date"].forEach(function (id) { els[id] = $("ws-" + id); });
+    els.how = $("ws-how"); els.howBtn = $("ws-how-btn");
+    els.grid.addEventListener("pointerdown", onDown);
+    els.grid.addEventListener("pointermove", onMove);
+    els.grid.addEventListener("pointerup", onUp);
+    els.grid.addEventListener("pointercancel", onCancel);
+    els.grid.addEventListener("keydown", onKey);
+    els.grid.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    els.list.addEventListener("click", function (e) {
+      var b = e.target.closest(".ws-word");
+      if (b && b.classList.contains("is-found")) showFact(+b.dataset.i);
     });
-    if (els.share) els.share.addEventListener("click", copyShare);
-    if (els.statsBtn) els.statsBtn.addEventListener("click", openStats);
-    if ($("wd-stats-close")) $("wd-stats-close").addEventListener("click", closeStats);
-    if (els.modal) els.modal.addEventListener("click", function (ev) { if (ev.target === els.modal) closeStats(); });
-    if (els.hard) els.hard.addEventListener("click", toggleHard);
-    if ($("wd-how-btn")) $("wd-how-btn").addEventListener("click", function () {
-      var how = $("wd-how");
-      if (how) how.scrollIntoView({ behavior: "smooth", block: "start" });
+    els.hint.addEventListener("click", function () { giveHint(); els.hint.disabled = state.done; });
+    els.share.addEventListener("click", copyShare);
+    els.howBtn.addEventListener("click", function () {
+      els.how.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      var h = $("ws-how-title"); h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true });
     });
-    document.addEventListener("visibilitychange", function () { if (!document.hidden) maybeRollover(); });
-    setInterval(function () { tickCountdown(); }, 1000);
+    document.addEventListener("visibilitychange", function () { lastTick = Date.now(); if (!document.hidden) checkRollover(); });
+    root.setInterval(function () { if (state && state.done) paintCountdown(); }, 1000);
+    init();
   }
-
-  function applyGame(game) {
-    state.guesses = game.guesses || [];
-    state.tiles = game.tiles || [];
-    state.status = game.status || "playing";
-    state.answer = game.answer || "";
-    state.title = game.title || "";
-    state.blurb = game.blurb || "";
-    state.url = game.url || "";
-    state.current = "";
-  }
-
-  function start() {
-    els.board = $("wd-board");
-    els.kbd = $("wd-kbd");
-    els.msg = $("wd-msg");
-    els.result = $("wd-result");
-    els.verdict = $("wd-verdict");
-    els.answer = $("wd-answer");
-    els.blurb = $("wd-blurb");
-    els.share = $("wd-share");
-    els.countdown = $("wd-countdown");
-    els.statsBtn = $("wd-stats-btn");
-    els.modal = $("wd-stats-modal");
-    els.hard = $("wd-hard");
-    buildBoard();
-    buildKeyboard();
-    bind();
-
-    var stored = loadStore();
-    state.stats = stored.stats;
-    state.hard = stored.hard;
-    if (els.hard) els.hard.setAttribute("aria-pressed", state.hard ? "true" : "false");
-    paintStats();
-
-    fetch(API, { headers: { "Accept": "application/json" } })
-      .then(function (res) { return res.json(); })
-      .then(function (data) {
-        if (!data || !data.ok) { setMsg("The daily word isn’t available right now.", true); return; }
-        state.date = data.date;
-        state.n = data.n;
-        state.nextAt = data.next_at || "";
-        if ($("wd-num")) $("wd-num").textContent = "#" + data.n;
-        if ($("wd-date")) $("wd-date").textContent = data.label || data.date;
-        tickCountdown();
-        if (stored.game && stored.game.date === state.date) applyGame(stored.game);
-        else { state.guesses = []; state.tiles = []; state.status = "playing"; state.current = ""; }
-        paintBoard();
-        paintKeys();
-        paintResult();
-        saveStore();
-      })
-      .catch(function () { setMsg("Couldn’t load today’s word. Please refresh the page.", true); });
-  }
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
-})();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})(typeof window !== "undefined" ? window : globalThis);
