@@ -26,7 +26,7 @@ const NIT_ROLL_OFF_DAYS = 90;
 const NIT_TOWNS = ['batavia' => 'Batavia', 'geneva' => 'Geneva', 'st-charles' => 'St. Charles'];
 const NIT_TYPES = ['food' => 'Restaurant & Food', 'shop' => 'Shop', 'service' => 'Service', 'health' => 'Health & Fitness', 'other' => 'Other'];
 const NIT_STATUSES = ['new', 'published', 'held', 'rejected'];
-const NIT_THANKS = "Thank you! We'll check that your business is real, open and in Batavia, Geneva or St. Charles, then add it to New in Town. If we have a question, we'll reach out at the email you gave.";
+const NIT_THANKS = "Thank you! We'll check that your business is real, open and in Batavia, Geneva or St. Charles, then add it to New Businesses. If we have a question, we'll reach out at the email you gave.";
 const NIT_HELD_THANKS = "Thank you! Your post was received and is waiting for a quick review before it can go up.";
 
 function nit_init_schema(PDO $pdo): void {

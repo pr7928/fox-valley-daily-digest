@@ -13,7 +13,7 @@ require_once __DIR__ . '/legal-consent.php';
 function nit_done(bool $ok, string $state, string $message, int $code = 200): void {
     if ($ok && $state !== 'quiet') {
         if (function_exists('ntfy_submission')) {
-            ntfy_submission('New in Town tip', $state, ['title_keys' => [], 'town_keys' => ['town'], 'url' => '/new-in-town/']);
+            ntfy_submission('New Business tip', $state, ['title_keys' => [], 'town_keys' => ['town'], 'url' => '/new-in-town/']);
         }
     }
     if (poll_wants_json()) {
@@ -27,8 +27,8 @@ function nit_done(bool $ok, string $state, string $message, int $code = 200): vo
     echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
         . '<meta name="robots" content="noindex"><title>' . $h($title) . ' · Fox Valley Daily Digest</title>'
         . '<link rel="stylesheet" href="/css/styles.css"></head><body class="submit-page"><main id="main" class="section section--cream section--first"><div class="wrap submit-result">'
-        . '<p class="section__kicker">New in Town</p><h1 class="today-title">' . $h($title) . '</h1><p class="submit-result__msg">' . $h($message) . '</p>'
-        . '<p class="submit-result__links"><a class="btn btn--gold" href="/new-in-town/">Back to New in Town</a></p></div></main></body></html>';
+        . '<p class="section__kicker">New Businesses</p><h1 class="today-title">' . $h($title) . '</h1><p class="submit-result__msg">' . $h($message) . '</p>'
+        . '<p class="submit-result__links"><a class="btn btn--gold" href="/new-in-town/">Back to New Businesses</a></p></div></main></body></html>';
     exit;
 }
 
@@ -57,9 +57,9 @@ if (!isset(NIT_TYPES[$type])) nit_done(false, 'error', 'Please choose a type of 
 if (mb_strlen($desc) < 20) nit_done(false, 'error', 'Please describe the business in a sentence or two (at least 20 characters).', 400);
 $d = DateTime::createFromFormat('!Y-m-d', $dateRaw, new DateTimeZone('America/Chicago'));
 if (!$d || $d->format('Y-m-d') !== $dateRaw) nit_done(false, 'error', 'Please choose the date the business opened.', 400);
-if ($dateRaw > poll_now()->format('Y-m-d')) nit_done(false, 'error', 'New in Town lists businesses that have already opened. Please choose a date that is today or earlier.', 400);
+if ($dateRaw > poll_now()->format('Y-m-d')) nit_done(false, 'error', 'New Businesses lists businesses that have already opened. Please choose a date that is today or earlier.', 400);
 if ($dateRaw < poll_now()->modify('-' . (NIT_ROLL_OFF_DAYS - 1) . ' days')->format('Y-m-d')) {
-    nit_done(false, 'error', 'New in Town lists businesses that opened in the last 90 days. Please choose a more recent opening date.', 400);
+    nit_done(false, 'error', 'New Businesses lists businesses that opened in the last 90 days. Please choose a more recent opening date.', 400);
 }
 $url = null;
 if ($urlRaw !== '') {
