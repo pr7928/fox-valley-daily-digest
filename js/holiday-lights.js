@@ -443,7 +443,7 @@
     var latIn = $("[data-hl-pin-lat]", form), lngIn = $("[data-hl-pin-lng]", form), areaIn = $("[data-hl-area]", form);
     var townSel = $('select[name="town"]', form), holSel = $('select[name="holiday"]', form);
     var barDisplay = $('[data-hl-bar="display"]', form), barHood = $('[data-hl-bar="hood"]', form);
-    var kind = "display", pin = null, pts = [], closed = false, towns = null;
+    var kind = "display", pin = null, pts = [], closed = false, towns = null, millCreekRings = null;
     var pmap, pinMarker, vtx = [], poly, line, townLayer;
     var punlocked = false, plockBtn, poverlay, phint, phintTimer;
     var pcoarse = coarse;
@@ -466,6 +466,7 @@
       fetch("/data/holiday-lights-towns.json", { cache: "force-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
         if (!d || !d.towns) return;
         towns = d.towns;
+        millCreekRings = (d.mill_creek && d.mill_creek.rings) ? d.mill_creek.rings : null;
         Object.keys(towns).forEach(function (slug) {
           towns[slug].forEach(function (ring, k) {
             L.polygon(ring, { color: TOWN_COLOR[slug] || "#444", weight: 2, dashArray: "5 6", fill: false, interactive: false }).addTo(townLayer);
@@ -475,12 +476,23 @@
             }
           });
         });
+        /* Mill Creek (north and south of Fabyan) is accepted and labelled as Geneva. */
+        if (millCreekRings) {
+          millCreekRings.forEach(function (ring, k) {
+            L.polygon(ring, { color: TOWN_COLOR.geneva || "#444", weight: 2, dashArray: "5 6", fill: false, interactive: false }).addTo(townLayer);
+            if (k === 0 || ring.length > 40) {
+              var c = L.polygon(ring).getBounds().getCenter();
+              L.marker(c, { interactive: false, keyboard: false, icon: L.divIcon({ html: el("span", { "class": "hl-townlab", text: "Geneva" }), className: "hl-pin-wrap", iconSize: [0, 0] }) }).addTo(townLayer);
+            }
+          });
+        }
         refreshAll();
       }).catch(function () { /* the map still works without outlines */ });
     }
     function townAt(lat, lng) {
-      if (!towns) return "";
       var k, r;
+      if (millCreekRings) for (r = 0; r < millCreekRings.length; r++) if (inRing(lat, lng, millCreekRings[r])) return "geneva";
+      if (!towns) return "";
       for (k in towns) if (Object.prototype.hasOwnProperty.call(towns, k)) for (r = 0; r < towns[k].length; r++) if (inRing(lat, lng, towns[k][r])) return k;
       return "";
     }

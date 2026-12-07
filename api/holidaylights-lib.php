@@ -1,7 +1,7 @@
 <?php
 /**
  * Shared helpers for the Holiday Lights map (/holiday-lights/).
- * Neighbors list a Christmas or Halloween light display in Batavia, Geneva or St. Charles, either by exact address or
+ * Neighbors list a Christmas or Halloween light display in Batavia, Geneva or St. Charles (Mill Creek, north and south of Fabyan Parkway, counts as Geneva), either by exact address or
  * by street and town only. A submission is stored as:
  *   new     = screened clean, location checked server-side (geocoded inside the chosen town); waits for the
  *             reader-submissions routine to look at the text and photo (then `holiday_lights.py approve`) or hold it.
@@ -287,7 +287,12 @@ function hl_geocode_intersection(PDO $pdo, string $street, string $cross, string
         $seen = true;
         foreach ($res as $c) {
             if ($c['lat'] < HL_BOUNDS['s'] || $c['lat'] > HL_BOUNDS['n'] || $c['lng'] < HL_BOUNDS['w'] || $c['lng'] > HL_BOUNDS['e']) continue;
-            if ($c['town'] !== $townSlug) continue;
+            $mc = hl_mill_creek_counts((float)$c['lat'], (float)$c['lng'], $street, $street, $cross, $townSlug);
+            if ($mc) {
+                if ($townSlug !== 'geneva') continue;
+            } elseif ($c['town'] !== $townSlug) {
+                continue;
+            }
             return ['ok' => true, 'lat' => round($c['lat'], 6), 'lng' => round($c['lng'], 6), 'precision' => 'street', 'town' => $townSlug, 'intersection' => true];
         }
     }
@@ -319,8 +324,13 @@ function hl_geocode(PDO $pdo, string $mode, string $line, string $townSlug, stri
         $seen = true;
         foreach ($res as $c) {
             if ($c['lat'] < HL_BOUNDS['s'] || $c['lat'] > HL_BOUNDS['n'] || $c['lng'] < HL_BOUNDS['w'] || $c['lng'] > HL_BOUNDS['e']) { $outside = true; continue; }
-            if ($c['town'] === '') { if ($c['town_raw'] !== '') $outside = true; continue; }
-            if ($c['town'] !== $townSlug) { $other = $c['town']; continue; }
+            $mc = hl_mill_creek_counts((float)$c['lat'], (float)$c['lng'], $line, $line, $cross, $townSlug);
+            if ($mc) {
+                if ($townSlug !== 'geneva') { $other = 'geneva'; continue; }
+            } else {
+                if ($c['town'] === '') { if ($c['town_raw'] !== '') $outside = true; continue; }
+                if ($c['town'] !== $townSlug) { $other = $c['town']; continue; }
+            }
             $isHouse = in_array($c['addresstype'], ['house', 'building', 'place', 'amenity', 'shop', 'tourism', 'leisure', 'office', 'craft'], true)
                 || $c['house'] !== '' || $c['category'] === 'building';
             if ($mode === 'street' && $c['category'] !== 'highway') continue;
@@ -336,15 +346,123 @@ function hl_geocode(PDO $pdo, string $mode, string $line, string $townSlug, stri
 
 /* ------------------------------------------------------------------ map placement: pins and neighborhood outlines */
 
-/** Municipal boundaries (OpenStreetMap): data/holiday-lights-towns.json => ['towns' => slug => [ring => [[lat,lng],...]]]. */
-function hl_towns_geo(): ?array {
-    static $g = false;
-    if ($g !== false) return $g;
+/** data/holiday-lights-towns.json: municipal rings plus the Mill Creek allowed area. */
+function hl_towns_file(): ?array {
+    static $raw = false;
+    if ($raw !== false) return $raw;
     $path = hl_docroot() . '/data/holiday-lights-towns.json';
-    $raw = is_readable($path) ? json_decode((string)file_get_contents($path), true) : null;
-    $g = (is_array($raw) && is_array($raw['towns'] ?? null)) ? $raw['towns'] : null;
-    return $g;
+    $j = is_readable($path) ? json_decode((string)file_get_contents($path), true) : null;
+    $raw = is_array($j) ? $j : null;
+    return $raw;
 }
+
+/** Municipal boundaries (OpenStreetMap): ['towns' => slug => [ring => [[lat,lng],...]]]. */
+function hl_towns_geo(): ?array {
+    $f = hl_towns_file();
+    return (is_array($f) && is_array($f['towns'] ?? null)) ? $f['towns'] : null;
+}
+
+/** Mill Creek subdivision (Kane County SSA + plats). Every address here is treated as Geneva. */
+function hl_mill_creek(): ?array {
+    static $mc = false;
+    if ($mc !== false) return $mc;
+    $f = hl_towns_file();
+    $m = is_array($f) ? ($f['mill_creek'] ?? null) : null;
+    $mc = (is_array($m) && is_array($m['rings'] ?? null) && $m['rings']) ? $m : null;
+    return $mc;
+}
+
+function hl_in_mill_creek(float $lat, float $lng, float $tolM = 80.0): bool {
+    $m = hl_mill_creek();
+    if ($m === null) return false;
+    foreach ($m['rings'] as $ring) {
+        if (is_array($ring) && hl_in_ring($lat, $lng, $ring)) return true;
+    }
+    if ($tolM > 0) {
+        foreach ($m['rings'] as $ring) {
+            if (is_array($ring) && hl_ring_dist_m($lat, $lng, $ring) <= $tolM) return true;
+        }
+    }
+    return false;
+}
+
+function hl_in_official_town(float $lat, float $lng, string $slug): bool {
+    $g = hl_towns_geo();
+    if ($g === null || !isset($g[$slug])) return false;
+    foreach ($g[$slug] as $ring) if (hl_in_ring($lat, $lng, $ring)) return true;
+    return false;
+}
+
+function hl_street_key(string $s): string {
+    $s = strtolower(trim(preg_replace('/\s+/', ' ', $s) ?? ''));
+    $s = str_replace(['.', ',', '#'], ' ', $s);
+    $abbr = [
+        'street' => 'st', 'avenue' => 'ave', 'road' => 'rd', 'drive' => 'dr',
+        'lane' => 'ln', 'court' => 'ct', 'boulevard' => 'blvd', 'place' => 'pl',
+        'circle' => 'cir', 'terrace' => 'ter', 'parkway' => 'pkwy', 'square' => 'sq',
+        'alley' => 'aly',
+    ];
+    foreach ($abbr as $w => $d) $s = preg_replace('/\b' . $w . '\b/', $d, $s) ?? $s;
+    return trim(preg_replace('/\s+/', ' ', $s) ?? '');
+}
+
+function hl_haystack_has_mill_creek_street(string $hay): bool {
+    $m = hl_mill_creek();
+    if ($m === null) return false;
+    $h = hl_street_key($hay);
+    if ($h === '') return false;
+    $keys = [];
+    foreach (($m['streets'] ?? []) as $s) {
+        $k = hl_street_key((string)$s);
+        if ($k !== '') $keys[$k] = true;
+    }
+    if (isset($keys[$h])) return true;
+    foreach ($keys as $k => $_) {
+        if (strlen($k) < 6) continue;
+        if (preg_match('/\b' . preg_quote($k, '/') . '\b/', $h)) return true;
+    }
+    if (preg_match('/\bmill creek (dr|cir|blvd)\b/', $h)) return true;
+    return false;
+}
+
+/** Street-name / "Mill Creek" / 60134 fallback when geocoding is off. Tight: does not match everywhere. */
+function hl_mill_creek_text(string $line, string $street = '', string $cross = '', string $townSlug = ''): bool {
+    $hay = trim($line . ' ' . $street . ' ' . $cross);
+    if ($hay === '') return false;
+    $hasStreet = hl_haystack_has_mill_creek_street($hay);
+    $hasWords = (bool)preg_match('/\bmill\s*creek\b/i', $hay);
+    $hasZip = false;
+    $m = hl_mill_creek();
+    foreach (($m['zips'] ?? ['60134']) as $z) {
+        if ($z !== '' && preg_match('/\b' . preg_quote((string)$z, '/') . '\b/', $hay)) { $hasZip = true; break; }
+    }
+    if ($hasStreet) return true;
+    if ($hasWords && ($townSlug === 'geneva' || $hasZip)) return true;
+    return false;
+}
+
+/**
+ * A point (or slightly-off geocode of a Mill Creek address) that should count as Geneva.
+ * Never overrides a point clearly inside the official Batavia or St. Charles city limits.
+ */
+function hl_mill_creek_counts(float $lat, float $lng, string $line = '', string $street = '', string $cross = '', string $townSlug = ''): bool {
+    if ($lat < HL_BOUNDS['s'] || $lat > HL_BOUNDS['n'] || $lng < HL_BOUNDS['w'] || $lng > HL_BOUNDS['e']) return false;
+    if (hl_in_mill_creek($lat, $lng)) return true;
+    if (!hl_mill_creek_text($line, $street, $cross, $townSlug)) return false;
+    if (hl_in_official_town($lat, $lng, 'batavia') || hl_in_official_town($lat, $lng, 'st-charles')) return false;
+    $m = hl_mill_creek();
+    if ($m === null) return false;
+    $minLat = 90.0; $maxLat = -90.0; $minLng = 180.0; $maxLng = -180.0;
+    foreach ($m['rings'] as $ring) {
+        foreach ($ring as $p) {
+            $minLat = min($minLat, (float)$p[0]); $maxLat = max($maxLat, (float)$p[0]);
+            $minLng = min($minLng, (float)$p[1]); $maxLng = max($maxLng, (float)$p[1]);
+        }
+    }
+    $pad = 0.003; // about 300 m, only used with the street/"Mill Creek" text fallback
+    return $lat >= $minLat - $pad && $lat <= $maxLat + $pad && $lng >= $minLng - $pad && $lng <= $maxLng + $pad;
+}
+
 
 function hl_in_ring(float $lat, float $lng, array $ring): bool {
     $in = false;
@@ -382,6 +500,10 @@ function hl_ring_dist_m(float $lat, float $lng, array $ring): float {
 function hl_point_check(float $lat, float $lng, string $townSlug): array {
     if ($lat < HL_BOUNDS['s'] || $lat > HL_BOUNDS['n'] || $lng < HL_BOUNDS['w'] || $lng > HL_BOUNDS['e']) {
         return ['ok' => false, 'code' => 'outside', 'town' => '', 'message' => 'Holiday Lights lists displays in Batavia, Geneva and St. Charles only, and part of what you marked on the map looks like it is somewhere else.'];
+    }
+    if (hl_in_mill_creek($lat, $lng)) {
+        if ($townSlug === 'geneva') return ['ok' => true];
+        return ['ok' => false, 'code' => 'wrongtown', 'town' => 'geneva', 'message' => 'Part of what you marked on the map looks like it is in Geneva (Mill Creek), not ' . HL_TOWNS[$townSlug] . '. Please choose Geneva, or keep everything inside one town.'];
     }
     $g = hl_towns_geo();
     if ($g === null || !isset($g[$townSlug])) return ['ok' => true, 'unverified' => true];
