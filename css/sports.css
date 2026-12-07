@@ -24,7 +24,9 @@ body.sp-page .page-shell > .sp-foot-note { grid-column: 1 / -1; grid-row: 3; mar
 
 /* live ticker: a wrapping strip, no auto-scrolling motion */
 .sp-ticker { display: flex; gap: 0.6rem; align-items: flex-start; margin: 0 0 0.9rem; padding: 0.65rem 0.85rem; background: var(--navy); color: #fff; border-radius: 10px; }
-.sp-ticker__label { flex: none; padding: 0.1rem 0.5rem; border-radius: 999px; background: #C8102E; font: 700 0.75rem/1.4 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; }
+.sp-ticker__label { flex: none; padding: 0.1rem 0.5rem; border-radius: 999px; background: transparent; color: var(--gold-on-navy, #E0C45A); box-shadow: inset 0 0 0 1.5px var(--gold-on-navy, #E0C45A); font: 700 0.75rem/1.4 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.sp-ticker__label.is-live { background: #C8102E; color: #fff; box-shadow: none; }
+.sp-ticker__list li.is-started .sp-off { color: #FF9AA8; }
 .sp-ticker__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; flex-wrap: nowrap; gap: 0.28rem; font: 600 0.86rem/1.45 var(--font-ui); min-width: 0; flex: 1; }
 .sp-ticker__list a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,.45); }
 .sp-ticker .sp-src { color: #D9E4EC; font-weight: 500; }

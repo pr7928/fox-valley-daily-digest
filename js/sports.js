@@ -40,7 +40,23 @@
   function dLabel(iso) { var d = new Date(iso + 'T12:00:00Z'); return DAY[d.getUTCDay()] + ', ' + MON[d.getUTCMonth()] + ' ' + d.getUTCDate(); }
   function tLabel(t) { if (!t) return 'Time TBA'; var h = +t.slice(0, 2), m = t.slice(3); return ((h % 12) || 12) + ':' + m + (h < 12 ? ' AM' : ' PM'); }
   function clock(iso) { var d = new Date(iso); return d.toLocaleTimeString('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' }) + ' CT'; }
-  function today() { return ctDate(new Date()); }
+  function now() { return (typeof window !== 'undefined' && window.__spNow) ? window.__spNow() : new Date(); }
+  function today() { return ctDate(now()); }
+  // Minutes since midnight, Central time (America/Chicago), for start-time checks.
+  function ctMinutes(d) {
+    d = d || now();
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d);
+      var h = 0, m = 0;
+      parts.forEach(function (x) { if (x.type === 'hour') h = +x.value % 24; if (x.type === 'minute') m = +x.value; });
+      return h * 60 + m;
+    } catch (e) { return d.getHours() * 60 + d.getMinutes(); }
+  }
+  function tmMinutes(tm) { if (!tm || !/^\d{2}:\d{2}/.test(tm)) return null; return +tm.slice(0, 2) * 60 + +tm.slice(3, 5); }
+  var LIVE_WINDOW_MIN = 180; // a started game with no official final counts as in progress for 3 hours
+  // started = today's game whose Central start time has arrived; over = official final, or past the in-progress window
+  function gameStarted(g, now) { var m = tmMinutes(g.tm); return !!g && g.d === today() && !g.canc && m != null && now >= m; }
+  function gameOver(g, now) { var o = official(g); if (o && (o.h != null || o.txt)) return true; var m = tmMinutes(g.tm); return m != null && now >= m + LIVE_WINDOW_MIN; }
   // One rule for the sidebar count and the Today + Town filter: Central date, not canceled,
   // each level is one game/meet, and a cross-listed game counts for both towns.
   function isTodayGame(g, town) {
@@ -321,7 +337,8 @@
         html = '<li><span class="sp-off">Final</span> <a href="' + href + '">' + esc(label) + '</a> <span class="sp-src">' + esc(sp + (bits.length ? ' · ' + bits.join(', ') : '')) + '</span></li>';
       } else {
         var when = (g0.d !== t ? dLabel(g0.d) + ' · ' : '') + levelTimes(games);
-        html = '<li><span class="sp-off">Next</span> <a href="' + href + '">' + esc(label) + '</a> <span class="sp-src">' + esc(sp + (when ? ' · ' + when : '')) + '</span></li>';
+        var nowM = ctMinutes(), going = games.some(function (g) { return gameStarted(g, nowM) && !gameOver(g, nowM); });
+        html = '<li' + (going ? ' class="is-started"' : '') + '><span class="sp-off">' + (going ? 'Underway' : 'Next') + '</span> <a href="' + href + '">' + esc(label) + '</a> <span class="sp-src">' + esc(sp + (when ? ' · ' + when : '')) + '</span></li>';
       }
       return { key: kind + ':' + matchKey(g0) + (report ? ':' + report.id : ''), kind: kind, games: games, towns: towns, hs: games.some(isHs), varsity: games.some(function (g) { return lvRank(g.lv) === 10; }), d: g0.d, tm: g0.tm || '99:99', html: html };
     }
@@ -394,6 +411,29 @@
     });
 
     el.innerHTML = picked.map(function (c) { return c.html; }).join('') || '<li>No live updates yet today.</li>';
+    tickerBadge(picked, t);
+  }
+  // Red LIVE only when a fan score is in the box, or a listed game today has reached its Central start time
+  // and isn't over yet. Otherwise a neutral gold label: TODAY when today's games are listed, else UP NEXT.
+  function tickerBadge(picked, t) {
+    var b = $('.sp-ticker__label'); if (!b) return;
+    var nowM = ctMinutes(), live = false, anyToday = false;
+    picked.forEach(function (c) {
+      if (c.kind === 'fan') {
+        if (c.games.some(function (g) { var f = latestFan(g.id); return f && f.period !== 'Final'; })) live = true;
+        return;
+      }
+      c.games.forEach(function (g) {
+        if (g.d !== t) return;
+        anyToday = true;
+        if (c.kind === 'next' && gameStarted(g, nowM) && !gameOver(g, nowM)) live = true;
+      });
+    });
+    var txt = live ? 'Live' : (anyToday ? 'Today' : 'Up Next');
+    b.textContent = txt;
+    b.classList.toggle('is-live', live);
+    b.classList.toggle('is-neutral', !live);
+    var box = b.closest('.sp-ticker'); if (box) box.setAttribute('aria-label', live ? 'Live updates' : (anyToday ? 'Today\u2019s games' : 'Coming up'));
   }
 
   // ---------------------------------------------------------------- fan feed
@@ -520,6 +560,8 @@
       if (location.hash === '#today') { var tod = $('#today'); if (tod) tod.scrollIntoView(); }
       else if (location.hash && location.hash.indexOf('#g-') === 0) { var el = $(location.hash); if (el) el.scrollIntoView(); }
       poll(true); setInterval(poll, 30000);
+      setInterval(function () { if (!document.hidden) ticker(); }, 60000);
+      try { window.__spRetick = ticker; } catch (e) {}
       document.addEventListener('visibilitychange', function () { if (!document.hidden) poll(); });
     }).catch(function () { var c = $('[data-sp-count]'); if (c) c.textContent = 'The schedule could not load. Please refresh the page.'; });
   }
