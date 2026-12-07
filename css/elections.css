@@ -119,3 +119,50 @@ html:has(body.elections-page) { scroll-behavior: auto !important; }
 
 /* Screen-reader-only text (the "(opens in a new tab)" hints on external links). */
 .elections-page .vl-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* Office jump buttons (pt906u) and office headings on the ballot (anchored, instant jumps) */
+.el-catjump__label { margin: .9rem 0 .35rem; font: 700 .82rem/1.2 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--gold-on-navy, #E0C45A); }
+.el-catjump { gap: .5rem .55rem; }
+.el-catjump a { padding: .5rem .95rem; min-height: 40px; font-size: .9rem; display: inline-flex; align-items: center; }
+.elections-page .el-cat, .elections-page .el-sub[id] { scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem); }
+.el-cats { display: flex; flex-direction: column; gap: 1.5rem; }
+.el-cat { margin: 0; }
+.el-cat + .el-cat { margin-top: 1.5rem; }
+.el-cat__title { margin: 0 0 .15rem; padding-bottom: .3rem; border-bottom: 3px solid var(--gold, #E0A526); font: 800 1.35rem/1.2 var(--font-display); color: var(--navy); }
+.el-cat__lead { margin: .25rem 0 .7rem; font-size: .92rem; color: #5b5448; }
+.el-cat .el-town { margin: 0 0 1rem; }
+.el-cat .el-town__name { margin: 0 0 .4rem; padding: 0; border: 0; font: 700 1.05rem/1.25 var(--font-ui); color: var(--navy); }
+.el-town__none { margin: 0; }
+.el-town--notes { margin: 0 0 .9rem; }
+
+/* Judges on the Ballot */
+.el-jgroup { margin: 1.1rem 0 .45rem; font: 700 1.05rem/1.3 var(--font-ui); color: var(--navy); }
+.el-judges { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: .8rem; align-items: start; }
+.el-judge { background: var(--paper, #fff); border: 1px solid #E3DCCB; border-top: 4px solid var(--navy); border-radius: var(--radius, 10px); padding: .75rem .9rem .85rem; min-width: 0; }
+.el-judge--retained { border-top-color: var(--gold, #E0A526); }
+.el-judge__name { margin: 0; font: 800 1.15rem/1.25 var(--font-display); color: var(--navy); }
+.el-judge__court { margin: .1rem 0 .35rem; font: 600 .88rem/1.35 var(--font-ui); color: #5b5448; }
+.el-judge__tag { margin: 0 0 .45rem; }
+.el-judge__ballot { margin: 0 0 .5rem; font-size: .93rem; }
+.el-judge__h { margin: .5rem 0 .15rem; font: 700 .78rem/1.2 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; color: #6b5a1f; }
+.el-judge__facts { margin: 0 0 .5rem; padding-left: 1.1rem; font-size: .92rem; }
+.el-judge__facts li { margin: .15rem 0; }
+.el-jrate { background: #E7F0F7; border-radius: 8px; padding: .5rem .7rem; margin: 0 0 .55rem; }
+.el-jrate--none { background: #F4EFE4; }
+.el-jrate__label { margin: 0; font: 700 .74rem/1.2 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; color: #5b5448; }
+.el-jrate__value { margin: .05rem 0 .15rem; font: 800 1.1rem/1.2 var(--font-ui); color: var(--navy); }
+.el-jrate__value--none { color: #5b5448; font-weight: 700; }
+.el-jrate__text { margin: 0; font-size: .86rem; }
+.el-judge__links { margin: 0; }
+.el-judge__links .el-linkbtn { font-size: .8rem; min-height: 36px; padding: .35rem .7rem; }
+.el-later { list-style: none; margin: .4rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .35rem; }
+.el-later__row { display: grid; grid-template-columns: 3rem minmax(0, 15rem) minmax(0, 1fr); gap: .3rem .8rem; background: var(--paper, #fff); border: 1px solid #E3DCCB; border-radius: 8px; padding: .45rem .7rem; font-size: .92rem; }
+.el-later__year { font: 800 1rem/1.3 var(--font-display); color: var(--navy); }
+.el-later__court { font-weight: 600; color: #5b5448; }
+@media (max-width: 640px) {
+  .el-catjump a { flex: 0 1 auto; }
+  .el-judges { grid-template-columns: minmax(0, 1fr); }
+  .el-later__row { grid-template-columns: 3rem minmax(0, 1fr); }
+  .el-later__names { grid-column: 1 / -1; }
+  .el-judge__links .el-linkbtn { width: 100%; }
+}
