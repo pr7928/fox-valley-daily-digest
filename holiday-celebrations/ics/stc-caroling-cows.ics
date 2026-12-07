@@ -1,0 +1,55 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Fox Valley Daily Digest//Holiday Celebrations//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:America/Chicago
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0500
+TZNAME:CDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0600
+TZNAME:CST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:stc-caroling-cows-2026-12-11@foxvalleydailydigest.com
+DTSTAMP:20261207T030013Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Caroling with the Cows at Primrose Farm (St. Charles)
+LOCATION:Primrose Farm (St. Charles Park District)\, Primrose Farm\, St. C
+ harles\, IL 60175
+DESCRIPTION:Fri.\, Dec. 11\, 5–8 p.m.\; Sat.\, Dec. 12\, 3–6 p.m.\nSin
+ g carols to the farm’s cows\, sip hot cocoa\, enjoy treats and festive a
+ ctivities\, and explore the farmyard.\nOfficial info: https://www.stcparks
+ .org/carols-cows-and-cocoa/\nCheck the organizer before you go. Listed by 
+ Fox Valley Daily Digest: https://foxvalleydailydigest.com/holiday-celebrat
+ ions/
+URL:https://www.stcparks.org/carols-cows-and-cocoa/
+END:VEVENT
+BEGIN:VEVENT
+UID:stc-caroling-cows-2026-12-12@foxvalleydailydigest.com
+DTSTAMP:20261207T030013Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Caroling with the Cows at Primrose Farm (St. Charles)
+LOCATION:Primrose Farm (St. Charles Park District)\, Primrose Farm\, St. C
+ harles\, IL 60175
+DESCRIPTION:Fri.\, Dec. 11\, 5–8 p.m.\; Sat.\, Dec. 12\, 3–6 p.m.\nSin
+ g carols to the farm’s cows\, sip hot cocoa\, enjoy treats and festive a
+ ctivities\, and explore the farmyard.\nOfficial info: https://www.stcparks
+ .org/carols-cows-and-cocoa/\nCheck the organizer before you go. Listed by 
+ Fox Valley Daily Digest: https://foxvalleydailydigest.com/holiday-celebrat
+ ions/
+URL:https://www.stcparks.org/carols-cows-and-cocoa/
+END:VEVENT
+END:VCALENDAR

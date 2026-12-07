@@ -1,0 +1,51 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Fox Valley Daily Digest//Holiday Celebrations//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:America/Chicago
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0500
+TZNAME:CDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0600
+TZNAME:CST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:stc-daddy-daughter-2027-02-26@foxvalleydailydigest.com
+DTSTAMP:20261207T025844Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:Daddy Daughter Dances (St. Charles)
+LOCATION:St. Charles Park District\, 8 North Ave.\, St. Charles\, IL 60174
+DESCRIPTION:Fri.\, Feb. 26 and Sat.\, Feb. 27\, 2027 (evening\; see the pa
+ rk district for times)\nA dance evening for fathers (or father figures) an
+ d daughters\, a late-winter tradition.\nOfficial info: https://www.stcpark
+ s.org/events/\nCheck the organizer before you go. Listed by Fox Valley Dai
+ ly Digest: https://foxvalleydailydigest.com/holiday-celebrations/
+URL:https://www.stcparks.org/events/
+END:VEVENT
+BEGIN:VEVENT
+UID:stc-daddy-daughter-2027-02-27@foxvalleydailydigest.com
+DTSTAMP:20261207T025844Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Daddy Daughter Dances (St. Charles)
+LOCATION:St. Charles Park District\, 8 North Ave.\, St. Charles\, IL 60174
+DESCRIPTION:Fri.\, Feb. 26 and Sat.\, Feb. 27\, 2027 (evening\; see the pa
+ rk district for times)\nA dance evening for fathers (or father figures) an
+ d daughters\, a late-winter tradition.\nOfficial info: https://www.stcpark
+ s.org/events/\nCheck the organizer before you go. Listed by Fox Valley Dai
+ ly Digest: https://foxvalleydailydigest.com/holiday-celebrations/
+URL:https://www.stcparks.org/events/
+END:VEVENT
+END:VCALENDAR

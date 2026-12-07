@@ -1,0 +1,87 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Fox Valley Daily Digest//Holiday Celebrations//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:America/Chicago
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0500
+TZNAME:CDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0600
+TZNAME:CST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:gen-santa-visits-2026-12-06@foxvalleydailydigest.com
+DTSTAMP:20261207T025844Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:Visit with Santa at the Geneva Visitor Center (Geneva)
+LOCATION:Geneva Visitor Center (Santa’s home)\, 10 S. Third St.\, Geneva
+ \, IL 60134
+DESCRIPTION:By reservation: Dec. 4 (evening)\, Dec. 5\, 6\, 12\, 13 and 19
+ \nAfter arriving at the Christmas Walk\, Santa sees children at his Winter
+  Wonderland home on Third Street. Visits are by reservation only.\nOfficia
+ l info: https://genevachamber.com/product/visit-with-santa-2\nCheck the or
+ ganizer before you go. Listed by Fox Valley Daily Digest: https://foxvalle
+ ydailydigest.com/holiday-celebrations/
+URL:https://genevachamber.com/product/visit-with-santa-2
+END:VEVENT
+BEGIN:VEVENT
+UID:gen-santa-visits-2026-12-12@foxvalleydailydigest.com
+DTSTAMP:20261207T025844Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Visit with Santa at the Geneva Visitor Center (Geneva)
+LOCATION:Geneva Visitor Center (Santa’s home)\, 10 S. Third St.\, Geneva
+ \, IL 60134
+DESCRIPTION:By reservation: Dec. 4 (evening)\, Dec. 5\, 6\, 12\, 13 and 19
+ \nAfter arriving at the Christmas Walk\, Santa sees children at his Winter
+  Wonderland home on Third Street. Visits are by reservation only.\nOfficia
+ l info: https://genevachamber.com/product/visit-with-santa-2\nCheck the or
+ ganizer before you go. Listed by Fox Valley Daily Digest: https://foxvalle
+ ydailydigest.com/holiday-celebrations/
+URL:https://genevachamber.com/product/visit-with-santa-2
+END:VEVENT
+BEGIN:VEVENT
+UID:gen-santa-visits-2026-12-13@foxvalleydailydigest.com
+DTSTAMP:20261207T025844Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Visit with Santa at the Geneva Visitor Center (Geneva)
+LOCATION:Geneva Visitor Center (Santa’s home)\, 10 S. Third St.\, Geneva
+ \, IL 60134
+DESCRIPTION:By reservation: Dec. 4 (evening)\, Dec. 5\, 6\, 12\, 13 and 19
+ \nAfter arriving at the Christmas Walk\, Santa sees children at his Winter
+  Wonderland home on Third Street. Visits are by reservation only.\nOfficia
+ l info: https://genevachamber.com/product/visit-with-santa-2\nCheck the or
+ ganizer before you go. Listed by Fox Valley Daily Digest: https://foxvalle
+ ydailydigest.com/holiday-celebrations/
+URL:https://genevachamber.com/product/visit-with-santa-2
+END:VEVENT
+BEGIN:VEVENT
+UID:gen-santa-visits-2026-12-19@foxvalleydailydigest.com
+DTSTAMP:20261207T025844Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Visit with Santa at the Geneva Visitor Center (Geneva)
+LOCATION:Geneva Visitor Center (Santa’s home)\, 10 S. Third St.\, Geneva
+ \, IL 60134
+DESCRIPTION:By reservation: Dec. 4 (evening)\, Dec. 5\, 6\, 12\, 13 and 19
+ \nAfter arriving at the Christmas Walk\, Santa sees children at his Winter
+  Wonderland home on Third Street. Visits are by reservation only.\nOfficia
+ l info: https://genevachamber.com/product/visit-with-santa-2\nCheck the or
+ ganizer before you go. Listed by Fox Valley Daily Digest: https://foxvalle
+ ydailydigest.com/holiday-celebrations/
+URL:https://genevachamber.com/product/visit-with-santa-2
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,38 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Fox Valley Daily Digest//Holiday Celebrations//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:America/Chicago
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0500
+TZNAME:CDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0600
+TZNAME:CST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:bat-breakfast-santa-2026-12-12@foxvalleydailydigest.com
+DTSTAMP:20261207T025844Z
+DTSTART;TZID=America/Chicago:20261212T083000
+DTEND;TZID=America/Chicago:20261212T110000
+SUMMARY:Breakfast with Santa (Batavia)
+LOCATION:Shannon Hall (Batavia Park District)\, Batavia\, IL 60510
+DESCRIPTION:8:30–11 a.m. (two time slots\; pick one when registering)\nA
+  festive breakfast and a visit with Santa and Mrs. Claus. Santa talks with
+  each child and hands out a small gift.\nOfficial info: https://bataviapar
+ ks.org/event/breakfast-with-santa/\nCheck the organizer before you go. Lis
+ ted by Fox Valley Daily Digest: https://foxvalleydailydigest.com/holiday-c
+ elebrations/
+URL:https://bataviaparks.org/event/breakfast-with-santa/
+END:VEVENT
+END:VCALENDAR

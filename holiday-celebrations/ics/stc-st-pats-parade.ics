@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Fox Valley Daily Digest//Holiday Celebrations//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:America/Chicago
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0500
+TZNAME:CDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0600
+TZNAME:CST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:stc-st-pats-parade-2027-03-13@foxvalleydailydigest.com
+DTSTAMP:20261207T025844Z
+DTSTART;TZID=America/Chicago:20270313T110000
+DTEND;TZID=America/Chicago:20270313T153000
+SUMMARY:St. Charles St. Patrick’s Parade (St. Charles)
+LOCATION:Opening ceremony on 1st Street Plaza\; parade on Main Street from
+  6th Street to 4th Avenue\, Main St.\, St. Charles\, IL 60174
+DESCRIPTION:Opening Ceremony 11 a.m.\; parade 2 p.m.\nA full day of St. Pa
+ trick’s festivities: an opening ceremony with live music on 1st Street P
+ laza\, photo opportunities and shop specials\, then the parade down Main S
+ treet.\nOfficial info: https://www.stcstpatricksparade.com/\nCheck the org
+ anizer before you go. Listed by Fox Valley Daily Digest: https://foxvalley
+ dailydigest.com/holiday-celebrations/
+URL:https://www.stcstpatricksparade.com/
+END:VEVENT
+END:VCALENDAR

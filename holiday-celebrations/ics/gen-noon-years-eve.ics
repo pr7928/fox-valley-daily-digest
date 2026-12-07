@@ -1,0 +1,38 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Fox Valley Daily Digest//Holiday Celebrations//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:America/Chicago
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0500
+TZNAME:CDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0600
+TZNAME:CST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:gen-noon-years-eve-2026-12-31@foxvalleydailydigest.com
+DTSTAMP:20261207T025844Z
+DTSTART;TZID=America/Chicago:20261231T100000
+DTEND;TZID=America/Chicago:20261231T120000
+SUMMARY:Noon Year’s Eve at the Geneva Library (Geneva)
+LOCATION:Geneva Public Library\, Discovery Corner\, 227 S. 7th St.\, Genev
+ a\, IL 60134
+DESCRIPTION:10 a.m.–noon (drop-in)\nAn early start on the new year with 
+ crafts\, games\, a dance party and a surprise balloon drop at noon.\nOffic
+ ial info: https://gpld.org/event/17320280\nCheck the organizer before you 
+ go. Listed by Fox Valley Daily Digest: https://foxvalleydailydigest.com/ho
+ liday-celebrations/
+URL:https://gpld.org/event/17320280
+END:VEVENT
+END:VCALENDAR

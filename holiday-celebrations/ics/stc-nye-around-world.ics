@@ -1,0 +1,38 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Fox Valley Daily Digest//Holiday Celebrations//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:America/Chicago
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0500
+TZNAME:CDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0600
+TZNAME:CST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:stc-nye-around-world-2026-12-31@foxvalleydailydigest.com
+DTSTAMP:20261207T025844Z
+DTSTART;TZID=America/Chicago:20261231T093000
+DTEND;TZID=America/Chicago:20261231T160000
+SUMMARY:New Year’s Eve Around the World (St. Charles)
+LOCATION:St. Charles Public Library\, 1 S. 6th Ave.\, St. Charles\, IL 601
+ 74
+DESCRIPTION:9:30 a.m.–4 p.m. (drop-in)\nA family drop-in celebrating how
+  the new year arrives around the world\, with activities through the day.\
+ nOfficial info: https://scpld.libnet.info/event/17348419\nCheck the organi
+ zer before you go. Listed by Fox Valley Daily Digest: https://foxvalleydai
+ lydigest.com/holiday-celebrations/
+URL:https://scpld.libnet.info/event/17348419
+END:VEVENT
+END:VCALENDAR
