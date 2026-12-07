@@ -262,6 +262,19 @@
     if (!window.fetch) return Promise.resolve(null);
     return fetch(url, { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
+  function getLiveJSON(url) {
+    if (!window.fetch) return Promise.resolve(null);
+    var sep = url.indexOf("?") < 0 ? "?" : "&";
+    return fetch(url + sep + "t=" + Date.now(), { credentials: "same-origin", cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+  function jumpTo(id) {
+    var node = document.getElementById(id);
+    if (!node) return;
+    if (node.scrollIntoView) node.scrollIntoView({ block: "start", behavior: "auto" });
+  }
+  var LIVE = /foxvalleydailydigest\.com$/.test(location.hostname);
   function initTonight() {
     var box = $("[data-pk-tonight]"), list = $("[data-pk-tonight-list]"), title = $("[data-pk-tonight-title]");
     if (!box) return;
@@ -307,6 +320,286 @@
       });
       box.hidden = false;
       $$("[data-pk-tonight-town]").forEach(function (a) { a.addEventListener("click", function () { setTown(a.getAttribute("data-pk-tonight-town")); }); });
+    });
+  }
+
+  /* ---------- Winter snow-parking notice (reads the site's cached NWS / city alerts) ---------- */
+  var WINTER_EVENTS = {
+    "winter storm warning": 1, "winter storm advisory": 1, "winter weather advisory": 1,
+    "blizzard warning": 1, "snow squall warning": 1
+  };
+  function eventName(a) {
+    return String((a && (a.event || a.headline)) || "").toLowerCase().replace(/\s+/g, " ").trim();
+  }
+  function isWinterWx(a) {
+    if (!a) return false;
+    var name = eventName(a);
+    if (WINTER_EVENTS[name]) return true;
+    var k;
+    for (k in WINTER_EVENTS) { if (name.indexOf(k) === 0) return true; }
+    return false;
+  }
+  function isCitySnowBan(a) {
+    if (!a) return false;
+    var blob = ((a.headline || "") + " " + (a.detail || "") + " " + (a.city || "")).toLowerCase();
+    if (!/batavia|geneva|st\.?\s*charles/.test(blob)) return false;
+    return /parking ban|snow(?:-|\s+)parking|street parking ban|snow route(?:s)? parking/.test(blob);
+  }
+  function safeHttp(u) { return /^https:\/\//i.test(u || "") ? u : ""; }
+  function initSnowNotice() {
+    var box = $("[data-pk-snow]"), textEl = $("[data-pk-snow-text]"), links = $("[data-pk-snow-links]");
+    if (!box) return;
+    var test = !LIVE && /[?&]test-snow=1(?:&|$)/.test(location.search);
+    function show(msg, extras) {
+      if (textEl && msg) textEl.textContent = msg;
+      if (links) {
+        links.innerHTML = "";
+        (extras || []).forEach(function (x) {
+          if (!x || !safeHttp(x.url)) return;
+          var a = el("a", { href: safeHttp(x.url), target: "_blank", rel: "noopener noreferrer", text: x.label || "Official source" });
+          a.appendChild(el("span", { class: "vl-sr", text: " (opens in a new tab)" }));
+          if (links.childNodes.length) links.appendChild(document.createTextNode(" · "));
+          links.appendChild(a);
+        });
+        var rules = el("a", { href: "#pk-winter", text: "Winter & Snow Parking Rules" });
+        if (links.childNodes.length) links.appendChild(document.createTextNode(" · "));
+        links.appendChild(rules);
+      }
+      box.hidden = false;
+    }
+    if (test) {
+      show("Snow is in the forecast. Snow parking rules may be in effect — check your town's rules below.", []);
+      return;
+    }
+    getLiveJSON("../data/alerts.json").then(function (data) {
+      var list = (data && data.alerts) || [];
+      var now = Date.now();
+      var wx = list.filter(function (a) {
+        var exp = Date.parse(a.expires);
+        return isWinterWx(a) && !(exp && exp <= now);
+      });
+      var bans = list.filter(function (a) {
+        var exp = Date.parse(a.expires);
+        return isCitySnowBan(a) && !(exp && exp <= now) && safeHttp(a.url);
+      });
+      if (!wx.length && !bans.length) return;
+      var msg = "Snow is in the forecast. Snow parking rules may be in effect — check your town's rules below.";
+      var extras = [];
+      if (bans.length) {
+        msg = "A city has posted a snow parking-ban notice. Snow parking rules may be in effect — check the official notice and your town's rules below.";
+        bans.forEach(function (a) {
+          extras.push({ url: a.url, label: (a.source || a.city || "Official source") + ": " + (a.headline || "Parking notice") });
+        });
+      }
+      show(msg, extras);
+    });
+  }
+
+  /* ---------- Parking Impacts Right Now (corridors, city alerts, What's Being Built) ---------- */
+  var TOWN_FIND = /\b(batavia|geneva|st\.?\s*charles)\b/i;
+  var DOWNTOWN_FIND = /\b(downtown|wilson\s*st|batavia\s*ave|island\s*(ave|avenue)|river\s*st|water\s*st|state\s*st|third\s*st|3rd\s*st|second\s*st|2nd\s*st|fourth\s*st|main\s*st|illinois\s*(st|ave)|riverside|first\s*st|1st\s*st|first\s*ave|1st\s*ave|3rd\s*ave|houston\s*st|james\s*st|hamilton\s*st|peyton\s*st|cheever|ford\s*st|cedar\s*st|south\s*third)\b/i;
+  var IMPACT_FIND = /\b(no parking|parking (lot|garage|deck|ban|removed|restricted|restriction|impact)|lot clos|garage clos|street parking|full closur|street clos|road clos|roads? closed|closes?\b.{0,40}\bstreet|closed (to|for) (traffic|through))\b/i;
+  var HIGHWAY_ONLY = /\b(i-?88|i-?90|i-?355|i-?294|illinois tollway)\b/i;
+
+  function townFromText(s) {
+    var m = TOWN_FIND.exec(s || "");
+    if (!m) return "";
+    var v = m[1].toLowerCase().replace(/\./g, "").replace(/\s+/g, "-");
+    if (v.indexOf("charles") >= 0) return "st-charles";
+    return v;
+  }
+  function parseLooseDate(s) {
+    if (!s) return "";
+    var m = /(\d{4}-\d{2}-\d{2})/.exec(s);
+    if (m) return m[1];
+    var months = { jan: "01", january: "01", feb: "02", february: "02", mar: "03", march: "03", apr: "04", april: "04", may: "05", jun: "06", june: "06", jul: "07", july: "07", aug: "08", august: "08", sep: "09", sept: "09", september: "09", oct: "10", october: "10", nov: "11", november: "11", dec: "12", december: "12" };
+    var r = /\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.? (\d{1,2})(?:,?\s*(\d{4}))?/i.exec(s);
+    if (!r) return "";
+    var mo = months[r[1].toLowerCase().replace(/\./g, "")], year = r[3] || String((new Date()).getFullYear());
+    if (!mo) return "";
+    return year + "-" + mo + "-" + pad(+r[2]);
+  }
+  function inWindow(startIso, endIso, todayIso, untilIso) {
+    var start = startIso || endIso || "";
+    var end = endIso || startIso || "";
+    if (!start && !end) return true; /* ongoing, no dates: allow only if caller already decided it's current */
+    if (end && end < todayIso) return false;
+    if (start && start > untilIso) return false;
+    return true;
+  }
+  function formatRange(startIso, endIso) {
+    function lab(iso) {
+      if (!iso) return "";
+      var p = iso.split("-"); if (p.length !== 3) return iso;
+      var names = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+      return names[+p[1] - 1] + " " + (+p[2]) + ", " + p[0];
+    }
+    if (startIso && endIso && startIso !== endIso) return lab(startIso) + "–" + lab(endIso);
+    return lab(endIso || startIso);
+  }
+  function initImpactsNotice() {
+    var box = $("[data-pk-impacts]"), list = $("[data-pk-impacts-list]");
+    if (!box || !list) return;
+    var today = chicagoDate(0).iso, until = chicagoDate(7).iso;
+    var test = !LIVE && /[?&]test-impacts=1(?:&|$)/.test(location.search);
+    function addItem(items, rec) {
+      if (!rec || !safeHttp(rec.url) || !rec.what) return;
+      var town = rec.town || townFromText((rec.where || "") + " " + rec.what);
+      if (!town || !TOWNS[town]) return;
+      var start = rec.start || "", end = rec.end || "";
+      if (!inWindow(start, end, today, until)) return;
+      rec.town = town;
+      rec.sort = start || end || today;
+      items.push(rec);
+    }
+    function render(items) {
+      if (!items.length) return;
+      items.sort(function (a, b) {
+        if (a.sort !== b.sort) return a.sort < b.sort ? -1 : 1;
+        return ORDER.indexOf(a.town) - ORDER.indexOf(b.town);
+      });
+      list.innerHTML = "";
+      items.forEach(function (it) {
+        var where = (it.where || TOWNS[it.town]) + (it.spot ? " · " + it.spot : "");
+        var dates = formatRange(it.start, it.end);
+        var li = el("li", null, [
+          el("strong", { text: TOWNS[it.town] + ": " }),
+          it.what + (dates ? " (" + dates + ")" : "") + " "
+        ]);
+        li.appendChild(el("span", { class: "pk-impacts__where", text: where }));
+        var a = el("a", { href: safeHttp(it.url), target: "_blank", rel: "noopener noreferrer", text: it.source || "Official source" });
+        a.appendChild(el("span", { class: "vl-sr", text: " (opens in a new tab)" }));
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+      box.hidden = false;
+    }
+    if (test) {
+      render([{ town: "geneva", what: "Example street closure for testing only.", where: "Downtown Geneva", spot: "Third St.", start: today, end: until, url: "https://www.geneva.il.us/", source: "Test source" }]);
+      return;
+    }
+    Promise.all([
+      getLiveJSON("../data/corridors.json"),
+      getLiveJSON("../data/alerts.json"),
+      getLiveJSON("../data/building-projects.json"),
+      getLiveJSON("../data/municipal_alerts.json")
+    ]).then(function (res) {
+      var corridors = res[0], alerts = res[1], building = res[2], municipal = res[3];
+      var items = [];
+      function consider(text, detail, typ, url, source) {
+        var blob = (text || "") + " " + (detail || "");
+        if (!TOWN_FIND.test(blob)) return;
+        if (HIGHWAY_ONLY.test(blob) && !DOWNTOWN_FIND.test(blob) && !IMPACT_FIND.test(blob)) return;
+        var typL = String(typ || "").toLowerCase();
+        var isClose = typL === "closure" || typL === "closed" || typL === "fullclosure";
+        if (!isClose && !IMPACT_FIND.test(blob)) return;
+        if (!DOWNTOWN_FIND.test(blob) && !IMPACT_FIND.test(blob)) return;
+        var start = parseLooseDate(detail) || parseLooseDate(text);
+        var end = "";
+        var thru = /\bthrough\s+([^·\n]+)/i.exec(detail || text || "");
+        if (thru) end = parseLooseDate(thru[1]) || end;
+        if (!end && start) end = start;
+        addItem(items, {
+          what: (text || detail || "").replace(/\s+/g, " ").trim(),
+          where: text || "",
+          spot: DOWNTOWN_FIND.test(blob) ? (blob.match(DOWNTOWN_FIND) || [""])[0] : "",
+          start: start, end: end, url: url, source: source
+        });
+      }
+      var cid, c, i, it;
+      if (corridors && corridors.corridors) {
+        for (cid in corridors.corridors) {
+          if (!Object.prototype.hasOwnProperty.call(corridors.corridors, cid)) continue;
+          if (/^i\d/.test(cid)) continue; /* interstate corridors are not downtown parking */
+          c = corridors.corridors[cid] || {};
+          (c.items || []).forEach(function (it) {
+            if (!it || it.type === "traveltime") return;
+            consider(it.text, it.detail, it.type, it.url, it.source);
+          });
+        }
+      }
+      ((alerts && alerts.alerts) || []).forEach(function (a) {
+        var exp = Date.parse(a.expires);
+        if (exp && exp <= Date.now()) return;
+        if (isWinterWx(a)) return;
+        var blob = ((a.headline || "") + " " + (a.detail || "") + " " + (a.city || ""));
+        if (!IMPACT_FIND.test(blob) && !/\b(street|road)s?\s+closed\b/i.test(blob)) return;
+        if (!TOWN_FIND.test(blob)) return;
+        addItem(items, {
+          town: townFromText(blob),
+          what: a.headline || a.detail || "Street or parking notice",
+          where: a.city || "",
+          start: (a.posted || "").slice(0, 10),
+          end: (a.expires || "").slice(0, 10),
+          url: a.url,
+          source: a.source || "Official source"
+        });
+      });
+      ((building && building.projects) || []).forEach(function (pr) {
+        if (!pr) return;
+        var blob = [pr.name, pr.status, pr.summary, pr.address, pr.city].join(" ");
+        if (!TOWN_FIND.test(blob) && !TOWNS[pr.city]) return;
+        if (!IMPACT_FIND.test(blob)) return;
+        if (/finish(?:ed)?|complete(?:d)?|ended/.test(String(pr.status || "").toLowerCase()) && /20(2[0-5]|1\d)/.test(pr.status || "")) return;
+        /* only current or dated work that clearly affects parking or closes a downtown street */
+        if (!DOWNTOWN_FIND.test(blob) && !/\b(parking lot|public (lot|garage)|street parking)\b/i.test(blob)) return;
+        var start = parseLooseDate(pr.status) || parseLooseDate(pr.summary) || String(pr.updated || "").slice(0, 10);
+        var end = "";
+        var src = (pr.sources && pr.sources[0]) || {};
+        var url = src.url || src.href || "";
+        addItem(items, {
+          town: pr.city || townFromText(blob),
+          what: pr.name + (pr.status ? " — " + pr.status : ""),
+          where: pr.address || TOWNS[pr.city] || "",
+          spot: pr.address || "",
+          start: start, end: end, url: url, source: src.label || src.name || "What's Being Built source"
+        });
+      });
+      var water = municipal && municipal.tiles && municipal.tiles.water;
+      ((water && water.rows) || []).forEach(function (row) {
+        (row.reports || []).forEach(function (rep) {
+          var blob = [rep.title, rep.text, rep.label, row.city].join(" ");
+          if (!IMPACT_FIND.test(blob) && !/\b(street|road)s?\s+closed\b/i.test(blob)) return;
+          addItem(items, {
+            town: row.city || townFromText(blob),
+            what: rep.title || rep.text || "Street or parking notice",
+            where: TOWNS[row.city] || row.city || "",
+            start: (rep.posted || rep.date || "").toString().slice(0, 10),
+            url: rep.url || rep.link || row.link,
+            source: rep.source || row.link_label || "Official source"
+          });
+        });
+      });
+      /* Dedupe by what+town+url */
+      var seen = {}, uniq = [];
+      items.forEach(function (it) {
+        var key = (it.town || "") + "|" + (it.what || "") + "|" + (it.url || "");
+        if (seen[key]) return; seen[key] = 1; uniq.push(it);
+      });
+      render(uniq);
+    });
+  }
+
+  /* Instant jumps (no smooth scroll) */
+  function initJumps() {
+    function onJump(ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+      if (!a || a.getAttribute("target")) return;
+      var id = (a.getAttribute("href") || "").replace("#", "");
+      if (!id || !document.getElementById(id)) return;
+      ev.preventDefault();
+      if (history && history.replaceState) {
+        try { history.replaceState(null, "", "#" + id); } catch (e) { location.hash = id; }
+      } else { location.hash = id; }
+      jumpTo(id);
+    }
+    var nav = $("nav.pk-jump");
+    if (nav) nav.addEventListener("click", onJump);
+    root.addEventListener("click", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      if (href === "#top" || href === "#pk-winter" || href === "#pk-tips" || href === "#pk-map" || href === "#correction" || href === "#pk-about") onJump(ev);
     });
   }
 
@@ -372,9 +665,12 @@
     initMap();
     setTown(state.town);
     initTonight();
-    if (spot) { setTimeout(function () { openSpot(spot.id, false); var c = document.getElementById("pk-" + spot.id); if (c && c.scrollIntoView) c.scrollIntoView({ block: "start" }); }, 80); }
-    else if (hash === "pk-tips" || hash === "correction" || hash === "pk-map" || hash === "pk-about") {
-      setTimeout(function () { var t = document.getElementById(hash); if (t && t.scrollIntoView) t.scrollIntoView({ block: "start" }); }, 80);
+    initSnowNotice();
+    initImpactsNotice();
+    initJumps();
+    if (spot) { setTimeout(function () { openSpot(spot.id, false); jumpTo("pk-" + spot.id); }, 80); }
+    else if (hash === "pk-tips" || hash === "pk-winter" || hash === "correction" || hash === "pk-map" || hash === "pk-about") {
+      setTimeout(function () { jumpTo(hash); }, 80);
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

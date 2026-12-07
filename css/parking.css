@@ -1,3 +1,5 @@
+/* Instant in-page jumps on this page (the site-wide stylesheet uses smooth scroll). */
+html:has(body.pk-page) { scroll-behavior: auto; }
 /* Fox Valley Daily Digest: Downtown Parking Guide (/parking/). Builds on css/neighbors.css, css/babysitter.css and
    css/volunteer.css (nb-*, vl-*, bs-*). The map matches the Events Map (css/events.css). No smooth scroll (body.nb-page).
    The fixed header is cleared by .section--first. */
@@ -9,15 +11,15 @@
 .pk-notice__main { color: var(--navy); }
 .pk-notice__date { margin-top: 0.3rem !important; font-size: 0.88rem !important; color: var(--muted); }
 .pk-tonight { margin: 0 0 1rem; padding: 0.8rem 1rem; border: 2px solid var(--navy); border-left-width: 8px; border-radius: var(--radius-sm, 8px); background: var(--paper); max-width: 46rem; }
-.pk-tonight[hidden], .pk-panel[hidden], .pk-tipspanel[hidden], .pk-card[hidden], .pk-empty[hidden], .pk-thanks[hidden], .pk-form[hidden], .pk-map-empty[hidden], .pk-map-fail[hidden] { display: none; }
+.pk-tonight[hidden], .pk-snow[hidden], .pk-impacts[hidden], .pk-panel[hidden], .pk-tipspanel[hidden], .pk-card[hidden], .pk-empty[hidden], .pk-thanks[hidden], .pk-form[hidden], .pk-map-empty[hidden], .pk-map-fail[hidden] { display: none; }
 .pk-tonight__title { margin: 0 0 0.3rem; font: 700 1.05rem/1.3 var(--font-display); color: var(--navy); }
 .pk-tonight__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
 .pk-tonight__list li { font: 400 0.95rem/1.45 var(--font-ui); }
 .pk-tonight__list a { color: var(--navy); font-weight: 700; }
-.pk-jump { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 44rem; }
+.pk-jump { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 44rem; }
 .pk-section { margin: 0 0 1.6rem; }
 .pk-section > .hn-sub:first-child { margin-top: 1.4rem; }
-#pk-map, #pk-tips, #correction, #pk-about { scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem); }
+#pk-map, #pk-tips, #pk-winter, #correction, #pk-about { scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem); }
 
 /* Tabs: instant switching */
 .pk-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin: 0.4rem 0 0.8rem; }
@@ -29,6 +31,23 @@
 .pk-tab--st-charles { --pk-town-sel: var(--pk-stc); }
 .pk-tab:focus-visible { outline: none; box-shadow: var(--focus); }
 .pk-filters { margin-top: 0; }
+.pk-filters .vl-filter { align-items: stretch; }
+.pk-filters .vl-filter .nb-filter__btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 8.5rem;
+  min-width: 8.5rem;
+  max-width: 100%;
+  min-height: 44px;
+  height: auto;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font: 700 0.88rem/1.2 var(--font-ui);
+  text-align: center;
+  white-space: normal;
+}
 .pk-filter-note { margin: 0 0 0.5rem; font-size: 0.85rem; color: var(--muted); max-width: 46rem; }
 .pk-status { margin: 0.3rem 0 0.5rem; }
 
@@ -100,6 +119,23 @@
 .pk-card__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin: 0; font-size: 0.82rem; }
 .pk-card__src, .pk-card__fix { color: var(--muted); text-decoration: underline; }
 
+/* Snow notice and construction / closure impacts (shown only when data supports them) */
+.pk-snow, .pk-impacts { margin: 0 0 1rem; padding: 0.8rem 1rem; border-radius: var(--radius-sm, 8px); max-width: 46rem; }
+.pk-snow { border: 2px solid var(--navy); border-left-width: 8px; background: #E8EEF6; color: var(--navy); }
+.pk-impacts { border: 2px solid var(--navy); border-left-width: 8px; background: #FFF7E3; color: var(--navy); }
+.pk-snow__title, .pk-impacts__title { margin: 0 0 0.3rem; font: 700 1.05rem/1.3 var(--font-display); color: var(--navy); }
+.pk-snow__text, .pk-impacts__list, .pk-snow__links { margin: 0; font: 400 0.95rem/1.45 var(--font-ui); }
+.pk-snow__links { margin-top: 0.35rem; }
+.pk-snow__links a, .pk-impacts__list a { color: var(--navy); font-weight: 700; }
+.pk-impacts__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.pk-impacts__list li { font: 400 0.95rem/1.45 var(--font-ui); }
+.pk-impacts__where { display: block; color: var(--muted); font-size: 0.88rem; }
+.pk-winter-intro { margin: 0 0 0.7rem; color: var(--muted); font-size: 0.95rem; max-width: 46rem; }
+.pk-winter-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; align-items: stretch; }
+.pk-winter-card { margin: 0; max-width: none; min-width: 0; height: 100%; display: flex; flex-direction: column; }
+.pk-winter__alerts { margin: 0.15rem 0 0; font: 700 0.92rem/1.4 var(--font-ui); }
+.pk-winter__alerts a { color: var(--navy); }
+
 /* Event tips and winter rules */
 .pk-tips-intro { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.95rem; }
 .pk-tipbox { margin: 0 0 1rem; padding: 0.9rem 1rem 1rem; background: var(--paper); border: 1px solid var(--card-border); border-left: 6px solid var(--gold); border-radius: var(--radius-sm, 10px); max-width: 52rem; }
@@ -124,6 +160,7 @@
   .pk-mapcol { position: static; }
   .pk-listcol { max-height: none; overflow: visible; padding-right: 0; }
   .pk-map { height: 56vh; min-height: 340px; }
+  .pk-winter-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 700px) {
   .pk-jump { grid-template-columns: minmax(0, 1fr); }
@@ -131,6 +168,7 @@
   .pk-tab__n { display: none; }
   .pk-card__facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .pk-card__facts dt { margin-top: 0.3rem; }
+  .pk-filters .vl-filter .nb-filter__btn { flex: 1 1 calc(50% - 0.4rem); min-width: 7.25rem; max-width: calc(50% - 0.2rem); }
 }
 @media (prefers-reduced-motion: reduce) { .pk-map__hint { transition: none; } }
 
