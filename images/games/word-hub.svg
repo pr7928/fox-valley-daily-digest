@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" role="img" aria-label="Fox Valley Word of the Day">
+  <rect width="640" height="480" fill="#0B3D5C"/>
+  <rect y="298" width="640" height="182" fill="#07283C"/>
+  <rect y="294" width="640" height="8" fill="#C9A227"/>
+  <g font-family="Outfit, Source Sans 3, Arial, sans-serif" font-weight="700" text-anchor="middle">
+    <rect x="97" y="118" width="86" height="86" rx="8" fill="#2E7D4F"/><text x="140" y="178" font-size="52" fill="#fff">L</text>
+    <rect x="193" y="118" width="86" height="86" rx="8" fill="#C9A227"/><text x="236" y="178" font-size="52" fill="#07283C">O</text>
+    <rect x="289" y="118" width="86" height="86" rx="8" fill="#5b6570"/><text x="332" y="178" font-size="52" fill="#fff">C</text>
+    <rect x="385" y="118" width="86" height="86" rx="8" fill="#2E7D4F"/><text x="428" y="178" font-size="52" fill="#fff">A</text>
+    <rect x="481" y="118" width="86" height="86" rx="8" fill="#C9A227"/><text x="524" y="178" font-size="52" fill="#07283C">L</text>
+    <text x="320" y="246" font-size="22" fill="#F7F3EB">FOX VALLEY WORD OF THE DAY</text>
+    <text x="320" y="274" font-size="16" fill="#E0C45A">A new local word every morning</text>
+  </g>
+</svg>

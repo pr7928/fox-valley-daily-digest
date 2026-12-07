@@ -1,0 +1,103 @@
+/* Fox Valley Word of the Day (/games/word/). Loaded only on this page. */
+.wd-wrap { padding-bottom: 2.5rem; }
+.wd-crumbs { margin: 0 0 0.75rem; font: 600 0.85rem/1.4 var(--font-ui); color: var(--muted); }
+.wd-crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--navy); }
+.wd-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 1.25rem; align-items: end; }
+.wd-kicker { margin: 0; }
+.wd-title { margin: 0.2rem 0 0; }
+.wd-lead { max-width: 38rem; margin: 0.55rem 0 0; font-size: 1.05rem; line-height: 1.55; color: var(--muted); }
+.wd-tools { display: flex; flex-wrap: wrap; gap: 0.45rem; justify-content: flex-end; }
+.wd-iconbtn {
+  min-width: 44px; min-height: 44px; padding: 0 0.75rem; border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm); background: var(--paper); color: var(--navy);
+  font: 700 0.85rem/1 var(--font-ui); cursor: pointer;
+}
+.wd-iconbtn:hover { border-color: var(--gold); }
+.wd-iconbtn:focus-visible { outline: none; box-shadow: var(--focus); }
+.wd-iconbtn[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+.wd-stats { display: grid; grid-template-columns: repeat(4, minmax(4.2rem, 1fr)); gap: 0.45rem; margin: 1rem 0 0; }
+.wd-stats > div {
+  padding: 0.5rem 0.4rem; text-align: center; background: var(--paper);
+  border: 1px solid var(--card-border); border-radius: var(--radius-sm);
+}
+.wd-stats dt { font: 600 0.68rem/1.2 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.wd-stats dd { margin: 0.15rem 0 0; font: 700 1.35rem/1.1 var(--font-ui); color: var(--navy); }
+
+.wd-board-wrap { margin: 1.25rem auto 0; width: min(100%, 22rem); }
+.wd-board { display: grid; gap: 0.32rem; }
+.wd-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.32rem; }
+.wd-tile {
+  aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;
+  background: var(--paper); border: 2px solid #cfc8bb; border-radius: 4px;
+  font: 700 clamp(1.15rem, 6vw, 1.85rem)/1 var(--font-ui); text-transform: uppercase;
+  color: var(--ink); user-select: none;
+}
+.wd-tile.is-filled { border-color: #9aa3a8; animation: wd-pop 0.08s ease-out; }
+.wd-tile.is-correct { background: #2E7D4F; border-color: #2E7D4F; color: #fff; }
+.wd-tile.is-present { background: var(--gold); border-color: var(--gold); color: var(--navy-deep); }
+.wd-tile.is-absent { background: #5b6570; border-color: #5b6570; color: #fff; }
+.wd-tile.is-flip { animation: wd-flip 0.45s ease; }
+@keyframes wd-pop { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes wd-flip { 0% { transform: rotateX(0); } 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .wd-tile.is-filled, .wd-tile.is-flip { animation: none; }
+}
+
+.wd-msg { min-height: 1.6rem; margin: 0.85rem 0 0; text-align: center; font: 600 0.95rem/1.4 var(--font-ui); color: var(--navy); }
+.wd-msg.is-error { color: #8a1f1f; }
+
+.wd-kbd { margin: 0.6rem auto 0; width: min(100%, 31rem); }
+.wd-kbd__row { display: flex; justify-content: center; gap: 0.28rem; margin-bottom: 0.28rem; }
+.wd-key {
+  flex: 1 1 0; max-width: 2.7rem; min-height: 3rem; padding: 0; border: 0; border-radius: 5px;
+  background: #d9d3c7; color: var(--ink); font: 700 0.82rem/1 var(--font-ui); text-transform: uppercase;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.wd-key:hover { filter: brightness(0.97); }
+.wd-key:focus-visible { outline: none; box-shadow: var(--focus); }
+.wd-key--wide { flex: 1.7 1 0; max-width: 4.8rem; font-size: 0.72rem; letter-spacing: 0.02em; }
+.wd-key.is-correct { background: #2E7D4F; color: #fff; }
+.wd-key.is-present { background: var(--gold); color: var(--navy-deep); }
+.wd-key.is-absent { background: #5b6570; color: #fff; }
+
+.wd-result {
+  margin: 1.25rem 0 0; padding: 1.1rem 1.15rem 1.2rem; background: var(--paper);
+  border: 1px solid var(--card-border); border-radius: var(--radius);
+  box-shadow: 0 10px 26px rgba(11, 61, 92, 0.07);
+}
+.wd-result[hidden] { display: none; }
+.wd-result__top { display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; align-items: center; justify-content: space-between; }
+.wd-verdict { margin: 0; font-family: var(--font-display); font-size: 1.45rem; color: var(--navy); }
+.wd-answer { margin: 0.65rem 0 0; font-size: 1.15rem; }
+.wd-answer strong { letter-spacing: 0.12em; }
+.wd-blurb { margin: 0.45rem 0 0; line-height: 1.55; }
+.wd-blurb a { color: var(--navy); font-weight: 600; }
+.wd-next { margin: 0.7rem 0 0; color: var(--muted); font-size: 0.95rem; }
+.wd-next strong { color: var(--navy); font-variant-numeric: tabular-nums; }
+
+.wd-section { margin-top: 2rem; }
+.wd-section__title { margin: 0 0 0.7rem; font-family: var(--font-display); font-size: 1.45rem; color: var(--navy); }
+.wd-how { margin: 0; padding-left: 1.15rem; }
+.wd-how li { margin: 0 0 0.45rem; line-height: 1.5; }
+
+.wd-modal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 1rem; background: rgba(7, 40, 60, 0.46); }
+.wd-modal[hidden] { display: none; }
+.wd-modal__card {
+  width: min(100%, 24rem); max-height: calc(100vh - 2rem); overflow: auto; background: var(--paper);
+  border-radius: var(--radius); padding: 1.2rem 1.2rem 1.35rem; box-shadow: 0 18px 48px rgba(7, 40, 60, 0.28);
+}
+.wd-modal__top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.wd-modal__title { margin: 0; font-family: var(--font-display); font-size: 1.35rem; color: var(--navy); }
+.wd-dist { display: grid; gap: 0.3rem; margin: 1rem 0 0; }
+.wd-dist__row { display: grid; grid-template-columns: 1.2rem minmax(0, 1fr); gap: 0.45rem; align-items: center; font: 600 0.9rem/1 var(--font-ui); }
+.wd-dist__bar { height: 1.35rem; min-width: 1.35rem; background: var(--navy); color: #fff; border-radius: 3px; display: flex; align-items: center; justify-content: flex-end; padding: 0 0.4rem; font-size: 0.8rem; }
+.wd-dist__bar.is-zero { background: #cfc8bb; color: var(--ink); justify-content: center; }
+.wd-dist__bar.is-win { background: #2E7D4F; }
+
+@media (max-width: 640px) {
+  .wd-head { grid-template-columns: 1fr; }
+  .wd-tools { justify-content: flex-start; }
+  .wd-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .wd-key { min-height: 2.85rem; }
+}
