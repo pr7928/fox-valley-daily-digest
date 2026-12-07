@@ -21,8 +21,8 @@ declare(strict_types=1);
 require_once __DIR__ . '/profiles-lib.php';   // volunteer-lib + legal-consent + gtk_* text helpers
 
 const HAPPYHOUR_PREVIEW_ONLY = false;         // live: intake is open; every row is still stored held
-const HAPPYHOUR_WEBHOOK_ENABLED = false;      // true = wake the reader-submissions routine (event happyhour.submitted) once per finished row
-const HAPPYHOUR_NTFY_ENABLED = false;         // true = push Paul a notification on a new submission
+const HAPPYHOUR_WEBHOOK_ENABLED = true;       // wake the reader-submissions routine (event happyhour.submitted) once per finished row; never for TEST or preview
+const HAPPYHOUR_NTFY_ENABLED = true;          // push Paul a notification on a new owner submission (not TEST)
 const HAPPYHOUR_FEED_ENABLED = false;         // reserved: nothing is ever published straight from the database
 const HAPPYHOUR_TOWNS = ['batavia' => 'Batavia', 'geneva' => 'Geneva', 'st-charles' => 'St. Charles'];
 const HAPPYHOUR_STATUSES = ['held', 'approved', 'rejected'];
