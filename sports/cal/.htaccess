@@ -1,6 +1,10 @@
 Options -Indexes
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# webcal:// and other plain HTTP fetches must land on HTTPS (Google, Outlook, Apple).
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://foxvalleydailydigest.com%{REQUEST_URI} [R=301,L]
 RewriteRule ^([a-z0-9-]+)\.ics$ ics.php?t=$1 [L,QSA]
 </IfModule>
 <Files "calendars.json">

@@ -583,13 +583,20 @@
     function show() {
       var c = CAL.filter(function (x) { return x.k === selL.value; })[0];
       if (!c) { out.innerHTML = '<p class="sp-sub">Choose a school, sport and level to get its calendar.</p>'; return; }
-      var https = base + c.k + '.ics', webcal = https.replace(/^https?:/, 'webcal:');
+      var https = (base + c.k + '.ics').replace(/^http:\/\//, 'https://');
+      if (https.slice(0, 2) === '//') https = 'https:' + https;
+      var webcal = https.replace(/^https:/, 'webcal:');
       var name = short(c.s) + ' ' + c.sp + ' (' + c.lv + ')';
+      var gcal = 'https://calendar.google.com/calendar/render?cid=' + encodeURIComponent(https);
+      var outlook = 'https://outlook.live.com/calendar/0/addfromweb?url=' + encodeURIComponent(https) + '&name=' + encodeURIComponent(name);
       out.innerHTML = '<p class="sp-follow-name"><strong>' + esc(name) + '</strong> <span class="sp-src">' + c.n + ' games and meets this school year, ' + c.up + ' still to come</span></p>' +
-        '<p class="sp-follow-btns"><a class="btn btn--gold" href="' + esc(webcal) + '">Subscribe (iPhone, Mac, Outlook)</a>' +
-        '<a class="btn btn--gold" href="https://calendar.google.com/calendar/render?cid=' + encodeURIComponent(webcal) + '" target="_blank" rel="noopener">Add to Google Calendar</a>' +
-        '<a class="btn btn--gold" href="' + esc(https) + '?dl=1" download>Download .ics</a></p>' +
-        '<p class="sp-sub">Subscribing keeps the calendar up to date on its own. A downloaded file is a one-time copy. <button type="button" class="sp-linkbtn" data-sp-copycal="' + esc(https) + '">Copy calendar link</button></p>';
+        '<p class="sp-follow-btns">' +
+        '<a class="btn btn--gold" href="' + esc(webcal) + '">Subscribe (Apple or Outlook)</a>' +
+        '<a class="btn btn--gold" href="' + esc(gcal) + '" target="_blank" rel="noopener">Add to Google Calendar</a>' +
+        '<a class="btn btn--gold" href="' + esc(outlook) + '" target="_blank" rel="noopener">Add to Outlook.com</a>' +
+        '<a class="btn btn--gold" href="' + esc(https) + '?dl=1" download="' + esc(c.k) + '.ics">Download .ics</a>' +
+        '<button type="button" class="btn btn--gold" data-sp-copycal="' + esc(https) + '">Copy link</button></p>' +
+        '<p class="sp-follow-hint">If Subscribe doesn’t open an app (common in Chrome on Windows), copy the link and paste it into Outlook, Apple Calendar, or Google Calendar under “From URL.” A downloaded file is a one-time copy; a subscription stays up to date.</p>';
     }
     selT.addEventListener('change', schools); selS.addEventListener('change', sports); selP.addEventListener('change', levels); selL.addEventListener('change', show);
     out.addEventListener('click', function (e) {
