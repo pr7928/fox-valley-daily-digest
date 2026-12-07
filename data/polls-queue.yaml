@@ -32,3 +32,17 @@ polls:
         logo_tried: "2026-12-03"
     note: One vote per person. This is a fun community poll, not a scientific survey. Shops listed are real Geneva cafés.
 
+  - id: stcharles-dining-streets-2026-12-14
+    question: Should downtown St. Charles close more streets for outdoor dining?
+    city: St. Charles
+    opens: "2026-12-14T05:00:00"
+    closes: "2026-12-20T23:59:59"
+    options:
+      - id: yes-more
+        label: Yes, more often
+      - id: weekends
+        label: Yes, but only on weekends
+      - id: no-keep
+        label: No, keep it as it is
+    note: One vote per person. This is a fun community poll, not a scientific survey.
+

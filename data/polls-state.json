@@ -1,6 +1,6 @@
 {
-  "status": "teaser",
-  "generated_at": "2026-12-06T04:49:26",
+  "status": "open",
+  "generated_at": "2026-12-07T05:00:00",
   "poll": {
     "id": "coffee-geneva-2026-12-07",
     "question": "Best coffee shop in Geneva?",
@@ -41,7 +41,7 @@
       }
     ],
     "note": "One vote per person. This is a fun community poll, not a scientific survey. Shops listed are real Geneva cafés.",
-    "status": "teaser"
+    "status": "open"
   },
   "previous": null
 }

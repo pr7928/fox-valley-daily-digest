@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-06T04:38:26-06:00",
+  "generated": "2026-12-07T04:26:58-06:00",
   "timezone": "America/Chicago",
   "latest": {
-    "date": "2026-12-06",
-    "dateLabel": "Sunday, December 6, 2026",
+    "date": "2026-12-07",
+    "dateLabel": "Monday, December 7, 2026",
     "edition": "v1",
     "sections": {
       "impacts": {
@@ -11,8 +11,8 @@
         "page": 9,
         "cities": {
           "batavia": 9,
-          "geneva": 22,
-          "stcharles": 33
+          "geneva": 21,
+          "stcharles": 32
         }
       },
       "schools": {
@@ -20,8 +20,8 @@
         "page": 9,
         "cities": {
           "batavia": 9,
-          "geneva": 22,
-          "stcharles": 33
+          "geneva": 21,
+          "stcharles": 32
         }
       },
       "business": {
@@ -29,8 +29,8 @@
         "page": 13,
         "cities": {
           "batavia": 13,
-          "geneva": 23,
-          "stcharles": 36
+          "geneva": 22,
+          "stcharles": 35
         }
       },
       "events": {
@@ -38,7 +38,7 @@
         "page": 14,
         "cities": {
           "batavia": 14,
-          "geneva": 24,
+          "geneva": 23,
           "stcharles": 37
         }
       },
@@ -47,8 +47,8 @@
         "page": 15,
         "cities": {
           "batavia": 15,
-          "geneva": 26,
-          "stcharles": 39
+          "geneva": 25,
+          "stcharles": 38
         }
       },
       "localbiz": {
@@ -56,8 +56,8 @@
         "page": 16,
         "cities": {
           "batavia": 16,
-          "geneva": 27,
-          "stcharles": 40
+          "geneva": 26,
+          "stcharles": 39
         }
       },
       "parks": {
@@ -65,17 +65,17 @@
         "page": 16,
         "cities": {
           "batavia": 16,
-          "geneva": 27,
-          "stcharles": 40
+          "geneva": 26,
+          "stcharles": 39
         }
       },
       "library": {
         "title": "Library Happenings",
-        "page": 17,
+        "page": 16,
         "cities": {
-          "batavia": 17,
-          "geneva": 28,
-          "stcharles": 41
+          "batavia": 16,
+          "geneva": 27,
+          "stcharles": 40
         }
       },
       "forest": {
@@ -92,32 +92,32 @@
       "schools": {
         "title": "School Happenings",
         "url": "sections/schools.html",
-        "items": 129
+        "items": 136
       },
       "business": {
         "title": "City Business",
         "url": "sections/city-business.html",
-        "items": 23
+        "items": 25
       },
       "events": {
         "title": "City Events",
         "url": "sections/city-events.html",
-        "items": 11
+        "items": 8
       },
       "trending": {
         "title": "Trending News",
         "url": "sections/trending-news.html",
-        "items": 15
+        "items": 11
       },
       "localbiz": {
         "title": "Local Business Happenings",
         "url": "sections/local-business.html",
-        "items": 14
+        "items": 12
       },
       "parks": {
         "title": "Park District Happenings",
         "url": "sections/parks.html",
-        "items": 2
+        "items": 1
       },
       "library": {
         "title": "Library Happenings",
@@ -127,7 +127,7 @@
       "forest": {
         "title": "Forest Preserve Happenings",
         "url": "sections/forest-preserve.html",
-        "items": 7
+        "items": 6
       },
       "attractions": {
         "title": "Attractions",
@@ -138,7 +138,7 @@
       "kane": {
         "title": "Kane County Happenings",
         "url": "sections/kane-county.html",
-        "items": 25
+        "items": 26
       },
       "illaws": {
         "title": "New Illinois Laws",
