@@ -178,7 +178,7 @@
     });
     return html;
   }
-  /* Hide past items on the baked markup, then reveal a Next up fallback if a town is empty. */
+  /* Drop past items from the baked markup, then reveal a Next up fallback if a town is empty. */
   function pruneWeekend(card, today) {
     if (!card) return;
     today = today || chicagoToday();
@@ -188,13 +188,14 @@
       var items = town.querySelectorAll('li[data-sx-kind="weekend"]');
       for (var j = 0; j < items.length; j++) {
         var iso = items[j].getAttribute("data-date") || "";
-        if (!iso || iso < today) items[j].hidden = true;
+        if (!iso || iso < today) items[j].remove();
         else { items[j].hidden = false; visible++; }
       }
       var nexts = town.querySelectorAll('li[data-sx-kind="next"]');
       for (var k = 0; k < nexts.length; k++) {
         var day = nexts[k].getAttribute("data-date") || "";
-        if (visible === 0 && shownNext === 0 && day && day >= today) {
+        if (!day || day < today) { nexts[k].remove(); continue; }
+        if (visible === 0 && shownNext === 0) {
           nexts[k].hidden = false;
           shownNext++;
         } else nexts[k].hidden = true;
