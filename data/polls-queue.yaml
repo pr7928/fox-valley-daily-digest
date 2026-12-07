@@ -7,7 +7,7 @@ polls:
     city: Geneva
     icons: business
     opens: "2026-12-07T05:00:00"
-    closes: "2026-12-13T23:59:59"
+    closes: "2026-12-13T04:00:00"
     options:
       - id: five-hoek
         label: Five & Hoek Coffee
@@ -35,8 +35,8 @@ polls:
   - id: stcharles-dining-streets-2026-12-14
     question: Should downtown St. Charles close more streets for outdoor dining?
     city: St. Charles
-    opens: "2026-12-14T05:00:00"
-    closes: "2026-12-20T23:59:59"
+    opens: "2026-12-13T04:00:00"
+    closes: "2026-12-20T04:00:00"
     options:
       - id: yes-more
         label: Yes, more often

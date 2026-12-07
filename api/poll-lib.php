@@ -270,7 +270,9 @@ function poll_window_status(array $poll): string {
     if ($now < $opens) {
         return 'teaser';
     }
-    if ($now <= $closes) {
+    // Close is exclusive so a poll that closes at Sunday 4:00 AM hands off
+    // to the next poll that opens at the same moment.
+    if ($now < $closes) {
         return 'open';
     }
     return 'closed';

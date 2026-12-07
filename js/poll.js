@@ -167,7 +167,7 @@
         if (!poll) throw new Error("bad payload");
         if (poll.status && poll.status !== "open") {
           stop(ctrl);
-          setMsg(ctrl, "Voting has closed. Final results are published Monday morning.");
+          setMsg(ctrl, "Voting has closed. Final results are published Sunday morning.");
           return;
         }
         if (poll.results) {
@@ -233,7 +233,7 @@
     var legal = card.querySelector(".legal-agree-note");
     if (legal) legal.hidden = true;
     var foot = card.querySelector(".poll-card__foot span");
-    if (foot) foot.textContent = "One vote each · Final results Monday";
+    if (foot) foot.textContent = "One vote each · Final results Sunday morning";
     card.setAttribute("data-poll-state", "voted");
     card.classList.add("is-voted");
   }
