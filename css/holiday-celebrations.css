@@ -12,6 +12,12 @@ body.hc-page .page-shell > .main-col,
 body.hc-page .page-shell:not(.page-shell--section) > .main-col { display: block; grid-column: 1; grid-row: 2; min-width: 0; }
 body.hc-page .page-shell > .sidebar,
 body.hc-page .page-shell:not(.page-shell--section) > .sidebar { grid-column: 2; grid-row: 2; min-width: 0; align-self: start; margin-top: 0; }
+/* The sponsor band already clears the sticky header, so the first section
+   only needs a short gap above the kicker. Scoped to this page (same as Around the Valley). */
+body.hc-page .fv-sponsor-band + .section--first { padding-top: 1.4rem; }
+@media (max-width: 720px) {
+  body.hc-page .fv-sponsor-band + .section--first { padding-top: 1.1rem; }
+}
 @media (max-width: 1023px) {
   body.hc-page .page-shell,
   body.hc-page .page-shell:not(.page-shell--section) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; row-gap: 1.5rem; }
