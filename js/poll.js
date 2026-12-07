@@ -1,6 +1,7 @@
 /* Fox Valley Daily Digest — weekly poll: voting + live results.
    The vote form already works without this file (POST + redirect). With it:
-   - the live Top 3 and every choice's percent load from /api/status.php,
+   - the live Top 3 and every choice's vote count load from /api/status.php,
+   - the leading count (ties included) pulses red, unless reduced motion is on,
    - they refresh every 5 minutes (no page reload), pause while the tab is hidden,
      catch up when the tab returns, and keep the last numbers if a fetch fails,
    - voting happens in place and the full choice list stays visible,
@@ -233,26 +234,60 @@
 
 
   /* ---------------------------------------------------------------- rendering */
+  function optionVotes(o, total) {
+    if (o && o.count != null && isFinite(Number(o.count))) {
+      return Math.max(0, Math.round(Number(o.count)));
+    }
+    var pct = Number(o && o.percent) || 0;
+    return total ? Math.max(0, Math.round((pct / 100) * total)) : 0;
+  }
+
+  function voteLabel(n) {
+    return n + (n === 1 ? " vote" : " votes");
+  }
+
+  function leadingVoteCount(results) {
+    var total = Number(results.total) || 0;
+    var opts = results.options || [];
+    var max = 0;
+    for (var i = 0; i < opts.length; i++) {
+      var c = optionVotes(opts[i], total);
+      if (c > max) max = c;
+    }
+    return max;
+  }
+
+  function optionById(results, id) {
+    var opts = (results && results.options) || [];
+    for (var i = 0; i < opts.length; i++) if (opts[i].id === id) return opts[i];
+    return null;
+  }
+
   function renderTop3(root, results) {
     var list = root.querySelector("[data-poll-top3]");
     var msg = root.querySelector("[data-poll-msg]");
     if (!list) return;
     while (list.firstChild) list.removeChild(list.firstChild);
     var top = results.top3 || [];
-    if (!results.total || !top.length) {
+    var total = Number(results.total) || 0;
+    var lead = leadingVoteCount(results);
+    if (!total || !top.length) {
       if (msg) { msg.hidden = false; msg.textContent = "No votes yet. Be the first to vote!"; }
       return;
     }
     if (msg) msg.hidden = true;
     for (var i = 0; i < top.length; i++) {
       var t = top[i], pct = Math.max(0, Math.min(100, Number(t.percent) || 0));
-      var li = el("li", "poll-top3__item poll-top3__item--" + t.rank);
+      var votes = optionVotes(optionById(results, t.id) || t, total);
+      var isLead = lead > 0 && votes === lead;
+      var li = el("li", "poll-top3__item poll-top3__item--" + t.rank + (isLead ? " is-leader" : ""));
       li.appendChild(el("span", "poll-rank", String(t.rank)));
       li.appendChild(logoFor(t.id, t.label));
       var main = el("span", "poll-top3__main");
       var row = el("span", "poll-top3__row");
       row.appendChild(el("span", "poll-top3__name", t.label));
-      row.appendChild(el("span", "poll-top3__pct", Math.round(pct) + "%"));
+      var countEl = el("span", "poll-top3__pct" + (isLead ? " poll-opt__votes--lead" : ""), voteLabel(votes));
+      row.appendChild(countEl);
       main.appendChild(row);
       var track = el("span", "poll-bar__track");
       track.setAttribute("aria-hidden", "true");
@@ -270,6 +305,7 @@
     if (live) live.hidden = false;
     renderTop3(root, results);
     var total = Number(results.total) || 0;
+    var lead = leadingVoteCount(results);
     var totalEl = root.querySelector("[data-poll-total]");
     if (totalEl) totalEl.textContent = total + (total === 1 ? " vote" : " votes") + " ·";
     var updEl = root.querySelector("[data-poll-updated]");
@@ -280,12 +316,20 @@
     var opts = results.options || [];
     for (var i = 0; i < opts.length; i++) {
       var o = opts[i], pct = Math.max(0, Math.min(100, Number(o.percent) || 0));
+      var votes = optionVotes(o, total);
+      var isLead = lead > 0 && votes === lead;
       var rows = root.querySelectorAll('[data-opt-id="' + o.id + '"]');
       for (var k = 0; k < rows.length; k++) {
         var p = rows[k].querySelector("[data-opt-pct]");
-        if (p) p.textContent = total ? Math.round(pct) + "%" : "";
+        if (p) {
+          p.textContent = total ? voteLabel(votes) : "";
+          if (isLead) p.classList.add("poll-opt__votes--lead");
+          else p.classList.remove("poll-opt__votes--lead");
+        }
         var f = rows[k].querySelector("[data-opt-fill]");
         if (f) f.style.width = (total ? pct : 0) + "%";
+        if (isLead) rows[k].classList.add("is-leader");
+        else rows[k].classList.remove("is-leader");
         if (rank[o.id]) rows[k].setAttribute("data-rank", String(rank[o.id]));
         else rows[k].removeAttribute("data-rank");
       }
