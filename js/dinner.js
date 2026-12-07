@@ -19,8 +19,13 @@
   var svg = $('dn-wheel'), spinBtn = $('dn-spin'), againBtn = $('dn-again'), count = $('dn-count'), msg = $('dn-msg');
   var result = $('dn-result');
   var NS = 'http://www.w3.org/2000/svg';
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var rot = 0, busy = false, segs = [];
+  // Re-read on each spin. styles.css sets `* { transition: none !important }` when
+  // Reduce Motion is on, so the wheel transition must be set with setProperty(..., 'important')
+  // or it jumps instead of spinning (pt980u).
+  function prefersReduce() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
 
   function load() {
     try { var s = JSON.parse(localStorage.getItem(KEY) || '{}'); return (s && typeof s === 'object') ? s : {}; } catch (e) { return {}; }
@@ -196,10 +201,12 @@
     // CSS rotate on an <svg> is often interpolated as a matrix, which cannot
     // represent full revolutions — the wheel only crawled to the leftover
     // (often one slice). Rotate an HTML wrapper and accumulate turns.
+    var reduce = prefersReduce();
     var from = rot;
-    var turns = reduce ? 1 : 4 + Math.floor(Math.random() * 3); // 4–6 full turns, or 1 if reduced motion
+    // 4–6 full turns normally; 2 turns in 1.8s when Reduce Motion is on (still a visible spin).
+    var turns = reduce ? 2 : 4 + Math.floor(Math.random() * 3);
     rot = from + turns * 360 + delta;
-    var duration = reduce ? 900 : 4200; // 0.9 s short spin, or 4.2 s ease-out
+    var duration = reduce ? 1800 : 4200; // 1.8 s short spin, or 4.2 s ease-out
     busy = true;
     spinBtn.disabled = true; againBtn.disabled = true;
     $('dn-wheel-wrap').setAttribute('aria-busy', 'true');
@@ -222,11 +229,13 @@
       try { result.focus({ preventScroll: true }); } catch (e) { result.focus(); }
     }
     var rotor = rotorEl();
+    var ease = 'transform ' + (duration / 1000) + 's cubic-bezier(0.17, 0.67, 0.12, 0.99)';
     rotor.classList.remove('is-spinning');
-    rotor.style.transition = 'none';
+    // 'important' is required to beat styles.css `transition: none !important` under Reduce Motion.
+    rotor.style.setProperty('transition', 'none', 'important');
     rotor.style.transform = 'rotate(' + from.toFixed(2) + 'deg)';
     void rotor.offsetWidth;
-    rotor.style.transition = 'transform ' + (duration / 1000) + 's cubic-bezier(0.17, 0.67, 0.12, 0.99)';
+    rotor.style.setProperty('transition', ease, 'important');
     rotor.classList.add('is-spinning');
     rotor.style.transform = 'rotate(' + rot.toFixed(2) + 'deg)';
     rotor.addEventListener('transitionend', function te(ev) { if (ev.propertyName === 'transform') { rotor.removeEventListener('transitionend', te); finish(); } });

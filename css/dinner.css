@@ -32,7 +32,7 @@
   display: block; width: 100%; height: 100%;
   transform: rotate(0deg); transform-origin: 50% 50%; will-change: transform;
 }
-.dn-wheel__rotor.is-spinning { transition: transform 4.2s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
+.dn-wheel__rotor.is-spinning { transition: transform 4.2s cubic-bezier(0.17, 0.67, 0.12, 0.99) !important; }
 .dn-wheel__svg {
   display: block; width: 100%; height: 100%; border-radius: 50%;
   box-shadow: 0 0 0 6px var(--navy), 0 0 0 9px var(--gold), 0 14px 30px rgba(11, 61, 92, 0.25);
@@ -108,7 +108,8 @@
   .dn-wheel { width: min(100%, 19rem); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .dn-wheel__rotor.is-spinning { transition: transform 0.9s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
+  /* !important beats styles.css `* { transition: none !important }` so the wheel still spins, just shorter. */
+  .dn-wheel__rotor.is-spinning { transition: transform 1.8s cubic-bezier(0.17, 0.67, 0.12, 0.99) !important; }
   .dn-result.is-new { animation: none; }
   .dn-chip { transition: none; }
 }
