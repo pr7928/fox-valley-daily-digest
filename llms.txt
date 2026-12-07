@@ -13,6 +13,7 @@
 - [All Stories (every story page)](https://foxvalleydailydigest.com/news/)
 - [Upcoming Events (soonest first)](https://foxvalleydailydigest.com/events/list/)
 - [Events Map & Calendar](https://foxvalleydailydigest.com/events/)
+- [Weekly City Hall Recap](https://foxvalleydailydigest.com/city-hall-recap/): a plain-English weekly summary of what the Batavia, Geneva and St. Charles city councils, plan commissions and school boards decided, with what it means for residents and links to the official sources.
 - [Nearby Towns](https://foxvalleydailydigest.com/nearby-towns/): what is worth the drive in Aurora, North Aurora, Elburn, South Elgin, West Chicago and Wayne — upcoming events and official town, park, library and attraction links.
 - [Search](https://foxvalleydailydigest.com/search/): add ?q=your+words
 - [Local Deals](https://foxvalleydailydigest.com/deals/): offers from independent, locally owned businesses
@@ -21,7 +22,8 @@
 - [Holiday Lights Map](https://foxvalleydailydigest.com/holiday-lights/): Christmas and Halloween light displays in Batavia, Geneva and St. Charles, with filters by holiday and town, a route planner, and a form to add a display.
 - [Holiday Celebrations](https://foxvalleydailydigest.com/holiday-celebrations/): recurring public holiday celebrations in Batavia, Geneva and St. Charles, holiday by holiday (tree lightings, Christmas Walk, Electric Christmas Parade, Fourth of July fireworks, Memorial Day parades, trick-or-treat hours, egg hunts, Veterans Day), with dates, times, parking notes and cancellation/weather alerts
 - [Downtown Parking Guide](https://foxvalleydailydigest.com/parking/): Public lots, garages and street parking in downtown Batavia, Geneva and St. Charles with a map, filters, event-day tips and winter parking rules.
-- [Get to Know Your Neighbors](https://foxvalleydailydigest.com/get-to-know/): profiles of Batavia, Geneva and St. Charles neighbors with an interesting story or a special talent, shared with their permission; readers can tell their own story or nominate a neighbor.
+- [Get to Know Your Neighbors](https://foxvalleydailydigest.com/get-to-know/): profiles of Batavia, Geneva and St. Charles neighbors with an interesting story or a special talent, shared with their permission, plus Q&A features with local business owners; readers can tell their own story, nominate a neighbor, or share a business Q&A.
+- [Golden Hour on the Fox](https://foxvalleydailydigest.com/golden-hour/): happy hours and daily specials at bars, pubs, breweries, wine bars and restaurants in Batavia, Geneva and St. Charles, with days, times and a Happening Now view.
 - [Live Music](https://foxvalleydailydigest.com/live-music/): an always-current list of live music in Batavia, Geneva and St. Charles, tonight, this weekend and beyond, with a form to submit a show.
 - [Fox Valley Word of the Day](https://foxvalleydailydigest.com/games/word/): a daily five-letter word game. Each answer is a place, landmark, or local term from Batavia, Geneva, or St. Charles.
 - [Obituaries](https://foxvalleydailydigest.com/obituaries/): recent obituaries for Batavia, Geneva and St. Charles residents (name, age, town, date of passing, visitation and service times) with links to each funeral home's full obituary

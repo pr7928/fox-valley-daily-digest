@@ -17,6 +17,15 @@ RewriteRule ^watch-and-learn/(.+)$ /words-to-live-by/$1 [R=301,L]
 RewriteRule ^around-town/?$ /around-the-valley/ [R=301,L]
 RewriteRule ^around-town/(.+)$ /around-the-valley/$1 [R=301,L]
 
+# Golden Hour on the Fox (preview path retired Dec 7, 2026, pt1001u)
+RewriteRule ^preview-happyhour-699a90cd9815/?(.*)$ /golden-hour/ [R=301,L]
+
+# City Hall Recap (preview path retired Dec 7, 2026, pt1004u)
+RewriteRule ^preview-cityhall-fd78f63fc4f9/?(.*)$ /city-hall-recap/ [R=301,L]
+
+# Meet a Local Business Owner (preview path retired Dec 7, 2026, pt1005u)
+RewriteRule ^preview-bizqa-8384ced73fd7/?(.*)$ /get-to-know/ [R=301,L]
+
 # Temporary Hostinger subdomain → canonical domain
 RewriteCond %{HTTP_HOST} ^(www\.)?faithful-olivedrab-duck-36\.hostingersite\.com$ [NC]
 RewriteRule ^(.*)$ https://foxvalleydailydigest.com/$1 [R=301,L]
