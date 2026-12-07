@@ -3,7 +3,7 @@
  * Fox Valley School Sports fan scores. See sports-lib.php.
  *   GET  ?feed=1[&since=ID][&pk=KEY]   published reports from the last 48 hours (JSON)
  *   POST game_id|other_game, home_score, away_score, period, note?, display_name?, agree, website (honeypot), started, pk
- * Clean reports publish at once (labeled "Fan reported" on the page); flagged ones are held and never shown.
+ * Clean reports publish at once (labeled "Fan reported" on the page); flagged ones and TEST reports are held and never shown on the public feed.
  */
 declare(strict_types=1);
 @include_once __DIR__ . '/ntfy-lib.php';
@@ -18,11 +18,11 @@ if ($method === 'GET') {
         $pdo = poll_db();
         sports_init_schema($pdo);
         $since = max(0, (int)($_GET['since'] ?? 0));
-        $st = $pdo->prepare("SELECT * FROM sports_reports WHERE status = 'published' AND id > ? AND created_ts >= ? AND is_preview = ? ORDER BY id DESC LIMIT 400");
+        $st = $pdo->prepare("SELECT * FROM sports_reports WHERE status = 'published' AND is_test = 0 AND id > ? AND created_ts >= ? AND is_preview = ? ORDER BY id DESC LIMIT 400");
         $st->execute([$since, time() - SPORTS_FEED_HOURS * 3600, SPORTS_PREVIEW_ONLY ? 1 : 0]);
         $rows = array_map('sports_public_row', $st->fetchAll(PDO::FETCH_ASSOC) ?: []);
         // ids still published (so a hidden report disappears from open pages on the next refresh)
-        $live = $pdo->prepare("SELECT id FROM sports_reports WHERE status = 'published' AND created_ts >= ? AND is_preview = ?");
+        $live = $pdo->prepare("SELECT id FROM sports_reports WHERE status = 'published' AND is_test = 0 AND created_ts >= ? AND is_preview = ?");
         $live->execute([time() - SPORTS_FEED_HOURS * 3600, SPORTS_PREVIEW_ONLY ? 1 : 0]);
         poll_json(['ok' => true, 'now' => (new DateTimeImmutable('now', new DateTimeZone('America/Chicago')))->format(DATE_ATOM),
             'reports' => $rows, 'live_ids' => array_map('intval', $live->fetchAll(PDO::FETCH_COLUMN) ?: [])]);
@@ -33,7 +33,7 @@ if ($method === 'GET') {
 }
 
 function sp_done(bool $ok, string $state, string $message, int $code = 200, ?array $row = null): void {
-    if ($ok && in_array($state, ['published', 'held'], true) && SPORTS_NTFY_ENABLED && !SPORTS_PREVIEW_ONLY && function_exists('ntfy_submission')) {
+    if ($ok && in_array($state, ['published', 'held'], true) && SPORTS_NTFY_ENABLED && !SPORTS_PREVIEW_ONLY && function_exists('ntfy_submission') && !((int)($row['is_test'] ?? 0))) {
         ntfy_submission('Sports score', $state === 'published' ? 'posted' : 'held',
             ['title' => $state === 'published' && $row ? ($row['game_label'] . ' ' . $row['home_score'] . '-' . $row['away_score'] . ' ' . $row['period']) : '',
              'town' => $row ? (string)(NTFY_TOWNS[$row['town'] ?? ''] ?? '') : '', 'url' => '/sports/']);
@@ -106,17 +106,19 @@ try {
         $last = $g->fetch(PDO::FETCH_ASSOC);
         if ($last && time() - (int)$last['created_ts'] < SPORTS_SAME_GAME_SECONDS) sp_done(false, 'error', 'You just posted this game. Give it a minute before the next update.', 429);
         // a score that goes DOWN from the last published one is odd: hold it for a look
-        $p = $pdo->prepare("SELECT home_score, away_score FROM sports_reports WHERE game_id = ? AND status = 'published' AND is_preview = ? ORDER BY id DESC LIMIT 1");
+        $p = $pdo->prepare("SELECT home_score, away_score FROM sports_reports WHERE game_id = ? AND status = 'published' AND is_test = 0 AND is_preview = ? ORDER BY id DESC LIMIT 1");
         $p->execute([$gid, SPORTS_PREVIEW_ONLY ? 1 : 0]);
         $prev = $p->fetch(PDO::FETCH_ASSOC);
         if ($prev && ($h + 8 < (int)$prev['home_score'] || $a + 8 < (int)$prev['away_score'])) $flags[] = 'score lower than the last fan report';
     }
-    $status = $flags ? 'held' : 'published';
+    if ($isTest) $flags[] = 'test report';
+    $status = ($flags || $isTest) ? 'held' : 'published';
+    $flagStr = $flags ? implode('; ', array_unique($flags)) : null;
     $ins = $pdo->prepare('INSERT INTO sports_reports (status, game_id, game_label, game_date, town, home_name, away_name, home_score, away_score, period, note, display_name, flags, hold_reason, ip_hash, is_test, is_preview, created_ts, updated_ts)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
     $ins->execute([$status, $game ? $gid : 'other', mb_substr($label, 0, 160), $game ? $game['d'] : null, $game['t'] ?? null,
         $game ? mb_substr((string)$game['h'], 0, 80) : null, $game ? mb_substr((string)$game['a'], 0, 80) : null, $h, $a, $period,
-        $note ?: null, $name ?: null, $flags ? implode('; ', array_unique($flags)) : null, $flags ? 'flagged: ' . implode('; ', array_unique($flags)) : null,
+        $note ?: null, $name ?: null, $flagStr, $flagStr ? 'flagged: ' . $flagStr : null,
         $ip, $isTest, SPORTS_PREVIEW_ONLY ? 1 : 0, time(), time()]);
     $id = (int)$pdo->lastInsertId();
     sports_queue_webhook($pdo, $id);
@@ -128,5 +130,5 @@ try {
     error_log('sports post failed: ' . $e->getMessage());
     sp_done(false, 'error', 'Your score could not be saved just now. Please try again.', 500);
 }
-if ($isTest) sp_done(true, $status === 'held' ? 'held' : 'quiet', $status === 'held' ? SP_HELD : SP_THANKS, 200, $row);
+if ($isTest) sp_done(true, 'held', SP_HELD, 200, $row);
 sp_done(true, $status, $status === 'held' ? SP_HELD : SP_THANKS, 200, $row);
