@@ -17,9 +17,11 @@
 - [Local Deals](https://foxvalleydailydigest.com/deals/): offers from independent, locally owned businesses
 - [Local Contractors](https://foxvalleydailydigest.com/contractors/)
 - [New in Town](https://foxvalleydailydigest.com/new-in-town/): real businesses that opened in Batavia, Geneva and St. Charles in the last 90 days, with a form to tell us about a new opening.
+- [Recent Property Sales](https://foxvalleydailydigest.com/real-estate/sales/): recorded home and property sales in Batavia, Geneva and St. Charles over the last 12 months (Illinois MyDec transfer declarations), with price, neighborhood and town filters.
 - [Live Music](https://foxvalleydailydigest.com/live-music/): an always-current list of live music in Batavia, Geneva and St. Charles, tonight, this weekend and beyond, with a form to submit a show.
 - [Holiday Lights Map](https://foxvalleydailydigest.com/holiday-lights/): Christmas and Halloween light displays in Batavia, Geneva and St. Charles, with filters by holiday and town, a route planner, and a form to add a display.
 - [Downtown Parking Guide](https://foxvalleydailydigest.com/parking/): Public lots, garages and street parking in downtown Batavia, Geneva and St. Charles with a map, filters, event-day tips and winter parking rules.
+- [Obituaries](https://foxvalleydailydigest.com/obituaries/): recent obituaries for Batavia, Geneva and St. Charles residents (name, age, town, date of passing, visitation and service times) with links to each funeral home's full obituary
 - [Visiting the Fox Valley](https://foxvalleydailydigest.com/visit/)
 - [Around the Valley](https://foxvalleydailydigest.com/around-the-valley/): 10–15 minute ambient video tours of Batavia, Geneva, and St. Charles — the river, parks, birds, and downtown streets, often without narration.
 - [Weekend newsletter](https://foxvalleydailydigest.com/newsletter.html)

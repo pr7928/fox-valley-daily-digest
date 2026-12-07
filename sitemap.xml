@@ -533,4 +533,7 @@
   <url><loc>https://foxvalleydailydigest.com/live-music/</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://foxvalleydailydigest.com/holiday-lights/</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/parking/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/real-estate/sales/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/obituaries/</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/obituaries/archive/</loc><changefreq>weekly</changefreq><priority>0.3</priority></url>
 </urlset>
