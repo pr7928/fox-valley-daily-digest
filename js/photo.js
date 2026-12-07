@@ -171,21 +171,22 @@
   }
 
   function pictureHTML(p, base, sizes) {
-    var iso = esc(p.iso);
+    var stem = esc(p.img || p.iso);
     var dir = base + "images/reader/";
     var q = p.v ? "?v=" + esc(p.v) : "";
-    return '<picture><source type="image/webp" srcset="' + dir + iso + '-960.webp' + q + ' 960w" sizes="' + sizes + '">'
-      + '<img src="' + dir + iso + '-1600.jpg' + q + '" srcset="' + dir + iso + '-480.jpg' + q + ' 480w, ' + dir + iso + '-1600.jpg' + q + ' 1600w" sizes="' + sizes + '" '
+    return '<picture><source type="image/webp" srcset="' + dir + stem + '-960.webp' + q + ' 960w" sizes="' + sizes + '">'
+      + '<img src="' + dir + stem + '-1600.jpg' + q + '" srcset="' + dir + stem + '-480.jpg' + q + ' 480w, ' + dir + stem + '-1600.jpg' + q + ' 1600w" sizes="' + sizes + '" '
       + 'width="' + (p.w || 1600) + '" height="' + (p.h || 1067) + '" alt="' + esc(p.alt || p.caption || "") + '" decoding="async"></picture>';
   }
 
   function preload(p, base) {
-    if (!p || !p.iso) return;
+    if (!p || !(p.img || p.iso)) return;
+    var stem = p.img || p.iso;
     var q = p.v ? "?v=" + p.v : "";
     var webp = new Image();
-    webp.src = base + "images/reader/" + p.iso + "-960.webp" + q;
+    webp.src = base + "images/reader/" + stem + "-960.webp" + q;
     var jpg = new Image();
-    jpg.src = base + "images/reader/" + p.iso + "-1600.jpg" + q;
+    jpg.src = base + "images/reader/" + stem + "-1600.jpg" + q;
   }
 
   function updateShare(section, p) {
