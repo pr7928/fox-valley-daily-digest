@@ -1,0 +1,72 @@
+/* Fox Valley Daily Digest: Obituaries (/obituaries/ and /obituaries/archive/). Quiet navy/cream design, no ads.
+   Builds on css/neighbors.css, css/babysitter.css (bs-jump) and css/volunteer.css (filters, form). Jumps are instant. */
+html:has(body.obit-page) { scroll-behavior: auto !important; }
+body.obit-page .page-shell,
+body.obit-page .page-shell:not(.page-shell--section) {
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--sidebar-w); grid-template-rows: auto;
+  column-gap: 1.5rem; row-gap: 0; align-items: start;
+}
+body.obit-page .page-shell > .main-col,
+body.obit-page .page-shell:not(.page-shell--section) > .main-col { display: block; grid-column: 1; grid-row: 1; min-width: 0; }
+body.obit-page .page-shell > .sidebar,
+body.obit-page .page-shell:not(.page-shell--section) > .sidebar { grid-column: 2; grid-row: 1; min-width: 0; align-self: start; }
+@media (max-width: 1023px) {
+  body.obit-page .page-shell,
+  body.obit-page .page-shell:not(.page-shell--section) { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; }
+  body.obit-page .page-shell > .sidebar,
+  body.obit-page .page-shell:not(.page-shell--section) > .sidebar { grid-column: 1; grid-row: 2; }
+}
+.obit-lead { margin: 0.4rem 0 0.5rem; color: var(--navy); font-family: var(--font-display); font-size: 1.15rem; max-width: 40rem; }
+.obit-note { margin: 0 0 0.9rem; color: var(--muted); font-size: 0.92rem; max-width: 40rem; }
+.obit-jump { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.obit-section { margin: 0 0 1.4rem; }
+#obit-list, #share, #upcoming-services { scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem); }
+.obit-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin: 0 0 1rem; }
+.obit-list:empty { display: none; }
+.obit-card { display: flex; flex-direction: column; min-width: 0; padding: 0.95rem 1rem 0.85rem; background: #FFFCF7;
+  border: 1px solid var(--card-border, #E2DACB); border-top: 3px solid var(--navy); border-radius: var(--radius, 10px);
+  scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem); }
+.obit-card[hidden] { display: none; }
+.obit-card:target { box-shadow: 0 0 0 2px var(--gold); }
+.obit-card__name { margin: 0 0 0.2rem; font-family: var(--font-display); font-size: 1.15rem; line-height: 1.25; color: var(--navy); overflow-wrap: anywhere; }
+.obit-card__meta { margin: 0; font: 600 0.9rem/1.35 var(--font-ui); color: var(--ink); }
+.obit-card__date { margin: 0.1rem 0 0.5rem; font-size: 0.9rem; color: var(--muted); }
+.obit-card__services { list-style: none; margin: 0 0 0.6rem; padding: 0.5rem 0 0; border-top: 1px solid var(--card-border, #E2DACB); display: grid; gap: 0.4rem; }
+.obit-card__services li { font-size: 0.88rem; line-height: 1.4; color: var(--ink); overflow-wrap: anywhere; }
+.obit-svc__type { font-weight: 700; color: var(--navy); }
+.obit-svc__place { display: block; color: var(--muted); }
+.obit-card__none { margin: 0 0 0.6rem; padding-top: 0.5rem; border-top: 1px solid var(--card-border, #E2DACB); font-size: 0.86rem; color: var(--muted); }
+.obit-card__foot { margin: auto 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 0.8rem; }
+.obit-card__home { font-size: 0.82rem; color: var(--muted); }
+.obit-card__link { font: 700 0.86rem/1.2 var(--font-ui); color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+.obit-card__link:hover, .obit-card__link:focus-visible { color: var(--gold-text, #7A5C0E); }
+.obit-archive-note { margin: 0.4rem 0 0; font-size: 0.92rem; color: var(--muted); }
+.obit-form .obit-fs { margin: 0 0 0.9rem; padding: 0.7rem 0.9rem 0.2rem; border: 1px solid var(--card-border, #E2DACB); border-radius: var(--radius, 10px); min-width: 0; }
+.obit-form .obit-fs legend { padding: 0 0.35rem; font: 700 0.95rem/1.2 var(--font-ui); color: var(--navy); }
+.obit-form[hidden], .obit-page .vl-thanks[hidden] { display: none; }
+.obit-form .obit-confirm { margin-top: 0; }
+/* sidebar: quiet, compact, clearly separated boxes, no ads */
+.obit-side { display: grid; gap: 0.9rem; }
+.obit-side-card { margin: 0; padding: 0.85rem 0.95rem; background: #FFFCF7; border: 1px solid var(--card-border, #E2DACB); border-radius: var(--radius, 10px); font-size: 0.9rem; }
+.obit-side-card p { margin: 0 0 0.5rem; }
+.obit-side-card > :last-child { margin-bottom: 0; }
+.obit-side-card__title { margin: 0 0 0.3rem; font-family: var(--font-display); font-size: 1.1rem; color: var(--navy); }
+.obit-side-card__sub { color: var(--muted); font-size: 0.84rem; }
+.obit-up { border-top: 3px solid var(--navy); }
+.obit-up__list { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 0.55rem; }
+.obit-up__item { display: grid; gap: 0.1rem; padding-top: 0.5rem; border-top: 1px solid var(--card-border, #E2DACB); font-size: 0.86rem; line-height: 1.35; }
+.obit-up__item:first-child { border-top: 0; padding-top: 0; }
+.obit-up__item[hidden] { display: none; }
+.obit-up__name { font-weight: 700; color: var(--navy); }
+.obit-up__when { color: var(--ink); }
+.obit-up__place { color: var(--muted); overflow-wrap: anywhere; }
+.obit-up__empty { color: var(--muted); font-size: 0.86rem; }
+.obit-up__empty[hidden] { display: none; }
+.obit-share-btn { display: block; text-align: center; }
+.obit-src { margin: 0 0 0.5rem; padding-left: 1.1rem; }
+.obit-src li { margin: 0 0 0.25rem; }
+.obit-src a { color: var(--navy); font-weight: 600; }
+.obit-src span { color: var(--muted); font-size: 0.84rem; }
+@media (max-width: 900px) { .obit-jump { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .obit-list { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .obit-jump { gap: 0.5rem; } .obit-jump .btn { font-size: 0.92rem; padding-left: 0.4rem; padding-right: 0.4rem; } }
