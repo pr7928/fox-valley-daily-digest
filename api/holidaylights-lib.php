@@ -530,6 +530,7 @@ function hl_public_row(array $r): array {
         'mode' => (string)($r['mode'] ?? '') === 'hood' ? 'neighborhood' : ((string)$r['precision_kind'] === 'exact' ? 'exact' : 'general'),
         'area' => hl_row_area($r),
         'label' => (string)$r['label'],
+        'street' => trim((string)($r['street'] ?? '')),
         'cross' => trim((string)($r['cross_street'] ?? '')),
         'lat' => $r['lat'] === null ? null : (float)$r['lat'],
         'lng' => $r['lng'] === null ? null : (float)$r['lng'],

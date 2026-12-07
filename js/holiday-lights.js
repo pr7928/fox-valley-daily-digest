@@ -69,10 +69,22 @@
   }
   function crossOf(i) { return String(i.cross || i.cross_street || "").trim(); }
   function titleOf(i) { return i.name || i.label; }
+  function nearLine(street, cross, town) {
+    street = String(street || "").trim(); cross = String(cross || "").trim();
+    if (street && cross) return street + " near " + cross + ", " + town;
+    if (street) return street + ", " + town;
+    return "";
+  }
   function whereLine(i) {
-    var town = TOWNS[i.town], cross = crossOf(i);
-    if (i.mode === "neighborhood") return "Neighborhood: " + i.label + ", " + town;
-    if (i.mode === "general") return cross ? (i.label + " near " + cross + ", " + town) : (i.label + ", " + town + ", look along the street");
+    var town = TOWNS[i.town], cross = crossOf(i), street = String(i.street || "").trim();
+    if (i.mode === "neighborhood") {
+      var near = nearLine(street, cross, town);
+      return near ? ("Neighborhood: " + i.label + ", " + near) : ("Neighborhood: " + i.label + ", " + town);
+    }
+    if (i.mode === "general") {
+      var near = nearLine(street || i.label, cross, town);
+      return cross ? near : (i.label + ", " + town + ", look along the street");
+    }
     return i.label + ", " + town + ", IL";
   }
   function extrasOf(i) {
@@ -131,17 +143,8 @@
     map.addLayer(cluster);
     map.setView([41.8886, -88.3094], 12);
     mapOK = true;
-    if (!coarse) {
-      hintEl = el("div", { "class": "hl-map__hint", "aria-hidden": "true", text: "Click the map to zoom with your scroll wheel" });
-      host.appendChild(hintEl);
-      host.addEventListener("wheel", function () {
-        if (map.scrollWheelZoom.enabled()) return;
-        hintEl.classList.add("is-on"); clearTimeout(hintTimer);
-        hintTimer = setTimeout(function () { hintEl.classList.remove("is-on"); }, 1400);
-      }, { passive: true });
-      map.on("click focus", function () { map.scrollWheelZoom.enable(); hintEl.classList.remove("is-on"); });
-      host.addEventListener("mouseleave", function () { map.scrollWheelZoom.disable(); });
-    } else {
+    if (window.FVDDMapCtrlZoom) FVDDMapCtrlZoom(map, host);
+    if (coarse) {
       overlay = el("button", { type: "button", "class": "hl-map__lock", "aria-label": "Tap to use the map. Until then, swiping scrolls the page." }, [el("span", { "class": "hl-map__pill", text: "Tap to Use the Map" })]);
       lockBtn = el("button", { type: "button", "class": "hl-map__done", text: "Done", hidden: true, "aria-label": "Done with the map. Swiping scrolls the page again." });
       host.appendChild(overlay); host.appendChild(lockBtn);
@@ -580,19 +583,8 @@
     /* ----- keep the page scrolling: touch needs a tap to wake the map, a mouse needs Ctrl (or Cmd) + scroll ----- */
     function plock() { punlocked = false; if (!pcoarse) return; pmap.dragging.disable(); poverlay.hidden = false; plockBtn.hidden = true; }
     function punlock() { if (!pcoarse) return; punlocked = true; pmap.dragging.enable(); poverlay.hidden = true; plockBtn.hidden = false; }
-    if (!pcoarse) {
-      phint = el("div", { "class": "hl-map__hint", "aria-hidden": "true", text: "Hold Ctrl (or \u2318) and scroll to zoom the map" });
-      host.appendChild(phint);
-      host.addEventListener("wheel", function (ev) {
-        if (ev.ctrlKey || ev.metaKey) {
-          ev.preventDefault();
-          pmap.setZoomAround(pmap.mouseEventToContainerPoint(ev), Math.max(8, Math.min(19, pmap.getZoom() + (ev.deltaY < 0 ? 0.5 : -0.5))), { animate: false });
-          return;
-        }
-        phint.classList.add("is-on"); clearTimeout(phintTimer);
-        phintTimer = setTimeout(function () { phint.classList.remove("is-on"); }, 1400);
-      }, { passive: false });
-    } else {
+    if (window.FVDDMapCtrlZoom) FVDDMapCtrlZoom(pmap, host);
+    if (pcoarse) {
       poverlay = el("button", { type: "button", "class": "hl-map__lock", "aria-label": "Tap to use the map. Until then, swiping scrolls the page." }, [el("span", { "class": "hl-map__pill", text: "Tap to Use the Map" })]);
       plockBtn = el("button", { type: "button", "class": "hl-map__done", text: "Done", hidden: true, "aria-label": "Done with the map. Swiping scrolls the page again." });
       host.appendChild(poverlay); host.appendChild(plockBtn);
@@ -654,15 +646,27 @@
     var picker = null, lastDisplay = "exact";
     function mode() {
       var r = $('input[data-hl-mode]:checked', form), m = r ? r.value : "exact", hood = m === "hood";
-      exactBox.hidden = m !== "exact"; streetBox.hidden = m !== "street";
+      var useStreets = m === "street" || hood;
+      exactBox.hidden = m !== "exact"; streetBox.hidden = !useStreets;
       addr.required = m === "exact"; street.required = m === "street";
-      addr.disabled = m !== "exact"; street.disabled = m !== "street";
-      if (cross) { cross.disabled = m !== "street"; if (m !== "street") cross.value = ""; }
+      addr.disabled = m !== "exact"; street.disabled = !useStreets;
+      if (cross) {
+        cross.disabled = !useStreets;
+        cross.required = m === "street";
+        if (!useStreets) { cross.value = ""; if (street) street.value = ""; }
+      }
       /* Homeowner permission applies only to an exact house address; a passerby can share a street. */
       if (ownerBox && owner) { ownerBox.hidden = m !== "exact"; owner.required = m === "exact"; owner.disabled = m !== "exact"; if (m !== "exact") owner.checked = false; }
-      /* Whole neighborhood: a name plus an outline on the map; no street or address fields. */
+      /* Whole neighborhood: a name plus an outline; optional main street and cross street for a general idea of where it is. */
       if (hoodBox) { hoodBox.hidden = !hood; hoodName.required = hood; hoodName.disabled = !hood; if (!hood) hoodName.value = ""; }
       if (modeFs) modeFs.hidden = hood; if (modeHelp) modeHelp.hidden = hood;
+      var streetOpt = $("[data-hl-street-opt]", form), crossOpt = $("[data-hl-cross-opt]", form);
+      if (streetOpt) streetOpt.hidden = !hood;
+      if (crossOpt) crossOpt.hidden = !hood;
+      $$("[data-hl-hint]", form).forEach(function (h) {
+        var kind = h.getAttribute("data-hl-hint") || "";
+        h.hidden = hood ? kind.indexOf("-hood") < 0 : kind.indexOf("-display") < 0;
+      });
       if (!hood) lastDisplay = m;
     }
     function setKind(k) {

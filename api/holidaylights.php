@@ -68,24 +68,30 @@ $area = null;
 $pin = null;
 if ($mode === 'hood') {
     // Whole neighborhood: a name plus an outline drawn on the map. No house number, no homeowner checkbox.
+    // Optional main street + nearest cross street give neighbors a general idea of where it is (pt938u).
     $hoodName = vl_clean((string)($_POST['neighborhood'] ?? ''), HL_HOOD_NAME_MAX);
     if (mb_strlen($hoodName) < 3) hl_done(false, 'error', 'Please enter the neighborhood name, like Mill Creek.', 400);
     if (preg_match('/^\s*\d/u', $hoodName) || preg_match('/\d{3,}/u', $hoodName)) hl_done(false, 'error', 'Please enter just the neighborhood name, like Mill Creek, without a house number.', 400);
-    if ($cross !== '' && preg_match('/^\d/', $cross)) $cross = '';
+    if ($street !== '' && (mb_strlen($street) < 3 || preg_match('/^\d/', $street))) hl_done(false, 'error', 'Please enter just the main street name, like Randall Rd, without a house number.', 400);
+    if ($cross !== '' && (mb_strlen($cross) < 2 || preg_match('/^\d/', $cross))) hl_done(false, 'error', 'Please enter just the nearest cross street, like Fabyan Pkwy, without a house number.', 400);
+    if ($cross !== '' && $street !== '' && mb_strtolower($cross) === mb_strtolower($street)) $cross = '';
+    if ($street === '') $cross = '';
     $chk = hl_check_area((string)($_POST['area'] ?? ''), $town);
     if (!$chk['ok']) hl_done(false, 'error', (string)$chk['message'], 400);
     $area = $chk;
     $line = $street;
     $label = $hoodName;
-    $cross = '';
 } elseif ($mode === 'exact') {
-    if (!preg_match('/^\d{1,6}\s+\S+/u', $addr)) hl_done(false, 'error', 'Please enter the street address with the house number, like 123 Main Street. Or choose "Street and town only".', 400);
+    if (!preg_match('/^\d{1,6}\s+\S+/u', $addr)) hl_done(false, 'error', 'Please enter the street address with the house number, like 123 Main Street. Or choose "Main street and nearest cross street".', 400);
     $line = $addr;
     $label = $addr;
+    $street = '';
+    $cross = '';
 } else {
-    if (mb_strlen($street) < 3 || preg_match('/^\d/', $street)) hl_done(false, 'error', 'Please enter just the street name, like Elm Street, without a house number.', 400);
-    if ($cross !== '' && preg_match('/^\d/', $cross)) hl_done(false, 'error', 'Please enter just the nearest cross street, like Oak St, without a house number.', 400);
-    if ($cross !== '' && mb_strtolower($cross) === mb_strtolower($street)) $cross = '';
+    // Street-level listing: main street and nearest cross street are both required (pt938u).
+    if (mb_strlen($street) < 3 || preg_match('/^\d/', $street)) hl_done(false, 'error', 'Please enter just the main street name, like Fabyan Pkwy, without a house number.', 400);
+    if (mb_strlen($cross) < 3 || preg_match('/^\d/', $cross)) hl_done(false, 'error', 'Please enter the nearest cross street, like Batavia Ave, without a house number.', 400);
+    if (mb_strtolower($cross) === mb_strtolower($street)) hl_done(false, 'error', 'Please enter a different nearest cross street, not the same as the main street.', 400);
     $line = $street;
     $label = $street;
 }
@@ -101,7 +107,7 @@ if ($mode !== 'hood') {
 if (mb_strlen($desc) < 15) hl_done(false, 'error', 'Please describe the display in a sentence or two (at least 15 characters).', 400);
 if (mb_strlen($viewing) < 3) hl_done(false, 'error', 'Please tell us the best viewing hours or dates, like "Nightly 5 to 10 PM".', 400);
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) hl_done(false, 'error', 'Please enter a valid email. It is private and never shown on the site.', 400);
-if ($mode === 'exact' && (string)($_POST['homeowner_ok'] ?? '') === '') hl_done(false, 'error', "Please confirm you are the homeowner or have the homeowner's permission to list this display at this address. (Know a street with great lights? Choose Street and town only instead.)", 400);
+if ($mode === 'exact' && (string)($_POST['homeowner_ok'] ?? '') === '') hl_done(false, 'error', "Please confirm you are the homeowner or have the homeowner's permission to list this display at this address. (Know a street with great lights? Choose Main street and nearest cross street instead.)", 400);
 if (!legal_consent_accepted()) hl_done(false, 'error', LEGAL_AGREE_ERROR, 400);
 
 $now = poll_now();
@@ -128,7 +134,7 @@ if ($hasPhoto) {
     if ($ptype === 'heic' && !photo_heic_supported()) hl_done(false, 'error', "We can't read HEIC files yet. On iPhone, choose Most Compatible in Settings > Camera > Formats, or send a JPEG.", 415);
 }
 
-$screenText = implode(' ', [$label, $cross, $desc, $viewing, $music, $donation]);
+$screenText = implode(' ', [$label, $street, $cross, $desc, $viewing, $music, $donation]);
 $reason = vl_screen($screenText);
 $isTest = vl_is_test([$desc, $label]) ? 1 : 0;
 
@@ -169,7 +175,14 @@ try {
             $status = 'held';
             $reason = $reason ?? 'location not placed yet (map service unavailable)';
         } else {
-            hl_done(false, 'error', (string)$geo['message'], 400);
+            // No usable geocode and no pin. Ask the person to drop a pin on the map (pt938u).
+            $msg = (string)$geo['message'];
+            if ($mode === 'street') {
+                $msg = ($geo['code'] === 'notfound')
+                    ? ('We could not find ' . $street . ' near ' . $cross . ' in ' . HL_TOWNS[$town] . '. Please check the spelling, or drop a pin on the map to show the spot.')
+                    : ($msg . ' Or drop a pin on the map to show the spot.');
+            }
+            hl_done(false, 'error', $msg, 400);
         }
     }
 
@@ -195,7 +208,7 @@ try {
         }
     }
     $token = bin2hex(random_bytes(24));
-    $crossStore = ($mode === 'street' && $cross !== '') ? $cross : null;
+    $crossStore = (($mode === 'street' || $mode === 'hood') && $cross !== '') ? $cross : null;
     $st = $pdo->prepare('INSERT INTO holiday_lights
         (holiday, town, mode, address, street, cross_street, label, description, viewing, x_music, x_donation, x_walk, lat, lng, precision_kind, geo_town,
          photo_ref, file_sha, width, height, contact_email, removal_hash, season_year, ip_hash, status, hold_reason, is_test, area_json, pin_used)
