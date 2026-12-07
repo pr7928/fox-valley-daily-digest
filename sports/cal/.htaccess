@@ -1,0 +1,10 @@
+Options -Indexes
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^([a-z0-9-]+)\.ics$ ics.php?t=$1 [L,QSA]
+</IfModule>
+<Files "calendars.json">
+  <IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex"
+  </IfModule>
+</Files>
