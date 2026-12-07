@@ -70,8 +70,18 @@
     var b = document.querySelector('[data-vote-photo="' + key + '"][data-vote-category]');
     return b ? catOf(b) : "landscapes";
   }
+  /* Dec. 7, 2026: one reader-photos grid (no category tab panels). Count the votable tiles of a
+     category in that grid; fall back to the old per-category contest grids if a page still has them. */
   function entriesIn(cat) {
-    return document.querySelectorAll('[data-cat-grid="' + cat + '"] [data-vote-photo]').length;
+    var grids = document.querySelectorAll('[data-cat-grid="' + cat + '"] [data-vote-photo]');
+    if (grids.length) { return grids.length; }
+    var scope = document.getElementById("gallery") || document;
+    var seen = {}, n = 0;
+    each(scope.querySelectorAll('.gl-item[data-category="' + cat + '"] .gl-vote[data-vote-photo]'), function (b) {
+      var k = b.getAttribute("data-vote-photo");
+      if (k && !has(seen, k)) { seen[k] = 1; n++; }
+    });
+    return n;
   }
 
   function applyCounts(data) {
@@ -372,7 +382,22 @@
       selectTab(tabs[n].getAttribute("data-cat-tab"), false, true);
     });
   });
-  /* Any link to #contest-CAT (progress line, "Next" nudge) opens that tab and jumps there instantly. */
+  /* Any link to #contest-CAT (progress line, "Next" nudge) opens that tab and jumps there instantly.
+     With the single reader-photos grid, it sets that grid's Category filter chip instead. */
+  function filterChip(cat) {
+    if (tabs.length) { return null; }
+    var scope = document.getElementById("gallery") || document;
+    return scope.querySelector('.glp-chip[data-gl-cat="' + cat + '"]');
+  }
+  function showCategory(cat, jump) {
+    var chip = filterChip(cat);
+    if (!chip) { selectTab(cat, jump, false); return; }
+    if (chip.getAttribute("aria-pressed") !== "true") { chip.click(); }
+    if (jump) {
+      var target = document.getElementById("gallery") || chip;
+      try { target.scrollIntoView({ block: "start", behavior: "auto" }); } catch (e) { target.scrollIntoView(true); }
+    }
+  }
   document.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href^="#contest-"]') : null;
     if (!a) { return; }
@@ -383,12 +408,12 @@
       var close = document.querySelector(".gl-lb__close");
       if (close) { close.click(); }
     }
-    selectTab(cat, true, false);
+    showCategory(cat, true);
     try { history.replaceState(null, "", location.pathname + location.search + "#contest-" + cat); } catch (err) { /* ignore */ }
   });
   (function initialHash() {
     var m = /^#contest-([a-z]+)$/.exec(location.hash || "");
-    if (m && NAME[m[1]]) { selectTab(m[1], true, false); }
+    if (m && NAME[m[1]]) { showCategory(m[1], true); }
   })();
 
   // Lightbox hook (called by gallery.js on every slide).
