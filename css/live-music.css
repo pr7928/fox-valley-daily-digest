@@ -99,3 +99,5 @@ body.lm-page .page-shell:not(.page-shell--section) > .sidebar { grid-column: 2; 
 .lm-box__foot { display: flex; align-items: center; padding: 0.2rem var(--sidebar-pad, 0.75rem) var(--sidebar-pad-y, 0.4rem); border-top: 1px solid var(--card-border); }
 .lm-box__more { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.15rem 0; font: 700 0.84rem/1.2 var(--font-ui); color: var(--navy); text-decoration: none; }
 .lm-box__more:hover, .lm-box__more:focus-visible { text-decoration: underline; }
+.lm-sources { grid-column: 1 / -1; margin: 1.1rem 0 0; padding-top: 0.7rem; border-top: 1px solid var(--light-line); color: var(--muted); font-size: 0.8rem; line-height: 1.45; max-width: 48rem; }
+@media (max-width: 1023px) { .lm-sources { margin-top: 0.4rem; } }
