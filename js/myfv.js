@@ -8,6 +8,9 @@
                 geneva: { name: "Geneva", district: "d304", anchor: "geneva" },
                 stcharles: { name: "St. Charles", district: "d303", anchor: "st-charles" } };
   var DISTRICTS = { d101: "Batavia D101", d304: "Geneva D304", d303: "St. Charles D303" };
+  /* Reverse of TOWNS[x].district: district -> its town (Dec. 7, 2026: the picker works both ways). */
+  var DISTRICT_TOWN = {};
+  Object.keys(TOWNS).forEach(function (t) { DISTRICT_TOWN[TOWNS[t].district] = t; });
   var COMMUTES = { upw: "Metra UP-W", i88: "I-88", i90: "I-90", i355: "I-355", randall: "Randall Rd", il25: "IL-25",
                    il31: "IL-31", il38: "IL-38/Roosevelt", il47: "IL-47", il64: "IL-64/Main St", none: "No Commute / Work From Home" };
   var ROADS = { i88: /\bI[- ]?88\b|Reagan\s+(Memorial\s+)?Tollway/i,
@@ -154,13 +157,22 @@
       if (p.town && !state.dset) p.district = TOWNS[p.town].district;
       if (!p.town && !state.dset) p.district = "";
     }
-    if (which === "district") p.dset = !!p.district;
+    var matchedTown = "";
+    if (which === "district") {
+      p.dset = !!p.district;
+      /* Two-way link: picking a district also picks its town (D101 Batavia, D304 Geneva, D303 St. Charles).
+         Clearing the district, or a district with no matching town, leaves the town alone.
+         Values are set directly (no synthetic change events), so there is no loop. */
+      matchedTown = (p.district && DISTRICT_TOWN[p.district]) || "";
+      if (matchedTown) p.town = matchedTown;
+    }
     state = p;
     var ok = save(p);
     apply(p, false);
     var msg = [];
     if (which === "town") msg.push(p.town ? TOWNS[p.town].name + " news now comes first" : "Town cleared");
     if (which === "district") msg.push(p.district ? DISTRICTS[p.district] + " school status now comes first" : "School district cleared");
+    if (matchedTown) msg.push(TOWNS[matchedTown].name + " news now comes first");
     if (which === "commute") msg.push(p.commute ? COMMUTES[p.commute] + " set as your commute" : "Commute cleared");
     say(msg.join(". ") + (ok ? ". Saved in your browser." : ". Not saved: your browser is blocking storage."), !ok);
     refreshLive();
