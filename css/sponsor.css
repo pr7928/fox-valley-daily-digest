@@ -368,3 +368,14 @@
   .connect-page .fv-sponsor-wrap--connect-top { margin: 0.9rem 0 1.1rem; }
   .connect-page .fv-sponsor-wrap--connect-bottom { margin: 1.25rem 0 0; }
 }
+
+/* Homepage bottom banner moved to the top of "Three towns, one river" (#cities),
+   above its heading (Paul, pt1077u, Dec 7, 2026). The section's own top padding
+   gives the space above; add matching space below before the heading. */
+#cities > .wrap > .fv-sponsor-wrap--home-bottom {
+  margin-top: 0;
+  margin-bottom: 2.4rem;
+}
+@media (max-width: 720px) {
+  #cities > .wrap > .fv-sponsor-wrap--home-bottom { margin-bottom: 1.8rem; }
+}
