@@ -18,8 +18,7 @@ body.nit-page .page-shell:not(.page-shell--section) > .sidebar { grid-column: 2;
   body.nit-page .page-shell > .sidebar,
   body.nit-page .page-shell:not(.page-shell--section) > .sidebar { grid-column: 1; grid-row: 2; }
 }
-.nit-lead { margin: 0.4rem 0 0.6rem; color: var(--muted); font-size: 1.05rem; max-width: 40rem; }
-.nit-note { margin: 0 0 0.9rem; color: var(--muted); font-size: 0.92rem; max-width: 40rem; }
+.nit-lead { margin: 0.4rem 0 0.75rem; color: var(--muted); font-size: 1.05rem; max-width: 40rem; }
 .nit-page .nit-section { margin: 0 0 1.4rem; }
 .nit-page .nit-section > .hn-sub:first-child { margin-top: 1.4rem; }
 #nit-list, #just-opened { scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem); }
@@ -86,3 +85,7 @@ body.nit-page .page-shell:not(.page-shell--section) > .sidebar { grid-column: 2;
 @media (max-width: 720px) {
   .nit-page .nit-sponsor-wrap { margin: 0.4rem 0 0.55rem; }
 }
+
+/* Sources / methodology, at the bottom of the page just above the site footer (Paul, pt984u). */
+.nit-sources { grid-column: 1 / -1; margin: 1.1rem 0 0; padding-top: 0.7rem; border-top: 1px solid var(--light-line); color: var(--muted); font-size: 0.8rem; line-height: 1.45; max-width: 48rem; }
+@media (max-width: 1023px) { .nit-sources { margin-top: 0.4rem; } }
