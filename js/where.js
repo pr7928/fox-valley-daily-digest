@@ -100,6 +100,7 @@
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
     }).addTo(map);
     map.fitBounds(b);
+    if (window.FVDDMapCtrlZoom) FVDDMapCtrlZoom(map, map.getContainer());
     var done = load().plays[cfg.day];
     if (done) { drawResultOnMap(done); return; }
     map.on('click', function (e) {

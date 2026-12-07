@@ -119,6 +119,7 @@
     wrap.hidden = false;
     var map = L.map("pp-map", { scrollWheelZoom: false, tap: false });
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+    if (window.FVDDMapCtrlZoom) FVDDMapCtrlZoom(map, map.getContainer());
     var bounds = [];
     each(pts, function (p) {
       var icon = L.divIcon({ html: '<span class="pp-pin" style="background:' + (TOWN_COLOR[p.townSlug] || "#0B3D5C") + '"></span>',

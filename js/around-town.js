@@ -197,8 +197,7 @@
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(map);
     map.setView([41.887, -88.308], 12, { animate: false });
-    el.addEventListener("click", function () { map.scrollWheelZoom.enable(); });
-    el.addEventListener("mouseleave", function () { map.scrollWheelZoom.disable(); });
+    if (window.FVDDMapCtrlZoom) FVDDMapCtrlZoom(map, el);
     syncMap();
   }
 

@@ -80,17 +80,8 @@
     var t = DATA.towns[state.town] || { center: [41.8886, -88.3094], zoom: 15 };
     map.setView(t.center, t.zoom);
     mapOK = true;
-    if (!coarse) {
-      hintEl = el("div", { "class": "pk-map__hint", "aria-hidden": "true", text: "Click the map to zoom with your scroll wheel" });
-      host.appendChild(hintEl);
-      host.addEventListener("wheel", function () {
-        if (map.scrollWheelZoom.enabled()) return;
-        hintEl.classList.add("is-on"); clearTimeout(hintTimer);
-        hintTimer = setTimeout(function () { hintEl.classList.remove("is-on"); }, 1400);
-      }, { passive: true });
-      map.on("click focus", function () { map.scrollWheelZoom.enable(); hintEl.classList.remove("is-on"); });
-      host.addEventListener("mouseleave", function () { map.scrollWheelZoom.disable(); });
-    } else {
+    if (window.FVDDMapCtrlZoom) FVDDMapCtrlZoom(map, host);
+    if (coarse) {
       overlay = el("button", { type: "button", "class": "pk-map__lock", "aria-label": "Tap to use the map. Until then, swiping scrolls the page." }, [el("span", { "class": "pk-map__pill", text: "Tap to Use the Map" })]);
       lockBtn = el("button", { type: "button", "class": "pk-map__done", text: "Done", hidden: true, "aria-label": "Done with the map. Swiping scrolls the page again." });
       host.appendChild(overlay); host.appendChild(lockBtn);

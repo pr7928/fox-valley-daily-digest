@@ -1,0 +1,4 @@
+/* Ctrl (or Cmd) + mouse-wheel zoom hint — used by js/map-ctrl-zoom.js on every Leaflet map. */
+.fvdd-zoomhint { position: absolute; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; background: rgba(11,61,92,0.45); color: #FFFCF7; font: 600 1rem var(--font-ui, sans-serif); pointer-events: none; opacity: 0; transition: opacity .2s; }
+.fvdd-zoomhint.is-on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .fvdd-zoomhint { transition: none; } }

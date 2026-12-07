@@ -140,24 +140,7 @@
     }).addTo(map);
     map.setView([41.88, -88.32], 12);
     // Ctrl (or Cmd) + mouse wheel zooms the map; a plain wheel keeps scrolling the page.
-    var zoomHint = document.createElement("div");
-    zoomHint.className = "ps-zoomhint"; zoomHint.setAttribute("aria-hidden", "true");
-    zoomHint.textContent = "Hold Ctrl and scroll to zoom the map";
-    mapEl.appendChild(zoomHint);
-    var hintTimer = null;
-    mapEl.addEventListener("wheel", function (e) {
-      if (e.ctrlKey || e.metaKey) {
-        e.preventDefault();
-        var pt = map.mouseEventToContainerPoint(e);
-        var dz = e.deltaY < 0 ? 1 : -1;
-        map.setZoomAround(pt, map.getZoom() + dz * (Math.abs(e.deltaY) < 20 ? 0.5 : 1));
-        zoomHint.classList.remove("is-on");
-      } else {
-        zoomHint.classList.add("is-on");
-        clearTimeout(hintTimer);
-        hintTimer = setTimeout(function () { zoomHint.classList.remove("is-on"); }, 1200);
-      }
-    }, { passive: false });
+    if (window.FVDDMapCtrlZoom) FVDDMapCtrlZoom(map, mapEl);
     cluster = L.markerClusterGroup ? L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 45 }) : L.layerGroup();
     map.addLayer(cluster);
     map.on("popupopen", function (e) {

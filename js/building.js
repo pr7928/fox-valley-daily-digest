@@ -135,18 +135,8 @@
     });
     map.addLayer(cluster);
     applyFilters(true);
-    // Scroll-wheel zoom only after the reader clicks or focuses the map, so the page scrolls normally.
-    var hint = el("div", { "class": "bld-map__hint", "aria-hidden": "true", text: "Click the map to zoom with your scroll wheel" });
-    mapEl.appendChild(hint);
-    var hintTimer;
-    mapEl.addEventListener("wheel", function () {
-      if (map.scrollWheelZoom.enabled()) return;
-      hint.classList.add("is-on");
-      clearTimeout(hintTimer);
-      hintTimer = setTimeout(function () { hint.classList.remove("is-on"); }, 1400);
-    }, { passive: true });
-    map.on("click focus", function () { map.scrollWheelZoom.enable(); hint.classList.remove("is-on"); });
-    mapEl.addEventListener("mouseleave", function () { map.scrollWheelZoom.disable(); });
+    // Ctrl (or Cmd) + mouse wheel zooms the map; a plain wheel keeps scrolling the page.
+    if (window.FVDDMapCtrlZoom) FVDDMapCtrlZoom(map, mapEl);
     window.addEventListener("resize", debounce(function () { map.invalidateSize(); }, 150));
     $$(".bld-card [data-show]").forEach(function (b) { b.hidden = false; });
   }

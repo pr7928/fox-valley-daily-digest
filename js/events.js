@@ -441,18 +441,8 @@
     map.setView([41.8886, -88.3094], 12);
     mapReady = true;
 
-    if (!coarse) {
-      // Mouse: wheel-zoom only after a click, so page scrolling is never hijacked.
-      hintEl = el("div", { "class": "ev-map__hint", "aria-hidden": "true", text: "Click the map to zoom with your scroll wheel" });
-      el0.appendChild(hintEl);
-      el0.addEventListener("wheel", function () {
-        if (map.scrollWheelZoom.enabled()) return;
-        hintEl.classList.add("is-on"); clearTimeout(hintTimer);
-        hintTimer = setTimeout(function () { hintEl.classList.remove("is-on"); }, 1400);
-      }, { passive: true });
-      map.on("click focus", function () { map.scrollWheelZoom.enable(); hintEl.classList.remove("is-on"); });
-      el0.addEventListener("mouseleave", function () { map.scrollWheelZoom.disable(); });
-    } else {
+    if (window.FVDDMapCtrlZoom) FVDDMapCtrlZoom(map, el0);
+    if (coarse) {
       // Touch: the map starts locked so a thumb swipe scrolls the page. Tap to use it; tap Done to give scrolling back.
       overlay = el("button", { type: "button", "class": "ev-map__lock", "aria-label": "Tap to use the map. Until then, swiping scrolls the page." }, [el("span", { "class": "ev-map__pill", text: "Tap to Use the Map" })]);
       lockBtn = el("button", { type: "button", "class": "ev-map__done", text: "Done", hidden: true, "aria-label": "Done with the map. Swiping scrolls the page again." });

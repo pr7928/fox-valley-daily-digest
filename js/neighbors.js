@@ -216,6 +216,7 @@
       attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
     }).addTo(map);
     map.setView([41.8875, -88.3054], 12);
+    if (window.FVDDMapCtrlZoom) FVDDMapCtrlZoom(map, el);
     markers = L.layerGroup().addTo(map);
     drawPins();
   }
