@@ -318,41 +318,40 @@
     }
   }
 
+  // Word list visible from the start, as when the Word Search first launched (Dec 7, 2026, 8:07 AM CT).
+  function buildList() {
+    els.list.textContent = "";
+    puzzle.words.forEach(function (w, i) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "ws-word"; b.dataset.i = i;
+      b.setAttribute("aria-disabled", "true");
+      b.innerHTML = '<span class="ws-word__name"></span><span class="ws-word__meta"><span class="ws-chip ws-chip--' + w.t + '"></span></span>';
+      b.querySelector(".ws-word__name").textContent = w.l;
+      b.querySelector(".ws-chip").textContent = TOWN_NAME[w.t];
+      b.setAttribute("aria-label", w.l + ", " + TOWN_NAME[w.t]);
+      li.appendChild(b);
+      els.list.appendChild(li);
+    });
+  }
+
   function updateCount() {
-    var n = puzzle.words.length, score = scoreOf(), shown = state.found.length, left = n - score;
-    if (state.fun && shown > score) {
-      els.count.textContent = "Found " + shown + " of " + n + " (today’s score is " + score + " of " + n + ")";
-    } else if (state.locked && state.revealed && left) {
-      els.count.textContent = "Found " + score + " of " + n + ", " + left + " missed";
-    } else if (state.locked && !left) {
-      els.count.textContent = "Found " + score + " of " + n;
-    } else {
-      els.count.textContent = "Found " + score + " of " + n + ", " + left + " left to find";
-    }
-    if (els.empty) els.empty.hidden = shown > 0 || !!state.revealed;
+    var n = puzzle.words.length, score = scoreOf();
+    if (els.found) els.found.textContent = String(score);
+    if (els.total) els.total.textContent = String(n);
     if (els.reveal) els.reveal.hidden = !!state.locked;
     if (els.hint) els.hint.disabled = !!(state.locked && !state.fun);
   }
   function wordButton(i, kind) {
-    var existing = els.list.querySelector('.ws-word[data-i="' + i + '"]');
-    if (existing) {
-      existing.classList.remove("is-found", "is-missed");
-      existing.classList.add("is-" + kind);
-      existing.setAttribute("aria-disabled", "false");
-      return existing;
-    }
+    var b = els.list.querySelector('.ws-word[data-i="' + i + '"]');
+    if (!b) return null;
     var w = puzzle.words[i];
-    var li = document.createElement("li");
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "ws-word is-" + kind; b.dataset.i = i;
+    b.classList.remove("is-found", "is-missed");
+    b.classList.add("is-" + kind);
     b.setAttribute("aria-disabled", "false");
-    b.innerHTML = '<span class="ws-word__name"></span><span class="ws-word__meta"></span>';
-    b.querySelector(".ws-word__name").textContent = w.l;
     var meta = b.querySelector(".ws-word__meta");
-    var chip = document.createElement("span");
-    chip.className = "ws-chip ws-chip--" + w.t;
-    chip.textContent = TOWN_NAME[w.t];
-    meta.appendChild(chip);
+    var oldStatus = meta.querySelector(".ws-word__status");
+    if (oldStatus) oldStatus.remove();
     if (kind === "missed") {
       var miss = document.createElement("span");
       miss.className = "ws-word__status";
@@ -362,8 +361,6 @@
     var label = w.l + ", " + TOWN_NAME[w.t] + ", " + (kind === "missed" ? "missed" : "found") + ". Press to read a fact.";
     b.setAttribute("aria-label", label);
     if (kind === "found") b.dataset.color = colorFor(i);
-    li.appendChild(b);
-    els.list.appendChild(li);
     return b;
   }
 
@@ -431,7 +428,7 @@
       el.classList.add("f" + colorFor(i));
     });
     var btn = wordButton(i, "found");
-    btn.dataset.color = colorFor(i);
+    if (btn) btn.dataset.color = colorFor(i);
     updateCount();
     if (announce) showFact(i);
   }
@@ -782,7 +779,7 @@
     els.num.textContent = "Puzzle #" + puzzle.n;
     els.date.textContent = longDate(ds);
     buildGrid();
-    els.list.textContent = "";
+    buildList();
     els.fact.hidden = true; els.result.hidden = true;
     if (els.choices) els.choices.hidden = true;
     updateCount();
@@ -807,7 +804,7 @@
   }
 
   function boot() {
-    ["grid", "msg", "list", "count", "empty", "timer", "fact", "result", "resultline", "verdict", "countdown", "share", "hint", "reveal", "num", "date", "choices"].forEach(function (id) { els[id] = $("ws-" + id); });
+    ["grid", "msg", "list", "found", "total", "timer", "fact", "result", "resultline", "verdict", "countdown", "share", "hint", "reveal", "num", "date", "choices"].forEach(function (id) { els[id] = $("ws-" + id); });
     els.timerWrap = $("ws-timer-wrap"); els.timerLabel = document.querySelector(".ws-timer__label"); els.timerNote = $("ws-timer-note"); els.showMissed = $("ws-show-missed"); els.funBtn = $("ws-fun");
     els.how = $("ws-how"); els.howBtn = $("ws-how-btn");
     els.grid.addEventListener("pointerdown", onDown);

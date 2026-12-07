@@ -68,7 +68,8 @@
 }
 .ws-words__top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
 .ws-words__title { margin: 0; font-family: var(--font-display); font-size: 1.35rem; color: var(--navy); }
-.ws-count { margin: 0.55rem 0 0; font: 700 1.05rem/1.35 var(--font-ui); color: var(--navy); }
+.ws-count { margin: 0; font: 600 0.95rem/1 var(--font-ui); color: var(--muted); }
+.ws-count strong { color: var(--navy); font-size: 1.25rem; }
 .ws-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; margin: 0.8rem 0 0; padding: 0; list-style: none; }
 .ws-word {
   display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; width: 100%; min-height: 44px;

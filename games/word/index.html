@@ -73,7 +73,7 @@
           <div>
             <p class="section__kicker ws-kicker">Batavia · Geneva · St. Charles · <span id="ws-num">Today</span></p>
             <h1 class="today-title ws-title">Fox Valley Word Search</h1>
-            <p class="ws-lead">Find the ten hidden Fox Valley words in five minutes. The list stays hidden until you find them. They run across, down, and diagonally, and a few run backward. Drag from the first letter to the last. A new puzzle arrives at midnight Central for everyone.</p>
+            <p class="ws-lead">Find the ten hidden Fox Valley words in five minutes. They run across, down, and diagonally, and a few run backward. Drag from the first letter to the last. A new puzzle arrives at midnight Central for everyone.</p>
             <p class="ws-lead" id="ws-date"></p>
           </div>
           <div class="ws-tools">
@@ -92,12 +92,11 @@
           </div>
           <aside class="ws-words" aria-labelledby="ws-words-title">
             <div class="ws-words__top">
-              <h2 class="ws-words__title" id="ws-words-title">Your progress</h2>
+              <h2 class="ws-words__title" id="ws-words-title">Find these words</h2>
+              <p class="ws-count"><strong id="ws-found">0</strong> of <span id="ws-total">10</span></p>
             </div>
-            <p class="ws-count" id="ws-count">Found 0 of 10, 10 left to find</p>
             <ul class="ws-list" id="ws-list"></ul>
-            <p class="ws-empty" id="ws-empty">Words you find will show up here, with a short fact.</p>
-            <p class="ws-note">Spaces and punctuation are left out in the grid, so a two-word name runs together as one word.</p>
+            <p class="ws-note">Spaces and periods are left out in the grid, so Peace Bridge is PEACEBRIDGE.</p>
             <div class="ws-fact" id="ws-fact" aria-live="polite" hidden></div>
             <button class="ws-btn ws-btn--reveal" type="button" id="ws-reveal">I’m Done</button>
           </aside>
@@ -119,10 +118,10 @@
           <h2 class="ws-section__title" id="ws-how-title">How to Play</h2>
           <ul class="ws-how">
             <li><strong>One puzzle a day,</strong> the same for everyone, switching at midnight Central.</li>
-            <li>Words run across, down, and diagonally. A few are backward. The word list stays hidden; a counter shows how many you’ve found and how many are left.</li>
+            <li>Words run across, down, and diagonally. A few are backward.</li>
             <li><strong>Mouse or touch:</strong> press on the first letter, drag to the last letter, and let go. Or tap the first letter, then tap the last.</li>
             <li><strong>Keyboard:</strong> move with the arrow keys, press Enter on the first letter, move to the last letter, and press Enter again. Escape cancels.</li>
-            <li>When you find a word, it appears in the list with a short fact about that Batavia, Geneva, or St. Charles landmark, park, school, or festival. Tap it to read the fact again.</li>
+            <li>Every word is a landmark, park, school, festival, or bit of history from Batavia, Geneva, or St. Charles. Tap a found word to read a short fact.</li>
             <li><strong>Hint</strong> rings the first letter of a hidden word without naming it.</li>
             <li>You have <strong>five minutes</strong>. The countdown starts on your first move.</li>
             <li><strong>I’m Done</strong> ends the challenge early, locks in your score, and reveals any words you missed.</li>
