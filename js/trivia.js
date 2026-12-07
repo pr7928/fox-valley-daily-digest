@@ -340,6 +340,7 @@
   function beginQuiz() {
     unlockAudio();
     if (play.done || play.t0) return;
+    hideMissed();
     var test = testLimit();
     play.limit = test || DEFAULT_LIMIT;
     play.t0 = Date.now();
@@ -514,6 +515,67 @@
     }, function () { /* links are optional; try again next visit */ });
   }
 
+  function missedBits() {
+    var bits = '';
+    for (var i = 0; i < PER; i++) bits += play.right[i] ? '1' : '0';
+    return bits;
+  }
+
+  function hideMissed() {
+    var box = $('tv-missed');
+    if (box) box.hidden = true;
+  }
+
+  function canShowMissed() {
+    if (play.done) return true;
+    if (n !== cfg.current && !play.t0 && !(play.picks && play.picks.length)) return true;
+    return false;
+  }
+
+  function renderMissed(data) {
+    var box = $('tv-missed');
+    var lead = $('tv-missed-lead');
+    var list = $('tv-missed-list');
+    if (!box || !lead || !list) return;
+    if (!data || !data.allowed || !canShowMissed()) { box.hidden = true; return; }
+    list.innerHTML = '';
+    if (!data.ready) {
+      if (data.closed && !data.plays) {
+        lead.textContent = 'Question-by-question results weren’t recorded for this quiz, so a Most Missed list isn’t available.';
+      } else {
+        lead.textContent = 'Not enough plays yet to show a Most Missed list. Check back after more people have finished.';
+      }
+      box.hidden = false;
+      return;
+    }
+    var items = data.items || [];
+    if (!items.length) {
+      lead.textContent = 'No question is standing out as most missed yet.';
+      box.hidden = false;
+      return;
+    }
+    lead.textContent = 'Which questions stumped the most players on Trivia #' + n + '.';
+    items.forEach(function (it) {
+      var q = issue.questions[it.q];
+      if (!q) return;
+      var li = document.createElement('li');
+      li.className = 'tv-missed__item';
+      var h = document.createElement('p'); h.className = 'tv-missed__q'; h.textContent = q.q;
+      var st = document.createElement('p'); st.className = 'tv-missed__stat';
+      var plays = it.plays;
+      st.textContent = it.missed_pct + '% missed · ' + it.missed_n + ' of ' + plays + ' player' + (plays === 1 ? '' : 's');
+      li.appendChild(h); li.appendChild(st);
+      if (it.link) addLearn(li, it.link);
+      list.appendChild(li);
+    });
+    box.hidden = false;
+  }
+
+  function loadMissed() {
+    if (!canShowMissed()) { hideMissed(); return; }
+    post({ action: 'missed', issue: n }).then(renderMissed, function () { hideMissed(); });
+  }
+
   function showScore(fresh) {
     stopClock();
     if (!play.timedOut) stopSources();
@@ -560,7 +622,7 @@
       if (!play.right[i]) { missedLi[i] = li; }
     });
     loadLearn(missedLi);
-    var body = fresh && !play.sent ? { action: 'score', issue: n, score: s } : { action: 'stats', issue: n };
+    var body = fresh && !play.sent ? { action: 'score', issue: n, score: s, missed: missedBits() } : { action: 'stats', issue: n };
     post(body).then(function (j) {
       if (body.action === 'score') { play.sent = true; save(store); }
       var st = j.stats;
@@ -568,6 +630,7 @@
         $('tv-crowd').textContent = 'Average score: ' + st.avg.toFixed(1) + '/5 from ' + st.plays + ' players.';
       }
     }, function () { /* the average is optional */ });
+    loadMissed();
     if (fresh) box.scrollIntoView({ block: 'start' });
     pastScores();
   }
@@ -628,6 +691,7 @@
   }
   countdown();
   pastScores();
+  if (!play.done) loadMissed();
   if (play.done) {
     qi = PER;
     showScore(false);

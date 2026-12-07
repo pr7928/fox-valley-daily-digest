@@ -17,7 +17,7 @@
   <link rel="manifest" href="/manifest.json">
   <link rel="stylesheet" href="../css/styles.css?v=113">
   <link rel="stylesheet" href="../css/games.css?v=113">
-  <link rel="stylesheet" href="../css/trivia.css?v=113-timer3-hist-learn1">
+  <link rel="stylesheet" href="../css/trivia.css?v=113-timer3-hist-missed1">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Friday Fox Valley Trivia from the Fox Valley Daily Digest">
@@ -26,7 +26,7 @@
   <meta name="twitter:title" content="Friday Fox Valley Trivia · Fox Valley Daily Digest">
   <meta name="twitter:description" content="Five quick multiple-choice questions about Batavia, Geneva, and St. Charles every Friday. About 90 seconds, no sign-up, and a spoiler-free score to share.">
   <meta name="twitter:image" content="https://foxvalleydailydigest.com/images/trivia/og-card.png">
-  <script src="../js/trivia.js?v=113-timer3-learn1" defer></script>
+  <script src="../js/trivia.js?v=113-timer3-learn-missed1" defer></script>
   <script src="../js/main.js?v=113" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
@@ -35,7 +35,7 @@
     gtag('js', new Date());
     gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
   </script>
-  <link rel="stylesheet" href="../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../css/nav-groups.css?v=7398e174a6"><link rel="stylesheet" href="../css/social.css?v=ce6af2c751"><link rel="stylesheet" href="../css/push.css?v=113"><script src="../js/nav-groups.js?v=89888257a4" defer></script><script src="../js/push.js?v=113" defer></script><script src="../js/legal-consent.js?v=113" defer></script>
+  <link rel="stylesheet" href="../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../css/nav-groups.css?v=7398e174a6"><link rel="stylesheet" href="../css/social.css?v=ce6af2c751"><link rel="stylesheet" href="../css/push.css?v=114"><script src="../js/nav-groups.js?v=89888257a4" defer></script><script src="../js/push.js?v=114" defer></script><script src="../js/legal-consent.js?v=114" defer></script>
 </head>
 <body class="games-page trivia-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -130,6 +130,11 @@
           <p class="tv-score__crowd" id="tv-crowd"></p>
           <details class="tv-recap" id="tv-recap-wrap"><summary>Review Your Answers</summary><ol class="tv-recap__list" id="tv-recap"></ol></details>
         </section>
+        <section class="tv-card tv-missed" id="tv-missed" hidden aria-labelledby="tv-missed-title">
+          <h2 class="tv-missed__title" id="tv-missed-title">Most Missed Questions</h2>
+          <p class="tv-missed__lead" id="tv-missed-lead"></p>
+          <ol class="tv-missed__list" id="tv-missed-list"></ol>
+        </section>
         <div class="tv-lower">
           <section class="wg-section" aria-labelledby="tv-past-title">
             <h2 class="wg-section__title" id="tv-past-title">Play Past Trivia</h2>
@@ -142,6 +147,7 @@
               <li><strong>Ninety seconds on the clock.</strong> A bar at the top counts down from 90. If time runs out, any questions you haven’t answered count as missed.</li>
               <li><strong>One try per quiz.</strong> Your score is saved on this device, so come back next Friday for a new one.</li>
               <li><strong>Share without spoilers.</strong> Your scorecard shows colored dots, not the questions or answers.</li>
+              <li><strong>See what others missed.</strong> After you finish, a Most Missed Questions list shows which ones stumped the most players, with a link to read more. Once a new quiz posts, last week’s list is open to everyone.</li>
             </ul>
             <p class="wg-credits">Every question is checked against a public source, which you can see after you answer. The bank has 55 questions, and a new set of five posts every Friday by 5 AM Central.</p>
           </section>
