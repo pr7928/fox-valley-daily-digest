@@ -59,7 +59,7 @@
   box-sizing: border-box;
 }
 .newsletters-page #manage { scroll-margin-top: calc(var(--header-h) + 1rem); }
-html:has(body.newsletters-page) { scroll-behavior: smooth; }
+html:has(body.newsletters-page) { scroll-behavior: auto !important; }
 @media (prefers-reduced-motion: reduce) {
   html:has(body.newsletters-page) { scroll-behavior: auto; }
 }
