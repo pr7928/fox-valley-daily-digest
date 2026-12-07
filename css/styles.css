@@ -2178,33 +2178,45 @@ a.edition:hover {
 .poll-all__top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; font-family: var(--font-ui); font-weight: 600; font-size: 0.95rem; color: var(--navy); }
 .poll-all__pct { flex: none; font-weight: 700; color: var(--gold-text); }
 .poll-all .poll-bar__track { height: 0.5rem; margin-top: 0.25rem; }
-/* Leading option's vote count: red, with a gentle pulse. Ties share the lead. */
+/* Leading option's vote count: a red pill that pulses by color and glow.
+   Color/opacity/box-shadow only — no scale or movement — so it can keep
+   running under prefers-reduced-motion. The sitewide rule at ~line 976
+   sets `* { animation: none !important }` when Reduce Motion is on, so
+   this animation uses !important to override that for this one badge. */
 .poll-opt__pct.poll-opt__votes--lead,
 .poll-top3__pct.poll-opt__votes--lead {
-  color: #c8102e;
   display: inline-block;
+  box-sizing: border-box;
   min-width: 4.6em;
-  transform-origin: 100% 50%;
-  animation: poll-lead-pulse 1.8s ease-in-out infinite;
+  padding: 0.12em 0.48em;
+  border-radius: 999px;
+  text-align: center;
+  font-weight: 700;
+  color: #c8102e;
+  background: #fde6ea;
+  box-shadow: 0 0 0 2px rgba(200, 16, 46, 0.28);
+  animation: poll-lead-pulse 1.35s ease-in-out infinite !important;
+  transform: none;
 }
 @keyframes poll-lead-pulse {
   0%, 100% {
-    transform: scale(1);
-    text-shadow: 0 0 0 rgba(200, 16, 46, 0);
+    color: #c8102e;
+    background: #fde6ea;
+    box-shadow: 0 0 0 2px rgba(200, 16, 46, 0.25), 0 0 0 0 rgba(200, 16, 46, 0);
   }
   50% {
-    transform: scale(1.1);
-    text-shadow: 0 0 6px rgba(200, 16, 46, 0.55), 0 0 12px rgba(200, 16, 46, 0.28);
+    color: #fff;
+    background: #c8102e;
+    box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.5), 0 0 10px 2px rgba(200, 16, 46, 0.55);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .poll-bar__fill { transition: none; }
   .poll-opt__pct.poll-opt__votes--lead,
   .poll-top3__pct.poll-opt__votes--lead {
-    animation: none;
-    transform: none;
-    text-shadow: none;
-    color: #c8102e;
+    /* Keep the color/glow fade; do not scale or translate. */
+    animation: poll-lead-pulse 1.35s ease-in-out infinite !important;
+    transform: none !important;
   }
 }
 
