@@ -1,6 +1,6 @@
 {
   "timezone": "America/Chicago",
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "source": "Days recorded when the daily build published /motivation/, plus the verified first days from git and the live API.",
   "days": [
     {
@@ -50,6 +50,13 @@
       "id": "spread-love",
       "text": "Spread love everywhere you go. Let no one ever come to you without leaving happier.",
       "author": "Mother Teresa",
+      "origin": "curated"
+    },
+    {
+      "day": "2026-12-08",
+      "id": "character-destiny",
+      "text": "Character is destiny.",
+      "author": "Heraclitus",
       "origin": "curated"
     }
   ]

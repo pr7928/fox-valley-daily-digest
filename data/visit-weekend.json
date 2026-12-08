@@ -99,39 +99,6 @@
   "upcoming": {
     "Batavia": [
       {
-        "title": "City Council",
-        "url": "https://bataviail.community.diligentoneplatform.com/Portal/MeetingInformation.aspx",
-        "venue": "",
-        "date": "2026-12-07",
-        "dates": [
-          "2026-12-07"
-        ],
-        "when": "",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Meet the 3 Library Book Apps",
-        "url": "https://www.bataviapl.org/event/copy-meet-3-ebook-eaudiobook-apps-13133",
-        "venue": "Heritage Woods of Batavia · Offsite",
-        "date": "2026-12-07",
-        "dates": [
-          "2026-12-07"
-        ],
-        "when": "Mon 2:00 PM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Boys Wrestling vs. Washington",
-        "url": "https://www.bps101.net/events/",
-        "venue": "Rotolo Middle School",
-        "date": "2026-12-07",
-        "dates": [
-          "2026-12-07"
-        ],
-        "when": "Mon 4:15 PM",
-        "kind": "upcoming"
-      },
-      {
         "title": "Virtual Author Talk: Ana Hebra Flaster",
         "url": "https://www.bataviapl.org/event/virtual-author-talk-ana-hebra-flaster-12264",
         "venue": "United States · Virtual Room",
@@ -152,119 +119,152 @@
         ],
         "when": "Tue 4:15 PM",
         "kind": "upcoming"
+      },
+      {
+        "title": "Boys Wrestling vs. Prairie Knolls",
+        "url": "https://www.bps101.net/events/",
+        "venue": "Rotolo Middle School",
+        "date": "2026-12-08",
+        "dates": [
+          "2026-12-08"
+        ],
+        "when": "Tue 4:15 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Stuffies and Stories",
+        "url": "https://www.bataviapl.org/event/stuffies-and-stories-12012",
+        "venue": "Batavia Public Library · ATS Space",
+        "date": "2026-12-08",
+        "dates": [
+          "2026-12-08"
+        ],
+        "when": "Tue 6:30 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Adult Book Discussion",
+        "url": "https://www.bataviapl.org/event/non-discussion-book-discussion-11178",
+        "venue": "Batavia Public Library · ATS Space",
+        "date": "2026-12-08",
+        "dates": [
+          "2026-12-08"
+        ],
+        "when": "Tue 7:00 PM",
+        "kind": "upcoming"
       }
     ],
     "Geneva": [
       {
-        "title": "Project of the Month: Gift-Making Palooza (Geared for Adults)",
-        "url": "https://gpld.org/event/17753596",
-        "venue": "Geneva Public Library",
-        "date": "2026-12-07",
+        "title": "Family Storytime (All Ages)",
+        "url": "https://gpld.org/event/17318180",
+        "venue": "Geneva Public Library · Meeting Room",
+        "date": "2026-12-08",
         "dates": [
-          "2026-12-07"
+          "2026-12-08"
         ],
-        "when": "",
+        "when": "Tue 9:30 AM",
         "kind": "upcoming"
       },
       {
-        "title": "Exploration Station (Ages 2-5 w/Caregiver)",
-        "url": "https://gpld.org/event/17320415",
+        "title": "Refrigerator Art Club (All Ages)",
+        "url": "https://gpld.org/event/14857745",
+        "venue": "Geneva Public Library · Meeting Room",
+        "date": "2026-12-08",
+        "dates": [
+          "2026-12-08"
+        ],
+        "when": "Tue 10:30 AM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Rosca de Reyes / Three Kings Bread with Chef Violeta (Adults)",
+        "url": "https://gpld.org/event/17592864",
+        "venue": "Geneva Public Library · Meeting Room",
+        "date": "2026-12-08",
+        "dates": [
+          "2026-12-08"
+        ],
+        "when": "Tue 1:30 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Cozy Kids Crafts (Geared for Grades K-5)",
+        "url": "https://gpld.org/event/17409874",
         "venue": "Geneva Public Library · Discovery Spot",
-        "date": "2026-12-07",
+        "date": "2026-12-08",
         "dates": [
-          "2026-12-07"
+          "2026-12-08"
         ],
-        "when": "Mon 10:30 AM",
+        "when": "Tue 3:30 PM",
         "kind": "upcoming"
       },
       {
-        "title": "Intro to Soldering: Make a Holiday Ornament (Adults)",
-        "url": "https://gpld.org/event/17737034",
-        "venue": "Geneva Public Library · Makerspace",
-        "date": "2026-12-07",
+        "title": "Night Writers Workshop (Adults)",
+        "url": "https://gpld.org/event/17592866",
+        "venue": "Geneva Public Library · Combined Study Rooms 4 & 5",
+        "date": "2026-12-08",
         "dates": [
-          "2026-12-07"
+          "2026-12-08"
         ],
-        "when": "Mon 10:30 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Early Intervention Playgroup (Ages 1-3 w/Caregiver)",
-        "url": "https://gpld.org/event/17736886",
-        "venue": "Geneva Public Library · Conference Room (1st Floor),Quiet Corner",
-        "date": "2026-12-07",
-        "dates": [
-          "2026-12-07"
-        ],
-        "when": "Mon 11:00 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "K-1 Book Club",
-        "url": "https://gpld.org/event/17424394",
-        "venue": "Geneva Public Library · Discovery Spot",
-        "date": "2026-12-07",
-        "dates": [
-          "2026-12-07"
-        ],
-        "when": "Mon 4:00 PM",
+        "when": "Tue 6:00 PM",
         "kind": "upcoming"
       }
     ],
     "St. Charles": [
       {
-        "title": "Grinch vs. Santa Spirit Day",
-        "url": "https://district.d303.org/calendar",
-        "venue": "St. Charles East High School",
-        "date": "2026-12-07",
-        "dates": [
-          "2026-12-07"
-        ],
-        "when": "Mon 7:15 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Drop-In Family Storytime (with Caregiver)",
-        "url": "https://scpld.libnet.info/event/17427589",
+        "title": "0–2-Year-Old Baby Storytime (with Caregiver)",
+        "url": "https://scpld.libnet.info/event/17427255",
         "venue": "St. Charles Public Library · Miller Haase Community Room",
-        "date": "2026-12-07",
+        "date": "2026-12-08",
         "dates": [
-          "2026-12-07"
+          "2026-12-08"
         ],
-        "when": "Mon 10:00 AM",
+        "when": "Tue 9:30 AM",
         "kind": "upcoming"
       },
       {
-        "title": "STC Creative 5-Min Makes",
-        "url": "https://scpld.libnet.info/event/17437446",
-        "venue": "St. Charles Public Library · STC Creative",
-        "date": "2026-12-07",
+        "title": "Second Tuesday Book Discussion",
+        "url": "https://scpld.libnet.info/event/17416895",
+        "venue": "St. Charles Public Library · Carnegie Community Room",
+        "date": "2026-12-08",
         "dates": [
-          "2026-12-07"
+          "2026-12-08"
         ],
-        "when": "Mon 10:00 AM",
+        "when": "Tue 10:00 AM",
         "kind": "upcoming"
       },
       {
-        "title": "Floor is Lava (Grades 3-5)",
-        "url": "https://scpld.libnet.info/event/17427813",
+        "title": "2-3 Year-Old Toddler Storytime (with Caregiver)",
+        "url": "https://scpld.libnet.info/event/17427287",
         "venue": "St. Charles Public Library · Miller Haase Community Room",
-        "date": "2026-12-07",
+        "date": "2026-12-08",
         "dates": [
-          "2026-12-07"
+          "2026-12-08"
         ],
-        "when": "Mon 3:30 PM",
+        "when": "Tue 10:30 AM",
         "kind": "upcoming"
       },
       {
-        "title": "2-3-Year-Old Toddler Storytime (with Caregiver)",
-        "url": "https://scpld.libnet.info/event/17427898",
-        "venue": "St. Charles Public Library · Miller Haase Community Room",
-        "date": "2026-12-07",
+        "title": "4–5-Year-Old Preschooler Storytime (Independent)",
+        "url": "https://scpld.libnet.info/event/17427351",
+        "venue": "St. Charles Public Library · Helen Gale Room",
+        "date": "2026-12-08",
         "dates": [
-          "2026-12-07"
+          "2026-12-08"
         ],
-        "when": "Mon 6:00 PM",
+        "when": "Tue 1:00 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "American Mahjong",
+        "url": "https://scpld.libnet.info/event/15159764",
+        "venue": "St. Charles Public Library · Carnegie Community Room",
+        "date": "2026-12-08",
+        "dates": [
+          "2026-12-08"
+        ],
+        "when": "Tue 1:00 PM",
         "kind": "upcoming"
       }
     ]
