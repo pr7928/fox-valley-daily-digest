@@ -112,3 +112,32 @@ html:has(body.nb-page) { scroll-behavior: auto; }
 .cs-form .nb-row { align-items: start; }
 .cs-form .nb-row > .field { align-self: start; }
 .cs-win label > span:first-child { display: block; }
+
+/* Sidebar lines up with the gold jump boxes: sitewide (Paul, pt1091u and follow-ups, Dec. 7, 2026).
+   jump_align.py (end of build_web.py) wraps the main column's content before the gold <nav class="bs-jump">
+   in .jump-align-intro and the gold nav plus the rest in .jump-align-body. On wide screens main-col becomes a
+   subgrid: intro = row 1, body = row 2, and the sidebar starts in row 2, level with the gold boxes. Any
+   sources/disclaimer paragraph after the sidebar goes to row 3. Below 1024px the wrappers are inert, so the
+   stacked mobile order is unchanged. The Sports page is excluded (its intro is already a separate top row). */
+@media (min-width: 1024px) {
+  @supports (grid-template-rows: subgrid) {
+    html body .page-shell:has(> .main-col > .jump-align-body > nav.bs-jump):has(> .sidebar):not(:has(> .sp-intro)),
+    html body .page-shell:not(.page-shell--section):has(> .main-col > .jump-align-body > nav.bs-jump):has(> .sidebar):not(:has(> .sp-intro)) {
+      grid-template-rows: auto auto auto;
+    }
+    html body .page-shell:has(> .main-col > .jump-align-body > nav.bs-jump):has(> .sidebar):not(:has(> .sp-intro)) > .main-col,
+    html body .page-shell:not(.page-shell--section):has(> .main-col > .jump-align-body > nav.bs-jump):has(> .sidebar):not(:has(> .sp-intro)) > .main-col {
+      display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid;
+      grid-column: 1; grid-row: 1 / 3; row-gap: 0;
+    }
+    html body .main-col > .jump-align-intro { grid-row: 1; min-width: 0; }
+    html body .main-col > .jump-align-body { grid-row: 2; min-width: 0; }
+    html body .page-shell:has(> .main-col > .jump-align-body > nav.bs-jump):not(:has(> .sp-intro)) > .sidebar,
+    html body .page-shell:not(.page-shell--section):has(> .main-col > .jump-align-body > nav.bs-jump):not(:has(> .sp-intro)) > .sidebar {
+      grid-column: 2; grid-row: 2; align-self: start;
+    }
+    html body .page-shell:has(> .main-col > .jump-align-body > nav.bs-jump):not(:has(> .sp-intro)) > :is(.rd-sources, .sr-sources, .nit-sources, .lm-sources) {
+      grid-row: 3;
+    }
+  }
+}
