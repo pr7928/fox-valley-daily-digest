@@ -3654,4 +3654,7 @@ a.edition:hover {
 .pl-list__meta { display: block; font-size: 0.84rem; color: var(--muted); margin-top: 0.15rem; }
 .story__permalink, .ts-card__more { font-weight: 700; color: var(--gold-text); }
 .ts-card__more { position: relative; z-index: 2; margin-right: 0.5rem; }
+.ts-card--feature .ts-card__cta { display: inline-block; padding: 0.22rem 0.7rem; border-radius: 999px; background: var(--navy, #0B3D5C); color: #fff; text-decoration: none; border-bottom: 2px solid #E8762D; margin-right: 0; }
+.ts-card--feature .ts-card__cta:hover, .ts-card--feature .ts-card__cta:focus-visible { background: #07283C; color: #fff; }
+.ts-card--feature .ts-card__summary { font-size: 0.88rem; }
 @media (max-width: 640px) { .pl-card { padding: 1.2rem 1.05rem 1.1rem; } }

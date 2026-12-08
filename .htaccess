@@ -26,6 +26,11 @@ RewriteRule ^preview-cityhall-fd78f63fc4f9/?(.*)$ /city-hall-recap/ [R=301,L]
 # Meet a Local Business Owner (preview path retired Dec 7, 2026, pt1005u)
 RewriteRule ^preview-bizqa-8384ced73fd7/?(.*)$ /get-to-know/ [R=301,L]
 
+# 2026 Year in Review (preview paths retired Dec 8, 2026, pt1129u)
+RewriteRule ^preview-yir-batavia-1c2af37036a6/?(.*)$ /year-in-review-2026/batavia/ [R=301,L]
+RewriteRule ^preview-yir-geneva-bb3fa9bd68d9/?(.*)$ /year-in-review-2026/geneva/ [R=301,L]
+RewriteRule ^preview-yir-st-charles-0df707048fc7/?(.*)$ /year-in-review-2026/st-charles/ [R=301,L]
+
 # Temporary Hostinger subdomain → canonical domain
 RewriteCond %{HTTP_HOST} ^(www\.)?faithful-olivedrab-duck-36\.hostingersite\.com$ [NC]
 RewriteRule ^(.*)$ https://foxvalleydailydigest.com/$1 [R=301,L]
