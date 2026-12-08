@@ -359,6 +359,71 @@
     }
   }
 
+  function lettersOf(s) { return String(s || "").replace(/[^A-Za-z]/g, "").toUpperCase(); }
+
+  // Self-check: read the letters actually drawn on the page and confirm every listed word is hidden in them once.
+  function domGrid() {
+    var rows = els.grid.querySelectorAll(".ws-row"), g = [];
+    for (var r = 0; r < rows.length; r++) {
+      var cs = rows[r].querySelectorAll(".ws-cell"), row = [];
+      for (var c = 0; c < cs.length; c++) row.push((cs[c].textContent || "").trim().toUpperCase());
+      g.push(row);
+    }
+    return g;
+  }
+  function domOccurrences(g, word) {
+    var S = g.length, n = 0;
+    ALL_DIRS.forEach(function (d) {
+      for (var r = 0; r < S; r++) {
+        for (var c = 0; c < S; c++) {
+          var ok = true;
+          for (var k = 0; k < word.length; k++) {
+            var rr = r + d[0] * k, cc = c + d[1] * k;
+            if (rr < 0 || cc < 0 || rr >= S || cc >= (g[rr] || []).length || g[rr][cc] !== word[k]) { ok = false; break; }
+          }
+          if (ok) n++;
+        }
+      }
+    });
+    return n;
+  }
+  function selfCheck() {
+    var g = domGrid();
+    if (g.length !== SIZE || g.some(function (row) { return row.length !== SIZE; })) return false;
+    var listed = els.list.querySelectorAll(".ws-word");
+    if (listed.length !== puzzle.words.length) return false;
+    for (var i = 0; i < puzzle.words.length; i++) {
+      var w = puzzle.words[i];
+      var sameData = puzzle.grid[w.cells[0][0]] !== undefined &&
+        w.cells.map(function (p) { return puzzle.grid[p[0]][p[1]]; }).join("") === w.w;
+      if (!sameData) return false;
+      if (domOccurrences(g, w.w) !== 1) return false;
+      if (listed[i].dataset.grid !== w.w) return false;
+      var nameEl = listed[i].querySelector(".ws-word__name");
+      if (!nameEl || nameEl.textContent !== w.w) return false;
+    }
+    return true;
+  }
+  function repairIfMismatch() {
+    if (selfCheck()) return true;
+    // Redraw both the grid and the list from the same puzzle object, then check again.
+    buildGrid();
+    buildList();
+    state.found.forEach(function (i) { if (puzzle.words[i]) markFound(i, false); });
+    if (state.revealed) showMissedWords();
+    if (selfCheck()) return true;
+    // Still wrong: this page is running a stale or mixed copy of the game files. Reload once with a fresh asset tag.
+    try {
+      if (!/[?&]fvr=/.test(root.location.search) && !root.sessionStorage.getItem("fvdd.ws.reloaded")) {
+        root.sessionStorage.setItem("fvdd.ws.reloaded", "1");
+        var u = new URL(root.location.href);
+        u.searchParams.set("fvr", String(Date.now()));
+        root.location.replace(u.toString());
+      }
+    } catch (e) { /* ignore */ }
+    return false;
+  }
+
   // Word list visible from the start, as when the Word Search first launched (Dec 7, 2026, 8:07 AM CT).
   function buildList() {
     els.list.textContent = "";
@@ -368,9 +433,18 @@
       b.type = "button"; b.className = "ws-word"; b.dataset.i = i;
       b.setAttribute("aria-disabled", "true");
       b.innerHTML = '<span class="ws-word__name"></span><span class="ws-word__meta"><span class="ws-chip ws-chip--' + w.t + '"></span></span>';
-      b.querySelector(".ws-word__name").textContent = w.l;
+      // Show the letters exactly as they are hidden in the grid (w.w); the friendly name goes underneath when it differs.
+      b.querySelector(".ws-word__name").textContent = w.w;
+      var meta = b.querySelector(".ws-word__meta");
+      if (lettersOf(w.l) !== w.w) {
+        var aka = document.createElement("span");
+        aka.className = "ws-word__aka";
+        aka.textContent = w.l;
+        meta.insertBefore(aka, meta.firstChild);
+      }
       b.querySelector(".ws-chip").textContent = TOWN_NAME[w.t];
-      b.setAttribute("aria-label", w.l + ", " + TOWN_NAME[w.t]);
+      b.dataset.grid = w.w;
+      b.setAttribute("aria-label", w.w + (lettersOf(w.l) !== w.w ? " (" + w.l + ")" : "") + ", " + TOWN_NAME[w.t]);
       li.appendChild(b);
       els.list.appendChild(li);
     });
@@ -825,6 +899,7 @@
     }
     updateCount();
     paintTimer();
+    repairIfMismatch();
   }
 
   function boot() {
@@ -841,7 +916,7 @@
       var b = e.target.closest(".ws-word");
       if (b && (b.classList.contains("is-found") || b.classList.contains("is-missed"))) showFact(+b.dataset.i);
     });
-    els.reveal.addEventListener("click", reveal);
+    if (els.reveal) els.reveal.addEventListener("click", reveal);
     if (els.showMissed) els.showMissed.addEventListener("click", showMissedWords);
     if (els.funBtn) els.funBtn.addEventListener("click", keepSearching);
     els.share.addEventListener("click", copyShare);
