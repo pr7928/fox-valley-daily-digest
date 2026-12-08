@@ -168,7 +168,7 @@
     }
     box.innerHTML = html || '<p class="sp-empty">Nothing matches these filters.</p>';
     var btn = $('[data-sp-more="' + name + '"]');
-    if (btn) { btn.hidden = list.length <= lim; btn.textContent = 'Show more (' + (list.length - lim) + ' more)'; }
+    if (btn) { btn.hidden = list.length <= lim; btn.textContent = 'Show More (' + (list.length - lim) + ' More)'; }
   }
 
   function render() {
