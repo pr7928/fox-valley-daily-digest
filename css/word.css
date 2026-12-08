@@ -35,7 +35,7 @@
   box-shadow: 0 10px 26px rgba(11, 61, 92, 0.18); border-bottom: 5px solid var(--gold);
 }
 .ws-board { display: grid; gap: 2px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; }
-.ws-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; }
+.ws-row { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 2px; }
 .ws-cell {
   position: relative; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;
   background: var(--paper); border-radius: 4px; color: var(--navy-deep);
@@ -53,10 +53,8 @@
 .ws-cell.is-sel { background: var(--navy); color: #fff; }
 .ws-cell.is-sel.is-found { background: var(--navy-deep); color: #fff; }
 .ws-cell.is-anchor { box-shadow: inset 0 0 0 3px var(--gold); }
-.ws-cell.is-hint { box-shadow: inset 0 0 0 3px #E8702A; animation: ws-pulse 1.1s ease-in-out infinite; }
 .ws-cell.is-miss { background: #F3D6D6; }
 .ws-cell.is-missed { background: #E6E0D4; color: var(--navy-deep); box-shadow: inset 0 0 0 2px #8A7F6A; }
-@keyframes ws-pulse { 50% { box-shadow: inset 0 0 0 5px #E8702A; } }
 
 .ws-msg { min-height: 1.6rem; margin: 0.8rem 0 0; font: 600 0.95rem/1.4 var(--font-ui); color: var(--navy); }
 .ws-msg.is-error { color: #8a1f1f; }
@@ -124,7 +122,6 @@
 .ws-how li { margin: 0 0 0.45rem; line-height: 1.5; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ws-cell.is-hint { animation: none; }
   .ws-timer.is-warn, .ws-timer.is-up { animation: none; }
 }
 @media (max-width: 860px) {
@@ -134,7 +131,14 @@
 @media (max-width: 640px) {
   .ws-head { grid-template-columns: 1fr; }
   .ws-tools { justify-content: flex-start; }
-  .ws-board-wrap { padding: 0.35rem; }
+  .ws-board-wrap { padding: 0.3rem; }
+  .ws-board, .ws-row { gap: 1px; }
   .ws-list { grid-template-columns: 1fr 1fr; }
   .ws-word { font-size: 0.88rem; }
+}
+
+/* 13x13 board on phones: trim the side gutter so each letter cell stays easy to tap. */
+@media (max-width: 480px) {
+  .word-page .ws-wrap { width: calc(100% - 1rem); }
+  .ws-board-wrap { padding: 0.25rem; border-radius: 10px; }
 }

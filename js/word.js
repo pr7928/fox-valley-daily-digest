@@ -1,17 +1,24 @@
 /* Fox Valley Word Search (/games/word/). The puzzle is generated in the browser from the Central-time date. */
 (function (root) {
   "use strict";
-  var SIZE = 12;
-  var WORDS_PER_DAY = 10;
+  var SIZE = 13;          // 13x13 fits 15 words in all 8 directions (checked for a year of puzzles)
+  var WORDS_PER_DAY = 15; // 5 Batavia + 5 Geneva + 4 St. Charles + 1 shared Fox Valley
   var START = Date.UTC(2026, 11, 6); // puzzle #1
   var SHARE_URL = "foxvalleydailydigest.com/games/word/";
   var TZ = "America/Chicago";
   var BLOCK = ["ASS", "SEX", "TIT", "CUM", "FUCK", "SHIT", "PISS", "CUNT", "DICK", "COCK", "CRAP", "DAMN", "HELL",
     "BUTT", "FART", "POO", "PEE", "NUDE", "KILL", "DIE", "RAPE", "SLUT", "WHORE", "BITCH", "ANUS", "PORN", "NAZI",
     "KKK", "TRUMP", "BIDEN", "GUN"];
-  var DIRS_FWD = [[0, 1], [1, 0], [1, 1], [-1, 1]];
-  var DIRS_BACK = [[0, -1], [-1, 0], [-1, -1], [1, -1]];
-  var ALL_DIRS = DIRS_FWD.concat(DIRS_BACK);
+  // All 8 directions, like a regular word search: across (both ways), down, up, and all four diagonals.
+  var ALL_DIRS = [[0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [-1, -1], [1, -1], [-1, 1]];
+  function dirKey(d) { return d[0] + "," + d[1]; }
+  // Balanced direction plan: every direction is used at least once; the extras are spread by a seeded shuffle.
+  function dirPlan(count, rng) {
+    var base = Math.floor(count / ALL_DIRS.length), extra = count - base * ALL_DIRS.length;
+    var order = shuffle(ALL_DIRS, rng), plan = [];
+    order.forEach(function (d, i) { for (var k = 0; k < base + (i < extra ? 1 : 0); k++) plan.push(d); });
+    return shuffle(plan, rng);
+  }
 
   /* ---------- deterministic engine (also used by the node tests) ---------- */
   function xmur3(str) {
@@ -56,23 +63,39 @@
     var order = shuffle(list, rngFor("fvdd-ws-" + town + "-" + cycle));
     return order[mod(index, list.length)];
   }
+  var PER_TOWN = [["B", 5], ["G", 5], ["S", 4], ["A", 1]]; // 15 words a day
   function pickWords(bank, n, attempt) {
     var by = { B: [], G: [], S: [], A: [] };
     bank.forEach(function (e) { by[e.t].push(e); });
     var picks = [];
-    var perTown = [["B", 3], ["G", 3], ["S", 3]];
-    perTown.forEach(function (pt) {
-      for (var k = 0; k < pt[1]; k++) picks.push(cyclePick(by[pt[0]], pt[0], n * pt[1] + k));
-    });
-    picks.push(cyclePick(by.A, "A", n));
-    if (attempt > 0) { // rare retry: swap in different words, still 3 + 3 + 3 + 1
+    if (attempt > 0) { // rare retry: swap in different words, still 5 + 5 + 4 + 1
       var rng = rngFor("fvdd-ws-retry-" + n + "-" + attempt);
-      picks = [];
-      [["B", 3], ["G", 3], ["S", 3], ["A", 1]].forEach(function (pt) {
+      PER_TOWN.forEach(function (pt) {
         shuffle(by[pt[0]], rng).slice(0, pt[1]).forEach(function (e) { picks.push(e); });
       });
+    } else {
+      PER_TOWN.forEach(function (pt) {
+        for (var k = 0; k < pt[1]; k++) picks.push(cyclePick(by[pt[0]], pt[0], n * pt[1] + k));
+      });
     }
-    return picks;
+    return dedupePicks(picks, by, n, attempt);
+  }
+  function rev(w) { return w.split("").reverse().join(""); }
+  function overlaps(a, b) { return b.indexOf(a) !== -1 || rev(b).indexOf(a) !== -1 || a.indexOf(b) !== -1 || rev(a).indexOf(b) !== -1; }
+  // Cycle boundaries can repeat a word (two independent shuffles), and one word can sit inside another
+  // (FABYAN in FABYANVILLA). Swap such picks for unused words so each puzzle has 15 distinct words.
+  function dedupePicks(picks, by, n, attempt) {
+    var rng = rngFor("fvdd-ws-dedupe-" + n + "-" + attempt);
+    var all = by.B.concat(by.G, by.S, by.A);
+    var kept = [];
+    function bad(e) { return kept.some(function (k) { return overlaps(k.w, e.w); }); }
+    picks.forEach(function (e) {
+      if (!bad(e)) { kept.push(e); return; }
+      var cands = shuffle(all, rng).filter(function (x) { return !bad(x); });
+      var same = cands.filter(function (x) { return x.t === e.t; });
+      kept.push(same.length ? same[0] : cands[0]);
+    });
+    return kept;
   }
 
   function lineStrings(grid) {
@@ -104,14 +127,16 @@
     for (var r = 0; r < SIZE; r++) { grid.push([]); for (var c = 0; c < SIZE; c++) grid[r].push(""); }
     var order = entries.slice().sort(function (a, b) { return b.w.length - a.w.length || (a.w < b.w ? -1 : 1); });
     var placed = [];
-    var backs = 0;
+    var plan = dirPlan(order.length, rng);
+    var used = {};
     for (var i = 0; i < order.length; i++) {
       var word = order[i].w, ok = false;
-      var back = backs < 2 && rng() < 0.25;
-      var avail = (back ? DIRS_BACK : DIRS_FWD).slice();
-      while (avail.length && !ok) {
-        // pick a direction first (so diagonals are as common as straight lines), then any spot where the word fits
-        var d = avail.splice(Math.floor(rng() * avail.length), 1)[0];
+      var planned = plan[i];
+      var rest = shuffle(ALL_DIRS, rng).filter(function (d) { return d !== planned; })
+        .sort(function (a, b) { return (used[dirKey(a)] || 0) - (used[dirKey(b)] || 0); });
+      var avail = [planned].concat(rest);
+      for (var ai = 0; ai < avail.length && !ok; ai++) {
+        var d = avail[ai];
         var spots = [];
         for (var r0 = 0; r0 < SIZE; r0++) {
           for (var c0 = 0; c0 < SIZE; c0++) {
@@ -132,15 +157,16 @@
           grid[sp[0] + d[0] * k2][sp[1] + d[1] * k2] = word[k2];
           cells.push([sp[0] + d[0] * k2, sp[1] + d[1] * k2]);
         }
-        if (back) backs++;
-        placed.push({ w: word, l: order[i].l, t: order[i].t, f: order[i].f, cells: cells, back: back });
+        used[dirKey(d)] = (used[dirKey(d)] || 0) + 1;
+        var back = d[0] < 0 || (d[0] === 0 && d[1] < 0);
+        placed.push({ w: word, l: order[i].l, t: order[i].t, f: order[i].f, cells: cells, back: back, dir: dirKey(d) });
         ok = true;
       }
       if (!ok) return null;
     }
     var pool = entries.map(function (e) { return e.w; }).join("");
     var ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    for (var pass = 0; pass < 300; pass++) {
+    for (var pass = 0; pass < 400; pass++) {
       var g2 = grid.map(function (row) { return row.slice(); });
       for (var r2 = 0; r2 < SIZE; r2++) {
         for (var c2 = 0; c2 < SIZE; c2++) {
@@ -153,6 +179,11 @@
         var joined = lines.join("|");
         good = BLOCK.every(function (b) { return joined.indexOf(b) === -1; });
       }
+      if (good) { // every puzzle uses all 8 directions
+        var dirs = {};
+        placed.forEach(function (p) { dirs[p.dir] = 1; });
+        if (Object.keys(dirs).length < ALL_DIRS.length) good = false;
+      }
       if (good) return { grid: g2, words: placed };
     }
     return null;
@@ -164,7 +195,7 @@
       var entries = pickWords(bank, n, attempt);
       var rng = rngFor("fvdd-ws-grid-" + dateStr + "-" + attempt);
       var total = entries.reduce(function (s, e) { return s + e.w.length; }, 0);
-      if (total > 104 && attempt < 40) continue; // keep the grid from getting crowded
+      if (total > 150 && attempt < 40) continue; // keep the grid from getting crowded (15 words)
       var res = tryBuild(entries, rng);
       if (res) {
         res.words = shuffle(res.words, rngFor("fvdd-ws-list-" + dateStr)).sort(function (a, b) {
@@ -185,15 +216,16 @@
 
   /* ---------- page ---------- */
   var TOWN_NAME = { B: "Batavia", G: "Geneva", S: "St. Charles", A: "Fox Valley" };
-  var STORE = "fvdd.ws.v2.";
-  var STORE_OLD = "fvdd.ws.v1.";
+  // v3 (Dec 7, 2026): Paul reset the Word Search to zero for everyone. Older progress keys are cleared, never read.
+  var STORE = "fvdd.ws.v3.";
   var DEFAULT_LIMIT = 5 * 60 * 1000;
-  var STATS = "fvdd.ws.stats.v2";
+  var STATS = "fvdd.ws.stats.v3";
+  var OLD_KEYS = /^(fvdd\.ws\.v[12]\.|fvdd\.ws\.stats\.v[12]$|fvdd-word-v1$)/;
   var puzzle = null, state = null, els = {};
   var cells = [];
   var anchor = null;       // {r,c} first tap or key press
   var drag = null;         // {r,c,end:{r,c},moved}
-  var timerId = null, lastTick = 0, hintCell = null, focusRC = { r: 0, c: 0 };
+  var timerId = null, lastTick = 0, focusRC = { r: 0, c: 0 };
   var reduceMotion = root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function $(id) { return document.getElementById(id); }
@@ -236,7 +268,6 @@
     var st = {
       d: ds,
       found: s.found || [],
-      hints: s.hints || 0,
       started: !!s.started,
       locked: !!(s.locked || s.done),
       done: !!(s.locked || s.done),
@@ -251,9 +282,19 @@
     if (!st.startedAt && s.ms && st.started) st.startedAt = Date.now() - s.ms;
     return st;
   }
+  function resetOldProgress() {
+    try {
+      var kill = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && OLD_KEYS.test(k)) kill.push(k);
+      }
+      kill.forEach(function (k) { localStorage.removeItem(k); });
+    } catch (e) { /* storage blocked */ }
+  }
   function loadState(ds) {
     try {
-      var raw = localStorage.getItem(STORE + ds) || localStorage.getItem(STORE_OLD + ds);
+      var raw = localStorage.getItem(STORE + ds);
       if (raw) {
         var s = JSON.parse(raw);
         if (s && s.d === ds) return normalizeState(s, ds);
@@ -340,7 +381,6 @@
     if (els.found) els.found.textContent = String(score);
     if (els.total) els.total.textContent = String(n);
     if (els.reveal) els.reveal.hidden = !!state.locked;
-    if (els.hint) els.hint.disabled = !!(state.locked && !state.fun);
   }
   function wordButton(i, kind) {
     var b = els.list.querySelector('.ws-word[data-i="' + i + '"]');
@@ -512,7 +552,6 @@
     if (state.locked && !state.fun) return;
     ensureTimer();
     state.found.push(i);
-    clearHint();
     markFound(i, true);
     var left = puzzle.words.length - state.found.length;
     if (state.fun) {
@@ -557,10 +596,9 @@
     var line = "Found " + f + " of " + n;
     if (f === n && !state.timedOut) line += " in " + fmtTime(usedMs());
     else line += " (5-minute challenge)";
-    if (state.hints) line += " (" + state.hints + (state.hints === 1 ? " hint" : " hints") + ")";
     line += ". Played " + stats.played + (stats.played === 1 ? " puzzle" : " puzzles") +
       " · average " + avgFound(stats) + " of " + n +
-      " · all-10 streak " + stats.streak + (stats.streak === 1 ? " day" : " days");
+      " · all-15 streak " + stats.streak + (stats.streak === 1 ? " day" : " days");
     if (stats.best) line += " · best " + fmtTime(stats.best);
     els.resultline.textContent = line + ".";
     var showChoices = reason === "timeout" && !state.revealed && f < n && !state.fun;
@@ -628,22 +666,7 @@
     lockScore(true, left === 0 ? "complete" : "giveup");
   }
 
-  function clearHint() { if (hintCell) { hintCell.classList.remove("is-hint"); hintCell = null; } }
-  function giveHint() {
-    if (state.locked && !state.fun) return;
-    var left = [];
-    puzzle.words.forEach(function (w, i) { if (state.found.indexOf(i) === -1) left.push(i); });
-    if (!left.length) return;
-    clearHint();
-    var i = left[Math.floor(Math.random() * left.length)];
-    var p = puzzle.words[i].cells[0];
-    hintCell = cells[p[0]][p[1]];
-    hintCell.classList.add("is-hint");
-    state.hints += 1;
-    ensureTimer();
-    saveState();
-    setMsg("Hint: a word starts at the ringed letter (row " + (p[0] + 1) + ", column " + (p[1] + 1) + ").", false);
-  }
+
 
   function shareText() {
     var n = puzzle.words.length, f = scoreOf();
@@ -774,8 +797,9 @@
     var ds = centralDate();
     puzzle = generate(bank, ds);
     state = loadState(ds);
+    resetOldProgress();
     pruneOld(ds);
-    anchor = null; drag = null; hintCell = null;
+    anchor = null; drag = null;
     els.num.textContent = "Puzzle #" + puzzle.n;
     els.date.textContent = longDate(ds);
     buildGrid();
@@ -804,7 +828,7 @@
   }
 
   function boot() {
-    ["grid", "msg", "list", "found", "total", "timer", "fact", "result", "resultline", "verdict", "countdown", "share", "hint", "reveal", "num", "date", "choices"].forEach(function (id) { els[id] = $("ws-" + id); });
+    ["grid", "msg", "list", "found", "total", "timer", "fact", "result", "resultline", "verdict", "countdown", "share", "reveal", "num", "date", "choices"].forEach(function (id) { els[id] = $("ws-" + id); });
     els.timerWrap = $("ws-timer-wrap"); els.timerLabel = document.querySelector(".ws-timer__label"); els.timerNote = $("ws-timer-note"); els.showMissed = $("ws-show-missed"); els.funBtn = $("ws-fun");
     els.how = $("ws-how"); els.howBtn = $("ws-how-btn");
     els.grid.addEventListener("pointerdown", onDown);
@@ -817,7 +841,6 @@
       var b = e.target.closest(".ws-word");
       if (b && (b.classList.contains("is-found") || b.classList.contains("is-missed"))) showFact(+b.dataset.i);
     });
-    els.hint.addEventListener("click", function () { giveHint(); });
     els.reveal.addEventListener("click", reveal);
     if (els.showMissed) els.showMissed.addEventListener("click", showMissedWords);
     if (els.funBtn) els.funBtn.addEventListener("click", keepSearching);
