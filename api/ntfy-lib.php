@@ -443,7 +443,6 @@ function ntfy_publish(array $msg): bool {
  * ------------------------------------------------------------------------------------------------------- */
 
 const ALERT_EMAIL_TO = 'submit@foxvalleydailydigest.com';
-const ALERT_EMAIL_FROM = 'noreply@foxvalleydailydigest.com';
 const ALERT_EMAIL_FROM_NAME = 'Fox Valley Daily Digest';
 const PUSHOVER_API = 'https://api.pushover.net/1/messages.json';
 
@@ -473,16 +472,132 @@ function alert_email_body(array $msg): string {
         . "--\nAutomatic submission alert from foxvalleydailydigest.com.\n";
 }
 
+const ALERT_SMTP_HOST = 'smtp.hostinger.com';
+const ALERT_SMTP_PORT = 465;          // implicit SSL
+const ALERT_SMTP_USER = 'submit@foxvalleydailydigest.com';
+const ALERT_SMTP_TIMEOUT = 8;         // seconds per socket read/write (runs after the visitor's response)
+
+/** submit@ SMTP password from submit-smtp.json outside the web root, or '' when not installed. */
+function alert_smtp_password(): string {
+    static $pw = null;
+    if ($pw !== null) {
+        return $pw;
+    }
+    $pw = '';
+    foreach (ntfy_outside_paths('submit-smtp.json') as $path) {
+        if (!is_readable($path)) {
+            continue;
+        }
+        $j = json_decode((string)@file_get_contents($path), true);
+        if (is_array($j) && trim((string)($j['password'] ?? '')) !== '') {
+            $pw = trim((string)$j['password']);
+            break;
+        }
+    }
+    return $pw;
+}
+
+/** Read one (possibly multi-line) SMTP reply. Returns [code, text]. */
+function alert_smtp_read($fp): array {
+    $text = '';
+    while (($line = fgets($fp, 1024)) !== false) {
+        $text .= $line;
+        if (strlen($line) < 4 || $line[3] === ' ') {
+            break;
+        }
+    }
+    return [(int)substr($text, 0, 3), trim($text)];
+}
+
 /**
- * Send one alert e-mail to submit@ only. $test prefixes the subject with "TEST:".
- * Returns true when PHP mail() accepted the message. Never throws.
+ * Send one raw message through authenticated SMTP (SSL, port 465) logged in as submit@.
+ * Envelope sender is submit@, single envelope recipient is the hard-coded ALERT_EMAIL_TO (submit@).
+ * $probe = true stops after AUTH (no MAIL FROM), to check connectivity/login without sending anything.
+ * Returns ['ok' => bool, 'stage' => string, 'code' => int]. Never throws, never logs the password.
+ */
+function alert_smtp_send(string $rawMessage, bool $probe = false): array {
+    $pw = alert_smtp_password();
+    if ($pw === '') {
+        return ['ok' => false, 'stage' => 'config', 'code' => 0];
+    }
+    $fp = null;
+    $stage = 'connect';
+    try {
+        $ctx = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true, 'peer_name' => ALERT_SMTP_HOST]]);
+        $fp = @stream_socket_client('ssl://' . ALERT_SMTP_HOST . ':' . ALERT_SMTP_PORT, $errno, $errstr, ALERT_SMTP_TIMEOUT,
+                                    STREAM_CLIENT_CONNECT, $ctx);
+        if ($fp === false) {
+            error_log('alerts: smtp connect failed (' . (int)$errno . ')');
+            return ['ok' => false, 'stage' => 'connect', 'code' => 0];
+        }
+        stream_set_timeout($fp, ALERT_SMTP_TIMEOUT);
+        $expect = static function (array $r, array $codes, string $stage): void {
+            if (!in_array($r[0], $codes, true)) {
+                throw new RuntimeException($stage . ':' . $r[0]);
+            }
+        };
+        $cmd = static function ($fp, string $c) {
+            fwrite($fp, $c . "\r\n");
+            return alert_smtp_read($fp);
+        };
+        $stage = 'greeting';
+        $expect(alert_smtp_read($fp), [220], $stage);
+        $stage = 'ehlo';
+        $expect($cmd($fp, 'EHLO foxvalleydailydigest.com'), [250], $stage);
+        $stage = 'auth';
+        $expect($cmd($fp, 'AUTH LOGIN'), [334], $stage);
+        $expect($cmd($fp, base64_encode(ALERT_SMTP_USER)), [334], $stage);
+        $expect($cmd($fp, base64_encode($pw)), [235], $stage);
+        if ($probe) {
+            @$cmd($fp, 'QUIT');
+            return ['ok' => true, 'stage' => 'auth', 'code' => 235];
+        }
+        $stage = 'mail-from';
+        $expect($cmd($fp, 'MAIL FROM:<' . ALERT_SMTP_USER . '>'), [250], $stage);
+        $stage = 'rcpt-to';
+        $expect($cmd($fp, 'RCPT TO:<' . ALERT_EMAIL_TO . '>'), [250, 251], $stage);
+        $stage = 'data';
+        $expect($cmd($fp, 'DATA'), [354], $stage);
+        // Normalize line endings and dot-stuff.
+        $data = str_replace(["\r\n", "\r"], "\n", $rawMessage);
+        $data = str_replace("\n", "\r\n", $data);
+        $data = preg_replace('/^\./m', '..', $data) ?? $data;
+        fwrite($fp, rtrim($data, "\r\n") . "\r\n.\r\n");
+        $r = alert_smtp_read($fp);
+        $expect($r, [250], 'data-end');
+        @$cmd($fp, 'QUIT');
+        return ['ok' => true, 'stage' => 'sent', 'code' => $r[0]];
+    } catch (Throwable $e) {
+        $m = $e->getMessage();
+        error_log('alerts: smtp send failed at ' . (preg_match('/^[a-z-]+:\d+$/', $m) ? $m : $stage . ':' . get_class($e)));
+        if (is_resource($fp)) {
+            @fwrite($fp, "QUIT\r\n");
+        }
+        $code = preg_match('/:(\d+)$/', $m, $mm) ? (int)$mm[1] : 0;
+        return ['ok' => false, 'stage' => $stage, 'code' => $code];
+    } finally {
+        if (is_resource($fp)) {
+            @fclose($fp);
+        }
+    }
+}
+
+/**
+ * Send one alert e-mail from submit@ to submit@ only, via authenticated SMTP. $test prefixes the subject with "TEST:".
+ * (Dec 9, 2026: replaced PHP mail() from noreply@, whose envelope sender was the server hostname
+ * noreply@srv1679.main-hosting.eu, so the forward to Gmail was blocked by MailChannels with 550 5.7.1.)
+ * Returns true when the SMTP server accepted the message. Never throws.
  */
 function alert_email_send(array $msg, bool $test = false): bool {
     try {
         $subject = ($test ? 'TEST: ' : '') . (string)$msg['title'];
         $subject = trim((string)preg_replace('/[\r\n]+/', ' ', $subject));
         $headers = [
-            'From: ' . ALERT_EMAIL_FROM_NAME . ' <' . ALERT_EMAIL_FROM . '>',
+            'Date: ' . date('r'),
+            'From: ' . ALERT_EMAIL_FROM_NAME . ' <' . ALERT_SMTP_USER . '>',
+            'To: <' . ALERT_EMAIL_TO . '>',
+            'Subject: ' . mb_encode_mimeheader(mb_substr($subject, 0, 150), 'UTF-8', 'B'),
+            'Message-ID: <alert-' . bin2hex(random_bytes(8)) . '@foxvalleydailydigest.com>',
             'MIME-Version: 1.0',
             'Content-Type: text/plain; charset=UTF-8',
             'Content-Transfer-Encoding: 8bit',
@@ -490,13 +605,12 @@ function alert_email_send(array $msg, bool $test = false): bool {
             'X-Auto-Response-Suppress: All',
             'X-FVDD-Alert: ' . ($test ? 'test' : 'submission'),
         ];
-        $ok = @mail(ALERT_EMAIL_TO, mb_encode_mimeheader(mb_substr($subject, 0, 150), 'UTF-8', 'B'),
-                    str_replace("\n", "\r\n", alert_email_body($msg)),
-                    implode("\r\n", $headers), '-f' . ALERT_EMAIL_FROM);
-        if (!$ok) {
-            error_log('alerts: email to submit@ failed (mail() returned false)');
+        $raw = implode("\r\n", $headers) . "\r\n\r\n" . alert_email_body($msg);
+        $r = alert_smtp_send($raw);
+        if (!$r['ok']) {
+            error_log('alerts: email to submit@ failed (smtp ' . $r['stage'] . ' ' . $r['code'] . ')');
         }
-        return (bool)$ok;
+        return (bool)$r['ok'];
     } catch (Throwable $e) {
         error_log('alerts: email error: ' . get_class($e));
         return false;

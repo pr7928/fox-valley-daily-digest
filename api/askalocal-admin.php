@@ -118,6 +118,27 @@ if ($action === 'ntfy_test') {
 
 /* Submission alert e-mail (Dec 9, 2026, Paul pt1211u): send ONE test alert e-mail, clearly labeled TEST, to
  * submit@foxvalleydailydigest.com only (hard-coded in ntfy-lib.php). E-mail channel only: no phone push. */
+/* Authenticated SMTP for alert e-mails (Dec 9, 2026): store the submit@ mailbox password in submit-smtp.json
+ * beside polls-config.php, outside public_html. Never returns the password. */
+if ($action === 'install_submit_smtp') {
+    $pw = (string)($body['password'] ?? '');
+    if (strlen(trim($pw)) < 8) {
+        poll_json(['ok' => false, 'error' => 'password missing'], 400);
+    }
+    $r = aal_install_outside_webroot('submit-smtp.json', json_encode(['username' => 'submit@foxvalleydailydigest.com', 'password' => trim($pw)], JSON_UNESCAPED_SLASHES), 8);
+    if (empty($r['ok'])) {
+        poll_json(['ok' => false, 'error' => (string)($r['error'] ?? 'Install failed')], 500);
+    }
+    poll_json(['ok' => true, 'installed' => true]);
+}
+
+/* Connect to smtp.hostinger.com:465 and log in as submit@, then QUIT. Sends no e-mail. */
+if ($action === 'alert_smtp_probe') {
+    @include_once __DIR__ . '/ntfy-lib.php';
+    $r = alert_smtp_send('', true);
+    poll_json(['ok' => (bool)$r['ok'], 'stage' => $r['stage'], 'code' => $r['code'], 'configured' => alert_smtp_password() !== '']);
+}
+
 if ($action === 'alert_email_test') {
     @include_once __DIR__ . '/ntfy-lib.php';
     if (!function_exists('alert_email_send')) {
