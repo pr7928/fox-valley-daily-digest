@@ -77,7 +77,8 @@ if ($action === 'set_status') {
     $reason = mb_substr(trim((string)($body['reason'] ?? '')), 0, 250);
     $st = $pdo->prepare('UPDATE shop_posts SET status = ?, hold_reason = ? WHERE id = ?');
     $st->execute([$status, $status === 'published' ? null : ($reason !== '' ? $reason : 'set by editor'), $id]);
-    poll_json(['ok' => true, 'id' => $id, 'status' => $status, 'changed' => $st->rowCount()]);
+    $feed = shop_write_feed($pdo);
+    poll_json(['ok' => true, 'id' => $id, 'status' => $status, 'changed' => $st->rowCount(), 'live_feed' => $feed]);
 }
 
 if ($action === 'logo') {
@@ -100,7 +101,8 @@ if ($action === 'delete') {
     shop_delete_logo($r['logo_ref'] ?? null, $r['logo_type'] ?? null);
     $pdo->prepare('DELETE FROM shop_posts WHERE id = ?')->execute([(int)$r['id']]);
     $pdo->prepare("DELETE FROM legal_agreements WHERE source = 'shops' AND record_id = ?")->execute([(string)$r['id']]);
-    poll_json(['ok' => true, 'deleted' => (int)$r['id']]);
+    $feed = shop_write_feed($pdo);
+    poll_json(['ok' => true, 'deleted' => (int)$r['id'], 'live_feed' => $feed]);
 }
 
 if ($action === 'purge_test') {
@@ -110,7 +112,8 @@ if ($action === 'purge_test') {
         $pdo->prepare("DELETE FROM legal_agreements WHERE source = 'shops' AND record_id = ?")->execute([(string)$r['id']]);
     }
     $n = $pdo->exec('DELETE FROM shop_posts WHERE is_test = 1');
-    poll_json(['ok' => true, 'purged' => (int)$n]);
+    $feed = shop_write_feed($pdo);
+    poll_json(['ok' => true, 'purged' => (int)$n, 'live_feed' => $feed]);
 }
 
 poll_json(['ok' => false, 'error' => 'unknown action'], 400);

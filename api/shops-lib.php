@@ -5,15 +5,20 @@
  * so nothing here reads or writes contractor or restaurant data. Contractor helpers are reused read-only
  * (URL cleaning, phrase screening); ctr_init_schema() / ctr_write_json() are never called from here.
  *
- * Preview rule: every submission is HELD for Paul (SHOP_AUTOPUBLISH = false). Paul approves with
+ * Auto-publish (pt1203u): a listing publishes at once only if it is clean AND confirmed. Paul approves held ones with
  * `fox-valley-digest/shops.py list`, then `approve ID` / `remove ID`, then `shops.py build` re-bakes the page.
  * Privacy: owner/contact name and email are private and never shown. Sends no email.
  */
 declare(strict_types=1);
 require_once __DIR__ . '/contractors-lib.php';
 
-const SHOP_AUTOPUBLISH = false;   // preview: hold everything for Paul
-const SHOP_NTFY = false;          // preview: no phone push for test traffic
+// Paul, Dec 9, 2026 4:01 PM (pt1203u): clean listings that are also confirmed (street address in the three towns + a
+// website / public listing that resolves) publish automatically. Anything flagged, or not confirmed, is HELD for Paul.
+const SHOP_AUTOPUBLISH = true;
+const SHOP_NTFY = true;           // Paul (Dec 9, 2026): phone push for every new Shop Local submission (posted or held)
+const SHOP_DAILY_AUTOPUBLISH = 20; // same daily cap as Local Contractors
+const SHOP_PAGE_SLUG = 'preview-shoplocal-f5d7626ead6a'; // live page the published feed is written beside (launch: shop-local)
+const SHOP_TOWN_ZIPS = ['batavia' => ['60510'], 'geneva' => ['60134'], 'st-charles' => ['60174', '60175']];
 const SHOP_CITIES = ['batavia' => 'Batavia', 'geneva' => 'Geneva', 'st-charles' => 'St. Charles'];
 const SHOP_CATEGORIES = [
     'boutiques-clothing' => 'Boutiques & Clothing',
@@ -46,6 +51,130 @@ const SHOP_CHAIN_PHRASES = [
     'joann', 'petsmart', 'petco', 'dick\'s sporting', 'ulta', 'sephora', 'bath & body works', 'bath and body works',
     'apricot lane', 'lowe\'s', 'home depot', 'menards', 'ace hardware', 'walgreens', 'cvs', 'goodwill', 'kay jewelers',
     'zales', 'pandora', 'franchise', 'franchisee', 'nationwide', 'national chain', 'corporate office', 'locations across',
+];
+
+/** Seeded directory shops (name_key|city) so a shop already on the page is held as a possible duplicate. Regenerate from data/shop_local_seed.json. */
+const SHOP_SEED_KEYS = [
+    '63rd street apothecary|batavia',
+    'a rooted home of fox valley|batavia',
+    'alt take two|batavia',
+    'batavia hardwoods|batavia',
+    'bird is the word|batavia',
+    'boj e bikes|batavia',
+    'cinco de mayo market|batavia',
+    'desmond brown|batavia',
+    'farmdog flowers|batavia',
+    'gifts amor shop|batavia',
+    'grognard games|batavia',
+    'k hollis jewelers|batavia',
+    'kiss the sky|batavia',
+    'komal s passion leather|batavia',
+    'prairie path cycles batavia|batavia',
+    'red hive market|batavia',
+    'rosewood farm|batavia',
+    'special occasions on the avenue|batavia',
+    'toys n hobbies 4 all|batavia',
+    'urban apothecary|batavia',
+    'warehouse 55 batavia|batavia',
+    'wilson street mercantile|batavia',
+    'windmill market spirits|batavia',
+    '123 on third|geneva',
+    'always in style|geneva',
+    'anastazia treasures for the home|geneva',
+    'artemisia|geneva',
+    'audyn boutique|geneva',
+    'bare moxie|geneva',
+    'bb interiors|geneva',
+    'bee coco candle|geneva',
+    'the berry house|geneva',
+    'black sheep threads shreds|geneva',
+    'c w market and provisions|geneva',
+    'cali chance|geneva',
+    'cocoon|geneva',
+    'the collector s kid|geneva',
+    'country naturals|geneva',
+    'country village meats|geneva',
+    'creative sewing quilting|geneva',
+    'the crystal bride|geneva',
+    'denise s adornments|geneva',
+    'edie boutique|geneva',
+    'evernia|geneva',
+    'farmstead home|geneva',
+    'flair on 3rd|geneva',
+    'the gift box scandinavian imports|geneva',
+    'grow geneva|geneva',
+    'halsa the aromatherapy shop|geneva',
+    'house of 423|geneva',
+    'image awards engraving creative keepsakes inc|geneva',
+    'inluro|geneva',
+    'isaac s upholstery furniture solutions|geneva',
+    'jade clothing accessories|geneva',
+    'jayne|geneva',
+    'the kate at 318|geneva',
+    'kernel s gourmet popcorn more|geneva',
+    'little barn baby|geneva',
+    'little red barn door|geneva',
+    'the little traveler|geneva',
+    'liz kate boutique|geneva',
+    'margaret matson fine jewelry|geneva',
+    'midwest nice|geneva',
+    'mill race cyclery|geneva',
+    'motto|geneva',
+    'odalisque beauty apothecary|geneva',
+    'the olive mill|geneva',
+    'parla|geneva',
+    'proud fox frame shop and gallery|geneva',
+    'savway fine wines spirits|geneva',
+    'scout gem|geneva',
+    'sg shop scentimental garden|geneva',
+    'shine over shade|geneva',
+    'shoppes at 127|geneva',
+    'state street jewelers|geneva',
+    'steep n clay|geneva',
+    'stitch switch|geneva',
+    'stringworks violin shop|geneva',
+    'sweetness clothing|geneva',
+    'swish avenue|geneva',
+    'two bostons|geneva',
+    'urban artisan|geneva',
+    'wild roots|geneva',
+    'the winding deerpath|geneva',
+    'windy acres farm|geneva',
+    'becky s bouquets|st-charles',
+    'the bike rack|st-charles',
+    'blue willow mercantile|st-charles',
+    'boutique baby|st-charles',
+    'broken brix homebrew shop|st-charles',
+    'campbell creations|st-charles',
+    'chipko market|st-charles',
+    'circa vintage gallery|st-charles',
+    'cm florals|st-charles',
+    'curious fox gift shop|st-charles',
+    'the diamondaire|st-charles',
+    'dick pond athletics|st-charles',
+    'directions in clothing|st-charles',
+    'double take consignment|st-charles',
+    'gait and main|st-charles',
+    'gindo s spice of life|st-charles',
+    'golden valley jewelers|st-charles',
+    'graham crackers comics|st-charles',
+    'heinz brothers greenhouse garden center|st-charles',
+    'hoarders trading post|st-charles',
+    'industrial treasures|st-charles',
+    'magpie gemstones|st-charles',
+    'makoma house|st-charles',
+    'mion artisan soap co|st-charles',
+    'mr marco s jewelers|st-charles',
+    'paragon flowers eclectic garden|st-charles',
+    'the pep line|st-charles',
+    'prairie leather co|st-charles',
+    'the rotation sneaker den|st-charles',
+    'sammy s bike shop|st-charles',
+    'sg too consignments|st-charles',
+    'town house books|st-charles',
+    'trend relic|st-charles',
+    'the twisted gypsy|st-charles',
+    'two bostons|st-charles',
 ];
 
 function shop_init_schema(PDO $pdo): void {
@@ -208,6 +337,8 @@ function shop_screen(PDO $pdo, array $p): array {
         $dup = $pdo->prepare("SELECT id FROM shop_posts WHERE name_key = ? AND city = ? AND status IN ('published','held') AND created_at >= (NOW() - INTERVAL 180 DAY) LIMIT 1");
         $dup->execute([$p['name_key'], $p['city']]);
         if ($dup->fetchColumn()) $why[] = 'possible duplicate listing';
+        $seedKey = submit_title_key((string)$p['shop_name']) . '|' . (string)$p['city'];
+        if (in_array($seedKey, SHOP_SEED_KEYS, true)) $why[] = 'possible duplicate of a shop already in the directory';
     } catch (Throwable $e) {
         error_log('shops screen error: ' . get_class($e));
         return ['screening error'];
@@ -233,4 +364,155 @@ function shop_public_row(array $r): array {
         'has_logo' => !empty($r['logo_ref']),
         'posted' => substr((string)$r['created_at'], 0, 10),
     ];
+}
+
+/* ---------------- confirmation (Paul, Dec 9, 2026: "Do not add any shops that cannot be confirmed") ---------------- */
+
+/** Street address with a house number (incl. grid addresses like 37W446) and a ZIP that matches the chosen town. */
+function shop_address_confirmed(string $address, string $city): array {
+    $why = [];
+    $hasNumber = (bool)preg_match('/^\s*\d+[NSEW]?\d*\b/i', $address) || (bool)preg_match('/\b\d+[NSEW]\d+\b/i', $address);
+    if (!$hasNumber) {
+        $why[] = 'no street number in address';
+    }
+    $zips = [];
+    if (preg_match_all('/\b(6\d{4})\b/', $address, $m)) {
+        $zips = $m[1];
+    }
+    $townZips = SHOP_TOWN_ZIPS[$city] ?? [];
+    $labels = SHOP_CITIES;
+    $mentionsTown = stripos($address, $labels[$city] ?? '___') !== false || ($city === 'st-charles' && stripos($address, 'saint charles') !== false);
+    if ($zips) {
+        if (!array_intersect($zips, $townZips)) {
+            $why[] = 'ZIP in address is not in the chosen town';
+        }
+    } elseif (!$mentionsTown) {
+        $why[] = 'address has no local ZIP or town name';
+    }
+    foreach ($labels as $k => $label) {
+        if ($k !== $city && stripos($address, $label) !== false) {
+            // e.g. town Geneva but address says Batavia
+            $why[] = 'address names a different town';
+            break;
+        }
+    }
+    return $why;
+}
+
+/** True when the host resolves only to public IPs (SSRF guard). */
+function shop_host_is_public(string $host): bool {
+    if ($host === '' || preg_match('/^\d+\.\d+\.\d+\.\d+$/', $host) || str_contains($host, ':')) {
+        return false;
+    }
+    $ips = @gethostbynamel($host) ?: [];
+    if (!$ips) {
+        return false;
+    }
+    foreach ($ips as $ip) {
+        if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+/**
+ * Does a website or public listing (Facebook / Instagram page) resolve? Returns [ok, note].
+ * 2xx/3xx = resolves. 401/403/429/999 = the site answered but blocks automated checks (still a live site).
+ * 404/410/5xx/timeouts = does not resolve -> held for Paul.
+ */
+function shop_url_resolves(string $url): array {
+    $url = trim($url);
+    if ($url === '' || !preg_match('~^https?://~i', $url)) {
+        return [false, 'no link'];
+    }
+    $host = (string)(parse_url($url, PHP_URL_HOST) ?: '');
+    if (!shop_host_is_public($host)) {
+        return [false, 'link host does not resolve'];
+    }
+    if (!function_exists('curl_init')) {
+        return [false, 'link check unavailable'];
+    }
+    $code = 0;
+    $body = '';
+
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [
+            CURLOPT_NOBODY => false,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_MAXREDIRS => 5,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_TIMEOUT => 9,
+            CURLOPT_USERAGENT => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122 Safari/537.36',
+            CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
+            CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
+        ]);
+        $resp = curl_exec($ch);
+        $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        curl_close($ch);
+        $body = is_string($resp) ? mb_strcut($resp, 0, 200000) : '';
+        if ($code >= 200 && $code < 400) {
+            // A live domain that now serves gambling/adult spam does not confirm the shop (e.g. hijacked shop domains).
+            if (preg_match('/\b(casino|slot gacor|gacor|togel|toto macau|sportsbook|porn|xxx|escort)\b/i', $body)) {
+                return [false, 'page is gambling/adult spam'];
+            }
+            return [true, 'HTTP ' . $code];
+        }
+        if (in_array($code, [401, 403, 429, 999], true)) {
+            return [true, 'HTTP ' . $code . ' (site blocks automated checks)'];
+        }
+    return [false, $code ? 'HTTP ' . $code : 'no response'];
+}
+
+/** Confirmed = real street address in the chosen town AND at least one website/social listing that resolves. */
+function shop_confirm(array $p): array {
+    $why = shop_address_confirmed((string)$p['address'], (string)$p['city']);
+    $links = array_filter([(string)($p['website'] ?? ''), (string)($p['facebook'] ?? ''), (string)($p['instagram'] ?? '')]);
+    if (!$links) {
+        $why[] = 'no website or public listing link to confirm the shop';
+        return $why;
+    }
+    $notes = [];
+    foreach ($links as $u) {
+        [$ok, $note] = shop_url_resolves($u);
+        if ($ok) {
+            return $why;
+        }
+        $notes[] = (string)(parse_url($u, PHP_URL_HOST) ?: 'link') . ' ' . $note;
+    }
+    $why[] = 'website/listing did not resolve (' . implode('; ', $notes) . ')';
+    return $why;
+}
+
+/* ---------------- published feed (like data/contractors.json, but inside the preview folder) ---------------- */
+
+function shop_feed_path(): string {
+    return nb_site_base() . '/' . SHOP_PAGE_SLUG . '/live-shops.json';
+}
+
+function shop_write_feed(PDO $pdo): int {
+    $rows = $pdo->query("SELECT * FROM shop_posts WHERE status = 'published' ORDER BY shop_name ASC LIMIT 1000")->fetchAll(PDO::FETCH_ASSOC);
+    $items = [];
+    foreach ($rows as $r) {
+        $it = shop_public_row($r);
+        if (!empty($r['logo_ref'])) {
+            $it['logo'] = '/api/shops-logo.php?id=' . (int)$r['id'];
+        }
+        $it['id'] = 'u-' . (int)$r['id'];
+        $items[] = $it;
+    }
+    $payload = json_encode(['updated' => poll_now()->format(DATE_ATOM), 'items' => $items],
+        JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
+    $path = shop_feed_path();
+    if (!is_dir(dirname($path))) {
+        throw new RuntimeException('shop page folder missing');
+    }
+    $tmp = $path . '.' . bin2hex(random_bytes(4)) . '.tmp';
+    if (file_put_contents($tmp, (string)$payload, LOCK_EX) === false || !rename($tmp, $path)) {
+        @unlink($tmp);
+        throw new RuntimeException('could not write live-shops.json');
+    }
+    @chmod($path, 0644);
+    return count($items);
 }

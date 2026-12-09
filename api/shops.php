@@ -1,7 +1,10 @@
 <?php
 /**
  * Public "Shop Local" endpoint (private preview page shop-local-preview-*). Mirrors api/contractors.php.
- * Preview rule (Paul pt1202u): every listing is HELD for Paul's approval; nothing auto-posts.
+ * Auto-publish (Paul pt1203u, Dec 9, 2026): a listing that is clean (family-friendly/obscenity, chain and duplicate
+ * checks) AND confirmed (street address in the three towns + a website or public listing that resolves) is published at
+ * once and the page's live-shops.json feed is rewritten (the page refreshes from it, like Local Contractors).
+ * Anything flagged or unconfirmed is HELD for Paul. One ntfy phone alert per stored submission (posted or held).
  * Writes only to the shop_posts table and the private fvdd-shop-logos folder. No email is sent.
  */
 declare(strict_types=1);
@@ -22,8 +25,12 @@ function shop_back_url(): string {
 }
 
 function shop_done(bool $ok, string $state, string $message, int $code = 200): void {
-    if ($ok && SHOP_NTFY && function_exists('ntfy_submission')) {
-        ntfy_submission('Shop Local sign-up', $state, ['title_keys' => ['shop_name'], 'town_keys' => ['city'], 'url' => '/']);
+    if ($ok && SHOP_NTFY && empty($GLOBALS['shop_no_alert']) && function_exists('ntfy_submission')) {
+        $kind = 'Shop Local listing';
+        if (!empty($GLOBALS['shop_is_test'])) {
+            $kind .= ' (TEST)';
+        }
+        ntfy_submission($kind, $state, ['title_keys' => ['shop_name'], 'town_keys' => ['city'], 'url' => '/' . SHOP_PAGE_SLUG . '/']);
     }
     if (poll_wants_json()) {
         poll_json(['ok' => $ok, 'state' => $state, 'message' => $message], $ok ? 200 : $code);
@@ -57,9 +64,11 @@ if (!poll_origin_ok()) {
 }
 
 $heldMsg = 'Thanks! We received your shop. The Digest reviews every listing before it appears on the page, usually within a few days.';
+$postedMsg = 'Thanks! Your shop is now listed on Shop Local.';
 
-// Honeypot: a filled hidden field looks like a bot. Pretend success, store nothing.
+// Honeypot: a filled hidden field looks like a bot. Pretend success, store nothing, alert nobody.
 if (trim((string)($_POST['website'] ?? '')) !== '') {
+    $GLOBALS['shop_no_alert'] = true;
     shop_done(true, 'held', $heldMsg);
 }
 if (!legal_consent_accepted()) {
@@ -112,7 +121,8 @@ if (mb_strlen($desc) < SHOP_DESC_MIN) $err('Please describe your shop without an
 
 $post = [
     'shop_name' => $name, 'name_key' => submit_title_key($name), 'city' => $city, 'address' => $address,
-    'description' => $desc, 'hours' => $hours, 'website' => $site, 'had_contact' => $hadContact,
+    'description' => $desc, 'hours' => $hours, 'website' => $site, 'facebook' => $fb, 'instagram' => $ig,
+    'had_contact' => $hadContact,
 ];
 
 $logo = null;
@@ -127,6 +137,7 @@ try {
     $dup = $pdo->prepare('SELECT COUNT(*) FROM shop_posts WHERE ip_hash = ? AND name_key = ? AND created_at >= (NOW() - INTERVAL 7 DAY)');
     $dup->execute([$ipHash, $post['name_key']]);
     if ((int)$dup->fetchColumn() > 0) {
+        $GLOBALS['shop_no_alert'] = true; // same person re-sending the same shop: nothing new stored
         shop_done(true, 'held', $heldMsg);
     }
     try {
@@ -135,11 +146,19 @@ try {
         $err($e->getMessage());
     }
     $reasons = shop_screen($pdo, $post);
-    $status = (SHOP_AUTOPUBLISH && !$reasons) ? 'published' : 'held';
-    if (!SHOP_AUTOPUBLISH) {
-        array_unshift($reasons, 'preview: awaiting approval');
+    foreach (shop_confirm($post) as $c) {
+        $reasons[] = 'not confirmed: ' . $c;
     }
+    if (SHOP_AUTOPUBLISH) {
+        $flood = (int)$pdo->query("SELECT COUNT(*) FROM shop_posts WHERE status = 'published' AND is_test = 0 AND updated_at >= (NOW() - INTERVAL 1 DAY)")->fetchColumn();
+        if ($flood >= SHOP_DAILY_AUTOPUBLISH) {
+            $reasons[] = 'daily auto-publish limit';
+        }
+    }
+    $reasons = array_values(array_unique($reasons));
+    $status = (SHOP_AUTOPUBLISH && !$reasons) ? 'published' : 'held';
     $isTest = nb_is_test($name) ? 1 : 0;
+    $GLOBALS['shop_is_test'] = $isTest === 1;
     $stmt = $pdo->prepare('INSERT INTO shop_posts (shop_name, name_key, city, category, address, phone, website, facebook_url, instagram_url, description, hours, contact_name, email, owner_confirmed, logo_ref, logo_type, ip_hash, status, hold_reason, is_test) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
     $stmt->execute([
         $name, $post['name_key'], $city, $category, $address,
@@ -148,7 +167,15 @@ try {
         $logo[0] ?? null, $logo[1] ?? null, $ipHash, $status, mb_substr(implode(', ', $reasons), 0, 250), $isTest,
     ]);
     legal_consent_record($pdo, 'shops', (string)$pdo->lastInsertId(), $ipHash);
-    shop_done(true, $status, $heldMsg);
+    if ($status === 'published') {
+        try {
+            shop_write_feed($pdo);
+        } catch (Throwable $e) {
+            error_log('shops feed write failed after publish');
+        }
+        shop_done(true, 'published', $postedMsg);
+    }
+    shop_done(true, 'held', $heldMsg);
 } catch (Throwable $e) {
     if ($logo) {
         shop_delete_logo($logo[0], $logo[1]);
