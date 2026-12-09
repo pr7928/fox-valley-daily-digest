@@ -63,6 +63,36 @@
   <link rel="stylesheet" href="../../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../../css/nav-groups.css?v=7398e174a6"><link rel="stylesheet" href="../../css/social.css?v=ce6af2c751"><link rel="stylesheet" href="../../css/push.css?v=121"><script src="../../js/nav-groups.js?v=89888257a4" defer></script><script src="../../js/push.js?v=121" defer></script><script src="../../js/legal-consent.js?v=121" defer></script>
 <style>
 .yir-page .visit-hero, .cityhall-page .visit-hero.cr-hero { padding-top: calc(var(--header-h, 4.25rem) + 1.6rem); } /* clears the fixed header now that the preview banner is gone (Dec 8, 2026) */
+
+/* Year in Review fixes (Paul, pt1143u / pt1144u / pt1146u, Dec. 8, 2026), scoped to the four /year-in-review-2026/ pages (body.yir-page). */
+@media (min-width: 1024px) {
+  /* pt1144u: the hero lead was capped at 40rem (640px) by .visit-lead; let it use the full hero width on desktop. */
+  body.yir-page .visit-hero .visit-lead { max-width: none; }
+  /* pt1146u: sidebar scrolls with the page like Golden Hour / Restaurants. The stretched sidebar made
+     .side-extras thousands of px tall, so its sticky bottom stack (Quote of the Day, This Weekend, ...)
+     stayed pinned in view while the left column kept scrolling. */
+  body.yir-page .page-shell.page-shell--section > .sidebar { align-self: start; }
+  body.yir-page .sidebar-stack > .side-extras { flex: 0 0 auto; }
+  body.yir-page .side-extras__stick.is-sticky { position: static; top: auto !important; }
+}
+/* pt1143u: hub only. Same subgrid approach as the sitewide gold-box alignment (babysitter.css jump-align):
+   row 1 = intro paragraph, row 2 = the town photo cards; the sidebar starts in row 2, level with the pictures. */
+@media (min-width: 1024px) {
+  @supports (grid-template-rows: subgrid) {
+    body.yir-page .page-shell.page-shell--section:has(> .main-col > .yirh-grid) { grid-template-rows: auto auto auto auto; row-gap: 0; }
+    body.yir-page .page-shell.page-shell--section:has(> .main-col > .yirh-grid) > .main-col {
+      display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid;
+      grid-column: 1; grid-row: 1 / -1; row-gap: 0;
+    }
+    body.yir-page .main-col > .yirh-intro { grid-column: 1; grid-row: 1; min-width: 0; }
+    body.yir-page .main-col > .yirh-grid { grid-column: 1; grid-row: 2; min-width: 0; }
+    body.yir-page .main-col > .yirh-credits { grid-column: 1; grid-row: 3; min-width: 0; }
+    body.yir-page .main-col > .to-top { grid-column: 1; grid-row: 4; min-width: 0; }
+    body.yir-page .page-shell.page-shell--section:has(> .main-col > .yirh-grid) > .sidebar {
+      grid-column: 2; grid-row: 2 / -1; align-self: start;
+    }
+  }
+}
 </style>
 </head>
 <body class="visit-page yir-page">
