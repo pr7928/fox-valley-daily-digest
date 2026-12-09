@@ -116,6 +116,21 @@ if ($action === 'ntfy_test') {
     poll_json(['ok' => $sent, 'configured' => $configured]);
 }
 
+/* Submission alert e-mail (Dec 9, 2026, Paul pt1211u): send ONE test alert e-mail, clearly labeled TEST, to
+ * submit@foxvalleydailydigest.com only (hard-coded in ntfy-lib.php). E-mail channel only: no phone push. */
+if ($action === 'alert_email_test') {
+    @include_once __DIR__ . '/ntfy-lib.php';
+    if (!function_exists('alert_email_send')) {
+        poll_json(['ok' => false, 'error' => 'alert library missing'], 500);
+    }
+    $msg = ntfy_render(['kind' => 'Shop Local listing', 'status' => 'posted', 'town' => 'Geneva',
+        'title' => 'TEST alert, no real submission', 'url' => '/shop-local/']);
+    $msg['message'] = 'TEST ONLY. ' . $msg['message'] . ' This checks that submission alerts reach submit@ by e-mail.';
+    $sent = alert_email_send($msg, true);
+    poll_json(['ok' => $sent, 'channel' => 'email', 'to' => ALERT_EMAIL_TO,
+        'pushover_configured' => pushover_config() !== null]);
+}
+
 if ($action === 'set_status') {
     $id = (int)($body['id'] ?? 0);
     $kind = (string)($body['kind'] ?? '');

@@ -1,6 +1,10 @@
 <?php
 /**
- * Instant phone alerts for the owner through ntfy (https://ntfy.sh), the free push-notification service.
+ * Instant alerts for the owner when someone submits something on the site.
+ *
+ * Since Dec 9, 2026 (Paul pt1211u) every alert goes out by E-MAIL to submit@foxvalleydailydigest.com (hard-coded,
+ * forwarded by Hostinger to Paul's Gmail), and to the phone through Pushover once pushover.json is installed
+ * outside public_html. ntfy is kept only as a fallback until then. See "Alert channels" at the bottom.
  *
  * Called by every public submission endpoint right after a submission is stored (see ntfy_submission()).
  *
@@ -206,7 +210,8 @@ function ntfy_is_test_post(): bool {
  */
 function ntfy_submission(string $kind, string $state, array $o = []): void {
     try {
-        if (ntfy_topic() === '' || ntfy_is_bot_post() || ntfy_is_test_post()) {
+        // Dec 9, 2026: no longer depends on the ntfy topic; the e-mail channel (submit@) always runs.
+        if (ntfy_is_bot_post() || ntfy_is_test_post()) {
             return;
         }
         $status = (string)($o['force_status'] ?? ntfy_map_state($state));
@@ -298,13 +303,13 @@ function ntfy_dispatch(array $alert): void {
     $path = ntfy_state_path();
     $fh = @fopen($path, 'c+');
     if ($fh === false) {
-        ntfy_publish(ntfy_render($alert)); // no state file: send plainly
+        alert_send_channels(ntfy_render($alert)); // no state file: send plainly
         return;
     }
     $outgoing = [];
     try {
         if (!@flock($fh, LOCK_EX)) {
-            ntfy_publish(ntfy_render($alert));
+            alert_send_channels(ntfy_render($alert));
             return;
         }
         $st = json_decode((string)stream_get_contents($fh), true);
@@ -358,7 +363,7 @@ function ntfy_dispatch(array $alert): void {
         @fclose($fh);
     }
     foreach ($outgoing as $msg) {
-        ntfy_publish($msg);
+        alert_send_channels($msg);
     }
 }
 
@@ -414,6 +419,169 @@ function ntfy_publish(array $msg): bool {
         return true;
     } catch (Throwable $e) {
         ntfy_log('publish error: ' . get_class($e));
+        return false;
+    }
+}
+
+/* ---------------------------------------------------------------------------------------------------------
+ * Alert channels (Dec 9, 2026, Paul pt1211u)
+ *
+ * Every submission alert that the shared library renders above is handed to alert_send_channels(), which fans it
+ * out to:
+ *   1. E-mail to submit@foxvalleydailydigest.com (hard-coded; the recipient can never come from a request).
+ *      Sent with PHP mail(), the site's existing server-side mail method, from noreply@ (an alias of feedback@).
+ *   2. Phone: Pushover (https://api.pushover.net/1/messages.json) when pushover.json exists beside
+ *      polls-config.php / ntfy-topic.txt (outside public_html). Format:
+ *          {"user_key": "<your Pushover user key>", "app_token": "<your Pushover application token>"}
+ *      Until that file exists, the old ntfy push is the fallback (ntfy currently refuses with HTTP 429
+ *      "daily message quota reached" on Hostinger's shared IP, so in practice no phone push is delivered).
+ *      Once Pushover is configured, ntfy is no longer called.
+ * Each channel is independent: a failure in one is logged with error_log('alerts: …') and never affects the
+ * other channel or the form submission. All of this runs after the visitor's response (ntfy_flush()).
+ * The e-mail carries exactly what the phone alert carries: kind, town, posted/held status, the short sanitized
+ * title for auto-posted items, and the link. No names, e-mails, phone numbers or addresses.
+ * ------------------------------------------------------------------------------------------------------- */
+
+const ALERT_EMAIL_TO = 'submit@foxvalleydailydigest.com';
+const ALERT_EMAIL_FROM = 'noreply@foxvalleydailydigest.com';
+const ALERT_EMAIL_FROM_NAME = 'Fox Valley Daily Digest';
+const PUSHOVER_API = 'https://api.pushover.net/1/messages.json';
+
+/** Fan one rendered alert out to e-mail and the phone channel. Never throws. */
+function alert_send_channels(array $msg): void {
+    try {
+        alert_email_send($msg);
+    } catch (Throwable $e) {
+        error_log('alerts: email channel error: ' . get_class($e));
+    }
+    try {
+        if (pushover_config() !== null) {
+            pushover_publish($msg);
+        } else {
+            ntfy_publish($msg); // legacy fallback until Pushover credentials are installed
+        }
+    } catch (Throwable $e) {
+        error_log('alerts: phone channel error: ' . get_class($e));
+    }
+}
+
+/** Plain-text e-mail body for a rendered alert. */
+function alert_email_body(array $msg): string {
+    $click = (string)($msg['click'] ?? NTFY_SITE . '/');
+    return (string)$msg['message'] . "\n\n"
+        . 'Open: ' . $click . "\n\n"
+        . "--\nAutomatic submission alert from foxvalleydailydigest.com.\n";
+}
+
+/**
+ * Send one alert e-mail to submit@ only. $test prefixes the subject with "TEST:".
+ * Returns true when PHP mail() accepted the message. Never throws.
+ */
+function alert_email_send(array $msg, bool $test = false): bool {
+    try {
+        $subject = ($test ? 'TEST: ' : '') . (string)$msg['title'];
+        $subject = trim((string)preg_replace('/[\r\n]+/', ' ', $subject));
+        $headers = [
+            'From: ' . ALERT_EMAIL_FROM_NAME . ' <' . ALERT_EMAIL_FROM . '>',
+            'MIME-Version: 1.0',
+            'Content-Type: text/plain; charset=UTF-8',
+            'Content-Transfer-Encoding: 8bit',
+            'Auto-Submitted: auto-generated',
+            'X-Auto-Response-Suppress: All',
+            'X-FVDD-Alert: ' . ($test ? 'test' : 'submission'),
+        ];
+        $ok = @mail(ALERT_EMAIL_TO, mb_encode_mimeheader(mb_substr($subject, 0, 150), 'UTF-8', 'B'),
+                    str_replace("\n", "\r\n", alert_email_body($msg)),
+                    implode("\r\n", $headers), '-f' . ALERT_EMAIL_FROM);
+        if (!$ok) {
+            error_log('alerts: email to submit@ failed (mail() returned false)');
+        }
+        return (bool)$ok;
+    } catch (Throwable $e) {
+        error_log('alerts: email error: ' . get_class($e));
+        return false;
+    }
+}
+
+/** Pushover credentials from pushover.json outside the web root, or null when not installed. */
+function pushover_config(): ?array {
+    static $cfg = false;
+    if ($cfg !== false) {
+        return $cfg;
+    }
+    $cfg = null;
+    foreach (ntfy_outside_paths('pushover.json') as $path) {
+        if (!is_readable($path)) {
+            continue;
+        }
+        $j = json_decode((string)@file_get_contents($path), true);
+        if (!is_array($j)) {
+            continue;
+        }
+        $user = trim((string)($j['user_key'] ?? ''));
+        $token = trim((string)($j['app_token'] ?? ''));
+        if (preg_match('/^[A-Za-z0-9]{30}$/', $user) && preg_match('/^[A-Za-z0-9]{30}$/', $token)) {
+            $cfg = ['user_key' => $user, 'app_token' => $token];
+            break;
+        }
+        error_log('alerts: pushover.json found but user_key/app_token are missing or not 30 letters/digits');
+    }
+    return $cfg;
+}
+
+/** POST one alert to Pushover. Returns true when Pushover accepted it (status 1). Never throws. */
+function pushover_publish(array $msg): bool {
+    try {
+        $cfg = pushover_config();
+        if ($cfg === null) {
+            return false;
+        }
+        $priority = (int)($msg['priority'] ?? 3) >= 4 ? 1 : 0;   // held/reported -> Pushover high priority
+        $fields = http_build_query([
+            'token' => $cfg['app_token'],
+            'user' => $cfg['user_key'],
+            'title' => mb_substr((string)$msg['title'], 0, 250),
+            'message' => mb_substr((string)$msg['message'], 0, 1024),
+            'url' => (string)($msg['click'] ?? NTFY_SITE . '/'),
+            'url_title' => 'Open on foxvalleydailydigest.com',
+            'priority' => $priority,
+        ]);
+        $url = (string)(getenv('FVDD_PUSHOVER_API') ?: PUSHOVER_API);   // test hook; never set on the web server
+        if (function_exists('curl_init')) {
+            $ch = curl_init($url);
+            curl_setopt_array($ch, [
+                CURLOPT_POST => true,
+                CURLOPT_POSTFIELDS => $fields,
+                CURLOPT_HTTPHEADER => ['Content-Type: application/x-www-form-urlencoded'],
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_CONNECTTIMEOUT_MS => NTFY_CONNECT_TIMEOUT_MS,
+                CURLOPT_TIMEOUT_MS => NTFY_TIMEOUT_MS,
+                CURLOPT_NOSIGNAL => true,
+            ]);
+            $resp = (string)curl_exec($ch);
+            $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+            curl_close($ch);
+        } else {
+            $ctx = stream_context_create(['http' => [
+                'method' => 'POST', 'header' => "Content-Type: application/x-www-form-urlencoded\r\n",
+                'content' => $fields, 'timeout' => NTFY_TIMEOUT_MS / 1000, 'ignore_errors' => true,
+            ]]);
+            $resp = (string)@file_get_contents($url, false, $ctx);
+            $code = 0;
+            foreach ($http_response_header ?? [] as $h) {
+                if (preg_match('~^HTTP/\S+\s+(\d{3})~', $h, $m)) {
+                    $code = (int)$m[1];
+                }
+            }
+        }
+        $j = json_decode($resp, true);
+        $ok = $code >= 200 && $code < 300 && is_array($j) && (int)($j['status'] ?? 0) === 1;
+        if (!$ok) {
+            error_log('alerts: pushover publish failed (http ' . $code . ')');
+        }
+        return $ok;
+    } catch (Throwable $e) {
+        error_log('alerts: pushover error: ' . get_class($e));
         return false;
     }
 }
