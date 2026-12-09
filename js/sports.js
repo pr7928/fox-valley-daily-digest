@@ -33,6 +33,28 @@
     var at = a.tm || '99:99', bt = b.tm || '99:99';
     return at < bt ? -1 : at > bt ? 1 : 0;
   }
+  // 0 = Hudl livestream is live right now; 1 = in progress by the clock (started, no final, within LIVE_WINDOW_MIN);
+  // 2 = later today (not started yet); 3 = finished (final score, Hudl stream ended, or started more than the window ago).
+  // Groups 0-2: soonest start first. Group 3: most recently finished first.
+  // Canceled / postponed games count as finished (bottom); canceled ones are already left out of Today.
+  function todayGroup(g, nowM) {
+    if (g.flag && (g.flag.k === 'canceled' || g.flag.k === 'postponed')) return 3;
+    if (official(g) || (g.res && (g.res.us != null || g.res.txt || g.res.o))) return 3;
+    var m = tmMinutes(g.tm);
+    if (g.hbs === 'live' && !g.hba) return 0;
+    if (m == null) return 2;
+    if (m > nowM) return 2;
+    if (g.hba) return 3; // Hudl says the livestream has ended
+    return nowM < m + LIVE_WINDOW_MIN ? 1 : 3;
+  }
+  function byTodayOrder(a, b) {
+    var n = ctMinutes(), ga = todayGroup(a, n), gb = todayGroup(b, n);
+    if (ga !== gb) return ga - gb;
+    var at = a.tm || (ga === 3 ? '00:00' : '99:99'), bt = b.tm || (gb === 3 ? '00:00' : '99:99');
+    if (at === bt) return 0;
+    if (ga === 3) return at < bt ? 1 : -1;
+    return at < bt ? -1 : 1;
+  }
   function addDays(iso, n) { var d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
   function dow(iso) { return new Date(iso + 'T12:00:00Z').getUTCDay(); }
   var MON = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
@@ -174,7 +196,9 @@
 
   function render() {
     var t = today(), f = GAMES.filter(matches);
-    var todayL = f.filter(function (g) { return g.d === t && !g.canc; }).slice().sort(byWhen);
+    // Today (Paul, pt1162u): live / in-progress first, then later-today games, then finished games at the bottom.
+    // Deliberate exception to soonest-first, only inside the Today section.
+    var todayL = f.filter(function (g) { return g.d === t && !g.canc; }).slice().sort(byTodayOrder);
     var up = f.filter(function (g) { return g.d > t; }).slice().sort(byWhen);
     var tour = f.filter(function (g) { return g.d >= t && (g.kind === 'tournament' || g.kind === 'postseason'); }).slice().sort(byWhen);
     var res = f.filter(function (g) { return (g.d < t || (g.d === t && g.res)) && (g.res || REPORTS[g.id]); }).slice().sort(byWhen).reverse();
@@ -634,6 +658,7 @@
       else if (location.hash && location.hash.indexOf('#g-') === 0) { var el = $(location.hash); if (el) el.scrollIntoView(); }
       poll(true); setInterval(poll, 30000);
       setInterval(function () { if (!document.hidden) ticker(); }, 60000);
+      setInterval(function () { if (!document.hidden && GAMES.length) render(); }, 120000); // re-sort Today as games start and finish
       try { window.__spRetick = ticker; } catch (e) {}
       document.addEventListener('visibilitychange', function () { if (!document.hidden) poll(); });
     }).catch(function () { var c = $('[data-sp-count]'); if (c) c.textContent = 'The schedule could not load. Please refresh the page.'; });
