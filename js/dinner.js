@@ -212,7 +212,7 @@
     $('dn-wheel-wrap').setAttribute('aria-busy', 'true');
     msg.textContent = 'Spinning…';
     var wrap = $('dn-wheel-wrap');
-    if (!inView(wrap) && wrap.scrollIntoView) wrap.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    if (!inView(wrap) && wrap.scrollIntoView) wrap.scrollIntoView({ behavior: 'auto', block: 'center' });
     var done = false;
     function finish() {
       if (done) return; done = true;
@@ -225,7 +225,7 @@
       save(state);
       show(winner);
       spinBtn.disabled = false; againBtn.disabled = false;
-      if (result.scrollIntoView && !inView(result)) result.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+      if (result.scrollIntoView && !inView(result)) result.scrollIntoView({ behavior: 'auto', block: 'nearest' });
       try { result.focus({ preventScroll: true }); } catch (e) { result.focus(); }
     }
     var rotor = rotorEl();
@@ -282,7 +282,7 @@
     try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); }
     if (panel.scrollIntoView) {
       var r = panel.getBoundingClientRect();
-      if (r.top < 0 || r.top > (window.innerHeight || 600) * 0.6) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (r.top < 0 || r.top > (window.innerHeight || 600) * 0.6) panel.scrollIntoView({ behavior: 'auto', block: 'start' });
     }
   }
   function close(focusBack) {

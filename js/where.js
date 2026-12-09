@@ -286,7 +286,7 @@
         setTimeout(function () { share.textContent = 'Copy My Result'; }, 2500);
       }, function () { setMsg('Could not copy automatically. Your result: ' + shareText(play, renderStats()).replace(/\n/g, ' · '), true); });
     };
-    if (fresh) res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (fresh) res.scrollIntoView({ behavior: 'auto', block: 'nearest' });
   }
 
   renderStats();

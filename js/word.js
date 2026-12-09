@@ -691,7 +691,7 @@
     else if (state.revealed) setMsg("Found " + f + " of " + n + ".", false);
     paintTimer();
     paintCountdown();
-    if (fresh) { try { els.result.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" }); } catch (e) { /* ignore */ } }
+    if (fresh) { try { els.result.scrollIntoView({ block: "nearest", behavior: "auto" }); } catch (e) { /* ignore */ } }
   }
   function lockScore(fresh, reason) {
     var n = puzzle.words.length;
@@ -921,7 +921,7 @@
     if (els.funBtn) els.funBtn.addEventListener("click", keepSearching);
     els.share.addEventListener("click", copyShare);
     els.howBtn.addEventListener("click", function () {
-      els.how.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      els.how.scrollIntoView({ behavior: "auto", block: "start" });
       var h = $("ws-how-title"); h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true });
     });
     document.addEventListener("visibilitychange", function () { if (!document.hidden) { checkRollover(); if (state && state.startedAt && !state.locked && remainingMs() <= 0) timeUp(); paintTimer(); } });

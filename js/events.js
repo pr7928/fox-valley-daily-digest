@@ -397,7 +397,7 @@
   function showOnMap(e) {
     var k = e.lat.toFixed(5) + "," + e.lng.toFixed(5), m = markers[k];
     var sec = $(".ev-map-wrap");
-    if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "auto", block: "start" });
     if (!m) return;
     unlockMap();
     setTimeout(function () {
@@ -481,7 +481,7 @@
   function revealDayPanel() {
     var p = $("#ev-day-panel");
     if (!S.day || !p || !p.scrollIntoView) return;
-    p.scrollIntoView({ behavior: "smooth", block: "start" });
+    p.scrollIntoView({ behavior: "auto", block: "start" });
   }
   function showDay(ds) {
     S.day = ds;
@@ -639,7 +639,7 @@
     if (!box) return;
     if (ev) ev.preventDefault();
     if (history.replaceState) history.replaceState(null, "", "#submit-event");
-    box.scrollIntoView({ behavior: "smooth", block: "start" });
+    box.scrollIntoView({ behavior: "auto", block: "start" });
     var first = firstSubmitField();
     setTimeout(function () { if (first && first.focus) first.focus(); }, 400);
   }

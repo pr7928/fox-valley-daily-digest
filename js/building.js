@@ -164,7 +164,7 @@
     var card = document.getElementById("p-" + id);
     if (card) {
       card.classList.add("is-active");
-      if (scroll) card.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (scroll) card.scrollIntoView({ behavior: "auto", block: "center" });
     }
   }
 
@@ -172,7 +172,7 @@
     var m = markers[id];
     if (!map || !m) return;
     var mapEl = document.getElementById("bld-map");
-    mapEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    mapEl.scrollIntoView({ behavior: "auto", block: "center" });
     if (!cluster.hasLayer(m)) { state.cat = "all"; state.city = "all"; syncChips(); applyFilters(false); }
     setTimeout(function () {
       cluster.zoomToShowLayer(m, function () { openPopupFor(byId[id]); });

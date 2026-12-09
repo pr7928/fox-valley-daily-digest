@@ -99,7 +99,7 @@
     var el = $(".submit-error", form);
     if (!el) return;
     el.textContent = msg; el.hidden = !msg;
-    if (msg) { try { el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} }
+    if (msg) { try { el.scrollIntoView({ block: "center", behavior: "auto" }); } catch (e) {} }
   }
 
   /* simple forms: help, contact, report */
@@ -306,7 +306,7 @@
         var open = $("[data-fsbo-manage-open]", box); open.href = j.manage_url;
         box.hidden = false; form.hidden = true;
         var t = $("#fsbo-confirm-title"); if (t) t.focus();
-        try { box.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {}
+        try { box.scrollIntoView({ block: "start", behavior: "auto" }); } catch (e) {}
         var cp = $("[data-fsbo-copy]", box);
         if (cp) cp.addEventListener("click", function () {
           var done = function () { cp.textContent = "Copied!"; };

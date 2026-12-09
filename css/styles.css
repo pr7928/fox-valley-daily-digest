@@ -96,7 +96,8 @@
 *::after { box-sizing: border-box; }
 
 html {
-  scroll-behavior: smooth;
+  /* Paul pt1167u (Dec. 8, 2026): in-page links jump straight to their target sitewide; never smooth scroll. */
+  scroll-behavior: auto;
   -webkit-text-size-adjust: 100%;
 }
 

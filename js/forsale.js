@@ -348,7 +348,7 @@
     for (var i = 0; i < cards.length; i++) {
       var on = cards[i].getAttribute("data-id") === String(id);
       cards[i].classList.toggle("is-active", on);
-      if (on && scroll) cards[i].scrollIntoView({ behavior: "smooth", block: "center" });
+      if (on && scroll) cards[i].scrollIntoView({ behavior: "auto", block: "center" });
     }
   }
 
