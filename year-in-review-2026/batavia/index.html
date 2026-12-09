@@ -64,8 +64,11 @@
   <link rel="stylesheet" href="../../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../../css/nav-groups.css?v=7398e174a6"><link rel="stylesheet" href="../../css/social.css?v=ce6af2c751"><link rel="stylesheet" href="../../css/push.css?v=121"><script src="../../js/nav-groups.js?v=89888257a4" defer></script><script src="../../js/push.js?v=121" defer></script><script src="../../js/legal-consent.js?v=121" defer></script>
 <style>
 .yir-page .visit-hero, .cityhall-page .visit-hero.cr-hero { padding-top: calc(var(--header-h, 4.25rem) + 1.6rem); } /* clears the fixed header now that the preview banner is gone (Dec 8, 2026) */
-/* pt1168u (Dec. 8, 2026): top sponsor band (same as /visit/, /events/) now sits under the fixed header and carries the header offset, so the hero drops it. */
-body.yir-page .fv-sponsor-band + .visit-hero { padding-top: 1.6rem; }
+/* pt1172u (Dec. 8, 2026): sponsor band moved below the navy hero (title, summary, jump pills), between the hero and the
+   main content/sidebar grid. It no longer sits under the fixed header, so the band drops its header-offset top padding;
+   the hero keeps its own header offset (.yir-page .visit-hero above). Spacing above/below the strip matches the
+   1.25rem top padding of the content grid below it (.visit-page .page-shell). */
+body.yir-page .visit-hero + .fv-sponsor-band { padding: 1.25rem 0 0; } /* bottom gap comes from the content grid's 1.25rem top padding */
 
 
 /* Year in Review fixes (Paul, pt1143u / pt1144u / pt1146u, Dec. 8, 2026), scoped to the four /year-in-review-2026/ pages (body.yir-page). */
@@ -137,9 +140,6 @@ body.yir-page .main-col > section[id], body.yir-page .main-col h3[id] { scroll-m
     </div>
   </header>
   <main id="main">
-    <!-- FV:SPONSOR -->
-    <div class="fv-sponsor-band"><div class="wrap fv-sponsor-wrap"><aside class="fv-sponsor fv-sponsor--open" aria-label="Sponsorship"><a class="fv-sponsor__link" href="/sponsor/?placement=year-in-review"><span class="fv-sponsor__tag">Sponsor</span><span class="fv-sponsor__by">Presented By</span><span class="fv-sponsor__logo fv-sponsor__logo--house"><img src="../../images/brand/river-fox-icon.svg" width="32" height="32" alt=""></span><span class="fv-sponsor__msg"><strong>Become a Founding Sponsor</strong> <span class="fv-sponsor__long">Limited spots for Batavia, Geneva and St. Charles businesses. Lock in your launch rate.</span><span class="fv-sponsor__short">Limited spots. Lock in your launch rate.</span></span><span class="fv-sponsor__cta">Learn More <span aria-hidden="true">→</span></span></a></aside></div></div>
-    <!-- /FV:SPONSOR -->
     <section class="visit-hero" aria-labelledby="yir-title">
       <div class="wrap">
         <p class="section__kicker">Year in Review · Batavia</p>
@@ -148,6 +148,9 @@ body.yir-page .main-col > section[id], body.yir-page .main-col h3[id] { scroll-m
         <ul class="visit-jump"><li><a href="#top10">Top 10</a></li><li><a href="#q1">Winter</a></li><li><a href="#q2">Spring</a></li><li><a href="#q3">Summer</a></li><li><a href="#q4">Fall</a></li><li><a href="#theme-0">City Hall</a></li><li><a href="#theme-3">Schools</a></li><li><a href="#theme-4">Parks</a></li><li><a href="#laws">Laws</a></li><li><a href="#losses">Remembering</a></li><li><a href="#watch">2027</a></li></ul>
       </div>
     </section>
+    <!-- FV:SPONSOR -->
+    <div class="fv-sponsor-band"><div class="wrap fv-sponsor-wrap"><aside class="fv-sponsor fv-sponsor--open" aria-label="Sponsorship"><a class="fv-sponsor__link" href="/sponsor/?placement=year-in-review"><span class="fv-sponsor__tag">Sponsor</span><span class="fv-sponsor__by">Presented By</span><span class="fv-sponsor__logo fv-sponsor__logo--house"><img src="../../images/brand/river-fox-icon.svg" width="32" height="32" alt=""></span><span class="fv-sponsor__msg"><strong>Become a Founding Sponsor</strong> <span class="fv-sponsor__long">Limited spots for Batavia, Geneva and St. Charles businesses. Lock in your launch rate.</span><span class="fv-sponsor__short">Limited spots. Lock in your launch rate.</span></span><span class="fv-sponsor__cta">Learn More <span aria-hidden="true">→</span></span></a></aside></div></div>
+    <!-- /FV:SPONSOR -->
     <div class="wrap page-shell page-shell--section">
       <div class="main-col visit-main yir-main">
 <section class="yir-top10" id="top10"><h2>Top 10 Moments of 2026</h2><ol>
