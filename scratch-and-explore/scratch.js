@@ -331,7 +331,7 @@
     function sync() {
       var d = isDone(id);
       btn.setAttribute("aria-pressed", d ? "true" : "false");
-      btn.textContent = d ? "\u2713 Completed. Tap to undo" : "Mark as completed";
+      btn.textContent = d ? "\u2713 Completed. Tap to undo" : "Mark as Completed";
       btn.classList.toggle("is-on", d);
       var n = doneList().length;
       $("#fvse-done-count").textContent = n + " of " + TOTAL + " adventures completed";
