@@ -7,7 +7,7 @@
   <meta name="description" content="Browse and search every Fox Valley Daily Digest newsletter: the Weekend Newsletter, Midweek Bites, and Best of the Fox Valley. Events, restaurants and places in Batavia, Geneva, and St. Charles.">
   <link rel="canonical" href="https://foxvalleydailydigest.com/newsletter/archive/">
   <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../css/styles.css?v=41f77d5052">
+  <link rel="stylesheet" href="../../css/styles.css?v=559b951ced">
   <style>
     @font-face{font-family:Fraunces;src:url(../../fonts/Fraunces-Display.woff2) format("woff2");font-display:swap}
     @font-face{font-family:Outfit;font-weight:600 700;src:url(../../fonts/Outfit-Semibold.woff2) format("woff2");font-display:swap}
@@ -69,9 +69,6 @@
     footer a{display:inline-block;padding:12px 4px}
     @media (max-width:520px){h1{font-size:1.85rem} .row .lab{width:100%} .sbox button{padding:0 .9rem}}
   </style>
-  <link rel="alternate" type="application/rss+xml" title="Fox Valley Daily Digest news" href="https://foxvalleydailydigest.com/feed.xml"><link rel="alternate" type="text/calendar" title="Fox Valley Daily Digest events" href="https://foxvalleydailydigest.com/events.ics">
-  <script type="application/ld+json" data-fv="org">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://foxvalleydailydigest.com/#organization","name":"Fox Valley Daily Digest","url":"https://foxvalleydailydigest.com/","logo":{"@type":"ImageObject","url":"https://foxvalleydailydigest.com/images/icon-512.png","width":512,"height":512},"email":"feedback@foxvalleydailydigest.com","areaServed":[{"@type":"City","name":"Batavia, Illinois"},{"@type":"City","name":"Geneva, Illinois"},{"@type":"City","name":"St. Charles, Illinois"}],"description":"An independent daily briefing for Batavia, Geneva, and St. Charles, Illinois."},{"@type":"WebSite","@id":"https://foxvalleydailydigest.com/#website","url":"https://foxvalleydailydigest.com/","name":"Fox Valley Daily Digest","publisher":{"@id":"https://foxvalleydailydigest.com/#organization"},"inLanguage":"en-US","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://foxvalleydailydigest.com/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
-  <link rel="stylesheet" href="../../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../../css/nav-groups.css?v=7398e174a6"><link rel="stylesheet" href="../../css/social.css?v=ce6af2c751"><link rel="stylesheet" href="../../css/push.css?v=121"><script src="../../js/nav-groups.js?v=89888257a4" defer></script><script src="../../js/push.js?v=121" defer></script><script src="../../js/legal-consent.js?v=121" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -79,6 +76,9 @@
     gtag('js', new Date());
     gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
   </script>
+  <link rel="stylesheet" href="../../css/nav.css?v=998491f15f"><link rel="stylesheet" href="../../css/nav-groups.css?v=7398e174a6"><link rel="stylesheet" href="../../css/social.css?v=ce6af2c751"><link rel="stylesheet" href="../../css/push.css?v=121"><script src="../../js/nav-groups.js?v=89888257a4" defer></script><script src="../../js/push.js?v=121" defer></script><script src="../../js/legal-consent.js?v=121" defer></script>
+  <link rel="alternate" type="application/rss+xml" title="Fox Valley Daily Digest news" href="https://foxvalleydailydigest.com/feed.xml"><link rel="alternate" type="text/calendar" title="Fox Valley Daily Digest events" href="https://foxvalleydailydigest.com/events.ics">
+  <script type="application/ld+json" data-fv="org">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://foxvalleydailydigest.com/#organization","name":"Fox Valley Daily Digest","url":"https://foxvalleydailydigest.com/","logo":{"@type":"ImageObject","url":"https://foxvalleydailydigest.com/images/icon-512.png","width":512,"height":512},"email":"feedback@foxvalleydailydigest.com","areaServed":[{"@type":"City","name":"Batavia, Illinois"},{"@type":"City","name":"Geneva, Illinois"},{"@type":"City","name":"St. Charles, Illinois"}],"description":"An independent daily briefing for Batavia, Geneva, and St. Charles, Illinois."},{"@type":"WebSite","@id":"https://foxvalleydailydigest.com/#website","url":"https://foxvalleydailydigest.com/","name":"Fox Valley Daily Digest","publisher":{"@id":"https://foxvalleydailydigest.com/#organization"},"inLanguage":"en-US","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://foxvalleydailydigest.com/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
 </head>
 <body>
   <header class="site-header">
@@ -124,23 +124,18 @@
         <button type="button" id="clear" hidden>Clear</button>
       </form>
       <div class="row" role="group" aria-label="Newsletter"><span class="lab">Newsletter</span>
-        <button type="button" class="chip" data-type="all" aria-pressed="true">All</button><button type="button" class="chip" data-type="weekend" aria-pressed="false">Weekend <span class="n">1</span></button><button type="button" class="chip" data-type="midweek" aria-pressed="false">Midweek Bites <span class="n">0</span></button><button type="button" class="chip" data-type="best-of" aria-pressed="false">Best of the Fox Valley <span class="n">0</span></button></div>
+        <button type="button" class="chip" data-type="all" aria-pressed="true">All</button><button type="button" class="chip" data-type="weekend" aria-pressed="false">Weekend <span class="n">1</span></button><button type="button" class="chip" data-type="midweek" aria-pressed="false">Midweek Bites <span class="n">1</span></button><button type="button" class="chip" data-type="best-of" aria-pressed="false">Best of the Fox Valley <span class="n">0</span></button></div>
       <div class="row" role="group" aria-label="Town"><span class="lab">Town</span>
         <button type="button" class="chip" data-town="" aria-pressed="true">All towns</button><button type="button" class="chip" data-town="B" aria-pressed="false">Batavia</button><button type="button" class="chip" data-town="G" aria-pressed="false">Geneva</button><button type="button" class="chip" data-town="S" aria-pressed="false">St. Charles</button></div>
     </section>
     <p class="status" id="status" role="status" aria-live="polite"></p>
     <div id="results" hidden></div>
-    <div id="browse"><section class="month" data-month="2026-12"><h2>December 2026 <span class="mc">1 issue</span></h2><ol class="issues"><li class="iss" data-type="weekend" data-towns="BGS" data-date="2026-12-04"><a href="/newsletter/2026-12-04.html" style="--tc:#0B3D5C"><span class="badge">Weekend Newsletter</span><span class="ttl">This weekend in the Fox Valley · December 4–6, 2026</span><span class="when">Friday, December 4, 2026 <span class="cnt">45 things to do</span></span><span class="sum">45 things to do in Batavia, Geneva, and St. Charles, December 4–6, 2026.</span><span class="hl">Batavia: Live Music &#x27;Fireside&#x27; - The DBs Duo · Geneva: Friends Christmas Walk Book Sale · St. Charles: New Year, New You</span><span class="go" aria-hidden="true">Read issue &rarr;</span></a></li></ol></section></div>
+    <div id="browse"><section class="month" data-month="2026-12"><h2>December 2026 <span class="mc">2 issues</span></h2><ol class="issues"><li class="iss" data-type="midweek" data-towns="BG" data-date="2026-12-09"><a href="/newsletter/midweek/2026-12-09.html" style="--tc:#0B6E6B"><span class="badge">Midweek Bites</span><span class="ttl">Midweek Bites · December 9, 2026</span><span class="when">Wednesday, December 9, 2026 </span><span class="sum">Midweek Bites for December 9, 2026: local deals, Shout-Outs, and Photo of the Month leaders.</span><span class="hl">Batavia: Burning Sky · Geneva: Fierce &amp; Fluffy</span><span class="go" aria-hidden="true">Read issue &rarr;</span></a></li><li class="iss" data-type="weekend" data-towns="BGS" data-date="2026-12-04"><a href="/newsletter/2026-12-04.html" style="--tc:#0B3D5C"><span class="badge">Weekend Newsletter</span><span class="ttl">This weekend in the Fox Valley · December 4–6, 2026</span><span class="when">Friday, December 4, 2026 <span class="cnt">45 things to do</span></span><span class="sum">45 things to do in Batavia, Geneva, and St. Charles, December 4–6, 2026.</span><span class="hl">Batavia: Live Music &#x27;Fireside&#x27; - The DBs Duo · Geneva: Friends Christmas Walk Book Sale · St. Charles: New Year, New You</span><span class="go" aria-hidden="true">Read issue &rarr;</span></a></li></ol></section></div>
     <p class="empty" id="empty" hidden></p>
     <a class="cta" href="../../newsletters/">Get them free in your inbox</a>
     <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
   </main>
-  <footer>© Fox Valley Daily Digest · <a href="/">foxvalleydailydigest.com</a> · <a href="/legal/">Legal</a><p class="footer__note"><a href="../../building/">What’s Being Built?</a>
-            · <a href="../../spotlight/">Business Spotlight</a>
-            · <a href="../../web-design/">Website Design</a>
-            · <a href="../../paid-services/">Paid Services</a>
-            · <a href="../../games/">Games</a></p>
-    </footer>
+  <footer>© Fox Valley Daily Digest · <a href="/">foxvalleydailydigest.com</a> · <a href="/legal/">Legal</a></footer>
   <script>
 (function(){
   var FIRST={"weekend": "Friday, Dec. 4 at noon (Central)", "midweek": "Wednesday, Dec. 9 at 10 AM (Central)", "best-of": "Thursday, Dec. 31 at 5 PM (Central)"};

@@ -15,6 +15,20 @@
     "St. Charles: New Year, New You"
    ],
    "towns": "BGS"
+  },
+  {
+   "type": "midweek",
+   "date": "2026-12-09",
+   "slug": "2026-12-09",
+   "campaign": "adda0dc6-4635-4008-a0c1-7199d0789a0f",
+   "published": "2026-12-09T10:09:27-06:00",
+   "title": "Midweek Bites · December 9, 2026",
+   "summary": "Midweek Bites for December 9, 2026: local deals, Shout-Outs, and Photo of the Month leaders.",
+   "highlights": [
+    "Batavia: Burning Sky",
+    "Geneva: Fierce & Fluffy"
+   ],
+   "towns": "BG"
   }
  ]
 }
