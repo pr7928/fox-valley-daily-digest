@@ -1,6 +1,6 @@
 {
   "timezone": "America/Chicago",
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "source": "Days recorded when the daily build published /motivation/, plus the verified first days from git and the live API.",
   "days": [
     {
@@ -57,6 +57,13 @@
       "id": "character-destiny",
       "text": "Character is destiny.",
       "author": "Heraclitus",
+      "origin": "curated"
+    },
+    {
+      "day": "2026-12-09",
+      "id": "careful-pretend",
+      "text": "We are what we pretend to be, so we must be careful about what we pretend to be.",
+      "author": "Kurt Vonnegut",
       "origin": "curated"
     }
   ]

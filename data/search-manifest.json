@@ -1,12 +1,12 @@
 {
   "ok": true,
-  "built_at": "2026-12-08T06:09:38-06:00",
+  "built_at": "2026-12-09T04:27:59-06:00",
   "timezone": "America/Chicago",
   "asset_v": "121",
   "index_version": "121",
   "index_url": "/data/search-index.json?v=121",
-  "entries": 2094,
-  "pages": 679,
+  "entries": 2081,
+  "pages": 687,
   "urls": [
     "/",
     "/city-hall-recap/",
@@ -55,7 +55,6 @@
     "events/8th-grade-boys-basketball-vs-prairie-knolls/",
     "events/8th-grade-boys-basketball-vs-thompson/",
     "events/8th-grade-boys-basketball-vs-wredling/",
-    "events/?date=2026-12-08",
     "events/?date=2026-12-09",
     "events/?date=2026-12-10",
     "events/?date=2026-12-11",
@@ -96,6 +95,8 @@
     "events/?date=2027-01-19",
     "events/?date=2027-01-20",
     "events/?date=2027-01-21",
+    "events/?date=2027-01-22",
+    "events/?date=2027-01-23",
     "events/?date=2027-02-01",
     "events/a-novel-experience-10-keys-to-writing-and-publishing-a-book-adults/",
     "events/a-very-berry-christmas-at-the-berry-house-shops/",
@@ -620,6 +621,8 @@
     "news/2026/12/07/marquette-and-hamlin-group-donates-5-000-to-geneva-community-chest/",
     "news/2026/12/07/st-charles-says-it-is-reviewing-imea-battery-storage-proposal-no/",
     "news/2026/12/07/st-charles-takes-nominations-for-honorary-street-signs-through-dec-31/",
+    "news/2026/12/08/batavia-council-adopts-2027-budget-tax-levy-and-higher-utility-rates/",
+    "news/2026/12/08/neighbors-object-to-kane-countys-proposed-digital-sign-geneva-hearing/",
     "newsletter.html",
     "newsletter/2026-12-04.html",
     "newsletter/archive/",
@@ -684,8 +687,13 @@
     "words-to-live-by/do-what-you-can-t-casey-neistat/",
     "words-to-live-by/dont-quit-tom-brady/",
     "words-to-live-by/fall-forward-denzel-washington-on-failure-and-faith/",
+    "words-to-live-by/good-jocko-willink/",
     "words-to-live-by/inside-the-mind-of-a-master-procrastinator-tim-urban/",
     "words-to-live-by/stay-hungry-stay-foolish-steve-jobs-at-stanford/",
-    "words-to-live-by/what-makes-a-good-life-robert-waldinger/"
+    "words-to-live-by/what-makes-a-good-life-robert-waldinger/",
+    "year-in-review-2026/",
+    "year-in-review-2026/batavia/",
+    "year-in-review-2026/geneva/",
+    "year-in-review-2026/st-charles/"
   ]
 }
