@@ -17,7 +17,7 @@ require_once __DIR__ . '/contractors-lib.php';
 const SHOP_AUTOPUBLISH = true;
 const SHOP_NTFY = true;           // Paul (Dec 9, 2026): phone push for every new Shop Local submission (posted or held)
 const SHOP_DAILY_AUTOPUBLISH = 20; // same daily cap as Local Contractors
-const SHOP_PAGE_SLUG = 'preview-shoplocal-f5d7626ead6a'; // live page the published feed is written beside (launch: shop-local)
+const SHOP_PAGE_SLUG = 'shop-local'; // public page (launched Dec 9, 2026, Paul pt1213u); live-shops.json is written beside it
 const SHOP_TOWN_ZIPS = ['batavia' => ['60510'], 'geneva' => ['60134'], 'st-charles' => ['60174', '60175']];
 const SHOP_CITIES = ['batavia' => 'Batavia', 'geneva' => 'Geneva', 'st-charles' => 'St. Charles'];
 const SHOP_CATEGORIES = [
@@ -485,7 +485,7 @@ function shop_confirm(array $p): array {
     return $why;
 }
 
-/* ---------------- published feed (like data/contractors.json, but inside the preview folder) ---------------- */
+/* ---------------- published feed (like data/contractors.json, written beside the Shop Local page) ---------------- */
 
 function shop_feed_path(): string {
     return nb_site_base() . '/' . SHOP_PAGE_SLUG . '/live-shops.json';

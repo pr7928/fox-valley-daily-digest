@@ -1,6 +1,6 @@
 <?php
 /**
- * Public "Shop Local" endpoint (private preview page shop-local-preview-*). Mirrors api/contractors.php.
+ * Public "Shop Local" endpoint (public page /shop-local/, launched Dec 9, 2026). Mirrors api/contractors.php.
  * Auto-publish (Paul pt1203u, Dec 9, 2026): a listing that is clean (family-friendly/obscenity, chain and duplicate
  * checks) AND confirmed (street address in the three towns + a website or public listing that resolves) is published at
  * once and the page's live-shops.json feed is rewritten (the page refreshes from it, like Local Contractors).
@@ -18,8 +18,8 @@ function shop_h(string $s): string {
 
 function shop_back_url(): string {
     $ref = (string)($_SERVER['HTTP_REFERER'] ?? '');
-    if (preg_match('~^https://(?:www\.)?foxvalleydailydigest\.com(/preview-shoplocal-[a-f0-9]{12}/)~', $ref, $m)) {
-        return $m[1];
+    if (preg_match('~^https://(?:www\.)?foxvalleydailydigest\.com(/shop-local/|/preview-shoplocal-[a-f0-9]{12}/)~', $ref, $m)) {
+        return '/shop-local/';
     }
     return '/';
 }

@@ -1,0 +1,51 @@
+/* Shop Local (private preview). Builds on css/contractors.css (body.contractors-page) and the site's cn-card styles. */
+html:has(body.shoplocal-page), body.shoplocal-page { scroll-behavior: auto !important; } /* in-page links jump instantly (Paul's rule) */
+.shoplocal-page [id] { scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem); }
+.sl-preview-bar { margin: 0 0 0.8rem; background: #FFF4D6; border: 1px solid #E8C96A; border-radius: 8px; color: var(--navy-deep); font-size: 0.9rem; padding: 0.45rem 0.75rem; max-width: 40rem; }
+.sl-cta { padding: 0 1.3rem; }
+.sl-sub { margin: 0.1rem 0 0.2rem; font-family: var(--font-display); font-size: 1.25rem; color: var(--navy); }
+.sl-stats { margin: 0 0 0.7rem; font-size: 0.98rem; color: var(--ink, var(--navy-deep)); }
+.sl-stats a { color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.sl-jump { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0 0.7rem; }
+.sl-jump__a {
+  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 36px; padding: 0.25rem 0.7rem;
+  border: 1px solid var(--card-border); border-radius: 999px; background: var(--paper);
+  color: var(--navy); font-family: var(--font-ui); font-weight: 600; font-size: 0.86rem; text-decoration: none;
+}
+.sl-jump__a span { color: var(--muted); font-weight: 500; }
+.sl-jump__a:hover { border-color: var(--navy); }
+.sl-jump__a:focus-visible { box-shadow: var(--focus); outline: none; }
+.sl-jump__a[hidden] { display: none; }
+.sl-filter--search input {
+  min-height: 44px; padding: 0.4rem 0.7rem; border: 1px solid var(--card-border); border-radius: 8px;
+  font: inherit; width: 14rem; max-width: 100%; background: #fff;
+}
+.sl-group { margin: 1.3rem 0 0; }
+.sl-group[hidden] { display: none; }
+.sl-group__title {
+  margin: 0 0 0.6rem; padding: 0 0 0.3rem; border-bottom: 2px solid var(--gold, #E2A93B);
+  font-family: var(--font-display); font-size: 1.3rem; color: var(--navy-deep);
+}
+.sl-group__n { font-family: var(--font-ui); font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-left: 0.25rem; }
+.sl-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+.sl-card { position: relative; }
+.sl-card[hidden] { display: none; }
+.sl-card__name { font-size: 1.12rem; }
+.sl-card__logo { float: right; width: 64px; height: 64px; object-fit: contain; margin: 0 0 0.4rem 0.6rem; border-radius: 8px; background: #fff; border: 1px solid var(--card-border); }
+.sl-card__note { margin: 0 0 0.2rem; color: var(--muted); font-size: 0.88rem; font-style: italic; }
+.sl-card__addr { margin: 0.15rem 0 0; font-size: 0.95rem; overflow-wrap: anywhere; }
+.sl-card__map { margin-left: 0.3rem; font-family: var(--font-ui); font-size: 0.85rem; font-weight: 700; color: var(--navy); }
+.sl-card__hours { margin: 0.35rem 0 0; font-size: 0.92rem; }
+.sl-card__contact { margin: 0.45rem 0 0; font-size: 0.95rem; }
+.sl-card__contact a { color: var(--navy); font-weight: 600; }
+.sl-group__top { margin: 0.5rem 0 0; font-size: 0.88rem; text-align: right; }
+.sl-group__top a { color: var(--navy); }
+.sl-empty-filter { margin: 0.8rem 0; padding: 0.8rem 1rem; background: var(--paper); border: 1px dashed var(--card-border); border-radius: var(--radius); }
+.sl-also { margin: 1rem 0 0; padding: 0.75rem 1rem; background: #FFF8E8; border-left: 4px solid var(--gold, #E2A93B); border-radius: 6px; max-width: 40rem; }
+.sl-also a { color: var(--navy); font-weight: 700; }
+.shoplocal-page .sf--wide { grid-column: 1 / -1; }
+.shoplocal-page input[type="file"] { font: inherit; max-width: 100%; }
+@media (max-width: 720px) {
+  .sl-list { grid-template-columns: minmax(0, 1fr); }
+  .sl-filter--search, .sl-filter--search input { width: 100%; }
+}
