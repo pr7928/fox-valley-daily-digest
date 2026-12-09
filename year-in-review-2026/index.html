@@ -66,6 +66,12 @@
 .yirh-card p { margin:0; line-height:1.5 }
 .yirh-card__btn { margin-top:auto; align-self:flex-start; display:inline-block; padding:8px 14px; border-radius:8px; background:var(--navy,#0B3D5C); color:#fff; font-weight:700; text-decoration:none; border-bottom:3px solid #E8762D }
 .yirh-card__btn:hover, .yirh-card__btn:focus-visible { background:#07283C; color:#fff }
+/* pt1173u: small "Download PDF" link under each town's blue Read button */
+.yirh-card__actions { margin-top:auto; display:flex; flex-direction:column; align-items:flex-start; gap:7px }
+.yirh-card__actions .yirh-card__btn { margin-top:0 }
+.yirh-card__pdf { display:inline-flex; align-items:center; gap:5px; margin-left:2px; font-size:.84rem; font-weight:600; color:var(--navy,#0B3D5C); text-decoration:underline; text-decoration-color:#E8762D; text-decoration-thickness:1.5px; text-underline-offset:3px }
+.yirh-card__pdf:hover, .yirh-card__pdf:focus-visible { color:#B5531A }
+.yirh-card__pdf-icon { flex:none; color:#B5531A }
 .yirh-credits { font-size:.8rem; color:var(--muted,#5b6470); margin:0 0 18px }
 @media (max-width:900px) { .yirh-grid { grid-template-columns:1fr } .yirh-card { flex-direction:row } .yirh-card__img { flex:none; width:38%; aspect-ratio:auto } }
 @media (max-width:520px) { .yirh-card { flex-direction:column } .yirh-card__img { width:100%; aspect-ratio:16/10 } }
@@ -177,7 +183,8 @@ body.yir-page .visit-hero + .fv-sponsor-band { padding: 1.25rem 0 0; } /* bottom
     <h2>Batavia: 2026 Year in Review</h2>
     <p><strong>Paying for an aging city, and a downtown finding its next chapter.</strong></p>
     <p>A $173.36 million budget and higher utility rates, the mayor’s tie-breaking vote on telehealth, the search for a police station site, new limits on video gaming and a new chapter downtown.</p>
-    <a class="yirh-card__btn" href="batavia/">Read the Batavia 2026 Year in Review →</a>
+    <div class="yirh-card__actions"><a class="yirh-card__btn" href="batavia/">Read the Batavia 2026 Year in Review →</a>
+    <a class="yirh-card__pdf" href="pdf/fox-valley-daily-digest-2026-year-in-review-batavia.pdf" download aria-label="Download the Batavia 2026 Year in Review as a PDF"><svg class="yirh-card__pdf-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M8 1.5v8.2M4.8 6.6 8 9.8l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 11.2v2.3h11v-2.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Download PDF</a></div>
   </div>
 </article>
 <article class="yirh-card" id="geneva">
@@ -187,7 +194,8 @@ body.yir-page .visit-hero + .fv-sponsor-band { padding: 1.25rem 0 0; } /* bottom
     <h2>Geneva: 2026 Year in Review</h2>
     <p><strong>A police station vote, a torn-up Route 38 and a 180-year-old blacksmith shop.</strong></p>
     <p>Voters turn down the $59.4 million police station, East State Street is rebuilt, the blacksmith shop fight continues, a changing of the guard and a heavy week in November.</p>
-    <a class="yirh-card__btn" href="geneva/">Read the Geneva 2026 Year in Review →</a>
+    <div class="yirh-card__actions"><a class="yirh-card__btn" href="geneva/">Read the Geneva 2026 Year in Review →</a>
+    <a class="yirh-card__pdf" href="pdf/fox-valley-daily-digest-2026-year-in-review-geneva.pdf" download aria-label="Download the Geneva 2026 Year in Review as a PDF"><svg class="yirh-card__pdf-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M8 1.5v8.2M4.8 6.6 8 9.8l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 11.2v2.3h11v-2.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Download PDF</a></div>
   </div>
 </article>
 <article class="yirh-card" id="st-charles">
@@ -197,7 +205,8 @@ body.yir-page .visit-hero + .fv-sponsor-band { padding: 1.25rem 0 0; } /* bottom
     <h2>St. Charles: 2026 Year in Review</h2>
     <p><strong>Big decisions about long-empty land, and a downtown theater’s 100th birthday.</strong></p>
     <p>Voters say no to the District 303 school referendum, Pheasant Run’s last acres get a plan, 105 new homes near downtown, higher utility bills to replace lead pipes and the Arcada’s 100th birthday.</p>
-    <a class="yirh-card__btn" href="st-charles/">Read the St. Charles 2026 Year in Review →</a>
+    <div class="yirh-card__actions"><a class="yirh-card__btn" href="st-charles/">Read the St. Charles 2026 Year in Review →</a>
+    <a class="yirh-card__pdf" href="pdf/fox-valley-daily-digest-2026-year-in-review-st-charles.pdf" download aria-label="Download the St. Charles 2026 Year in Review as a PDF"><svg class="yirh-card__pdf-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M8 1.5v8.2M4.8 6.6 8 9.8l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 11.2v2.3h11v-2.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Download PDF</a></div>
   </div>
 </article>
 </div>
