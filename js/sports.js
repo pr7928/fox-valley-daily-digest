@@ -88,7 +88,7 @@
     var homeIsMe = !h2h(g) || g.place !== 'A';
     return { h: homeIsMe ? r.us : r.them, a: homeIsMe ? r.them : r.us, o: r.o, src: r.src, u: r.u };
   }
-  function srcName(s) { return { school: 'school', Bound: 'Bound', MaxPreps: 'MaxPreps', ihsa: 'IHSA' }[s] || s; }
+  function srcName(s) { return { school: 'school', Bound: 'Bound', MaxPreps: 'MaxPreps', ihsa: 'IHSA', Hudl: 'Hudl' }[s] || s; }
   function latestFan(id) { var l = REPORTS[id]; return l && l.length ? l[0] : null; }
 
   function matches(g) {
@@ -141,7 +141,8 @@
       '<h3 class="sp-match">' + matchup(g) + '</h3>' +
       flagH + (g.loc ? '<p class="sp-loc">' + esc(g.loc) + '</p>' : '') +
       (tags.length ? '<p class="sp-tags">' + tags.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</p>' : '') + res + histH +
-      '<p class="sp-actions">' + (canReport ? '<button type="button" class="sp-linkbtn" data-sp-report="' + g.id + '">Report score</button>' : '') +
+      '<p class="sp-actions">' + (g.hw && g.d === t && !g.canc && !(g.flag && g.flag.k !== 'moved') ? '<a class="sp-watch" href="' + esc(g.hw) + '" target="_blank" rel="noopener">Watch Live on Hudl</a>' : '') +
+      (g.hl ? '<a class="sp-hl" href="' + esc(g.hl) + '" target="_blank" rel="noopener">Highlights on Hudl</a>' : '') + (canReport ? '<button type="button" class="sp-linkbtn" data-sp-report="' + g.id + '">Report score</button>' : '') +
       '<button type="button" class="sp-linkbtn" data-sp-share="' + g.id + '">Share</button>' +
       '<a href="' + esc(g.url) + '" target="_blank" rel="noopener">Source</a>' + (g.also ? '<a href="' + esc(g.also.url) + '" target="_blank" rel="noopener">' + esc(short(g.also.sid)) + ' listing</a>' : '') + '</p></div></article>';
   }

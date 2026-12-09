@@ -291,3 +291,8 @@ body.sp-page .page-shell > .sp-foot-note { grid-column: 1 / -1; grid-row: 3; mar
 .sp-br-r { font-weight: 700; color: var(--navy); }
 .sp-br .sp-src { margin: 0.2rem 0 0; }
 .sp-br-demo { margin-top: 0.8rem; }
+
+/* Hudl Fan links (pt1152u): game-day Watch Live and highlight links; link out only */
+.sp-actions .sp-watch { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 32px; padding: 0.2rem 0.65rem; border-radius: 999px; background: #B3261E; color: #fff; text-decoration: none; }
+.sp-actions .sp-watch::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #fff; }
+.sp-actions .sp-watch:hover, .sp-actions .sp-watch:focus-visible { background: #8C1D17; color: #fff; }
