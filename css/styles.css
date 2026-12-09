@@ -3635,6 +3635,28 @@ a.edition:hover {
 .pl-photo figcaption a { color: var(--muted); }
 .pl-body .story__dek { font-size: 1.12rem; color: var(--ink); font-weight: 600; margin: 0 0 0.8rem; }
 .pl-body .story__summary { font-size: 1.05rem; line-height: 1.6; margin: 0 0 0.8rem; }
+/* pt1177u (Paul): a list's intro line inside a story ("Toy drives, soonest ending first:",
+   "Food drives and where to give food, soonest ending first:") is a subheading: larger, bold, navy,
+   with a gold left bar and a short gold underline, and clear space above. */
+.story__subhead {
+  display: table;
+  max-width: 100%;
+  margin: 1.6rem 0 0.75rem;
+  padding: 0 0 0.3rem 0.7rem;
+  border-left: 5px solid var(--gold, #C9A227);
+  border-bottom: 3px solid var(--gold, #C9A227);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--navy, #0B3D5C);
+}
+.story__body > .story__subhead:first-child,
+.pl-body > .story__subhead:first-child { margin-top: 0.4rem; }
+.story__subhead + .story__reminders { margin-top: 0.2rem; }
+@media (max-width: 520px) {
+  .story__subhead { font-size: 1.35rem; margin-top: 1.35rem; padding-left: 0.6rem; border-left-width: 4px; }
+}
 .pl-facts { list-style: none; margin: 1rem 0; padding: 0.9rem 1.1rem; background: var(--cream); border-left: 4px solid var(--gold); border-radius: var(--radius-sm); }
 .pl-facts li { margin: 0.2rem 0; }
 .pl-h2 { font-family: var(--font-display); color: var(--navy); font-size: 1.2rem; margin: 1.2rem 0 0.4rem; }
