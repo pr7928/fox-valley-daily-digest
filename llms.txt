@@ -31,6 +31,7 @@
 
 ## Daily sections
 - [Impacts to Daily Life](https://foxvalleydailydigest.com/sections/impacts.html): Road construction, closed roads, school alerts, gas prices, weather, airport delays, travel advisories, and bike path updates.
+- [Fox Valley School Sports](https://foxvalleydailydigest.com/sports/): schedules, meets, tournaments, results and live fan scores for every team at Batavia, Geneva and St. Charles public schools.
 - [School Happenings](https://foxvalleydailydigest.com/sections/schools.html): News and events from Tri-City schools — sports, band, theater, cheer, dance, clubs, field trips, academic awards, and nearby schools that serve local families.
 - [City Business](https://foxvalleydailydigest.com/sections/city-business.html): City council and board meetings, newly approved businesses and housing, and other official projects now starting or on the way in Batavia, Geneva, and St. Charles.
 - [City Events](https://foxvalleydailydigest.com/sections/city-events.html): Community parties, festivals, and parades, plus events hosted by the cities, local businesses, and the military, police, and fire departments in all three towns.
