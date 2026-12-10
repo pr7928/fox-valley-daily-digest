@@ -1624,6 +1624,23 @@ a.edition:hover {
 .tile__day { font-family: var(--font-display); font-weight: 600; font-size: 3rem; line-height: 1; margin: 0.1rem 0; }
 .tile__icon { position: absolute; right: 0.55rem; bottom: 0.5rem; width: 1.6rem; height: 1.6rem; stroke: rgba(255, 255, 255, 0.45); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .story__tile { position: relative; }
+/* Ongoing multi-day events (Paul, pt1226u): tile shows today + "through <end>" */
+.tile__through {
+  margin-top: 0.22rem;
+  padding-top: 0.16rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.6rem;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-align: center;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.95);
+}
+.story--tiled .tile__through { font-size: 0.56rem; }
+.story__tile--ongoing .tile__icon { display: none; }
+
 .tile__icon--big { position: static; width: 3rem; height: 3rem; stroke: var(--gold-on-navy); }
 .tile__label { margin-top: 0.4rem; font-family: var(--font-ui); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.85); }
 .story:target { box-shadow: 0 0 0 3px var(--gold); scroll-margin-top: calc(var(--header-h) + 4rem); }
@@ -1903,6 +1920,9 @@ a.edition:hover {
   .story--tiled .tile__day { font-size: 1.7rem; }
   .story--tiled .tile__dow, .story--tiled .tile__mon { font-size: 0.62rem; letter-spacing: 0.1em; }
   .story--tiled .tile__icon { display: none; }
+  .story--tiled .tile__through { font-size: 0.44rem; margin-top: 0.1rem; padding-top: 0.08rem; letter-spacing: 0; }
+  .story--tiled .story__tile--ongoing .tile__day { font-size: 1.4rem; margin: 0; }
+  .story--tiled .story__tile--ongoing .tile__dow, .story--tiled .story__tile--ongoing .tile__mon { font-size: 0.54rem; }
   .sp-hero--photo { padding-bottom: 3.4rem; }
   .sp-hero__credit { left: 0.8rem; right: 0.8rem; max-width: none; }
 }

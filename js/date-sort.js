@@ -128,6 +128,99 @@
     return true;
   }
 
+  /* Ongoing multi-day event tiles (Paul, pt1226u): a tile whose item started
+     before today (Central) and ends today or later shows TODAY plus a small
+     "through <end>" line. Otherwise the tile shows the item's start date.
+     Mirrors the tile code in build_web.story_media, and keeps tiles right on
+     days between builds. */
+  var DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  function parts(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    if (!m) {
+      return null;
+    }
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) {
+      return null;
+    }
+    return { dow: DOW[dt.getUTCDay()], day: String(d), mon: MON[mo - 1] };
+  }
+
+  function setText(el, text) {
+    if (el && el.textContent !== text) {
+      el.textContent = text;
+    }
+  }
+
+  function updateTile(li, today) {
+    var tile = null;
+    var kids = li.children || [];
+    for (var i = 0; i < kids.length; i++) {
+      if (kids[i].classList && kids[i].classList.contains("story__tile") &&
+          !kids[i].classList.contains("story__tile--icon")) {
+        tile = kids[i];
+        break;
+      }
+    }
+    if (!tile) {
+      return;
+    }
+    var dow = tile.querySelector(".tile__dow");
+    var day = tile.querySelector(".tile__day");
+    var mon = tile.querySelector(".tile__mon");
+    if (!dow || !day || !mon) {
+      return;
+    }
+    var start = ymd(li.getAttribute("data-date"));
+    if (!start) {
+      var t = li.querySelector("time[datetime]");
+      if (t) {
+        start = ymd(t.getAttribute("datetime"));
+      }
+    }
+    var end = ymd(li.getAttribute("data-date-end")) || start;
+    if (!start) {
+      return;
+    }
+    if (end < start) {
+      end = start;
+    }
+    var ongoing = start < today && today <= end && end > start;
+    var shown = parts(ongoing ? today : start);
+    var endP = parts(end);
+    if (!shown) {
+      return;
+    }
+    setText(dow, shown.dow);
+    setText(day, shown.day);
+    setText(mon, shown.mon);
+    var line = tile.querySelector(".tile__through");
+    if (ongoing && endP) {
+      if (!line) {
+        line = document.createElement("span");
+        line.className = "tile__through";
+        tile.insertBefore(line, mon.nextSibling);
+      }
+      setText(line, "through " + endP.mon + " " + endP.day);
+      tile.classList.add("story__tile--ongoing");
+    } else {
+      if (line && line.parentNode) {
+        line.parentNode.removeChild(line);
+      }
+      tile.classList.remove("story__tile--ongoing");
+    }
+  }
+
+  function updateTiles(today) {
+    var items = document.querySelectorAll("li.story[data-date]");
+    for (var i = 0; i < items.length; i++) {
+      updateTile(items[i], today);
+    }
+  }
+
   function sortAll() {
     if (sorting || !document.querySelectorAll) {
       return;
@@ -136,6 +229,7 @@
     var lists = document.querySelectorAll(".story-list, [data-date-sort]");
     sorting = true;
     try {
+      updateTiles(today);
       for (var i = 0; i < lists.length; i++) {
         if (lists[i].hasAttribute("data-drop-ended")) {
           dropEnded(lists[i], today);
