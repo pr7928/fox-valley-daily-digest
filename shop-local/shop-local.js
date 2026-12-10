@@ -74,7 +74,10 @@
       var t = p.get("town") || "all";
       var c = p.get("cat") || "all";
       state.town = CITIES[t] ? t : "all";
-      state.cat = catSel && catSel.querySelector('option[value="' + c.replace(/[^a-z-]/g, "") + '"]') ? c : "all";
+      var ck = c.replace(/[^a-z-]/g, "");
+      var catKnown = catSel ? !!catSel.querySelector('option[value="' + ck + '"]')
+        : sideCat.some(function (a) { return a.getAttribute("data-cat") === ck; });
+      state.cat = ck && catKnown ? c : "all";
     }
     function jumpTo(id) {
       var el = document.getElementById(id);
@@ -220,7 +223,7 @@
       g.appendChild(h);
       g.appendChild(el("div", "sl-list"));
       var top = el("p", "sl-group__top");
-      top.innerHTML = '<a href="#find-a-shop">Back to Filters</a> · <a href="#top">Back to Top <span aria-hidden="true">↑</span></a>';
+      top.innerHTML = '<a href="#sl-finder">Back to Filters</a> · <a href="#top">Back to Top <span aria-hidden="true">↑</span></a>';
       g.appendChild(top);
       var idx = CAT_ORDER.indexOf(cat);
       var after = null;

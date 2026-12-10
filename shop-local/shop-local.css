@@ -53,3 +53,12 @@ html:has(body.shoplocal-page), body.shoplocal-page { scroll-behavior: auto !impo
 /* Footer note (Paul pt1215u, Dec 9, 2026) */
 .sl-foot-note { grid-column: 1 / -1; margin: 0.2rem 0 0; padding-top: 0.9rem; border-top: 1px solid rgba(20, 40, 70, 0.12); max-width: 44rem; }
 @media (max-width: 1023px) { .sl-foot-note { order: 3; } }
+
+/* Sidebar "Find a Local Shop" search (moved from the main column, Paul pt1217u, Dec 9, 2026) */
+.sl-side-search { margin: 0 0 0.2rem; }
+.sl-side-search label { display: block; }
+.sl-side-search input {
+  min-height: 44px; padding: 0.4rem 0.7rem; border: 1px solid var(--card-border); border-radius: 8px;
+  font: inherit; width: 100%; max-width: 100%; background: #fff; box-sizing: border-box;
+}
+#sl-count:empty { display: none; }
