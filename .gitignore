@@ -101,3 +101,7 @@ preview-shoplocal-*/
 
 # Private Public Safety page preview (Paul pt1221u; the GitHub repo is public; never commit this folder)
 preview-publicsafety-*/
+
+# Live New in Town reader-tip feed is written on the server by api/newintown-admin.php (refresh); a local copy is kept
+# so archive redeploys include it, but never commit it (Dec. 9, 2026 fix for the /restaurants/ 404)
+data/new-in-town-community.json
