@@ -14,6 +14,42 @@
   }
   var today = todayCentral();
   var current = "all";
+  /* Ongoing multi-day tiles (Paul, pt1226u / pt1245u): started before today (Central) and ending
+     today or later -> today's weekday / day / month plus a small "through <end>" line.
+     Single-day and future events -> their start date. Same rule as js/date-sort.js updateTile. */
+  var DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function parts(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    if (!m) { return null; }
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) { return null; }
+    return { iso: m[0], dow: DOW[dt.getUTCDay()], day: String(d), mon: MON[mo - 1] };
+  }
+  function updateTile(el) {
+    var badge = el.querySelector(".np-badge");
+    if (!badge) { return; }
+    var start = parts(el.getAttribute("data-start"));
+    var end = parts(el.getAttribute("data-end")) || start;
+    if (!start) { return; }
+    var now = parts(today);
+    if (!now) { return; }
+    var ongoing = start.iso < today && today <= end.iso && end.iso > start.iso;
+    var html;
+    if (ongoing) {
+      html = '<span class="np-badge__dow">' + now.dow + '</span>' +
+        '<span class="np-badge__big">' + now.day + '</span>' +
+        '<span class="np-badge__mon">' + now.mon + '</span>' +
+        '<span class="tile__through np-badge__through">through ' + end.mon + ' ' + end.day + '</span>';
+    } else {
+      html = '<span class="np-badge__top">' + start.mon + '</span>' +
+        '<span class="np-badge__big">' + start.day + '</span>';
+    }
+    if (badge.innerHTML !== html) { badge.innerHTML = html; }
+    if (ongoing) { badge.classList.add("np-badge--ongoing"); }
+    else { badge.classList.remove("np-badge--ongoing"); }
+  }
   function expired(el) {
     var end = el.getAttribute("data-end") || "";
     return !end || end < today;
@@ -28,6 +64,7 @@
         return;
       }
       el.hidden = !match;
+      updateTile(el);
       if (live) {
         var t = el.getAttribute("data-town") || "";
         byTown[t] = (byTown[t] || 0) + 1;

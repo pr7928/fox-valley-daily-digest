@@ -22,13 +22,19 @@ body.nearby-page { scroll-behavior: auto !important; }
 .np-filters .nb-filter__btn { margin: 0; }
 
 .np-events { list-style: none; margin: 0 0 0.4rem; padding: 0; display: grid; gap: 0.7rem; }
-.np-event { display: grid; grid-template-columns: 3.9rem minmax(0, 1fr); gap: 0.8rem; padding: 0.7rem 0.8rem;
+.np-event { display: grid; grid-template-columns: 4.4rem minmax(0, 1fr); gap: 0.8rem; padding: 0.7rem 0.8rem;
   background: #fbf9f4; border: 1px solid #e3dccd; border-radius: 10px; }
 .np-event[hidden], .np-events[hidden], [data-np-marquee][hidden], .np-empty[hidden] { display: none !important; }
 .np-badge { display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: start;
-  width: 3.9rem; padding: 0.35rem 0; background: #0B3D5C; color: #fff; border-radius: 8px; line-height: 1.05; text-align: center; }
+  width: 4.4rem; padding: 0.35rem 0; background: #0B3D5C; color: #fff; border-radius: 8px; line-height: 1.05; text-align: center; }
 .np-badge__top { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #e8b84a; }
 .np-badge__big { font-size: 1.5rem; font-weight: 800; }
+/* Ongoing multi-day events (Paul, pt1226u / pt1245u): tile shows today (weekday / day / month)
+   plus a small "through <end>" line. The "through" line reuses .tile__through from css/styles.css. */
+.np-badge--ongoing { padding: 0.3rem 0.1rem 0.28rem; }
+.np-badge__dow, .np-badge__mon { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #e8b84a; }
+.np-badge--ongoing .np-badge__big { font-size: 1.4rem; line-height: 1; }
+.np-badge .np-badge__through { display: block; width: calc(100% + 0.2rem); margin: 0.18rem -0.1rem 0; padding: 0.12rem 0 0; font-size: 0.52rem; }
 .np-event__body { min-width: 0; }
 .np-event__chips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 0.3rem; }
 .np-chip { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px; background: #0B3D5C; color: #fff; font-size: 0.74rem; font-weight: 700; }
@@ -65,8 +71,11 @@ body.nearby-page { scroll-behavior: auto !important; }
 
 @media (max-width: 760px) {
   .np-towns { grid-template-columns: minmax(0, 1fr); }
-  .np-event { grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0.6rem; padding: 0.6rem; }
-  .np-badge { width: 3.2rem; }
+  .np-event { grid-template-columns: 4rem minmax(0, 1fr); gap: 0.6rem; padding: 0.6rem; }
+  .np-badge { width: 4rem; }
   .np-badge__big { font-size: 1.25rem; }
+  .np-badge--ongoing .np-badge__big { font-size: 1.2rem; }
+  .np-badge__dow, .np-badge__mon { font-size: 0.58rem; letter-spacing: 0.04em; }
+  .np-badge .np-badge__through { font-size: 0.46rem; letter-spacing: 0; }
   .np-block { padding: 0.75rem 0.7rem 0.6rem; }
 }
