@@ -152,6 +152,42 @@ if ($action === 'alert_email_test') {
         'pushover_configured' => pushover_config() !== null]);
 }
 
+/* Pushover phone alerts (Dec 10, 2026, Paul pt1278u). Install pushover.json beside polls-config.php, outside
+ * public_html. Never returns or logs the user key or app token. */
+if ($action === 'install_pushover') {
+    $user = trim((string)($body['user_key'] ?? ''));
+    $tok = trim((string)($body['app_token'] ?? ''));
+    if (!preg_match('/^[A-Za-z0-9]{30}$/', $user) || !preg_match('/^[A-Za-z0-9]{30}$/', $tok)) {
+        poll_json(['ok' => false, 'error' => 'user_key and app_token must each be 30 letters/digits'], 400);
+    }
+    $r = aal_install_outside_webroot('pushover.json', json_encode(['user_key' => $user, 'app_token' => $tok], JSON_UNESCAPED_SLASHES), 8);
+    if (empty($r['ok'])) {
+        poll_json(['ok' => false, 'error' => (string)($r['error'] ?? 'Install failed')], 500);
+    }
+    @include_once __DIR__ . '/ntfy-lib.php';
+    poll_json(['ok' => true, 'installed' => true, 'readable_by_library' => function_exists('pushover_config') && pushover_config() !== null]);
+}
+
+/* Validate the installed Pushover credentials (no push sent). */
+if ($action === 'pushover_validate') {
+    @include_once __DIR__ . '/ntfy-lib.php';
+    $v = pushover_validate();
+    poll_json(['ok' => $v['ok'], 'configured' => pushover_config() !== null] + $v);
+}
+
+/* ONE test through the real alert path (alert_send_channels): e-mail to submit@ and the phone channel. */
+if ($action === 'alert_channels_test') {
+    @include_once __DIR__ . '/ntfy-lib.php';
+    $msg = [
+        'title' => "\u{1F98A} Fox Valley Daily Digest: test alert",
+        'message' => 'TEST ONLY. Phone alerts for site submissions are working. No real submission was made.',
+        'priority' => 3,
+        'click' => NTFY_SITE . '/',
+    ];
+    $r = alert_send_channels($msg);
+    poll_json(['ok' => $r['email'] && $r['phone_ok'], 'email_to' => ALERT_EMAIL_TO] + $r);
+}
+
 if ($action === 'set_status') {
     $id = (int)($body['id'] ?? 0);
     $kind = (string)($body['kind'] ?? '');

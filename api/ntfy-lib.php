@@ -446,22 +446,33 @@ const ALERT_EMAIL_TO = 'submit@foxvalleydailydigest.com';
 const ALERT_EMAIL_FROM_NAME = 'Fox Valley Daily Digest';
 const PUSHOVER_API = 'https://api.pushover.net/1/messages.json';
 
-/** Fan one rendered alert out to e-mail and the phone channel. Never throws. */
-function alert_send_channels(array $msg): void {
+/**
+ * Fan one rendered alert out to e-mail and the phone channel. Never throws.
+ * Returns a per-channel result (used by the admin test action): ['email' => bool, 'phone' => 'pushover'|'ntfy',
+ * 'phone_ok' => bool, 'pushover_status' => ?int, 'pushover_request' => ?string].
+ */
+function alert_send_channels(array $msg): array {
+    $res = ['email' => false, 'phone' => null, 'phone_ok' => false, 'pushover_status' => null, 'pushover_request' => null];
     try {
-        alert_email_send($msg);
+        $res['email'] = alert_email_send($msg, !empty($msg['test']));
     } catch (Throwable $e) {
         error_log('alerts: email channel error: ' . get_class($e));
     }
     try {
         if (pushover_config() !== null) {
-            pushover_publish($msg);
+            $res['phone'] = 'pushover';
+            $p = pushover_publish($msg);
+            $res['phone_ok'] = $p['ok'];
+            $res['pushover_status'] = $p['status'];
+            $res['pushover_request'] = $p['request'];
         } else {
-            ntfy_publish($msg); // legacy fallback until Pushover credentials are installed
+            $res['phone'] = 'ntfy';
+            $res['phone_ok'] = ntfy_publish($msg); // legacy fallback until Pushover credentials are installed
         }
     } catch (Throwable $e) {
         error_log('alerts: phone channel error: ' . get_class($e));
     }
+    return $res;
 }
 
 /** Plain-text e-mail body for a rendered alert. */
@@ -646,12 +657,16 @@ function pushover_config(): ?array {
     return $cfg;
 }
 
-/** POST one alert to Pushover. Returns true when Pushover accepted it (status 1). Never throws. */
-function pushover_publish(array $msg): bool {
+/**
+ * POST one alert to Pushover. Returns ['ok' => bool, 'status' => ?int, 'request' => ?string]; ok when Pushover
+ * accepted it (HTTP 2xx and status 1). Never throws. Never logs the credentials.
+ */
+function pushover_publish(array $msg): array {
+    $out = ['ok' => false, 'status' => null, 'request' => null];
     try {
         $cfg = pushover_config();
         if ($cfg === null) {
-            return false;
+            return $out;
         }
         $priority = (int)($msg['priority'] ?? 3) >= 4 ? 1 : 0;   // held/reported -> Pushover high priority
         $fields = http_build_query([
@@ -692,13 +707,55 @@ function pushover_publish(array $msg): bool {
             }
         }
         $j = json_decode($resp, true);
-        $ok = $code >= 200 && $code < 300 && is_array($j) && (int)($j['status'] ?? 0) === 1;
-        if (!$ok) {
-            error_log('alerts: pushover publish failed (http ' . $code . ')');
+        if (is_array($j)) {
+            $out['status'] = isset($j['status']) ? (int)$j['status'] : null;
+            $req = (string)($j['request'] ?? '');
+            $out['request'] = preg_match('/^[A-Za-z0-9-]{8,64}$/', $req) ? $req : null;
         }
-        return $ok;
+        $out['ok'] = $code >= 200 && $code < 300 && $out['status'] === 1;
+        if (!$out['ok']) {
+            error_log('alerts: pushover publish failed (http ' . $code . ', status ' . var_export($out['status'], true) . ')');
+        }
+        return $out;
     } catch (Throwable $e) {
         error_log('alerts: pushover error: ' . get_class($e));
-        return false;
+        return $out;
     }
+}
+
+/**
+ * Validate the installed Pushover credentials with https://api.pushover.net/1/users/validate.json (sends no push).
+ * Returns ['ok' => bool, 'status' => ?int, 'request' => ?string, 'devices' => int, 'licensed_ios' => ?bool].
+ */
+function pushover_validate(): array {
+    $out = ['ok' => false, 'status' => null, 'request' => null, 'devices' => 0, 'licensed_ios' => null];
+    try {
+        $cfg = pushover_config();
+        if ($cfg === null) {
+            return $out;
+        }
+        $fields = http_build_query(['token' => $cfg['app_token'], 'user' => $cfg['user_key']]);
+        $ch = curl_init('https://api.pushover.net/1/users/validate.json');
+        curl_setopt_array($ch, [
+            CURLOPT_POST => true, CURLOPT_POSTFIELDS => $fields, CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_CONNECTTIMEOUT_MS => NTFY_CONNECT_TIMEOUT_MS, CURLOPT_TIMEOUT_MS => 8000, CURLOPT_NOSIGNAL => true,
+        ]);
+        $resp = (string)curl_exec($ch);
+        $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        curl_close($ch);
+        $j = json_decode($resp, true);
+        if (is_array($j)) {
+            $out['status'] = isset($j['status']) ? (int)$j['status'] : null;
+            $req = (string)($j['request'] ?? '');
+            $out['request'] = preg_match('/^[A-Za-z0-9-]{8,64}$/', $req) ? $req : null;
+            $out['devices'] = is_array($j['devices'] ?? null) ? count($j['devices']) : 0;
+            if (is_array($j['licenses'] ?? null)) {
+                $out['licensed_ios'] = in_array('i', array_map('strval', $j['licenses']), true) || in_array('ios', array_map('strval', $j['licenses']), true);
+            }
+        }
+        $out['ok'] = $code >= 200 && $code < 300 && $out['status'] === 1;
+    } catch (Throwable $e) {
+        error_log('alerts: pushover validate error: ' . get_class($e));
+    }
+    return $out;
 }
