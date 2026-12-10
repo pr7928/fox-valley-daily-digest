@@ -23,6 +23,10 @@
     events.forEach(function (el) {
       var live = !expired(el);
       var match = live && (current === "all" || el.getAttribute("data-town") === current);
+      if (!live && el.parentNode) {
+        el.parentNode.removeChild(el);  // ended: take it out of the page, not just hidden
+        return;
+      }
       el.hidden = !match;
       if (live) {
         var t = el.getAttribute("data-town") || "";
