@@ -21,12 +21,14 @@
     var sideCat = Array.prototype.slice.call(document.querySelectorAll(".ctr-cat-list a[data-cat]"));
     var state = { town: "all", cat: "all", q: "" };
 
-    function writeUrl() {
+    function writeUrl(hash) {
       var p = new URLSearchParams();
       if (state.town !== "all") p.set("town", state.town);
       if (state.cat !== "all") p.set("cat", state.cat);
       var qs = p.toString();
-      try { history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash); } catch (e) {}
+      // A filter chosen in the sidebar shows the results: point the hash at the list so the
+      // sitewide hash re-pin (main.js) does not pull the reader back to the sidebar box.
+      try { history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + (hash || location.hash)); } catch (e) {}
     }
     function apply() {
       var q = state.q.trim().toLowerCase();
@@ -89,13 +91,13 @@
     if (catSel) catSel.addEventListener("change", function () { state.cat = catSel.value; apply(); writeUrl(); });
     if (search) search.addEventListener("input", function () { state.q = search.value; apply(); });
     sideTown.forEach(function (a) {
-      a.addEventListener("click", function (e) { e.preventDefault(); state.town = a.getAttribute("data-town"); apply(); writeUrl(); jumpTo("find-a-shop"); });
+      a.addEventListener("click", function (e) { e.preventDefault(); state.town = a.getAttribute("data-town"); apply(); writeUrl("#find-a-shop"); jumpTo("find-a-shop"); });
     });
     sideCat.forEach(function (a) {
-      a.addEventListener("click", function (e) { e.preventDefault(); state.cat = a.getAttribute("data-cat") || "all"; apply(); writeUrl(); jumpTo("find-a-shop"); });
+      a.addEventListener("click", function (e) { e.preventDefault(); state.cat = a.getAttribute("data-cat") || "all"; apply(); writeUrl("#find-a-shop"); jumpTo("find-a-shop"); });
     });
     Array.prototype.slice.call(document.querySelectorAll("[data-town-link]")).forEach(function (a) {
-      a.addEventListener("click", function (e) { e.preventDefault(); state.town = a.getAttribute("data-town-link"); apply(); writeUrl(); jumpTo("find-a-shop"); });
+      a.addEventListener("click", function (e) { e.preventDefault(); state.town = a.getAttribute("data-town-link"); apply(); writeUrl("#find-a-shop"); jumpTo("find-a-shop"); });
     });
     if (clearBtn) clearBtn.addEventListener("click", function () {
       state = { town: "all", cat: "all", q: "" };
