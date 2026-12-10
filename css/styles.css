@@ -1624,6 +1624,30 @@ a.edition:hover {
 .tile__day { font-family: var(--font-display); font-weight: 600; font-size: 3rem; line-height: 1; margin: 0.1rem 0; }
 .tile__icon { position: absolute; right: 0.55rem; bottom: 0.5rem; width: 1.6rem; height: 1.6rem; stroke: rgba(255, 255, 255, 0.45); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .story__tile { position: relative; }
+/* Uniform date tiles (Paul, pt1228u): the left slot is always the date tile; an item's
+   photo sits inside the card, to the right of the text on wide screens and under the
+   text on narrower screens. */
+.story__photo { position: relative; margin: 0.7rem 0 0; }
+.story__photo img {
+  display: block; width: 100%; max-width: 20rem; aspect-ratio: 3 / 2; height: auto; object-fit: cover;
+  border-radius: calc(var(--radius-sm) - 3px); background: var(--cream);
+}
+.story__photo .story__chip { position: absolute; top: 0.4rem; left: 0.4rem; }
+@media (min-width: 901px) {
+  .story--photo > .story__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 12.5rem;
+    column-gap: 1.1rem;
+    align-items: start;
+  }
+  .story--photo > .story__body > * { grid-column: 1; }
+  .story--photo > .story__body > .story__photo { grid-column: 2; grid-row: 1 / span 12; margin: 0; align-self: start; }
+  .story--photo > .story__body > .story__photo img { max-width: none; }
+}
+@media (max-width: 480px) {
+  .story__photo img { max-width: none; }
+}
+
 /* Ongoing multi-day events (Paul, pt1226u): tile shows today + "through <end>" */
 .tile__through {
   margin-top: 0.22rem;
