@@ -17,19 +17,19 @@ polls:
       - id: storybook
         label: Storybook Café
         site: https://storybookcafegeneva.com/
-        logo_tried: "2026-12-03"
+        logo_tried: "2026-12-10"
       - id: gun-barrel
         label: Gun Barrel Coffee
         site: https://gunbarrelcoffee.com/
-        logo_tried: "2026-12-03"
+        logo_tried: "2026-12-10"
       - id: coffee-drop
         label: Coffee Drop Shop
         site: https://coffeedropshop.com/
-        logo_tried: "2026-12-03"
+        logo_tried: "2026-12-10"
       - id: savia
         label: Savia Café
         site: https://saviacafe.toast.site/
-        logo_tried: "2026-12-03"
+        logo_tried: "2026-12-10"
     note: One vote per person. This is a fun community poll, not a scientific survey. Shops listed are real Geneva cafés.
 
   - id: stcharles-dining-streets-2026-12-14

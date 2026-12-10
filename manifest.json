@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-09T04:28:08-06:00",
+  "generated": "2026-12-10T04:19:35-06:00",
   "timezone": "America/Chicago",
   "latest": {
-    "date": "2026-12-09",
-    "dateLabel": "Wednesday, December 9, 2026",
+    "date": "2026-12-10",
+    "dateLabel": "Thursday, December 10, 2026",
     "edition": "v1",
     "sections": {
       "impacts": {
@@ -35,18 +35,18 @@
       },
       "events": {
         "title": "City Events",
-        "page": 13,
+        "page": 14,
         "cities": {
-          "batavia": 13,
+          "batavia": 14,
           "geneva": 24,
           "stcharles": 39
         }
       },
       "trending": {
         "title": "Trending News",
-        "page": 14,
+        "page": 15,
         "cities": {
-          "batavia": 14,
+          "batavia": 15,
           "geneva": 26,
           "stcharles": 40
         }
@@ -92,7 +92,7 @@
       "schools": {
         "title": "School Happenings",
         "url": "sections/schools.html",
-        "items": 128
+        "items": 126
       },
       "business": {
         "title": "City Business",
@@ -102,7 +102,7 @@
       "events": {
         "title": "City Events",
         "url": "sections/city-events.html",
-        "items": 10
+        "items": 11
       },
       "trending": {
         "title": "Trending News",
@@ -127,7 +127,7 @@
       "forest": {
         "title": "Forest Preserve Happenings",
         "url": "sections/forest-preserve.html",
-        "items": 7
+        "items": 6
       },
       "attractions": {
         "title": "Attractions",
@@ -138,7 +138,7 @@
       "kane": {
         "title": "Kane County Happenings",
         "url": "sections/kane-county.html",
-        "items": 27
+        "items": 29
       },
       "illaws": {
         "title": "New Illinois Laws",

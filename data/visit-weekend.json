@@ -99,39 +99,6 @@
   "upcoming": {
     "Batavia": [
       {
-        "title": "Chat & Stitch",
-        "url": "https://www.bataviapl.org/event/chat-stitch-663",
-        "venue": "Batavia Public Library · ATS Space",
-        "date": "2026-12-09",
-        "dates": [
-          "2026-12-09"
-        ],
-        "when": "Wed 10:00 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Dementia-Friendly Movie",
-        "url": "https://www.bataviapl.org/event/copy-dementia-friendly-movie-12797",
-        "venue": "Emagine Theatre · Offsite",
-        "date": "2026-12-09",
-        "dates": [
-          "2026-12-09"
-        ],
-        "when": "Wed 2:00 PM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Tote & Give at Sturdy Shelter",
-        "url": "https://www.bataviapl.org/event/tote-give-sturdy-shelter-11464",
-        "venue": "Sturdy Shelter Brewing · Offsite",
-        "date": "2026-12-09",
-        "dates": [
-          "2026-12-09"
-        ],
-        "when": "Wed 3:00 PM",
-        "kind": "upcoming"
-      },
-      {
         "title": "8th Grade Boys Basketball vs. Wredling",
         "url": "https://www.bps101.net/events/",
         "venue": "Rotolo Middle School",
@@ -152,119 +119,152 @@
         ],
         "when": "Sat 9:00 AM",
         "kind": "upcoming"
+      },
+      {
+        "title": "Sweet Life After 50",
+        "url": "https://www.bataviapl.org/event/sweet-life-after-50-12213",
+        "venue": "Sturdy Shelter · Offsite",
+        "date": "2026-12-14",
+        "dates": [
+          "2026-12-14"
+        ],
+        "when": "Mon 1:30 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Exam Cram @ Batavia High School LRC",
+        "url": "https://www.bataviapl.org/event/exam-cram-batavia-high-school-lrc-11289",
+        "venue": "Batavia High School · Offsite",
+        "date": "2026-12-14",
+        "dates": [
+          "2026-12-14"
+        ],
+        "when": "Mon 2:30 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Boys Basketball Quarter Finals",
+        "url": "https://www.bps101.net/events/",
+        "venue": "Rotolo Middle School",
+        "date": "2026-12-14",
+        "dates": [
+          "2026-12-14"
+        ],
+        "when": "Mon 4:15 PM",
+        "kind": "upcoming"
       }
     ],
     "Geneva": [
       {
-        "title": "Little Listeners (Ages 1-3 w/Caregiver)",
-        "url": "https://gpld.org/event/17546251",
+        "title": "Baby Storytime (Birth to 24 Months w/Caregiver)",
+        "url": "https://gpld.org/event/17320167",
         "venue": "Geneva Public Library · Discovery Spot",
-        "date": "2026-12-09",
+        "date": "2026-12-10",
         "dates": [
-          "2026-12-09"
+          "2026-12-10"
         ],
-        "when": "Wed 9:30 AM",
+        "when": "Thu 9:30 AM",
         "kind": "upcoming"
       },
       {
-        "title": "Holiday Cards with Alcohol Ink (Adults)",
-        "url": "https://gpld.org/event/17737096",
-        "venue": "Geneva Public Library · Makerspace",
-        "date": "2026-12-09",
-        "dates": [
-          "2026-12-09"
-        ],
-        "when": "Wed 10:30 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Preschool Tales (Geared for Ages 3-6)",
-        "url": "https://gpld.org/event/17546464",
-        "venue": "Geneva Public Library · Discovery Spot",
-        "date": "2026-12-09",
-        "dates": [
-          "2026-12-09"
-        ],
-        "when": "Wed 10:30 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Meet Mary Cassatt, An American Artist (Adults)",
-        "url": "https://gpld.org/event/17592874",
+        "title": "Refrigerator Art Club (All Ages)",
+        "url": "https://gpld.org/event/14857746",
         "venue": "Geneva Public Library · Meeting Room",
-        "date": "2026-12-09",
+        "date": "2026-12-10",
         "dates": [
-          "2026-12-09"
+          "2026-12-10"
         ],
-        "when": "Wed 1:30 PM",
+        "when": "Thu 10:30 AM",
         "kind": "upcoming"
       },
       {
-        "title": "Geneva Firefighters Foreign Fire Fund Board",
-        "url": "https://www.geneva.il.us/Calendar.aspx?EID=4142",
-        "venue": "200 East Side Drive Geneva, IL 60134",
-        "date": "2026-12-09",
+        "title": "Dish! Cookbook Book Discussion: Holiday Cookies by Good Housekeeping (Adults)",
+        "url": "https://gpld.org/event/17629098",
+        "venue": "Geneva Public Library · Conference Room (1st Floor)",
+        "date": "2026-12-10",
         "dates": [
-          "2026-12-09"
+          "2026-12-10"
         ],
-        "when": "Wed 4:00 PM",
+        "when": "Thu 1:00 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Kids' Kitchen (Grades 3-5)",
+        "url": "https://gpld.org/event/17327957",
+        "venue": "Geneva Public Library · Meeting Room",
+        "date": "2026-12-10",
+        "dates": [
+          "2026-12-10"
+        ],
+        "when": "Thu 3:30 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Fifth Ward Meeting",
+        "url": "https://www.geneva.il.us/Calendar.aspx?EID=4354",
+        "venue": "227 S. Seventh St. Geneva, IL 60134",
+        "date": "2026-12-10",
+        "dates": [
+          "2026-12-10"
+        ],
+        "when": "Thu 6:30 PM",
         "kind": "upcoming"
       }
     ],
     "St. Charles": [
       {
-        "title": "0–2-Year-Old Baby Storytime (with Caregiver)",
-        "url": "https://scpld.libnet.info/event/17427409",
+        "title": "Rising Readers (Grades K-2)",
+        "url": "https://scpld.libnet.info/event/17386914",
+        "venue": "St. Charles Public Library · Lobby",
+        "date": "2026-12-10",
+        "dates": [
+          "2026-12-10"
+        ],
+        "when": "Thu 9:00 AM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Drop-In Family Storytime (with Caregiver)",
+        "url": "https://scpld.libnet.info/event/17427590",
         "venue": "St. Charles Public Library · Miller Haase Community Room",
-        "date": "2026-12-09",
+        "date": "2026-12-10",
         "dates": [
-          "2026-12-09"
+          "2026-12-10"
         ],
-        "when": "Wed 9:30 AM",
+        "when": "Thu 10:00 AM",
         "kind": "upcoming"
       },
       {
-        "title": "2-3 Year-Old Toddler Storytime (with Caregiver)",
-        "url": "https://scpld.libnet.info/event/17427439",
-        "venue": "St. Charles Public Library · Miller Haase Community Room",
-        "date": "2026-12-09",
+        "title": "How to Use your Android Phone",
+        "url": "https://scpld.libnet.info/event/17487255",
+        "venue": "St. Charles Public Library · Computer Lab",
+        "date": "2026-12-10",
         "dates": [
-          "2026-12-09"
+          "2026-12-10"
         ],
-        "when": "Wed 10:30 AM",
+        "when": "Thu 10:00 AM",
         "kind": "upcoming"
       },
       {
-        "title": "Stories at the Nature Center (Families)",
-        "url": "https://scpld.libnet.info/event/17213505",
-        "venue": "Creek Bend Nature Center",
-        "date": "2026-12-09",
+        "title": "Bookish Box (Grades 3-5)",
+        "url": "https://scpld.libnet.info/event/17386895",
+        "venue": "St. Charles Public Library · Lobby",
+        "date": "2026-12-10",
         "dates": [
-          "2026-12-09"
+          "2026-12-10"
         ],
-        "when": "Wed 10:30 AM",
+        "when": "Thu 12:00 PM",
         "kind": "upcoming"
       },
       {
-        "title": "4–5-Year-Old Preschooler Storytime (Independent)",
-        "url": "https://scpld.libnet.info/event/17427484",
-        "venue": "St. Charles Public Library · Helen Gale Room",
-        "date": "2026-12-09",
+        "title": "Holiday Breads with Chef Cherise",
+        "url": "https://scpld.libnet.info/event/16960404",
+        "venue": "St. Charles Public Library · Huntley Community Room",
+        "date": "2026-12-10",
         "dates": [
-          "2026-12-09"
+          "2026-12-10"
         ],
-        "when": "Wed 1:00 PM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Library Lounge (Grades 6-8)",
-        "url": "https://scpld.libnet.info/event/17518075",
-        "venue": "St. Charles Public Library · Helen Gale Room",
-        "date": "2026-12-09",
-        "dates": [
-          "2026-12-09"
-        ],
-        "when": "Wed 3:00 PM",
+        "when": "Thu 1:00 PM",
         "kind": "upcoming"
       }
     ]
