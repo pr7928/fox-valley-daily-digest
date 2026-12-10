@@ -202,6 +202,20 @@ function nl_tokens_last_hour(PDO $pdo, string $email): int {
 }
 
 /**
+ * Paul's rule (Dec 10, 2026): every e-mail the site sends starts its subject with the fox emoji and a space.
+ * Idempotent: a subject that already starts with the fox is returned unchanged.
+ */
+if (!function_exists('fvdd_fox_subject')) {
+    function fvdd_fox_subject(string $subject): string {
+        $subject = ltrim($subject);
+        if (strncmp($subject, "\u{1F98A}", 4) === 0) {
+            return $subject;
+        }
+        return "\u{1F98A} " . $subject;
+    }
+}
+
+/**
  * Send (or, with the switch off / a test address, only log) one plain email. Returns true when handed to the mail system.
  * The body of a mail that was really sent is not kept (it holds a private link).
  */
@@ -219,7 +233,7 @@ function nl_send_mail(PDO $pdo, string $to, string $subject, string $text): bool
             'Auto-Submitted: auto-generated',
             'X-Auto-Response-Suppress: All',
         ];
-        $sent = @mail($to, mb_encode_mimeheader($subject, 'UTF-8', 'B'), str_replace("\n", "\r\n", $text),
+        $sent = @mail($to, mb_encode_mimeheader(fvdd_fox_subject($subject), 'UTF-8', 'B'), str_replace("\n", "\r\n", $text),
                       implode("\r\n", $headers), '-f' . NL_MAIL_FROM);
         if (!$sent) {
             $note = 'mail() returned false';

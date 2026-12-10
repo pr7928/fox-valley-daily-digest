@@ -592,11 +592,14 @@ function alert_email_send(array $msg, bool $test = false): bool {
     try {
         $subject = ($test ? 'TEST: ' : '') . (string)$msg['title'];
         $subject = trim((string)preg_replace('/[\r\n]+/', ' ', $subject));
+        $subject = mb_substr($subject, 0, 150);
+        // Paul's rule (Dec 10, 2026): every e-mail starts with the fox emoji and a space (idempotent).
+        $subject = (strncmp($subject, "\u{1F98A}", 4) === 0) ? $subject : "\u{1F98A} " . $subject;
         $headers = [
             'Date: ' . date('r'),
             'From: ' . ALERT_EMAIL_FROM_NAME . ' <' . ALERT_SMTP_USER . '>',
             'To: <' . ALERT_EMAIL_TO . '>',
-            'Subject: ' . mb_encode_mimeheader(mb_substr($subject, 0, 150), 'UTF-8', 'B'),
+            'Subject: ' . mb_encode_mimeheader($subject, 'UTF-8', 'B'),
             'Message-ID: <alert-' . bin2hex(random_bytes(8)) . '@foxvalleydailydigest.com>',
             'MIME-Version: 1.0',
             'Content-Type: text/plain; charset=UTF-8',
