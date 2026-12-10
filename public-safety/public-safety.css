@@ -48,3 +48,6 @@ html:has(body.ps-page) { scroll-behavior: auto !important; }
   .ps-card--dated .tile__day, .ps-event--dated .tile__day { font-size: 1.55rem; }
   .ps-card--dated .tile__icon, .ps-event--dated .tile__icon { display: none; }
 }
+
+/* Paul 2026-12-10: the intro sentence under the Public Safety title is regular body text (not bold display serif). */
+.ps-page .sr-lead { font-family: var(--font-body); font-weight: 400; font-size: 1.0625rem; color: var(--ink); }
