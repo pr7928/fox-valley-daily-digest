@@ -61,6 +61,7 @@ const SPONSOR_PLACEMENTS = [
     'deals' => 'Local Deals Page Banner',
     'attractions' => 'Attractions Page Banner',
     'contractors' => 'Local Contractors Directory Sponsor',
+    'shop-local' => 'Shop Local Directory Sponsor',
     'new-in-town' => 'New Businesses Page Banner',
     'sports' => 'School Sports Presenting Sponsor',
 ];
