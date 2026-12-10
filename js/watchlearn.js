@@ -13,6 +13,149 @@
   var filterQ = "";
   var lastSlot = features[1] || features[0];
 
+
+  /* ---- Player guard (Dec 9, 2026) ------------------------------------------------------------
+     YouTube's embed can fail for one visitor and not another (blockers, privacy settings, a missing
+     Referer, a video that is blocked or limited for that visitor). The player reports its own error
+     code to the page over postMessage (enablejsapi=1). When it does, we (1) retry once on the other
+     YouTube embed domain, then (2) swap the broken box for a thumbnail card that opens the video on
+     YouTube, and (3) tell the site (api/video-health.php) so the morning check and the auto-swap see
+     what real visitors see. Nothing here runs unless an embed reports a failure. */
+  var guardSeq = 0;
+  var FAIL_CODES = { 2: 1, 5: 1, 100: 1, 101: 1, 150: 1, 152: 1, 153: 1 };
+
+  function videoIdOf(src) {
+    var m = /\/embed\/([\w-]{11})/.exec(src || "");
+    return m ? m[1] : "";
+  }
+
+  function report(kind, iframe, code, extra) {
+    try {
+      var art = iframe.closest ? iframe.closest(".wl-feature") : null;
+      var body = JSON.stringify({
+        kind: kind,
+        video: videoIdOf(iframe.getAttribute("src")),
+        lesson: art ? (art.getAttribute("data-wl-current") || "") : "",
+        code: code == null ? 0 : code,
+        domain: /youtube-nocookie\.com/.test(iframe.getAttribute("src") || "") ? "nocookie" : "youtube",
+        page: location.pathname,
+        extra: extra || "",
+        ref: document.referrer ? "yes" : "no",
+        ua: String(navigator.userAgent || "").slice(0, 180)
+      });
+      var url = "/api/video-health.php";
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(url, new Blob([body], { type: "application/json" }));
+      } else if (window.fetch) {
+        fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: body, keepalive: true });
+      }
+    } catch (e) { /* reporting must never break the page */ }
+  }
+
+  function showLinkCard(iframe) {
+    var art = iframe.closest ? iframe.closest(".wl-feature") : null;
+    if (!art) return;
+    var s = byId[art.getAttribute("data-wl-current")];
+    var frame = art.querySelector("[data-wl-frame], .wl-frame");
+    if (!s || !s.watch || !frame) return;
+    var tmp = document.createElement("div");
+    var embedKeep = s.embed;
+    s.embed = "";                      // frameHTML's no-embed branch = thumbnail card that opens YouTube
+    try { tmp.innerHTML = frameHTML(s, false); } finally { s.embed = embedKeep; }
+    if (tmp.firstElementChild) frame.replaceWith(tmp.firstElementChild);
+    var fb = art.querySelector(".wl-fallback");
+    if (fb) {
+      fb.hidden = false;
+      fb.innerHTML = 'This video can\u2019t play in your browser right now. <a href="' + escapeAttr(s.watch) +
+        '" target="_blank" rel="noopener noreferrer">Watch it on YouTube</a>.';
+    }
+  }
+
+  function guardIframe(iframe) {
+    if (!iframe || iframe.__wlGuard || !/youtube(-nocookie)?\.com\/embed\//.test(iframe.getAttribute("src") || "")) return;
+    iframe.__wlGuard = true;
+    var id = "wlg" + (++guardSeq);
+    var swapped = false;
+    var ready = false;
+    var done = false;
+    var poll = null, t25 = null, t12 = null, tRec = null;
+
+    function stop() {
+      done = true;
+      if (poll) clearInterval(poll);
+      if (t25) clearTimeout(t25);
+      if (t12) clearTimeout(t12);
+      if (tRec) clearTimeout(tRec);
+      window.removeEventListener("message", onMsg);
+    }
+    function listen() {
+      try { iframe.contentWindow.postMessage(JSON.stringify({ event: "listening", id: id, channel: "widget" }), "*"); } catch (e) {}
+    }
+    function arm() {
+      if (done) return;
+      ready = false;
+      if (poll) clearInterval(poll);
+      if (t25) clearTimeout(t25);
+      if (t12) clearTimeout(t12);
+      listen();
+      poll = setInterval(function () { if (!ready && !done) listen(); }, 700);
+      t12 = setTimeout(function () { if (!ready && !done) report("no_response", iframe, 0, "12s"); }, 12000);
+      t25 = setTimeout(function () {
+        if (!ready && !done) { report("no_response_fallback", iframe, 0, "25s"); stop(); showLinkCard(iframe); }
+      }, 25000);
+    }
+    function fail(code) {
+      if (done) return;
+      if (tRec) { clearTimeout(tRec); tRec = null; }
+      report("error", iframe, code, swapped ? "after_domain_retry" : "");
+      var src = iframe.getAttribute("src") || "";
+      if (!swapped && code !== 100 && /youtube-nocookie\.com/.test(src)) {
+        swapped = true;                 // second chance on the standard YouTube domain
+        iframe.addEventListener("load", arm, { once: true });
+        iframe.setAttribute("src", src.replace("www.youtube-nocookie.com", "www.youtube.com"));
+        return;
+      }
+      stop();
+      showLinkCard(iframe);
+    }
+    function onMsg(ev) {
+      if (done || !iframe.contentWindow || ev.source !== iframe.contentWindow) return;
+      var d = ev.data;
+      if (typeof d === "string") { try { d = JSON.parse(d); } catch (e) { return; } }
+      if (!d || !d.event) return;
+      if (d.event === "onError") {
+        var c = parseInt(d.info, 10);
+        if (FAIL_CODES[c] || c > 0) fail(c);
+      } else if (d.event === "onReady" || d.event === "initialDelivery") {
+        ready = true;
+        if (poll) { clearInterval(poll); poll = null; }
+        if (t25) { clearTimeout(t25); t25 = null; }
+        if (t12) { clearTimeout(t12); t12 = null; }
+        if (swapped && !done && !tRec) {
+          // Only a video that stays error-free for 6s counts as recovered.
+          tRec = setTimeout(function () { if (!done) report("recovered_on_youtube_domain", iframe, 0, ""); }, 6000);
+        }
+      } else if (d.event === "infoDelivery" && d.info && d.info.playerState === 1) {
+        ready = true;
+      }
+    }
+    window.addEventListener("message", onMsg);
+    // The fallback timers start when the frame has loaded (a lazy frame below the fold must not time out).
+    iframe.addEventListener("load", arm);
+    // Early listening poll: covers a frame whose load event fired before this script ran.
+    var early = 0;
+    var earlyPoll = setInterval(function () {
+      early += 1;
+      if (done || ready || early > 40) { clearInterval(earlyPoll); return; }
+      listen();
+    }, 1000);
+  }
+
+  function guardFrames(root) {
+    var list = (root || document).querySelectorAll(".wl-feature iframe");
+    for (var i = 0; i < list.length; i++) guardIframe(list[i]);
+  }
+
   function frameHTML(s, autoplay) {
     var title = escapeAttr(s.title || "");
     var pid = "wl-player-" + (s.id || "current");
@@ -98,6 +241,7 @@
         tmp.innerHTML = frameHTML(s, autoplay);
       }
       frame.replaceWith(tmp.firstElementChild);
+      guardFrames(article);
     }
     var leftover = article.querySelector(".wl-clip");
     if (leftover) leftover.remove();
@@ -309,6 +453,7 @@
   }
   equalizeTakeaways();
   window.addEventListener("resize", equalizeTakeaways);
+  guardFrames(document);
 
   function escapeHtml(str) {
     return String(str == null ? "" : str)
