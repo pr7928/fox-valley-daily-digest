@@ -49,3 +49,6 @@ html:has(body.shoplocal-page), body.shoplocal-page { scroll-behavior: auto !impo
   .sl-list { grid-template-columns: minmax(0, 1fr); }
   .sl-filter--search, .sl-filter--search input { width: 100%; }
 }
+
+/* Footer note (Paul pt1215u, Dec 9, 2026) */
+.sl-foot-note { margin: 1.4rem 0 0; padding-top: 0.9rem; border-top: 1px solid rgba(20, 40, 70, 0.12); max-width: 44rem; }
