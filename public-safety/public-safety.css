@@ -1,0 +1,50 @@
+/* Fox Valley Daily Digest: Public Safety. Builds on senior-resources.css (sr-*), babysitter.css (bs-jump)
+   and neighbors.css. In-page jumps are instant (no smooth scroll). */
+html:has(body.ps-page) { scroll-behavior: auto !important; }
+@media (min-width: 701px) { .ps-page .sr-jump { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ps-alerts { list-style: none; margin: 0 0 0.6rem; padding: 0; display: grid; gap: 0.6rem; }
+.ps-alerts:empty { display: none; }
+.ps-alert { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.8rem 0.95rem; border-radius: var(--radius, 10px);
+  border: 1px solid #E8C77A; border-left: 6px solid #D99A00; background: #FFF6E0; }
+.ps-alert--red { border-color: #E5A3A3; border-left-color: #B3261E; background: #FDECEC; }
+.ps-alert__icon { flex: none; color: #8A5A00; margin-top: 0.1rem; }
+.ps-alert--red .ps-alert__icon { color: #B3261E; }
+.ps-alert p { margin: 0 0 0.2rem; }
+.ps-alert__top { font: 600 0.82rem/1.3 var(--font-ui); color: var(--muted); }
+.ps-alert__kind { text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); }
+.ps-alert__head { font: 700 1rem/1.3 var(--font-ui); color: var(--ink); }
+.ps-alert__detail, .ps-alert__src { font-size: 0.88rem; }
+.ps-alert__src a { color: var(--navy); font-weight: 700; }
+.ps-empty { margin: 0 0 0.6rem; padding: 0.8rem 0.95rem; background: #FFFCF7; border: 1px dashed var(--card-border, #E2DACB);
+  border-radius: var(--radius, 10px); color: var(--ink); font-size: 0.95rem; }
+.ps-empty[hidden] { display: none; }
+.ps-note { margin: 0 0 0.8rem; color: var(--muted); font-size: 0.86rem; max-width: 44rem; }
+.ps-note--strong { color: var(--ink); font-size: 0.92rem; padding: 0.6rem 0.8rem; border-left: 4px solid var(--navy); background: #EEF1F7; border-radius: 6px; }
+.ps-card__meta { margin: 0 0 0.3rem; font: 600 0.8rem/1.3 var(--font-ui); color: var(--muted); }
+.ps-list--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .ps-list--3 { grid-template-columns: minmax(0, 1fr); } }
+.ps-events { list-style: none; margin: 0 0 0.8rem; padding: 0; display: grid; gap: 0.5rem; }
+.ps-event { padding: 0.65rem 0.9rem; background: #FFFCF7; border: 1px solid var(--card-border, #E2DACB); border-radius: var(--radius, 10px); }
+.ps-event time { font: 700 0.85rem/1.3 var(--font-ui); color: var(--gold-text, #7A5C0E); margin-right: 0.4rem; }
+.ps-event a { color: var(--navy); font-weight: 700; }
+.ps-held { margin-top: 1.6rem; padding: 1rem; border: 2px dashed #B3261E; border-radius: var(--radius, 10px); background: #FFF5F5; }
+.ps-held .hn-sub { color: #8E1B14; }
+.ps-card--held { border-top-color: #B3261E; }
+.ps-card__hold { margin: 0.45rem 0 0; font-size: 0.84rem; color: #8E1B14; }
+.ps-phones { list-style: none; padding-left: 0; }
+.ps-phones a { white-space: nowrap; }
+.ps-911 .sr-side-card__title { color: #B3261E; }
+
+/* Date tiles (sitewide rule, Paul pt1228u): calendar tile in the left slot of every dated card. */
+.ps-card--dated, .ps-event--dated { display: grid; grid-template-columns: 4.8rem minmax(0, 1fr); gap: 0 0.85rem; align-items: start; }
+.ps-card--dated .ps-tile, .ps-event--dated .ps-tile { aspect-ratio: 1 / 1; width: 4.8rem; }
+.ps-card--dated .tile__day, .ps-event--dated .tile__day { font-size: 1.9rem; }
+.ps-card--dated .tile__dow, .ps-card--dated .tile__mon, .ps-event--dated .tile__dow, .ps-event--dated .tile__mon { font-size: 0.66rem; letter-spacing: 0.1em; }
+.ps-card--dated .tile__icon, .ps-event--dated .tile__icon { width: 1rem; height: 1rem; right: 0.35rem; bottom: 0.3rem; }
+.ps-card__body { min-width: 0; }
+@media (max-width: 480px) {
+  .ps-card--dated, .ps-event--dated { grid-template-columns: 3.9rem minmax(0, 1fr); gap: 0 0.7rem; }
+  .ps-card--dated .ps-tile, .ps-event--dated .ps-tile { width: 3.9rem; }
+  .ps-card--dated .tile__day, .ps-event--dated .tile__day { font-size: 1.55rem; }
+  .ps-card--dated .tile__icon, .ps-event--dated .tile__icon { display: none; }
+}

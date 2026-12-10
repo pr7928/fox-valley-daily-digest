@@ -65,6 +65,7 @@ const SPONSOR_PLACEMENTS = [
     'restaurants' => 'Restaurant Directory Sponsor',
     'new-in-town' => 'New Businesses Page Banner',
     'sports' => 'School Sports Presenting Sponsor',
+    'public-safety' => 'Public Safety Page Banner',
 ];
 
 const SPONSOR_SECTIONS = [
