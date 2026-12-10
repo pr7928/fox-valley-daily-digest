@@ -91,18 +91,23 @@
     function listen() {
       try { iframe.contentWindow.postMessage(JSON.stringify({ event: "listening", id: id, channel: "widget" }), "*"); } catch (e) {}
     }
+    function markReady() {
+      ready = true;
+      if (poll) { clearInterval(poll); poll = null; }
+      if (t25) { clearTimeout(t25); t25 = null; }
+      if (t12) { clearTimeout(t12); t12 = null; }
+    }
     function arm() {
-      if (done) return;
-      ready = false;
+      // The player can answer before the frame's load event fires; a player that already answered is not "silent".
+      if (done || ready) return;
       if (poll) clearInterval(poll);
       if (t25) clearTimeout(t25);
       if (t12) clearTimeout(t12);
       listen();
       poll = setInterval(function () { if (!ready && !done) listen(); }, 700);
       t12 = setTimeout(function () { if (!ready && !done) report("no_response", iframe, 0, "12s"); }, 12000);
-      t25 = setTimeout(function () {
-        if (!ready && !done) { report("no_response_fallback", iframe, 0, "25s"); stop(); showLinkCard(iframe); }
-      }, 25000);
+      // A silent player is only reported, never replaced: a working video must not be taken away from a visitor
+      // whose browser or extension blocks the player's messages. Real errors (onError) do get the link card.
     }
     function fail(code) {
       if (done) return;
@@ -111,6 +116,7 @@
       var src = iframe.getAttribute("src") || "";
       if (!swapped && code !== 100 && /youtube-nocookie\.com/.test(src)) {
         swapped = true;                 // second chance on the standard YouTube domain
+        ready = false;
         iframe.addEventListener("load", arm, { once: true });
         iframe.setAttribute("src", src.replace("www.youtube-nocookie.com", "www.youtube.com"));
         return;
@@ -126,17 +132,14 @@
       if (d.event === "onError") {
         var c = parseInt(d.info, 10);
         if (FAIL_CODES[c] || c > 0) fail(c);
-      } else if (d.event === "onReady" || d.event === "initialDelivery") {
-        ready = true;
-        if (poll) { clearInterval(poll); poll = null; }
-        if (t25) { clearTimeout(t25); t25 = null; }
-        if (t12) { clearTimeout(t12); t12 = null; }
+      } else if (d.event === "onReady" || d.event === "initialDelivery" || d.event === "alreadyInitialized") {
+        markReady();
         if (swapped && !done && !tRec) {
           // Only a video that stays error-free for 6s counts as recovered.
           tRec = setTimeout(function () { if (!done) report("recovered_on_youtube_domain", iframe, 0, ""); }, 6000);
         }
       } else if (d.event === "infoDelivery" && d.info && d.info.playerState === 1) {
-        ready = true;
+        markReady();
       }
     }
     window.addEventListener("message", onMsg);
