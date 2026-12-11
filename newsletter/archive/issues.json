@@ -29,6 +29,22 @@
     "Geneva: Fierce & Fluffy"
    ],
    "towns": "BG"
+  },
+  {
+   "type": "weekend",
+   "date": "2026-12-11",
+   "slug": "2026-12-11",
+   "campaign": "d621bf3f-cbd3-4490-9f50-c9560b008610",
+   "published": "2026-12-11T12:11:52-06:00",
+   "title": "This weekend in the Fox Valley · December 11–13, 2026",
+   "summary": "43 things to do in Batavia, Geneva, and St. Charles, December 11–13, 2026.",
+   "highlights": [
+    "Batavia: ArtBar Batavia: Greatest Hits of 2026",
+    "Geneva: Reading to Rover (Grades K-5)",
+    "St. Charles: Friday Night Family Storytime (All Ages with Caregiver)"
+   ],
+   "towns": "BGS",
+   "events": 43
   }
  ]
 }
