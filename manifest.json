@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-10T04:19:35-06:00",
+  "generated": "2026-12-11T04:28:58-06:00",
   "timezone": "America/Chicago",
   "latest": {
-    "date": "2026-12-10",
-    "dateLabel": "Thursday, December 10, 2026",
+    "date": "2026-12-11",
+    "dateLabel": "Friday, December 11, 2026",
     "edition": "v1",
     "sections": {
       "impacts": {
@@ -35,18 +35,18 @@
       },
       "events": {
         "title": "City Events",
-        "page": 14,
+        "page": 13,
         "cities": {
-          "batavia": 14,
+          "batavia": 13,
           "geneva": 24,
           "stcharles": 39
         }
       },
       "trending": {
         "title": "Trending News",
-        "page": 15,
+        "page": 14,
         "cities": {
-          "batavia": 15,
+          "batavia": 14,
           "geneva": 26,
           "stcharles": 40
         }
@@ -65,7 +65,7 @@
         "page": 17,
         "cities": {
           "batavia": 17,
-          "geneva": 29,
+          "geneva": 30,
           "stcharles": 42
         }
       },
@@ -92,22 +92,22 @@
       "schools": {
         "title": "School Happenings",
         "url": "sections/schools.html",
-        "items": 126
+        "items": 119
       },
       "business": {
         "title": "City Business",
         "url": "sections/city-business.html",
-        "items": 13
+        "items": 10
       },
       "events": {
         "title": "City Events",
         "url": "sections/city-events.html",
-        "items": 11
+        "items": 10
       },
       "trending": {
         "title": "Trending News",
         "url": "sections/trending-news.html",
-        "items": 7
+        "items": 10
       },
       "localbiz": {
         "title": "Local Business Happenings",
@@ -122,7 +122,7 @@
       "library": {
         "title": "Library Happenings",
         "url": "sections/library.html",
-        "items": 45
+        "items": 46
       },
       "forest": {
         "title": "Forest Preserve Happenings",
@@ -143,7 +143,7 @@
       "illaws": {
         "title": "New Illinois Laws",
         "url": "sections/new-illinois-laws.html",
-        "items": 29
+        "items": 28
       }
     }
   },

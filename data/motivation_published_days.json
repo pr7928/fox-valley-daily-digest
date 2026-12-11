@@ -1,6 +1,6 @@
 {
   "timezone": "America/Chicago",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "source": "Days recorded when the daily build published /motivation/, plus the verified first days from git and the live API.",
   "days": [
     {
@@ -71,6 +71,13 @@
       "id": "worth-having",
       "text": "Nothing ever comes to one, that is worth having, except as a result of hard work.",
       "author": "Booker T. Washington",
+      "origin": "curated"
+    },
+    {
+      "day": "2026-12-11",
+      "id": "plant-a-tree",
+      "text": "The best time to plant a tree was twenty years ago. The second-best time is now.",
+      "author": "Chinese proverb",
       "origin": "curated"
     }
   ]

@@ -99,17 +99,6 @@
   "upcoming": {
     "Batavia": [
       {
-        "title": "8th Grade Boys Basketball vs. Wredling",
-        "url": "https://www.bps101.net/events/",
-        "venue": "Rotolo Middle School",
-        "date": "2026-12-10",
-        "dates": [
-          "2026-12-10"
-        ],
-        "when": "Thu 4:15 PM",
-        "kind": "upcoming"
-      },
-      {
         "title": "Boys Wrestling Conference Meet",
         "url": "https://www.bps101.net/events/",
         "venue": "Rotolo Middle School",
@@ -118,6 +107,17 @@
           "2026-12-12"
         ],
         "when": "Sat 9:00 AM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "TIF Joint Review Board",
+        "url": "https://bataviail.community.diligentoneplatform.com/Portal/MeetingInformation.aspx",
+        "venue": "",
+        "date": "2026-12-14",
+        "dates": [
+          "2026-12-14"
+        ],
+        "when": "",
         "kind": "upcoming"
       },
       {
@@ -156,115 +156,115 @@
     ],
     "Geneva": [
       {
-        "title": "Baby Storytime (Birth to 24 Months w/Caregiver)",
-        "url": "https://gpld.org/event/17320167",
+        "title": "Music & Movement (All Ages)",
+        "url": "https://gpld.org/event/17320398",
         "venue": "Geneva Public Library · Discovery Spot",
-        "date": "2026-12-10",
+        "date": "2026-12-11",
         "dates": [
-          "2026-12-10"
+          "2026-12-11"
         ],
-        "when": "Thu 9:30 AM",
+        "when": "Fri 9:30 AM",
         "kind": "upcoming"
       },
       {
-        "title": "Refrigerator Art Club (All Ages)",
-        "url": "https://gpld.org/event/14857746",
-        "venue": "Geneva Public Library · Meeting Room",
-        "date": "2026-12-10",
+        "title": "Geneva Learners Discussion Group (Adults)",
+        "url": "https://gpld.org/event/17628617",
+        "venue": "Geneva Public Library · Meeting Room,Zoom",
+        "date": "2026-12-11",
         "dates": [
-          "2026-12-10"
+          "2026-12-11"
         ],
-        "when": "Thu 10:30 AM",
+        "when": "Fri 10:00 AM",
         "kind": "upcoming"
       },
       {
-        "title": "Dish! Cookbook Book Discussion: Holiday Cookies by Good Housekeeping (Adults)",
-        "url": "https://gpld.org/event/17629098",
-        "venue": "Geneva Public Library · Conference Room (1st Floor)",
-        "date": "2026-12-10",
+        "title": "Crochet: Cats in Sweaters (Adults)",
+        "url": "https://gpld.org/event/17737059",
+        "venue": "Geneva Public Library · Makerspace",
+        "date": "2026-12-11",
         "dates": [
-          "2026-12-10"
+          "2026-12-11"
         ],
-        "when": "Thu 1:00 PM",
+        "when": "Fri 10:30 AM",
         "kind": "upcoming"
       },
       {
-        "title": "Kids' Kitchen (Grades 3-5)",
-        "url": "https://gpld.org/event/17327957",
-        "venue": "Geneva Public Library · Meeting Room",
-        "date": "2026-12-10",
+        "title": "Reading to Rover (Grades K-5)",
+        "url": "https://gpld.org/event/17403423",
+        "venue": "Geneva Public Library · Quiet Corner",
+        "date": "2026-12-11",
         "dates": [
-          "2026-12-10"
+          "2026-12-11"
         ],
-        "when": "Thu 3:30 PM",
+        "when": "Fri 4:00 PM",
         "kind": "upcoming"
       },
       {
-        "title": "Fifth Ward Meeting",
-        "url": "https://www.geneva.il.us/Calendar.aspx?EID=4354",
+        "title": "Fourth Ward Meeting",
+        "url": "https://www.geneva.il.us/Calendar.aspx?EID=4353",
         "venue": "227 S. Seventh St. Geneva, IL 60134",
-        "date": "2026-12-10",
+        "date": "2026-12-12",
         "dates": [
-          "2026-12-10"
+          "2026-12-12"
         ],
-        "when": "Thu 6:30 PM",
+        "when": "Sat 10:00 AM",
         "kind": "upcoming"
       }
     ],
     "St. Charles": [
       {
-        "title": "Rising Readers (Grades K-2)",
-        "url": "https://scpld.libnet.info/event/17386914",
-        "venue": "St. Charles Public Library · Lobby",
-        "date": "2026-12-10",
+        "title": "Really Chilly! (Ages 0-5 with Caregiver)",
+        "url": "https://scpld.libnet.info/event/17345598",
+        "venue": "St. Charles Public Library · Helen Gale Room,Youth Services",
+        "date": "2026-12-11",
         "dates": [
-          "2026-12-10"
+          "2026-12-11"
         ],
-        "when": "Thu 9:00 AM",
+        "when": "Fri 10:00 AM",
         "kind": "upcoming"
       },
       {
-        "title": "Drop-In Family Storytime (with Caregiver)",
-        "url": "https://scpld.libnet.info/event/17427590",
+        "title": "Friday Night Family Storytime (All Ages with Caregiver)",
+        "url": "https://scpld.libnet.info/event/16769098",
         "venue": "St. Charles Public Library · Miller Haase Community Room",
-        "date": "2026-12-10",
+        "date": "2026-12-11",
         "dates": [
-          "2026-12-10"
+          "2026-12-11"
         ],
-        "when": "Thu 10:00 AM",
+        "when": "Fri 6:00 PM",
         "kind": "upcoming"
       },
       {
-        "title": "How to Use your Android Phone",
-        "url": "https://scpld.libnet.info/event/17487255",
-        "venue": "St. Charles Public Library · Computer Lab",
-        "date": "2026-12-10",
+        "title": "WMS Wrestling @ Mid Valley Conference Meet (Game)",
+        "url": "https://district.d303.org/calendar",
+        "venue": "Thompson Middle School",
+        "date": "2026-12-12",
         "dates": [
-          "2026-12-10"
+          "2026-12-12"
         ],
-        "when": "Thu 10:00 AM",
+        "when": "Sat 9:00 AM",
         "kind": "upcoming"
       },
       {
-        "title": "Bookish Box (Grades 3-5)",
-        "url": "https://scpld.libnet.info/event/17386895",
+        "title": "Friends Open House",
+        "url": "https://scpld.libnet.info/event/18016600",
         "venue": "St. Charles Public Library · Lobby",
-        "date": "2026-12-10",
+        "date": "2026-12-12",
         "dates": [
-          "2026-12-10"
+          "2026-12-12"
         ],
-        "when": "Thu 12:00 PM",
+        "when": "Sat 10:00 AM",
         "kind": "upcoming"
       },
       {
-        "title": "Holiday Breads with Chef Cherise",
-        "url": "https://scpld.libnet.info/event/16960404",
-        "venue": "St. Charles Public Library · Huntley Community Room",
-        "date": "2026-12-10",
+        "title": "Cheer Competition",
+        "url": "https://district.d303.org/calendar",
+        "venue": "St. Charles North High School",
+        "date": "2026-12-13",
         "dates": [
-          "2026-12-10"
+          "2026-12-13"
         ],
-        "when": "Thu 1:00 PM",
+        "when": "Sun 7:00 AM",
         "kind": "upcoming"
       }
     ]
