@@ -109,3 +109,6 @@ data/new-in-town-community.json
 # Live Get to Know neighbor-profile feed is written on the server by api/profiles-admin.php (refresh); a local copy is
 # kept so archive redeploys include it, but never commit it (Dec. 9, 2026 fix for the /get-to-know/ 404)
 data/neighbor-profiles.json
+
+# Local backup copies (*.bak-YYYY-MM-DD-label) made before edits; keep them on disk, never track them (housekeeping Dec 11, 2026)
+*.bak-*

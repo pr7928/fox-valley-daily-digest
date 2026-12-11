@@ -126,7 +126,61 @@ def _iter_json_objects(buf: str):
         i = end
 
 
+
+def _mcp_list_tools(wait: int = 15) -> list[str]:
+    """Ask the local Hostinger MCP server which tool names it exposes (tools/list)."""
+    import subprocess
+    init = [
+        {"jsonrpc": "2.0", "id": 1, "method": "initialize",
+         "params": {"protocolVersion": "2024-11-05", "capabilities": {},
+                    "clientInfo": {"name": "fox-valley-deploy", "version": "1"}}},
+        {"jsonrpc": "2.0", "method": "notifications/initialized"},
+        {"jsonrpc": "2.0", "id": 3, "method": "tools/list"},
+    ]
+    payload = "".join(json.dumps(m) + "\n" for m in init)
+    try:
+        proc = subprocess.run([str(find_mcp_bin())], input=payload, capture_output=True, text=True, timeout=wait)
+        out = proc.stdout or ""
+    except subprocess.TimeoutExpired as exc:
+        out = exc.stdout.decode() if isinstance(exc.stdout, bytes) else (exc.stdout or "")
+    except OSError:
+        return []
+    for obj in _iter_json_objects(out):
+        if obj.get("id") == 3:
+            return [str(t.get("name")) for t in ((obj.get("result") or {}).get("tools") or []) if isinstance(t, dict)]
+    return []
+
+
+def mcp_tool_candidates(operation: str) -> list[str]:
+    """Dec 9, 2026 (5:40 PM): the Hostinger connector went back to a single 'execute' tool after the 8.14.1
+    execute-read/execute-write/execute-destructive split. Detect what the local server actually lists:
+    prefer execute-write when it is listed, then the other tiered names, then plain 'execute'.
+    If tools/list gives nothing, try execute-write then execute."""
+    listed = _mcp_list_tools()
+    order = ["execute-write", "execute-destructive", "execute-read", "execute"]
+    if not listed:
+        return ["execute-write", "execute"]
+    cands = [t for t in order if t in listed]
+    return cands or ["execute-write", "execute"]
+
+
 def mcp_execute(operation: str, params: dict, wait: int = MCP_WAIT_SECONDS) -> dict:
+    cands = mcp_tool_candidates(operation)
+    for i, tool in enumerate(cands):
+        try:
+            return _mcp_execute_once(operation, params, tool, wait)
+        except _ToolNotFound:
+            if i == len(cands) - 1:
+                fail(f"{operation} failed: none of the MCP tools {cands} exists on the Hostinger MCP server")
+            print(f"deploy.sh: MCP tool {tool} not found; trying {cands[i + 1]}", file=sys.stderr)
+    raise AssertionError("unreachable")
+
+
+class _ToolNotFound(Exception):
+    pass
+
+
+def _mcp_execute_once(operation: str, params: dict, tool: str, wait: int) -> dict:
     import subprocess
     import threading
 
@@ -148,7 +202,7 @@ def mcp_execute(operation: str, params: dict, wait: int = MCP_WAIT_SECONDS) -> d
             "id": 2,
             "method": "tools/call",
             "params": {
-                "name": "execute",
+                "name": tool,
                 "arguments": {"operation": operation, "params": params},
             },
         },
@@ -180,15 +234,26 @@ def mcp_execute(operation: str, params: dict, wait: int = MCP_WAIT_SECONDS) -> d
 
     feeder = threading.Thread(target=_keep_stdin_open, daemon=True)
     feeder.start()
+    # Dec 10, 2026: Python 3.13's communicate() closes stdin at once when no input is given, which made the MCP
+    # server exit before answering. Read stdout ourselves and keep stdin open until the reply (id 2) arrives.
+    chunks = []
+    def _reader():
+        for line in proc.stdout:
+            chunks.append(line)
+            if '"id":2' in line.replace(' ', ''):
+                break
+    rt = threading.Thread(target=_reader, daemon=True)
+    rt.start()
+    rt.join(timeout=wait + 5)
     try:
-        stdout, _ = proc.communicate(timeout=wait + 5)
-    except subprocess.TimeoutExpired:
-        try:
-            proc.kill()
-        except Exception:
-            pass
-        stdout, _ = proc.communicate()
-    buf = stdout or ""
+        proc.kill()
+    except Exception:
+        pass
+    try:
+        proc.wait(timeout=5)
+    except Exception:
+        pass
+    buf = "".join(chunks)
     result = None
     for obj in _iter_json_objects(buf):
         if obj.get("id") == 2:
@@ -198,6 +263,8 @@ def mcp_execute(operation: str, params: dict, wait: int = MCP_WAIT_SECONDS) -> d
         fail(f"Hostinger MCP timed out calling {operation}")
     if result.get("error"):
         msg = result["error"].get("message") if isinstance(result["error"], dict) else "MCP error"
+        if "tool not found" in str(msg).lower():
+            raise _ToolNotFound(str(msg))
         fail(f"{operation} failed: {msg}")
     inner = (result.get("result") or {}).get("content") or []
     text = ""
