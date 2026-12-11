@@ -1,0 +1,18 @@
+/* Homepage "Today's Top Stories" video card (Meet Fletcher the Fox intro, Paul pt1319u, Dec 10, 2026).
+   Same card chrome as .ts-card; the media slot holds an HTML5 <video> at its native 16:9. */
+.ts-card--video .ts-card__media { aspect-ratio: 16 / 9; background: #07283C; }
+.ts-card--video .ts-card__media video { display: block; width: 100%; height: 100%; object-fit: cover; background: #07283C; }
+.ts-card--video .ts-card__summary { font-size: 0.88rem; }
+.ts-card--video .ts-card__title { position: static; }
+.ts-card--video .ts-card__runtime { font-weight: 700; color: var(--navy, #0B3D5C); }
+.ts-card--video .ts-card__transcript { position: relative; z-index: 2; margin-left: auto; font-weight: 700; color: var(--gold-text, #7A4A00); text-decoration: underline; text-underline-offset: 2px; }
+.ts-card--video .ts-card__transcript:hover, .ts-card--video .ts-card__transcript:focus-visible { color: var(--river, #0B6E6B); }
+/* the video must not lift/zoom under the pointer while someone uses the controls */
+.ts-card--video:hover { transform: none; }
+@media (prefers-reduced-motion: reduce) { .ts-card--video:hover { transform: none; } }
+/* phones: the other cards turn into a photo-left row; the video stays full width on top so it is watchable */
+@media (max-width: 720px) {
+  .ts-card.ts-card--video { flex-direction: column; }
+  .ts-card.ts-card--video .ts-card__media { width: 100%; flex: none; min-height: 0; aspect-ratio: 16 / 9; }
+  .ts-card.ts-card--video .ts-card__title { font-size: 1.05rem; }
+}

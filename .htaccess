@@ -55,3 +55,7 @@ AddType application/manifest+json .webmanifest
 # iCalendar feeds (events.ics, holiday-celebrations/ics/*.ics) must be text/calendar so
 # calendar apps open them instead of the browser showing raw text (Dec 7, 2026, pt1072u)
 AddType "text/calendar; charset=utf-8" .ics
+
+# WebVTT captions for the homepage Fletcher intro video must be text/vtt so every browser accepts the <track>
+# (Dec 10, 2026, pt1319u)
+AddType "text/vtt; charset=utf-8" .vtt
