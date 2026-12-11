@@ -112,3 +112,6 @@ data/neighbor-profiles.json
 
 # Local backup copies (*.bak-YYYY-MM-DD-label) made before edits; keep them on disk, never track them (housekeeping Dec 11, 2026)
 *.bak-*
+
+# Hidden press credential verification page (the GitHub repo is public; never commit this folder; upload by hand)
+press/
