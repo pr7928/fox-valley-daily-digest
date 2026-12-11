@@ -1,7 +1,11 @@
 /* Homepage "Today's Top Stories" video card (Meet Fletcher the Fox intro, Paul pt1319u, Dec 10, 2026).
    Same card chrome as .ts-card; the media slot holds an HTML5 <video> at its native 16:9. */
-.ts-card--video .ts-card__media { aspect-ratio: 16 / 9; background: #07283C; }
-.ts-card--video .ts-card__media video { display: block; width: 100%; height: 100%; object-fit: cover; background: #07283C; }
+/* Paul pt1320u, Dec 10 2026: the video picture must be the same height as the photos in the other Top Stories cards.
+   Normal slot is .ts-card__media { aspect-ratio: 16 / 10 } in styles.css, so match it wherever the cards sit side by side.
+   The 16:9 video is slightly wider than 16:10, so object-fit: cover trims ~5% off each side; 55% biases the crop to keep
+   the "Fox Valley Daily Digest" screen on the right fully in view while Fletcher's face stays centered. */
+.ts-card--video .ts-card__media { aspect-ratio: 16 / 10; background: #07283C; }
+.ts-card--video .ts-card__media video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 55% 50%; background: #07283C; }
 .ts-card--video .ts-card__summary { font-size: 0.88rem; }
 .ts-card--video .ts-card__title { position: static; }
 .ts-card--video .ts-card__runtime { font-weight: 700; color: var(--navy, #0B3D5C); }
