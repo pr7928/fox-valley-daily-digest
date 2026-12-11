@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Fox Valley Daily Digest//Holiday Celebrations//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:America/Chicago
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0500
+TZNAME:CDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0600
+TZNAME:CST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:gen-house-tour-2027-12-03@foxvalleydailydigest.com
+DTSTAMP:20261211T232324Z
+DTSTART;VALUE=DATE:20271203
+DTEND;VALUE=DATE:20271205
+SUMMARY:Geneva Holiday House Tour (Geneva)
+LOCATION:Five decorated Geneva homes (self-guided)\, Geneva\, IL 60134
+DESCRIPTION:A self-guided tour of five Geneva homes decorated for the holi
+ days\, held alongside the Christmas Walk.\nOfficial info: https://www.gene
+ va.il.us/315/Special-Events\nCheck the organizer before you go. Listed by 
+ Fox Valley Daily Digest: https://foxvalleydailydigest.com/holiday-celebrat
+ ions/
+URL:https://www.geneva.il.us/315/Special-Events
+END:VEVENT
+END:VCALENDAR

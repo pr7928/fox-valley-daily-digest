@@ -1,0 +1,38 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Fox Valley Daily Digest//Holiday Celebrations//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:America/Chicago
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0500
+TZNAME:CDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0600
+TZNAME:CST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:bat-fox-turkey-2027-11-25@foxvalleydailydigest.com
+DTSTAMP:20261211T232324Z
+DTSTART;TZID=America/Chicago:20271125T073000
+DTEND;TZID=America/Chicago:20271125T093000
+SUMMARY:The Fox & The Turkey Races (Batavia)
+LOCATION:Downtown Batavia\, Downtown Batavia\, IL 60510
+DESCRIPTION:1-mile youth race 7:30 a.m.\; 4-mile run 8:15 a.m.\nA Thanksgi
+ ving morning tradition for 30 years: a four-mile run and a one-mile youth 
+ race through downtown Batavia.\nOfficial info: https://foxrivertrailrunner
+ s.org/the-fox-the-turkey/\nCheck the organizer before you go. Listed by Fo
+ x Valley Daily Digest: https://foxvalleydailydigest.com/holiday-celebratio
+ ns/
+URL:https://foxrivertrailrunners.org/the-fox-the-turkey/
+END:VEVENT
+END:VCALENDAR

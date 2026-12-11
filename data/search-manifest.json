@@ -1,12 +1,12 @@
 {
   "ok": true,
-  "built_at": "2026-12-11T05:41:25-06:00",
+  "built_at": "2026-12-11T17:23:47-06:00",
   "timezone": "America/Chicago",
   "asset_v": "121",
   "index_version": "121",
   "index_url": "/data/search-index.json?v=121",
-  "entries": 2233,
-  "pages": 742,
+  "entries": 2208,
+  "pages": 743,
   "urls": [
     "/",
     "/city-hall-recap/",
@@ -675,6 +675,7 @@
     "news/2026/12/10/st-charles-is-hiring-a-senior-accountant/",
     "newsletter.html",
     "newsletter/2026-12-04.html",
+    "newsletter/2026-12-11.html",
     "newsletter/archive/",
     "newsletter/midweek/2026-12-09.html",
     "newsletter/sample.html",

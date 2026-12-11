@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Fox Valley Daily Digest//Holiday Celebrations//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:America/Chicago
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0500
+TZNAME:CDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0600
+TZNAME:CST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:gen-christmas-walk-2027-12-03@foxvalleydailydigest.com
+DTSTAMP:20261211T232323Z
+DTSTART;TZID=America/Chicago:20271203T180000
+DTEND;TZID=America/Chicago:20271203T213000
+SUMMARY:Geneva Christmas Walk (Geneva)
+LOCATION:Downtown Geneva: Third Street and the Kane County Courthouse lawn
+ \, Third St.\, Geneva\, IL 60134
+DESCRIPTION:6 p.m.\nGeneva’s holiday kickoff: the first candy cane of th
+ e season presented to the mayor\, Santa Lucia lighting the Great Tree\, Sa
+ nta’s arrival\, roasted chestnuts\, strolling carolers\, a live nativity
+  and merchant specials.\nOfficial info: https://genevachamber.com/events/c
+ hristmas-walk\nCheck the organizer before you go. Listed by Fox Valley Dai
+ ly Digest: https://foxvalleydailydigest.com/holiday-celebrations/
+URL:https://genevachamber.com/events/christmas-walk
+END:VEVENT
+END:VCALENDAR
