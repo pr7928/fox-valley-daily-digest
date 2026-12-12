@@ -3,7 +3,7 @@
 > An independent local news site for Batavia, Geneva, and St. Charles, Illinois (the Fox River "Tri-Cities" in Kane County). Every morning by 5 AM Central it summarizes city, school, library, park district, forest preserve, business, and community news and events in plain language, with a link to each original source.
 
 - Coverage: Batavia, Geneva, and St. Charles, Illinois, plus Kane County items that affect them.
-- Updated: daily, early morning, America/Chicago time. Last build: 2026-12-11.
+- Updated: daily, early morning, America/Chicago time. Last build: 2026-12-12.
 - Editor and developer: Paul Allyn. Contact: feedback@foxvalleydailydigest.com
 - Content: every story and event has its own permanent page with the date, town, a short summary written by the Digest, and the source link. The site is family friendly.
 - Use: you are welcome to read, summarize, and cite our pages. Please link to the story page you used and credit "Fox Valley Daily Digest". For full details, the original source linked on each page is authoritative.
@@ -19,13 +19,11 @@
 - [Shop Local](https://foxvalleydailydigest.com/shop-local/): directory of independent, locally owned shops in Batavia, Geneva and St. Charles, with free listings for shop owners
 - [New Businesses](https://foxvalleydailydigest.com/new-in-town/): real businesses that opened in Batavia, Geneva and St. Charles in the last 90 days, with a form to tell us about a new opening.
 - [Holiday Lights Map](https://foxvalleydailydigest.com/holiday-lights/): Christmas and Halloween light displays in Batavia, Geneva and St. Charles, with filters by holiday and town, a route planner, and a form to add a display.
-- [Holiday Celebrations](https://foxvalleydailydigest.com/holiday-celebrations/): recurring public holiday celebrations in Batavia, Geneva and St. Charles, holiday by holiday (tree lightings, Christmas Walk, Electric Christmas Parade, Fourth of July fireworks, Memorial Day parades, trick-or-treat hours, egg hunts, Veterans Day), with dates, times, parking notes and cancellation/weather alerts
 - [Downtown Parking Guide](https://foxvalleydailydigest.com/parking/): Public lots, garages and street parking in downtown Batavia, Geneva and St. Charles with a map, filters, event-day tips and winter parking rules.
 - [Fox Valley Scratch & Explore](https://foxvalleydailydigest.com/scratch-and-explore/): a free scratch-off adventure game. Scratch a card each day to uncover one of 50 real, family-friendly places and activities in Batavia, Geneva and St. Charles, and collect badges in My Adventures.
 - [Get to Know Your Neighbors](https://foxvalleydailydigest.com/get-to-know/): profiles of Batavia, Geneva and St. Charles neighbors with an interesting story or a special talent, shared with their permission, plus Q&A features with local business owners; readers can tell their own story, nominate a neighbor, or share a business Q&A.
 - [Live Music](https://foxvalleydailydigest.com/live-music/): an always-current list of live music in Batavia, Geneva and St. Charles, tonight, this weekend and beyond, with a form to submit a show.
 - [Fox Valley Word Search](https://foxvalleydailydigest.com/games/word/): a daily word search. Every puzzle hides words from Batavia, Geneva, and St. Charles: landmarks, parks, history, and festivals.
-- [Obituaries](https://foxvalleydailydigest.com/obituaries/): recent obituaries for Batavia, Geneva and St. Charles residents (name, age, town, date of passing, visitation and service times) with links to each funeral home's full obituary
 - [Visiting the Fox Valley](https://foxvalleydailydigest.com/visit/)
 - [Around the Valley](https://foxvalleydailydigest.com/around-the-valley/): 10–15 minute ambient video tours of Batavia, Geneva, and St. Charles — the river, parks, birds, and downtown streets, often without narration.
 - [Weekend newsletter](https://foxvalleydailydigest.com/newsletter.html)
@@ -34,7 +32,6 @@
 
 ## Daily sections
 - [Impacts to Daily Life](https://foxvalleydailydigest.com/sections/impacts.html): Road construction, closed roads, school alerts, gas prices, weather, airport delays, travel advisories, and bike path updates.
-- [Fox Valley School Sports](https://foxvalleydailydigest.com/sports/): schedules, meets, tournaments, results and live fan scores for every team at Batavia, Geneva and St. Charles public schools.
 - [School Happenings](https://foxvalleydailydigest.com/sections/schools.html): News and events from Tri-City schools — sports, band, theater, cheer, dance, clubs, field trips, academic awards, and nearby schools that serve local families.
 - [City Business](https://foxvalleydailydigest.com/sections/city-business.html): City council and board meetings, newly approved businesses and housing, and other official projects now starting or on the way in Batavia, Geneva, and St. Charles.
 - [City Events](https://foxvalleydailydigest.com/sections/city-events.html): Community parties, festivals, and parades, plus events hosted by the cities, local businesses, and the military, police, and fire departments in all three towns.
@@ -53,16 +50,16 @@
 - [Sitemap](https://foxvalleydailydigest.com/sitemap.xml)
 
 ## Latest stories
-- [Youth Services Is Open Upstairs!](https://foxvalleydailydigest.com/news/2026/12/05/youth-services-is-open-upstairs/): Batavia, Friday, Dec. 11, 2026
-- [Tri-City Ambulance Board of Directors meeting (Dec. 11)](https://foxvalleydailydigest.com/news/2026/12/06/tri-city-ambulance-board-of-directors-meeting-dec-11/): Fox Valley, Friday, Dec. 11, 2026
-- [Strategic Plan Advisory Committee](https://foxvalleydailydigest.com/news/2026/12/05/strategic-plan-advisory-committee/): Geneva, Friday, Dec. 11, 2026
-- [Special City Council meeting (Dec. 14)](https://foxvalleydailydigest.com/news/2026/12/09/special-city-council-meeting-dec-14/): St. Charles, Friday, Dec. 11, 2026
-- [Serve Your Community as a Batavia Public Library Trustee](https://foxvalleydailydigest.com/news/2026/12/05/serve-your-community-as-a-batavia-public-library-trustee/): Batavia, Friday, Dec. 11, 2026
-- [Revised Police Station Open House](https://foxvalleydailydigest.com/news/2026/12/05/revised-police-station-open-house/): Geneva, Friday, Dec. 11, 2026
-- [Historic Preservation Commission](https://foxvalleydailydigest.com/news/2026/12/05/historic-preservation-commission/): Geneva, Friday, Dec. 11, 2026
-- [Committee Of The Whole](https://foxvalleydailydigest.com/news/2026/12/07/committee-of-the-whole/): Geneva, Friday, Dec. 11, 2026
-- [Closed: New Year’s Day](https://foxvalleydailydigest.com/news/2026/12/05/closed-new-years-day-a1e315/): St. Charles, Friday, Dec. 11, 2026
-- [Closed: New Year's Eve (close at 1 p.m.)](https://foxvalleydailydigest.com/news/2026/12/05/closed-new-years-eve-close-at-1-p-m/): Geneva, Friday, Dec. 11, 2026
+- [Youth Services Is Open Upstairs!](https://foxvalleydailydigest.com/news/2026/12/05/youth-services-is-open-upstairs/): Batavia, Saturday, Dec. 12, 2026
+- [Strategic Plan Advisory Committee](https://foxvalleydailydigest.com/news/2026/12/05/strategic-plan-advisory-committee/): Geneva, Saturday, Dec. 12, 2026
+- [Special City Council meeting (Dec. 14)](https://foxvalleydailydigest.com/news/2026/12/09/special-city-council-meeting-dec-14/): St. Charles, Saturday, Dec. 12, 2026
+- [Serve Your Community as a Batavia Public Library Trustee](https://foxvalleydailydigest.com/news/2026/12/05/serve-your-community-as-a-batavia-public-library-trustee/): Batavia, Saturday, Dec. 12, 2026
+- [Revised Police Station Open House](https://foxvalleydailydigest.com/news/2026/12/05/revised-police-station-open-house/): Geneva, Saturday, Dec. 12, 2026
+- [Historic Preservation Commission](https://foxvalleydailydigest.com/news/2026/12/05/historic-preservation-commission/): Geneva, Saturday, Dec. 12, 2026
+- [Committee Of The Whole](https://foxvalleydailydigest.com/news/2026/12/07/committee-of-the-whole/): Geneva, Saturday, Dec. 12, 2026
+- [Closed: New Year’s Day](https://foxvalleydailydigest.com/news/2026/12/05/closed-new-years-day-a1e315/): St. Charles, Saturday, Dec. 12, 2026
+- [Closed: New Year's Eve (close at 1 p.m.)](https://foxvalleydailydigest.com/news/2026/12/05/closed-new-years-eve-close-at-1-p-m/): Geneva, Saturday, Dec. 12, 2026
+- [Closed: New Year's Day](https://foxvalleydailydigest.com/news/2026/12/05/closed-new-years-day/): Geneva, Saturday, Dec. 12, 2026
 
 ## Coming up
 - [SCAC Holiday Pop-Up Shop](https://foxvalleydailydigest.com/events/scac-holiday-pop-up-shop/): St. Charles, Monday, Nov. 2, 2026 – Monday, Dec. 21, 2026

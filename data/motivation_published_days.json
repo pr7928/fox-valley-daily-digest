@@ -1,6 +1,6 @@
 {
   "timezone": "America/Chicago",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "source": "Days recorded when the daily build published /motivation/, plus the verified first days from git and the live API.",
   "days": [
     {
@@ -78,6 +78,13 @@
       "id": "plant-a-tree",
       "text": "The best time to plant a tree was twenty years ago. The second-best time is now.",
       "author": "Chinese proverb",
+      "origin": "curated"
+    },
+    {
+      "day": "2026-12-12",
+      "id": "hard-to-fail",
+      "text": "It is hard to fail, but it is worse never to have tried to succeed.",
+      "author": "Theodore Roosevelt",
       "origin": "curated"
     }
   ]

@@ -2,7 +2,7 @@
   "friday": "2026-12-11",
   "range": "Dec. 11–13, 2026",
   "generated": "2026-12-07T04:24:43.013442-06:00",
-  "cutoff": false,
+  "cutoff": true,
   "sources": [
     {
       "source": "Collected (daily digest)",
@@ -110,6 +110,17 @@
         "kind": "upcoming"
       },
       {
+        "title": "Historic Preservation Commission",
+        "url": "https://bataviail.community.diligentoneplatform.com/Portal/MeetingInformation.aspx",
+        "venue": "",
+        "date": "2026-12-14",
+        "dates": [
+          "2026-12-14"
+        ],
+        "when": "",
+        "kind": "upcoming"
+      },
+      {
         "title": "TIF Joint Review Board",
         "url": "https://bataviail.community.diligentoneplatform.com/Portal/MeetingInformation.aspx",
         "venue": "",
@@ -141,64 +152,9 @@
         ],
         "when": "Mon 2:30 PM",
         "kind": "upcoming"
-      },
-      {
-        "title": "Boys Basketball Quarter Finals",
-        "url": "https://www.bps101.net/events/",
-        "venue": "Rotolo Middle School",
-        "date": "2026-12-14",
-        "dates": [
-          "2026-12-14"
-        ],
-        "when": "Mon 4:15 PM",
-        "kind": "upcoming"
       }
     ],
     "Geneva": [
-      {
-        "title": "Music & Movement (All Ages)",
-        "url": "https://gpld.org/event/17320398",
-        "venue": "Geneva Public Library · Discovery Spot",
-        "date": "2026-12-11",
-        "dates": [
-          "2026-12-11"
-        ],
-        "when": "Fri 9:30 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Geneva Learners Discussion Group (Adults)",
-        "url": "https://gpld.org/event/17628617",
-        "venue": "Geneva Public Library · Meeting Room,Zoom",
-        "date": "2026-12-11",
-        "dates": [
-          "2026-12-11"
-        ],
-        "when": "Fri 10:00 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Crochet: Cats in Sweaters (Adults)",
-        "url": "https://gpld.org/event/17737059",
-        "venue": "Geneva Public Library · Makerspace",
-        "date": "2026-12-11",
-        "dates": [
-          "2026-12-11"
-        ],
-        "when": "Fri 10:30 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Reading to Rover (Grades K-5)",
-        "url": "https://gpld.org/event/17403423",
-        "venue": "Geneva Public Library · Quiet Corner",
-        "date": "2026-12-11",
-        "dates": [
-          "2026-12-11"
-        ],
-        "when": "Fri 4:00 PM",
-        "kind": "upcoming"
-      },
       {
         "title": "Fourth Ward Meeting",
         "url": "https://www.geneva.il.us/Calendar.aspx?EID=4353",
@@ -209,31 +165,53 @@
         ],
         "when": "Sat 10:00 AM",
         "kind": "upcoming"
+      },
+      {
+        "title": "Hanukkah Lemon Olive Oil Cake with Chef Emily Paster (Adults)",
+        "url": "https://gpld.org/event/17592890",
+        "venue": "Geneva Public Library · Meeting Room",
+        "date": "2026-12-12",
+        "dates": [
+          "2026-12-12"
+        ],
+        "when": "Sat 2:00 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Line Dancing with Desueño Dance (Adults)",
+        "url": "https://gpld.org/event/17592898",
+        "venue": "Geneva Public Library · Meeting Room",
+        "date": "2026-12-13",
+        "dates": [
+          "2026-12-13"
+        ],
+        "when": "Sun 2:00 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Messy Art (All Ages)",
+        "url": "https://gpld.org/event/17546833",
+        "venue": "Geneva Public Library · Discovery Spot",
+        "date": "2026-12-14",
+        "dates": [
+          "2026-12-14"
+        ],
+        "when": "Mon 10:30 AM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Fisher-Price Toys Remembered (Adults)",
+        "url": "https://gpld.org/event/17350843",
+        "venue": "Geneva Public Library · Meeting Room",
+        "date": "2026-12-14",
+        "dates": [
+          "2026-12-14"
+        ],
+        "when": "Mon 1:30 PM",
+        "kind": "upcoming"
       }
     ],
     "St. Charles": [
-      {
-        "title": "Really Chilly! (Ages 0-5 with Caregiver)",
-        "url": "https://scpld.libnet.info/event/17345598",
-        "venue": "St. Charles Public Library · Helen Gale Room,Youth Services",
-        "date": "2026-12-11",
-        "dates": [
-          "2026-12-11"
-        ],
-        "when": "Fri 10:00 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Friday Night Family Storytime (All Ages with Caregiver)",
-        "url": "https://scpld.libnet.info/event/16769098",
-        "venue": "St. Charles Public Library · Miller Haase Community Room",
-        "date": "2026-12-11",
-        "dates": [
-          "2026-12-11"
-        ],
-        "when": "Fri 6:00 PM",
-        "kind": "upcoming"
-      },
       {
         "title": "WMS Wrestling @ Mid Valley Conference Meet (Game)",
         "url": "https://district.d303.org/calendar",
@@ -265,6 +243,28 @@
           "2026-12-13"
         ],
         "when": "Sun 7:00 AM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "EYSO: Hanson String Quartet",
+        "url": "https://scpld.libnet.info/event/17545552",
+        "venue": "St. Charles Public Library · Carnegie Community Room",
+        "date": "2026-12-13",
+        "dates": [
+          "2026-12-13"
+        ],
+        "when": "Sun 2:00 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "How to Use your Android Phone",
+        "url": "https://scpld.libnet.info/event/17487256",
+        "venue": "St. Charles Public Library · Computer Lab",
+        "date": "2026-12-13",
+        "dates": [
+          "2026-12-13"
+        ],
+        "when": "Sun 2:00 PM",
         "kind": "upcoming"
       }
     ]
