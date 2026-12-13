@@ -40,6 +40,37 @@
       line-height: 1.35;
       color: var(--navy);
     }
+    .about-page .about-video {
+      margin: 0 0 2.4rem;
+    }
+    .about-page .about-video h2 {
+      margin: 0 0 0.85rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.25rem, 2vw, 1.5rem);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--navy);
+      text-align: center;
+      text-wrap: balance;
+    }
+    .about-page .about-video__frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+      background: var(--navy-deep, #07283C);
+      box-sizing: border-box;
+    }
+    .about-page .about-video__frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
     .about-page .about-block {
       margin: 0 0 2rem;
     }
@@ -209,6 +240,12 @@
           <h1 class="today-title" id="about-title">About Fox Valley Daily Digest</h1>
           <p class="about-tagline">Three towns. One river. Every morning.</p>
         </header>
+        <section class="about-video" aria-labelledby="about-meet-editor">
+          <h2 id="about-meet-editor">Meet the Editor</h2>
+          <div class="about-video__frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/QwJNWRXBM9I?rel=0&amp;modestbranding=1&amp;playsinline=1" title="Meet the Editor: Paul Allyn introduces Fox Valley Daily Digest" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+        </section>
         <section class="about-block" aria-labelledby="about-me">
           <h2 id="about-me">About Me</h2>
           <p>Hi, my name is Paul Allyn. I’m a 25-year resident of Geneva and a recent retiree who spent 30 years working in enterprise IT, and I’m the developer and editor of this website. Today, I’m putting that experience to work for my neighbors by offering the Fox Valley Daily Digest free to everyone who lives in or loves Batavia, Geneva, and St. Charles, Illinois. Thanks for reading, and welcome!</p>
