@@ -1,8 +1,11 @@
 /* SOCIAL ICONS OFF (Paul, Dec. 4, 2026). Fallback for any page the build has not refreshed yet.
    Remove this rule and set SOCIAL_ICONS_ACTIVE = True in fox-valley-digest/social_icons.py to turn them back on. */
-.footer__social, .rp-share { display: none !important; }
+/* YouTube only (Paul, Dec. 12, 2026: "can you make the YouTube social media icon link active
+   across the entire site"). The YouTube-only footer row shows; any other social row and the
+   photo share bars stay hidden while SOCIAL_ICONS_ACTIVE is False in social_icons.py. */
+.footer__social:not(.footer__social--youtube), .rp-share { display: none !important; }
 
-/* Non-linked social platform icons in the site footer. Decorative only. */
+/* Social platform icons in the site footer. Decorative, except the YouTube icon, which links to the channel. */
 .footer__social {
   margin-top: 1.5rem;
   padding-top: 1.15rem;
@@ -74,4 +77,28 @@ footer:not(.site-footer) .footer__social-icon {
   .footer__social-icon { min-width: 0; }
   .footer__social-icon svg { width: 1.2rem; height: 1.2rem; }
   .footer__social-name { font-size: 0.62rem; }
+}
+
+/* YouTube icon link (Paul, Dec. 12, 2026). Same look as the icon; subtle hover/focus state. */
+a.footer__social-icon--link {
+  cursor: pointer;
+  pointer-events: auto;
+  text-decoration: none;
+}
+a.footer__social-icon--link:hover,
+a.footer__social-icon--link:focus-visible {
+  color: #FFFFFF;
+}
+a.footer__social-icon--link:hover .footer__social-name,
+a.footer__social-icon--link:focus-visible .footer__social-name {
+  text-decoration: underline;
+}
+a.footer__social-icon--link:focus-visible {
+  outline: 2px solid var(--gold-on-navy, #E0C45A);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+footer:not(.site-footer) a.footer__social-icon--link:hover,
+footer:not(.site-footer) a.footer__social-icon--link:focus-visible {
+  color: var(--gold, #C9A227);
 }
