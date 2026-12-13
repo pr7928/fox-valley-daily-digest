@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-12T04:17:44-06:00",
+  "generated": "2026-12-13T04:23:39-06:00",
   "timezone": "America/Chicago",
   "latest": {
-    "date": "2026-12-12",
-    "dateLabel": "Saturday, December 12, 2026",
+    "date": "2026-12-13",
+    "dateLabel": "Sunday, December 13, 2026",
     "edition": "v1",
     "sections": {
       "impacts": {
@@ -26,18 +26,18 @@
       },
       "business": {
         "title": "City Business",
-        "page": 13,
+        "page": 12,
         "cities": {
-          "batavia": 13,
+          "batavia": 12,
           "geneva": 23,
-          "stcharles": 36
+          "stcharles": 35
         }
       },
       "events": {
         "title": "City Events",
-        "page": 14,
+        "page": 13,
         "cities": {
-          "batavia": 14,
+          "batavia": 13,
           "geneva": 24,
           "stcharles": 37
         }
@@ -92,7 +92,7 @@
       "schools": {
         "title": "School Happenings",
         "url": "sections/schools.html",
-        "items": 116
+        "items": 102
       },
       "business": {
         "title": "City Business",
@@ -102,22 +102,22 @@
       "events": {
         "title": "City Events",
         "url": "sections/city-events.html",
-        "items": 10
+        "items": 9
       },
       "trending": {
         "title": "Trending News",
         "url": "sections/trending-news.html",
-        "items": 5
+        "items": 9
       },
       "localbiz": {
         "title": "Local Business Happenings",
         "url": "sections/local-business.html",
-        "items": 9
+        "items": 8
       },
       "parks": {
         "title": "Park District Happenings",
         "url": "sections/parks.html",
-        "items": 1
+        "items": 0
       },
       "library": {
         "title": "Library Happenings",
@@ -127,7 +127,7 @@
       "forest": {
         "title": "Forest Preserve Happenings",
         "url": "sections/forest-preserve.html",
-        "items": 6
+        "items": 5
       },
       "attractions": {
         "title": "Attractions",
@@ -138,7 +138,7 @@
       "kane": {
         "title": "Kane County Happenings",
         "url": "sections/kane-county.html",
-        "items": 30
+        "items": 29
       },
       "illaws": {
         "title": "New Illinois Laws",

@@ -99,14 +99,14 @@
   "upcoming": {
     "Batavia": [
       {
-        "title": "Boys Wrestling Conference Meet",
-        "url": "https://www.bps101.net/events/",
-        "venue": "Rotolo Middle School",
-        "date": "2026-12-12",
+        "title": "Batavia Active Transportation Advisory Commission (BATAC)",
+        "url": "https://bataviail.community.diligentoneplatform.com/Portal/MeetingInformation.aspx",
+        "venue": "",
+        "date": "2026-12-14",
         "dates": [
-          "2026-12-12"
+          "2026-12-14"
         ],
-        "when": "Sat 9:00 AM",
+        "when": "",
         "kind": "upcoming"
       },
       {
@@ -156,28 +156,6 @@
     ],
     "Geneva": [
       {
-        "title": "Fourth Ward Meeting",
-        "url": "https://www.geneva.il.us/Calendar.aspx?EID=4353",
-        "venue": "227 S. Seventh St. Geneva, IL 60134",
-        "date": "2026-12-12",
-        "dates": [
-          "2026-12-12"
-        ],
-        "when": "Sat 10:00 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Hanukkah Lemon Olive Oil Cake with Chef Emily Paster (Adults)",
-        "url": "https://gpld.org/event/17592890",
-        "venue": "Geneva Public Library · Meeting Room",
-        "date": "2026-12-12",
-        "dates": [
-          "2026-12-12"
-        ],
-        "when": "Sat 2:00 PM",
-        "kind": "upcoming"
-      },
-      {
         "title": "Line Dancing with Desueño Dance (Adults)",
         "url": "https://gpld.org/event/17592898",
         "venue": "Geneva Public Library · Meeting Room",
@@ -186,6 +164,17 @@
           "2026-12-13"
         ],
         "when": "Sun 2:00 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Project of the Month: Gift-Making Palooza (Geared for Adults)",
+        "url": "https://gpld.org/event/17753601",
+        "venue": "Geneva Public Library",
+        "date": "2026-12-14",
+        "dates": [
+          "2026-12-14"
+        ],
+        "when": "",
         "kind": "upcoming"
       },
       {
@@ -209,31 +198,20 @@
         ],
         "when": "Mon 1:30 PM",
         "kind": "upcoming"
+      },
+      {
+        "title": "Exam Cram: Hot Chocolate Cart (Geared for Grades 9-12)",
+        "url": "https://gpld.org/event/17629196",
+        "venue": "Geneva Public Library",
+        "date": "2026-12-14",
+        "dates": [
+          "2026-12-14"
+        ],
+        "when": "Mon 3:00 PM",
+        "kind": "upcoming"
       }
     ],
     "St. Charles": [
-      {
-        "title": "WMS Wrestling @ Mid Valley Conference Meet (Game)",
-        "url": "https://district.d303.org/calendar",
-        "venue": "Thompson Middle School",
-        "date": "2026-12-12",
-        "dates": [
-          "2026-12-12"
-        ],
-        "when": "Sat 9:00 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Friends Open House",
-        "url": "https://scpld.libnet.info/event/18016600",
-        "venue": "St. Charles Public Library · Lobby",
-        "date": "2026-12-12",
-        "dates": [
-          "2026-12-12"
-        ],
-        "when": "Sat 10:00 AM",
-        "kind": "upcoming"
-      },
       {
         "title": "Cheer Competition",
         "url": "https://district.d303.org/calendar",
@@ -265,6 +243,28 @@
           "2026-12-13"
         ],
         "when": "Sun 2:00 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "WMS BBB 8th gr @ Conference Tournament (Game)",
+        "url": "https://district.d303.org/calendar",
+        "venue": "Wredling Middle School",
+        "date": "2026-12-14",
+        "dates": [
+          "2026-12-14"
+        ],
+        "when": "",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Drop-In Family Storytime (with Caregiver)",
+        "url": "https://scpld.libnet.info/event/17427591",
+        "venue": "St. Charles Public Library · Miller Haase Community Room",
+        "date": "2026-12-14",
+        "dates": [
+          "2026-12-14"
+        ],
+        "when": "Mon 10:00 AM",
         "kind": "upcoming"
       }
     ]
