@@ -31,6 +31,12 @@ RewriteRule ^preview-yir-batavia-1c2af37036a6/?(.*)$ /year-in-review-2026/batavi
 RewriteRule ^preview-yir-geneva-bb3fa9bd68d9/?(.*)$ /year-in-review-2026/geneva/ [R=301,L]
 RewriteRule ^preview-yir-st-charles-0df707048fc7/?(.*)$ /year-in-review-2026/st-charles/ [R=301,L]
 
+# Duplicate raw-title Forest Preserve event pages -> their clean event page (removed Dec 13, 2026, pt1394u)
+RewriteRule ^events/dec-12-2026-yarn-art-social-circle-4-00-pm-5-30-pm-creek-bend-nature(/|/index.html)?$ /events/yarn-art-social-circle/ [R=301,L]
+RewriteRule ^events/dec-17-2026-little-saplings-9-30-am-10-30-am-creek-bend-nature-center(/|/index.html)?$ /events/little-saplings/ [R=301,L]
+RewriteRule ^events/dec-22-2026-woodlands-in-winter-1-00-pm-2-00-pm-leroy-oakes-forest(/|/index.html)?$ /events/woodlands-in-winter/ [R=301,L]
+RewriteRule ^events/dec-27-2026-nurtured-by-nature-10-00-am-11-00-am-gunnar-anderson-forest(/|/index.html)?$ /events/nurtured-by-nature/ [R=301,L]
+
 # Temporary Hostinger subdomain → canonical domain
 RewriteCond %{HTTP_HOST} ^(www\.)?faithful-olivedrab-duck-36\.hostingersite\.com$ [NC]
 RewriteRule ^(.*)$ https://foxvalleydailydigest.com/$1 [R=301,L]
