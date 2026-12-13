@@ -1,0 +1,45 @@
+{
+  "id": "coffee-geneva-2026-12-07",
+  "question": "Best coffee shop in Geneva?",
+  "city": "Geneva",
+  "opens": "2026-12-07T05:00:00",
+  "closes": "2026-12-13T04:00:00",
+  "total": 8,
+  "options": [
+    {
+      "id": "storybook",
+      "label": "Storybook Café",
+      "count": 5,
+      "percent": 62.5
+    },
+    {
+      "id": "coffee-drop",
+      "label": "Coffee Drop Shop",
+      "count": 2,
+      "percent": 25.0
+    },
+    {
+      "id": "gun-barrel",
+      "label": "Gun Barrel Coffee",
+      "count": 1,
+      "percent": 12.5
+    },
+    {
+      "id": "five-hoek",
+      "label": "Five & Hoek Coffee",
+      "count": 0,
+      "percent": 0.0
+    },
+    {
+      "id": "savia",
+      "label": "Savia Café",
+      "count": 0,
+      "percent": 0.0
+    }
+  ],
+  "winner_id": "storybook",
+  "winner_label": "Storybook Café",
+  "winner_percent": 62.5,
+  "tie": false,
+  "published_at": "2026-12-13T11:08:24"
+}

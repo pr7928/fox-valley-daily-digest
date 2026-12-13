@@ -46,17 +46,3 @@ polls:
         label: No, keep it as it is
     note: One vote per person. This is a fun community poll, not a scientific survey.
 
-  - id: batavia-weekend-walk-2026-12-21
-    question: Favorite place for a weekend walk in Batavia?
-    city: Batavia
-    opens: "2026-12-20T04:00:00"
-    closes: "2026-12-27T04:00:00"
-    options:
-      - id: riverwalk
-        label: Fox River Trail / Riverwalk
-      - id: depot-pond
-        label: Depot Pond
-      - id: downtown
-        label: Downtown State Street / the windmill
-    note: One vote per person. This is a fun community poll, not a scientific survey.
-
