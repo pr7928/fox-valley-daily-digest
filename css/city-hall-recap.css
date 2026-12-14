@@ -15,6 +15,10 @@ body.cityhall-page { scroll-behavior: auto !important; }
 .cr-deck { margin: 0 0 0.5rem; font-size: 1.3rem; line-height: 1.3; font-weight: 700; color: #f6c453; }
 .cr-note { margin: 0.4rem 0 0.9rem; padding: 0.55rem 0.75rem; background: #fff8e8; border-left: 4px solid #e8b84a; border-radius: 6px; font-size: 0.92rem; color: #1d2d38; }
 .cr-note a { color: #0B3D5C; font-weight: 700; }
+/* Footer note at the bottom of the main column (Paul, Dec 14, 2026): the former hero "Independent summary" note. */
+.cr-footnote { margin: 0.2rem 0.2rem 0.6rem; font-size: 0.84rem; line-height: 1.5; color: #5b6b76; }
+.cr-footnote strong { color: #46555f; }
+.cr-footnote a { color: #0B3D5C; }
 
 .cr-main { min-width: 0; }
 .cr-block { margin: 0 0 1.15rem; padding: 0.85rem 0.95rem 0.7rem; background: #fff; border: 1px solid #d7e0e8; border-radius: 10px; }
