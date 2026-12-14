@@ -303,7 +303,7 @@
       var srcs = [], links = [];
       var html = '<ul class="mt-throw">' + w.lines.slice(0, 4).map(function (l) {
         if (l.source && srcs.indexOf(l.source) < 0) { srcs.push(l.source); links.push('<a href="' + sbEsc(l.source) + '" target="_blank" rel="noopener">' + sbEsc(String(l.source).replace(/\/$/, "").split("_").pop()) + "</a>"); }
-        return '<li class="mt-throw__item"><span class="mt-throw__lead">This week in ' + sbEsc(l.year) + ', the #1 song was</span> <span class="mt-throw__song">\u201c' + sbEsc(l.title) + '\u201d</span> by <span class="mt-throw__artist">' + sbEsc(l.artist) + '</span> <span class="mt-throw__chart">(' + sbEsc(l.chart || "Billboard Hot 100") + ")</span></li>";
+        return '<li class="mt-throw__item"><span class="mt-throw__lead">' + sbEsc(l.lead || ("This week in " + l.year + ", the #1 song was")) + '</span> <span class="mt-throw__song">\u201c' + sbEsc(l.title) + '\u201d</span> by <span class="mt-throw__artist">' + sbEsc(l.artist) + '</span> <span class="mt-throw__chart">(' + sbEsc(l.chart || "Billboard Hot 100") + ")</span></li>";
       }).join("") + "</ul>";
       html += '<p class="mt-side-src">Source: Wikipedia, Billboard Hot 100 number ones of ' + links.join(", ") + "</p>";
       box.hidden = false;

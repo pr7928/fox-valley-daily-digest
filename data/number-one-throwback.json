@@ -1,5 +1,5 @@
 {
- "note": "Number One Throwback for the Local Music Teachers sidebar. Keyed by the Monday (America/Chicago) of each week. Each line is the Billboard Hot 100 #1 for the chart issue dated on or before the same calendar date N years earlier (issue dates are Saturdays), from Wikipedia's 'List of Billboard Hot 100 number ones of YYYY' lists. Titles and artists only.",
+ "note": "Number One Throwback for the Local Music Teachers sidebar. Keyed by the Monday (America/Chicago) of each week. Each line is the Billboard Hot 100 #1 for the chart issue dated on or before the same calendar date N years earlier (issue dates are Saturdays), from Wikipedia's 'List of Billboard Hot 100 number ones of YYYY' lists. Titles and artists only. Family-friendly filter (Paul, Dec 14, 2026): suggestive titles, titles about cheating or sex, and drug, alcohol, violence/murder or profanity references are skipped; the line then shows the nearest clean #1 from the same year with its exact chart date in 'lead'. Each line's 'lead' is the exact wording shown.",
  "weeks": {
   "2026-12-14": {
    "from": "2026-12-14",
@@ -10,8 +10,11 @@
      "year": 2001,
      "chart": "Billboard Hot 100",
      "issue_date": "2001-12-08",
+     "week_chart": "2001-12-08",
      "title": "Family Affair",
      "artist": "Mary J. Blige",
+     "replaced": false,
+     "lead": "This week in 2001, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2001"
     },
     {
@@ -19,17 +22,24 @@
      "year": 1986,
      "chart": "Billboard Hot 100",
      "issue_date": "1986-12-13",
+     "week_chart": "1986-12-13",
      "title": "The Way It Is",
      "artist": "Bruce Hornsby & the Range",
+     "replaced": false,
+     "lead": "This week in 1986, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1986"
     },
     {
      "years_ago": 50,
      "year": 1976,
      "chart": "Billboard Hot 100",
-     "issue_date": "1976-12-11",
-     "title": "Tonight's the Night (Gonna Be Alright)",
-     "artist": "Rod Stewart",
+     "issue_date": "1976-11-06",
+     "week_chart": "1976-12-11",
+     "title": "Rock'n Me",
+     "artist": "Steve Miller Band",
+     "replaced": true,
+     "skipped_title": "Tonight's the Night (Gonna Be Alright)",
+     "lead": "On the Billboard Hot 100 chart dated November 6, 1976, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1976"
     }
    ]
@@ -43,8 +53,11 @@
      "year": 2001,
      "chart": "Billboard Hot 100",
      "issue_date": "2001-12-15",
+     "week_chart": "2001-12-15",
      "title": "U Got It Bad",
      "artist": "Usher",
+     "replaced": false,
+     "lead": "This week in 2001, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2001"
     },
     {
@@ -52,17 +65,24 @@
      "year": 1986,
      "chart": "Billboard Hot 100",
      "issue_date": "1986-12-20",
+     "week_chart": "1986-12-20",
      "title": "Walk Like an Egyptian",
      "artist": "The Bangles",
+     "replaced": false,
+     "lead": "This week in 1986, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1986"
     },
     {
      "years_ago": 50,
      "year": 1976,
      "chart": "Billboard Hot 100",
-     "issue_date": "1976-12-18",
-     "title": "Tonight's the Night (Gonna Be Alright)",
-     "artist": "Rod Stewart",
+     "issue_date": "1976-11-06",
+     "week_chart": "1976-12-18",
+     "title": "Rock'n Me",
+     "artist": "Steve Miller Band",
+     "replaced": true,
+     "skipped_title": "Tonight's the Night (Gonna Be Alright)",
+     "lead": "On the Billboard Hot 100 chart dated November 6, 1976, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1976"
     }
    ]
@@ -76,8 +96,11 @@
      "year": 2001,
      "chart": "Billboard Hot 100",
      "issue_date": "2001-12-22",
+     "week_chart": "2001-12-22",
      "title": "How You Remind Me",
      "artist": "Nickelback",
+     "replaced": false,
+     "lead": "This week in 2001, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2001"
     },
     {
@@ -85,17 +108,24 @@
      "year": 1986,
      "chart": "Billboard Hot 100",
      "issue_date": "1986-12-27",
+     "week_chart": "1986-12-27",
      "title": "Walk Like an Egyptian",
      "artist": "The Bangles",
+     "replaced": false,
+     "lead": "This week in 1986, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1986"
     },
     {
      "years_ago": 50,
      "year": 1976,
      "chart": "Billboard Hot 100",
-     "issue_date": "1976-12-25",
-     "title": "Tonight's the Night (Gonna Be Alright)",
-     "artist": "Rod Stewart",
+     "issue_date": "1976-11-06",
+     "week_chart": "1976-12-25",
+     "title": "Rock'n Me",
+     "artist": "Steve Miller Band",
+     "replaced": true,
+     "skipped_title": "Tonight's the Night (Gonna Be Alright)",
+     "lead": "On the Billboard Hot 100 chart dated November 6, 1976, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1976"
     }
    ]
@@ -109,8 +139,11 @@
      "year": 2002,
      "chart": "Billboard Hot 100",
      "issue_date": "2001-12-29",
+     "week_chart": "2001-12-29",
      "title": "How You Remind Me",
      "artist": "Nickelback",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2001"
     },
     {
@@ -118,17 +151,24 @@
      "year": 1987,
      "chart": "Billboard Hot 100",
      "issue_date": "1987-01-03",
+     "week_chart": "1987-01-03",
      "title": "Walk Like an Egyptian",
      "artist": "The Bangles",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
     },
     {
      "years_ago": 50,
      "year": 1977,
      "chart": "Billboard Hot 100",
-     "issue_date": "1977-01-01",
-     "title": "Tonight's the Night (Gonna Be Alright)",
-     "artist": "Rod Stewart",
+     "issue_date": "1977-01-08",
+     "week_chart": "1977-01-01",
+     "title": "You Don't Have to Be a Star (To Be in My Show)",
+     "artist": "Marilyn McCoo and Billy Davis Jr.",
+     "replaced": true,
+     "skipped_title": "Tonight's the Night (Gonna Be Alright)",
+     "lead": "On the Billboard Hot 100 chart dated January 8, 1977, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
     }
    ]
@@ -142,8 +182,11 @@
      "year": 2002,
      "chart": "Billboard Hot 100",
      "issue_date": "2002-01-05",
+     "week_chart": "2002-01-05",
      "title": "How You Remind Me",
      "artist": "Nickelback",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
     },
     {
@@ -151,8 +194,11 @@
      "year": 1987,
      "chart": "Billboard Hot 100",
      "issue_date": "1987-01-10",
+     "week_chart": "1987-01-10",
      "title": "Walk Like an Egyptian",
      "artist": "The Bangles",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
     },
     {
@@ -160,8 +206,11 @@
      "year": 1977,
      "chart": "Billboard Hot 100",
      "issue_date": "1977-01-08",
+     "week_chart": "1977-01-08",
      "title": "You Don't Have to Be a Star (To Be in My Show)",
      "artist": "Marilyn McCoo and Billy Davis Jr.",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
     }
    ]
@@ -175,17 +224,24 @@
      "year": 2002,
      "chart": "Billboard Hot 100",
      "issue_date": "2002-01-12",
+     "week_chart": "2002-01-12",
      "title": "How You Remind Me",
      "artist": "Nickelback",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
     },
     {
      "years_ago": 40,
      "year": 1987,
      "chart": "Billboard Hot 100",
-     "issue_date": "1987-01-17",
-     "title": "Shake You Down",
-     "artist": "Gregory Abbott",
+     "issue_date": "1987-01-10",
+     "week_chart": "1987-01-17",
+     "title": "Walk Like an Egyptian",
+     "artist": "The Bangles",
+     "replaced": true,
+     "skipped_title": "Shake You Down",
+     "lead": "On the Billboard Hot 100 chart dated January 10, 1987, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
     },
     {
@@ -193,8 +249,11 @@
      "year": 1977,
      "chart": "Billboard Hot 100",
      "issue_date": "1977-01-15",
+     "week_chart": "1977-01-15",
      "title": "You Make Me Feel Like Dancing",
      "artist": "Leo Sayer",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
     }
    ]
@@ -208,8 +267,11 @@
      "year": 2002,
      "chart": "Billboard Hot 100",
      "issue_date": "2002-01-19",
+     "week_chart": "2002-01-19",
      "title": "U Got It Bad",
      "artist": "Usher",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
     },
     {
@@ -217,8 +279,11 @@
      "year": 1987,
      "chart": "Billboard Hot 100",
      "issue_date": "1987-01-24",
+     "week_chart": "1987-01-24",
      "title": "At This Moment",
      "artist": "Billy Vera and the Beaters",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
     },
     {
@@ -226,8 +291,11 @@
      "year": 1977,
      "chart": "Billboard Hot 100",
      "issue_date": "1977-01-22",
+     "week_chart": "1977-01-22",
      "title": "I Wish",
      "artist": "Stevie Wonder",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
     }
    ]
@@ -241,8 +309,11 @@
      "year": 2002,
      "chart": "Billboard Hot 100",
      "issue_date": "2002-01-26",
+     "week_chart": "2002-01-26",
      "title": "U Got It Bad",
      "artist": "Usher",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
     },
     {
@@ -250,8 +321,11 @@
      "year": 1987,
      "chart": "Billboard Hot 100",
      "issue_date": "1987-01-31",
+     "week_chart": "1987-01-31",
      "title": "At This Moment",
      "artist": "Billy Vera and the Beaters",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
     },
     {
@@ -259,8 +333,11 @@
      "year": 1977,
      "chart": "Billboard Hot 100",
      "issue_date": "1977-01-29",
+     "week_chart": "1977-01-29",
      "title": "Car Wash",
      "artist": "Rose Royce",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
     }
    ]
@@ -274,8 +351,11 @@
      "year": 2002,
      "chart": "Billboard Hot 100",
      "issue_date": "2002-02-02",
+     "week_chart": "2002-02-02",
      "title": "U Got It Bad",
      "artist": "Usher",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
     },
     {
@@ -283,17 +363,24 @@
      "year": 1987,
      "chart": "Billboard Hot 100",
      "issue_date": "1987-02-07",
+     "week_chart": "1987-02-07",
      "title": "Open Your Heart",
      "artist": "Madonna",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
     },
     {
      "years_ago": 50,
      "year": 1977,
      "chart": "Billboard Hot 100",
-     "issue_date": "1977-02-05",
-     "title": "Torn Between Two Lovers",
-     "artist": "Mary MacGregor",
+     "issue_date": "1977-01-29",
+     "week_chart": "1977-02-05",
+     "title": "Car Wash",
+     "artist": "Rose Royce",
+     "replaced": true,
+     "skipped_title": "Torn Between Two Lovers",
+     "lead": "On the Billboard Hot 100 chart dated January 29, 1977, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
     }
    ]
@@ -307,8 +394,11 @@
      "year": 2002,
      "chart": "Billboard Hot 100",
      "issue_date": "2002-02-09",
+     "week_chart": "2002-02-09",
      "title": "U Got It Bad",
      "artist": "Usher",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
     },
     {
@@ -316,17 +406,24 @@
      "year": 1987,
      "chart": "Billboard Hot 100",
      "issue_date": "1987-02-14",
+     "week_chart": "1987-02-14",
      "title": "Livin' on a Prayer",
      "artist": "Bon Jovi",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
     },
     {
      "years_ago": 50,
      "year": 1977,
      "chart": "Billboard Hot 100",
-     "issue_date": "1977-02-12",
-     "title": "Torn Between Two Lovers",
-     "artist": "Mary MacGregor",
+     "issue_date": "1977-02-19",
+     "week_chart": "1977-02-12",
+     "title": "Blinded by the Light",
+     "artist": "Manfred Mann's Earth Band",
+     "replaced": true,
+     "skipped_title": "Torn Between Two Lovers",
+     "lead": "On the Billboard Hot 100 chart dated February 19, 1977, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
     }
    ]
@@ -340,8 +437,11 @@
      "year": 2002,
      "chart": "Billboard Hot 100",
      "issue_date": "2002-02-16",
+     "week_chart": "2002-02-16",
      "title": "U Got It Bad",
      "artist": "Usher",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
     },
     {
@@ -349,8 +449,11 @@
      "year": 1987,
      "chart": "Billboard Hot 100",
      "issue_date": "1987-02-21",
+     "week_chart": "1987-02-21",
      "title": "Livin' on a Prayer",
      "artist": "Bon Jovi",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
     },
     {
@@ -358,8 +461,11 @@
      "year": 1977,
      "chart": "Billboard Hot 100",
      "issue_date": "1977-02-19",
+     "week_chart": "1977-02-19",
      "title": "Blinded by the Light",
      "artist": "Manfred Mann's Earth Band",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
     }
    ]
@@ -373,8 +479,11 @@
      "year": 2002,
      "chart": "Billboard Hot 100",
      "issue_date": "2002-02-23",
+     "week_chart": "2002-02-23",
      "title": "Always on Time",
      "artist": "Ja Rule featuring Ashanti",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
     },
     {
@@ -382,8 +491,11 @@
      "year": 1987,
      "chart": "Billboard Hot 100",
      "issue_date": "1987-02-28",
+     "week_chart": "1987-02-28",
      "title": "Livin' on a Prayer",
      "artist": "Bon Jovi",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
     },
     {
@@ -391,8 +503,11 @@
      "year": 1977,
      "chart": "Billboard Hot 100",
      "issue_date": "1977-02-26",
+     "week_chart": "1977-02-26",
      "title": "New Kid in Town",
      "artist": "Eagles",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
     }
    ]
@@ -406,8 +521,11 @@
      "year": 2002,
      "chart": "Billboard Hot 100",
      "issue_date": "2002-03-02",
+     "week_chart": "2002-03-02",
      "title": "Always on Time",
      "artist": "Ja Rule featuring Ashanti",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
     },
     {
@@ -415,8 +533,11 @@
      "year": 1987,
      "chart": "Billboard Hot 100",
      "issue_date": "1987-03-07",
+     "week_chart": "1987-03-07",
      "title": "Livin' on a Prayer",
      "artist": "Bon Jovi",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
     },
     {
@@ -424,8 +545,1705 @@
      "year": 1977,
      "chart": "Billboard Hot 100",
      "issue_date": "1977-03-05",
+     "week_chart": "1977-03-05",
      "title": "Evergreen (Love Theme from A Star Is Born)",
      "artist": "Barbra Streisand",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-03-15": {
+   "from": "2027-03-15",
+   "to": "2027-03-21",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-03-02",
+     "week_chart": "2002-03-09",
+     "title": "Always on Time",
+     "artist": "Ja Rule featuring Ashanti",
+     "replaced": true,
+     "skipped_title": "Ain't It Funny (Murder Remix)",
+     "lead": "On the Billboard Hot 100 chart dated March 2, 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-03-14",
+     "week_chart": "1987-03-14",
+     "title": "Jacob's Ladder",
+     "artist": "Huey Lewis and the News",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-03-12",
+     "week_chart": "1977-03-12",
+     "title": "Evergreen (Love Theme from A Star Is Born)",
+     "artist": "Barbra Streisand",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-03-22": {
+   "from": "2027-03-22",
+   "to": "2027-03-28",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-03-02",
+     "week_chart": "2002-03-16",
+     "title": "Always on Time",
+     "artist": "Ja Rule featuring Ashanti",
+     "replaced": true,
+     "skipped_title": "Ain't It Funny (Murder Remix)",
+     "lead": "On the Billboard Hot 100 chart dated March 2, 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-03-21",
+     "week_chart": "1987-03-21",
+     "title": "Lean on Me",
+     "artist": "Club Nouveau",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-03-19",
+     "week_chart": "1977-03-19",
+     "title": "Evergreen (Love Theme from A Star Is Born)",
+     "artist": "Barbra Streisand",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-03-29": {
+   "from": "2027-03-29",
+   "to": "2027-04-04",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-03-02",
+     "week_chart": "2002-03-23",
+     "title": "Always on Time",
+     "artist": "Ja Rule featuring Ashanti",
+     "replaced": true,
+     "skipped_title": "Ain't It Funny (Murder Remix)",
+     "lead": "On the Billboard Hot 100 chart dated March 2, 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-03-28",
+     "week_chart": "1987-03-28",
+     "title": "Lean on Me",
+     "artist": "Club Nouveau",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-03-26",
+     "week_chart": "1977-03-26",
+     "title": "Rich Girl",
+     "artist": "Daryl Hall & John Oates",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-04-05": {
+   "from": "2027-04-05",
+   "to": "2027-04-11",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-04-20",
+     "week_chart": "2002-03-30",
+     "title": "Foolish",
+     "artist": "Ashanti",
+     "replaced": true,
+     "skipped_title": "Ain't It Funny (Murder Remix)",
+     "lead": "On the Billboard Hot 100 chart dated April 20, 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-04-04",
+     "week_chart": "1987-04-04",
+     "title": "Nothing's Gonna Stop Us Now",
+     "artist": "Starship",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-04-02",
+     "week_chart": "1977-04-02",
+     "title": "Rich Girl",
+     "artist": "Daryl Hall & John Oates",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-04-12": {
+   "from": "2027-04-12",
+   "to": "2027-04-18",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-04-20",
+     "week_chart": "2002-04-06",
+     "title": "Foolish",
+     "artist": "Ashanti",
+     "replaced": true,
+     "skipped_title": "Ain't It Funny (Murder Remix)",
+     "lead": "On the Billboard Hot 100 chart dated April 20, 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-04-11",
+     "week_chart": "1987-04-11",
+     "title": "Nothing's Gonna Stop Us Now",
+     "artist": "Starship",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-04-09",
+     "week_chart": "1977-04-09",
+     "title": "Dancing Queen",
+     "artist": "ABBA",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-04-19": {
+   "from": "2027-04-19",
+   "to": "2027-04-25",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-04-20",
+     "week_chart": "2002-04-13",
+     "title": "Foolish",
+     "artist": "Ashanti",
+     "replaced": true,
+     "skipped_title": "Ain't It Funny (Murder Remix)",
+     "lead": "On the Billboard Hot 100 chart dated April 20, 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-04-18",
+     "week_chart": "1987-04-18",
+     "title": "I Knew You Were Waiting (For Me)",
+     "artist": "Aretha Franklin and George Michael",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-04-16",
+     "week_chart": "1977-04-16",
+     "title": "Don't Give Up on Us",
+     "artist": "David Soul",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-04-26": {
+   "from": "2027-04-26",
+   "to": "2027-05-02",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-04-20",
+     "week_chart": "2002-04-20",
+     "title": "Foolish",
+     "artist": "Ashanti",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-04-25",
+     "week_chart": "1987-04-25",
+     "title": "I Knew You Were Waiting (For Me)",
+     "artist": "Aretha Franklin and George Michael",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-04-23",
+     "week_chart": "1977-04-23",
+     "title": "Don't Leave Me This Way",
+     "artist": "Thelma Houston",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-05-03": {
+   "from": "2027-05-03",
+   "to": "2027-05-09",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-04-27",
+     "week_chart": "2002-04-27",
+     "title": "Foolish",
+     "artist": "Ashanti",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-05-02",
+     "week_chart": "1987-05-02",
+     "title": "(I Just) Died in Your Arms",
+     "artist": "Cutting Crew",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-04-30",
+     "week_chart": "1977-04-30",
+     "title": "Southern Nights",
+     "artist": "Glen Campbell",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-05-10": {
+   "from": "2027-05-10",
+   "to": "2027-05-16",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-05-04",
+     "week_chart": "2002-05-04",
+     "title": "Foolish",
+     "artist": "Ashanti",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-05-09",
+     "week_chart": "1987-05-09",
+     "title": "(I Just) Died in Your Arms",
+     "artist": "Cutting Crew",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-05-07",
+     "week_chart": "1977-05-07",
+     "title": "Hotel California",
+     "artist": "Eagles",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-05-17": {
+   "from": "2027-05-17",
+   "to": "2027-05-23",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-05-11",
+     "week_chart": "2002-05-11",
+     "title": "Foolish",
+     "artist": "Ashanti",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-05-16",
+     "week_chart": "1987-05-16",
+     "title": "With or Without You",
+     "artist": "U2",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-05-14",
+     "week_chart": "1977-05-14",
+     "title": "When I Need You",
+     "artist": "Leo Sayer",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-05-24": {
+   "from": "2027-05-24",
+   "to": "2027-05-30",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-05-18",
+     "week_chart": "2002-05-18",
+     "title": "Foolish",
+     "artist": "Ashanti",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-05-23",
+     "week_chart": "1987-05-23",
+     "title": "With or Without You",
+     "artist": "U2",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-05-21",
+     "week_chart": "1977-05-21",
+     "title": "Sir Duke",
+     "artist": "Stevie Wonder",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-05-31": {
+   "from": "2027-05-31",
+   "to": "2027-06-06",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-05-25",
+     "week_chart": "2002-05-25",
+     "title": "Foolish",
+     "artist": "Ashanti",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-05-30",
+     "week_chart": "1987-05-30",
+     "title": "With or Without You",
+     "artist": "U2",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-05-28",
+     "week_chart": "1977-05-28",
+     "title": "Sir Duke",
+     "artist": "Stevie Wonder",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-06-07": {
+   "from": "2027-06-07",
+   "to": "2027-06-13",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-06-01",
+     "week_chart": "2002-06-01",
+     "title": "Foolish",
+     "artist": "Ashanti",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-06-06",
+     "week_chart": "1987-06-06",
+     "title": "You Keep Me Hangin' On",
+     "artist": "Kim Wilde",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-06-04",
+     "week_chart": "1977-06-04",
+     "title": "Sir Duke",
+     "artist": "Stevie Wonder",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-06-14": {
+   "from": "2027-06-14",
+   "to": "2027-06-20",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-06-08",
+     "week_chart": "2002-06-08",
+     "title": "Foolish",
+     "artist": "Ashanti",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-06-13",
+     "week_chart": "1987-06-13",
+     "title": "Always",
+     "artist": "Atlantic Starr",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-06-11",
+     "week_chart": "1977-06-11",
+     "title": "I'm Your Boogie Man",
+     "artist": "KC and the Sunshine Band",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-06-21": {
+   "from": "2027-06-21",
+   "to": "2027-06-27",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-06-15",
+     "week_chart": "2002-06-15",
+     "title": "Foolish",
+     "artist": "Ashanti",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-06-20",
+     "week_chart": "1987-06-20",
+     "title": "Head to Toe",
+     "artist": "Lisa Lisa and Cult Jam",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-06-18",
+     "week_chart": "1977-06-18",
+     "title": "Dreams",
+     "artist": "Fleetwood Mac",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-06-28": {
+   "from": "2027-06-28",
+   "to": "2027-07-04",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-06-22",
+     "week_chart": "2002-06-22",
+     "title": "Foolish",
+     "artist": "Ashanti",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-06-27",
+     "week_chart": "1987-06-27",
+     "title": "I Wanna Dance with Somebody (Who Loves Me)",
+     "artist": "Whitney Houston",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-06-25",
+     "week_chart": "1977-06-25",
+     "title": "Got to Give It Up",
+     "artist": "Marvin Gaye",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-07-05": {
+   "from": "2027-07-05",
+   "to": "2027-07-11",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-06-22",
+     "week_chart": "2002-06-29",
+     "title": "Foolish",
+     "artist": "Ashanti",
+     "replaced": true,
+     "skipped_title": "Hot in Herre",
+     "lead": "On the Billboard Hot 100 chart dated June 22, 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-07-04",
+     "week_chart": "1987-07-04",
+     "title": "I Wanna Dance with Somebody (Who Loves Me)",
+     "artist": "Whitney Houston",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-07-02",
+     "week_chart": "1977-07-02",
+     "title": "Gonna Fly Now (Theme From Rocky)",
+     "artist": "Bill Conti",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-07-12": {
+   "from": "2027-07-12",
+   "to": "2027-07-18",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-06-22",
+     "week_chart": "2002-07-06",
+     "title": "Foolish",
+     "artist": "Ashanti",
+     "replaced": true,
+     "skipped_title": "Hot in Herre",
+     "lead": "On the Billboard Hot 100 chart dated June 22, 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-07-11",
+     "week_chart": "1987-07-11",
+     "title": "Alone",
+     "artist": "Heart",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-07-02",
+     "week_chart": "1977-07-09",
+     "title": "Gonna Fly Now (Theme From Rocky)",
+     "artist": "Bill Conti",
+     "replaced": true,
+     "skipped_title": "Undercover Angel",
+     "lead": "On the Billboard Hot 100 chart dated July 2, 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-07-19": {
+   "from": "2027-07-19",
+   "to": "2027-07-25",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-06-22",
+     "week_chart": "2002-07-13",
+     "title": "Foolish",
+     "artist": "Ashanti",
+     "replaced": true,
+     "skipped_title": "Hot in Herre",
+     "lead": "On the Billboard Hot 100 chart dated June 22, 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-07-18",
+     "week_chart": "1987-07-18",
+     "title": "Alone",
+     "artist": "Heart",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-07-16",
+     "week_chart": "1977-07-16",
+     "title": "Da Doo Ron Ron",
+     "artist": "Shaun Cassidy",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-07-26": {
+   "from": "2027-07-26",
+   "to": "2027-08-01",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-06-22",
+     "week_chart": "2002-07-20",
+     "title": "Foolish",
+     "artist": "Ashanti",
+     "replaced": true,
+     "skipped_title": "Hot in Herre",
+     "lead": "On the Billboard Hot 100 chart dated June 22, 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-07-25",
+     "week_chart": "1987-07-25",
+     "title": "Alone",
+     "artist": "Heart",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-07-23",
+     "week_chart": "1977-07-23",
+     "title": "Looks Like We Made It",
+     "artist": "Barry Manilow",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-08-02": {
+   "from": "2027-08-02",
+   "to": "2027-08-08",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-08-17",
+     "week_chart": "2002-07-27",
+     "title": "Dilemma",
+     "artist": "Nelly featuring Kelly Rowland",
+     "replaced": true,
+     "skipped_title": "Hot in Herre",
+     "lead": "On the Billboard Hot 100 chart dated August 17, 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-08-01",
+     "week_chart": "1987-08-01",
+     "title": "Shakedown",
+     "artist": "Bob Seger",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-07-30",
+     "week_chart": "1977-07-30",
+     "title": "I Just Want to Be Your Everything",
+     "artist": "Andy Gibb",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-08-09": {
+   "from": "2027-08-09",
+   "to": "2027-08-15",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-08-17",
+     "week_chart": "2002-08-03",
+     "title": "Dilemma",
+     "artist": "Nelly featuring Kelly Rowland",
+     "replaced": true,
+     "skipped_title": "Hot in Herre",
+     "lead": "On the Billboard Hot 100 chart dated August 17, 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-08-08",
+     "week_chart": "1987-08-08",
+     "title": "I Still Haven't Found What I'm Looking For",
+     "artist": "U2",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-08-06",
+     "week_chart": "1977-08-06",
+     "title": "I Just Want to Be Your Everything",
+     "artist": "Andy Gibb",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-08-16": {
+   "from": "2027-08-16",
+   "to": "2027-08-22",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-08-17",
+     "week_chart": "2002-08-10",
+     "title": "Dilemma",
+     "artist": "Nelly featuring Kelly Rowland",
+     "replaced": true,
+     "skipped_title": "Hot in Herre",
+     "lead": "On the Billboard Hot 100 chart dated August 17, 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-08-15",
+     "week_chart": "1987-08-15",
+     "title": "I Still Haven't Found What I'm Looking For",
+     "artist": "U2",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-08-13",
+     "week_chart": "1977-08-13",
+     "title": "I Just Want to Be Your Everything",
+     "artist": "Andy Gibb",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-08-23": {
+   "from": "2027-08-23",
+   "to": "2027-08-29",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-08-17",
+     "week_chart": "2002-08-17",
+     "title": "Dilemma",
+     "artist": "Nelly featuring Kelly Rowland",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-08-22",
+     "week_chart": "1987-08-22",
+     "title": "Who's That Girl",
+     "artist": "Madonna",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-08-20",
+     "week_chart": "1977-08-20",
+     "title": "Best of My Love",
+     "artist": "The Emotions",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-08-30": {
+   "from": "2027-08-30",
+   "to": "2027-09-05",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-08-24",
+     "week_chart": "2002-08-24",
+     "title": "Dilemma",
+     "artist": "Nelly featuring Kelly Rowland",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-08-29",
+     "week_chart": "1987-08-29",
+     "title": "La Bamba",
+     "artist": "Los Lobos",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-08-27",
+     "week_chart": "1977-08-27",
+     "title": "Best of My Love",
+     "artist": "The Emotions",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-09-06": {
+   "from": "2027-09-06",
+   "to": "2027-09-12",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-08-31",
+     "week_chart": "2002-08-31",
+     "title": "Dilemma",
+     "artist": "Nelly featuring Kelly Rowland",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-09-05",
+     "week_chart": "1987-09-05",
+     "title": "La Bamba",
+     "artist": "Los Lobos",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-09-03",
+     "week_chart": "1977-09-03",
+     "title": "Best of My Love",
+     "artist": "The Emotions",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-09-13": {
+   "from": "2027-09-13",
+   "to": "2027-09-19",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-09-07",
+     "week_chart": "2002-09-07",
+     "title": "Dilemma",
+     "artist": "Nelly featuring Kelly Rowland",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-09-12",
+     "week_chart": "1987-09-12",
+     "title": "La Bamba",
+     "artist": "Los Lobos",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-09-10",
+     "week_chart": "1977-09-10",
+     "title": "Best of My Love",
+     "artist": "The Emotions",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-09-20": {
+   "from": "2027-09-20",
+   "to": "2027-09-26",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-09-14",
+     "week_chart": "2002-09-14",
+     "title": "Dilemma",
+     "artist": "Nelly featuring Kelly Rowland",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-09-19",
+     "week_chart": "1987-09-19",
+     "title": "I Just Can't Stop Loving You",
+     "artist": "Michael Jackson with Siedah Garrett",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-09-17",
+     "week_chart": "1977-09-17",
+     "title": "I Just Want to Be Your Everything",
+     "artist": "Andy Gibb",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-09-27": {
+   "from": "2027-09-27",
+   "to": "2027-10-03",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-09-21",
+     "week_chart": "2002-09-21",
+     "title": "Dilemma",
+     "artist": "Nelly featuring Kelly Rowland",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-09-26",
+     "week_chart": "1987-09-26",
+     "title": "Didn't We Almost Have It All",
+     "artist": "Whitney Houston",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-09-24",
+     "week_chart": "1977-09-24",
+     "title": "Best of My Love",
+     "artist": "The Emotions",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-10-04": {
+   "from": "2027-10-04",
+   "to": "2027-10-10",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-09-28",
+     "week_chart": "2002-09-28",
+     "title": "Dilemma",
+     "artist": "Nelly featuring Kelly Rowland",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-10-03",
+     "week_chart": "1987-10-03",
+     "title": "Didn't We Almost Have It All",
+     "artist": "Whitney Houston",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-10-01",
+     "week_chart": "1977-10-01",
+     "title": "Star Wars Theme/Cantina Band",
+     "artist": "Meco",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-10-11": {
+   "from": "2027-10-11",
+   "to": "2027-10-17",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-10-05",
+     "week_chart": "2002-10-05",
+     "title": "A Moment Like This",
+     "artist": "Kelly Clarkson",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-10-10",
+     "week_chart": "1987-10-10",
+     "title": "Here I Go Again",
+     "artist": "Whitesnake",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-10-08",
+     "week_chart": "1977-10-08",
+     "title": "Star Wars Theme/Cantina Band",
+     "artist": "Meco",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-10-18": {
+   "from": "2027-10-18",
+   "to": "2027-10-24",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-10-12",
+     "week_chart": "2002-10-12",
+     "title": "A Moment Like This",
+     "artist": "Kelly Clarkson",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-10-17",
+     "week_chart": "1987-10-17",
+     "title": "Lost in Emotion",
+     "artist": "Lisa Lisa and Cult Jam",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-10-15",
+     "week_chart": "1977-10-15",
+     "title": "You Light Up My Life",
+     "artist": "Debby Boone",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-10-25": {
+   "from": "2027-10-25",
+   "to": "2027-10-31",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-10-19",
+     "week_chart": "2002-10-19",
+     "title": "Dilemma",
+     "artist": "Nelly featuring Kelly Rowland",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-10-24",
+     "week_chart": "1987-10-24",
+     "title": "Bad",
+     "artist": "Michael Jackson",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-10-22",
+     "week_chart": "1977-10-22",
+     "title": "You Light Up My Life",
+     "artist": "Debby Boone",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-11-01": {
+   "from": "2027-11-01",
+   "to": "2027-11-07",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-10-26",
+     "week_chart": "2002-10-26",
+     "title": "Dilemma",
+     "artist": "Nelly featuring Kelly Rowland",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-10-31",
+     "week_chart": "1987-10-31",
+     "title": "Bad",
+     "artist": "Michael Jackson",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-10-29",
+     "week_chart": "1977-10-29",
+     "title": "You Light Up My Life",
+     "artist": "Debby Boone",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-11-08": {
+   "from": "2027-11-08",
+   "to": "2027-11-14",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-11-02",
+     "week_chart": "2002-11-02",
+     "title": "Dilemma",
+     "artist": "Nelly featuring Kelly Rowland",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-11-07",
+     "week_chart": "1987-11-07",
+     "title": "I Think We're Alone Now",
+     "artist": "Tiffany",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-11-05",
+     "week_chart": "1977-11-05",
+     "title": "You Light Up My Life",
+     "artist": "Debby Boone",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-11-15": {
+   "from": "2027-11-15",
+   "to": "2027-11-21",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-11-09",
+     "week_chart": "2002-11-09",
+     "title": "Lose Yourself",
+     "artist": "Eminem",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-11-14",
+     "week_chart": "1987-11-14",
+     "title": "I Think We're Alone Now",
+     "artist": "Tiffany",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-11-12",
+     "week_chart": "1977-11-12",
+     "title": "You Light Up My Life",
+     "artist": "Debby Boone",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-11-22": {
+   "from": "2027-11-22",
+   "to": "2027-11-28",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-11-16",
+     "week_chart": "2002-11-16",
+     "title": "Lose Yourself",
+     "artist": "Eminem",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-11-21",
+     "week_chart": "1987-11-21",
+     "title": "Mony Mony",
+     "artist": "Billy Idol",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-11-19",
+     "week_chart": "1977-11-19",
+     "title": "You Light Up My Life",
+     "artist": "Debby Boone",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-11-29": {
+   "from": "2027-11-29",
+   "to": "2027-12-05",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-11-23",
+     "week_chart": "2002-11-23",
+     "title": "Lose Yourself",
+     "artist": "Eminem",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-11-28",
+     "week_chart": "1987-11-28",
+     "title": "(I've Had) The Time of My Life",
+     "artist": "Bill Medley and Jennifer Warnes",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-11-26",
+     "week_chart": "1977-11-26",
+     "title": "You Light Up My Life",
+     "artist": "Debby Boone",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-12-06": {
+   "from": "2027-12-06",
+   "to": "2027-12-12",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-11-30",
+     "week_chart": "2002-11-30",
+     "title": "Lose Yourself",
+     "artist": "Eminem",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-12-05",
+     "week_chart": "1987-12-05",
+     "title": "Heaven Is a Place on Earth",
+     "artist": "Belinda Carlisle",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-12-03",
+     "week_chart": "1977-12-03",
+     "title": "You Light Up My Life",
+     "artist": "Debby Boone",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-12-13": {
+   "from": "2027-12-13",
+   "to": "2027-12-19",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-12-07",
+     "week_chart": "2002-12-07",
+     "title": "Lose Yourself",
+     "artist": "Eminem",
+     "replaced": false,
+     "lead": "This week in 2002, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-12-12",
+     "week_chart": "1987-12-12",
+     "title": "Faith",
+     "artist": "George Michael",
+     "replaced": false,
+     "lead": "This week in 1987, the #1 song was",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-12-10",
+     "week_chart": "1977-12-10",
+     "title": "You Light Up My Life",
+     "artist": "Debby Boone",
+     "replaced": false,
+     "lead": "This week in 1977, the #1 song was",
      "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
     }
    ]
