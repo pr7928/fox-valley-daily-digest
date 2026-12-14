@@ -358,6 +358,11 @@ html#top:focus-visible { outline: none; }
   scroll-margin-top: var(--header-h);
 }
 
+/* New Here? Start Here: "See All Sections" lands at the top of "Today, Section by Section" (Paul, Dec 14, 2026, pt1616u). */
+#today-sections {
+  scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem);
+}
+
 /* First screen: nine section cards fit below the nav at 1280x800 and 1440x900 */
 .section--first {
   padding: calc(var(--header-h) + 0.7rem) 0 0.85rem;
