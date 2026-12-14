@@ -178,11 +178,12 @@ body.mt-page .page-shell > .sidebar { grid-column: 2; grid-row: 1; min-width: 0;
 .mt-card__bg strong { color: var(--navy-deep); }
 .mt-bg p { white-space: normal; overflow-wrap: anywhere; }
 
-/* Top sponsorship bar (Paul, Dec 14, 2026, 3:51 PM): the band already clears the fixed header, so the hero below it
-   goes back to its normal top padding. */
-.mt-page .fv-sponsor-band + .visit-hero { padding-top: 1.6rem; }
+/* Sponsorship bar moved below the dark blue hero banner (Paul, Dec 14, 2026, 4:06 PM, pt1603u). The hero keeps its
+   header clearance (rule above). The band no longer sits under the fixed header, so it drops the header offset that
+   css/sponsor.css gives a top band, and uses even padding above and below the sponsor strip. */
+.mt-page .visit-hero + .fv-sponsor-band { padding: 0.7rem 0; }
 @media (max-width: 720px) {
-  .mt-page .fv-sponsor-band + .visit-hero { padding-top: 1.1rem; }
+  .mt-page .visit-hero + .fv-sponsor-band { padding: 0.55rem 0; }
 }
 /* Instructor line under the studio name (Paul, Dec 14, 2026, 3:52 PM). */
 .mt-instructor { margin: 0.15rem 0 0.2rem; font-size: 0.92rem; color: var(--navy-deep); overflow-wrap: anywhere; }
