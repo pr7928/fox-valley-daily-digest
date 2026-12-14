@@ -41,6 +41,33 @@ if ($action === 'counts') {
     poll_json(['ok' => true, 'poll' => $pollId, 'total' => $counts['total'], 'options' => $counts['options']]);
 }
 
+if ($action === 'selftest_household') {
+    // Exercises poll_record_vote() on the hidden internal-test poll with throwaway hashes and deletes them
+    // in the same call. Never touches a real poll's tally.
+    $pid = 'internal-test';
+    $a = poll_hmac('selftest-a-' . bin2hex(random_bytes(6)), $pid);
+    $b = poll_hmac('selftest-b-' . bin2hex(random_bytes(6)), $pid);
+    $ch = poll_hmac('selftest-cookie', $pid);
+    $out = ['household_a' => [], 'household_b' => []];
+    try {
+        for ($i = 0; $i < POLL_MAX_PER_HOUSEHOLD + 1; $i++) {
+            $out['household_a'][] = poll_record_vote($pdo, $pid, 'yes', $a, $ch);
+        }
+        $out['household_b'][] = poll_record_vote($pdo, $pid, 'no', $b, $ch);
+    } finally {
+        $del = $pdo->prepare('DELETE FROM votes WHERE poll_id = ? AND ip_hash IN (?, ?)');
+        $del->execute([$pid, $a, $b]);
+        $out['removed'] = $del->rowCount();
+    }
+    $idx = [];
+    foreach ($pdo->query('SHOW INDEX FROM votes')->fetchAll() as $row) {
+        $idx[$row['Key_name']] = ((int)$row['Non_unique'] === 0 ? 'unique' : 'plain');
+    }
+    $out['indexes'] = $idx;
+    $out['limit'] = POLL_MAX_PER_HOUSEHOLD;
+    poll_json(['ok' => true] + $out);
+}
+
 if ($action === 'init') {
     poll_json(['ok' => true, 'message' => 'schema ready']);
 }

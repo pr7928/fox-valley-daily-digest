@@ -60,26 +60,14 @@ if (!empty($_COOKIE[$cookieName])) {
 
 try {
     $pdo = poll_db();
-    $ipHash = poll_hmac(poll_client_ip(), $pollId);
+    $ipHash = poll_hmac(poll_household_key(), $pollId);
     if (!poll_rate_limit($pdo, poll_hmac(poll_client_ip(), 'rate'))) {
         vote_done(false, $pollId, $choice, 'Please wait a moment and try again.', 429);
     }
     $cookieHash = poll_hmac($cookieName . '|' . ($choice), $pollId);
-    $stmt = $pdo->prepare('INSERT INTO votes (poll_id, choice_id, ip_hash, cookie_hash) VALUES (?, ?, ?, ?)');
-    try {
-        $stmt->execute([$pollId, $choice, $ipHash, $cookieHash]);
-    } catch (PDOException $e) {
-        // Unique ip hash: already voted from this network.
-        if ((int)$e->errorInfo[1] === 1062) {
-            $existing = $pdo->prepare('SELECT choice_id FROM votes WHERE poll_id = ? AND ip_hash = ?');
-            $existing->execute([$pollId, $ipHash]);
-            $prior = (string)$existing->fetchColumn();
-            if ($prior !== '') {
-                poll_set_cookie($pollId, $prior);
-                vote_done(true, $pollId, $prior, 'Your vote was already recorded.', 200);
-            }
-        }
-        throw $e;
+    // One vote per device (cookie above), up to POLL_MAX_PER_HOUSEHOLD per home internet connection.
+    if (poll_record_vote($pdo, $pollId, $choice, $ipHash, $cookieHash) !== 'ok') {
+        vote_done(false, $pollId, $choice, 'This connection has already cast the ' . POLL_MAX_PER_HOUSEHOLD . ' votes allowed per household on this poll.', 403);
     }
     poll_set_cookie($pollId, $choice);
     poll_cache_nudge($pollId);

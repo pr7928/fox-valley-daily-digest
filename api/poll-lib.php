@@ -54,6 +54,7 @@ function poll_db(): PDO {
         PDO::ATTR_EMULATE_PREPARES => false,
     ]);
     poll_init_schema($pdo);
+    poll_migrate_votes_index($pdo);
     return $pdo;
 }
 
@@ -65,7 +66,7 @@ function poll_init_schema(PDO $pdo): void {
         ip_hash CHAR(64) NOT NULL,
         cookie_hash CHAR(64) NULL,
         created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        UNIQUE KEY uniq_poll_ip (poll_id, ip_hash),
+        KEY idx_poll_ip (poll_id, ip_hash),
         KEY idx_poll_choice (poll_id, choice_id),
         KEY idx_poll_cookie (poll_id, cookie_hash)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
@@ -87,6 +88,57 @@ function poll_init_schema(PDO $pdo): void {
         KEY idx_ask_status (status, created_at),
         KEY idx_ask_ip (ip_hash, created_at)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+}
+
+/** Weekly polls: one vote per device (cookie), up to this many votes per home internet connection. */
+const POLL_MAX_PER_HOUSEHOLD = 4;
+
+/**
+ * The first version of the votes table had UNIQUE (poll_id, ip_hash), which allowed ONE vote per
+ * internet connection: a second person at home (or on the same mobile carrier address) was told
+ * "already recorded" and nothing was saved. Replace it with a plain index; the household limit is
+ * now counted in poll_record_vote(). Idempotent and never fatal.
+ */
+function poll_migrate_votes_index(PDO $pdo): void {
+    try {
+        if ($pdo->getAttribute(PDO::ATTR_DRIVER_NAME) !== 'mysql') {
+            return;
+        }
+        $has = $pdo->query("SHOW INDEX FROM votes WHERE Key_name = 'uniq_poll_ip'")->fetchAll();
+        if ($has) {
+            $pdo->exec('ALTER TABLE votes DROP INDEX uniq_poll_ip, ADD KEY idx_poll_ip (poll_id, ip_hash)');
+        }
+    } catch (Throwable $e) {
+        error_log('poll votes index migration failed');
+    }
+}
+
+/** Household key: IPv4 as is; IPv6 grouped by its /64 so one home (and its rotating privacy addresses) counts once. */
+function poll_household_key(): string {
+    $ip = poll_client_ip();
+    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) {
+        $bin = @inet_pton($ip);
+        if ($bin !== false && strlen($bin) === 16) {
+            return 'v6:' . bin2hex(substr($bin, 0, 8));
+        }
+    }
+    return $ip;
+}
+
+/**
+ * Insert one vote unless this connection already has $max votes on the poll.
+ * The count and the insert are one statement, so two simultaneous votes cannot both slip past the limit.
+ * Returns 'ok' or 'limit'.
+ */
+function poll_record_vote(PDO $pdo, string $pollId, string $choice, string $ipHash, string $cookieHash, int $max = POLL_MAX_PER_HOUSEHOLD): string {
+    $max = max(1, $max);
+    $stmt = $pdo->prepare(
+        'INSERT INTO votes (poll_id, choice_id, ip_hash, cookie_hash)
+         SELECT ?, ?, ?, ? FROM (SELECT 1 AS one) AS t
+         WHERE (SELECT COUNT(*) FROM votes WHERE poll_id = ? AND ip_hash = ?) < ' . $max
+    );
+    $stmt->execute([$pollId, $choice, $ipHash, $cookieHash, $pollId, $ipHash]);
+    return $stmt->rowCount() === 1 ? 'ok' : 'limit';
 }
 
 function poll_now(): DateTimeImmutable {
