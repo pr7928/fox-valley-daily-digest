@@ -23,6 +23,9 @@ RewriteRule ^preview-happyhour-699a90cd9815/?(.*)$ /golden-hour/ [R=301,L]
 # City Hall Recap (preview path retired Dec 7, 2026, pt1004u)
 RewriteRule ^preview-cityhall-fd78f63fc4f9/?(.*)$ /city-hall-recap/ [R=301,L]
 
+# City Hall Recap issue 2 (preview path retired Dec 13, 2026, Paul pt1497u)
+RewriteRule ^preview-cityhall-f9904d89c3eb/?(.*)$ /city-hall-recap/ [R=301,L]
+
 # Meet a Local Business Owner (preview path retired Dec 7, 2026, pt1005u)
 RewriteRule ^preview-bizqa-8384ced73fd7/?(.*)$ /get-to-know/ [R=301,L]
 
