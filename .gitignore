@@ -125,3 +125,6 @@ images/music-teachers/
 
 # Private Support page preview (the GitHub repo is public; never commit this folder)
 preview-support-*/
+
+# Private Comments page preview (the GitHub repo is public; never commit this folder)
+preview-comments-*/
