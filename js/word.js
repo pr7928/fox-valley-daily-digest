@@ -218,7 +218,7 @@
   var TOWN_NAME = { B: "Batavia", G: "Geneva", S: "St. Charles", A: "Fox Valley" };
   // v3 (Dec 7, 2026): Paul reset the Word Search to zero for everyone. Older progress keys are cleared, never read.
   var STORE = "fvdd.ws.v3.";
-  var DEFAULT_LIMIT = 5 * 60 * 1000;
+  var DEFAULT_LIMIT = 10 * 60 * 1000;
   var STATS = "fvdd.ws.stats.v3";
   var OLD_KEYS = /^(fvdd\.ws\.v[12]\.|fvdd\.ws\.stats\.v[12]$|fvdd-word-v1$)/;
   var puzzle = null, state = null, els = {};
@@ -669,7 +669,7 @@
     }
     var line = "Found " + f + " of " + n;
     if (f === n && !state.timedOut) line += " in " + fmtTime(usedMs());
-    else line += " (5-minute challenge)";
+    else line += " (10-minute challenge)";
     line += ". Played " + stats.played + (stats.played === 1 ? " puzzle" : " puzzles") +
       " · average " + avgFound(stats) + " of " + n +
       " · all-15 streak " + stats.streak + (stats.streak === 1 ? " day" : " days");
@@ -735,7 +735,7 @@
       return;
     }
     var left = puzzle.words.length - state.found.length;
-    if (left && !root.confirm("End today’s five-minute challenge and reveal the remaining " + left + (left === 1 ? " word" : " words") + "?")) return;
+    if (left && !root.confirm("End today’s ten-minute challenge and reveal the remaining " + left + (left === 1 ? " word" : " words") + "?")) return;
     if (!state.startedAt) { state.startedAt = Date.now(); state.started = true; }
     lockScore(true, left === 0 ? "complete" : "giveup");
   }
@@ -746,7 +746,7 @@
     var n = puzzle.words.length, f = scoreOf();
     var line = "Fox Valley Word Search #" + puzzle.n + " 🔎\nFound " + f + " of " + n;
     if (f === n && !state.timedOut) line += " in " + fmtTime(usedMs());
-    else line += " (5-minute challenge)";
+    else line += " (10-minute challenge)";
     return line + "\n" + SHARE_URL;
   }
   function copyShare() {
@@ -894,7 +894,7 @@
       if (remainingMs() <= 0) timeUp();
       else {
         timerId = root.setInterval(tick, 250);
-        setMsg(state.found.length ? "Welcome back. " + left + (left === 1 ? " word left to find." : " words left to find.") : "Welcome back. Your five minutes are still running.");
+        setMsg(state.found.length ? "Welcome back. " + left + (left === 1 ? " word left to find." : " words left to find.") : "Welcome back. Your ten minutes are still running.");
       }
     }
     updateCount();
