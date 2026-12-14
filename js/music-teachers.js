@@ -128,7 +128,12 @@
     var bg = $("#mt-bg", form), bgc = $("[data-bg-count]", form);
     if (bg && bgc) { var upb = function () { bgc.textContent = String(bg.value.length); }; bg.addEventListener("input", upb); upb(); }
     var inst = $$("input[name='instruments[]']", form);
-    inst.forEach(function (c) { c.addEventListener("change", function () { if ($$("input[name='instruments[]']:checked", form).length > 6) { c.checked = false; syncOther(); showError(form, "Please choose no more than 6 instruments."); } }); });
+    // Instruments appear twice (Most Popular + A-Z): keep the twin boxes in step and count each instrument once.
+    function chosenCount() { var seen = {}; inst.forEach(function (c) { if (c.checked) seen[c.value] = 1; }); return Object.keys(seen).length; }
+    inst.forEach(function (c) { c.addEventListener("change", function () {
+      inst.forEach(function (o) { if (o !== c && o.value === c.value) o.checked = c.checked; });
+      if (chosenCount() > 6) { inst.forEach(function (o) { if (o.value === c.value) o.checked = false; }); syncOther(); showError(form, "Please choose no more than 6 instruments."); }
+    }); });
     form.addEventListener("submit", function (ev) {
       var err = $(".submit-error", form); if (err) err.hidden = true;
       var legal = $(".legal-agree__input", form), lerr = $(".legal-agree__error", form);

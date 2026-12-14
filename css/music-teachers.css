@@ -196,3 +196,7 @@ body.mt-page .page-shell > .sidebar { grid-column: 2; grid-row: 1; min-width: 0;
   background: #fff; color: var(--navy); font-family: var(--font-ui); font-weight: 600; font-size: 0.82rem; text-decoration: none; }
 .mt-social:hover, .mt-social:focus-visible { border-color: var(--navy); text-decoration: underline; }
 .mt-socialfields .sf { margin-top: 0.5rem; }
+
+/* Instrument groups on the sign-up form (Paul, Dec 14, 2026, 4:03 PM): "Most Popular", then "All Instruments (A-Z)". */
+.mt-pill-group { margin: 0.7rem 0 0.4rem; font-family: var(--font-ui); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gold-text, #7A4A00); }
+.mt-pill-group:first-of-type { margin-top: 0.2rem; }
