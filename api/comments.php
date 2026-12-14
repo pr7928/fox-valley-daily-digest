@@ -57,7 +57,6 @@ $publish = !empty($_POST['publish_ok']) ? 1 : 0;
 $reply = !empty($_POST['reply_ok']) ? 1 : 0;
 
 if (mb_strlen($first) < 1) rc_done(false, 'error', 'Please enter your first name.', 400);
-if (mb_strlen($last) < 1) rc_done(false, 'error', 'Please enter your last name.', 400);
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) rc_done(false, 'error', 'Please enter a valid email address.', 400);
 if (!in_array($cat, RC_TYPE_CATS[$type], true)) rc_done(false, 'error', 'Please choose what this is about.', 400);
 if ($town !== '' && !isset(RC_TOWNS[$town])) rc_done(false, 'error', 'Please choose a town from the list, or leave it blank.', 400);

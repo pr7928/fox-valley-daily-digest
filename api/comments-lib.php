@@ -61,7 +61,7 @@ function rc_init_schema(PDO $pdo): void {
     $pdo->exec("CREATE TABLE IF NOT EXISTS reader_comments (
         id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
         first_name VARCHAR(60) NOT NULL,
-        last_name VARCHAR(60) NOT NULL,
+        last_name VARCHAR(60) NOT NULL DEFAULT '',
         email VARCHAR(120) NOT NULL,
         type VARCHAR(12) NOT NULL DEFAULT 'comment',
         category VARCHAR(24) NOT NULL,
