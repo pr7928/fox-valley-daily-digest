@@ -27,6 +27,15 @@ body.mt-page .page-shell > .sidebar { grid-column: 2; grid-row: 1; min-width: 0;
 .mt-page:has(.mt-preview-banner) .visit-hero { padding-top: 1.6rem; }
 .mt-page:not(:has(.visit-hero)) main { padding-top: calc(var(--header-h, 4.25rem) + 1rem); }
 .mt-page:not(:has(.visit-hero)):has(.mt-preview-banner) main { padding-top: 1rem; }
+/* Header fix (Paul, Dec 14, 2026): the site header is position:fixed, so the live directory hero starts below it
+   (the private preview got this offset from its banner). */
+.mt-page .visit-hero { padding-top: calc(var(--header-h, 4.25rem) + 1.6rem); }
+.mt-page:has(.mt-preview-banner) .visit-hero { padding-top: 1.6rem; }
+/* Sidebar alignment (Paul, Dec 14, 2026): on desktop the "How It Works" box top lines up with the first row of text
+   ("Find a Music Teacher"), which sits 0.2rem below the column top. Phone stacking is unchanged. */
+@media (min-width: 1024px) {
+  body.mt-page:has(.visit-hero) .page-shell > .sidebar { margin-top: 0.2rem; }
+}
 .mt-hero-jump { display: flex; flex-wrap: wrap; gap: 0.5rem 0.65rem; list-style: none; margin: 0; padding: 0; }
 .mt-hero-jump .btn { min-height: 44px; }
 .mt-block { margin: 1.5rem 0 0; scroll-margin-top: calc(var(--header-h, 4.25rem) + 1rem); }
