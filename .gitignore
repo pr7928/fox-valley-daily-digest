@@ -115,3 +115,10 @@ data/neighbor-profiles.json
 
 # Hidden press credential verification page (the GitHub repo is public; never commit this folder; upload by hand)
 press/
+
+# Private Local Music Teachers preview (the GitHub repo is public; never commit this folder)
+preview-musicteachers-*/
+
+# Local Music Teachers endpoints are private until Paul says go (remove these lines at go-live)
+api/music-teachers*.php
+images/music-teachers/
