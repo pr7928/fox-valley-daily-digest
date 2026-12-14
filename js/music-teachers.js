@@ -179,8 +179,141 @@
     });
   }
 
+
+  /* Right-sidebar music boxes (Paul, Dec 14, 2026, 4:13 PM, pt1606u). All dates are America/Chicago. Text only, escaped. */
+  var SB_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var SB_MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+  var SB_TOWNS = { "batavia": "Batavia", "geneva": "Geneva", "st-charles": "St. Charles", "st. charles": "St. Charles" };
+  var SB_INCLUDE = /concert|recital|live music|orchestra|\bband\b|choir|chorus|jazz|symphony|carol|opera|ensemble|on stage|sing-along|strings|quartet|quintet|acoustic|bluegrass|blues/i;
+  var SB_EXCLUDE = /storytime|story time|music & movement|music and movement|strum|class\b|lesson|workshop|audition|meeting/i;
+
+  function sbEsc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function sbToday() {
+    try {
+      var p = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+      var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
+      return o.year + "-" + o.month + "-" + o.day;
+    } catch (e) {
+      var d = new Date();
+      return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    }
+  }
+  function sbDate(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null; }
+  function sbIso(d) { return d.toISOString().slice(0, 10); }
+  function sbAddDays(iso, n) { var d = sbDate(iso); d.setUTCDate(d.getUTCDate() + n); return sbIso(d); }
+  function sbTown(t) { return SB_TOWNS[String(t || "").trim().toLowerCase()] || ""; }
+  function sbNorm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/^\s+|\s+$/g, ""); }
+  function sbClock(t) { var m = /^(\d{1,2}):(\d{2})/.exec(t || ""); if (!m) return ""; var h = +m[1]; return ((h % 12) || 12) + ":" + m[2] + " " + (h < 12 ? "AM" : "PM"); }
+  function sbDateLabel(iso) { var d = sbDate(iso); return d ? SB_DAYS[d.getUTCDay()] + ", " + SB_MONTHS[d.getUTCMonth()] + " " + d.getUTCDate() : ""; }
+  function sbCleanTitle(t) {
+    t = String(t || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+    var c = t.replace(/\s+(?:(?:east|west|north|south|main|front|back)\s+)?(?:side\s+)?(?:enter|entrance|doors?|cast and crew)\b.*$/i, "");
+    c = c.replace(/\s*@\s*BFAC\s*$/i, "").replace(/[\s\-\u2013:]+$/, "");
+    return c || t;
+  }
+  function sbGet(url, mode) {
+    if (!window.fetch) return Promise.resolve(null);
+    return fetch(url, { cache: mode || "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  function sbSet(el, html) { if (el && el.innerHTML !== html) el.innerHTML = html; }
+
+  function sbLocalItems(live, comm, events, today, eventPages) {
+    var lo = today, hi = sbAddDays(today, 6), items = [], shows = ((live && live.shows) || []).slice(), seenKeys = {};
+    shows.forEach(function (s) { seenKeys[s.venue + "|" + s.date + "|" + (s.start || "")] = 1; });
+    ((comm && comm.items) || []).forEach(function (c) {
+      if (!c || !c.id || !c.act || !c.date) return;
+      var key = (c.venue || "") + "|" + c.date + "|" + (c.start || "");
+      if (seenKeys[key]) return;
+      seenKeys[key] = 1;
+      shows.push({ id: String(c.id), date: c.date, start: c.start || "", act: c.act, venue: c.venue || "", town: c.town || "" });
+    });
+    shows.forEach(function (s) {
+      var town = sbTown(s.town);
+      if (!town || !s.id || !s.act || !s.date || s.date < lo || s.date > hi) return;
+      items.push({ date: s.date, start: s.start || "", title: String(s.act).replace(/^\s+|\s+$/g, ""), town: town, venue: String(s.venue || "").replace(/^\s+|\s+$/g, ""), href: "/live-music/#lm-" + encodeURIComponent(s.id) });
+    });
+    ((events && events.events) || []).forEach(function (e) {
+      var day = String(e.start || "").slice(0, 10), town = sbTown(e.town), title = String(e.title || "").replace(/^\s+|\s+$/g, ""), page = e.page || "";
+      if (!town || !title || day < lo || day > hi) return;
+      if (page.indexOf("events/") !== 0 || !/^events\/[a-z0-9\-]+\/$/.test(page)) return;
+      if (eventPages && !eventPages[page]) return;
+      if (!SB_INCLUDE.test(title) || SB_EXCLUDE.test(title)) return;
+      var start = (e.all_day || e.time_listed === false) ? "" : String(e.start || "").slice(11, 16);
+      items.push({ date: day, start: start, title: sbCleanTitle(title), town: town, venue: String(e.venue || "").replace(/\s*\u00b7.*$/, "").replace(/^\s+|\s+$/g, ""), href: "/" + page, event: true });
+    });
+    items.sort(function (a, b) {
+      var as = a.start || "99:99", bs = b.start || "99:99";
+      return a.date < b.date ? -1 : a.date > b.date ? 1 : as < bs ? -1 : as > bs ? 1 : a.title < b.title ? -1 : a.title > b.title ? 1 : 0;
+    });
+    var out = [], seen = {};
+    items.forEach(function (it) {
+      if (it.event && it.venue) {
+        var kv = "venue-day|" + it.date + "|" + sbNorm(it.venue);
+        if (seen[kv]) return;
+        seen[kv] = 1;
+      }
+      var k = it.date + "|" + sbNorm(it.title), k2 = it.date + "|" + it.start + "|" + sbNorm(it.venue);
+      if (seen[k] || (it.venue && seen[k2])) return;
+      seen[k] = 1;
+      if (it.venue) seen[k2] = 1;
+      out.push(it);
+    });
+    return out.slice(0, 5);
+  }
+  function sbLocalHtml(items) {
+    if (!items.length) return '<p class="mt-side-empty">No concerts or live music are listed for the next 7 days yet. See what\u2019s coming up on our <a href="/live-music/">Live Music</a> page or the <a href="/events/">Events calendar</a>.</p>';
+    return '<ul class="mt-lmw">' + items.map(function (it) {
+      var when = sbDateLabel(it.date) + (sbClock(it.start) ? " \u00b7 " + sbClock(it.start) : "");
+      var where = [it.town, it.venue].filter(Boolean).join(" \u00b7 ");
+      return '<li class="mt-lmw__item"><span class="mt-lmw__date">' + sbEsc(when) + '</span><a class="mt-lmw__title" href="' + sbEsc(it.href) + '">' + sbEsc(it.title) + '</a><span class="mt-lmw__where">' + sbEsc(where) + "</span></li>";
+    }).join("") + "</ul>";
+  }
+  function initLocalMusic() {
+    var body = $("[data-mt-lmw-body]");
+    if (!body) return;
+    Promise.all([sbGet("/data/live-music.json"), sbGet("/data/live-music-community.json?t=" + Date.now(), "no-store"), sbGet("/data/events.json")]).then(function (res) {
+      if (!res[0] && !res[2]) return;   // keep the list baked in at build time
+      var items = sbLocalItems(res[0], res[1], res[2], sbToday());
+      sbSet(body, sbLocalHtml(items));
+    });
+  }
+
+  function initHistory() {
+    var box = $("[data-mt-history]"), body = $("[data-mt-history-body]");
+    if (!box || !body) return;
+    sbGet("/data/music-history.json").then(function (data) {
+      if (!data || !data.days) return;
+      var key = sbToday().slice(5), e = data.days[key];
+      if (!e && key === "02-29") e = null;
+      if (!e || !e.text) { box.hidden = true; return; }   // safe fallback: hide the box on a day with no verified fact
+      box.hidden = false;
+      sbSet(body, '<p class="mt-hist__fact">' + sbEsc(e.text) + '</p><p class="mt-side-src"><a href="' + sbEsc(e.source) + '" target="_blank" rel="noopener">Source: ' + sbEsc(e.source_label || "Wikipedia") + "</a></p>");
+    });
+  }
+
+  function initThrowback() {
+    var box = $("[data-mt-throwback]"), body = $("[data-mt-throwback-body]");
+    if (!box || !body) return;
+    sbGet("/data/number-one-throwback.json").then(function (data) {
+      if (!data || !data.weeks) return;
+      var today = sbToday(), d = sbDate(today), mon = sbIso(new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * 86400000));
+      var w = data.weeks[mon], k;
+      if (!w) { for (k in data.weeks) { if (data.weeks[k]["from"] <= today && today <= data.weeks[k].to) { w = data.weeks[k]; break; } } }
+      if (!w || !w.lines || !w.lines.length) { box.hidden = true; return; }   // past the stored weeks: hide rather than show stale data
+      var srcs = [], links = [];
+      var html = '<ul class="mt-throw">' + w.lines.slice(0, 4).map(function (l) {
+        if (l.source && srcs.indexOf(l.source) < 0) { srcs.push(l.source); links.push('<a href="' + sbEsc(l.source) + '" target="_blank" rel="noopener">' + sbEsc(String(l.source).replace(/\/$/, "").split("_").pop()) + "</a>"); }
+        return '<li class="mt-throw__item"><span class="mt-throw__lead">This week in ' + sbEsc(l.year) + ', the #1 song was</span> <span class="mt-throw__song">\u201c' + sbEsc(l.title) + '\u201d</span> by <span class="mt-throw__artist">' + sbEsc(l.artist) + '</span> <span class="mt-throw__chart">(' + sbEsc(l.chart || "Billboard Hot 100") + ")</span></li>";
+      }).join("") + "</ul>";
+      html += '<p class="mt-side-src">Source: Wikipedia, Billboard Hot 100 number ones of ' + links.join(", ") + "</p>";
+      box.hidden = false;
+      sbSet(body, html);
+    });
+  }
+
   ready(function () {
     initFilters(); initEmbeds(); initProfile();
+    initLocalMusic(); initHistory(); initThrowback();
     initForm($("#mt-form")); initForm($("#mt-contact-form"));
   });
 })();

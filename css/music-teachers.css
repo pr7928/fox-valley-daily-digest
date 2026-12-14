@@ -201,3 +201,23 @@ body.mt-page .page-shell > .sidebar { grid-column: 2; grid-row: 1; min-width: 0;
 /* Instrument groups on the sign-up form (Paul, Dec 14, 2026, 4:03 PM): "Most Popular", then "All Instruments (A-Z)". */
 .mt-pill-group { margin: 0.7rem 0 0.4rem; font-family: var(--font-ui); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gold-text, #7A4A00); }
 .mt-pill-group:first-of-type { margin-top: 0.2rem; }
+
+/* Right-sidebar music boxes (Paul, Dec 14, 2026, 4:13 PM, pt1606u): Local Music This Week, This Day in Music History,
+   Number One Throwback. They use the existing .mt-side-card box styling; these rules only style the lists inside. */
+.mt-side-card--music .mt-lmw, .mt-side-card--music .mt-throw { list-style: none; margin: 0; padding: 0; font-size: 0.88rem; line-height: 1.4; }
+.mt-lmw__item { margin: 0 0 0.55rem; padding: 0 0 0.5rem; border-bottom: 1px solid var(--card-border); }
+.mt-lmw__item:last-child { margin-bottom: 0.2rem; padding-bottom: 0; border-bottom: 0; }
+.mt-lmw__date { display: block; font-family: var(--font-ui); font-weight: 700; font-size: 0.76rem; letter-spacing: 0.02em; text-transform: uppercase; color: var(--gold-text, #7A4A00); }
+.mt-lmw__title { display: block; color: var(--navy); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.mt-lmw__title:hover, .mt-lmw__title:focus-visible { text-decoration: underline; }
+.mt-lmw__where { display: block; font-size: 0.82rem; color: var(--muted); overflow-wrap: anywhere; }
+.mt-side-more { margin: 0.55rem 0 0; font-size: 0.82rem; }
+.mt-side-empty { margin: 0; font-size: 0.88rem; line-height: 1.45; }
+.mt-hist__fact { margin: 0; font-size: 0.9rem; line-height: 1.45; color: var(--ink, var(--navy-deep)); }
+.mt-throw__item { margin: 0 0 0.5rem; }
+.mt-throw__item:last-child { margin-bottom: 0; }
+.mt-throw__song { font-weight: 600; color: var(--navy); }
+.mt-throw__chart { color: var(--muted); font-size: 0.8rem; }
+.mt-side-src { margin: 0.5rem 0 0; font-size: 0.76rem; color: var(--muted); }
+.mt-side-src a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.mt-side-card--music[hidden] { display: none; }

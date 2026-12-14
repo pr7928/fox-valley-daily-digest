@@ -1,0 +1,434 @@
+{
+ "note": "Number One Throwback for the Local Music Teachers sidebar. Keyed by the Monday (America/Chicago) of each week. Each line is the Billboard Hot 100 #1 for the chart issue dated on or before the same calendar date N years earlier (issue dates are Saturdays), from Wikipedia's 'List of Billboard Hot 100 number ones of YYYY' lists. Titles and artists only.",
+ "weeks": {
+  "2026-12-14": {
+   "from": "2026-12-14",
+   "to": "2026-12-20",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2001,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2001-12-08",
+     "title": "Family Affair",
+     "artist": "Mary J. Blige",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2001"
+    },
+    {
+     "years_ago": 40,
+     "year": 1986,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1986-12-13",
+     "title": "The Way It Is",
+     "artist": "Bruce Hornsby & the Range",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1986"
+    },
+    {
+     "years_ago": 50,
+     "year": 1976,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1976-12-11",
+     "title": "Tonight's the Night (Gonna Be Alright)",
+     "artist": "Rod Stewart",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1976"
+    }
+   ]
+  },
+  "2026-12-21": {
+   "from": "2026-12-21",
+   "to": "2026-12-27",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2001,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2001-12-15",
+     "title": "U Got It Bad",
+     "artist": "Usher",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2001"
+    },
+    {
+     "years_ago": 40,
+     "year": 1986,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1986-12-20",
+     "title": "Walk Like an Egyptian",
+     "artist": "The Bangles",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1986"
+    },
+    {
+     "years_ago": 50,
+     "year": 1976,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1976-12-18",
+     "title": "Tonight's the Night (Gonna Be Alright)",
+     "artist": "Rod Stewart",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1976"
+    }
+   ]
+  },
+  "2026-12-28": {
+   "from": "2026-12-28",
+   "to": "2027-01-03",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2001,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2001-12-22",
+     "title": "How You Remind Me",
+     "artist": "Nickelback",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2001"
+    },
+    {
+     "years_ago": 40,
+     "year": 1986,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1986-12-27",
+     "title": "Walk Like an Egyptian",
+     "artist": "The Bangles",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1986"
+    },
+    {
+     "years_ago": 50,
+     "year": 1976,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1976-12-25",
+     "title": "Tonight's the Night (Gonna Be Alright)",
+     "artist": "Rod Stewart",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1976"
+    }
+   ]
+  },
+  "2027-01-04": {
+   "from": "2027-01-04",
+   "to": "2027-01-10",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2001-12-29",
+     "title": "How You Remind Me",
+     "artist": "Nickelback",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2001"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-01-03",
+     "title": "Walk Like an Egyptian",
+     "artist": "The Bangles",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-01-01",
+     "title": "Tonight's the Night (Gonna Be Alright)",
+     "artist": "Rod Stewart",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-01-11": {
+   "from": "2027-01-11",
+   "to": "2027-01-17",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-01-05",
+     "title": "How You Remind Me",
+     "artist": "Nickelback",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-01-10",
+     "title": "Walk Like an Egyptian",
+     "artist": "The Bangles",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-01-08",
+     "title": "You Don't Have to Be a Star (To Be in My Show)",
+     "artist": "Marilyn McCoo and Billy Davis Jr.",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-01-18": {
+   "from": "2027-01-18",
+   "to": "2027-01-24",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-01-12",
+     "title": "How You Remind Me",
+     "artist": "Nickelback",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-01-17",
+     "title": "Shake You Down",
+     "artist": "Gregory Abbott",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-01-15",
+     "title": "You Make Me Feel Like Dancing",
+     "artist": "Leo Sayer",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-01-25": {
+   "from": "2027-01-25",
+   "to": "2027-01-31",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-01-19",
+     "title": "U Got It Bad",
+     "artist": "Usher",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-01-24",
+     "title": "At This Moment",
+     "artist": "Billy Vera and the Beaters",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-01-22",
+     "title": "I Wish",
+     "artist": "Stevie Wonder",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-02-01": {
+   "from": "2027-02-01",
+   "to": "2027-02-07",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-01-26",
+     "title": "U Got It Bad",
+     "artist": "Usher",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-01-31",
+     "title": "At This Moment",
+     "artist": "Billy Vera and the Beaters",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-01-29",
+     "title": "Car Wash",
+     "artist": "Rose Royce",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-02-08": {
+   "from": "2027-02-08",
+   "to": "2027-02-14",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-02-02",
+     "title": "U Got It Bad",
+     "artist": "Usher",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-02-07",
+     "title": "Open Your Heart",
+     "artist": "Madonna",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-02-05",
+     "title": "Torn Between Two Lovers",
+     "artist": "Mary MacGregor",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-02-15": {
+   "from": "2027-02-15",
+   "to": "2027-02-21",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-02-09",
+     "title": "U Got It Bad",
+     "artist": "Usher",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-02-14",
+     "title": "Livin' on a Prayer",
+     "artist": "Bon Jovi",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-02-12",
+     "title": "Torn Between Two Lovers",
+     "artist": "Mary MacGregor",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-02-22": {
+   "from": "2027-02-22",
+   "to": "2027-02-28",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-02-16",
+     "title": "U Got It Bad",
+     "artist": "Usher",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-02-21",
+     "title": "Livin' on a Prayer",
+     "artist": "Bon Jovi",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-02-19",
+     "title": "Blinded by the Light",
+     "artist": "Manfred Mann's Earth Band",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-03-01": {
+   "from": "2027-03-01",
+   "to": "2027-03-07",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-02-23",
+     "title": "Always on Time",
+     "artist": "Ja Rule featuring Ashanti",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-02-28",
+     "title": "Livin' on a Prayer",
+     "artist": "Bon Jovi",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-02-26",
+     "title": "New Kid in Town",
+     "artist": "Eagles",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  },
+  "2027-03-08": {
+   "from": "2027-03-08",
+   "to": "2027-03-14",
+   "lines": [
+    {
+     "years_ago": 25,
+     "year": 2002,
+     "chart": "Billboard Hot 100",
+     "issue_date": "2002-03-02",
+     "title": "Always on Time",
+     "artist": "Ja Rule featuring Ashanti",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2002"
+    },
+    {
+     "years_ago": 40,
+     "year": 1987,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1987-03-07",
+     "title": "Livin' on a Prayer",
+     "artist": "Bon Jovi",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1987"
+    },
+    {
+     "years_ago": 50,
+     "year": 1977,
+     "chart": "Billboard Hot 100",
+     "issue_date": "1977-03-05",
+     "title": "Evergreen (Love Theme from A Star Is Born)",
+     "artist": "Barbra Streisand",
+     "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_1977"
+    }
+   ]
+  }
+ }
+}
