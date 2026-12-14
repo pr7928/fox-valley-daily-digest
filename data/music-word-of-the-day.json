@@ -1,0 +1,845 @@
+{
+ "note": "Music Word of the Day for the Local Music Teachers sidebar. A list of music terms with short plain-language definitions written for kids and parents. The browser picks one term per day by today's America/Chicago date, cycling through the list in order (day number since 2026-12-14 modulo the list length), so the word changes daily and repeats only after the whole list has been shown. Definitions are original wording, checked against standard music references.",
+ "start": "2026-12-14",
+ "words": [
+  {
+   "term": "allegro",
+   "definition": "Fast and lively.",
+   "pronunciation": "ah-LAIR-groh"
+  },
+  {
+   "term": "andante",
+   "definition": "At a walking pace, a relaxed medium speed.",
+   "pronunciation": "ahn-DAHN-tay"
+  },
+  {
+   "term": "largo",
+   "definition": "Very slow and broad.",
+   "pronunciation": "LAR-goh"
+  },
+  {
+   "term": "presto",
+   "definition": "Very fast.",
+   "pronunciation": "PRESS-toh"
+  },
+  {
+   "term": "moderato",
+   "definition": "At a moderate speed.",
+   "pronunciation": "mod-er-AH-toh"
+  },
+  {
+   "term": "adagio",
+   "definition": "Slow and graceful.",
+   "pronunciation": "ah-DAH-zhoh"
+  },
+  {
+   "term": "vivace",
+   "definition": "Quick and lively.",
+   "pronunciation": "vih-VAH-chay"
+  },
+  {
+   "term": "lento",
+   "definition": "Slow.",
+   "pronunciation": "LEN-toh"
+  },
+  {
+   "term": "allegretto",
+   "definition": "Fairly fast, a little slower than allegro.",
+   "pronunciation": "al-leh-GRET-toh"
+  },
+  {
+   "term": "tempo",
+   "definition": "The speed of a piece of music.",
+   "pronunciation": "TEM-poh"
+  },
+  {
+   "term": "rubato",
+   "definition": "Gently speeding up or slowing down the tempo to add expression.",
+   "pronunciation": "roo-BAH-toh"
+  },
+  {
+   "term": "ritardando",
+   "definition": "Gradually slowing down.",
+   "pronunciation": "ree-tar-DAHN-doh"
+  },
+  {
+   "term": "accelerando",
+   "definition": "Gradually speeding up.",
+   "pronunciation": "ah-chel-er-AHN-doh"
+  },
+  {
+   "term": "a tempo",
+   "definition": "Return to the original speed.",
+   "pronunciation": "ah TEM-poh"
+  },
+  {
+   "term": "fermata",
+   "definition": "A pause sign that tells the musician to hold a note or rest longer than usual.",
+   "pronunciation": "fair-MAH-tah"
+  },
+  {
+   "term": "crescendo",
+   "definition": "Gradually getting louder.",
+   "pronunciation": "kreh-SHEN-doh"
+  },
+  {
+   "term": "decrescendo",
+   "definition": "Gradually getting softer.",
+   "pronunciation": "day-kreh-SHEN-doh"
+  },
+  {
+   "term": "diminuendo",
+   "definition": "Gradually getting softer, another word for decrescendo.",
+   "pronunciation": "dih-min-yoo-EN-doh"
+  },
+  {
+   "term": "piano",
+   "definition": "In music notation, an instruction to play softly.",
+   "pronunciation": "pee-AH-noh"
+  },
+  {
+   "term": "pianissimo",
+   "definition": "Very soft.",
+   "pronunciation": "pee-ah-NISS-ih-moh"
+  },
+  {
+   "term": "forte",
+   "definition": "Loud.",
+   "pronunciation": "FOR-tay"
+  },
+  {
+   "term": "fortissimo",
+   "definition": "Very loud.",
+   "pronunciation": "for-TISS-ih-moh"
+  },
+  {
+   "term": "mezzo piano",
+   "definition": "Medium soft.",
+   "pronunciation": "MET-so pee-AH-noh"
+  },
+  {
+   "term": "mezzo forte",
+   "definition": "Medium loud.",
+   "pronunciation": "MET-so FOR-tay"
+  },
+  {
+   "term": "sforzando",
+   "definition": "A sudden, strong accent on a note or chord.",
+   "pronunciation": "sfort-SAHN-doh"
+  },
+  {
+   "term": "dynamics",
+   "definition": "How loud or soft music is played."
+  },
+  {
+   "term": "staccato",
+   "definition": "Notes played short and detached.",
+   "pronunciation": "stah-KAH-toh"
+  },
+  {
+   "term": "legato",
+   "definition": "Notes played smoothly and connected, with no gaps.",
+   "pronunciation": "leh-GAH-toh"
+  },
+  {
+   "term": "accent",
+   "definition": "A note played with extra emphasis."
+  },
+  {
+   "term": "tenuto",
+   "definition": "A note held for its full length, or slightly longer.",
+   "pronunciation": "teh-NOO-toh"
+  },
+  {
+   "term": "marcato",
+   "definition": "Notes played with strong, marked emphasis.",
+   "pronunciation": "mar-KAH-toh"
+  },
+  {
+   "term": "pizzicato",
+   "definition": "Plucking the strings of a violin, viola, cello or bass with the fingers instead of using the bow.",
+   "pronunciation": "pit-sih-KAH-toh"
+  },
+  {
+   "term": "arco",
+   "definition": "Playing a string instrument with the bow.",
+   "pronunciation": "AR-koh"
+  },
+  {
+   "term": "tremolo",
+   "definition": "A rapid repetition of a note, or a rapid back-and-forth of the bow, that creates a trembling sound.",
+   "pronunciation": "TREM-oh-loh"
+  },
+  {
+   "term": "vibrato",
+   "definition": "A slight, rapid wavering in pitch that adds warmth and expression.",
+   "pronunciation": "vih-BRAH-toh"
+  },
+  {
+   "term": "glissando",
+   "definition": "A smooth slide from one pitch to another.",
+   "pronunciation": "glih-SAHN-doh"
+  },
+  {
+   "term": "trill",
+   "definition": "A rapid alternation between a note and the note just above it."
+  },
+  {
+   "term": "octave",
+   "definition": "The distance between one note and the next note with the same name, eight letter names higher or lower."
+  },
+  {
+   "term": "scale",
+   "definition": "A series of notes going up or down in a set pattern of steps."
+  },
+  {
+   "term": "major",
+   "definition": "A scale or key with a bright, happy sound."
+  },
+  {
+   "term": "minor",
+   "definition": "A scale or key that often sounds sad or mysterious."
+  },
+  {
+   "term": "key",
+   "definition": "The group of notes a piece is built around, named after its home note."
+  },
+  {
+   "term": "tonic",
+   "definition": "The home note of a key or scale."
+  },
+  {
+   "term": "chord",
+   "definition": "Three or more notes sounded together."
+  },
+  {
+   "term": "arpeggio",
+   "definition": "The notes of a chord played one after another instead of all at once.",
+   "pronunciation": "ar-PED-jee-oh"
+  },
+  {
+   "term": "harmony",
+   "definition": "Notes played together to support or color a melody."
+  },
+  {
+   "term": "melody",
+   "definition": "The main tune of a piece, the part you might hum."
+  },
+  {
+   "term": "rhythm",
+   "definition": "The pattern of long and short sounds and silences in music."
+  },
+  {
+   "term": "beat",
+   "definition": "The steady pulse of music, like a heartbeat."
+  },
+  {
+   "term": "measure",
+   "definition": "A small group of beats, also called a bar."
+  },
+  {
+   "term": "time signature",
+   "definition": "The numbers at the start of music that show how many beats are in each measure."
+  },
+  {
+   "term": "rest",
+   "definition": "A counted silence in music."
+  },
+  {
+   "term": "note",
+   "definition": "A single musical sound, or the symbol that stands for it."
+  },
+  {
+   "term": "pitch",
+   "definition": "How high or low a sound is."
+  },
+  {
+   "term": "sharp",
+   "definition": "A sign that raises a note by a half step."
+  },
+  {
+   "term": "flat",
+   "definition": "A sign that lowers a note by a half step."
+  },
+  {
+   "term": "natural",
+   "definition": "A sign that cancels a sharp or flat."
+  },
+  {
+   "term": "half step",
+   "definition": "The smallest distance between two notes in Western music, like two neighboring keys on a piano."
+  },
+  {
+   "term": "whole step",
+   "definition": "Two half steps."
+  },
+  {
+   "term": "interval",
+   "definition": "The distance in pitch between two notes."
+  },
+  {
+   "term": "clef",
+   "definition": "A symbol at the start of a staff that shows which notes the lines and spaces stand for."
+  },
+  {
+   "term": "staff",
+   "definition": "The five lines and four spaces where music is written."
+  },
+  {
+   "term": "treble clef",
+   "definition": "The clef used for higher notes, often by singers, violins and the right hand on piano."
+  },
+  {
+   "term": "bass clef",
+   "definition": "The clef used for lower notes, often by cellos, basses and the left hand on piano."
+  },
+  {
+   "term": "key signature",
+   "definition": "The sharps or flats written after the clef that show the key of the music."
+  },
+  {
+   "term": "bar line",
+   "definition": "A vertical line that divides music into measures."
+  },
+  {
+   "term": "repeat sign",
+   "definition": "A sign that tells musicians to play a section again."
+  },
+  {
+   "term": "da capo",
+   "definition": "Go back to the beginning.",
+   "pronunciation": "dah KAH-poh"
+  },
+  {
+   "term": "coda",
+   "definition": "A closing section at the end of a piece.",
+   "pronunciation": "KOH-dah"
+  },
+  {
+   "term": "verse",
+   "definition": "A section of a song whose music repeats with different words."
+  },
+  {
+   "term": "chorus",
+   "definition": "The section of a song that repeats with the same words and melody, often the most memorable part."
+  },
+  {
+   "term": "refrain",
+   "definition": "A line or short section that repeats, often at the end of each verse."
+  },
+  {
+   "term": "bridge",
+   "definition": "A contrasting section that connects other parts of a song."
+  },
+  {
+   "term": "intro",
+   "definition": "The opening section of a song or piece."
+  },
+  {
+   "term": "outro",
+   "definition": "The closing section of a song."
+  },
+  {
+   "term": "solo",
+   "definition": "Music performed by one person, or a featured passage for one player."
+  },
+  {
+   "term": "duet",
+   "definition": "Music for two performers."
+  },
+  {
+   "term": "trio",
+   "definition": "Music for three performers, or a group of three."
+  },
+  {
+   "term": "quartet",
+   "definition": "A group of four musicians, or music written for four."
+  },
+  {
+   "term": "quintet",
+   "definition": "A group of five musicians, or music written for five."
+  },
+  {
+   "term": "ensemble",
+   "definition": "A group of musicians who perform together."
+  },
+  {
+   "term": "orchestra",
+   "definition": "A large group of musicians playing strings, woodwinds, brass and percussion."
+  },
+  {
+   "term": "choir",
+   "definition": "A group of singers who perform together."
+  },
+  {
+   "term": "conductor",
+   "definition": "The person who leads an orchestra, band or choir, usually with a baton."
+  },
+  {
+   "term": "baton",
+   "definition": "The thin stick a conductor uses to show the beat."
+  },
+  {
+   "term": "concertmaster",
+   "definition": "The lead violinist of an orchestra, who sits closest to the conductor."
+  },
+  {
+   "term": "overture",
+   "definition": "An instrumental piece that opens an opera, ballet or musical."
+  },
+  {
+   "term": "symphony",
+   "definition": "A long piece for orchestra, usually in several movements."
+  },
+  {
+   "term": "concerto",
+   "definition": "A piece for a solo instrument with orchestra."
+  },
+  {
+   "term": "sonata",
+   "definition": "A piece for a solo instrument, often with piano, usually in several movements."
+  },
+  {
+   "term": "movement",
+   "definition": "A self-contained section of a larger work such as a symphony or sonata."
+  },
+  {
+   "term": "opera",
+   "definition": "A play that is sung, usually with orchestra."
+  },
+  {
+   "term": "aria",
+   "definition": "A song for one singer in an opera, oratorio or cantata.",
+   "pronunciation": "AH-ree-ah"
+  },
+  {
+   "term": "libretto",
+   "definition": "The words of an opera or other sung dramatic work.",
+   "pronunciation": "lih-BRET-oh"
+  },
+  {
+   "term": "musical",
+   "definition": "A stage show that tells a story through songs, dialogue and dance."
+  },
+  {
+   "term": "ballet",
+   "definition": "A theatrical dance performed to music.",
+   "pronunciation": "bal-AY"
+  },
+  {
+   "term": "oratorio",
+   "definition": "A large work for solo singers, choir and orchestra, often telling a sacred story, performed without staging.",
+   "pronunciation": "or-ah-TOR-ee-oh"
+  },
+  {
+   "term": "cantata",
+   "definition": "A piece for singers and instruments, often in several parts.",
+   "pronunciation": "kahn-TAH-tah"
+  },
+  {
+   "term": "fugue",
+   "definition": "A piece in which a main theme is introduced and then imitated by other voices or parts.",
+   "pronunciation": "fewg"
+  },
+  {
+   "term": "canon",
+   "definition": "A piece where one part starts a melody and other parts follow with the same melody, as in a round."
+  },
+  {
+   "term": "round",
+   "definition": "A song where groups sing the same melody but start at different times, like \"Row, Row, Row Your Boat.\""
+  },
+  {
+   "term": "etude",
+   "definition": "A study piece written to practice a particular skill.",
+   "pronunciation": "AY-tood"
+  },
+  {
+   "term": "nocturne",
+   "definition": "A calm, dreamy piece, often for piano, suggesting night.",
+   "pronunciation": "NOK-turn"
+  },
+  {
+   "term": "prelude",
+   "definition": "A short piece that introduces another work, or a short piece on its own."
+  },
+  {
+   "term": "suite",
+   "definition": "A set of short pieces meant to be played together.",
+   "pronunciation": "sweet"
+  },
+  {
+   "term": "march",
+   "definition": "Music with a steady beat meant for walking in step."
+  },
+  {
+   "term": "waltz",
+   "definition": "A dance in triple time, with three beats per measure."
+  },
+  {
+   "term": "lullaby",
+   "definition": "A gentle song sung to help someone fall asleep."
+  },
+  {
+   "term": "carol",
+   "definition": "A song of joy, often sung at Christmas."
+  },
+  {
+   "term": "hymn",
+   "definition": "A song of praise, often sung in worship.",
+   "pronunciation": "him"
+  },
+  {
+   "term": "spiritual",
+   "definition": "A religious folk song that grew out of African American tradition."
+  },
+  {
+   "term": "blues",
+   "definition": "A style of music that grew out of African American communities in the American South, often expressing deep feeling."
+  },
+  {
+   "term": "jazz",
+   "definition": "A style of music, born in New Orleans, known for improvisation, swing rhythm and blues influence."
+  },
+  {
+   "term": "improvisation",
+   "definition": "Making up music on the spot while performing."
+  },
+  {
+   "term": "syncopation",
+   "definition": "Placing emphasis on beats or parts of beats that are usually weak."
+  },
+  {
+   "term": "swing",
+   "definition": "A jazz rhythm where notes are played in a long-short, lilting pattern."
+  },
+  {
+   "term": "riff",
+   "definition": "A short musical phrase repeated through a song."
+  },
+  {
+   "term": "hook",
+   "definition": "The catchy part of a song that sticks in your memory."
+  },
+  {
+   "term": "unison",
+   "definition": "Playing or singing the same notes at the same time."
+  },
+  {
+   "term": "a cappella",
+   "definition": "Singing without instruments.",
+   "pronunciation": "ah kah-PEL-ah"
+  },
+  {
+   "term": "timbre",
+   "definition": "The tone color of a sound, what makes a trumpet and a violin sound different even on the same note.",
+   "pronunciation": "TAM-ber"
+  },
+  {
+   "term": "acoustic",
+   "definition": "Music made by instruments that are not amplified electronically."
+  },
+  {
+   "term": "medley",
+   "definition": "Several songs or tunes joined together into one piece."
+  },
+  {
+   "term": "cadence",
+   "definition": "A chord progression that ends a phrase, like musical punctuation.",
+   "pronunciation": "KAY-dens"
+  },
+  {
+   "term": "modulation",
+   "definition": "Changing from one key to another within a piece."
+  },
+  {
+   "term": "transposition",
+   "definition": "Moving a piece or melody up or down to a different pitch."
+  },
+  {
+   "term": "metronome",
+   "definition": "A device that ticks a steady beat to help musicians keep tempo.",
+   "pronunciation": "MET-roh-nohm"
+  },
+  {
+   "term": "tuning",
+   "definition": "Adjusting an instrument so its notes are at the correct pitch."
+  },
+  {
+   "term": "encore",
+   "definition": "An extra piece performed after the planned program, often requested by applause.",
+   "pronunciation": "ON-kor"
+  },
+  {
+   "term": "rehearsal",
+   "definition": "A practice session before a performance."
+  },
+  {
+   "term": "recital",
+   "definition": "A concert, often given by a student or solo performer."
+  },
+  {
+   "term": "score",
+   "definition": "The written music showing all the parts of a piece."
+  },
+  {
+   "term": "sight-reading",
+   "definition": "Playing or singing written music you have not practiced beforehand."
+  },
+  {
+   "term": "phrasing",
+   "definition": "Shaping groups of notes into musical \"sentences.\""
+  },
+  {
+   "term": "call and response",
+   "definition": "A pattern where one singer or player offers a phrase and another answers it."
+  },
+  {
+   "term": "ostinato",
+   "definition": "A short pattern repeated over and over.",
+   "pronunciation": "oss-tih-NAH-toh"
+  },
+  {
+   "term": "motif",
+   "definition": "A short musical idea that returns and develops through a piece.",
+   "pronunciation": "moh-TEEF"
+  },
+  {
+   "term": "drone",
+   "definition": "A note or chord held or repeated continuously under the music."
+  },
+  {
+   "term": "cadenza",
+   "definition": "A showy solo passage, often near the end of a concerto movement, where the soloist plays freely.",
+   "pronunciation": "kah-DEN-zah"
+  },
+  {
+   "term": "tutti",
+   "definition": "An instruction meaning everyone plays together.",
+   "pronunciation": "TOO-tee"
+  },
+  {
+   "term": "divisi",
+   "definition": "An instruction for players of the same part to split into groups playing different notes.",
+   "pronunciation": "dih-VEE-zee"
+  },
+  {
+   "term": "mute",
+   "definition": "A device or technique that softens or changes the sound of an instrument."
+  },
+  {
+   "term": "capo",
+   "definition": "A clamp placed on a guitar neck to raise the pitch of all the strings.",
+   "pronunciation": "KAY-poh"
+  },
+  {
+   "term": "fret",
+   "definition": "A metal strip across a guitar or similar neck that marks where to press for each note."
+  },
+  {
+   "term": "bow",
+   "definition": "The stick strung with hair used to play violin, viola, cello and bass.",
+   "pronunciation": "boh"
+  },
+  {
+   "term": "reed",
+   "definition": "A thin piece of cane that vibrates to make sound in instruments like the clarinet and saxophone."
+  },
+  {
+   "term": "embouchure",
+   "definition": "The way a player shapes the mouth and lips on a wind or brass instrument.",
+   "pronunciation": "AHM-boo-shoor"
+  },
+  {
+   "term": "fingering",
+   "definition": "Which fingers to use for each note."
+  },
+  {
+   "term": "pedal",
+   "definition": "A lever pressed with the foot, such as the piano pedals that sustain or soften the sound."
+  },
+  {
+   "term": "sustain",
+   "definition": "To hold a sound, or the piano pedal that lets notes ring on."
+  },
+  {
+   "term": "chromatic scale",
+   "definition": "A scale that moves entirely by half steps."
+  },
+  {
+   "term": "pentatonic scale",
+   "definition": "A scale with five notes, common in folk music and the blues."
+  },
+  {
+   "term": "diatonic",
+   "definition": "Using the notes of a major or minor scale."
+  },
+  {
+   "term": "dissonance",
+   "definition": "A combination of notes that sounds tense or unsettled."
+  },
+  {
+   "term": "consonance",
+   "definition": "A combination of notes that sounds settled and pleasant."
+  },
+  {
+   "term": "polyphony",
+   "definition": "Music with two or more independent melodic lines sounding together.",
+   "pronunciation": "pah-LIF-oh-nee"
+  },
+  {
+   "term": "homophony",
+   "definition": "Music with one main melody supported by chords."
+  },
+  {
+   "term": "monophony",
+   "definition": "Music with a single melodic line and no accompaniment."
+  },
+  {
+   "term": "counterpoint",
+   "definition": "The art of combining independent melodic lines."
+  },
+  {
+   "term": "theme",
+   "definition": "The main musical idea of a piece."
+  },
+  {
+   "term": "variation",
+   "definition": "A changed version of a theme, altered in rhythm, melody, harmony or style."
+  },
+  {
+   "term": "rondo",
+   "definition": "A form where the main theme keeps returning between contrasting sections.",
+   "pronunciation": "RON-doh"
+  },
+  {
+   "term": "sonata form",
+   "definition": "A common structure with an exposition, a development and a recapitulation."
+  },
+  {
+   "term": "opera buffa",
+   "definition": "Italian comic opera.",
+   "pronunciation": "OH-peh-rah BOOF-fah"
+  },
+  {
+   "term": "singspiel",
+   "definition": "A German comic opera with spoken dialogue between songs.",
+   "pronunciation": "ZING-shpeel"
+  },
+  {
+   "term": "leitmotif",
+   "definition": "A short theme tied to a character, place or idea, used especially in Wagner's operas.",
+   "pronunciation": "LYTE-moh-teef"
+  },
+  {
+   "term": "program music",
+   "definition": "Instrumental music that tells a story or paints a picture."
+  },
+  {
+   "term": "absolute music",
+   "definition": "Instrumental music that does not describe a story or picture."
+  },
+  {
+   "term": "descant",
+   "definition": "A high melody sung or played above the main tune."
+  },
+  {
+   "term": "countermelody",
+   "definition": "A second melody played along with the main melody."
+  },
+  {
+   "term": "walking bass",
+   "definition": "A bass line that moves steadily from note to note, common in jazz."
+  },
+  {
+   "term": "comping",
+   "definition": "Playing chords to accompany a soloist, especially in jazz."
+  },
+  {
+   "term": "scat",
+   "definition": "Jazz singing with playful nonsense syllables instead of words."
+  },
+  {
+   "term": "blue note",
+   "definition": "A note sung or played slightly lower for expressive effect, common in blues and jazz."
+  },
+  {
+   "term": "backbeat",
+   "definition": "Emphasis on beats two and four, common in rock and pop."
+  },
+  {
+   "term": "downbeat",
+   "definition": "The first beat of a measure."
+  },
+  {
+   "term": "upbeat",
+   "definition": "The beat before the downbeat, or a lively, cheerful feel."
+  },
+  {
+   "term": "anacrusis",
+   "definition": "One or more notes before the first full measure of a piece.",
+   "pronunciation": "an-ah-KROO-sis"
+  },
+  {
+   "term": "dal segno",
+   "definition": "Go back to the sign.",
+   "pronunciation": "dahl SAYN-yoh"
+  },
+  {
+   "term": "fine",
+   "definition": "An instruction marking the end of a piece, often used with da capo or dal segno.",
+   "pronunciation": "FEE-neh"
+  },
+  {
+   "term": "attacca",
+   "definition": "Go on to the next section without a pause.",
+   "pronunciation": "ah-TAHK-ah"
+  },
+  {
+   "term": "tacet",
+   "definition": "An instruction meaning a part stays silent.",
+   "pronunciation": "TAH-set"
+  },
+  {
+   "term": "diva",
+   "definition": "A celebrated female singer, especially in opera.",
+   "pronunciation": "DEE-vah"
+  },
+  {
+   "term": "maestro",
+   "definition": "A respected conductor, composer or music teacher.",
+   "pronunciation": "MY-stroh"
+  },
+  {
+   "term": "virtuoso",
+   "definition": "A performer with outstanding technical skill.",
+   "pronunciation": "vir-choo-OH-soh"
+  },
+  {
+   "term": "prodigy",
+   "definition": "A young person with remarkable talent."
+  },
+  {
+   "term": "opus",
+   "definition": "A work, used with a number to identify a composer's pieces.",
+   "pronunciation": "OH-pus"
+  },
+  {
+   "term": "repertoire",
+   "definition": "The pieces a musician or group has learned and can perform.",
+   "pronunciation": "REP-er-twahr"
+  },
+  {
+   "term": "audition",
+   "definition": "A tryout where a performer plays or sings to be chosen for a role or group."
+  },
+  {
+   "term": "gig",
+   "definition": "An informal word for a musical performance job."
+  },
+  {
+   "term": "jam session",
+   "definition": "Musicians playing together informally, often improvising."
+  }
+ ]
+}

@@ -313,7 +313,33 @@
 
   ready(function () {
     initFilters(); initEmbeds(); initProfile();
-    initLocalMusic(); initHistory(); initThrowback();
+  function initWord() {
+    var box = $("[data-mt-word]"), body = $("[data-mt-word-body]");
+    if (!box || !body) return;
+    sbGet("/data/music-word-of-the-day.json").then(function (data) {
+      if (!data || !data.words || !data.words.length) return;   // keep the word baked in at build time
+      var today = sbDate(sbToday()), start = sbDate(data.start || "2026-12-14");
+      var n = data.words.length, diff = Math.round((today.getTime() - start.getTime()) / 86400000);
+      var w = data.words[((diff % n) + n) % n];
+      if (!w || !w.term) { box.hidden = true; return; }
+      box.hidden = false;
+      sbSet(body, '<p class="mt-word__term">' + sbEsc(w.term) + (w.pronunciation ? '<span class="mt-word__pron">(' + sbEsc(w.pronunciation) + ")</span>" : "") + '</p><p class="mt-word__def">' + sbEsc(w.definition) + "</p>");
+    });
+  }
+
+  function initBirthday() {
+    var box = $("[data-mt-birthday]"), body = $("[data-mt-birthday-body]");
+    if (!box || !body) return;
+    sbGet("/data/composer-musician-birthday.json").then(function (data) {
+      if (!data || !data.days) return;   // keep the entry baked in at build time
+      var e = data.days[sbToday().slice(5)];
+      if (!e || !e.text) { box.hidden = true; return; }
+      box.hidden = false;
+      sbSet(body, '<p class="mt-hist__fact">' + sbEsc(e.text) + '</p><p class="mt-side-src"><a href="' + sbEsc(e.source) + '" target="_blank" rel="noopener">Source: ' + sbEsc(e.source_label || "Wikipedia") + "</a></p>");
+    });
+  }
+
+    initLocalMusic(); initHistory(); initThrowback(); initWord(); initBirthday();
     initForm($("#mt-form")); initForm($("#mt-contact-form"));
   });
 })();

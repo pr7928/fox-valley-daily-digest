@@ -1,0 +1,2933 @@
+{
+ "note": "Composer or Musician Birthday for the Local Music Teachers sidebar. One verified birthday per calendar day (MM-DD), moved from the earlier This Day in Music History data (Births list on the matching Wikipedia day page, source URL per entry), with the same family-friendly filtering. Picked client-side by today's America/Chicago date.",
+ "days": {
+  "12-01": {
+   "text": "Born today: Bette Midler (1945), American singer-songwriter, actress and producer.",
+   "name": "Bette Midler",
+   "year": 1945,
+   "desc": "American singer-songwriter, actress and producer",
+   "source": "https://en.wikipedia.org/wiki/December_1",
+   "source_label": "Wikipedia, “December 1”"
+  },
+  "12-02": {
+   "text": "Born today: Britney Spears (1981), American singer-songwriter, dancer, and actress.",
+   "name": "Britney Spears",
+   "year": 1981,
+   "desc": "American singer-songwriter, dancer, and actress",
+   "source": "https://en.wikipedia.org/wiki/December_2",
+   "source_label": "Wikipedia, “December 2”"
+  },
+  "12-03": {
+   "text": "Born today: Nino Rota (1911), Italian pianist, composer, conductor, and academic.",
+   "name": "Nino Rota",
+   "year": 1911,
+   "desc": "Italian pianist, composer, conductor, and academic",
+   "source": "https://en.wikipedia.org/wiki/December_3",
+   "source_label": "Wikipedia, “December 3”"
+  },
+  "12-04": {
+   "text": "Born today: Alex North (1910), American composer and conductor.",
+   "name": "Alex North",
+   "year": 1910,
+   "desc": "American composer and conductor",
+   "source": "https://en.wikipedia.org/wiki/December_4",
+   "source_label": "Wikipedia, “December 4”"
+  },
+  "12-05": {
+   "text": "Born today: Little Richard (1932), American singer-songwriter, pianist, and actor.",
+   "name": "Little Richard",
+   "year": 1932,
+   "desc": "American singer-songwriter, pianist, and actor",
+   "source": "https://en.wikipedia.org/wiki/December_5",
+   "source_label": "Wikipedia, “December 5”"
+  },
+  "12-06": {
+   "text": "Born today: Dave Brubeck (1920), American pianist and composer.",
+   "name": "Dave Brubeck",
+   "year": 1920,
+   "desc": "American pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/December_6",
+   "source_label": "Wikipedia, “December 6”"
+  },
+  "12-07": {
+   "text": "Born today: Pietro Mascagni (1863), Italian composer and conductor.",
+   "name": "Pietro Mascagni",
+   "year": 1863,
+   "desc": "Italian composer and conductor",
+   "source": "https://en.wikipedia.org/wiki/December_7",
+   "source_label": "Wikipedia, “December 7”"
+  },
+  "12-08": {
+   "text": "Born today: Jean Sibelius (1865), Finnish violinist and composer.",
+   "name": "Jean Sibelius",
+   "year": 1865,
+   "desc": "Finnish violinist and composer",
+   "source": "https://en.wikipedia.org/wiki/December_8",
+   "source_label": "Wikipedia, “December 8”"
+  },
+  "12-09": {
+   "text": "Born today: Donny Osmond (1957), American singer-songwriter, dancer, and actor.",
+   "name": "Donny Osmond",
+   "year": 1957,
+   "desc": "American singer-songwriter, dancer, and actor",
+   "source": "https://en.wikipedia.org/wiki/December_9",
+   "source_label": "Wikipedia, “December 9”"
+  },
+  "12-10": {
+   "text": "Born today: Olivier Messiaen (1908), French composer and ornithologist.",
+   "name": "Olivier Messiaen",
+   "year": 1908,
+   "desc": "French composer and ornithologist",
+   "source": "https://en.wikipedia.org/wiki/December_10",
+   "source_label": "Wikipedia, “December 10”"
+  },
+  "12-11": {
+   "text": "Born today: Hector Berlioz (1803), French composer, conductor, and critic.",
+   "name": "Hector Berlioz",
+   "year": 1803,
+   "desc": "French composer, conductor, and critic",
+   "source": "https://en.wikipedia.org/wiki/December_11",
+   "source_label": "Wikipedia, “December 11”"
+  },
+  "12-12": {
+   "text": "Born today: Frank Sinatra (1915), American singer, actor, and producer.",
+   "name": "Frank Sinatra",
+   "year": 1915,
+   "desc": "American singer, actor, and producer",
+   "source": "https://en.wikipedia.org/wiki/December_12",
+   "source_label": "Wikipedia, “December 12”"
+  },
+  "12-13": {
+   "text": "Born today: Taylor Swift (1989), American singer-songwriter.",
+   "name": "Taylor Swift",
+   "year": 1989,
+   "desc": "American singer-songwriter",
+   "source": "https://en.wikipedia.org/wiki/December_13",
+   "source_label": "Wikipedia, “December 13”"
+  },
+  "12-14": {
+   "text": "Born today: Spike Jones (1911), American singer and bandleader.",
+   "name": "Spike Jones",
+   "year": 1911,
+   "desc": "American singer and bandleader",
+   "source": "https://en.wikipedia.org/wiki/December_14",
+   "source_label": "Wikipedia, “December 14”"
+  },
+  "12-15": {
+   "text": "Born today: Stan Kenton (1911), American pianist and composer.",
+   "name": "Stan Kenton",
+   "year": 1911,
+   "desc": "American pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/December_15",
+   "source_label": "Wikipedia, “December 15”"
+  },
+  "12-16": {
+   "text": "Born today: Ludwig van Beethoven (1770), composer.",
+   "name": "Ludwig van Beethoven",
+   "year": 1770,
+   "desc": "composer",
+   "source": "https://en.wikipedia.org/wiki/December_16",
+   "source_label": "Wikipedia, “December 16”"
+  },
+  "12-17": {
+   "text": "Born today: Paul Rodgers (1949), English singer-songwriter and producer.",
+   "name": "Paul Rodgers",
+   "year": 1949,
+   "desc": "English singer-songwriter and producer",
+   "source": "https://en.wikipedia.org/wiki/December_17",
+   "source_label": "Wikipedia, “December 17”"
+  },
+  "12-18": {
+   "text": "Born today: Christina Aguilera (1980), American singer-songwriter, producer, and actress.",
+   "name": "Christina Aguilera",
+   "year": 1980,
+   "desc": "American singer-songwriter, producer, and actress",
+   "source": "https://en.wikipedia.org/wiki/December_18",
+   "source_label": "Wikipedia, “December 18”"
+  },
+  "12-19": {
+   "text": "Born today: Édith Piaf (1915), French singer-songwriter and actress.",
+   "name": "Édith Piaf",
+   "year": 1915,
+   "desc": "French singer-songwriter and actress",
+   "source": "https://en.wikipedia.org/wiki/December_19",
+   "source_label": "Wikipedia, “December 19”"
+  },
+  "12-20": {
+   "text": "Born today: Peter Criss (1945), American singer-songwriter, drummer, and producer.",
+   "name": "Peter Criss",
+   "year": 1945,
+   "desc": "American singer-songwriter, drummer, and producer",
+   "source": "https://en.wikipedia.org/wiki/December_20",
+   "source_label": "Wikipedia, “December 20”"
+  },
+  "12-21": {
+   "text": "Born today: Frank Zappa (1940), American singer-songwriter, guitarist, composer and producer.",
+   "name": "Frank Zappa",
+   "year": 1940,
+   "desc": "American singer-songwriter, guitarist, composer and producer",
+   "source": "https://en.wikipedia.org/wiki/December_21",
+   "source_label": "Wikipedia, “December 21”"
+  },
+  "12-22": {
+   "text": "Born today: Giacomo Puccini (1858), Italian composer and educator.",
+   "name": "Giacomo Puccini",
+   "year": 1858,
+   "desc": "Italian composer and educator",
+   "source": "https://en.wikipedia.org/wiki/December_22",
+   "source_label": "Wikipedia, “December 22”"
+  },
+  "12-23": {
+   "text": "Born today: Eddie Vedder (1964), American singer-songwriter and guitarist.",
+   "name": "Eddie Vedder",
+   "year": 1964,
+   "desc": "American singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/December_23",
+   "source_label": "Wikipedia, “December 23”"
+  },
+  "12-24": {
+   "text": "Born today: Franz Waxman (1906), German-American composer and conductor.",
+   "name": "Franz Waxman",
+   "year": 1906,
+   "desc": "German-American composer and conductor",
+   "source": "https://en.wikipedia.org/wiki/December_24",
+   "source_label": "Wikipedia, “December 24”"
+  },
+  "12-25": {
+   "text": "Born today: Annie Lennox (1954), Scottish singer-songwriter and pianist.",
+   "name": "Annie Lennox",
+   "year": 1954,
+   "desc": "Scottish singer-songwriter and pianist",
+   "source": "https://en.wikipedia.org/wiki/December_25",
+   "source_label": "Wikipedia, “December 25”"
+  },
+  "12-26": {
+   "text": "Born today: Lars Ulrich (1963), Danish-American drummer, songwriter, and producer.",
+   "name": "Lars Ulrich",
+   "year": 1963,
+   "desc": "Danish-American drummer, songwriter, and producer",
+   "source": "https://en.wikipedia.org/wiki/December_26",
+   "source_label": "Wikipedia, “December 26”"
+  },
+  "12-27": {
+   "text": "Born today: Marlene Dietrich (1901), German-American actress and singer.",
+   "name": "Marlene Dietrich",
+   "year": 1901,
+   "desc": "German-American actress and singer",
+   "source": "https://en.wikipedia.org/wiki/December_27",
+   "source_label": "Wikipedia, “December 27”"
+  },
+  "12-28": {
+   "text": "Born today: John Legend (1978), American singer-songwriter, pianist, and actor.",
+   "name": "John Legend",
+   "year": 1978,
+   "desc": "American singer-songwriter, pianist, and actor",
+   "source": "https://en.wikipedia.org/wiki/December_28",
+   "source_label": "Wikipedia, “December 28”"
+  },
+  "12-29": {
+   "text": "Born today: Pablo Casals (1876), Catalan cellist and conductor.",
+   "name": "Pablo Casals",
+   "year": 1876,
+   "desc": "Catalan cellist and conductor",
+   "source": "https://en.wikipedia.org/wiki/December_29",
+   "source_label": "Wikipedia, “December 29”"
+  },
+  "12-30": {
+   "text": "Born today: Dmitry Kabalevsky (1904), Russian composer and academic.",
+   "name": "Dmitry Kabalevsky",
+   "year": 1904,
+   "desc": "Russian composer and academic",
+   "source": "https://en.wikipedia.org/wiki/December_30",
+   "source_label": "Wikipedia, “December 30”"
+  },
+  "12-31": {
+   "text": "Born today: Odetta (1930), American singer-songwriter, guitarist, and actress.",
+   "name": "Odetta",
+   "year": 1930,
+   "desc": "American singer-songwriter, guitarist, and actress",
+   "source": "https://en.wikipedia.org/wiki/December_31",
+   "source_label": "Wikipedia, “December 31”"
+  },
+  "01-01": {
+   "text": "Born today: Milt Jackson (1923), American jazz vibraphonist and composer.",
+   "name": "Milt Jackson",
+   "year": 1923,
+   "desc": "American jazz vibraphonist and composer",
+   "source": "https://en.wikipedia.org/wiki/January_1",
+   "source_label": "Wikipedia, “January 1”"
+  },
+  "01-02": {
+   "text": "Born today: Mily Balakirev (1837), Russian pianist and composer.",
+   "name": "Mily Balakirev",
+   "year": 1837,
+   "desc": "Russian pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/January_2",
+   "source_label": "Wikipedia, “January 2”"
+  },
+  "01-03": {
+   "text": "Born today: George Martin (1926), English composer, conductor, and producer.",
+   "name": "George Martin",
+   "year": 1926,
+   "desc": "English composer, conductor, and producer",
+   "source": "https://en.wikipedia.org/wiki/January_3",
+   "source_label": "Wikipedia, “January 3”"
+  },
+  "01-04": {
+   "text": "Born today: Giovanni Battista Pergolesi (1710), Italian composer, violinist, and organist.",
+   "name": "Giovanni Battista Pergolesi",
+   "year": 1710,
+   "desc": "Italian composer, violinist, and organist",
+   "source": "https://en.wikipedia.org/wiki/January_4",
+   "source_label": "Wikipedia, “January 4”"
+  },
+  "01-05": {
+   "text": "Born today: Alfred Brendel (1931), Austrian pianist, poet, and author.",
+   "name": "Alfred Brendel",
+   "year": 1931,
+   "desc": "Austrian pianist, poet, and author",
+   "source": "https://en.wikipedia.org/wiki/January_5",
+   "source_label": "Wikipedia, “January 5”"
+  },
+  "01-06": {
+   "text": "Born today: Alexander Scriabin (1872), Russian pianist and composer.",
+   "name": "Alexander Scriabin",
+   "year": 1872,
+   "desc": "Russian pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/January_6",
+   "source_label": "Wikipedia, “January 6”"
+  },
+  "01-07": {
+   "text": "Born today: Francis Poulenc (1899), French pianist and composer.",
+   "name": "Francis Poulenc",
+   "year": 1899,
+   "desc": "French pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/January_7",
+   "source_label": "Wikipedia, “January 7”"
+  },
+  "01-08": {
+   "text": "Born today: Elvis Presley (1935), American singer, guitarist, and actor.",
+   "name": "Elvis Presley",
+   "year": 1935,
+   "desc": "American singer, guitarist, and actor",
+   "source": "https://en.wikipedia.org/wiki/January_8",
+   "source_label": "Wikipedia, “January 8”"
+  },
+  "01-09": {
+   "text": "Born today: Joan Baez (1941), American singer-songwriter, guitarist and activist.",
+   "name": "Joan Baez",
+   "year": 1941,
+   "desc": "American singer-songwriter, guitarist and activist",
+   "source": "https://en.wikipedia.org/wiki/January_9",
+   "source_label": "Wikipedia, “January 9”"
+  },
+  "01-10": {
+   "text": "Born today: Rod Stewart (1945), British singer-songwriter.",
+   "name": "Rod Stewart",
+   "year": 1945,
+   "desc": "British singer-songwriter",
+   "source": "https://en.wikipedia.org/wiki/January_10",
+   "source_label": "Wikipedia, “January 10”"
+  },
+  "01-11": {
+   "text": "Born today: Mary J. Blige (1971), American singer-songwriter, producer, and actress.",
+   "name": "Mary J. Blige",
+   "year": 1971,
+   "desc": "American singer-songwriter, producer, and actress",
+   "source": "https://en.wikipedia.org/wiki/January_11",
+   "source_label": "Wikipedia, “January 11”"
+  },
+  "01-12": {
+   "text": "Born today: Melanie C (1974), English singer-songwriter and actress.",
+   "name": "Melanie C",
+   "year": 1974,
+   "desc": "English singer-songwriter and actress",
+   "source": "https://en.wikipedia.org/wiki/January_12",
+   "source_label": "Wikipedia, “January 12”"
+  },
+  "01-13": {
+   "text": "Born today: Joe Pass (1929), American guitarist and composer.",
+   "name": "Joe Pass",
+   "year": 1929,
+   "desc": "American guitarist and composer",
+   "source": "https://en.wikipedia.org/wiki/January_13",
+   "source_label": "Wikipedia, “January 13”"
+  },
+  "01-14": {
+   "text": "Born today: Dave Grohl (1969), American singer-songwriter, guitarist, and drummer.",
+   "name": "Dave Grohl",
+   "year": 1969,
+   "desc": "American singer-songwriter, guitarist, and drummer",
+   "source": "https://en.wikipedia.org/wiki/January_14",
+   "source_label": "Wikipedia, “January 14”"
+  },
+  "01-15": {
+   "text": "Born today: Gene Krupa (1909), American drummer, composer, and actor.",
+   "name": "Gene Krupa",
+   "year": 1909,
+   "desc": "American drummer, composer, and actor",
+   "source": "https://en.wikipedia.org/wiki/January_15",
+   "source_label": "Wikipedia, “January 15”"
+  },
+  "01-16": {
+   "text": "Born today: Ethel Merman (1908), American actress and singer.",
+   "name": "Ethel Merman",
+   "year": 1908,
+   "desc": "American actress and singer",
+   "source": "https://en.wikipedia.org/wiki/January_16",
+   "source_label": "Wikipedia, “January 16”"
+  },
+  "01-17": {
+   "text": "Born today: Eartha Kitt (1927), American actress and singer.",
+   "name": "Eartha Kitt",
+   "year": 1927,
+   "desc": "American actress and singer",
+   "source": "https://en.wikipedia.org/wiki/January_17",
+   "source_label": "Wikipedia, “January 17”"
+  },
+  "01-18": {
+   "text": "Born today: César Cui (1835), Russian general, composer, and critic.",
+   "name": "César Cui",
+   "year": 1835,
+   "desc": "Russian general, composer, and critic",
+   "source": "https://en.wikipedia.org/wiki/January_18",
+   "source_label": "Wikipedia, “January 18”"
+  },
+  "01-19": {
+   "text": "Born today: Dolly Parton (1946), American singer-songwriter and actress.",
+   "name": "Dolly Parton",
+   "year": 1946,
+   "desc": "American singer-songwriter and actress",
+   "source": "https://en.wikipedia.org/wiki/January_19",
+   "source_label": "Wikipedia, “January 19”"
+  },
+  "01-20": {
+   "text": "Born today: Lead Belly (1888), American folk/blues musician and songwriter.",
+   "name": "Lead Belly",
+   "year": 1888,
+   "desc": "American folk/blues musician and songwriter",
+   "source": "https://en.wikipedia.org/wiki/January_20",
+   "source_label": "Wikipedia, “January 20”"
+  },
+  "01-21": {
+   "text": "Born today: Plácido Domingo (1941), Spanish tenor and conductor.",
+   "name": "Plácido Domingo",
+   "year": 1941,
+   "desc": "Spanish tenor and conductor",
+   "source": "https://en.wikipedia.org/wiki/January_21",
+   "source_label": "Wikipedia, “January 21”"
+  },
+  "01-22": {
+   "text": "Born today: Sam Cooke (1931), American singer-songwriter.",
+   "name": "Sam Cooke",
+   "year": 1931,
+   "desc": "American singer-songwriter",
+   "source": "https://en.wikipedia.org/wiki/January_22",
+   "source_label": "Wikipedia, “January 22”"
+  },
+  "01-23": {
+   "text": "Born today: Django Reinhardt (1910), Belgian guitarist and composer.",
+   "name": "Django Reinhardt",
+   "year": 1910,
+   "desc": "Belgian guitarist and composer",
+   "source": "https://en.wikipedia.org/wiki/January_23",
+   "source_label": "Wikipedia, “January 23”"
+  },
+  "01-24": {
+   "text": "Born today: Neil Diamond (1941), American singer-songwriter and guitarist.",
+   "name": "Neil Diamond",
+   "year": 1941,
+   "desc": "American singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/January_24",
+   "source_label": "Wikipedia, “January 24”"
+  },
+  "01-25": {
+   "text": "Born today: Alicia Keys (1981), American singer-songwriter, pianist, and actress.",
+   "name": "Alicia Keys",
+   "year": 1981,
+   "desc": "American singer-songwriter, pianist, and actress",
+   "source": "https://en.wikipedia.org/wiki/January_25",
+   "source_label": "Wikipedia, “January 25”"
+  },
+  "01-26": {
+   "text": "Born today: Eddie Van Halen (1955), Dutch-American guitarist, songwriter, and producer.",
+   "name": "Eddie Van Halen",
+   "year": 1955,
+   "desc": "Dutch-American guitarist, songwriter, and producer",
+   "source": "https://en.wikipedia.org/wiki/January_26",
+   "source_label": "Wikipedia, “January 26”"
+  },
+  "01-27": {
+   "text": "Born today: Wolfgang Amadeus Mozart (1756), Austrian pianist and composer.",
+   "name": "Wolfgang Amadeus Mozart",
+   "year": 1756,
+   "desc": "Austrian pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/January_27",
+   "source_label": "Wikipedia, “January 27”"
+  },
+  "01-28": {
+   "text": "Born today: Arthur Rubinstein (1887), Polish-American pianist and educator.",
+   "name": "Arthur Rubinstein",
+   "year": 1887,
+   "desc": "Polish-American pianist and educator",
+   "source": "https://en.wikipedia.org/wiki/January_28",
+   "source_label": "Wikipedia, “January 28”"
+  },
+  "01-29": {
+   "text": "Born today: Daniel Auber (1782), French composer.",
+   "name": "Daniel Auber",
+   "year": 1782,
+   "desc": "French composer",
+   "source": "https://en.wikipedia.org/wiki/January_29",
+   "source_label": "Wikipedia, “January 29”"
+  },
+  "01-30": {
+   "text": "Born today: Phil Collins (1951), English drummer, singer-songwriter, producer, and actor.",
+   "name": "Phil Collins",
+   "year": 1951,
+   "desc": "English drummer, singer-songwriter, producer, and actor",
+   "source": "https://en.wikipedia.org/wiki/January_30",
+   "source_label": "Wikipedia, “January 30”"
+  },
+  "01-31": {
+   "text": "Born today: Franz Schubert (1797), Austrian pianist and composer.",
+   "name": "Franz Schubert",
+   "year": 1797,
+   "desc": "Austrian pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/January_31",
+   "source_label": "Wikipedia, “January 31”"
+  },
+  "02-01": {
+   "text": "Born today: Harry Styles (1994), English singer-songwriter and actor.",
+   "name": "Harry Styles",
+   "year": 1994,
+   "desc": "English singer-songwriter and actor",
+   "source": "https://en.wikipedia.org/wiki/February_1",
+   "source_label": "Wikipedia, “February 1”"
+  },
+  "02-02": {
+   "text": "Born today: Shakira (1977), Colombian singer-songwriter, producer, and actress.",
+   "name": "Shakira",
+   "year": 1977,
+   "desc": "Colombian singer-songwriter, producer, and actress",
+   "source": "https://en.wikipedia.org/wiki/February_2",
+   "source_label": "Wikipedia, “February 2”"
+  },
+  "02-03": {
+   "text": "Born today: Felix Mendelssohn (1809), German pianist, composer, and conductor.",
+   "name": "Felix Mendelssohn",
+   "year": 1809,
+   "desc": "German pianist, composer, and conductor",
+   "source": "https://en.wikipedia.org/wiki/February_3",
+   "source_label": "Wikipedia, “February 3”"
+  },
+  "02-04": {
+   "text": "Born today: Jonathan Larson (1960), American lyricist, composer, and playwright.",
+   "name": "Jonathan Larson",
+   "year": 1960,
+   "desc": "American lyricist, composer, and playwright",
+   "source": "https://en.wikipedia.org/wiki/February_4",
+   "source_label": "Wikipedia, “February 4”"
+  },
+  "02-05": {
+   "text": "Born today: Ole Bull (1810), Norwegian violinist and composer.",
+   "name": "Ole Bull",
+   "year": 1810,
+   "desc": "Norwegian violinist and composer",
+   "source": "https://en.wikipedia.org/wiki/February_5",
+   "source_label": "Wikipedia, “February 5”"
+  },
+  "02-06": {
+   "text": "Born today: Bob Marley (1945), Jamaican singer-songwriter and cultural icon.",
+   "name": "Bob Marley",
+   "year": 1945,
+   "desc": "Jamaican singer-songwriter and cultural icon",
+   "source": "https://en.wikipedia.org/wiki/February_6",
+   "source_label": "Wikipedia, “February 6”"
+  },
+  "02-07": {
+   "text": "Born today: Garth Brooks (1962), American singer-songwriter and guitarist.",
+   "name": "Garth Brooks",
+   "year": 1962,
+   "desc": "American singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/February_7",
+   "source_label": "Wikipedia, “February 7”"
+  },
+  "02-08": {
+   "text": "Born today: John Williams (1932), American pianist, composer, and conductor.",
+   "name": "John Williams",
+   "year": 1932,
+   "desc": "American pianist, composer, and conductor",
+   "source": "https://en.wikipedia.org/wiki/February_8",
+   "source_label": "Wikipedia, “February 8”"
+  },
+  "02-09": {
+   "text": "Born today: Carole King (1942), American singer-songwriter and pianist.",
+   "name": "Carole King",
+   "year": 1942,
+   "desc": "American singer-songwriter and pianist",
+   "source": "https://en.wikipedia.org/wiki/February_9",
+   "source_label": "Wikipedia, “February 9”"
+  },
+  "02-10": {
+   "text": "Born today: Jerry Goldsmith (1929), American composer and conductor.",
+   "name": "Jerry Goldsmith",
+   "year": 1929,
+   "desc": "American composer and conductor",
+   "source": "https://en.wikipedia.org/wiki/February_10",
+   "source_label": "Wikipedia, “February 10”"
+  },
+  "02-11": {
+   "text": "Born today: Sheryl Crow (1962), American singer-songwriter and guitarist.",
+   "name": "Sheryl Crow",
+   "year": 1962,
+   "desc": "American singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/February_11",
+   "source_label": "Wikipedia, “February 11”"
+  },
+  "02-12": {
+   "text": "Born today: Ray Manzarek (1939), American singer-songwriter, keyboard player, and producer.",
+   "name": "Ray Manzarek",
+   "year": 1939,
+   "desc": "American singer-songwriter, keyboard player, and producer",
+   "source": "https://en.wikipedia.org/wiki/February_12",
+   "source_label": "Wikipedia, “February 12”"
+  },
+  "02-13": {
+   "text": "Born today: Peter Gabriel (1950), English singer-songwriter and musician.",
+   "name": "Peter Gabriel",
+   "year": 1950,
+   "desc": "English singer-songwriter and musician",
+   "source": "https://en.wikipedia.org/wiki/February_13",
+   "source_label": "Wikipedia, “February 13”"
+  },
+  "02-14": {
+   "text": "Born today: Rob Thomas (1972), American singer-songwriter.",
+   "name": "Rob Thomas",
+   "year": 1972,
+   "desc": "American singer-songwriter",
+   "source": "https://en.wikipedia.org/wiki/February_14",
+   "source_label": "Wikipedia, “February 14”"
+  },
+  "02-15": {
+   "text": "Born today: Harold Arlen (1905), American composer.",
+   "name": "Harold Arlen",
+   "year": 1905,
+   "desc": "American composer",
+   "source": "https://en.wikipedia.org/wiki/February_15",
+   "source_label": "Wikipedia, “February 15”"
+  },
+  "02-16": {
+   "text": "Born today: The Weeknd (1990), Canadian singer-songwriter and producer.",
+   "name": "The Weeknd",
+   "year": 1990,
+   "desc": "Canadian singer-songwriter and producer",
+   "source": "https://en.wikipedia.org/wiki/February_16",
+   "source_label": "Wikipedia, “February 16”"
+  },
+  "02-17": {
+   "text": "Born today: Ed Sheeran (1991), English singer-songwriter, guitarist, and producer.",
+   "name": "Ed Sheeran",
+   "year": 1991,
+   "desc": "English singer-songwriter, guitarist, and producer",
+   "source": "https://en.wikipedia.org/wiki/February_17",
+   "source_label": "Wikipedia, “February 17”"
+  },
+  "02-18": {
+   "text": "Born today: Randy Crawford (1952), American jazz and R&B singer.",
+   "name": "Randy Crawford",
+   "year": 1952,
+   "desc": "American jazz and R&B singer",
+   "source": "https://en.wikipedia.org/wiki/February_18",
+   "source_label": "Wikipedia, “February 18”"
+  },
+  "02-19": {
+   "text": "Born today: Luigi Boccherini (1743), Italian cellist and composer.",
+   "name": "Luigi Boccherini",
+   "year": 1743,
+   "desc": "Italian cellist and composer",
+   "source": "https://en.wikipedia.org/wiki/February_19",
+   "source_label": "Wikipedia, “February 19”"
+  },
+  "02-20": {
+   "text": "Born today: Rihanna (1988), Barbadian singer, songwriter, businesswoman, and actress.",
+   "name": "Rihanna",
+   "year": 1988,
+   "desc": "Barbadian singer, songwriter, businesswoman, and actress",
+   "source": "https://en.wikipedia.org/wiki/February_20",
+   "source_label": "Wikipedia, “February 20”"
+  },
+  "02-21": {
+   "text": "Born today: Nina Simone (1933), American singer-songwriter and pianist.",
+   "name": "Nina Simone",
+   "year": 1933,
+   "desc": "American singer-songwriter and pianist",
+   "source": "https://en.wikipedia.org/wiki/February_21",
+   "source_label": "Wikipedia, “February 21”"
+  },
+  "02-22": {
+   "text": "Born today: Lea Salonga (1971), Filipino actress and singer.",
+   "name": "Lea Salonga",
+   "year": 1971,
+   "desc": "Filipino actress and singer",
+   "source": "https://en.wikipedia.org/wiki/February_22",
+   "source_label": "Wikipedia, “February 22”"
+  },
+  "02-23": {
+   "text": "Born today: George Frideric Handel (1685), German-English organist and composer.",
+   "name": "George Frideric Handel",
+   "year": 1685,
+   "desc": "German-English organist and composer",
+   "source": "https://en.wikipedia.org/wiki/February_23",
+   "source_label": "Wikipedia, “February 23”"
+  },
+  "02-24": {
+   "text": "Born today: Michel Legrand (1932), French pianist, composer, and conductor.",
+   "name": "Michel Legrand",
+   "year": 1932,
+   "desc": "French pianist, composer, and conductor",
+   "source": "https://en.wikipedia.org/wiki/February_24",
+   "source_label": "Wikipedia, “February 24”"
+  },
+  "02-25": {
+   "text": "Born today: George Harrison (1943), English singer-songwriter, guitarist and film producer.",
+   "name": "George Harrison",
+   "year": 1943,
+   "desc": "English singer-songwriter, guitarist and film producer",
+   "source": "https://en.wikipedia.org/wiki/February_25",
+   "source_label": "Wikipedia, “February 25”"
+  },
+  "02-26": {
+   "text": "Born today: Fats Domino (1928), American singer-songwriter and pianist.",
+   "name": "Fats Domino",
+   "year": 1928,
+   "desc": "American singer-songwriter and pianist",
+   "source": "https://en.wikipedia.org/wiki/February_26",
+   "source_label": "Wikipedia, “February 26”"
+  },
+  "02-27": {
+   "text": "Born today: Marian Anderson (1897), American singer.",
+   "name": "Marian Anderson",
+   "year": 1897,
+   "desc": "American singer",
+   "source": "https://en.wikipedia.org/wiki/February_27",
+   "source_label": "Wikipedia, “February 27”"
+  },
+  "02-28": {
+   "text": "Born today: Bernadette Peters (1948), American actress, singer, and author.",
+   "name": "Bernadette Peters",
+   "year": 1948,
+   "desc": "American actress, singer, and author",
+   "source": "https://en.wikipedia.org/wiki/February_28",
+   "source_label": "Wikipedia, “February 28”"
+  },
+  "02-29": {
+   "text": "Born today: Gioachino Rossini (1792), Italian composer.",
+   "name": "Gioachino Rossini",
+   "year": 1792,
+   "desc": "Italian composer",
+   "source": "https://en.wikipedia.org/wiki/February_29",
+   "source_label": "Wikipedia, “February 29”"
+  },
+  "03-01": {
+   "text": "Born today: Frédéric Chopin (1810), Polish pianist and composer.",
+   "name": "Frédéric Chopin",
+   "year": 1810,
+   "desc": "Polish pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/March_1",
+   "source_label": "Wikipedia, “March 1”"
+  },
+  "03-02": {
+   "text": "Born today: Bedřich Smetana (1824), Czech pianist and composer.",
+   "name": "Bedřich Smetana",
+   "year": 1824,
+   "desc": "Czech pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/March_2",
+   "source_label": "Wikipedia, “March 2”"
+  },
+  "03-03": {
+   "text": "Born today: Camila Cabello (1997), Cuban-American singer-songwriter and actress.",
+   "name": "Camila Cabello",
+   "year": 1997,
+   "desc": "Cuban-American singer-songwriter and actress",
+   "source": "https://en.wikipedia.org/wiki/March_3",
+   "source_label": "Wikipedia, “March 3”"
+  },
+  "03-04": {
+   "text": "Born today: Antonio Vivaldi (1678), Italian violinist and composer.",
+   "name": "Antonio Vivaldi",
+   "year": 1678,
+   "desc": "Italian violinist and composer",
+   "source": "https://en.wikipedia.org/wiki/March_4",
+   "source_label": "Wikipedia, “March 4”"
+  },
+  "03-05": {
+   "text": "Born today: Elaine Paige (1948), English singer and actress.",
+   "name": "Elaine Paige",
+   "year": 1948,
+   "desc": "English singer and actress",
+   "source": "https://en.wikipedia.org/wiki/March_5",
+   "source_label": "Wikipedia, “March 5”"
+  },
+  "03-06": {
+   "text": "Born today: David Gilmour (1946), English guitarist and singer-songwriter.",
+   "name": "David Gilmour",
+   "year": 1946,
+   "desc": "English guitarist and singer-songwriter",
+   "source": "https://en.wikipedia.org/wiki/March_6",
+   "source_label": "Wikipedia, “March 6”"
+  },
+  "03-07": {
+   "text": "Born today: Maurice Ravel (1875), French pianist, composer, and conductor.",
+   "name": "Maurice Ravel",
+   "year": 1875,
+   "desc": "French pianist, composer, and conductor",
+   "source": "https://en.wikipedia.org/wiki/March_7",
+   "source_label": "Wikipedia, “March 7”"
+  },
+  "03-08": {
+   "text": "Born today: Carl Philipp Emanuel Bach (1714), German pianist and composer.",
+   "name": "Carl Philipp Emanuel Bach",
+   "year": 1714,
+   "desc": "German pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/March_8",
+   "source_label": "Wikipedia, “March 8”"
+  },
+  "03-09": {
+   "text": "Born today: Samuel Barber (1910), American pianist and composer.",
+   "name": "Samuel Barber",
+   "year": 1910,
+   "desc": "American pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/March_9",
+   "source_label": "Wikipedia, “March 9”"
+  },
+  "03-10": {
+   "text": "Born today: Carrie Underwood (1983), American singer-songwriter.",
+   "name": "Carrie Underwood",
+   "year": 1983,
+   "desc": "American singer-songwriter",
+   "source": "https://en.wikipedia.org/wiki/March_10",
+   "source_label": "Wikipedia, “March 10”"
+  },
+  "03-11": {
+   "text": "Born today: Astor Piazzolla (1921), Argentine tango composer and bandoneon player.",
+   "name": "Astor Piazzolla",
+   "year": 1921,
+   "desc": "Argentine tango composer and bandoneon player",
+   "source": "https://en.wikipedia.org/wiki/March_11",
+   "source_label": "Wikipedia, “March 11”"
+  },
+  "03-12": {
+   "text": "Born today: Liza Minnelli (1946), American actress, singer and dancer.",
+   "name": "Liza Minnelli",
+   "year": 1946,
+   "desc": "American actress, singer and dancer",
+   "source": "https://en.wikipedia.org/wiki/March_12",
+   "source_label": "Wikipedia, “March 12”"
+  },
+  "03-13": {
+   "text": "Born today: Hugo Wolf (1860), Slovene-Austrian composer.",
+   "name": "Hugo Wolf",
+   "year": 1860,
+   "desc": "Slovene-Austrian composer",
+   "source": "https://en.wikipedia.org/wiki/March_13",
+   "source_label": "Wikipedia, “March 13”"
+  },
+  "03-14": {
+   "text": "Born today: Johann Strauss I (1804), Austrian composer and conductor.",
+   "name": "Johann Strauss I",
+   "year": 1804,
+   "desc": "Austrian composer and conductor",
+   "source": "https://en.wikipedia.org/wiki/March_14",
+   "source_label": "Wikipedia, “March 14”"
+  },
+  "03-15": {
+   "text": "Born today: Ry Cooder (1947), American singer-songwriter and guitarist.",
+   "name": "Ry Cooder",
+   "year": 1947,
+   "desc": "American singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/March_15",
+   "source_label": "Wikipedia, “March 15”"
+  },
+  "03-16": {
+   "text": "Born today: Nancy Wilson (1954), American singer-songwriter, guitarist, producer, and actress.",
+   "name": "Nancy Wilson",
+   "year": 1954,
+   "desc": "American singer-songwriter, guitarist, producer, and actress",
+   "source": "https://en.wikipedia.org/wiki/March_16",
+   "source_label": "Wikipedia, “March 16”"
+  },
+  "03-17": {
+   "text": "Born today: Nat King Cole (1919), American singer, pianist, and television host.",
+   "name": "Nat King Cole",
+   "year": 1919,
+   "desc": "American singer, pianist, and television host",
+   "source": "https://en.wikipedia.org/wiki/March_17",
+   "source_label": "Wikipedia, “March 17”"
+  },
+  "03-18": {
+   "text": "Born today: Nikolai Rimsky-Korsakov (1844), Russian composer and academic.",
+   "name": "Nikolai Rimsky-Korsakov",
+   "year": 1844,
+   "desc": "Russian composer and academic",
+   "source": "https://en.wikipedia.org/wiki/March_18",
+   "source_label": "Wikipedia, “March 18”"
+  },
+  "03-19": {
+   "text": "Born today: Max Reger (1873), German pianist, composer, and conductor.",
+   "name": "Max Reger",
+   "year": 1873,
+   "desc": "German pianist, composer, and conductor",
+   "source": "https://en.wikipedia.org/wiki/March_19",
+   "source_label": "Wikipedia, “March 19”"
+  },
+  "03-20": {
+   "text": "Born today: Sister Rosetta Tharpe (1915), American singer-songwriter and guitarist.",
+   "name": "Sister Rosetta Tharpe",
+   "year": 1915,
+   "desc": "American singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/March_20",
+   "source_label": "Wikipedia, “March 20”"
+  },
+  "03-21": {
+   "text": "Born today: Johann Sebastian Bach (1685), German Baroque composer and musician.",
+   "name": "Johann Sebastian Bach",
+   "year": 1685,
+   "desc": "German Baroque composer and musician",
+   "source": "https://en.wikipedia.org/wiki/March_21",
+   "source_label": "Wikipedia, “March 21”"
+  },
+  "03-22": {
+   "text": "Born today: Andrew Lloyd Webber (1948), English composer and director.",
+   "name": "Andrew Lloyd Webber",
+   "year": 1948,
+   "desc": "English composer and director",
+   "source": "https://en.wikipedia.org/wiki/March_22",
+   "source_label": "Wikipedia, “March 22”"
+  },
+  "03-23": {
+   "text": "Born today: Chaka Khan (1953), American singer-songwriter.",
+   "name": "Chaka Khan",
+   "year": 1953,
+   "desc": "American singer-songwriter",
+   "source": "https://en.wikipedia.org/wiki/March_23",
+   "source_label": "Wikipedia, “March 23”"
+  },
+  "03-24": {
+   "text": "Born today: Fanny Crosby (1820), American poet and composer.",
+   "name": "Fanny Crosby",
+   "year": 1820,
+   "desc": "American poet and composer",
+   "source": "https://en.wikipedia.org/wiki/March_24",
+   "source_label": "Wikipedia, “March 24”"
+  },
+  "03-25": {
+   "text": "Born today: Aretha Franklin (1942), American singer-songwriter and pianist.",
+   "name": "Aretha Franklin",
+   "year": 1942,
+   "desc": "American singer-songwriter and pianist",
+   "source": "https://en.wikipedia.org/wiki/March_25",
+   "source_label": "Wikipedia, “March 25”"
+  },
+  "03-26": {
+   "text": "Born today: Diana Ross (1944), American singer-songwriter, producer, and actress.",
+   "name": "Diana Ross",
+   "year": 1944,
+   "desc": "American singer-songwriter, producer, and actress",
+   "source": "https://en.wikipedia.org/wiki/March_26",
+   "source_label": "Wikipedia, “March 26”"
+  },
+  "03-27": {
+   "text": "Born today: Mariah Carey (1969), American singer-songwriter, producer, and actress.",
+   "name": "Mariah Carey",
+   "year": 1969,
+   "desc": "American singer-songwriter, producer, and actress",
+   "source": "https://en.wikipedia.org/wiki/March_27",
+   "source_label": "Wikipedia, “March 27”"
+  },
+  "03-28": {
+   "text": "Born today: Reba McEntire (1955), American singer-songwriter and actress.",
+   "name": "Reba McEntire",
+   "year": 1955,
+   "desc": "American singer-songwriter and actress",
+   "source": "https://en.wikipedia.org/wiki/March_28",
+   "source_label": "Wikipedia, “March 28”"
+  },
+  "03-29": {
+   "text": "Born today: Vangelis (1943), Greek keyboard player and songwriter.",
+   "name": "Vangelis",
+   "year": 1943,
+   "desc": "Greek keyboard player and songwriter",
+   "source": "https://en.wikipedia.org/wiki/March_29",
+   "source_label": "Wikipedia, “March 29”"
+  },
+  "03-30": {
+   "text": "Born today: Celine Dion (1968), Canadian singer-songwriter.",
+   "name": "Celine Dion",
+   "year": 1968,
+   "desc": "Canadian singer-songwriter",
+   "source": "https://en.wikipedia.org/wiki/March_30",
+   "source_label": "Wikipedia, “March 30”"
+  },
+  "03-31": {
+   "text": "Born today: Joseph Haydn (1732), Austrian pianist and composer.",
+   "name": "Joseph Haydn",
+   "year": 1732,
+   "desc": "Austrian pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/March_31",
+   "source_label": "Wikipedia, “March 31”"
+  },
+  "04-01": {
+   "text": "Born today: Sergei Rachmaninoff (1873), Russian pianist, composer, and conductor.",
+   "name": "Sergei Rachmaninoff",
+   "year": 1873,
+   "desc": "Russian pianist, composer, and conductor",
+   "source": "https://en.wikipedia.org/wiki/April_1",
+   "source_label": "Wikipedia, “April 1”"
+  },
+  "04-02": {
+   "text": "Born today: Marvin Gaye (1939), American singer-songwriter.",
+   "name": "Marvin Gaye",
+   "year": 1939,
+   "desc": "American singer-songwriter",
+   "source": "https://en.wikipedia.org/wiki/April_2",
+   "source_label": "Wikipedia, “April 2”"
+  },
+  "04-03": {
+   "text": "Born today: Doris Day (1922), American singer and actress.",
+   "name": "Doris Day",
+   "year": 1922,
+   "desc": "American singer and actress",
+   "source": "https://en.wikipedia.org/wiki/April_3",
+   "source_label": "Wikipedia, “April 3”"
+  },
+  "04-04": {
+   "text": "Born today: Elmer Bernstein (1922), American composer and conductor.",
+   "name": "Elmer Bernstein",
+   "year": 1922,
+   "desc": "American composer and conductor",
+   "source": "https://en.wikipedia.org/wiki/April_4",
+   "source_label": "Wikipedia, “April 4”"
+  },
+  "04-05": {
+   "text": "Born today: Agnetha Fältskog (1950), Swedish singer-songwriter and producer.",
+   "name": "Agnetha Fältskog",
+   "year": 1950,
+   "desc": "Swedish singer-songwriter and producer",
+   "source": "https://en.wikipedia.org/wiki/April_5",
+   "source_label": "Wikipedia, “April 5”"
+  },
+  "04-06": {
+   "text": "Born today: Merle Haggard (1937), American singer-songwriter and guitarist.",
+   "name": "Merle Haggard",
+   "year": 1937,
+   "desc": "American singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/April_6",
+   "source_label": "Wikipedia, “April 6”"
+  },
+  "04-07": {
+   "text": "Born today: Billie Holiday (1915), American singer-songwriter and actress.",
+   "name": "Billie Holiday",
+   "year": 1915,
+   "desc": "American singer-songwriter and actress",
+   "source": "https://en.wikipedia.org/wiki/April_7",
+   "source_label": "Wikipedia, “April 7”"
+  },
+  "04-08": {
+   "text": "Born today: Giuseppe Tartini (1692), Italian violinist and composer.",
+   "name": "Giuseppe Tartini",
+   "year": 1692,
+   "desc": "Italian violinist and composer",
+   "source": "https://en.wikipedia.org/wiki/April_8",
+   "source_label": "Wikipedia, “April 8”"
+  },
+  "04-09": {
+   "text": "Born today: Carl Perkins (1932), American singer-songwriter and guitarist.",
+   "name": "Carl Perkins",
+   "year": 1932,
+   "desc": "American singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/April_9",
+   "source_label": "Wikipedia, “April 9”"
+  },
+  "04-10": {
+   "text": "Born today: Mandy Moore (1984), American singer-songwriter and actress.",
+   "name": "Mandy Moore",
+   "year": 1984,
+   "desc": "American singer-songwriter and actress",
+   "source": "https://en.wikipedia.org/wiki/April_10",
+   "source_label": "Wikipedia, “April 10”"
+  },
+  "04-11": {
+   "text": "Born today: Joss Stone (1987), English singer-songwriter and actress.",
+   "name": "Joss Stone",
+   "year": 1987,
+   "desc": "English singer-songwriter and actress",
+   "source": "https://en.wikipedia.org/wiki/April_11",
+   "source_label": "Wikipedia, “April 11”"
+  },
+  "04-12": {
+   "text": "Born today: Herbie Hancock (1940), American pianist, composer, and bandleader.",
+   "name": "Herbie Hancock",
+   "year": 1940,
+   "desc": "American pianist, composer, and bandleader",
+   "source": "https://en.wikipedia.org/wiki/April_12",
+   "source_label": "Wikipedia, “April 12”"
+  },
+  "04-13": {
+   "text": "Born today: Al Green (1946), American singer-songwriter, producer, and pastor.",
+   "name": "Al Green",
+   "year": 1946,
+   "desc": "American singer-songwriter, producer, and pastor",
+   "source": "https://en.wikipedia.org/wiki/April_13",
+   "source_label": "Wikipedia, “April 13”"
+  },
+  "04-14": {
+   "text": "Born today: Loretta Lynn (1932), American singer-songwriter and musician.",
+   "name": "Loretta Lynn",
+   "year": 1932,
+   "desc": "American singer-songwriter and musician",
+   "source": "https://en.wikipedia.org/wiki/April_14",
+   "source_label": "Wikipedia, “April 14”"
+  },
+  "04-15": {
+   "text": "Born today: Chris Stapleton (1978), American country singer-songwriter and guitarist.",
+   "name": "Chris Stapleton",
+   "year": 1978,
+   "desc": "American country singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/April_15",
+   "source_label": "Wikipedia, “April 15”"
+  },
+  "04-16": {
+   "text": "Born today: Henry Mancini (1924), American composer and conductor.",
+   "name": "Henry Mancini",
+   "year": 1924,
+   "desc": "American composer and conductor",
+   "source": "https://en.wikipedia.org/wiki/April_16",
+   "source_label": "Wikipedia, “April 16”"
+  },
+  "04-17": {
+   "text": "Born today: Victoria Beckham (1974), English singer and fashion designer.",
+   "name": "Victoria Beckham",
+   "year": 1974,
+   "desc": "English singer and fashion designer",
+   "source": "https://en.wikipedia.org/wiki/April_17",
+   "source_label": "Wikipedia, “April 17”"
+  },
+  "04-18": {
+   "text": "Born today: Miklós Rózsa (1907), Hungarian-American composer and conductor.",
+   "name": "Miklós Rózsa",
+   "year": 1907,
+   "desc": "Hungarian-American composer and conductor",
+   "source": "https://en.wikipedia.org/wiki/April_18",
+   "source_label": "Wikipedia, “April 18”"
+  },
+  "04-19": {
+   "text": "Born today: Germaine Tailleferre (1892), French composer and educator.",
+   "name": "Germaine Tailleferre",
+   "year": 1892,
+   "desc": "French composer and educator",
+   "source": "https://en.wikipedia.org/wiki/April_19",
+   "source_label": "Wikipedia, “April 19”"
+  },
+  "04-20": {
+   "text": "Born today: Lionel Hampton (1908), American vibraphone player, pianist, bandleader, and actor.",
+   "name": "Lionel Hampton",
+   "year": 1908,
+   "desc": "American vibraphone player, pianist, bandleader, and actor",
+   "source": "https://en.wikipedia.org/wiki/April_20",
+   "source_label": "Wikipedia, “April 20”"
+  },
+  "04-21": {
+   "text": "Born today: Patti LuPone (1949), American actress and singer.",
+   "name": "Patti LuPone",
+   "year": 1949,
+   "desc": "American actress and singer",
+   "source": "https://en.wikipedia.org/wiki/April_21",
+   "source_label": "Wikipedia, “April 21”"
+  },
+  "04-22": {
+   "text": "Born today: Yehudi Menuhin (1916), American-Swiss violinist and conductor.",
+   "name": "Yehudi Menuhin",
+   "year": 1916,
+   "desc": "American-Swiss violinist and conductor",
+   "source": "https://en.wikipedia.org/wiki/April_22",
+   "source_label": "Wikipedia, “April 22”"
+  },
+  "04-23": {
+   "text": "Born today: Roy Orbison (1936), American singer-songwriter.",
+   "name": "Roy Orbison",
+   "year": 1936,
+   "desc": "American singer-songwriter",
+   "source": "https://en.wikipedia.org/wiki/April_23",
+   "source_label": "Wikipedia, “April 23”"
+  },
+  "04-24": {
+   "text": "Born today: Barbra Streisand (1942), American singer, actress, activist, and producer.",
+   "name": "Barbra Streisand",
+   "year": 1942,
+   "desc": "American singer, actress, activist, and producer",
+   "source": "https://en.wikipedia.org/wiki/April_24",
+   "source_label": "Wikipedia, “April 24”"
+  },
+  "04-25": {
+   "text": "Born today: Ella Fitzgerald (1917), American singer.",
+   "name": "Ella Fitzgerald",
+   "year": 1917,
+   "desc": "American singer",
+   "source": "https://en.wikipedia.org/wiki/April_25",
+   "source_label": "Wikipedia, “April 25”"
+  },
+  "04-26": {
+   "text": "Born today: Giorgio Moroder (1940), Italian singer-songwriter and producer.",
+   "name": "Giorgio Moroder",
+   "year": 1940,
+   "desc": "Italian singer-songwriter and producer",
+   "source": "https://en.wikipedia.org/wiki/April_26",
+   "source_label": "Wikipedia, “April 26”"
+  },
+  "04-27": {
+   "text": "Born today: Sergei Prokofiev (1891), Russian pianist, composer, and conductor.",
+   "name": "Sergei Prokofiev",
+   "year": 1891,
+   "desc": "Russian pianist, composer, and conductor",
+   "source": "https://en.wikipedia.org/wiki/April_27",
+   "source_label": "Wikipedia, “April 27”"
+  },
+  "04-28": {
+   "text": "Born today: Ann-Margret (1941), Swedish-American actress, singer, and dancer.",
+   "name": "Ann-Margret",
+   "year": 1941,
+   "desc": "Swedish-American actress, singer, and dancer",
+   "source": "https://en.wikipedia.org/wiki/April_28",
+   "source_label": "Wikipedia, “April 28”"
+  },
+  "04-29": {
+   "text": "Born today: Duke Ellington (1899), American pianist, composer and bandleader.",
+   "name": "Duke Ellington",
+   "year": 1899,
+   "desc": "American pianist, composer and bandleader",
+   "source": "https://en.wikipedia.org/wiki/April_29",
+   "source_label": "Wikipedia, “April 29”"
+  },
+  "04-30": {
+   "text": "Born today: Franz Lehár (1870), Hungarian composer.",
+   "name": "Franz Lehár",
+   "year": 1870,
+   "desc": "Hungarian composer",
+   "source": "https://en.wikipedia.org/wiki/April_30",
+   "source_label": "Wikipedia, “April 30”"
+  },
+  "05-01": {
+   "text": "Born today: Tim McGraw (1967), American singer-songwriter and actor.",
+   "name": "Tim McGraw",
+   "year": 1967,
+   "desc": "American singer-songwriter and actor",
+   "source": "https://en.wikipedia.org/wiki/May_1",
+   "source_label": "Wikipedia, “May 1”"
+  },
+  "05-02": {
+   "text": "Born today: Alessandro Scarlatti (1660), Italian composer.",
+   "name": "Alessandro Scarlatti",
+   "year": 1660,
+   "desc": "Italian composer",
+   "source": "https://en.wikipedia.org/wiki/May_2",
+   "source_label": "Wikipedia, “May 2”"
+  },
+  "05-03": {
+   "text": "Born today: Bing Crosby (1903), American singer and actor.",
+   "name": "Bing Crosby",
+   "year": 1903,
+   "desc": "American singer and actor",
+   "source": "https://en.wikipedia.org/wiki/May_3",
+   "source_label": "Wikipedia, “May 3”"
+  },
+  "05-04": {
+   "text": "Born today: Dick Dale (1937), American surf-rock guitarist, singer, and songwriter.",
+   "name": "Dick Dale",
+   "year": 1937,
+   "desc": "American surf-rock guitarist, singer, and songwriter",
+   "source": "https://en.wikipedia.org/wiki/May_4",
+   "source_label": "Wikipedia, “May 4”"
+  },
+  "05-05": {
+   "text": "Born today: Adele (1988), English singer-songwriter.",
+   "name": "Adele",
+   "year": 1988,
+   "desc": "English singer-songwriter",
+   "source": "https://en.wikipedia.org/wiki/May_5",
+   "source_label": "Wikipedia, “May 5”"
+  },
+  "05-06": {
+   "text": "Born today: Bob Seger (1945), American singer-songwriter and guitarist.",
+   "name": "Bob Seger",
+   "year": 1945,
+   "desc": "American singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/May_6",
+   "source_label": "Wikipedia, “May 6”"
+  },
+  "05-07": {
+   "text": "Born today: Pyotr Ilyich Tchaikovsky (1840), Russian composer and educator.",
+   "name": "Pyotr Ilyich Tchaikovsky",
+   "year": 1840,
+   "desc": "Russian composer and educator",
+   "source": "https://en.wikipedia.org/wiki/May_7",
+   "source_label": "Wikipedia, “May 7”"
+  },
+  "05-08": {
+   "text": "Born today: Enrique Iglesias (1975), Spanish-American singer-songwriter, producer, and actor.",
+   "name": "Enrique Iglesias",
+   "year": 1975,
+   "desc": "Spanish-American singer-songwriter, producer, and actor",
+   "source": "https://en.wikipedia.org/wiki/May_8",
+   "source_label": "Wikipedia, “May 8”"
+  },
+  "05-09": {
+   "text": "Born today: Billy Joel (1949), American singer-songwriter and pianist.",
+   "name": "Billy Joel",
+   "year": 1949,
+   "desc": "American singer-songwriter and pianist",
+   "source": "https://en.wikipedia.org/wiki/May_9",
+   "source_label": "Wikipedia, “May 9”"
+  },
+  "05-10": {
+   "text": "Born today: Fred Astaire (1899), American actor, singer, and dancer.",
+   "name": "Fred Astaire",
+   "year": 1899,
+   "desc": "American actor, singer, and dancer",
+   "source": "https://en.wikipedia.org/wiki/May_10",
+   "source_label": "Wikipedia, “May 10”"
+  },
+  "05-11": {
+   "text": "Born today: Irving Berlin (1888), Belarusian-American pianist and composer.",
+   "name": "Irving Berlin",
+   "year": 1888,
+   "desc": "Belarusian-American pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/May_11",
+   "source_label": "Wikipedia, “May 11”"
+  },
+  "05-12": {
+   "text": "Born today: Gabriel Fauré (1845), French pianist, composer, and educator.",
+   "name": "Gabriel Fauré",
+   "year": 1845,
+   "desc": "French pianist, composer, and educator",
+   "source": "https://en.wikipedia.org/wiki/May_12",
+   "source_label": "Wikipedia, “May 12”"
+  },
+  "05-13": {
+   "text": "Born today: Stevie Wonder (1950), American singer-songwriter, pianist, and producer.",
+   "name": "Stevie Wonder",
+   "year": 1950,
+   "desc": "American singer-songwriter, pianist, and producer",
+   "source": "https://en.wikipedia.org/wiki/May_13",
+   "source_label": "Wikipedia, “May 13”"
+  },
+  "05-14": {
+   "text": "Born today: Bobby Darin (1936), American singer-songwriter and actor.",
+   "name": "Bobby Darin",
+   "year": 1936,
+   "desc": "American singer-songwriter and actor",
+   "source": "https://en.wikipedia.org/wiki/May_14",
+   "source_label": "Wikipedia, “May 14”"
+  },
+  "05-15": {
+   "text": "Born today: Claudio Monteverdi (1567), Italian priest and composer.",
+   "name": "Claudio Monteverdi",
+   "year": 1567,
+   "desc": "Italian priest and composer",
+   "source": "https://en.wikipedia.org/wiki/May_15",
+   "source_label": "Wikipedia, “May 15”"
+  },
+  "05-16": {
+   "text": "Born today: Janet Jackson (1966), American singer-songwriter and actress.",
+   "name": "Janet Jackson",
+   "year": 1966,
+   "desc": "American singer-songwriter and actress",
+   "source": "https://en.wikipedia.org/wiki/May_16",
+   "source_label": "Wikipedia, “May 16”"
+  },
+  "05-17": {
+   "text": "Born today: Enya (1961), Irish singer-songwriter and producer.",
+   "name": "Enya",
+   "year": 1961,
+   "desc": "Irish singer-songwriter and producer",
+   "source": "https://en.wikipedia.org/wiki/May_17",
+   "source_label": "Wikipedia, “May 17”"
+  },
+  "05-18": {
+   "text": "Born today: George Strait (1952), American singer, guitarist and producer.",
+   "name": "George Strait",
+   "year": 1952,
+   "desc": "American singer, guitarist and producer",
+   "source": "https://en.wikipedia.org/wiki/May_18",
+   "source_label": "Wikipedia, “May 18”"
+  },
+  "05-19": {
+   "text": "Born today: Pete Townshend (1945), English singer-songwriter and guitarist.",
+   "name": "Pete Townshend",
+   "year": 1945,
+   "desc": "English singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/May_19",
+   "source_label": "Wikipedia, “May 19”"
+  },
+  "05-20": {
+   "text": "Born today: Cher (1946), American singer-songwriter, producer, and actress.",
+   "name": "Cher",
+   "year": 1946,
+   "desc": "American singer-songwriter, producer, and actress",
+   "source": "https://en.wikipedia.org/wiki/May_20",
+   "source_label": "Wikipedia, “May 20”"
+  },
+  "05-21": {
+   "text": "Born today: Fats Waller (1904), American singer-songwriter and pianist.",
+   "name": "Fats Waller",
+   "year": 1904,
+   "desc": "American singer-songwriter and pianist",
+   "source": "https://en.wikipedia.org/wiki/May_21",
+   "source_label": "Wikipedia, “May 21”"
+  },
+  "05-22": {
+   "text": "Born today: Richard Wagner (1813), German composer.",
+   "name": "Richard Wagner",
+   "year": 1813,
+   "desc": "German composer",
+   "source": "https://en.wikipedia.org/wiki/May_22",
+   "source_label": "Wikipedia, “May 22”"
+  },
+  "05-23": {
+   "text": "Born today: Rosemary Clooney (1928), American singer and actress.",
+   "name": "Rosemary Clooney",
+   "year": 1928,
+   "desc": "American singer and actress",
+   "source": "https://en.wikipedia.org/wiki/May_23",
+   "source_label": "Wikipedia, “May 23”"
+  },
+  "05-24": {
+   "text": "Born today: Bob Dylan (1941), American singer-songwriter, guitarist, artist, writer, and producer.",
+   "name": "Bob Dylan",
+   "year": 1941,
+   "desc": "American singer-songwriter, guitarist, artist, writer, and producer",
+   "source": "https://en.wikipedia.org/wiki/May_24",
+   "source_label": "Wikipedia, “May 24”"
+  },
+  "05-25": {
+   "text": "Born today: Paul Weller (1958), English singer, songwriter and musician.",
+   "name": "Paul Weller",
+   "year": 1958,
+   "desc": "English singer, songwriter and musician",
+   "source": "https://en.wikipedia.org/wiki/May_25",
+   "source_label": "Wikipedia, “May 25”"
+  },
+  "05-26": {
+   "text": "Born today: Miles Davis (1926), American trumpet player, composer, and bandleader.",
+   "name": "Miles Davis",
+   "year": 1926,
+   "desc": "American trumpet player, composer, and bandleader",
+   "source": "https://en.wikipedia.org/wiki/May_26",
+   "source_label": "Wikipedia, “May 26”"
+  },
+  "05-27": {
+   "text": "Born today: Dee Dee Bridgewater (1950), American singer-songwriter and actress.",
+   "name": "Dee Dee Bridgewater",
+   "year": 1950,
+   "desc": "American singer-songwriter and actress",
+   "source": "https://en.wikipedia.org/wiki/May_27",
+   "source_label": "Wikipedia, “May 27”"
+  },
+  "05-28": {
+   "text": "Born today: Kylie Minogue (1968), Australian singer-songwriter, producer, and actress.",
+   "name": "Kylie Minogue",
+   "year": 1968,
+   "desc": "Australian singer-songwriter, producer, and actress",
+   "source": "https://en.wikipedia.org/wiki/May_28",
+   "source_label": "Wikipedia, “May 28”"
+  },
+  "05-29": {
+   "text": "Born today: Danny Elfman (1953), American film composer, singer-songwriter, producer, and actor.",
+   "name": "Danny Elfman",
+   "year": 1953,
+   "desc": "American film composer, singer-songwriter, producer, and actor",
+   "source": "https://en.wikipedia.org/wiki/May_29",
+   "source_label": "Wikipedia, “May 29”"
+  },
+  "05-30": {
+   "text": "Born today: Benny Goodman (1909), American clarinet player, songwriter, and bandleader.",
+   "name": "Benny Goodman",
+   "year": 1909,
+   "desc": "American clarinet player, songwriter, and bandleader",
+   "source": "https://en.wikipedia.org/wiki/May_30",
+   "source_label": "Wikipedia, “May 30”"
+  },
+  "05-31": {
+   "text": "Born today: John Bonham (1948), English musician, songwriter and drummer.",
+   "name": "John Bonham",
+   "year": 1948,
+   "desc": "English musician, songwriter and drummer",
+   "source": "https://en.wikipedia.org/wiki/May_31",
+   "source_label": "Wikipedia, “May 31”"
+  },
+  "06-01": {
+   "text": "Born today: Alanis Morissette (1974), Canadian-American singer-songwriter, guitarist, producer, and actress.",
+   "name": "Alanis Morissette",
+   "year": 1974,
+   "desc": "Canadian-American singer-songwriter, guitarist, producer, and actress",
+   "source": "https://en.wikipedia.org/wiki/June_1",
+   "source_label": "Wikipedia, “June 1”"
+  },
+  "06-02": {
+   "text": "Born today: Edward Elgar (1857), English composer and educator.",
+   "name": "Edward Elgar",
+   "year": 1857,
+   "desc": "English composer and educator",
+   "source": "https://en.wikipedia.org/wiki/June_2",
+   "source_label": "Wikipedia, “June 2”"
+  },
+  "06-03": {
+   "text": "Born today: Josephine Baker (1906), French actress, singer, and dancer.",
+   "name": "Josephine Baker",
+   "year": 1906,
+   "desc": "French actress, singer, and dancer",
+   "source": "https://en.wikipedia.org/wiki/June_3",
+   "source_label": "Wikipedia, “June 3”"
+  },
+  "06-04": {
+   "text": "Born today: Michelle Phillips (1944), American singer-songwriter and actress.",
+   "name": "Michelle Phillips",
+   "year": 1944,
+   "desc": "American singer-songwriter and actress",
+   "source": "https://en.wikipedia.org/wiki/June_4",
+   "source_label": "Wikipedia, “June 4”"
+  },
+  "06-05": {
+   "text": "Born today: Kenny G (1956), American saxophonist, songwriter, and producer.",
+   "name": "Kenny G",
+   "year": 1956,
+   "desc": "American saxophonist, songwriter, and producer",
+   "source": "https://en.wikipedia.org/wiki/June_5",
+   "source_label": "Wikipedia, “June 5”"
+  },
+  "06-06": {
+   "text": "Born today: Aram Khachaturian (1903), Armenian composer and conductor.",
+   "name": "Aram Khachaturian",
+   "year": 1903,
+   "desc": "Armenian composer and conductor",
+   "source": "https://en.wikipedia.org/wiki/June_6",
+   "source_label": "Wikipedia, “June 6”"
+  },
+  "06-07": {
+   "text": "Born today: Prince (1958), American singer-songwriter, multi-instrumentalist, producer, and actor.",
+   "name": "Prince",
+   "year": 1958,
+   "desc": "American singer-songwriter, multi-instrumentalist, producer, and actor",
+   "source": "https://en.wikipedia.org/wiki/June_7",
+   "source_label": "Wikipedia, “June 7”"
+  },
+  "06-08": {
+   "text": "Born today: Robert Schumann (1810), German composer and critic.",
+   "name": "Robert Schumann",
+   "year": 1810,
+   "desc": "German composer and critic",
+   "source": "https://en.wikipedia.org/wiki/June_8",
+   "source_label": "Wikipedia, “June 8”"
+  },
+  "06-09": {
+   "text": "Born today: Les Paul (1915), American guitarist and songwriter.",
+   "name": "Les Paul",
+   "year": 1915,
+   "desc": "American guitarist and songwriter",
+   "source": "https://en.wikipedia.org/wiki/June_9",
+   "source_label": "Wikipedia, “June 9”"
+  },
+  "06-10": {
+   "text": "Born today: Judy Garland (1922), American actress and singer.",
+   "name": "Judy Garland",
+   "year": 1922,
+   "desc": "American actress and singer",
+   "source": "https://en.wikipedia.org/wiki/June_10",
+   "source_label": "Wikipedia, “June 10”"
+  },
+  "06-11": {
+   "text": "Born today: Richard Strauss (1864), German composer and conductor.",
+   "name": "Richard Strauss",
+   "year": 1864,
+   "desc": "German composer and conductor",
+   "source": "https://en.wikipedia.org/wiki/June_11",
+   "source_label": "Wikipedia, “June 11”"
+  },
+  "06-12": {
+   "text": "Born today: Chick Corea (1941), American pianist and composer.",
+   "name": "Chick Corea",
+   "year": 1941,
+   "desc": "American pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/June_12",
+   "source_label": "Wikipedia, “June 12”"
+  },
+  "06-13": {
+   "text": "Born today: Bob McGrath (1932), American singer and actor.",
+   "name": "Bob McGrath",
+   "year": 1932,
+   "desc": "American singer and actor",
+   "source": "https://en.wikipedia.org/wiki/June_13",
+   "source_label": "Wikipedia, “June 13”"
+  },
+  "06-14": {
+   "text": "Born today: Burl Ives (1909), American actor and singer.",
+   "name": "Burl Ives",
+   "year": 1909,
+   "desc": "American actor and singer",
+   "source": "https://en.wikipedia.org/wiki/June_14",
+   "source_label": "Wikipedia, “June 14”"
+  },
+  "06-15": {
+   "text": "Born today: Edvard Grieg (1843), Norwegian pianist and composer.",
+   "name": "Edvard Grieg",
+   "year": 1843,
+   "desc": "Norwegian pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/June_15",
+   "source_label": "Wikipedia, “June 15”"
+  },
+  "06-16": {
+   "text": "Born today: John Newman (1990), English musician, singer, songwriter and record producer.",
+   "name": "John Newman",
+   "year": 1990,
+   "desc": "English musician, singer, songwriter and record producer",
+   "source": "https://en.wikipedia.org/wiki/June_16",
+   "source_label": "Wikipedia, “June 16”"
+  },
+  "06-17": {
+   "text": "Born today: Igor Stravinsky (1882), Russian pianist, composer, and conductor.",
+   "name": "Igor Stravinsky",
+   "year": 1882,
+   "desc": "Russian pianist, composer, and conductor",
+   "source": "https://en.wikipedia.org/wiki/June_17",
+   "source_label": "Wikipedia, “June 17”"
+  },
+  "06-18": {
+   "text": "Born today: Paul McCartney (1942), English singer-songwriter and guitarist.",
+   "name": "Paul McCartney",
+   "year": 1942,
+   "desc": "English singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/June_18",
+   "source_label": "Wikipedia, “June 18”"
+  },
+  "06-19": {
+   "text": "Born today: Paula Abdul (1962), American singer-songwriter, dancer, actress, and presenter.",
+   "name": "Paula Abdul",
+   "year": 1962,
+   "desc": "American singer-songwriter, dancer, actress, and presenter",
+   "source": "https://en.wikipedia.org/wiki/June_19",
+   "source_label": "Wikipedia, “June 19”"
+  },
+  "06-20": {
+   "text": "Born today: Jacques Offenbach (1819), German-French cellist and composer.",
+   "name": "Jacques Offenbach",
+   "year": 1819,
+   "desc": "German-French cellist and composer",
+   "source": "https://en.wikipedia.org/wiki/June_20",
+   "source_label": "Wikipedia, “June 20”"
+  },
+  "06-21": {
+   "text": "Born today: Lana Del Rey (1985), American singer-songwriter.",
+   "name": "Lana Del Rey",
+   "year": 1985,
+   "desc": "American singer-songwriter",
+   "source": "https://en.wikipedia.org/wiki/June_21",
+   "source_label": "Wikipedia, “June 21”"
+  },
+  "06-22": {
+   "text": "Born today: Cyndi Lauper (1953), American singer-songwriter, producer, and actress.",
+   "name": "Cyndi Lauper",
+   "year": 1953,
+   "desc": "American singer-songwriter, producer, and actress",
+   "source": "https://en.wikipedia.org/wiki/June_22",
+   "source_label": "Wikipedia, “June 22”"
+  },
+  "06-23": {
+   "text": "Born today: June Carter Cash (1929), American singer-songwriter, musician, and actress.",
+   "name": "June Carter Cash",
+   "year": 1929,
+   "desc": "American singer-songwriter, musician, and actress",
+   "source": "https://en.wikipedia.org/wiki/June_23",
+   "source_label": "Wikipedia, “June 23”"
+  },
+  "06-24": {
+   "text": "Born today: Jeff Beck (1944), English guitarist and songwriter.",
+   "name": "Jeff Beck",
+   "year": 1944,
+   "desc": "English guitarist and songwriter",
+   "source": "https://en.wikipedia.org/wiki/June_24",
+   "source_label": "Wikipedia, “June 24”"
+  },
+  "06-25": {
+   "text": "Born today: George Michael (1963), English singer-songwriter and producer.",
+   "name": "George Michael",
+   "year": 1963,
+   "desc": "English singer-songwriter and producer",
+   "source": "https://en.wikipedia.org/wiki/June_25",
+   "source_label": "Wikipedia, “June 25”"
+  },
+  "06-26": {
+   "text": "Born today: Ariana Grande (1993), American singer-songwriter, dancer, and actress.",
+   "name": "Ariana Grande",
+   "year": 1993,
+   "desc": "American singer-songwriter, dancer, and actress",
+   "source": "https://en.wikipedia.org/wiki/June_26",
+   "source_label": "Wikipedia, “June 26”"
+  },
+  "06-27": {
+   "text": "Born today: H.E.R. (1997), American singer-songwriter.",
+   "name": "H.E.R.",
+   "year": 1997,
+   "desc": "American singer-songwriter",
+   "source": "https://en.wikipedia.org/wiki/June_27",
+   "source_label": "Wikipedia, “June 27”"
+  },
+  "06-28": {
+   "text": "Born today: Richard Rodgers (1902), American playwright and composer.",
+   "name": "Richard Rodgers",
+   "year": 1902,
+   "desc": "American playwright and composer",
+   "source": "https://en.wikipedia.org/wiki/June_28",
+   "source_label": "Wikipedia, “June 28”"
+  },
+  "06-29": {
+   "text": "Born today: Bernard Herrmann (1911), American composer and conductor.",
+   "name": "Bernard Herrmann",
+   "year": 1911,
+   "desc": "American composer and conductor",
+   "source": "https://en.wikipedia.org/wiki/June_29",
+   "source_label": "Wikipedia, “June 29”"
+  },
+  "06-30": {
+   "text": "Born today: Lena Horne (1917), American actress, singer, and activist.",
+   "name": "Lena Horne",
+   "year": 1917,
+   "desc": "American actress, singer, and activist",
+   "source": "https://en.wikipedia.org/wiki/June_30",
+   "source_label": "Wikipedia, “June 30”"
+  },
+  "07-01": {
+   "text": "Born today: Debbie Harry (1945), American singer-songwriter and actress.",
+   "name": "Debbie Harry",
+   "year": 1945,
+   "desc": "American singer-songwriter and actress",
+   "source": "https://en.wikipedia.org/wiki/July_1",
+   "source_label": "Wikipedia, “July 1”"
+  },
+  "07-02": {
+   "text": "Born today: Christoph Willibald Gluck (1714), German composer.",
+   "name": "Christoph Willibald Gluck",
+   "year": 1714,
+   "desc": "German composer",
+   "source": "https://en.wikipedia.org/wiki/July_2",
+   "source_label": "Wikipedia, “July 2”"
+  },
+  "07-03": {
+   "text": "Born today: Leoš Janáček (1854), Czech composer and theorist.",
+   "name": "Leoš Janáček",
+   "year": 1854,
+   "desc": "Czech composer and theorist",
+   "source": "https://en.wikipedia.org/wiki/July_3",
+   "source_label": "Wikipedia, “July 3”"
+  },
+  "07-04": {
+   "text": "Born today: Stephen Foster (1826), American songwriter and composer.",
+   "name": "Stephen Foster",
+   "year": 1826,
+   "desc": "American songwriter and composer",
+   "source": "https://en.wikipedia.org/wiki/July_4",
+   "source_label": "Wikipedia, “July 4”"
+  },
+  "07-05": {
+   "text": "Born today: Robbie Robertson (1943), Canadian singer-songwriter, guitarist, producer, and actor.",
+   "name": "Robbie Robertson",
+   "year": 1943,
+   "desc": "Canadian singer-songwriter, guitarist, producer, and actor",
+   "source": "https://en.wikipedia.org/wiki/July_5",
+   "source_label": "Wikipedia, “July 5”"
+  },
+  "07-06": {
+   "text": "Born today: Bill Haley (1925), American singer-songwriter and guitarist.",
+   "name": "Bill Haley",
+   "year": 1925,
+   "desc": "American singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/July_6",
+   "source_label": "Wikipedia, “July 6”"
+  },
+  "07-07": {
+   "text": "Born today: Ringo Starr (1940), English singer-songwriter, drummer, and actor.",
+   "name": "Ringo Starr",
+   "year": 1940,
+   "desc": "English singer-songwriter, drummer, and actor",
+   "source": "https://en.wikipedia.org/wiki/July_7",
+   "source_label": "Wikipedia, “July 7”"
+  },
+  "07-08": {
+   "text": "Born today: Beck (1970), American singer-songwriter and producer.",
+   "name": "Beck",
+   "year": 1970,
+   "desc": "American singer-songwriter and producer",
+   "source": "https://en.wikipedia.org/wiki/July_8",
+   "source_label": "Wikipedia, “July 8”"
+  },
+  "07-09": {
+   "text": "Born today: Ottorino Respighi (1879), Italian composer and conductor.",
+   "name": "Ottorino Respighi",
+   "year": 1879,
+   "desc": "Italian composer and conductor",
+   "source": "https://en.wikipedia.org/wiki/July_9",
+   "source_label": "Wikipedia, “July 9”"
+  },
+  "07-10": {
+   "text": "Born today: Carl Orff (1895), German composer and educator.",
+   "name": "Carl Orff",
+   "year": 1895,
+   "desc": "German composer and educator",
+   "source": "https://en.wikipedia.org/wiki/July_10",
+   "source_label": "Wikipedia, “July 10”"
+  },
+  "07-11": {
+   "text": "Born today: Suzanne Vega (1959), American singer-songwriter, guitarist, and producer.",
+   "name": "Suzanne Vega",
+   "year": 1959,
+   "desc": "American singer-songwriter, guitarist, and producer",
+   "source": "https://en.wikipedia.org/wiki/July_11",
+   "source_label": "Wikipedia, “July 11”"
+  },
+  "07-12": {
+   "text": "Born today: Oscar Hammerstein II (1895), American director, producer, and songwriter.",
+   "name": "Oscar Hammerstein II",
+   "year": 1895,
+   "desc": "American director, producer, and songwriter",
+   "source": "https://en.wikipedia.org/wiki/July_12",
+   "source_label": "Wikipedia, “July 12”"
+  },
+  "07-13": {
+   "text": "Born today: Roger McGuinn (1942), American singer-songwriter and guitarist.",
+   "name": "Roger McGuinn",
+   "year": 1942,
+   "desc": "American singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/July_13",
+   "source_label": "Wikipedia, “July 13”"
+  },
+  "07-14": {
+   "text": "Born today: Angélique Kidjo (1960), Beninese singer-songwriter, activist and actress.",
+   "name": "Angélique Kidjo",
+   "year": 1960,
+   "desc": "Beninese singer-songwriter, activist and actress",
+   "source": "https://en.wikipedia.org/wiki/July_14",
+   "source_label": "Wikipedia, “July 14”"
+  },
+  "07-15": {
+   "text": "Born today: Linda Ronstadt (1946), American singer-songwriter, producer, and actress.",
+   "name": "Linda Ronstadt",
+   "year": 1946,
+   "desc": "American singer-songwriter, producer, and actress",
+   "source": "https://en.wikipedia.org/wiki/July_15",
+   "source_label": "Wikipedia, “July 15”"
+  },
+  "07-16": {
+   "text": "Born today: Ginger Rogers (1911), American actress, singer, and dancer.",
+   "name": "Ginger Rogers",
+   "year": 1911,
+   "desc": "American actress, singer, and dancer",
+   "source": "https://en.wikipedia.org/wiki/July_16",
+   "source_label": "Wikipedia, “July 16”"
+  },
+  "07-17": {
+   "text": "Born today: Luke Bryan (1976), American singer-songwriter and guitarist.",
+   "name": "Luke Bryan",
+   "year": 1976,
+   "desc": "American singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/July_17",
+   "source_label": "Wikipedia, “July 17”"
+  },
+  "07-18": {
+   "text": "Born today: Pauline Viardot (1821), French soprano and composer.",
+   "name": "Pauline Viardot",
+   "year": 1821,
+   "desc": "French soprano and composer",
+   "source": "https://en.wikipedia.org/wiki/July_18",
+   "source_label": "Wikipedia, “July 18”"
+  },
+  "07-19": {
+   "text": "Born today: Brian May (1947), English singer-songwriter, guitarist, producer, and astrophysicist.",
+   "name": "Brian May",
+   "year": 1947,
+   "desc": "English singer-songwriter, guitarist, producer, and astrophysicist",
+   "source": "https://en.wikipedia.org/wiki/July_19",
+   "source_label": "Wikipedia, “July 19”"
+  },
+  "07-20": {
+   "text": "Born today: Carlos Santana (1947), Mexican-American singer-songwriter and guitarist.",
+   "name": "Carlos Santana",
+   "year": 1947,
+   "desc": "Mexican-American singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/July_20",
+   "source_label": "Wikipedia, “July 20”"
+  },
+  "07-21": {
+   "text": "Born today: Cat Stevens (1948), English singer-songwriter and guitarist.",
+   "name": "Cat Stevens",
+   "year": 1948,
+   "desc": "English singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/July_21",
+   "source_label": "Wikipedia, “July 21”"
+  },
+  "07-22": {
+   "text": "Born today: Selena Gomez (1992), American singer and actress.",
+   "name": "Selena Gomez",
+   "year": 1992,
+   "desc": "American singer and actress",
+   "source": "https://en.wikipedia.org/wiki/July_22",
+   "source_label": "Wikipedia, “July 22”"
+  },
+  "07-23": {
+   "text": "Born today: Alison Krauss (1971), American singer-songwriter and fiddler.",
+   "name": "Alison Krauss",
+   "year": 1971,
+   "desc": "American singer-songwriter and fiddler",
+   "source": "https://en.wikipedia.org/wiki/July_23",
+   "source_label": "Wikipedia, “July 23”"
+  },
+  "07-24": {
+   "text": "Born today: Kristin Chenoweth (1968), American actress and singer.",
+   "name": "Kristin Chenoweth",
+   "year": 1968,
+   "desc": "American actress and singer",
+   "source": "https://en.wikipedia.org/wiki/July_24",
+   "source_label": "Wikipedia, “July 24”"
+  },
+  "07-25": {
+   "text": "Born today: Thurston Moore (1958), American singer-songwriter, guitarist, and producer.",
+   "name": "Thurston Moore",
+   "year": 1958,
+   "desc": "American singer-songwriter, guitarist, and producer",
+   "source": "https://en.wikipedia.org/wiki/July_25",
+   "source_label": "Wikipedia, “July 25”"
+  },
+  "07-26": {
+   "text": "Born today: Mick Jagger (1943), English singer-songwriter, producer, and actor.",
+   "name": "Mick Jagger",
+   "year": 1943,
+   "desc": "English singer-songwriter, producer, and actor",
+   "source": "https://en.wikipedia.org/wiki/July_26",
+   "source_label": "Wikipedia, “July 26”"
+  },
+  "07-27": {
+   "text": "Born today: Enrique Granados (1867), Spanish pianist and composer.",
+   "name": "Enrique Granados",
+   "year": 1867,
+   "desc": "Spanish pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/July_27",
+   "source_label": "Wikipedia, “July 27”"
+  },
+  "07-28": {
+   "text": "Born today: Richard Wright (1943), English singer-songwriter and keyboard player.",
+   "name": "Richard Wright",
+   "year": 1943,
+   "desc": "English singer-songwriter and keyboard player",
+   "source": "https://en.wikipedia.org/wiki/July_28",
+   "source_label": "Wikipedia, “July 28”"
+  },
+  "07-29": {
+   "text": "Born today: Martina McBride (1966), American singer-songwriter and producer.",
+   "name": "Martina McBride",
+   "year": 1966,
+   "desc": "American singer-songwriter and producer",
+   "source": "https://en.wikipedia.org/wiki/July_29",
+   "source_label": "Wikipedia, “July 29”"
+  },
+  "07-30": {
+   "text": "Born today: Kate Bush (1958), English singer-songwriter and producer.",
+   "name": "Kate Bush",
+   "year": 1958,
+   "desc": "English singer-songwriter and producer",
+   "source": "https://en.wikipedia.org/wiki/July_30",
+   "source_label": "Wikipedia, “July 30”"
+  },
+  "07-31": {
+   "text": "Born today: Hank Jones (1918), American pianist, composer, and bandleader.",
+   "name": "Hank Jones",
+   "year": 1918,
+   "desc": "American pianist, composer, and bandleader",
+   "source": "https://en.wikipedia.org/wiki/July_31",
+   "source_label": "Wikipedia, “July 31”"
+  },
+  "08-01": {
+   "text": "Born today: Jerry Garcia (1942), American singer-songwriter and guitarist.",
+   "name": "Jerry Garcia",
+   "year": 1942,
+   "desc": "American singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/August_1",
+   "source_label": "Wikipedia, “August 1”"
+  },
+  "08-02": {
+   "text": "Born today: Charli XCX (1992), English singer-songwriter.",
+   "name": "Charli XCX",
+   "year": 1992,
+   "desc": "English singer-songwriter",
+   "source": "https://en.wikipedia.org/wiki/August_2",
+   "source_label": "Wikipedia, “August 2”"
+  },
+  "08-03": {
+   "text": "Born today: Tony Bennett (1926), American singer and actor.",
+   "name": "Tony Bennett",
+   "year": 1926,
+   "desc": "American singer and actor",
+   "source": "https://en.wikipedia.org/wiki/August_3",
+   "source_label": "Wikipedia, “August 3”"
+  },
+  "08-04": {
+   "text": "Born today: Louis Armstrong (1901), American trumpet player and singer.",
+   "name": "Louis Armstrong",
+   "year": 1901,
+   "desc": "American trumpet player and singer",
+   "source": "https://en.wikipedia.org/wiki/August_4",
+   "source_label": "Wikipedia, “August 4”"
+  },
+  "08-05": {
+   "text": "Born today: Ambroise Thomas (1811), French composer.",
+   "name": "Ambroise Thomas",
+   "year": 1811,
+   "desc": "French composer",
+   "source": "https://en.wikipedia.org/wiki/August_5",
+   "source_label": "Wikipedia, “August 5”"
+  },
+  "08-06": {
+   "text": "Born today: Geri Halliwell (1972), English singer-songwriter, dancer, and actress.",
+   "name": "Geri Halliwell",
+   "year": 1972,
+   "desc": "English singer-songwriter, dancer, and actress",
+   "source": "https://en.wikipedia.org/wiki/August_6",
+   "source_label": "Wikipedia, “August 6”"
+  },
+  "08-07": {
+   "text": "Born today: B. J. Thomas (1942), American singer.",
+   "name": "B. J. Thomas",
+   "year": 1942,
+   "desc": "American singer",
+   "source": "https://en.wikipedia.org/wiki/August_7",
+   "source_label": "Wikipedia, “August 7”"
+  },
+  "08-08": {
+   "text": "Born today: Shawn Mendes (1998), Canadian singer-songwriter and guitarist.",
+   "name": "Shawn Mendes",
+   "year": 1998,
+   "desc": "Canadian singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/August_8",
+   "source_label": "Wikipedia, “August 8”"
+  },
+  "08-09": {
+   "text": "Born today: Whitney Houston (1963), American singer-songwriter, producer, and actress.",
+   "name": "Whitney Houston",
+   "year": 1963,
+   "desc": "American singer-songwriter, producer, and actress",
+   "source": "https://en.wikipedia.org/wiki/August_9",
+   "source_label": "Wikipedia, “August 9”"
+  },
+  "08-10": {
+   "text": "Born today: Alexander Glazunov (1865), Russian composer, conductor, and educator.",
+   "name": "Alexander Glazunov",
+   "year": 1865,
+   "desc": "Russian composer, conductor, and educator",
+   "source": "https://en.wikipedia.org/wiki/August_10",
+   "source_label": "Wikipedia, “August 10”"
+  },
+  "08-11": {
+   "text": "Born today: Eric Carmen (1949), American singer-songwriter and guitarist.",
+   "name": "Eric Carmen",
+   "year": 1949,
+   "desc": "American singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/August_11",
+   "source_label": "Wikipedia, “August 11”"
+  },
+  "08-12": {
+   "text": "Born today: Mark Knopfler (1949), Scottish-English singer-songwriter, guitarist, and producer.",
+   "name": "Mark Knopfler",
+   "year": 1949,
+   "desc": "Scottish-English singer-songwriter, guitarist, and producer",
+   "source": "https://en.wikipedia.org/wiki/August_12",
+   "source_label": "Wikipedia, “August 12”"
+  },
+  "08-13": {
+   "text": "Born today: Koji Kondo (1961), Japanese composer and sound director.",
+   "name": "Koji Kondo",
+   "year": 1961,
+   "desc": "Japanese composer and sound director",
+   "source": "https://en.wikipedia.org/wiki/August_13",
+   "source_label": "Wikipedia, “August 13”"
+  },
+  "08-14": {
+   "text": "Born today: James Horner (1953), American composer and conductor.",
+   "name": "James Horner",
+   "year": 1953,
+   "desc": "American composer and conductor",
+   "source": "https://en.wikipedia.org/wiki/August_14",
+   "source_label": "Wikipedia, “August 14”"
+  },
+  "08-15": {
+   "text": "Born today: Oscar Peterson (1925), Canadian pianist and composer.",
+   "name": "Oscar Peterson",
+   "year": 1925,
+   "desc": "Canadian pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/August_15",
+   "source_label": "Wikipedia, “August 15”"
+  },
+  "08-16": {
+   "text": "Born today: Madonna (1958), American singer-songwriter, producer, actress, and director.",
+   "name": "Madonna",
+   "year": 1958,
+   "desc": "American singer-songwriter, producer, actress, and director",
+   "source": "https://en.wikipedia.org/wiki/August_16",
+   "source_label": "Wikipedia, “August 16”"
+  },
+  "08-17": {
+   "text": "Born today: Belinda Carlisle (1958), American singer-songwriter.",
+   "name": "Belinda Carlisle",
+   "year": 1958,
+   "desc": "American singer-songwriter",
+   "source": "https://en.wikipedia.org/wiki/August_17",
+   "source_label": "Wikipedia, “August 17”"
+  },
+  "08-18": {
+   "text": "Born today: Antonio Salieri (1750), Italian composer and conductor.",
+   "name": "Antonio Salieri",
+   "year": 1750,
+   "desc": "Italian composer and conductor",
+   "source": "https://en.wikipedia.org/wiki/August_18",
+   "source_label": "Wikipedia, “August 18”"
+  },
+  "08-19": {
+   "text": "Born today: George Enescu (1881), Romanian violinist, pianist, composer, and conductor.",
+   "name": "George Enescu",
+   "year": 1881,
+   "desc": "Romanian violinist, pianist, composer, and conductor",
+   "source": "https://en.wikipedia.org/wiki/August_19",
+   "source_label": "Wikipedia, “August 19”"
+  },
+  "08-20": {
+   "text": "Born today: Robert Plant (1948), English singer-songwriter.",
+   "name": "Robert Plant",
+   "year": 1948,
+   "desc": "English singer-songwriter",
+   "source": "https://en.wikipedia.org/wiki/August_20",
+   "source_label": "Wikipedia, “August 20”"
+  },
+  "08-21": {
+   "text": "Born today: Kenny Rogers (1938), American singer-songwriter, guitarist, producer, and actor.",
+   "name": "Kenny Rogers",
+   "year": 1938,
+   "desc": "American singer-songwriter, guitarist, producer, and actor",
+   "source": "https://en.wikipedia.org/wiki/August_21",
+   "source_label": "Wikipedia, “August 21”"
+  },
+  "08-22": {
+   "text": "Born today: Claude Debussy (1862), French pianist and composer.",
+   "name": "Claude Debussy",
+   "year": 1862,
+   "desc": "French pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/August_22",
+   "source_label": "Wikipedia, “August 22”"
+  },
+  "08-23": {
+   "text": "Born today: Gene Kelly (1912), American actor, singer, and dancer.",
+   "name": "Gene Kelly",
+   "year": 1912,
+   "desc": "American actor, singer, and dancer",
+   "source": "https://en.wikipedia.org/wiki/August_23",
+   "source_label": "Wikipedia, “August 23”"
+  },
+  "08-24": {
+   "text": "Born today: Jean Michel Jarre (1948), French pianist, composer, and producer.",
+   "name": "Jean Michel Jarre",
+   "year": 1948,
+   "desc": "French pianist, composer, and producer",
+   "source": "https://en.wikipedia.org/wiki/August_24",
+   "source_label": "Wikipedia, “August 24”"
+  },
+  "08-25": {
+   "text": "Born today: Leonard Bernstein (1918), American pianist, composer, and conductor.",
+   "name": "Leonard Bernstein",
+   "year": 1918,
+   "desc": "American pianist, composer, and conductor",
+   "source": "https://en.wikipedia.org/wiki/August_25",
+   "source_label": "Wikipedia, “August 25”"
+  },
+  "08-26": {
+   "text": "Born today: Shirley Manson (1966), Scottish singer-songwriter and actress.",
+   "name": "Shirley Manson",
+   "year": 1966,
+   "desc": "Scottish singer-songwriter and actress",
+   "source": "https://en.wikipedia.org/wiki/August_26",
+   "source_label": "Wikipedia, “August 26”"
+  },
+  "08-27": {
+   "text": "Born today: Lester Young (1909), American saxophonist and clarinet player.",
+   "name": "Lester Young",
+   "year": 1909,
+   "desc": "American saxophonist and clarinet player",
+   "source": "https://en.wikipedia.org/wiki/August_27",
+   "source_label": "Wikipedia, “August 27”"
+  },
+  "08-28": {
+   "text": "Born today: Shania Twain (1965), Grammy Award-winning Canadian Country Singer-Songwriter.",
+   "name": "Shania Twain",
+   "year": 1965,
+   "desc": "Grammy Award-winning Canadian Country Singer-Songwriter",
+   "source": "https://en.wikipedia.org/wiki/August_28",
+   "source_label": "Wikipedia, “August 28”"
+  },
+  "08-29": {
+   "text": "Born today: Michael Jackson (1958), American singer-songwriter, producer, dancer, and actor.",
+   "name": "Michael Jackson",
+   "year": 1958,
+   "desc": "American singer-songwriter, producer, dancer, and actor",
+   "source": "https://en.wikipedia.org/wiki/August_29",
+   "source_label": "Wikipedia, “August 29”"
+  },
+  "08-30": {
+   "text": "Born today: Kitty Wells (1919), American singer-songwriter and guitarist.",
+   "name": "Kitty Wells",
+   "year": 1919,
+   "desc": "American singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/August_30",
+   "source_label": "Wikipedia, “August 30”"
+  },
+  "08-31": {
+   "text": "Born today: Itzhak Perlman (1945), Israeli-American violinist and conductor.",
+   "name": "Itzhak Perlman",
+   "year": 1945,
+   "desc": "Israeli-American violinist and conductor",
+   "source": "https://en.wikipedia.org/wiki/August_31",
+   "source_label": "Wikipedia, “August 31”"
+  },
+  "09-01": {
+   "text": "Born today: Gloria Estefan (1957), Cuban-American singer-songwriter and actress.",
+   "name": "Gloria Estefan",
+   "year": 1957,
+   "desc": "Cuban-American singer-songwriter and actress",
+   "source": "https://en.wikipedia.org/wiki/September_1",
+   "source_label": "Wikipedia, “September 1”"
+  },
+  "09-02": {
+   "text": "Born today: Billy Preston (1946), American singer-songwriter, pianist, and actor.",
+   "name": "Billy Preston",
+   "year": 1946,
+   "desc": "American singer-songwriter, pianist, and actor",
+   "source": "https://en.wikipedia.org/wiki/September_2",
+   "source_label": "Wikipedia, “September 2”"
+  },
+  "09-03": {
+   "text": "Born today: Pietro Antonio Locatelli (1695), Italian violin player and composer.",
+   "name": "Pietro Antonio Locatelli",
+   "year": 1695,
+   "desc": "Italian violin player and composer",
+   "source": "https://en.wikipedia.org/wiki/September_3",
+   "source_label": "Wikipedia, “September 3”"
+  },
+  "09-04": {
+   "text": "Born today: Beyoncé (1981), American singer-songwriter.",
+   "name": "Beyoncé",
+   "year": 1981,
+   "desc": "American singer-songwriter",
+   "source": "https://en.wikipedia.org/wiki/September_4",
+   "source_label": "Wikipedia, “September 4”"
+  },
+  "09-05": {
+   "text": "Born today: Freddie Mercury (1946), British singer and songwriter.",
+   "name": "Freddie Mercury",
+   "year": 1946,
+   "desc": "British singer and songwriter",
+   "source": "https://en.wikipedia.org/wiki/September_5",
+   "source_label": "Wikipedia, “September 5”"
+  },
+  "09-06": {
+   "text": "Born today: Roger Waters (1943), English singer-songwriter and bass player.",
+   "name": "Roger Waters",
+   "year": 1943,
+   "desc": "English singer-songwriter and bass player",
+   "source": "https://en.wikipedia.org/wiki/September_6",
+   "source_label": "Wikipedia, “September 6”"
+  },
+  "09-07": {
+   "text": "Born today: Buddy Holly (1936), American singer-songwriter and guitarist.",
+   "name": "Buddy Holly",
+   "year": 1936,
+   "desc": "American singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/September_7",
+   "source_label": "Wikipedia, “September 7”"
+  },
+  "09-08": {
+   "text": "Born today: Antonín Dvořák (1841), Czech composer and academic.",
+   "name": "Antonín Dvořák",
+   "year": 1841,
+   "desc": "Czech composer and academic",
+   "source": "https://en.wikipedia.org/wiki/September_8",
+   "source_label": "Wikipedia, “September 8”"
+  },
+  "09-09": {
+   "text": "Born today: Michael Bublé (1975), Canadian singer-songwriter and actor.",
+   "name": "Michael Bublé",
+   "year": 1975,
+   "desc": "Canadian singer-songwriter and actor",
+   "source": "https://en.wikipedia.org/wiki/September_9",
+   "source_label": "Wikipedia, “September 9”"
+  },
+  "09-10": {
+   "text": "Born today: Henry Purcell (1659), English organist and composer.",
+   "name": "Henry Purcell",
+   "year": 1659,
+   "desc": "English organist and composer",
+   "source": "https://en.wikipedia.org/wiki/September_10",
+   "source_label": "Wikipedia, “September 10”"
+  },
+  "09-11": {
+   "text": "Born today: Harry Connick Jr. (1967), American singer-songwriter, pianist, actor, and talk show host.",
+   "name": "Harry Connick Jr.",
+   "year": 1967,
+   "desc": "American singer-songwriter, pianist, actor, and talk show host",
+   "source": "https://en.wikipedia.org/wiki/September_11",
+   "source_label": "Wikipedia, “September 11”"
+  },
+  "09-12": {
+   "text": "Born today: Hans Zimmer (1957), German composer and producer.",
+   "name": "Hans Zimmer",
+   "year": 1957,
+   "desc": "German composer and producer",
+   "source": "https://en.wikipedia.org/wiki/September_12",
+   "source_label": "Wikipedia, “September 12”"
+  },
+  "09-13": {
+   "text": "Born today: Clara Schumann (1819), German pianist and composer.",
+   "name": "Clara Schumann",
+   "year": 1819,
+   "desc": "German pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/September_13",
+   "source_label": "Wikipedia, “September 13”"
+  },
+  "09-14": {
+   "text": "Born today: Michael Haydn (1737), Austrian singer and composer.",
+   "name": "Michael Haydn",
+   "year": 1737,
+   "desc": "Austrian singer and composer",
+   "source": "https://en.wikipedia.org/wiki/September_14",
+   "source_label": "Wikipedia, “September 14”"
+  },
+  "09-15": {
+   "text": "Born today: Cannonball Adderley (1928), American saxophonist and bandleader.",
+   "name": "Cannonball Adderley",
+   "year": 1928,
+   "desc": "American saxophonist and bandleader",
+   "source": "https://en.wikipedia.org/wiki/September_15",
+   "source_label": "Wikipedia, “September 15”"
+  },
+  "09-16": {
+   "text": "Born today: B.B. King (1925), American singer-songwriter, guitarist, and producer.",
+   "name": "B.B. King",
+   "year": 1925,
+   "desc": "American singer-songwriter, guitarist, and producer",
+   "source": "https://en.wikipedia.org/wiki/September_16",
+   "source_label": "Wikipedia, “September 16”"
+  },
+  "09-17": {
+   "text": "Born today: Hank Williams (1923), American singer-songwriter and guitarist.",
+   "name": "Hank Williams",
+   "year": 1923,
+   "desc": "American singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/September_17",
+   "source_label": "Wikipedia, “September 17”"
+  },
+  "09-18": {
+   "text": "Born today: Frankie Avalon (1940), American singer and actor.",
+   "name": "Frankie Avalon",
+   "year": 1940,
+   "desc": "American singer and actor",
+   "source": "https://en.wikipedia.org/wiki/September_18",
+   "source_label": "Wikipedia, “September 18”"
+  },
+  "09-19": {
+   "text": "Born today: Cass Elliot (1941), American singer-songwriter, actress, comedian, and television personality.",
+   "name": "Cass Elliot",
+   "year": 1941,
+   "desc": "American singer-songwriter, actress, comedian, and television personality",
+   "source": "https://en.wikipedia.org/wiki/September_19",
+   "source_label": "Wikipedia, “September 19”"
+  },
+  "09-20": {
+   "text": "Born today: Phillip Phillips (1990), American singer-songwriter and guitarist.",
+   "name": "Phillip Phillips",
+   "year": 1990,
+   "desc": "American singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/September_20",
+   "source_label": "Wikipedia, “September 20”"
+  },
+  "09-21": {
+   "text": "Born today: Leonard Cohen (1934), Canadian singer-songwriter and poet.",
+   "name": "Leonard Cohen",
+   "year": 1934,
+   "desc": "Canadian singer-songwriter and poet",
+   "source": "https://en.wikipedia.org/wiki/September_21",
+   "source_label": "Wikipedia, “September 21”"
+  },
+  "09-22": {
+   "text": "Born today: Andrea Bocelli (1958), Italian singer-songwriter and producer.",
+   "name": "Andrea Bocelli",
+   "year": 1958,
+   "desc": "Italian singer-songwriter and producer",
+   "source": "https://en.wikipedia.org/wiki/September_22",
+   "source_label": "Wikipedia, “September 22”"
+  },
+  "09-23": {
+   "text": "Born today: Bruce Springsteen (1949), American singer-songwriter and guitarist.",
+   "name": "Bruce Springsteen",
+   "year": 1949,
+   "desc": "American singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/September_23",
+   "source_label": "Wikipedia, “September 23”"
+  },
+  "09-24": {
+   "text": "Born today: Linda McCartney (1941), American singer, photographer, and activist.",
+   "name": "Linda McCartney",
+   "year": 1941,
+   "desc": "American singer, photographer, and activist",
+   "source": "https://en.wikipedia.org/wiki/September_24",
+   "source_label": "Wikipedia, “September 24”"
+  },
+  "09-25": {
+   "text": "Born today: Dmitri Shostakovich (1906), Russian pianist and composer.",
+   "name": "Dmitri Shostakovich",
+   "year": 1906,
+   "desc": "Russian pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/September_25",
+   "source_label": "Wikipedia, “September 25”"
+  },
+  "09-26": {
+   "text": "Born today: George Gershwin (1898), American pianist and composer.",
+   "name": "George Gershwin",
+   "year": 1898,
+   "desc": "American pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/September_26",
+   "source_label": "Wikipedia, “September 26”"
+  },
+  "09-27": {
+   "text": "Born today: Avril Lavigne (1984), Canadian singer-songwriter, actress, and fashion designer.",
+   "name": "Avril Lavigne",
+   "year": 1984,
+   "desc": "Canadian singer-songwriter, actress, and fashion designer",
+   "source": "https://en.wikipedia.org/wiki/September_27",
+   "source_label": "Wikipedia, “September 27”"
+  },
+  "09-28": {
+   "text": "Born today: Ben E. King (1938), American singer-songwriter and producer.",
+   "name": "Ben E. King",
+   "year": 1938,
+   "desc": "American singer-songwriter and producer",
+   "source": "https://en.wikipedia.org/wiki/September_28",
+   "source_label": "Wikipedia, “September 28”"
+  },
+  "09-29": {
+   "text": "Born today: Jerry Lee Lewis (1935), American singer-songwriter and pianist.",
+   "name": "Jerry Lee Lewis",
+   "year": 1935,
+   "desc": "American singer-songwriter and pianist",
+   "source": "https://en.wikipedia.org/wiki/September_29",
+   "source_label": "Wikipedia, “September 29”"
+  },
+  "09-30": {
+   "text": "Born today: Buddy Rich (1917), American drummer, bandleader, and actor.",
+   "name": "Buddy Rich",
+   "year": 1917,
+   "desc": "American drummer, bandleader, and actor",
+   "source": "https://en.wikipedia.org/wiki/September_30",
+   "source_label": "Wikipedia, “September 30”"
+  },
+  "10-01": {
+   "text": "Born today: Julie Andrews (1935), English actress and singer.",
+   "name": "Julie Andrews",
+   "year": 1935,
+   "desc": "English actress and singer",
+   "source": "https://en.wikipedia.org/wiki/October_1",
+   "source_label": "Wikipedia, “October 1”"
+  },
+  "10-02": {
+   "text": "Born today: Sting (1951), English singer-songwriter and actor.",
+   "name": "Sting",
+   "year": 1951,
+   "desc": "English singer-songwriter and actor",
+   "source": "https://en.wikipedia.org/wiki/October_2",
+   "source_label": "Wikipedia, “October 2”"
+  },
+  "10-03": {
+   "text": "Born today: Gwen Stefani (1969), American singer-songwriter, actress, and fashion designer.",
+   "name": "Gwen Stefani",
+   "year": 1969,
+   "desc": "American singer-songwriter, actress, and fashion designer",
+   "source": "https://en.wikipedia.org/wiki/October_3",
+   "source_label": "Wikipedia, “October 3”"
+  },
+  "10-04": {
+   "text": "Born today: Violeta Parra (1917), Chilean singer-songwriter and guitarist.",
+   "name": "Violeta Parra",
+   "year": 1917,
+   "desc": "Chilean singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/October_4",
+   "source_label": "Wikipedia, “October 4”"
+  },
+  "10-05": {
+   "text": "Born today: Brian Johnson (1947), English singer and songwriter.",
+   "name": "Brian Johnson",
+   "year": 1947,
+   "desc": "English singer and songwriter",
+   "source": "https://en.wikipedia.org/wiki/October_5",
+   "source_label": "Wikipedia, “October 5”"
+  },
+  "10-06": {
+   "text": "Born today: Karol Szymanowski (1882), Polish pianist and composer.",
+   "name": "Karol Szymanowski",
+   "year": 1882,
+   "desc": "Polish pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/October_6",
+   "source_label": "Wikipedia, “October 6”"
+  },
+  "10-07": {
+   "text": "Born today: Yo-Yo Ma (1955), French-American cellist and educator.",
+   "name": "Yo-Yo Ma",
+   "year": 1955,
+   "desc": "French-American cellist and educator",
+   "source": "https://en.wikipedia.org/wiki/October_7",
+   "source_label": "Wikipedia, “October 7”"
+  },
+  "10-08": {
+   "text": "Born today: Bruno Mars (1985), American singer-songwriter, producer, and actor.",
+   "name": "Bruno Mars",
+   "year": 1985,
+   "desc": "American singer-songwriter, producer, and actor",
+   "source": "https://en.wikipedia.org/wiki/October_8",
+   "source_label": "Wikipedia, “October 8”"
+  },
+  "10-09": {
+   "text": "Born today: John Lennon (1940), English singer-songwriter, guitarist, and producer.",
+   "name": "John Lennon",
+   "year": 1940,
+   "desc": "English singer-songwriter, guitarist, and producer",
+   "source": "https://en.wikipedia.org/wiki/October_9",
+   "source_label": "Wikipedia, “October 9”"
+  },
+  "10-10": {
+   "text": "Born today: Giuseppe Verdi (1813), Italian composer and philanthropist.",
+   "name": "Giuseppe Verdi",
+   "year": 1813,
+   "desc": "Italian composer and philanthropist",
+   "source": "https://en.wikipedia.org/wiki/October_10",
+   "source_label": "Wikipedia, “October 10”"
+  },
+  "10-11": {
+   "text": "Born today: Art Blakey (1919), American drummer and bandleader.",
+   "name": "Art Blakey",
+   "year": 1919,
+   "desc": "American drummer and bandleader",
+   "source": "https://en.wikipedia.org/wiki/October_11",
+   "source_label": "Wikipedia, “October 11”"
+  },
+  "10-12": {
+   "text": "Born today: Ralph Vaughan Williams (1872), English composer and educator.",
+   "name": "Ralph Vaughan Williams",
+   "year": 1872,
+   "desc": "English composer and educator",
+   "source": "https://en.wikipedia.org/wiki/October_12",
+   "source_label": "Wikipedia, “October 12”"
+  },
+  "10-13": {
+   "text": "Born today: Paul Simon (1941), American singer-songwriter, guitarist, and producer.",
+   "name": "Paul Simon",
+   "year": 1941,
+   "desc": "American singer-songwriter, guitarist, and producer",
+   "source": "https://en.wikipedia.org/wiki/October_13",
+   "source_label": "Wikipedia, “October 13”"
+  },
+  "10-14": {
+   "text": "Born today: Usher (1978), American singer-songwriter, dancer, and actor.",
+   "name": "Usher",
+   "year": 1978,
+   "desc": "American singer-songwriter, dancer, and actor",
+   "source": "https://en.wikipedia.org/wiki/October_14",
+   "source_label": "Wikipedia, “October 14”"
+  },
+  "10-15": {
+   "text": "Born today: Fela Kuti (1938), Nigerian musician and activist.",
+   "name": "Fela Kuti",
+   "year": 1938,
+   "desc": "Nigerian musician and activist",
+   "source": "https://en.wikipedia.org/wiki/October_15",
+   "source_label": "Wikipedia, “October 15”"
+  },
+  "10-16": {
+   "text": "Born today: John Mayer (1977), American singer-songwriter, guitarist, and producer.",
+   "name": "John Mayer",
+   "year": 1977,
+   "desc": "American singer-songwriter, guitarist, and producer",
+   "source": "https://en.wikipedia.org/wiki/October_16",
+   "source_label": "Wikipedia, “October 16”"
+  },
+  "10-17": {
+   "text": "Born today: Alan Jackson (1958), American singer-songwriter.",
+   "name": "Alan Jackson",
+   "year": 1958,
+   "desc": "American singer-songwriter",
+   "source": "https://en.wikipedia.org/wiki/October_17",
+   "source_label": "Wikipedia, “October 17”"
+  },
+  "10-18": {
+   "text": "Born today: Chuck Berry (1926), American singer-songwriter and guitarist.",
+   "name": "Chuck Berry",
+   "year": 1926,
+   "desc": "American singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/October_18",
+   "source_label": "Wikipedia, “October 18”"
+  },
+  "10-19": {
+   "text": "Born today: Peter Tosh (1944), Jamaican singer-songwriter and guitarist.",
+   "name": "Peter Tosh",
+   "year": 1944,
+   "desc": "Jamaican singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/October_19",
+   "source_label": "Wikipedia, “October 19”"
+  },
+  "10-20": {
+   "text": "Born today: Tom Petty (1950), American singer-songwriter, guitarist, and producer.",
+   "name": "Tom Petty",
+   "year": 1950,
+   "desc": "American singer-songwriter, guitarist, and producer",
+   "source": "https://en.wikipedia.org/wiki/October_20",
+   "source_label": "Wikipedia, “October 20”"
+  },
+  "10-21": {
+   "text": "Born today: Dizzy Gillespie (1917), American trumpet player, composer, and bandleader.",
+   "name": "Dizzy Gillespie",
+   "year": 1917,
+   "desc": "American trumpet player, composer, and bandleader",
+   "source": "https://en.wikipedia.org/wiki/October_21",
+   "source_label": "Wikipedia, “October 21”"
+  },
+  "10-22": {
+   "text": "Born today: Franz Liszt (1811), Hungarian pianist and composer.",
+   "name": "Franz Liszt",
+   "year": 1811,
+   "desc": "Hungarian pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/October_22",
+   "source_label": "Wikipedia, “October 22”"
+  },
+  "10-23": {
+   "text": "Born today: \"Weird Al\" Yankovic (1959), American comedy musician, writer, and actor.",
+   "name": "\"Weird Al\" Yankovic",
+   "year": 1959,
+   "desc": "American comedy musician, writer, and actor",
+   "source": "https://en.wikipedia.org/wiki/October_23",
+   "source_label": "Wikipedia, “October 23”"
+  },
+  "10-24": {
+   "text": "Born today: Sofia Gubaidulina (1931), Russian-German pianist and composer.",
+   "name": "Sofia Gubaidulina",
+   "year": 1931,
+   "desc": "Russian-German pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/October_24",
+   "source_label": "Wikipedia, “October 24”"
+  },
+  "10-25": {
+   "text": "Born today: Georges Bizet (1838), French pianist and composer.",
+   "name": "Georges Bizet",
+   "year": 1838,
+   "desc": "French pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/October_25",
+   "source_label": "Wikipedia, “October 25”"
+  },
+  "10-26": {
+   "text": "Born today: Domenico Scarlatti (1685), Italian harpsichord player and composer.",
+   "name": "Domenico Scarlatti",
+   "year": 1685,
+   "desc": "Italian harpsichord player and composer",
+   "source": "https://en.wikipedia.org/wiki/October_26",
+   "source_label": "Wikipedia, “October 26”"
+  },
+  "10-27": {
+   "text": "Born today: Niccolò Paganini (1782), Italian violinist and composer.",
+   "name": "Niccolò Paganini",
+   "year": 1782,
+   "desc": "Italian violinist and composer",
+   "source": "https://en.wikipedia.org/wiki/October_27",
+   "source_label": "Wikipedia, “October 27”"
+  },
+  "10-28": {
+   "text": "Born today: Brad Paisley (1972), American singer-songwriter and guitarist.",
+   "name": "Brad Paisley",
+   "year": 1972,
+   "desc": "American singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/October_28",
+   "source_label": "Wikipedia, “October 28”"
+  },
+  "10-29": {
+   "text": "Born today: Peter Green (1946), English singer-songwriter and guitarist.",
+   "name": "Peter Green",
+   "year": 1946,
+   "desc": "English singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/October_29",
+   "source_label": "Wikipedia, “October 29”"
+  },
+  "10-30": {
+   "text": "Born today: Clifford Brown (1930), American trumpet player and composer.",
+   "name": "Clifford Brown",
+   "year": 1930,
+   "desc": "American trumpet player and composer",
+   "source": "https://en.wikipedia.org/wiki/October_30",
+   "source_label": "Wikipedia, “October 30”"
+  },
+  "10-31": {
+   "text": "Born today: Johnny Marr (1963), English singer-songwriter and guitarist.",
+   "name": "Johnny Marr",
+   "year": 1963,
+   "desc": "English singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/October_31",
+   "source_label": "Wikipedia, “October 31”"
+  },
+  "11-01": {
+   "text": "Born today: David Foster (1949), Canadian singer-songwriter, keyboard player, and producer.",
+   "name": "David Foster",
+   "year": 1949,
+   "desc": "Canadian singer-songwriter, keyboard player, and producer",
+   "source": "https://en.wikipedia.org/wiki/November_1",
+   "source_label": "Wikipedia, “November 1”"
+  },
+  "11-02": {
+   "text": "Born today: k.d. lang (1961), Canadian singer-songwriter, producer, and actress.",
+   "name": "k.d. lang",
+   "year": 1961,
+   "desc": "Canadian singer-songwriter, producer, and actress",
+   "source": "https://en.wikipedia.org/wiki/November_2",
+   "source_label": "Wikipedia, “November 2”"
+  },
+  "11-03": {
+   "text": "Born today: Vincenzo Bellini (1801), Italian composer.",
+   "name": "Vincenzo Bellini",
+   "year": 1801,
+   "desc": "Italian composer",
+   "source": "https://en.wikipedia.org/wiki/November_3",
+   "source_label": "Wikipedia, “November 3”"
+  },
+  "11-04": {
+   "text": "Born today: Jordan Rudess (1956), American keyboard player and songwriter.",
+   "name": "Jordan Rudess",
+   "year": 1956,
+   "desc": "American keyboard player and songwriter",
+   "source": "https://en.wikipedia.org/wiki/November_4",
+   "source_label": "Wikipedia, “November 4”"
+  },
+  "11-05": {
+   "text": "Born today: Bryan Adams (1959), Canadian singer-songwriter, guitarist, producer and actor.",
+   "name": "Bryan Adams",
+   "year": 1959,
+   "desc": "Canadian singer-songwriter, guitarist, producer and actor",
+   "source": "https://en.wikipedia.org/wiki/November_5",
+   "source_label": "Wikipedia, “November 5”"
+  },
+  "11-06": {
+   "text": "Born today: John Philip Sousa (1854), American composer and bandleader.",
+   "name": "John Philip Sousa",
+   "year": 1854,
+   "desc": "American composer and bandleader",
+   "source": "https://en.wikipedia.org/wiki/November_6",
+   "source_label": "Wikipedia, “November 6”"
+  },
+  "11-07": {
+   "text": "Born today: Joni Mitchell (1943), Canadian singer-songwriter and guitarist.",
+   "name": "Joni Mitchell",
+   "year": 1943,
+   "desc": "Canadian singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/November_7",
+   "source_label": "Wikipedia, “November 7”"
+  },
+  "11-08": {
+   "text": "Born today: Patti Page (1927), American singer and actress.",
+   "name": "Patti Page",
+   "year": 1927,
+   "desc": "American singer and actress",
+   "source": "https://en.wikipedia.org/wiki/November_8",
+   "source_label": "Wikipedia, “November 8”"
+  },
+  "11-09": {
+   "text": "Born today: Mary Travers (1936), American singer-songwriter.",
+   "name": "Mary Travers",
+   "year": 1936,
+   "desc": "American singer-songwriter",
+   "source": "https://en.wikipedia.org/wiki/November_9",
+   "source_label": "Wikipedia, “November 9”"
+  },
+  "11-10": {
+   "text": "Born today: Ennio Morricone (1928), Italian trumpet player, composer, and conductor.",
+   "name": "Ennio Morricone",
+   "year": 1928,
+   "desc": "Italian trumpet player, composer, and conductor",
+   "source": "https://en.wikipedia.org/wiki/November_10",
+   "source_label": "Wikipedia, “November 10”"
+  },
+  "11-11": {
+   "text": "Born today: Jon Batiste (1986), American singer and pianist.",
+   "name": "Jon Batiste",
+   "year": 1986,
+   "desc": "American singer and pianist",
+   "source": "https://en.wikipedia.org/wiki/November_11",
+   "source_label": "Wikipedia, “November 11”"
+  },
+  "11-12": {
+   "text": "Born today: Alexander Borodin (1833), Russian composer and chemist.",
+   "name": "Alexander Borodin",
+   "year": 1833,
+   "desc": "Russian composer and chemist",
+   "source": "https://en.wikipedia.org/wiki/November_12",
+   "source_label": "Wikipedia, “November 12”"
+  },
+  "11-13": {
+   "text": "Born today: Julia Michaels (1993), American singer and songwriter.",
+   "name": "Julia Michaels",
+   "year": 1993,
+   "desc": "American singer and songwriter",
+   "source": "https://en.wikipedia.org/wiki/November_13",
+   "source_label": "Wikipedia, “November 13”"
+  },
+  "11-14": {
+   "text": "Born today: Aaron Copland (1900), American composer, conductor, and educator.",
+   "name": "Aaron Copland",
+   "year": 1900,
+   "desc": "American composer, conductor, and educator",
+   "source": "https://en.wikipedia.org/wiki/November_14",
+   "source_label": "Wikipedia, “November 14”"
+  },
+  "11-15": {
+   "text": "Born today: Anni-Frid Lyngstad (1945), Norwegian-Swedish singer.",
+   "name": "Anni-Frid Lyngstad",
+   "year": 1945,
+   "desc": "Norwegian-Swedish singer",
+   "source": "https://en.wikipedia.org/wiki/November_15",
+   "source_label": "Wikipedia, “November 15”"
+  },
+  "11-16": {
+   "text": "Born today: Paul Hindemith (1895), German composer, violist and conductor.",
+   "name": "Paul Hindemith",
+   "year": 1895,
+   "desc": "German composer, violist and conductor",
+   "source": "https://en.wikipedia.org/wiki/November_16",
+   "source_label": "Wikipedia, “November 16”"
+  },
+  "11-17": {
+   "text": "Born today: Gordon Lightfoot (1938), Canadian singer-songwriter and guitarist.",
+   "name": "Gordon Lightfoot",
+   "year": 1938,
+   "desc": "Canadian singer-songwriter and guitarist",
+   "source": "https://en.wikipedia.org/wiki/November_17",
+   "source_label": "Wikipedia, “November 17”"
+  },
+  "11-18": {
+   "text": "Born today: Carl Maria von Weber (1786), German composer and conductor.",
+   "name": "Carl Maria von Weber",
+   "year": 1786,
+   "desc": "German composer and conductor",
+   "source": "https://en.wikipedia.org/wiki/November_18",
+   "source_label": "Wikipedia, “November 18”"
+  },
+  "11-19": {
+   "text": "Born today: Tommy Dorsey (1905), American trombonist, composer and bandleader.",
+   "name": "Tommy Dorsey",
+   "year": 1905,
+   "desc": "American trombonist, composer and bandleader",
+   "source": "https://en.wikipedia.org/wiki/November_19",
+   "source_label": "Wikipedia, “November 19”"
+  },
+  "11-20": {
+   "text": "Born today: Joe Walsh (1947), American singer-songwriter, guitarist, producer, and actor.",
+   "name": "Joe Walsh",
+   "year": 1947,
+   "desc": "American singer-songwriter, guitarist, producer, and actor",
+   "source": "https://en.wikipedia.org/wiki/November_20",
+   "source_label": "Wikipedia, “November 20”"
+  },
+  "11-21": {
+   "text": "Born today: Björk (1965), Icelandic singer-songwriter.",
+   "name": "Björk",
+   "year": 1965,
+   "desc": "Icelandic singer-songwriter",
+   "source": "https://en.wikipedia.org/wiki/November_21",
+   "source_label": "Wikipedia, “November 21”"
+  },
+  "11-22": {
+   "text": "Born today: Benjamin Britten (1913), English pianist, composer, and conductor.",
+   "name": "Benjamin Britten",
+   "year": 1913,
+   "desc": "English pianist, composer, and conductor",
+   "source": "https://en.wikipedia.org/wiki/November_22",
+   "source_label": "Wikipedia, “November 22”"
+  },
+  "11-23": {
+   "text": "Born today: Miley Cyrus (1992), American singer-songwriter and actress.",
+   "name": "Miley Cyrus",
+   "year": 1992,
+   "desc": "American singer-songwriter and actress",
+   "source": "https://en.wikipedia.org/wiki/November_23",
+   "source_label": "Wikipedia, “November 23”"
+  },
+  "11-24": {
+   "text": "Born today: Scott Joplin (1868), American pianist and composer.",
+   "name": "Scott Joplin",
+   "year": 1868,
+   "desc": "American pianist and composer",
+   "source": "https://en.wikipedia.org/wiki/November_24",
+   "source_label": "Wikipedia, “November 24”"
+  },
+  "11-25": {
+   "text": "Born today: Amy Grant (1960), American singer-songwriter.",
+   "name": "Amy Grant",
+   "year": 1960,
+   "desc": "American singer-songwriter",
+   "source": "https://en.wikipedia.org/wiki/November_25",
+   "source_label": "Wikipedia, “November 25”"
+  },
+  "11-26": {
+   "text": "Born today: Tina Turner (1939), American-Swiss singer-songwriter, dancer, and actress.",
+   "name": "Tina Turner",
+   "year": 1939,
+   "desc": "American-Swiss singer-songwriter, dancer, and actress",
+   "source": "https://en.wikipedia.org/wiki/November_26",
+   "source_label": "Wikipedia, “November 26”"
+  },
+  "11-27": {
+   "text": "Born today: Jimi Hendrix (1942), American singer-songwriter, guitarist, and producer.",
+   "name": "Jimi Hendrix",
+   "year": 1942,
+   "desc": "American singer-songwriter, guitarist, and producer",
+   "source": "https://en.wikipedia.org/wiki/November_27",
+   "source_label": "Wikipedia, “November 27”"
+  },
+  "11-28": {
+   "text": "Born today: Jean-Baptiste Lully (1632), Italian-French composer and manager.",
+   "name": "Jean-Baptiste Lully",
+   "year": 1632,
+   "desc": "Italian-French composer and manager",
+   "source": "https://en.wikipedia.org/wiki/November_28",
+   "source_label": "Wikipedia, “November 28”"
+  },
+  "11-29": {
+   "text": "Born today: Gaetano Donizetti (1797), Italian composer.",
+   "name": "Gaetano Donizetti",
+   "year": 1797,
+   "desc": "Italian composer",
+   "source": "https://en.wikipedia.org/wiki/November_29",
+   "source_label": "Wikipedia, “November 29”"
+  },
+  "11-30": {
+   "text": "Born today: Billy Idol (1955), English singer-songwriter, guitarist, and actor.",
+   "name": "Billy Idol",
+   "year": 1955,
+   "desc": "English singer-songwriter, guitarist, and actor",
+   "source": "https://en.wikipedia.org/wiki/November_30",
+   "source_label": "Wikipedia, “November 30”"
+  }
+ }
+}

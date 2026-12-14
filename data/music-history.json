@@ -1,2567 +1,1181 @@
 {
- "note": "This Day in Music History for the Local Music Teachers sidebar. One verified birthday fact per calendar day (MM-DD), taken from the Births list on the matching Wikipedia day page (source URL stored per entry). Picked client-side by today's America/Chicago date.",
+ "note": "This Day in Music History for the Local Music Teachers sidebar. Non-birth music events (premieres, first performances, releases, concerts, chart milestones, awards, instrument and technology firsts), each taken from the Events section of the matching Wikipedia day page (source URL stored per entry). Days without a verified entry are omitted, and the box is hidden on those days. Picked client-side by today's America/Chicago date.",
  "days": {
-  "12-01": {
-   "text": "On December 1, 1945, Bette Midler was born (American singer-songwriter, actress and producer).",
-   "name": "Bette Midler",
-   "year": 1945,
-   "source": "https://en.wikipedia.org/wiki/December_1",
-   "source_label": "Wikipedia, “December 1”"
-  },
-  "12-02": {
-   "text": "On December 2, 1981, Britney Spears was born (American singer-songwriter, dancer, and actress).",
-   "name": "Britney Spears",
-   "year": 1981,
-   "source": "https://en.wikipedia.org/wiki/December_2",
-   "source_label": "Wikipedia, “December 2”"
-  },
-  "12-03": {
-   "text": "On December 3, 1911, Nino Rota was born (Italian pianist, composer, conductor, and academic).",
-   "name": "Nino Rota",
-   "year": 1911,
-   "source": "https://en.wikipedia.org/wiki/December_3",
-   "source_label": "Wikipedia, “December 3”"
-  },
-  "12-04": {
-   "text": "On December 4, 1910, Alex North was born (American composer and conductor).",
-   "name": "Alex North",
-   "year": 1910,
-   "source": "https://en.wikipedia.org/wiki/December_4",
-   "source_label": "Wikipedia, “December 4”"
-  },
-  "12-05": {
-   "text": "On December 5, 1932, Little Richard was born (American singer-songwriter, pianist, and actor).",
-   "name": "Little Richard",
-   "year": 1932,
-   "source": "https://en.wikipedia.org/wiki/December_5",
-   "source_label": "Wikipedia, “December 5”"
-  },
-  "12-06": {
-   "text": "On December 6, 1920, Dave Brubeck was born (American pianist and composer).",
-   "name": "Dave Brubeck",
-   "year": 1920,
-   "source": "https://en.wikipedia.org/wiki/December_6",
-   "source_label": "Wikipedia, “December 6”"
-  },
-  "12-07": {
-   "text": "On December 7, 1863, Pietro Mascagni was born (Italian composer and conductor).",
-   "name": "Pietro Mascagni",
-   "year": 1863,
-   "source": "https://en.wikipedia.org/wiki/December_7",
-   "source_label": "Wikipedia, “December 7”"
-  },
-  "12-08": {
-   "text": "On December 8, 1865, Jean Sibelius was born (Finnish violinist and composer).",
-   "name": "Jean Sibelius",
-   "year": 1865,
-   "source": "https://en.wikipedia.org/wiki/December_8",
-   "source_label": "Wikipedia, “December 8”"
-  },
-  "12-09": {
-   "text": "On December 9, 1957, Donny Osmond was born (American singer-songwriter, dancer, and actor).",
-   "name": "Donny Osmond",
-   "year": 1957,
-   "source": "https://en.wikipedia.org/wiki/December_9",
-   "source_label": "Wikipedia, “December 9”"
-  },
-  "12-10": {
-   "text": "On December 10, 1908, Olivier Messiaen was born (French composer and ornithologist).",
-   "name": "Olivier Messiaen",
-   "year": 1908,
-   "source": "https://en.wikipedia.org/wiki/December_10",
-   "source_label": "Wikipedia, “December 10”"
-  },
-  "12-11": {
-   "text": "On December 11, 1803, Hector Berlioz was born (French composer, conductor, and critic).",
-   "name": "Hector Berlioz",
-   "year": 1803,
-   "source": "https://en.wikipedia.org/wiki/December_11",
-   "source_label": "Wikipedia, “December 11”"
-  },
-  "12-12": {
-   "text": "On December 12, 1915, Frank Sinatra was born (American singer, actor, and producer).",
-   "name": "Frank Sinatra",
-   "year": 1915,
-   "source": "https://en.wikipedia.org/wiki/December_12",
-   "source_label": "Wikipedia, “December 12”"
-  },
-  "12-13": {
-   "text": "On December 13, 1989, Taylor Swift was born (American singer-songwriter).",
-   "name": "Taylor Swift",
-   "year": 1989,
-   "source": "https://en.wikipedia.org/wiki/December_13",
-   "source_label": "Wikipedia, “December 13”"
-  },
-  "12-14": {
-   "text": "On December 14, 1911, Spike Jones was born (American singer and bandleader).",
-   "name": "Spike Jones",
-   "year": 1911,
-   "source": "https://en.wikipedia.org/wiki/December_14",
-   "source_label": "Wikipedia, “December 14”"
-  },
-  "12-15": {
-   "text": "On December 15, 1911, Stan Kenton was born (American pianist and composer).",
-   "name": "Stan Kenton",
-   "year": 1911,
-   "source": "https://en.wikipedia.org/wiki/December_15",
-   "source_label": "Wikipedia, “December 15”"
-  },
-  "12-16": {
-   "text": "On December 16, 1770, Ludwig van Beethoven was born (composer).",
-   "name": "Ludwig van Beethoven",
-   "year": 1770,
-   "source": "https://en.wikipedia.org/wiki/December_16",
-   "source_label": "Wikipedia, “December 16”"
-  },
-  "12-17": {
-   "text": "On December 17, 1949, Paul Rodgers was born (English singer-songwriter and producer).",
-   "name": "Paul Rodgers",
-   "year": 1949,
-   "source": "https://en.wikipedia.org/wiki/December_17",
-   "source_label": "Wikipedia, “December 17”"
-  },
-  "12-18": {
-   "text": "On December 18, 1980, Christina Aguilera was born (American singer-songwriter, producer, and actress).",
-   "name": "Christina Aguilera",
-   "year": 1980,
-   "source": "https://en.wikipedia.org/wiki/December_18",
-   "source_label": "Wikipedia, “December 18”"
-  },
-  "12-19": {
-   "text": "On December 19, 1915, Édith Piaf was born (French singer-songwriter and actress).",
-   "name": "Édith Piaf",
-   "year": 1915,
-   "source": "https://en.wikipedia.org/wiki/December_19",
-   "source_label": "Wikipedia, “December 19”"
-  },
-  "12-20": {
-   "text": "On December 20, 1945, Peter Criss was born (American singer-songwriter, drummer, and producer).",
-   "name": "Peter Criss",
-   "year": 1945,
-   "source": "https://en.wikipedia.org/wiki/December_20",
-   "source_label": "Wikipedia, “December 20”"
-  },
-  "12-21": {
-   "text": "On December 21, 1940, Frank Zappa was born (American singer-songwriter, guitarist, composer and producer).",
-   "name": "Frank Zappa",
-   "year": 1940,
-   "source": "https://en.wikipedia.org/wiki/December_21",
-   "source_label": "Wikipedia, “December 21”"
-  },
-  "12-22": {
-   "text": "On December 22, 1858, Giacomo Puccini was born (Italian composer and educator).",
-   "name": "Giacomo Puccini",
-   "year": 1858,
-   "source": "https://en.wikipedia.org/wiki/December_22",
-   "source_label": "Wikipedia, “December 22”"
-  },
-  "12-23": {
-   "text": "On December 23, 1964, Eddie Vedder was born (American singer-songwriter and guitarist).",
-   "name": "Eddie Vedder",
-   "year": 1964,
-   "source": "https://en.wikipedia.org/wiki/December_23",
-   "source_label": "Wikipedia, “December 23”"
-  },
-  "12-24": {
-   "text": "On December 24, 1906, Franz Waxman was born (German-American composer and conductor).",
-   "name": "Franz Waxman",
-   "year": 1906,
-   "source": "https://en.wikipedia.org/wiki/December_24",
-   "source_label": "Wikipedia, “December 24”"
-  },
-  "12-25": {
-   "text": "On December 25, 1954, Annie Lennox was born (Scottish singer-songwriter and pianist).",
-   "name": "Annie Lennox",
-   "year": 1954,
-   "source": "https://en.wikipedia.org/wiki/December_25",
-   "source_label": "Wikipedia, “December 25”"
-  },
-  "12-26": {
-   "text": "On December 26, 1963, Lars Ulrich was born (Danish-American drummer, songwriter, and producer).",
-   "name": "Lars Ulrich",
-   "year": 1963,
-   "source": "https://en.wikipedia.org/wiki/December_26",
-   "source_label": "Wikipedia, “December 26”"
-  },
-  "12-27": {
-   "text": "On December 27, 1901, Marlene Dietrich was born (German-American actress and singer).",
-   "name": "Marlene Dietrich",
-   "year": 1901,
-   "source": "https://en.wikipedia.org/wiki/December_27",
-   "source_label": "Wikipedia, “December 27”"
-  },
-  "12-28": {
-   "text": "On December 28, 1978, John Legend was born (American singer-songwriter, pianist, and actor).",
-   "name": "John Legend",
-   "year": 1978,
-   "source": "https://en.wikipedia.org/wiki/December_28",
-   "source_label": "Wikipedia, “December 28”"
-  },
-  "12-29": {
-   "text": "On December 29, 1876, Pablo Casals was born (Catalan cellist and conductor).",
-   "name": "Pablo Casals",
-   "year": 1876,
-   "source": "https://en.wikipedia.org/wiki/December_29",
-   "source_label": "Wikipedia, “December 29”"
-  },
-  "12-30": {
-   "text": "On December 30, 1904, Dmitry Kabalevsky was born (Russian composer and academic).",
-   "name": "Dmitry Kabalevsky",
-   "year": 1904,
-   "source": "https://en.wikipedia.org/wiki/December_30",
-   "source_label": "Wikipedia, “December 30”"
-  },
-  "12-31": {
-   "text": "On December 31, 1930, Odetta was born (American singer-songwriter, guitarist, and actress).",
-   "name": "Odetta",
-   "year": 1930,
-   "source": "https://en.wikipedia.org/wiki/December_31",
-   "source_label": "Wikipedia, “December 31”"
-  },
   "01-01": {
-   "text": "On January 1, 1923, Milt Jackson was born (American jazz vibraphonist and composer).",
-   "name": "Milt Jackson",
-   "year": 1923,
+   "text": "On January 1, 1773, the hymn that became known as \"Amazing Grace\" was first used to accompany a sermon by John Newton in Olney, England.",
+   "year": 1773,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/January_1",
    "source_label": "Wikipedia, “January 1”"
   },
-  "01-02": {
-   "text": "On January 2, 1837, Mily Balakirev was born (Russian pianist and composer).",
-   "name": "Mily Balakirev",
-   "year": 1837,
-   "source": "https://en.wikipedia.org/wiki/January_2",
-   "source_label": "Wikipedia, “January 2”"
-  },
-  "01-03": {
-   "text": "On January 3, 1926, George Martin was born (English composer, conductor, and producer).",
-   "name": "George Martin",
-   "year": 1926,
-   "source": "https://en.wikipedia.org/wiki/January_3",
-   "source_label": "Wikipedia, “January 3”"
-  },
   "01-04": {
-   "text": "On January 4, 1710, Giovanni Battista Pergolesi was born (Italian composer, violinist, and organist).",
-   "name": "Giovanni Battista Pergolesi",
-   "year": 1710,
+   "text": "On January 4, 1967, The Doors released their self-titled debut album.",
+   "year": 1967,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/January_4",
    "source_label": "Wikipedia, “January 4”"
   },
   "01-05": {
-   "text": "On January 5, 1931, Alfred Brendel was born (Austrian pianist, poet, and author).",
-   "name": "Alfred Brendel",
-   "year": 1931,
+   "text": "On January 5, 1875, the Palais Garnier, one of the most famous opera houses in the world, was inaugurated in Paris.",
+   "year": 1875,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/January_5",
    "source_label": "Wikipedia, “January 5”"
   },
   "01-06": {
-   "text": "On January 6, 1872, Alexander Scriabin was born (Russian pianist and composer).",
-   "name": "Alexander Scriabin",
-   "year": 1872,
+   "text": "On January 6, 1724, Bach's Epiphany cantata \"Sie werden aus Saba alle kommen,\" BWV 65, was performed for the first time.",
+   "year": 1724,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/January_6",
    "source_label": "Wikipedia, “January 6”"
   },
   "01-07": {
-   "text": "On January 7, 1899, Francis Poulenc was born (French pianist and composer).",
-   "name": "Francis Poulenc",
-   "year": 1899,
+   "text": "On January 7, 1955, contralto Marian Anderson became the first person of color to perform at the Metropolitan Opera, singing in Verdi's Un ballo in maschera.",
+   "year": 1955,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/January_7",
    "source_label": "Wikipedia, “January 7”"
   },
   "01-08": {
-   "text": "On January 8, 1935, Elvis Presley was born (American singer, guitarist, and actor).",
-   "name": "Elvis Presley",
-   "year": 1935,
+   "text": "On January 8, 1735, George Frideric Handel's opera Ariodante premiered at Covent Garden in London.",
+   "year": 1735,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/January_8",
    "source_label": "Wikipedia, “January 8”"
   },
-  "01-09": {
-   "text": "On January 9, 1941, Joan Baez was born (American singer-songwriter, guitarist and activist).",
-   "name": "Joan Baez",
-   "year": 1941,
-   "source": "https://en.wikipedia.org/wiki/January_9",
-   "source_label": "Wikipedia, “January 9”"
-  },
-  "01-10": {
-   "text": "On January 10, 1945, Rod Stewart was born (British singer-songwriter).",
-   "name": "Rod Stewart",
-   "year": 1945,
-   "source": "https://en.wikipedia.org/wiki/January_10",
-   "source_label": "Wikipedia, “January 10”"
-  },
-  "01-11": {
-   "text": "On January 11, 1971, Mary J. Blige was born (American singer-songwriter, producer, and actress).",
-   "name": "Mary J. Blige",
-   "year": 1971,
-   "source": "https://en.wikipedia.org/wiki/January_11",
-   "source_label": "Wikipedia, “January 11”"
-  },
-  "01-12": {
-   "text": "On January 12, 1974, Melanie C was born (English singer-songwriter and actress).",
-   "name": "Melanie C",
-   "year": 1974,
-   "source": "https://en.wikipedia.org/wiki/January_12",
-   "source_label": "Wikipedia, “January 12”"
-  },
-  "01-13": {
-   "text": "On January 13, 1929, Joe Pass was born (American guitarist and composer).",
-   "name": "Joe Pass",
-   "year": 1929,
-   "source": "https://en.wikipedia.org/wiki/January_13",
-   "source_label": "Wikipedia, “January 13”"
-  },
   "01-14": {
-   "text": "On January 14, 1969, Dave Grohl was born (American singer-songwriter, guitarist, and drummer).",
-   "name": "Dave Grohl",
-   "year": 1969,
+   "text": "On January 14, 1973, Elvis Presley's concert \"Aloha from Hawaii\" was broadcast live by satellite and became the most watched broadcast by a single entertainer in television history.",
+   "year": 1973,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/January_14",
    "source_label": "Wikipedia, “January 14”"
   },
-  "01-15": {
-   "text": "On January 15, 1909, Gene Krupa was born (American drummer, composer, and actor).",
-   "name": "Gene Krupa",
-   "year": 1909,
-   "source": "https://en.wikipedia.org/wiki/January_15",
-   "source_label": "Wikipedia, “January 15”"
-  },
-  "01-16": {
-   "text": "On January 16, 1908, Ethel Merman was born (American actress and singer).",
-   "name": "Ethel Merman",
-   "year": 1908,
-   "source": "https://en.wikipedia.org/wiki/January_16",
-   "source_label": "Wikipedia, “January 16”"
-  },
-  "01-17": {
-   "text": "On January 17, 1927, Eartha Kitt was born (American actress and singer).",
-   "name": "Eartha Kitt",
-   "year": 1927,
-   "source": "https://en.wikipedia.org/wiki/January_17",
-   "source_label": "Wikipedia, “January 17”"
-  },
-  "01-18": {
-   "text": "On January 18, 1835, César Cui was born (Russian general, composer, and critic).",
-   "name": "César Cui",
-   "year": 1835,
-   "source": "https://en.wikipedia.org/wiki/January_18",
-   "source_label": "Wikipedia, “January 18”"
-  },
   "01-19": {
-   "text": "On January 19, 1946, Dolly Parton was born (American singer-songwriter and actress).",
-   "name": "Dolly Parton",
-   "year": 1946,
+   "text": "On January 19, 1853, Giuseppe Verdi's opera Il trovatore received its first performance in Rome.",
+   "year": 1853,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/January_19",
    "source_label": "Wikipedia, “January 19”"
   },
   "01-20": {
-   "text": "On January 20, 1888, Lead Belly was born (American folk/blues musician and songwriter).",
-   "name": "Lead Belly",
-   "year": 1888,
+   "text": "On January 20, 1726, J. S. Bach led the first performance of his cantata \"Meine Seufzer, meine Tränen\" (\"My sighs, my tears\"), BWV 13.",
+   "year": 1726,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/January_20",
    "source_label": "Wikipedia, “January 20”"
   },
-  "01-21": {
-   "text": "On January 21, 1941, Plácido Domingo was born (Spanish tenor and conductor).",
-   "name": "Plácido Domingo",
-   "year": 1941,
-   "source": "https://en.wikipedia.org/wiki/January_21",
-   "source_label": "Wikipedia, “January 21”"
-  },
-  "01-22": {
-   "text": "On January 22, 1931, Sam Cooke was born (American singer-songwriter).",
-   "name": "Sam Cooke",
-   "year": 1931,
-   "source": "https://en.wikipedia.org/wiki/January_22",
-   "source_label": "Wikipedia, “January 22”"
-  },
   "01-23": {
-   "text": "On January 23, 1910, Django Reinhardt was born (Belgian guitarist and composer).",
-   "name": "Django Reinhardt",
-   "year": 1910,
+   "text": "On January 23, 1986, the Rock and Roll Hall of Fame inducted its first members, including Little Richard, Chuck Berry, Ray Charles, Fats Domino, Buddy Holly and Elvis Presley.",
+   "year": 1986,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/January_23",
    "source_label": "Wikipedia, “January 23”"
   },
-  "01-24": {
-   "text": "On January 24, 1941, Neil Diamond was born (American singer-songwriter and guitarist).",
-   "name": "Neil Diamond",
-   "year": 1941,
-   "source": "https://en.wikipedia.org/wiki/January_24",
-   "source_label": "Wikipedia, “January 24”"
-  },
   "01-25": {
-   "text": "On January 25, 1981, Alicia Keys was born (American singer-songwriter, pianist, and actress).",
-   "name": "Alicia Keys",
-   "year": 1981,
+   "text": "On January 25, 1909, Richard Strauss's opera Elektra was first performed, at the Dresden State Opera.",
+   "year": 1909,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/January_25",
    "source_label": "Wikipedia, “January 25”"
   },
   "01-26": {
-   "text": "On January 26, 1955, Eddie Van Halen was born (Dutch-American guitarist, songwriter, and producer).",
-   "name": "Eddie Van Halen",
-   "year": 1955,
+   "text": "On January 26, 1934, the Apollo Theater reopened in Harlem, New York City.",
+   "year": 1934,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/January_26",
    "source_label": "Wikipedia, “January 26”"
   },
   "01-27": {
-   "text": "On January 27, 1756, Wolfgang Amadeus Mozart was born (Austrian pianist and composer).",
-   "name": "Wolfgang Amadeus Mozart",
-   "year": 1756,
+   "text": "On January 27, 1874, Modest Mussorgsky's opera Boris Godunov premiered at the Mariinsky Theatre in St. Petersburg.",
+   "year": 1874,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/January_27",
    "source_label": "Wikipedia, “January 27”"
   },
   "01-28": {
-   "text": "On January 28, 1887, Arthur Rubinstein was born (Polish-American pianist and educator).",
-   "name": "Arthur Rubinstein",
-   "year": 1887,
+   "text": "On January 28, 1956, Elvis Presley made his first national television appearance.",
+   "year": 1956,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/January_28",
    "source_label": "Wikipedia, “January 28”"
   },
-  "01-29": {
-   "text": "On January 29, 1782, Daniel Auber was born (French composer).",
-   "name": "Daniel Auber",
-   "year": 1782,
-   "source": "https://en.wikipedia.org/wiki/January_29",
-   "source_label": "Wikipedia, “January 29”"
-  },
-  "01-30": {
-   "text": "On January 30, 1951, Phil Collins was born (English drummer, singer-songwriter, producer, and actor).",
-   "name": "Phil Collins",
-   "year": 1951,
-   "source": "https://en.wikipedia.org/wiki/January_30",
-   "source_label": "Wikipedia, “January 30”"
-  },
-  "01-31": {
-   "text": "On January 31, 1797, Franz Schubert was born (Austrian pianist and composer).",
-   "name": "Franz Schubert",
-   "year": 1797,
-   "source": "https://en.wikipedia.org/wiki/January_31",
-   "source_label": "Wikipedia, “January 31”"
-  },
   "02-01": {
-   "text": "On February 1, 1994, Harry Styles was born (English singer-songwriter and actor).",
-   "name": "Harry Styles",
-   "year": 1994,
+   "text": "On February 1, 1896, Puccini's opera La bohème premiered at the Teatro Regio in Turin, conducted by the young Arturo Toscanini.",
+   "year": 1896,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/February_1",
    "source_label": "Wikipedia, “February 1”"
   },
   "02-02": {
-   "text": "On February 2, 1977, Shakira was born (Colombian singer-songwriter, producer, and actress).",
-   "name": "Shakira",
-   "year": 1977,
+   "text": "On February 2, 1725, J. S. Bach led the first performance of his chorale cantata \"Mit Fried und Freud ich fahr dahin,\" BWV 125.",
+   "year": 1725,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/February_2",
    "source_label": "Wikipedia, “February 2”"
   },
-  "02-03": {
-   "text": "On February 3, 1809, Felix Mendelssohn was born (German pianist, composer, and conductor).",
-   "name": "Felix Mendelssohn",
-   "year": 1809,
-   "source": "https://en.wikipedia.org/wiki/February_3",
-   "source_label": "Wikipedia, “February 3”"
-  },
-  "02-04": {
-   "text": "On February 4, 1960, Jonathan Larson was born (American lyricist, composer, and playwright).",
-   "name": "Jonathan Larson",
-   "year": 1960,
-   "source": "https://en.wikipedia.org/wiki/February_4",
-   "source_label": "Wikipedia, “February 4”"
-  },
   "02-05": {
-   "text": "On February 5, 1810, Ole Bull was born (Norwegian violinist and composer).",
-   "name": "Ole Bull",
-   "year": 1810,
+   "text": "On February 5, 1913, Claudio Monteverdi's last opera, L'incoronazione di Poppea, was staged for the first time in more than 250 years.",
+   "year": 1913,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/February_5",
    "source_label": "Wikipedia, “February 5”"
   },
-  "02-06": {
-   "text": "On February 6, 1945, Bob Marley was born (Jamaican singer-songwriter and cultural icon).",
-   "name": "Bob Marley",
-   "year": 1945,
-   "source": "https://en.wikipedia.org/wiki/February_6",
-   "source_label": "Wikipedia, “February 6”"
-  },
   "02-07": {
-   "text": "On February 7, 1962, Garth Brooks was born (American singer-songwriter and guitarist).",
-   "name": "Garth Brooks",
-   "year": 1962,
+   "text": "On February 7, 1964, The Beatles landed in the United States for the first time, at New York's John F. Kennedy International Airport.",
+   "year": 1964,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/February_7",
    "source_label": "Wikipedia, “February 7”"
   },
-  "02-08": {
-   "text": "On February 8, 1932, John Williams was born (American pianist, composer, and conductor).",
-   "name": "John Williams",
-   "year": 1932,
-   "source": "https://en.wikipedia.org/wiki/February_8",
-   "source_label": "Wikipedia, “February 8”"
-  },
   "02-09": {
-   "text": "On February 9, 1942, Carole King was born (American singer-songwriter and pianist).",
-   "name": "Carole King",
-   "year": 1942,
+   "text": "On February 9, 1964, The Beatles made their first appearance on The Ed Sullivan Show, performing for a record-setting audience of 73 million viewers across the United States.",
+   "year": 1964,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/February_9",
    "source_label": "Wikipedia, “February 9”"
   },
-  "02-10": {
-   "text": "On February 10, 1929, Jerry Goldsmith was born (American composer and conductor).",
-   "name": "Jerry Goldsmith",
-   "year": 1929,
-   "source": "https://en.wikipedia.org/wiki/February_10",
-   "source_label": "Wikipedia, “February 10”"
-  },
   "02-11": {
-   "text": "On February 11, 1962, Sheryl Crow was born (American singer-songwriter and guitarist).",
-   "name": "Sheryl Crow",
-   "year": 1962,
+   "text": "On February 11, 1963, The Beatles recorded their first album, Please Please Me.",
+   "year": 1963,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/February_11",
    "source_label": "Wikipedia, “February 11”"
   },
   "02-12": {
-   "text": "On February 12, 1939, Ray Manzarek was born (American singer-songwriter, keyboard player, and producer).",
-   "name": "Ray Manzarek",
-   "year": 1939,
+   "text": "On February 12, 1889, Antonín Dvořák's opera Jakobín premiered at the National Theater in Prague.",
+   "year": 1889,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/February_12",
    "source_label": "Wikipedia, “February 12”"
   },
   "02-13": {
-   "text": "On February 13, 1950, Peter Gabriel was born (English singer-songwriter and musician).",
-   "name": "Peter Gabriel",
-   "year": 1950,
+   "text": "On February 13, 1914, the American Society of Composers, Authors and Publishers (ASCAP) was founded in New York City to protect the copyrights of musical works.",
+   "year": 1914,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/February_13",
    "source_label": "Wikipedia, “February 13”"
   },
-  "02-14": {
-   "text": "On February 14, 1972, Rob Thomas was born (American singer-songwriter).",
-   "name": "Rob Thomas",
-   "year": 1972,
-   "source": "https://en.wikipedia.org/wiki/February_14",
-   "source_label": "Wikipedia, “February 14”"
-  },
   "02-15": {
-   "text": "On February 15, 1905, Harold Arlen was born (American composer).",
-   "name": "Harold Arlen",
-   "year": 1905,
+   "text": "On February 15, 1940, Paul Creston's Saxophone Sonata was premiered at Carnegie Chamber Hall by saxophonist Cecil Leeson and the composer.",
+   "year": 1940,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/February_15",
    "source_label": "Wikipedia, “February 15”"
   },
-  "02-16": {
-   "text": "On February 16, 1990, The Weeknd was born (Canadian singer-songwriter and producer).",
-   "name": "The Weeknd",
-   "year": 1990,
-   "source": "https://en.wikipedia.org/wiki/February_16",
-   "source_label": "Wikipedia, “February 16”"
-  },
-  "02-17": {
-   "text": "On February 17, 1991, Ed Sheeran was born (English singer-songwriter, guitarist, and producer).",
-   "name": "Ed Sheeran",
-   "year": 1991,
-   "source": "https://en.wikipedia.org/wiki/February_17",
-   "source_label": "Wikipedia, “February 17”"
-  },
   "02-18": {
-   "text": "On February 18, 1952, Randy Crawford was born (American jazz and R&B singer).",
-   "name": "Randy Crawford",
-   "year": 1952,
+   "text": "On February 18, 1735, the ballad opera Flora, or Hob in the Well was produced in Charleston, South Carolina, the first opera of any kind produced in North America.",
+   "year": 1735,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/February_18",
    "source_label": "Wikipedia, “February 18”"
   },
   "02-19": {
-   "text": "On February 19, 1743, Luigi Boccherini was born (Italian cellist and composer).",
-   "name": "Luigi Boccherini",
-   "year": 1743,
+   "text": "On February 19, 1878, Thomas Edison received a patent for the phonograph.",
+   "year": 1878,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/February_19",
    "source_label": "Wikipedia, “February 19”"
   },
   "02-20": {
-   "text": "On February 20, 1988, Rihanna was born (Barbadian singer, songwriter, businesswoman, and actress).",
-   "name": "Rihanna",
-   "year": 1988,
+   "text": "On February 20, 1816, Gioachino Rossini's opera The Barber of Seville premiered at the Teatro Argentina in Rome.",
+   "year": 1816,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/February_20",
    "source_label": "Wikipedia, “February 20”"
   },
-  "02-21": {
-   "text": "On February 21, 1933, Nina Simone was born (American singer-songwriter and pianist).",
-   "name": "Nina Simone",
-   "year": 1933,
-   "source": "https://en.wikipedia.org/wiki/February_21",
-   "source_label": "Wikipedia, “February 21”"
-  },
-  "02-22": {
-   "text": "On February 22, 1971, Lea Salonga was born (Filipino actress and singer).",
-   "name": "Lea Salonga",
-   "year": 1971,
-   "source": "https://en.wikipedia.org/wiki/February_22",
-   "source_label": "Wikipedia, “February 22”"
-  },
   "02-23": {
-   "text": "On February 23, 1685, George Frideric Handel was born (German-English organist and composer).",
-   "name": "George Frideric Handel",
-   "year": 1685,
+   "text": "On February 23, 1725, J. S. Bach led his shepherd cantata, a piece of table music, for the birthday of Christian, Duke of Saxe-Weissenfels.",
+   "year": 1725,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/February_23",
    "source_label": "Wikipedia, “February 23”"
   },
   "02-24": {
-   "text": "On February 24, 1932, Michel Legrand was born (French pianist, composer, and conductor).",
-   "name": "Michel Legrand",
-   "year": 1932,
+   "text": "On February 24, 1607, Claudio Monteverdi's L'Orfeo, one of the first works recognized as an opera, received its first performance.",
+   "year": 1607,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/February_24",
    "source_label": "Wikipedia, “February 24”"
   },
   "02-25": {
-   "text": "On February 25, 1943, George Harrison was born (English singer-songwriter, guitarist and film producer).",
-   "name": "George Harrison",
-   "year": 1943,
+   "text": "On February 25, 1705, George Frideric Handel's opera Nero premiered in Hamburg.",
+   "year": 1705,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/February_25",
    "source_label": "Wikipedia, “February 25”"
   },
   "02-26": {
-   "text": "On February 26, 1928, Fats Domino was born (American singer-songwriter and pianist).",
-   "name": "Fats Domino",
-   "year": 1928,
+   "text": "On February 26, 2008, the New York Philharmonic performed in Pyongyang, North Korea, the first such concert to take place there.",
+   "year": 2008,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/February_26",
    "source_label": "Wikipedia, “February 26”"
   },
-  "02-27": {
-   "text": "On February 27, 1897, Marian Anderson was born (American singer).",
-   "name": "Marian Anderson",
-   "year": 1897,
-   "source": "https://en.wikipedia.org/wiki/February_27",
-   "source_label": "Wikipedia, “February 27”"
-  },
-  "02-28": {
-   "text": "On February 28, 1948, Bernadette Peters was born (American actress, singer, and author).",
-   "name": "Bernadette Peters",
-   "year": 1948,
-   "source": "https://en.wikipedia.org/wiki/February_28",
-   "source_label": "Wikipedia, “February 28”"
-  },
-  "02-29": {
-   "text": "On February 29, 1792, Gioachino Rossini was born (Italian composer).",
-   "name": "Gioachino Rossini",
-   "year": 1792,
-   "source": "https://en.wikipedia.org/wiki/February_29",
-   "source_label": "Wikipedia, “February 29”"
-  },
-  "03-01": {
-   "text": "On March 1, 1810, Frédéric Chopin was born (Polish pianist and composer).",
-   "name": "Frédéric Chopin",
-   "year": 1810,
-   "source": "https://en.wikipedia.org/wiki/March_1",
-   "source_label": "Wikipedia, “March 1”"
-  },
   "03-02": {
-   "text": "On March 2, 1824, Bedřich Smetana was born (Czech pianist and composer).",
-   "name": "Bedřich Smetana",
-   "year": 1824,
+   "text": "On March 2, 1983, compact discs and CD players went on sale for the first time in the United States and other markets, after first being available in Japan.",
+   "year": 1983,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/March_2",
    "source_label": "Wikipedia, “March 2”"
   },
-  "03-03": {
-   "text": "On March 3, 1997, Camila Cabello was born (Cuban-American singer-songwriter and actress).",
-   "name": "Camila Cabello",
-   "year": 1997,
-   "source": "https://en.wikipedia.org/wiki/March_3",
-   "source_label": "Wikipedia, “March 3”"
-  },
-  "03-04": {
-   "text": "On March 4, 1678, Antonio Vivaldi was born (Italian violinist and composer).",
-   "name": "Antonio Vivaldi",
-   "year": 1678,
-   "source": "https://en.wikipedia.org/wiki/March_4",
-   "source_label": "Wikipedia, “March 4”"
-  },
   "03-05": {
-   "text": "On March 5, 1948, Elaine Paige was born (English singer and actress).",
-   "name": "Elaine Paige",
-   "year": 1948,
+   "text": "On March 5, 1868, Arrigo Boito's opera Mefistofele received its first performance at La Scala in Milan.",
+   "year": 1868,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/March_5",
    "source_label": "Wikipedia, “March 5”"
   },
-  "03-06": {
-   "text": "On March 6, 1946, David Gilmour was born (English guitarist and singer-songwriter).",
-   "name": "David Gilmour",
-   "year": 1946,
-   "source": "https://en.wikipedia.org/wiki/March_6",
-   "source_label": "Wikipedia, “March 6”"
-  },
-  "03-07": {
-   "text": "On March 7, 1875, Maurice Ravel was born (French pianist, composer, and conductor).",
-   "name": "Maurice Ravel",
-   "year": 1875,
-   "source": "https://en.wikipedia.org/wiki/March_7",
-   "source_label": "Wikipedia, “March 7”"
-  },
   "03-08": {
-   "text": "On March 8, 1714, Carl Philipp Emanuel Bach was born (German pianist and composer).",
-   "name": "Carl Philipp Emanuel Bach",
-   "year": 1714,
+   "text": "On March 8, 1979, Philips demonstrated the compact disc publicly for the first time.",
+   "year": 1979,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/March_8",
    "source_label": "Wikipedia, “March 8”"
   },
   "03-09": {
-   "text": "On March 9, 1910, Samuel Barber was born (American pianist and composer).",
-   "name": "Samuel Barber",
-   "year": 1910,
+   "text": "On March 9, 1842, Giuseppe Verdi's opera Nabucco received its first performance in Milan, and its success established Verdi as one of Italy's leading opera composers.",
+   "year": 1842,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/March_9",
    "source_label": "Wikipedia, “March 9”"
   },
-  "03-10": {
-   "text": "On March 10, 1983, Carrie Underwood was born (American singer-songwriter).",
-   "name": "Carrie Underwood",
-   "year": 1983,
-   "source": "https://en.wikipedia.org/wiki/March_10",
-   "source_label": "Wikipedia, “March 10”"
-  },
-  "03-11": {
-   "text": "On March 11, 1921, Astor Piazzolla was born (Argentine tango composer and bandoneon player).",
-   "name": "Astor Piazzolla",
-   "year": 1921,
-   "source": "https://en.wikipedia.org/wiki/March_11",
-   "source_label": "Wikipedia, “March 11”"
-  },
-  "03-12": {
-   "text": "On March 12, 1946, Liza Minnelli was born (American actress, singer and dancer).",
-   "name": "Liza Minnelli",
-   "year": 1946,
-   "source": "https://en.wikipedia.org/wiki/March_12",
-   "source_label": "Wikipedia, “March 12”"
-  },
   "03-13": {
-   "text": "On March 13, 1860, Hugo Wolf was born (Slovene-Austrian composer).",
-   "name": "Hugo Wolf",
-   "year": 1860,
+   "text": "On March 13, 1845, Felix Mendelssohn's Violin Concerto received its first performance in Leipzig, with Ferdinand David as the soloist.",
+   "year": 1845,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/March_13",
    "source_label": "Wikipedia, “March 13”"
   },
   "03-14": {
-   "text": "On March 14, 1804, Johann Strauss I was born (Austrian composer and conductor).",
-   "name": "Johann Strauss I",
-   "year": 1804,
+   "text": "On March 14, 1885, The Mikado, a comic opera by W. S. Gilbert and Arthur Sullivan, received its first public performance at the Savoy Theatre in London.",
+   "year": 1885,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/March_14",
    "source_label": "Wikipedia, “March 14”"
   },
-  "03-15": {
-   "text": "On March 15, 1947, Ry Cooder was born (American singer-songwriter and guitarist).",
-   "name": "Ry Cooder",
-   "year": 1947,
-   "source": "https://en.wikipedia.org/wiki/March_15",
-   "source_label": "Wikipedia, “March 15”"
-  },
   "03-16": {
-   "text": "On March 16, 1954, Nancy Wilson was born (American singer-songwriter, guitarist, producer, and actress).",
-   "name": "Nancy Wilson",
-   "year": 1954,
+   "text": "On March 16, 2002, Sofia Gubaidulina's Johannes-Ostern premiered at St. Michael's Church in Hamburg.",
+   "year": 2002,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/March_16",
    "source_label": "Wikipedia, “March 16”"
   },
-  "03-17": {
-   "text": "On March 17, 1919, Nat King Cole was born (American singer, pianist, and television host).",
-   "name": "Nat King Cole",
-   "year": 1919,
-   "source": "https://en.wikipedia.org/wiki/March_17",
-   "source_label": "Wikipedia, “March 17”"
-  },
   "03-18": {
-   "text": "On March 18, 1844, Nikolai Rimsky-Korsakov was born (Russian composer and academic).",
-   "name": "Nikolai Rimsky-Korsakov",
-   "year": 1844,
+   "text": "On March 18, 1848, William Henry Fry's Leonora premiered in Philadelphia, the first known performance of a grand opera by an American composer.",
+   "year": 1848,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/March_18",
    "source_label": "Wikipedia, “March 18”"
   },
-  "03-19": {
-   "text": "On March 19, 1873, Max Reger was born (German pianist, composer, and conductor).",
-   "name": "Max Reger",
-   "year": 1873,
-   "source": "https://en.wikipedia.org/wiki/March_19",
-   "source_label": "Wikipedia, “March 19”"
-  },
   "03-20": {
-   "text": "On March 20, 1915, Sister Rosetta Tharpe was born (American singer-songwriter and guitarist).",
-   "name": "Sister Rosetta Tharpe",
-   "year": 1915,
+   "text": "On March 20, 1948, the first television broadcasts of classical music in the United States were given on CBS and NBC, led by Eugene Ormandy and Arturo Toscanini.",
+   "year": 1948,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/March_20",
    "source_label": "Wikipedia, “March 20”"
   },
   "03-21": {
-   "text": "On March 21, 1685, Johann Sebastian Bach was born (German Baroque composer and musician).",
-   "name": "Johann Sebastian Bach",
-   "year": 1685,
+   "text": "On March 21, 1952, Alan Freed presented the Moondog Coronation Ball in Cleveland, Ohio, often called the first rock and roll concert.",
+   "year": 1952,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/March_21",
    "source_label": "Wikipedia, “March 21”"
   },
   "03-22": {
-   "text": "On March 22, 1948, Andrew Lloyd Webber was born (English composer and director).",
-   "name": "Andrew Lloyd Webber",
-   "year": 1948,
+   "text": "On March 22, 1963, The Beatles released their debut album, Please Please Me.",
+   "year": 1963,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/March_22",
    "source_label": "Wikipedia, “March 22”"
   },
-  "03-23": {
-   "text": "On March 23, 1953, Chaka Khan was born (American singer-songwriter).",
-   "name": "Chaka Khan",
-   "year": 1953,
-   "source": "https://en.wikipedia.org/wiki/March_23",
-   "source_label": "Wikipedia, “March 23”"
-  },
   "03-24": {
-   "text": "On March 24, 1820, Fanny Crosby was born (American poet and composer).",
-   "name": "Fanny Crosby",
-   "year": 1820,
+   "text": "On March 24, 1721, Johann Sebastian Bach dedicated six concertos to the Margrave of Brandenburg, now commonly called the Brandenburg Concertos.",
+   "year": 1721,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/March_24",
    "source_label": "Wikipedia, “March 24”"
   },
   "03-25": {
-   "text": "On March 25, 1942, Aretha Franklin was born (American singer-songwriter and pianist).",
-   "name": "Aretha Franklin",
-   "year": 1942,
+   "text": "On March 25, 1725, Bach's chorale cantata \"Wie schön leuchtet der Morgenstern,\" BWV 1, was first performed.",
+   "year": 1725,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/March_25",
    "source_label": "Wikipedia, “March 25”"
   },
-  "03-26": {
-   "text": "On March 26, 1944, Diana Ross was born (American singer-songwriter, producer, and actress).",
-   "name": "Diana Ross",
-   "year": 1944,
-   "source": "https://en.wikipedia.org/wiki/March_26",
-   "source_label": "Wikipedia, “March 26”"
-  },
-  "03-27": {
-   "text": "On March 27, 1969, Mariah Carey was born (American singer-songwriter, producer, and actress).",
-   "name": "Mariah Carey",
-   "year": 1969,
-   "source": "https://en.wikipedia.org/wiki/March_27",
-   "source_label": "Wikipedia, “March 27”"
-  },
   "03-28": {
-   "text": "On March 28, 1955, Reba McEntire was born (American singer-songwriter and actress).",
-   "name": "Reba McEntire",
-   "year": 1955,
+   "text": "On March 28, 1842, the Vienna Philharmonic Orchestra gave its first concert, conducted by Otto Nicolai.",
+   "year": 1842,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/March_28",
    "source_label": "Wikipedia, “March 28”"
   },
-  "03-29": {
-   "text": "On March 29, 1943, Vangelis was born (Greek keyboard player and songwriter).",
-   "name": "Vangelis",
-   "year": 1943,
-   "source": "https://en.wikipedia.org/wiki/March_29",
-   "source_label": "Wikipedia, “March 29”"
-  },
-  "03-30": {
-   "text": "On March 30, 1968, Celine Dion was born (Canadian singer-songwriter).",
-   "name": "Celine Dion",
-   "year": 1968,
-   "source": "https://en.wikipedia.org/wiki/March_30",
-   "source_label": "Wikipedia, “March 30”"
-  },
   "03-31": {
-   "text": "On March 31, 1732, Joseph Haydn was born (Austrian pianist and composer).",
-   "name": "Joseph Haydn",
-   "year": 1732,
+   "text": "On March 31, 1901, Antonín Dvořák's opera Rusalka premiered at the National Theatre in Prague.",
+   "year": 1901,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/March_31",
    "source_label": "Wikipedia, “March 31”"
   },
   "04-01": {
-   "text": "On April 1, 1873, Sergei Rachmaninoff was born (Russian pianist, composer, and conductor).",
-   "name": "Sergei Rachmaninoff",
-   "year": 1873,
+   "text": "On April 1, 1725, the first version of J. S. Bach's Easter Oratorio was performed at St. Nicholas Church in Leipzig on Easter Sunday.",
+   "year": 1725,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/April_1",
    "source_label": "Wikipedia, “April 1”"
   },
   "04-02": {
-   "text": "On April 2, 1939, Marvin Gaye was born (American singer-songwriter).",
-   "name": "Marvin Gaye",
-   "year": 1939,
+   "text": "On April 2, 1800, Ludwig van Beethoven led the premiere of his First Symphony in Vienna.",
+   "year": 1800,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/April_2",
    "source_label": "Wikipedia, “April 2”"
   },
-  "04-03": {
-   "text": "On April 3, 1922, Doris Day was born (American singer and actress).",
-   "name": "Doris Day",
-   "year": 1922,
-   "source": "https://en.wikipedia.org/wiki/April_3",
-   "source_label": "Wikipedia, “April 3”"
-  },
   "04-04": {
-   "text": "On April 4, 1922, Elmer Bernstein was born (American composer and conductor).",
-   "name": "Elmer Bernstein",
-   "year": 1922,
+   "text": "On April 4, 1964, The Beatles held all of the top five positions on the Billboard Hot 100 chart.",
+   "year": 1964,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/April_4",
    "source_label": "Wikipedia, “April 4”"
   },
-  "04-05": {
-   "text": "On April 5, 1950, Agnetha Fältskog was born (Swedish singer-songwriter and producer).",
-   "name": "Agnetha Fältskog",
-   "year": 1950,
-   "source": "https://en.wikipedia.org/wiki/April_5",
-   "source_label": "Wikipedia, “April 5”"
-  },
   "04-06": {
-   "text": "On April 6, 1937, Merle Haggard was born (American singer-songwriter and guitarist).",
-   "name": "Merle Haggard",
-   "year": 1937,
+   "text": "On April 6, 1974, ABBA won the Eurovision Song Contest in Brighton, England, with \"Waterloo.\"",
+   "year": 1974,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/April_6",
    "source_label": "Wikipedia, “April 6”"
   },
   "04-07": {
-   "text": "On April 7, 1915, Billie Holiday was born (American singer-songwriter and actress).",
-   "name": "Billie Holiday",
-   "year": 1915,
+   "text": "On April 7, 1805, Ludwig van Beethoven premiered his Third Symphony at the Theater an der Wien in Vienna.",
+   "year": 1805,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/April_7",
    "source_label": "Wikipedia, “April 7”"
   },
-  "04-08": {
-   "text": "On April 8, 1692, Giuseppe Tartini was born (Italian violinist and composer).",
-   "name": "Giuseppe Tartini",
-   "year": 1692,
-   "source": "https://en.wikipedia.org/wiki/April_8",
-   "source_label": "Wikipedia, “April 8”"
-  },
   "04-09": {
-   "text": "On April 9, 1932, Carl Perkins was born (American singer-songwriter and guitarist).",
-   "name": "Carl Perkins",
-   "year": 1932,
+   "text": "On April 9, 1860, Édouard-Léon Scott de Martinville made the first known recording of a human voice on his phonautograph machine.",
+   "year": 1860,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/April_9",
    "source_label": "Wikipedia, “April 9”"
   },
   "04-10": {
-   "text": "On April 10, 1984, Mandy Moore was born (American singer-songwriter and actress).",
-   "name": "Mandy Moore",
-   "year": 1984,
+   "text": "On April 10, 1724, Bach led the first performance of his cantata \"Erfreut euch, ihr Herzen,\" BWV 66, his first cantata composed for Easter in Leipzig.",
+   "year": 1724,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/April_10",
    "source_label": "Wikipedia, “April 10”"
   },
   "04-11": {
-   "text": "On April 11, 1987, Joss Stone was born (English singer-songwriter and actress).",
-   "name": "Joss Stone",
-   "year": 1987,
+   "text": "On April 11, 1727, Johann Sebastian Bach's St Matthew Passion premiered at St. Thomas Church in Leipzig.",
+   "year": 1727,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/April_11",
    "source_label": "Wikipedia, “April 11”"
   },
-  "04-12": {
-   "text": "On April 12, 1940, Herbie Hancock was born (American pianist, composer, and bandleader).",
-   "name": "Herbie Hancock",
-   "year": 1940,
-   "source": "https://en.wikipedia.org/wiki/April_12",
-   "source_label": "Wikipedia, “April 12”"
-  },
   "04-13": {
-   "text": "On April 13, 1946, Al Green was born (American singer-songwriter, producer, and pastor).",
-   "name": "Al Green",
-   "year": 1946,
+   "text": "On April 13, 1742, George Frideric Handel's oratorio Messiah had its world premiere in Dublin, Ireland.",
+   "year": 1742,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/April_13",
    "source_label": "Wikipedia, “April 13”"
   },
-  "04-14": {
-   "text": "On April 14, 1932, Loretta Lynn was born (American singer-songwriter and musician).",
-   "name": "Loretta Lynn",
-   "year": 1932,
-   "source": "https://en.wikipedia.org/wiki/April_14",
-   "source_label": "Wikipedia, “April 14”"
-  },
-  "04-15": {
-   "text": "On April 15, 1978, Chris Stapleton was born (American country singer-songwriter and guitarist).",
-   "name": "Chris Stapleton",
-   "year": 1978,
-   "source": "https://en.wikipedia.org/wiki/April_15",
-   "source_label": "Wikipedia, “April 15”"
-  },
-  "04-16": {
-   "text": "On April 16, 1924, Henry Mancini was born (American composer and conductor).",
-   "name": "Henry Mancini",
-   "year": 1924,
-   "source": "https://en.wikipedia.org/wiki/April_16",
-   "source_label": "Wikipedia, “April 16”"
-  },
-  "04-17": {
-   "text": "On April 17, 1974, Victoria Beckham was born (English singer and fashion designer).",
-   "name": "Victoria Beckham",
-   "year": 1974,
-   "source": "https://en.wikipedia.org/wiki/April_17",
-   "source_label": "Wikipedia, “April 17”"
-  },
-  "04-18": {
-   "text": "On April 18, 1907, Miklós Rózsa was born (Hungarian-American composer and conductor).",
-   "name": "Miklós Rózsa",
-   "year": 1907,
-   "source": "https://en.wikipedia.org/wiki/April_18",
-   "source_label": "Wikipedia, “April 18”"
-  },
-  "04-19": {
-   "text": "On April 19, 1892, Germaine Tailleferre was born (French composer and educator).",
-   "name": "Germaine Tailleferre",
-   "year": 1892,
-   "source": "https://en.wikipedia.org/wiki/April_19",
-   "source_label": "Wikipedia, “April 19”"
-  },
-  "04-20": {
-   "text": "On April 20, 1908, Lionel Hampton was born (American vibraphone player, pianist, bandleader, and actor).",
-   "name": "Lionel Hampton",
-   "year": 1908,
-   "source": "https://en.wikipedia.org/wiki/April_20",
-   "source_label": "Wikipedia, “April 20”"
-  },
   "04-21": {
-   "text": "On April 21, 1949, Patti LuPone was born (American actress and singer).",
-   "name": "Patti LuPone",
-   "year": 1949,
+   "text": "On April 21, 1977, the musical Annie opened on Broadway.",
+   "year": 1977,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/April_21",
    "source_label": "Wikipedia, “April 21”"
   },
-  "04-22": {
-   "text": "On April 22, 1916, Yehudi Menuhin was born (American-Swiss violinist and conductor).",
-   "name": "Yehudi Menuhin",
-   "year": 1916,
-   "source": "https://en.wikipedia.org/wiki/April_22",
-   "source_label": "Wikipedia, “April 22”"
-  },
   "04-23": {
-   "text": "On April 23, 1936, Roy Orbison was born (American singer-songwriter).",
-   "name": "Roy Orbison",
-   "year": 1936,
+   "text": "On April 23, 1724, Johann Sebastian Bach led the first performance of his cantata \"Du Hirte Israel, höre,\" BWV 104.",
+   "year": 1724,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/April_23",
    "source_label": "Wikipedia, “April 23”"
   },
-  "04-24": {
-   "text": "On April 24, 1942, Barbra Streisand was born (American singer, actress, activist, and producer).",
-   "name": "Barbra Streisand",
-   "year": 1942,
-   "source": "https://en.wikipedia.org/wiki/April_24",
-   "source_label": "Wikipedia, “April 24”"
-  },
   "04-25": {
-   "text": "On April 25, 1917, Ella Fitzgerald was born (American singer).",
-   "name": "Ella Fitzgerald",
-   "year": 1917,
+   "text": "On April 25, 1792, Claude Joseph Rouget de Lisle composed \"La Marseillaise,\" which later became the French national anthem.",
+   "year": 1792,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/April_25",
    "source_label": "Wikipedia, “April 25”"
   },
-  "04-26": {
-   "text": "On April 26, 1940, Giorgio Moroder was born (Italian singer-songwriter and producer).",
-   "name": "Giorgio Moroder",
-   "year": 1940,
-   "source": "https://en.wikipedia.org/wiki/April_26",
-   "source_label": "Wikipedia, “April 26”"
-  },
-  "04-27": {
-   "text": "On April 27, 1891, Sergei Prokofiev was born (Russian pianist, composer, and conductor).",
-   "name": "Sergei Prokofiev",
-   "year": 1891,
-   "source": "https://en.wikipedia.org/wiki/April_27",
-   "source_label": "Wikipedia, “April 27”"
-  },
   "04-28": {
-   "text": "On April 28, 1941, Ann-Margret was born (Swedish-American actress, singer, and dancer).",
-   "name": "Ann-Margret",
-   "year": 1941,
+   "text": "On April 28, 1973, Pink Floyd's The Dark Side of the Moon reached number one on the US Billboard album chart, beginning a record-breaking 741-week chart run.",
+   "year": 1973,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/April_28",
    "source_label": "Wikipedia, “April 28”"
   },
-  "04-29": {
-   "text": "On April 29, 1899, Duke Ellington was born (American pianist, composer and bandleader).",
-   "name": "Duke Ellington",
-   "year": 1899,
-   "source": "https://en.wikipedia.org/wiki/April_29",
-   "source_label": "Wikipedia, “April 29”"
-  },
-  "04-30": {
-   "text": "On April 30, 1870, Franz Lehár was born (Hungarian composer).",
-   "name": "Franz Lehár",
-   "year": 1870,
-   "source": "https://en.wikipedia.org/wiki/April_30",
-   "source_label": "Wikipedia, “April 30”"
-  },
-  "05-01": {
-   "text": "On May 1, 1967, Tim McGraw was born (American singer-songwriter and actor).",
-   "name": "Tim McGraw",
-   "year": 1967,
-   "source": "https://en.wikipedia.org/wiki/May_1",
-   "source_label": "Wikipedia, “May 1”"
-  },
-  "05-02": {
-   "text": "On May 2, 1660, Alessandro Scarlatti was born (Italian composer).",
-   "name": "Alessandro Scarlatti",
-   "year": 1660,
-   "source": "https://en.wikipedia.org/wiki/May_2",
-   "source_label": "Wikipedia, “May 2”"
-  },
-  "05-03": {
-   "text": "On May 3, 1903, Bing Crosby was born (American singer and actor).",
-   "name": "Bing Crosby",
-   "year": 1903,
-   "source": "https://en.wikipedia.org/wiki/May_3",
-   "source_label": "Wikipedia, “May 3”"
-  },
   "05-04": {
-   "text": "On May 4, 1937, Dick Dale was born (American surf-rock guitarist, singer, and songwriter).",
-   "name": "Dick Dale",
-   "year": 1937,
+   "text": "On May 4, 1959, the first annual Grammy Awards were held.",
+   "year": 1959,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/May_4",
    "source_label": "Wikipedia, “May 4”"
   },
   "05-05": {
-   "text": "On May 5, 1988, Adele was born (English singer-songwriter).",
-   "name": "Adele",
-   "year": 1988,
+   "text": "On May 5, 1891, the Music Hall in New York City, later known as Carnegie Hall, held its grand opening, with Tchaikovsky as the guest conductor.",
+   "year": 1891,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/May_5",
    "source_label": "Wikipedia, “May 5”"
   },
-  "05-06": {
-   "text": "On May 6, 1945, Bob Seger was born (American singer-songwriter and guitarist).",
-   "name": "Bob Seger",
-   "year": 1945,
-   "source": "https://en.wikipedia.org/wiki/May_6",
-   "source_label": "Wikipedia, “May 6”"
-  },
   "05-07": {
-   "text": "On May 7, 1840, Pyotr Ilyich Tchaikovsky was born (Russian composer and educator).",
-   "name": "Pyotr Ilyich Tchaikovsky",
-   "year": 1840,
+   "text": "On May 7, 1824, Ludwig van Beethoven's Ninth Symphony had its world premiere in Vienna.",
+   "year": 1824,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/May_7",
    "source_label": "Wikipedia, “May 7”"
   },
   "05-08": {
-   "text": "On May 8, 1975, Enrique Iglesias was born (Spanish-American singer-songwriter, producer, and actor).",
-   "name": "Enrique Iglesias",
-   "year": 1975,
+   "text": "On May 8, 1970, The Beatles released Let It Be, their twelfth and final studio album.",
+   "year": 1970,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/May_8",
    "source_label": "Wikipedia, “May 8”"
   },
-  "05-09": {
-   "text": "On May 9, 1949, Billy Joel was born (American singer-songwriter and pianist).",
-   "name": "Billy Joel",
-   "year": 1949,
-   "source": "https://en.wikipedia.org/wiki/May_9",
-   "source_label": "Wikipedia, “May 9”"
-  },
-  "05-10": {
-   "text": "On May 10, 1899, Fred Astaire was born (American actor, singer, and dancer).",
-   "name": "Fred Astaire",
-   "year": 1899,
-   "source": "https://en.wikipedia.org/wiki/May_10",
-   "source_label": "Wikipedia, “May 10”"
-  },
-  "05-11": {
-   "text": "On May 11, 1888, Irving Berlin was born (Belarusian-American pianist and composer).",
-   "name": "Irving Berlin",
-   "year": 1888,
-   "source": "https://en.wikipedia.org/wiki/May_11",
-   "source_label": "Wikipedia, “May 11”"
-  },
-  "05-12": {
-   "text": "On May 12, 1845, Gabriel Fauré was born (French pianist, composer, and educator).",
-   "name": "Gabriel Fauré",
-   "year": 1845,
-   "source": "https://en.wikipedia.org/wiki/May_12",
-   "source_label": "Wikipedia, “May 12”"
-  },
-  "05-13": {
-   "text": "On May 13, 1950, Stevie Wonder was born (American singer-songwriter, pianist, and producer).",
-   "name": "Stevie Wonder",
-   "year": 1950,
-   "source": "https://en.wikipedia.org/wiki/May_13",
-   "source_label": "Wikipedia, “May 13”"
-  },
-  "05-14": {
-   "text": "On May 14, 1936, Bobby Darin was born (American singer-songwriter and actor).",
-   "name": "Bobby Darin",
-   "year": 1936,
-   "source": "https://en.wikipedia.org/wiki/May_14",
-   "source_label": "Wikipedia, “May 14”"
-  },
   "05-15": {
-   "text": "On May 15, 1567, Claudio Monteverdi was born (Italian priest and composer).",
-   "name": "Claudio Monteverdi",
-   "year": 1567,
+   "text": "On May 15, 1725, Bach led the first performance of his cantata \"Ich bin ein guter Hirt,\" BWV 85.",
+   "year": 1725,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/May_15",
    "source_label": "Wikipedia, “May 15”"
   },
   "05-16": {
-   "text": "On May 16, 1966, Janet Jackson was born (American singer-songwriter and actress).",
-   "name": "Janet Jackson",
-   "year": 1966,
+   "text": "On May 16, 1925, the first modern performance of Claudio Monteverdi's opera Il ritorno d'Ulisse in patria took place in Paris.",
+   "year": 1925,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/May_16",
    "source_label": "Wikipedia, “May 16”"
   },
-  "05-17": {
-   "text": "On May 17, 1961, Enya was born (Irish singer-songwriter and producer).",
-   "name": "Enya",
-   "year": 1961,
-   "source": "https://en.wikipedia.org/wiki/May_17",
-   "source_label": "Wikipedia, “May 17”"
-  },
-  "05-18": {
-   "text": "On May 18, 1952, George Strait was born (American singer, guitarist and producer).",
-   "name": "George Strait",
-   "year": 1952,
-   "source": "https://en.wikipedia.org/wiki/May_18",
-   "source_label": "Wikipedia, “May 18”"
-  },
-  "05-19": {
-   "text": "On May 19, 1945, Pete Townshend was born (English singer-songwriter and guitarist).",
-   "name": "Pete Townshend",
-   "year": 1945,
-   "source": "https://en.wikipedia.org/wiki/May_19",
-   "source_label": "Wikipedia, “May 19”"
-  },
   "05-20": {
-   "text": "On May 20, 1946, Cher was born (American singer-songwriter, producer, and actress).",
-   "name": "Cher",
-   "year": 1946,
+   "text": "On May 20, 1714, Johann Sebastian Bach led the first performance of his Pentecost cantata \"Erschallet, ihr Lieder,\" BWV 172, in Weimar.",
+   "year": 1714,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/May_20",
    "source_label": "Wikipedia, “May 20”"
   },
-  "05-21": {
-   "text": "On May 21, 1904, Fats Waller was born (American singer-songwriter and pianist).",
-   "name": "Fats Waller",
-   "year": 1904,
-   "source": "https://en.wikipedia.org/wiki/May_21",
-   "source_label": "Wikipedia, “May 21”"
-  },
   "05-22": {
-   "text": "On May 22, 1813, Richard Wagner was born (German composer).",
-   "name": "Richard Wagner",
-   "year": 1813,
+   "text": "On May 22, 1874, Verdi's Requiem was first performed at the church of San Marco in Milan.",
+   "year": 1874,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/May_22",
    "source_label": "Wikipedia, “May 22”"
   },
-  "05-23": {
-   "text": "On May 23, 1928, Rosemary Clooney was born (American singer and actress).",
-   "name": "Rosemary Clooney",
-   "year": 1928,
-   "source": "https://en.wikipedia.org/wiki/May_23",
-   "source_label": "Wikipedia, “May 23”"
-  },
   "05-24": {
-   "text": "On May 24, 1941, Bob Dylan was born (American singer-songwriter, guitarist, artist, writer, and producer).",
-   "name": "Bob Dylan",
-   "year": 1941,
+   "text": "On May 24, 1956, the first Eurovision Song Contest was held in Lugano, Switzerland.",
+   "year": 1956,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/May_24",
    "source_label": "Wikipedia, “May 24”"
   },
   "05-25": {
-   "text": "On May 25, 1958, Paul Weller was born (English singer, songwriter and musician).",
-   "name": "Paul Weller",
-   "year": 1958,
+   "text": "On May 25, 1878, Gilbert and Sullivan's comic opera H.M.S. Pinafore opened at the Opera Comique in London.",
+   "year": 1878,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/May_25",
    "source_label": "Wikipedia, “May 25”"
   },
   "05-26": {
-   "text": "On May 26, 1926, Miles Davis was born (American trumpet player, composer, and bandleader).",
-   "name": "Miles Davis",
-   "year": 1926,
+   "text": "On May 26, 1967, The Beatles released the album Sgt. Pepper's Lonely Hearts Club Band.",
+   "year": 1967,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/May_26",
    "source_label": "Wikipedia, “May 26”"
   },
-  "05-27": {
-   "text": "On May 27, 1950, Dee Dee Bridgewater was born (American singer-songwriter and actress).",
-   "name": "Dee Dee Bridgewater",
-   "year": 1950,
-   "source": "https://en.wikipedia.org/wiki/May_27",
-   "source_label": "Wikipedia, “May 27”"
-  },
-  "05-28": {
-   "text": "On May 28, 1968, Kylie Minogue was born (Australian singer-songwriter, producer, and actress).",
-   "name": "Kylie Minogue",
-   "year": 1968,
-   "source": "https://en.wikipedia.org/wiki/May_28",
-   "source_label": "Wikipedia, “May 28”"
-  },
   "05-29": {
-   "text": "On May 29, 1953, Danny Elfman was born (American film composer, singer-songwriter, producer, and actor).",
-   "name": "Danny Elfman",
-   "year": 1953,
+   "text": "On May 29, 1913, Igor Stravinsky's ballet The Rite of Spring received its first performance in Paris.",
+   "year": 1913,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/May_29",
    "source_label": "Wikipedia, “May 29”"
   },
   "05-30": {
-   "text": "On May 30, 1909, Benny Goodman was born (American clarinet player, songwriter, and bandleader).",
-   "name": "Benny Goodman",
-   "year": 1909,
+   "text": "On May 30, 1866, Bedřich Smetana's comic opera The Bartered Bride premiered in Prague.",
+   "year": 1866,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/May_30",
    "source_label": "Wikipedia, “May 30”"
   },
-  "05-31": {
-   "text": "On May 31, 1948, John Bonham was born (English musician, songwriter and drummer).",
-   "name": "John Bonham",
-   "year": 1948,
-   "source": "https://en.wikipedia.org/wiki/May_31",
-   "source_label": "Wikipedia, “May 31”"
-  },
-  "06-01": {
-   "text": "On June 1, 1974, Alanis Morissette was born (Canadian-American singer-songwriter, guitarist, producer, and actress).",
-   "name": "Alanis Morissette",
-   "year": 1974,
-   "source": "https://en.wikipedia.org/wiki/June_1",
-   "source_label": "Wikipedia, “June 1”"
-  },
-  "06-02": {
-   "text": "On June 2, 1857, Edward Elgar was born (English composer and educator).",
-   "name": "Edward Elgar",
-   "year": 1857,
-   "source": "https://en.wikipedia.org/wiki/June_2",
-   "source_label": "Wikipedia, “June 2”"
-  },
-  "06-03": {
-   "text": "On June 3, 1906, Josephine Baker was born (French actress, singer, and dancer).",
-   "name": "Josephine Baker",
-   "year": 1906,
-   "source": "https://en.wikipedia.org/wiki/June_3",
-   "source_label": "Wikipedia, “June 3”"
-  },
-  "06-04": {
-   "text": "On June 4, 1944, Michelle Phillips was born (American singer-songwriter and actress).",
-   "name": "Michelle Phillips",
-   "year": 1944,
-   "source": "https://en.wikipedia.org/wiki/June_4",
-   "source_label": "Wikipedia, “June 4”"
-  },
-  "06-05": {
-   "text": "On June 5, 1956, Kenny G was born (American saxophonist, songwriter, and producer).",
-   "name": "Kenny G",
-   "year": 1956,
-   "source": "https://en.wikipedia.org/wiki/June_5",
-   "source_label": "Wikipedia, “June 5”"
-  },
-  "06-06": {
-   "text": "On June 6, 1903, Aram Khachaturian was born (Armenian composer and conductor).",
-   "name": "Aram Khachaturian",
-   "year": 1903,
-   "source": "https://en.wikipedia.org/wiki/June_6",
-   "source_label": "Wikipedia, “June 6”"
-  },
-  "06-07": {
-   "text": "On June 7, 1958, Prince was born (American singer-songwriter, multi-instrumentalist, producer, and actor).",
-   "name": "Prince",
-   "year": 1958,
-   "source": "https://en.wikipedia.org/wiki/June_7",
-   "source_label": "Wikipedia, “June 7”"
-  },
-  "06-08": {
-   "text": "On June 8, 1810, Robert Schumann was born (German composer and critic).",
-   "name": "Robert Schumann",
-   "year": 1810,
-   "source": "https://en.wikipedia.org/wiki/June_8",
-   "source_label": "Wikipedia, “June 8”"
-  },
-  "06-09": {
-   "text": "On June 9, 1915, Les Paul was born (American guitarist and songwriter).",
-   "name": "Les Paul",
-   "year": 1915,
-   "source": "https://en.wikipedia.org/wiki/June_9",
-   "source_label": "Wikipedia, “June 9”"
-  },
-  "06-10": {
-   "text": "On June 10, 1922, Judy Garland was born (American actress and singer).",
-   "name": "Judy Garland",
-   "year": 1922,
-   "source": "https://en.wikipedia.org/wiki/June_10",
-   "source_label": "Wikipedia, “June 10”"
-  },
   "06-11": {
-   "text": "On June 11, 1864, Richard Strauss was born (German composer and conductor).",
-   "name": "Richard Strauss",
-   "year": 1864,
+   "text": "On June 11, 1724, Johann Sebastian Bach led his cantata \"O Ewigkeit, du Donnerwort,\" BWV 20, beginning his second annual cycle of cantatas in Leipzig.",
+   "year": 1724,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/June_11",
    "source_label": "Wikipedia, “June 11”"
   },
-  "06-12": {
-   "text": "On June 12, 1941, Chick Corea was born (American pianist and composer).",
-   "name": "Chick Corea",
-   "year": 1941,
-   "source": "https://en.wikipedia.org/wiki/June_12",
-   "source_label": "Wikipedia, “June 12”"
-  },
   "06-13": {
-   "text": "On June 13, 1932, Bob McGrath was born (American singer and actor).",
-   "name": "Bob McGrath",
-   "year": 1932,
+   "text": "On June 13, 1855, Giuseppe Verdi's opera Les vêpres siciliennes (\"The Sicilian Vespers\") premiered in Paris.",
+   "year": 1855,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/June_13",
    "source_label": "Wikipedia, “June 13”"
   },
-  "06-14": {
-   "text": "On June 14, 1909, Burl Ives was born (American actor and singer).",
-   "name": "Burl Ives",
-   "year": 1909,
-   "source": "https://en.wikipedia.org/wiki/June_14",
-   "source_label": "Wikipedia, “June 14”"
-  },
-  "06-15": {
-   "text": "On June 15, 1843, Edvard Grieg was born (Norwegian pianist and composer).",
-   "name": "Edvard Grieg",
-   "year": 1843,
-   "source": "https://en.wikipedia.org/wiki/June_15",
-   "source_label": "Wikipedia, “June 15”"
-  },
-  "06-16": {
-   "text": "On June 16, 1990, John Newman was born (English musician, singer, songwriter and record producer).",
-   "name": "John Newman",
-   "year": 1990,
-   "source": "https://en.wikipedia.org/wiki/June_16",
-   "source_label": "Wikipedia, “June 16”"
-  },
-  "06-17": {
-   "text": "On June 17, 1882, Igor Stravinsky was born (Russian pianist, composer, and conductor).",
-   "name": "Igor Stravinsky",
-   "year": 1882,
-   "source": "https://en.wikipedia.org/wiki/June_17",
-   "source_label": "Wikipedia, “June 17”"
-  },
   "06-18": {
-   "text": "On June 18, 1942, Paul McCartney was born (English singer-songwriter and guitarist).",
-   "name": "Paul McCartney",
-   "year": 1942,
+   "text": "On June 18, 1948, Columbia Records introduced the long-playing record (LP) at a public demonstration at the Waldorf-Astoria Hotel in New York City.",
+   "year": 1948,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/June_18",
    "source_label": "Wikipedia, “June 18”"
   },
   "06-19": {
-   "text": "On June 19, 1962, Paula Abdul was born (American singer-songwriter, dancer, actress, and presenter).",
-   "name": "Paula Abdul",
-   "year": 1962,
+   "text": "On June 19, 1926, Karol Szymanowski's opera King Roger premiered at the Grand Theatre in Warsaw.",
+   "year": 1926,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/June_19",
    "source_label": "Wikipedia, “June 19”"
   },
-  "06-20": {
-   "text": "On June 20, 1819, Jacques Offenbach was born (German-French cellist and composer).",
-   "name": "Jacques Offenbach",
-   "year": 1819,
-   "source": "https://en.wikipedia.org/wiki/June_20",
-   "source_label": "Wikipedia, “June 20”"
-  },
   "06-21": {
-   "text": "On June 21, 1985, Lana Del Rey was born (American singer-songwriter).",
-   "name": "Lana Del Rey",
-   "year": 1985,
+   "text": "On June 21, 1978, the original production of the musical Evita by Tim Rice and Andrew Lloyd Webber opened at the Prince Edward Theatre in London.",
+   "year": 1978,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/June_21",
    "source_label": "Wikipedia, “June 21”"
   },
-  "06-22": {
-   "text": "On June 22, 1953, Cyndi Lauper was born (American singer-songwriter, producer, and actress).",
-   "name": "Cyndi Lauper",
-   "year": 1953,
-   "source": "https://en.wikipedia.org/wiki/June_22",
-   "source_label": "Wikipedia, “June 22”"
-  },
-  "06-23": {
-   "text": "On June 23, 1929, June Carter Cash was born (American singer-songwriter, musician, and actress).",
-   "name": "June Carter Cash",
-   "year": 1929,
-   "source": "https://en.wikipedia.org/wiki/June_23",
-   "source_label": "Wikipedia, “June 23”"
-  },
   "06-24": {
-   "text": "On June 24, 1944, Jeff Beck was born (English guitarist and songwriter).",
-   "name": "Jeff Beck",
-   "year": 1944,
+   "text": "On June 24, 1880, \"O Canada\" was performed for the first time, at a gathering of French Canadians in Quebec; it later became Canada's national anthem.",
+   "year": 1880,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/June_24",
    "source_label": "Wikipedia, “June 24”"
   },
   "06-25": {
-   "text": "On June 25, 1963, George Michael was born (English singer-songwriter and producer).",
-   "name": "George Michael",
-   "year": 1963,
+   "text": "On June 25, 1910, Igor Stravinsky's ballet The Firebird premiered in Paris, bringing him fame as a composer.",
+   "year": 1910,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/June_25",
    "source_label": "Wikipedia, “June 25”"
   },
-  "06-26": {
-   "text": "On June 26, 1993, Ariana Grande was born (American singer-songwriter, dancer, and actress).",
-   "name": "Ariana Grande",
-   "year": 1993,
-   "source": "https://en.wikipedia.org/wiki/June_26",
-   "source_label": "Wikipedia, “June 26”"
-  },
-  "06-27": {
-   "text": "On June 27, 1997, H.E.R. was born (American singer-songwriter).",
-   "name": "H.E.R.",
-   "year": 1997,
-   "source": "https://en.wikipedia.org/wiki/June_27",
-   "source_label": "Wikipedia, “June 27”"
-  },
   "06-28": {
-   "text": "On June 28, 1902, Richard Rodgers was born (American playwright and composer).",
-   "name": "Richard Rodgers",
-   "year": 1902,
+   "text": "On June 28, 1841, the Paris Opera Ballet premiered the ballet Giselle.",
+   "year": 1841,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/June_28",
    "source_label": "Wikipedia, “June 28”"
   },
   "06-29": {
-   "text": "On June 29, 1911, Bernard Herrmann was born (American composer and conductor).",
-   "name": "Bernard Herrmann",
-   "year": 1911,
+   "text": "On June 29, 1888, George Edward Gouraud recorded Handel's oratorio Israel in Egypt on a phonograph cylinder, long thought to be the oldest known recording of music.",
+   "year": 1888,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/June_29",
    "source_label": "Wikipedia, “June 29”"
   },
-  "06-30": {
-   "text": "On June 30, 1917, Lena Horne was born (American actress, singer, and activist).",
-   "name": "Lena Horne",
-   "year": 1917,
-   "source": "https://en.wikipedia.org/wiki/June_30",
-   "source_label": "Wikipedia, “June 30”"
-  },
   "07-01": {
-   "text": "On July 1, 1945, Debbie Harry was born (American singer-songwriter and actress).",
-   "name": "Debbie Harry",
-   "year": 1945,
+   "text": "On July 1, 1980, \"O Canada\" officially became the national anthem of Canada.",
+   "year": 1980,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/July_1",
    "source_label": "Wikipedia, “July 1”"
   },
   "07-02": {
-   "text": "On July 2, 1714, Christoph Willibald Gluck was born (German composer).",
-   "name": "Christoph Willibald Gluck",
-   "year": 1714,
+   "text": "On July 2, 2005, the Live 8 benefit concerts took place in the G8 countries and in South Africa, with more than 1,000 musicians performing.",
+   "year": 2005,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/July_2",
    "source_label": "Wikipedia, “July 2”"
   },
-  "07-03": {
-   "text": "On July 3, 1854, Leoš Janáček was born (Czech composer and theorist).",
-   "name": "Leoš Janáček",
-   "year": 1854,
-   "source": "https://en.wikipedia.org/wiki/July_3",
-   "source_label": "Wikipedia, “July 3”"
-  },
-  "07-04": {
-   "text": "On July 4, 1826, Stephen Foster was born (American songwriter and composer).",
-   "name": "Stephen Foster",
-   "year": 1826,
-   "source": "https://en.wikipedia.org/wiki/July_4",
-   "source_label": "Wikipedia, “July 4”"
-  },
   "07-05": {
-   "text": "On July 5, 1943, Robbie Robertson was born (Canadian singer-songwriter, guitarist, producer, and actor).",
-   "name": "Robbie Robertson",
-   "year": 1943,
+   "text": "On July 5, 1954, Elvis Presley recorded his first single, \"That's All Right,\" at Sun Records in Memphis, Tennessee.",
+   "year": 1954,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/July_5",
    "source_label": "Wikipedia, “July 5”"
   },
   "07-06": {
-   "text": "On July 6, 1925, Bill Haley was born (American singer-songwriter and guitarist).",
-   "name": "Bill Haley",
-   "year": 1925,
+   "text": "On July 6, 1957, teenagers John Lennon and Paul McCartney met for the first time at the Woolton village fete in Liverpool, three years before forming The Beatles.",
+   "year": 1957,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/July_6",
    "source_label": "Wikipedia, “July 6”"
   },
   "07-07": {
-   "text": "On July 7, 1940, Ringo Starr was born (English singer-songwriter, drummer, and actor).",
-   "name": "Ringo Starr",
-   "year": 1940,
+   "text": "On July 7, 2007, the first Live Earth benefit concerts were held in 11 locations around the world.",
+   "year": 2007,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/July_7",
    "source_label": "Wikipedia, “July 7”"
   },
-  "07-08": {
-   "text": "On July 8, 1970, Beck was born (American singer-songwriter and producer).",
-   "name": "Beck",
-   "year": 1970,
-   "source": "https://en.wikipedia.org/wiki/July_8",
-   "source_label": "Wikipedia, “July 8”"
-  },
-  "07-09": {
-   "text": "On July 9, 1879, Ottorino Respighi was born (Italian composer and conductor).",
-   "name": "Ottorino Respighi",
-   "year": 1879,
-   "source": "https://en.wikipedia.org/wiki/July_9",
-   "source_label": "Wikipedia, “July 9”"
-  },
-  "07-10": {
-   "text": "On July 10, 1895, Carl Orff was born (German composer and educator).",
-   "name": "Carl Orff",
-   "year": 1895,
-   "source": "https://en.wikipedia.org/wiki/July_10",
-   "source_label": "Wikipedia, “July 10”"
-  },
-  "07-11": {
-   "text": "On July 11, 1959, Suzanne Vega was born (American singer-songwriter, guitarist, and producer).",
-   "name": "Suzanne Vega",
-   "year": 1959,
-   "source": "https://en.wikipedia.org/wiki/July_11",
-   "source_label": "Wikipedia, “July 11”"
-  },
-  "07-12": {
-   "text": "On July 12, 1895, Oscar Hammerstein II was born (American director, producer, and songwriter).",
-   "name": "Oscar Hammerstein II",
-   "year": 1895,
-   "source": "https://en.wikipedia.org/wiki/July_12",
-   "source_label": "Wikipedia, “July 12”"
-  },
   "07-13": {
-   "text": "On July 13, 1942, Roger McGuinn was born (American singer-songwriter and guitarist).",
-   "name": "Roger McGuinn",
-   "year": 1942,
+   "text": "On July 13, 1985, the Live Aid benefit concerts took place in London and Philadelphia, as well as other cities including Moscow and Sydney.",
+   "year": 1985,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/July_13",
    "source_label": "Wikipedia, “July 13”"
   },
-  "07-14": {
-   "text": "On July 14, 1960, Angélique Kidjo was born (Beninese singer-songwriter, activist and actress).",
-   "name": "Angélique Kidjo",
-   "year": 1960,
-   "source": "https://en.wikipedia.org/wiki/July_14",
-   "source_label": "Wikipedia, “July 14”"
-  },
   "07-15": {
-   "text": "On July 15, 1946, Linda Ronstadt was born (American singer-songwriter, producer, and actress).",
-   "name": "Linda Ronstadt",
-   "year": 1946,
+   "text": "On July 15, 2012, South Korean singer Psy released his hit single \"Gangnam Style.\"",
+   "year": 2012,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/July_15",
    "source_label": "Wikipedia, “July 15”"
   },
   "07-16": {
-   "text": "On July 16, 1911, Ginger Rogers was born (American actress, singer, and dancer).",
-   "name": "Ginger Rogers",
-   "year": 1911,
+   "text": "On July 16, 1916, Max Reger's Hebbel Requiem was first performed, conducted by Philipp Wolfrum.",
+   "year": 1916,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/July_16",
    "source_label": "Wikipedia, “July 16”"
   },
   "07-17": {
-   "text": "On July 17, 1976, Luke Bryan was born (American singer-songwriter and guitarist).",
-   "name": "Luke Bryan",
-   "year": 1976,
+   "text": "On July 17, 1717, George Frideric Handel's Water Music was first performed as King George I of Great Britain traveled down the River Thames with a barge of musicians.",
+   "year": 1717,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/July_17",
    "source_label": "Wikipedia, “July 17”"
   },
   "07-18": {
-   "text": "On July 18, 1821, Pauline Viardot was born (French soprano and composer).",
-   "name": "Pauline Viardot",
-   "year": 1821,
+   "text": "On July 18, 1723, Johann Sebastian Bach led the first performance of his cantata \"Erforsche mich, Gott, und erfahre mein Herz,\" BWV 136, in Leipzig.",
+   "year": 1723,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/July_18",
    "source_label": "Wikipedia, “July 18”"
   },
-  "07-19": {
-   "text": "On July 19, 1947, Brian May was born (English singer-songwriter, guitarist, producer, and astrophysicist).",
-   "name": "Brian May",
-   "year": 1947,
-   "source": "https://en.wikipedia.org/wiki/July_19",
-   "source_label": "Wikipedia, “July 19”"
-  },
-  "07-20": {
-   "text": "On July 20, 1947, Carlos Santana was born (Mexican-American singer-songwriter and guitarist).",
-   "name": "Carlos Santana",
-   "year": 1947,
-   "source": "https://en.wikipedia.org/wiki/July_20",
-   "source_label": "Wikipedia, “July 20”"
-  },
-  "07-21": {
-   "text": "On July 21, 1948, Cat Stevens was born (English singer-songwriter and guitarist).",
-   "name": "Cat Stevens",
-   "year": 1948,
-   "source": "https://en.wikipedia.org/wiki/July_21",
-   "source_label": "Wikipedia, “July 21”"
-  },
-  "07-22": {
-   "text": "On July 22, 1992, Selena Gomez was born (American singer and actress).",
-   "name": "Selena Gomez",
-   "year": 1992,
-   "source": "https://en.wikipedia.org/wiki/July_22",
-   "source_label": "Wikipedia, “July 22”"
-  },
-  "07-23": {
-   "text": "On July 23, 1971, Alison Krauss was born (American singer-songwriter and fiddler).",
-   "name": "Alison Krauss",
-   "year": 1971,
-   "source": "https://en.wikipedia.org/wiki/July_23",
-   "source_label": "Wikipedia, “July 23”"
-  },
-  "07-24": {
-   "text": "On July 24, 1968, Kristin Chenoweth was born (American actress and singer).",
-   "name": "Kristin Chenoweth",
-   "year": 1968,
-   "source": "https://en.wikipedia.org/wiki/July_24",
-   "source_label": "Wikipedia, “July 24”"
-  },
   "07-25": {
-   "text": "On July 25, 1958, Thurston Moore was born (American singer-songwriter, guitarist, and producer).",
-   "name": "Thurston Moore",
-   "year": 1958,
+   "text": "On July 25, 1788, Wolfgang Amadeus Mozart completed his Symphony No. 40 in G minor.",
+   "year": 1788,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/July_25",
    "source_label": "Wikipedia, “July 25”"
   },
   "07-26": {
-   "text": "On July 26, 1943, Mick Jagger was born (English singer-songwriter, producer, and actor).",
-   "name": "Mick Jagger",
-   "year": 1943,
+   "text": "On July 26, 1882, Richard Wagner's opera Parsifal premiered at Bayreuth.",
+   "year": 1882,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/July_26",
    "source_label": "Wikipedia, “July 26”"
   },
-  "07-27": {
-   "text": "On July 27, 1867, Enrique Granados was born (Spanish pianist and composer).",
-   "name": "Enrique Granados",
-   "year": 1867,
-   "source": "https://en.wikipedia.org/wiki/July_27",
-   "source_label": "Wikipedia, “July 27”"
-  },
   "07-28": {
-   "text": "On July 28, 1943, Richard Wright was born (English singer-songwriter and keyboard player).",
-   "name": "Richard Wright",
-   "year": 1943,
+   "text": "On July 28, 1973, nearly 600,000 people attended the Summer Jam rock festival at Watkins Glen International Raceway in New York.",
+   "year": 1973,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/July_28",
    "source_label": "Wikipedia, “July 28”"
   },
   "07-29": {
-   "text": "On July 29, 1966, Martina McBride was born (American singer-songwriter and producer).",
-   "name": "Martina McBride",
-   "year": 1966,
+   "text": "On July 29, 1945, the BBC Light Programme radio station launched, offering light entertainment and music.",
+   "year": 1945,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/July_29",
    "source_label": "Wikipedia, “July 29”"
   },
   "07-30": {
-   "text": "On July 30, 1958, Kate Bush was born (English singer-songwriter and producer).",
-   "name": "Kate Bush",
-   "year": 1958,
+   "text": "On July 30, 2006, the BBC music show Top of the Pops, the world's longest-running music show, was broadcast for the last time after 42 years.",
+   "year": 2006,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/July_30",
    "source_label": "Wikipedia, “July 30”"
   },
-  "07-31": {
-   "text": "On July 31, 1918, Hank Jones was born (American pianist, composer, and bandleader).",
-   "name": "Hank Jones",
-   "year": 1918,
-   "source": "https://en.wikipedia.org/wiki/July_31",
-   "source_label": "Wikipedia, “July 31”"
-  },
   "08-01": {
-   "text": "On August 1, 1942, Jerry Garcia was born (American singer-songwriter and guitarist).",
-   "name": "Jerry Garcia",
-   "year": 1942,
+   "text": "On August 1, 1971, the Concert for Bangladesh, organized by former Beatle George Harrison, was held at Madison Square Garden in New York City.",
+   "year": 1971,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/August_1",
    "source_label": "Wikipedia, “August 1”"
   },
-  "08-02": {
-   "text": "On August 2, 1992, Charli XCX was born (English singer-songwriter).",
-   "name": "Charli XCX",
-   "year": 1992,
-   "source": "https://en.wikipedia.org/wiki/August_2",
-   "source_label": "Wikipedia, “August 2”"
-  },
   "08-03": {
-   "text": "On August 3, 1926, Tony Bennett was born (American singer and actor).",
-   "name": "Tony Bennett",
-   "year": 1926,
+   "text": "On August 3, 1778, the Teatro alla Scala (La Scala) in Milan opened with the premiere of Antonio Salieri's opera Europa riconosciuta.",
+   "year": 1778,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/August_3",
    "source_label": "Wikipedia, “August 3”"
   },
-  "08-04": {
-   "text": "On August 4, 1901, Louis Armstrong was born (American trumpet player and singer).",
-   "name": "Louis Armstrong",
-   "year": 1901,
-   "source": "https://en.wikipedia.org/wiki/August_4",
-   "source_label": "Wikipedia, “August 4”"
-  },
   "08-05": {
-   "text": "On August 5, 1811, Ambroise Thomas was born (French composer).",
-   "name": "Ambroise Thomas",
-   "year": 1811,
+   "text": "On August 5, 1957, American Bandstand, a TV show featuring popular songs and dances of the day, debuted on the ABC network.",
+   "year": 1957,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/August_5",
    "source_label": "Wikipedia, “August 5”"
   },
-  "08-06": {
-   "text": "On August 6, 1972, Geri Halliwell was born (English singer-songwriter, dancer, and actress).",
-   "name": "Geri Halliwell",
-   "year": 1972,
-   "source": "https://en.wikipedia.org/wiki/August_6",
-   "source_label": "Wikipedia, “August 6”"
-  },
-  "08-07": {
-   "text": "On August 7, 1942, B. J. Thomas was born (American singer).",
-   "name": "B. J. Thomas",
-   "year": 1942,
-   "source": "https://en.wikipedia.org/wiki/August_7",
-   "source_label": "Wikipedia, “August 7”"
-  },
   "08-08": {
-   "text": "On August 8, 1998, Shawn Mendes was born (Canadian singer-songwriter and guitarist).",
-   "name": "Shawn Mendes",
-   "year": 1998,
+   "text": "On August 8, 1969, photographer Iain Macmillan took the famous photo of The Beatles crossing a street in London that became the cover of their album Abbey Road.",
+   "year": 1969,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/August_8",
    "source_label": "Wikipedia, “August 8”"
   },
   "08-09": {
-   "text": "On August 9, 1963, Whitney Houston was born (American singer-songwriter, producer, and actress).",
-   "name": "Whitney Houston",
-   "year": 1963,
+   "text": "On August 9, 1942, Dmitri Shostakovich's Symphony No. 7 premiered in Leningrad.",
+   "year": 1942,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/August_9",
    "source_label": "Wikipedia, “August 9”"
   },
-  "08-10": {
-   "text": "On August 10, 1865, Alexander Glazunov was born (Russian composer, conductor, and educator).",
-   "name": "Alexander Glazunov",
-   "year": 1865,
-   "source": "https://en.wikipedia.org/wiki/August_10",
-   "source_label": "Wikipedia, “August 10”"
-  },
   "08-11": {
-   "text": "On August 11, 1949, Eric Carmen was born (American singer-songwriter and guitarist).",
-   "name": "Eric Carmen",
-   "year": 1949,
+   "text": "On August 11, 1973, DJ Kool Herc hosted a party in the Bronx, New York, widely seen as the birth of hip-hop music and culture.",
+   "year": 1973,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/August_11",
    "source_label": "Wikipedia, “August 11”"
   },
-  "08-12": {
-   "text": "On August 12, 1949, Mark Knopfler was born (Scottish-English singer-songwriter, guitarist, and producer).",
-   "name": "Mark Knopfler",
-   "year": 1949,
-   "source": "https://en.wikipedia.org/wiki/August_12",
-   "source_label": "Wikipedia, “August 12”"
-  },
   "08-13": {
-   "text": "On August 13, 1961, Koji Kondo was born (Japanese composer and sound director).",
-   "name": "Koji Kondo",
-   "year": 1961,
+   "text": "On August 13, 1724, Johann Sebastian Bach led the first performance of his chorale cantata \"Nimm von uns, Herr, du treuer Gott,\" BWV 101.",
+   "year": 1724,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/August_13",
    "source_label": "Wikipedia, “August 13”"
   },
-  "08-14": {
-   "text": "On August 14, 1953, James Horner was born (American composer and conductor).",
-   "name": "James Horner",
-   "year": 1953,
-   "source": "https://en.wikipedia.org/wiki/August_14",
-   "source_label": "Wikipedia, “August 14”"
-  },
   "08-15": {
-   "text": "On August 15, 1925, Oscar Peterson was born (Canadian pianist and composer).",
-   "name": "Oscar Peterson",
-   "year": 1925,
+   "text": "On August 15, 1965, The Beatles played to nearly 60,000 fans at Shea Stadium in New York City, a concert later seen as the start of stadium rock.",
+   "year": 1965,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/August_15",
    "source_label": "Wikipedia, “August 15”"
   },
   "08-16": {
-   "text": "On August 16, 1958, Madonna was born (American singer-songwriter, producer, actress, and director).",
-   "name": "Madonna",
-   "year": 1958,
+   "text": "On August 16, 1876, Richard Wagner's opera Siegfried premiered at the Bayreuth Festspielhaus.",
+   "year": 1876,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/August_16",
    "source_label": "Wikipedia, “August 16”"
   },
   "08-17": {
-   "text": "On August 17, 1958, Belinda Carlisle was born (American singer-songwriter).",
-   "name": "Belinda Carlisle",
-   "year": 1958,
+   "text": "On August 17, 1876, Richard Wagner's opera Götterdämmerung, the last opera in his Ring cycle, premiered at the Bayreuth Festspielhaus.",
+   "year": 1876,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/August_17",
    "source_label": "Wikipedia, “August 17”"
   },
-  "08-18": {
-   "text": "On August 18, 1750, Antonio Salieri was born (Italian composer and conductor).",
-   "name": "Antonio Salieri",
-   "year": 1750,
-   "source": "https://en.wikipedia.org/wiki/August_18",
-   "source_label": "Wikipedia, “August 18”"
-  },
   "08-19": {
-   "text": "On August 19, 1881, George Enescu was born (Romanian violinist, pianist, composer, and conductor).",
-   "name": "George Enescu",
-   "year": 1881,
+   "text": "On August 19, 1725, J. S. Bach led the first performance of his cantata \"Lobe den Herren, den mächtigen König der Ehren,\" BWV 137.",
+   "year": 1725,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/August_19",
    "source_label": "Wikipedia, “August 19”"
   },
   "08-20": {
-   "text": "On August 20, 1948, Robert Plant was born (English singer-songwriter).",
-   "name": "Robert Plant",
-   "year": 1948,
+   "text": "On August 20, 1882, Tchaikovsky's 1812 Overture was first performed in Moscow.",
+   "year": 1882,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/August_20",
    "source_label": "Wikipedia, “August 20”"
   },
-  "08-21": {
-   "text": "On August 21, 1938, Kenny Rogers was born (American singer-songwriter, guitarist, producer, and actor).",
-   "name": "Kenny Rogers",
-   "year": 1938,
-   "source": "https://en.wikipedia.org/wiki/August_21",
-   "source_label": "Wikipedia, “August 21”"
-  },
-  "08-22": {
-   "text": "On August 22, 1862, Claude Debussy was born (French pianist and composer).",
-   "name": "Claude Debussy",
-   "year": 1862,
-   "source": "https://en.wikipedia.org/wiki/August_22",
-   "source_label": "Wikipedia, “August 22”"
-  },
-  "08-23": {
-   "text": "On August 23, 1912, Gene Kelly was born (American actor, singer, and dancer).",
-   "name": "Gene Kelly",
-   "year": 1912,
-   "source": "https://en.wikipedia.org/wiki/August_23",
-   "source_label": "Wikipedia, “August 23”"
-  },
-  "08-24": {
-   "text": "On August 24, 1948, Jean Michel Jarre was born (French pianist, composer, and producer).",
-   "name": "Jean Michel Jarre",
-   "year": 1948,
-   "source": "https://en.wikipedia.org/wiki/August_24",
-   "source_label": "Wikipedia, “August 24”"
-  },
-  "08-25": {
-   "text": "On August 25, 1918, Leonard Bernstein was born (American pianist, composer, and conductor).",
-   "name": "Leonard Bernstein",
-   "year": 1918,
-   "source": "https://en.wikipedia.org/wiki/August_25",
-   "source_label": "Wikipedia, “August 25”"
-  },
-  "08-26": {
-   "text": "On August 26, 1966, Shirley Manson was born (Scottish singer-songwriter and actress).",
-   "name": "Shirley Manson",
-   "year": 1966,
-   "source": "https://en.wikipedia.org/wiki/August_26",
-   "source_label": "Wikipedia, “August 26”"
-  },
-  "08-27": {
-   "text": "On August 27, 1909, Lester Young was born (American saxophonist and clarinet player).",
-   "name": "Lester Young",
-   "year": 1909,
-   "source": "https://en.wikipedia.org/wiki/August_27",
-   "source_label": "Wikipedia, “August 27”"
-  },
   "08-28": {
-   "text": "On August 28, 1965, Shania Twain was born (Grammy Award-winning Canadian Country Singer-Songwriter).",
-   "name": "Shania Twain",
-   "year": 1965,
+   "text": "On August 28, 1850, Richard Wagner's opera Lohengrin premiered in Weimar.",
+   "year": 1850,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/August_28",
    "source_label": "Wikipedia, “August 28”"
   },
   "08-29": {
-   "text": "On August 29, 1958, Michael Jackson was born (American singer-songwriter, producer, dancer, and actor).",
-   "name": "Michael Jackson",
-   "year": 1958,
+   "text": "On August 29, 1952, John Cage's 4′33″, a piece made up of silence, premiered at Maverick Concert Hall, performed by pianist David Tudor.",
+   "year": 1952,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/August_29",
    "source_label": "Wikipedia, “August 29”"
   },
-  "08-30": {
-   "text": "On August 30, 1919, Kitty Wells was born (American singer-songwriter and guitarist).",
-   "name": "Kitty Wells",
-   "year": 1919,
-   "source": "https://en.wikipedia.org/wiki/August_30",
-   "source_label": "Wikipedia, “August 30”"
-  },
-  "08-31": {
-   "text": "On August 31, 1945, Itzhak Perlman was born (Israeli-American violinist and conductor).",
-   "name": "Itzhak Perlman",
-   "year": 1945,
-   "source": "https://en.wikipedia.org/wiki/August_31",
-   "source_label": "Wikipedia, “August 31”"
-  },
   "09-01": {
-   "text": "On September 1, 1957, Gloria Estefan was born (Cuban-American singer-songwriter and actress).",
-   "name": "Gloria Estefan",
-   "year": 1957,
+   "text": "On September 1, 1610, Claudio Monteverdi's Vespro della Beata Vergine (Vespers for the Blessed Virgin) was first published in Venice.",
+   "year": 1610,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/September_1",
    "source_label": "Wikipedia, “September 1”"
   },
-  "09-02": {
-   "text": "On September 2, 1946, Billy Preston was born (American singer-songwriter, pianist, and actor).",
-   "name": "Billy Preston",
-   "year": 1946,
-   "source": "https://en.wikipedia.org/wiki/September_2",
-   "source_label": "Wikipedia, “September 2”"
-  },
-  "09-03": {
-   "text": "On September 3, 1695, Pietro Antonio Locatelli was born (Italian violin player and composer).",
-   "name": "Pietro Antonio Locatelli",
-   "year": 1695,
-   "source": "https://en.wikipedia.org/wiki/September_3",
-   "source_label": "Wikipedia, “September 3”"
-  },
-  "09-04": {
-   "text": "On September 4, 1981, Beyoncé was born (American singer-songwriter).",
-   "name": "Beyoncé",
-   "year": 1981,
-   "source": "https://en.wikipedia.org/wiki/September_4",
-   "source_label": "Wikipedia, “September 4”"
-  },
-  "09-05": {
-   "text": "On September 5, 1946, Freddie Mercury was born (British singer and songwriter).",
-   "name": "Freddie Mercury",
-   "year": 1946,
-   "source": "https://en.wikipedia.org/wiki/September_5",
-   "source_label": "Wikipedia, “September 5”"
-  },
-  "09-06": {
-   "text": "On September 6, 1943, Roger Waters was born (English singer-songwriter and bass player).",
-   "name": "Roger Waters",
-   "year": 1943,
-   "source": "https://en.wikipedia.org/wiki/September_6",
-   "source_label": "Wikipedia, “September 6”"
-  },
-  "09-07": {
-   "text": "On September 7, 1936, Buddy Holly was born (American singer-songwriter and guitarist).",
-   "name": "Buddy Holly",
-   "year": 1936,
-   "source": "https://en.wikipedia.org/wiki/September_7",
-   "source_label": "Wikipedia, “September 7”"
-  },
   "09-08": {
-   "text": "On September 8, 1841, Antonín Dvořák was born (Czech composer and academic).",
-   "name": "Antonín Dvořák",
-   "year": 1841,
+   "text": "On September 8, 1971, the John F. Kennedy Center for the Performing Arts opened in Washington, D.C., with the premiere of Leonard Bernstein's Mass.",
+   "year": 1971,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/September_8",
    "source_label": "Wikipedia, “September 8”"
   },
   "09-09": {
-   "text": "On September 9, 1975, Michael Bublé was born (Canadian singer-songwriter and actor).",
-   "name": "Michael Bublé",
-   "year": 1975,
+   "text": "On September 9, 1956, Elvis Presley appeared on The Ed Sullivan Show for the first time.",
+   "year": 1956,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/September_9",
    "source_label": "Wikipedia, “September 9”"
   },
   "09-10": {
-   "text": "On September 10, 1659, Henry Purcell was born (English organist and composer).",
-   "name": "Henry Purcell",
-   "year": 1659,
+   "text": "On September 10, 1724, Johann Sebastian Bach led the first performance of his chorale cantata \"Jesu, der du meine Seele,\" BWV 78.",
+   "year": 1724,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/September_10",
    "source_label": "Wikipedia, “September 10”"
   },
   "09-11": {
-   "text": "On September 11, 1967, Harry Connick Jr. was born (American singer-songwriter, pianist, actor, and talk show host).",
-   "name": "Harry Connick Jr.",
-   "year": 1967,
+   "text": "On September 11, 1968, John Eliot Gardiner conducted Monteverdi's Vespers of 1610 with the Monteverdi Choir at the BBC Proms.",
+   "year": 1968,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/September_11",
    "source_label": "Wikipedia, “September 11”"
   },
   "09-12": {
-   "text": "On September 12, 1957, Hans Zimmer was born (German composer and producer).",
-   "name": "Hans Zimmer",
-   "year": 1957,
+   "text": "On September 12, 1910, Gustav Mahler's Symphony No. 8 premiered in Munich, with a chorus of 852 singers and an orchestra of 171 players.",
+   "year": 1910,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/September_12",
    "source_label": "Wikipedia, “September 12”"
   },
   "09-13": {
-   "text": "On September 13, 1819, Clara Schumann was born (German pianist and composer).",
-   "name": "Clara Schumann",
-   "year": 1819,
+   "text": "On September 13, 1807, Beethoven's Mass in C major premiered.",
+   "year": 1807,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/September_13",
    "source_label": "Wikipedia, “September 13”"
   },
   "09-14": {
-   "text": "On September 14, 1737, Michael Haydn was born (Austrian singer and composer).",
-   "name": "Michael Haydn",
-   "year": 1737,
+   "text": "On September 14, 1741, George Frideric Handel completed his oratorio Messiah.",
+   "year": 1741,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/September_14",
    "source_label": "Wikipedia, “September 14”"
   },
-  "09-15": {
-   "text": "On September 15, 1928, Cannonball Adderley was born (American saxophonist and bandleader).",
-   "name": "Cannonball Adderley",
-   "year": 1928,
-   "source": "https://en.wikipedia.org/wiki/September_15",
-   "source_label": "Wikipedia, “September 15”"
-  },
   "09-16": {
-   "text": "On September 16, 1925, B.B. King was born (American singer-songwriter, guitarist, and producer).",
-   "name": "B.B. King",
-   "year": 1925,
+   "text": "On September 16, 1966, the Metropolitan Opera House at Lincoln Center in New York City opened with the world premiere of Samuel Barber's opera Antony and Cleopatra.",
+   "year": 1966,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/September_16",
    "source_label": "Wikipedia, “September 16”"
   },
-  "09-17": {
-   "text": "On September 17, 1923, Hank Williams was born (American singer-songwriter and guitarist).",
-   "name": "Hank Williams",
-   "year": 1923,
-   "source": "https://en.wikipedia.org/wiki/September_17",
-   "source_label": "Wikipedia, “September 17”"
-  },
   "09-18": {
-   "text": "On September 18, 1940, Frankie Avalon was born (American singer and actor).",
-   "name": "Frankie Avalon",
-   "year": 1940,
+   "text": "On September 18, 1809, the Royal Opera House in Covent Garden, London, opened.",
+   "year": 1809,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/September_18",
    "source_label": "Wikipedia, “September 18”"
   },
-  "09-19": {
-   "text": "On September 19, 1941, Cass Elliot was born (American singer-songwriter, actress, comedian, and television personality).",
-   "name": "Cass Elliot",
-   "year": 1941,
-   "source": "https://en.wikipedia.org/wiki/September_19",
-   "source_label": "Wikipedia, “September 19”"
-  },
-  "09-20": {
-   "text": "On September 20, 1990, Phillip Phillips was born (American singer-songwriter and guitarist).",
-   "name": "Phillip Phillips",
-   "year": 1990,
-   "source": "https://en.wikipedia.org/wiki/September_20",
-   "source_label": "Wikipedia, “September 20”"
-  },
-  "09-21": {
-   "text": "On September 21, 1934, Leonard Cohen was born (Canadian singer-songwriter and poet).",
-   "name": "Leonard Cohen",
-   "year": 1934,
-   "source": "https://en.wikipedia.org/wiki/September_21",
-   "source_label": "Wikipedia, “September 21”"
-  },
   "09-22": {
-   "text": "On September 22, 1958, Andrea Bocelli was born (Italian singer-songwriter and producer).",
-   "name": "Andrea Bocelli",
-   "year": 1958,
+   "text": "On September 22, 1726, Bach led the first performance of his cantata \"Wer Dank opfert, der preiset mich,\" BWV 17, in Leipzig.",
+   "year": 1726,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/September_22",
    "source_label": "Wikipedia, “September 22”"
   },
-  "09-23": {
-   "text": "On September 23, 1949, Bruce Springsteen was born (American singer-songwriter and guitarist).",
-   "name": "Bruce Springsteen",
-   "year": 1949,
-   "source": "https://en.wikipedia.org/wiki/September_23",
-   "source_label": "Wikipedia, “September 23”"
-  },
-  "09-24": {
-   "text": "On September 24, 1941, Linda McCartney was born (American singer, photographer, and activist).",
-   "name": "Linda McCartney",
-   "year": 1941,
-   "source": "https://en.wikipedia.org/wiki/September_24",
-   "source_label": "Wikipedia, “September 24”"
-  },
   "09-25": {
-   "text": "On September 25, 1906, Dmitri Shostakovich was born (Russian pianist and composer).",
-   "name": "Dmitri Shostakovich",
-   "year": 1906,
+   "text": "On September 25, 1790, four Anhui opera troupes introduced Anhui opera to Beijing, a style that later helped give rise to Peking opera.",
+   "year": 1790,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/September_25",
    "source_label": "Wikipedia, “September 25”"
   },
-  "09-26": {
-   "text": "On September 26, 1898, George Gershwin was born (American pianist and composer).",
-   "name": "George Gershwin",
-   "year": 1898,
-   "source": "https://en.wikipedia.org/wiki/September_26",
-   "source_label": "Wikipedia, “September 26”"
-  },
-  "09-27": {
-   "text": "On September 27, 1984, Avril Lavigne was born (Canadian singer-songwriter, actress, and fashion designer).",
-   "name": "Avril Lavigne",
-   "year": 1984,
-   "source": "https://en.wikipedia.org/wiki/September_27",
-   "source_label": "Wikipedia, “September 27”"
-  },
-  "09-28": {
-   "text": "On September 28, 1938, Ben E. King was born (American singer-songwriter and producer).",
-   "name": "Ben E. King",
-   "year": 1938,
-   "source": "https://en.wikipedia.org/wiki/September_28",
-   "source_label": "Wikipedia, “September 28”"
-  },
   "09-29": {
-   "text": "On September 29, 1935, Jerry Lee Lewis was born (American singer-songwriter and pianist).",
-   "name": "Jerry Lee Lewis",
-   "year": 1935,
+   "text": "On September 29, 1990, Tampere Hall, the largest concert and congress center in the Nordic countries, opened in Tampere, Finland.",
+   "year": 1990,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/September_29",
    "source_label": "Wikipedia, “September 29”"
   },
   "09-30": {
-   "text": "On September 30, 1917, Buddy Rich was born (American drummer, bandleader, and actor).",
-   "name": "Buddy Rich",
-   "year": 1917,
+   "text": "On September 30, 1863, Georges Bizet's opera Les pêcheurs de perles (The Pearl Fishers) premiered in Paris.",
+   "year": 1863,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/September_30",
    "source_label": "Wikipedia, “September 30”"
   },
   "10-01": {
-   "text": "On October 1, 1935, Julie Andrews was born (English actress and singer).",
-   "name": "Julie Andrews",
-   "year": 1935,
+   "text": "On October 1, 1982, Sony and Philips launched the compact disc in Japan, and Sony released the CDP-101, the first CD player.",
+   "year": 1982,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/October_1",
    "source_label": "Wikipedia, “October 1”"
   },
-  "10-02": {
-   "text": "On October 2, 1951, Sting was born (English singer-songwriter and actor).",
-   "name": "Sting",
-   "year": 1951,
-   "source": "https://en.wikipedia.org/wiki/October_2",
-   "source_label": "Wikipedia, “October 2”"
-  },
   "10-03": {
-   "text": "On October 3, 1969, Gwen Stefani was born (American singer-songwriter, actress, and fashion designer).",
-   "name": "Gwen Stefani",
-   "year": 1969,
+   "text": "On October 3, 1949, WERD, the first Black-owned radio station in the United States, opened in Atlanta.",
+   "year": 1949,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/October_3",
    "source_label": "Wikipedia, “October 3”"
   },
-  "10-04": {
-   "text": "On October 4, 1917, Violeta Parra was born (Chilean singer-songwriter and guitarist).",
-   "name": "Violeta Parra",
-   "year": 1917,
-   "source": "https://en.wikipedia.org/wiki/October_4",
-   "source_label": "Wikipedia, “October 4”"
-  },
   "10-05": {
-   "text": "On October 5, 1947, Brian Johnson was born (English singer and songwriter).",
-   "name": "Brian Johnson",
-   "year": 1947,
+   "text": "On October 5, 1962, The Beatles released their first single, \"Love Me Do,\" in Britain.",
+   "year": 1962,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/October_5",
    "source_label": "Wikipedia, “October 5”"
   },
   "10-06": {
-   "text": "On October 6, 1882, Karol Szymanowski was born (Polish pianist and composer).",
-   "name": "Karol Szymanowski",
-   "year": 1882,
+   "text": "On October 6, 1600, Euridice, the earliest surviving opera, received its first performance.",
+   "year": 1600,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/October_6",
    "source_label": "Wikipedia, “October 6”"
   },
-  "10-07": {
-   "text": "On October 7, 1955, Yo-Yo Ma was born (French-American cellist and educator).",
-   "name": "Yo-Yo Ma",
-   "year": 1955,
-   "source": "https://en.wikipedia.org/wiki/October_7",
-   "source_label": "Wikipedia, “October 7”"
-  },
-  "10-08": {
-   "text": "On October 8, 1985, Bruno Mars was born (American singer-songwriter, producer, and actor).",
-   "name": "Bruno Mars",
-   "year": 1985,
-   "source": "https://en.wikipedia.org/wiki/October_8",
-   "source_label": "Wikipedia, “October 8”"
-  },
   "10-09": {
-   "text": "On October 9, 1940, John Lennon was born (English singer-songwriter, guitarist, and producer).",
-   "name": "John Lennon",
-   "year": 1940,
+   "text": "On October 9, 1986, the musical The Phantom of the Opera opened at Her Majesty's Theatre in London.",
+   "year": 1986,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/October_9",
    "source_label": "Wikipedia, “October 9”"
   },
-  "10-10": {
-   "text": "On October 10, 1813, Giuseppe Verdi was born (Italian composer and philanthropist).",
-   "name": "Giuseppe Verdi",
-   "year": 1813,
-   "source": "https://en.wikipedia.org/wiki/October_10",
-   "source_label": "Wikipedia, “October 10”"
-  },
-  "10-11": {
-   "text": "On October 11, 1919, Art Blakey was born (American drummer and bandleader).",
-   "name": "Art Blakey",
-   "year": 1919,
-   "source": "https://en.wikipedia.org/wiki/October_11",
-   "source_label": "Wikipedia, “October 11”"
-  },
-  "10-12": {
-   "text": "On October 12, 1872, Ralph Vaughan Williams was born (English composer and educator).",
-   "name": "Ralph Vaughan Williams",
-   "year": 1872,
-   "source": "https://en.wikipedia.org/wiki/October_12",
-   "source_label": "Wikipedia, “October 12”"
-  },
-  "10-13": {
-   "text": "On October 13, 1941, Paul Simon was born (American singer-songwriter, guitarist, and producer).",
-   "name": "Paul Simon",
-   "year": 1941,
-   "source": "https://en.wikipedia.org/wiki/October_13",
-   "source_label": "Wikipedia, “October 13”"
-  },
-  "10-14": {
-   "text": "On October 14, 1978, Usher was born (American singer-songwriter, dancer, and actor).",
-   "name": "Usher",
-   "year": 1978,
-   "source": "https://en.wikipedia.org/wiki/October_14",
-   "source_label": "Wikipedia, “October 14”"
-  },
-  "10-15": {
-   "text": "On October 15, 1938, Fela Kuti was born (Nigerian musician and activist).",
-   "name": "Fela Kuti",
-   "year": 1938,
-   "source": "https://en.wikipedia.org/wiki/October_15",
-   "source_label": "Wikipedia, “October 15”"
-  },
   "10-16": {
-   "text": "On October 16, 1977, John Mayer was born (American singer-songwriter, guitarist, and producer).",
-   "name": "John Mayer",
-   "year": 1977,
+   "text": "On October 16, 1926, Zoltán Kodály's Hungarian folk opera Háry János premiered at the Royal Hungarian Opera House in Budapest.",
+   "year": 1926,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/October_16",
    "source_label": "Wikipedia, “October 16”"
   },
   "10-17": {
-   "text": "On October 17, 1958, Alan Jackson was born (American singer-songwriter).",
-   "name": "Alan Jackson",
-   "year": 1958,
+   "text": "On October 17, 1771, the opera Ascanio in Alba, composed by Mozart at age 15, premiered in Milan.",
+   "year": 1771,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/October_17",
    "source_label": "Wikipedia, “October 17”"
   },
   "10-18": {
-   "text": "On October 18, 1926, Chuck Berry was born (American singer-songwriter and guitarist).",
-   "name": "Chuck Berry",
-   "year": 1926,
+   "text": "On October 18, 1887, Johannes Brahms conducted the premiere of his Double Concerto for violin and cello.",
+   "year": 1887,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/October_18",
    "source_label": "Wikipedia, “October 18”"
   },
   "10-19": {
-   "text": "On October 19, 1944, Peter Tosh was born (Jamaican singer-songwriter and guitarist).",
-   "name": "Peter Tosh",
-   "year": 1944,
+   "text": "On October 19, 1955, the European Broadcasting Union approved plans for the first Eurovision Song Contest.",
+   "year": 1955,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/October_19",
    "source_label": "Wikipedia, “October 19”"
   },
   "10-20": {
-   "text": "On October 20, 1950, Tom Petty was born (American singer-songwriter, guitarist, and producer).",
-   "name": "Tom Petty",
-   "year": 1950,
+   "text": "On October 20, 1973, the Sydney Opera House was opened by Queen Elizabeth II after 14 years of construction.",
+   "year": 1973,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/October_20",
    "source_label": "Wikipedia, “October 20”"
   },
-  "10-21": {
-   "text": "On October 21, 1917, Dizzy Gillespie was born (American trumpet player, composer, and bandleader).",
-   "name": "Dizzy Gillespie",
-   "year": 1917,
-   "source": "https://en.wikipedia.org/wiki/October_21",
-   "source_label": "Wikipedia, “October 21”"
-  },
   "10-22": {
-   "text": "On October 22, 1811, Franz Liszt was born (Hungarian pianist and composer).",
-   "name": "Franz Liszt",
-   "year": 1811,
+   "text": "On October 22, 1883, the Metropolitan Opera House in New York City opened with a performance of Charles Gounod's opera Faust.",
+   "year": 1883,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/October_22",
    "source_label": "Wikipedia, “October 22”"
   },
   "10-23": {
-   "text": "On October 23, 1959, \"Weird Al\" Yankovic was born (American comedy musician, writer, and actor).",
-   "name": "\"Weird Al\" Yankovic",
-   "year": 1959,
+   "text": "On October 23, 2001, Apple released the iPod, its portable music player.",
+   "year": 2001,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/October_23",
    "source_label": "Wikipedia, “October 23”"
   },
-  "10-24": {
-   "text": "On October 24, 1931, Sofia Gubaidulina was born (Russian-German pianist and composer).",
-   "name": "Sofia Gubaidulina",
-   "year": 1931,
-   "source": "https://en.wikipedia.org/wiki/October_24",
-   "source_label": "Wikipedia, “October 24”"
-  },
   "10-25": {
-   "text": "On October 25, 1838, Georges Bizet was born (French pianist and composer).",
-   "name": "Georges Bizet",
-   "year": 1838,
+   "text": "On October 25, 1875, Pyotr Ilyich Tchaikovsky's Piano Concerto No. 1 premiered in Boston, with Hans von Bülow as the soloist.",
+   "year": 1875,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/October_25",
    "source_label": "Wikipedia, “October 25”"
   },
-  "10-26": {
-   "text": "On October 26, 1685, Domenico Scarlatti was born (Italian harpsichord player and composer).",
-   "name": "Domenico Scarlatti",
-   "year": 1685,
-   "source": "https://en.wikipedia.org/wiki/October_26",
-   "source_label": "Wikipedia, “October 26”"
-  },
   "10-27": {
-   "text": "On October 27, 1782, Niccolò Paganini was born (Italian violinist and composer).",
-   "name": "Niccolò Paganini",
-   "year": 1782,
+   "text": "On October 27, 1726, J. S. Bach led the first performance of his cantata \"Ich will den Kreuzstab gerne tragen,\" BWV 56.",
+   "year": 1726,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/October_27",
    "source_label": "Wikipedia, “October 27”"
   },
   "10-28": {
-   "text": "On October 28, 1972, Brad Paisley was born (American singer-songwriter and guitarist).",
-   "name": "Brad Paisley",
-   "year": 1972,
+   "text": "On October 28, 1928, \"Indonesia Raya,\" now the national anthem of Indonesia, was first played at the Second Indonesian Youth Congress.",
+   "year": 1928,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/October_28",
    "source_label": "Wikipedia, “October 28”"
   },
-  "10-29": {
-   "text": "On October 29, 1946, Peter Green was born (English singer-songwriter and guitarist).",
-   "name": "Peter Green",
-   "year": 1946,
-   "source": "https://en.wikipedia.org/wiki/October_29",
-   "source_label": "Wikipedia, “October 29”"
-  },
-  "10-30": {
-   "text": "On October 30, 1930, Clifford Brown was born (American trumpet player and composer).",
-   "name": "Clifford Brown",
-   "year": 1930,
-   "source": "https://en.wikipedia.org/wiki/October_30",
-   "source_label": "Wikipedia, “October 30”"
-  },
-  "10-31": {
-   "text": "On October 31, 1963, Johnny Marr was born (English singer-songwriter and guitarist).",
-   "name": "Johnny Marr",
-   "year": 1963,
-   "source": "https://en.wikipedia.org/wiki/October_31",
-   "source_label": "Wikipedia, “October 31”"
-  },
-  "11-01": {
-   "text": "On November 1, 1949, David Foster was born (Canadian singer-songwriter, keyboard player, and producer).",
-   "name": "David Foster",
-   "year": 1949,
-   "source": "https://en.wikipedia.org/wiki/November_1",
-   "source_label": "Wikipedia, “November 1”"
-  },
   "11-02": {
-   "text": "On November 2, 1961, k.d. lang was born (Canadian singer-songwriter, producer, and actress).",
-   "name": "k.d. lang",
-   "year": 1961,
+   "text": "On November 2, 1920, KDKA of Pittsburgh began broadcasting as the first commercial radio station in the United States.",
+   "year": 1920,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/November_2",
    "source_label": "Wikipedia, “November 2”"
   },
-  "11-03": {
-   "text": "On November 3, 1801, Vincenzo Bellini was born (Italian composer).",
-   "name": "Vincenzo Bellini",
-   "year": 1801,
-   "source": "https://en.wikipedia.org/wiki/November_3",
-   "source_label": "Wikipedia, “November 3”"
-  },
   "11-04": {
-   "text": "On November 4, 1956, Jordan Rudess was born (American keyboard player and songwriter).",
-   "name": "Jordan Rudess",
-   "year": 1956,
+   "text": "On November 4, 1737, the Teatro di San Carlo in Naples, the oldest working opera house in Europe, was inaugurated.",
+   "year": 1737,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/November_4",
    "source_label": "Wikipedia, “November 4”"
   },
   "11-05": {
-   "text": "On November 5, 1959, Bryan Adams was born (Canadian singer-songwriter, guitarist, producer and actor).",
-   "name": "Bryan Adams",
-   "year": 1959,
+   "text": "On November 5, 1955, the rebuilt Vienna State Opera reopened with a performance of Beethoven's Fidelio.",
+   "year": 1955,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/November_5",
    "source_label": "Wikipedia, “November 5”"
   },
-  "11-06": {
-   "text": "On November 6, 1854, John Philip Sousa was born (American composer and bandleader).",
-   "name": "John Philip Sousa",
-   "year": 1854,
-   "source": "https://en.wikipedia.org/wiki/November_6",
-   "source_label": "Wikipedia, “November 6”"
-  },
   "11-07": {
-   "text": "On November 7, 1943, Joni Mitchell was born (Canadian singer-songwriter and guitarist).",
-   "name": "Joni Mitchell",
-   "year": 1943,
+   "text": "On November 7, 1786, the Stoughton Musical Society, the oldest musical organization in the United States, was founded.",
+   "year": 1786,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/November_7",
    "source_label": "Wikipedia, “November 7”"
   },
-  "11-08": {
-   "text": "On November 8, 1927, Patti Page was born (American singer and actress).",
-   "name": "Patti Page",
-   "year": 1927,
-   "source": "https://en.wikipedia.org/wiki/November_8",
-   "source_label": "Wikipedia, “November 8”"
-  },
   "11-09": {
-   "text": "On November 9, 1936, Mary Travers was born (American singer-songwriter).",
-   "name": "Mary Travers",
-   "year": 1936,
+   "text": "On November 9, 1926, Paul Hindemith's opera Cardillac premiered at the Staatsoper in Dresden, conducted by Fritz Busch.",
+   "year": 1926,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/November_9",
    "source_label": "Wikipedia, “November 9”"
   },
-  "11-10": {
-   "text": "On November 10, 1928, Ennio Morricone was born (Italian trumpet player, composer, and conductor).",
-   "name": "Ennio Morricone",
-   "year": 1928,
-   "source": "https://en.wikipedia.org/wiki/November_10",
-   "source_label": "Wikipedia, “November 10”"
-  },
-  "11-11": {
-   "text": "On November 11, 1986, Jon Batiste was born (American singer and pianist).",
-   "name": "Jon Batiste",
-   "year": 1986,
-   "source": "https://en.wikipedia.org/wiki/November_11",
-   "source_label": "Wikipedia, “November 11”"
-  },
-  "11-12": {
-   "text": "On November 12, 1833, Alexander Borodin was born (Russian composer and chemist).",
-   "name": "Alexander Borodin",
-   "year": 1833,
-   "source": "https://en.wikipedia.org/wiki/November_12",
-   "source_label": "Wikipedia, “November 12”"
-  },
   "11-13": {
-   "text": "On November 13, 1993, Julia Michaels was born (American singer and songwriter).",
-   "name": "Julia Michaels",
-   "year": 1993,
+   "text": "On November 13, 1940, Walt Disney's animated musical film Fantasia was first shown, at Broadway Theatre in New York City.",
+   "year": 1940,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/November_13",
    "source_label": "Wikipedia, “November 13”"
   },
   "11-14": {
-   "text": "On November 14, 1900, Aaron Copland was born (American composer, conductor, and educator).",
-   "name": "Aaron Copland",
-   "year": 1900,
+   "text": "On November 14, 1952, the New Musical Express published the first regular UK Singles Chart.",
+   "year": 1952,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/November_14",
    "source_label": "Wikipedia, “November 14”"
   },
-  "11-15": {
-   "text": "On November 15, 1945, Anni-Frid Lyngstad was born (Norwegian-Swedish singer).",
-   "name": "Anni-Frid Lyngstad",
-   "year": 1945,
-   "source": "https://en.wikipedia.org/wiki/November_15",
-   "source_label": "Wikipedia, “November 15”"
-  },
   "11-16": {
-   "text": "On November 16, 1895, Paul Hindemith was born (German composer, violist and conductor).",
-   "name": "Paul Hindemith",
-   "year": 1895,
+   "text": "On November 16, 1966, The Temptations released their Greatest Hits album, which became Billboard's top R&B album of 1967.",
+   "year": 1966,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/November_16",
    "source_label": "Wikipedia, “November 16”"
   },
-  "11-17": {
-   "text": "On November 17, 1938, Gordon Lightfoot was born (Canadian singer-songwriter and guitarist).",
-   "name": "Gordon Lightfoot",
-   "year": 1938,
-   "source": "https://en.wikipedia.org/wiki/November_17",
-   "source_label": "Wikipedia, “November 17”"
-  },
-  "11-18": {
-   "text": "On November 18, 1786, Carl Maria von Weber was born (German composer and conductor).",
-   "name": "Carl Maria von Weber",
-   "year": 1786,
-   "source": "https://en.wikipedia.org/wiki/November_18",
-   "source_label": "Wikipedia, “November 18”"
-  },
-  "11-19": {
-   "text": "On November 19, 1905, Tommy Dorsey was born (American trombonist, composer and bandleader).",
-   "name": "Tommy Dorsey",
-   "year": 1905,
-   "source": "https://en.wikipedia.org/wiki/November_19",
-   "source_label": "Wikipedia, “November 19”"
-  },
   "11-20": {
-   "text": "On November 20, 1947, Joe Walsh was born (American singer-songwriter, guitarist, producer, and actor).",
-   "name": "Joe Walsh",
-   "year": 1947,
+   "text": "On November 20, 1805, Beethoven's only opera, Fidelio, premiered in Vienna.",
+   "year": 1805,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/November_20",
    "source_label": "Wikipedia, “November 20”"
   },
   "11-21": {
-   "text": "On November 21, 1965, Björk was born (Icelandic singer-songwriter).",
-   "name": "Björk",
-   "year": 1965,
+   "text": "On November 21, 1877, Thomas Edison announced his invention of the phonograph, a machine that could record and play back sound.",
+   "year": 1877,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/November_21",
    "source_label": "Wikipedia, “November 21”"
   },
-  "11-22": {
-   "text": "On November 22, 1913, Benjamin Britten was born (English pianist, composer, and conductor).",
-   "name": "Benjamin Britten",
-   "year": 1913,
-   "source": "https://en.wikipedia.org/wiki/November_22",
-   "source_label": "Wikipedia, “November 22”"
-  },
-  "11-23": {
-   "text": "On November 23, 1992, Miley Cyrus was born (American singer-songwriter and actress).",
-   "name": "Miley Cyrus",
-   "year": 1992,
-   "source": "https://en.wikipedia.org/wiki/November_23",
-   "source_label": "Wikipedia, “November 23”"
-  },
-  "11-24": {
-   "text": "On November 24, 1868, Scott Joplin was born (American pianist and composer).",
-   "name": "Scott Joplin",
-   "year": 1868,
-   "source": "https://en.wikipedia.org/wiki/November_24",
-   "source_label": "Wikipedia, “November 24”"
-  },
   "11-25": {
-   "text": "On November 25, 1960, Amy Grant was born (American singer-songwriter).",
-   "name": "Amy Grant",
-   "year": 1960,
+   "text": "On November 25, 1984, thirty-six top musicians gathered in a London studio to record Band Aid's \"Do They Know It's Christmas?\" to raise money for famine relief in Ethiopia.",
+   "year": 1984,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/November_25",
    "source_label": "Wikipedia, “November 25”"
   },
-  "11-26": {
-   "text": "On November 26, 1939, Tina Turner was born (American-Swiss singer-songwriter, dancer, and actress).",
-   "name": "Tina Turner",
-   "year": 1939,
-   "source": "https://en.wikipedia.org/wiki/November_26",
-   "source_label": "Wikipedia, “November 26”"
-  },
   "11-27": {
-   "text": "On November 27, 1942, Jimi Hendrix was born (American singer-songwriter, guitarist, and producer).",
-   "name": "Jimi Hendrix",
-   "year": 1942,
+   "text": "On November 27, 1896, Richard Strauss's tone poem Also sprach Zarathustra was first performed.",
+   "year": 1896,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/November_27",
    "source_label": "Wikipedia, “November 27”"
   },
   "11-28": {
-   "text": "On November 28, 1632, Jean-Baptiste Lully was born (Italian-French composer and manager).",
-   "name": "Jean-Baptiste Lully",
-   "year": 1632,
+   "text": "On November 28, 1925, the Grand Ole Opry began broadcasting from Nashville, Tennessee, under the name WSM Barn Dance.",
+   "year": 1925,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/November_28",
    "source_label": "Wikipedia, “November 28”"
   },
   "11-29": {
-   "text": "On November 29, 1797, Gaetano Donizetti was born (Italian composer).",
-   "name": "Gaetano Donizetti",
-   "year": 1797,
+   "text": "On November 29, 1982, Michael Jackson released Thriller, the best-selling album of all time.",
+   "year": 1982,
+   "kind": "event",
    "source": "https://en.wikipedia.org/wiki/November_29",
    "source_label": "Wikipedia, “November 29”"
   },
-  "11-30": {
-   "text": "On November 30, 1955, Billy Idol was born (English singer-songwriter, guitarist, and actor).",
-   "name": "Billy Idol",
-   "year": 1955,
-   "source": "https://en.wikipedia.org/wiki/November_30",
-   "source_label": "Wikipedia, “November 30”"
+  "12-03": {
+   "text": "On December 3, 1960, the musical Camelot opened at the Majestic Theatre on Broadway.",
+   "year": 1960,
+   "kind": "event",
+   "source": "https://en.wikipedia.org/wiki/December_3",
+   "source_label": "Wikipedia, “December 3”"
+  },
+  "12-04": {
+   "text": "On December 4, 1956, Elvis Presley, Jerry Lee Lewis, Carl Perkins and Johnny Cash, later known as the Million Dollar Quartet, gathered at Sun Studio for the first and last time.",
+   "year": 1956,
+   "kind": "event",
+   "source": "https://en.wikipedia.org/wiki/December_4",
+   "source_label": "Wikipedia, “December 4”"
+  },
+  "12-05": {
+   "text": "On December 5, 1895, the New Haven Symphony Orchestra of Connecticut performed its first concert.",
+   "year": 1895,
+   "kind": "event",
+   "source": "https://en.wikipedia.org/wiki/December_5",
+   "source_label": "Wikipedia, “December 5”"
+  },
+  "12-07": {
+   "text": "On December 7, 1842, the New York Philharmonic, founded by Ureli Corelli Hill, gave its first concert.",
+   "year": 1842,
+   "kind": "event",
+   "source": "https://en.wikipedia.org/wiki/December_7",
+   "source_label": "Wikipedia, “December 7”"
+  },
+  "12-08": {
+   "text": "On December 8, 2013, Metallica performed in Antarctica, becoming the first musical act to perform on all seven continents.",
+   "year": 2013,
+   "kind": "event",
+   "source": "https://en.wikipedia.org/wiki/December_8",
+   "source_label": "Wikipedia, “December 8”"
+  },
+  "12-14": {
+   "text": "On December 14, 1918, Giacomo Puccini's comic opera Gianni Schicchi premiered at the Metropolitan Opera in New York City.",
+   "year": 1918,
+   "kind": "event",
+   "source": "https://en.wikipedia.org/wiki/December_14",
+   "source_label": "Wikipedia, “December 14”"
+  },
+  "12-15": {
+   "text": "On December 15, 1893, Antonín Dvořák's Symphony No. 9, \"From the New World,\" was first heard publicly at a rehearsal at Carnegie Hall in New York City, ahead of its concert premiere the next evening.",
+   "year": 1893,
+   "kind": "event",
+   "source": "https://en.wikipedia.org/wiki/December_15",
+   "source_label": "Wikipedia, “December 15”"
+  },
+  "12-17": {
+   "text": "On December 17, 1865, Franz Schubert's \"Unfinished\" Symphony was performed for the first time.",
+   "year": 1865,
+   "kind": "event",
+   "source": "https://en.wikipedia.org/wiki/December_17",
+   "source_label": "Wikipedia, “December 17”"
+  },
+  "12-18": {
+   "text": "On December 18, 1833, \"God Save the Tsar!,\" the national anthem of the Russian Empire, was first performed.",
+   "year": 1833,
+   "kind": "event",
+   "source": "https://en.wikipedia.org/wiki/December_18",
+   "source_label": "Wikipedia, “December 18”"
+  },
+  "12-21": {
+   "text": "On December 21, 1934, Lieutenant Kijé, one of Sergei Prokofiev's best-known works, premiered.",
+   "year": 1934,
+   "kind": "event",
+   "source": "https://en.wikipedia.org/wiki/December_21",
+   "source_label": "Wikipedia, “December 21”"
+  },
+  "12-22": {
+   "text": "On December 22, 1808, Ludwig van Beethoven conducted a concert at the Theater an der Wien in Vienna that included the premieres of his Fifth and Sixth Symphonies, his Fourth Piano Concerto and the Choral Fantasy.",
+   "year": 1808,
+   "kind": "event",
+   "source": "https://en.wikipedia.org/wiki/December_22",
+   "source_label": "Wikipedia, “December 22”"
+  },
+  "12-23": {
+   "text": "On December 23, 1893, Engelbert Humperdinck's opera Hansel and Gretel was first performed.",
+   "year": 1893,
+   "kind": "event",
+   "source": "https://en.wikipedia.org/wiki/December_23",
+   "source_label": "Wikipedia, “December 23”"
+  },
+  "12-24": {
+   "text": "On December 24, 1906, Reginald Fessenden made the first radio broadcast of voice and music, which included a poetry reading, a violin solo and a speech.",
+   "year": 1906,
+   "kind": "event",
+   "source": "https://en.wikipedia.org/wiki/December_24",
+   "source_label": "Wikipedia, “December 24”"
+  },
+  "12-25": {
+   "text": "On December 25, 1724, J. S. Bach led the first performance of his Christmas cantata \"Gelobet seist du, Jesu Christ,\" BWV 91.",
+   "year": 1724,
+   "kind": "event",
+   "source": "https://en.wikipedia.org/wiki/December_25",
+   "source_label": "Wikipedia, “December 25”"
+  },
+  "12-26": {
+   "text": "On December 26, 1963, The Beatles' \"I Want to Hold Your Hand\" and \"I Saw Her Standing There\" were released in the United States.",
+   "year": 1963,
+   "kind": "event",
+   "source": "https://en.wikipedia.org/wiki/December_26",
+   "source_label": "Wikipedia, “December 26”"
+  },
+  "12-27": {
+   "text": "On December 27, 1927, Jerome Kern and Oscar Hammerstein II's musical Show Boat opened at the Ziegfeld Theatre on Broadway.",
+   "year": 1927,
+   "kind": "event",
+   "source": "https://en.wikipedia.org/wiki/December_27",
+   "source_label": "Wikipedia, “December 27”"
   }
  }
 }

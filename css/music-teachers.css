@@ -221,3 +221,8 @@ body.mt-page .page-shell > .sidebar { grid-column: 2; grid-row: 1; min-width: 0;
 .mt-side-src { margin: 0.5rem 0 0; font-size: 0.76rem; color: var(--muted); }
 .mt-side-src a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
 .mt-side-card--music[hidden] { display: none; }
+
+/* Music Word of the Day (Paul, Dec 14, 2026, 4:35 PM) */
+.mt-word__term { margin: 0 0 0.25rem; font-family: var(--font-ui); font-weight: 700; font-size: 1rem; color: var(--navy); }
+.mt-word__pron { margin-left: 0.35rem; font-weight: 400; font-size: 0.82rem; color: var(--muted); }
+.mt-word__def { margin: 0; font-size: 0.9rem; line-height: 1.45; color: var(--ink, var(--navy-deep)); }
