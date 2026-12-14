@@ -62,3 +62,42 @@ html:has(body.shoplocal-page), body.shoplocal-page { scroll-behavior: auto !impo
   font: inherit; width: 100%; max-width: 100%; background: #fff; box-sizing: border-box;
 }
 #sl-count:empty { display: none; }
+
+/* Phone-only "Filters" bar (Paul pt1520u, Dec 13, 2026): on phones (max-width 767px) shop-local.js moves the
+   "Find a Local Shop" box above the store list and it collapses behind a "Filters" button. Tablets (768px and up)
+   and desktops are unchanged: the button is hidden and the box stays in the sidebar. */
+.sl-mfilter-toggle { display: none; }
+@media (max-width: 767px) {
+  .shoplocal-page.sl-mfilters-ready #sl-finder.sl-finder--top {
+    margin: 0 0 0.9rem;
+    padding: 0;
+    overflow: hidden;
+  }
+  .shoplocal-page.sl-mfilters-ready #sl-finder.sl-finder--top .sl-mfilter-toggle {
+    display: flex; align-items: center; gap: 0.55rem; width: 100%; min-height: 48px;
+    margin: 0; padding: 0.5rem 0.9rem; border: 0; background: var(--paper); color: var(--navy);
+    font-family: var(--font-ui); font-weight: 700; font-size: 1rem; text-align: left; cursor: pointer;
+  }
+  .shoplocal-page.sl-mfilters-ready #sl-finder.sl-finder--top .sl-mfilter-toggle:focus-visible { box-shadow: var(--focus); outline: none; }
+  .sl-mfilter-toggle__icon {
+    flex: none; width: 1.05rem; height: 0.95rem;
+    background: linear-gradient(var(--navy), var(--navy)) 0 2px / 100% 2px no-repeat,
+      linear-gradient(var(--navy), var(--navy)) 0 50% / 100% 2px no-repeat,
+      linear-gradient(var(--navy), var(--navy)) 0 calc(100% - 2px) / 100% 2px no-repeat;
+  }
+  .sl-mfilter-toggle__label { flex: 1 1 auto; }
+  .sl-mfilter-toggle__count {
+    flex: none; min-width: 1.5rem; padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--navy);
+    color: #FFFCF7; font-size: 0.8rem; font-weight: 700; text-align: center; line-height: 1.4;
+  }
+  .sl-mfilter-toggle__count[hidden] { display: none; }
+  .sl-mfilter-toggle__chev {
+    flex: none; width: 0.6rem; height: 0.6rem; margin: -0.3rem 0.15rem 0 0.2rem;
+    border-right: 2.5px solid var(--navy); border-bottom: 2.5px solid var(--navy); transform: rotate(45deg);
+  }
+  .sl-mfilter-toggle[aria-expanded="true"] .sl-mfilter-toggle__chev { margin-top: 0.3rem; transform: rotate(-135deg); }
+  .shoplocal-page.sl-mfilters-ready #sl-finder.sl-finder--top .sl-mfilter-panel {
+    padding: 0.2rem var(--sidebar-pad, 0.75rem) 0.75rem; border-top: 1px solid var(--card-border);
+  }
+  .shoplocal-page.sl-mfilters-ready #sl-finder.sl-finder--top:not(.is-open) .sl-mfilter-panel { display: none; }
+}

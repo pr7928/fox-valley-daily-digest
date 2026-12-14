@@ -107,6 +107,66 @@
     readUrl();
     apply();
 
+    /* ---- phone-only "Filters" bar (Paul pt1520u, Dec 13, 2026): on phones (max-width 767px) move the
+       "Find a Local Shop" box above the store list, collapsed behind a "Filters" button. On tablets and
+       desktops the box goes back to its place in the sidebar, fully shown, and the button stays hidden. ---- */
+    (function () {
+      var finder = document.getElementById("sl-finder");
+      var toggle = document.getElementById("sl-mfilter-toggle");
+      var panel = document.getElementById("sl-mfilter-panel");
+      var list = document.getElementById("find-a-shop");
+      if (!finder || !toggle || !panel || !list || !window.matchMedia) return;
+      var home = finder.parentNode;
+      var homeNext = finder.nextSibling;
+      var badge = toggle.querySelector("[data-sl-mfilter-count]");
+      var mq = window.matchMedia("(max-width: 767px)");
+      if (!toggle.querySelector(".sl-mfilter-toggle__icon")) {
+        var ic = document.createElement("span");
+        ic.className = "sl-mfilter-toggle__icon";
+        ic.setAttribute("aria-hidden", "true");
+        toggle.insertBefore(ic, toggle.firstChild);
+      }
+      function setOpen(open) {
+        finder.classList.toggle("is-open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      function updateCount() {
+        var n = 0;
+        if (state.town !== "all") n++;
+        if (state.cat !== "all") n++;
+        if (state.q.trim()) n++;
+        if (badge) { badge.textContent = String(n); badge.hidden = n === 0; }
+        toggle.setAttribute("aria-label", n ? "Filters, " + n + " active" : "Filters");
+      }
+      function place() {
+        if (mq.matches) {
+          if (finder.nextSibling !== list || finder.parentNode !== list.parentNode) list.parentNode.insertBefore(finder, list);
+          finder.classList.add("sl-finder--top");
+          document.body.classList.add("sl-mfilters-ready");
+          setOpen(finder.classList.contains("is-open"));
+        } else {
+          if (finder.parentNode !== home || finder.nextSibling !== homeNext) home.insertBefore(finder, homeNext);
+          finder.classList.remove("sl-finder--top");
+          document.body.classList.remove("sl-mfilters-ready");
+          finder.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+        }
+        updateCount();
+      }
+      toggle.addEventListener("click", function () { setOpen(!finder.classList.contains("is-open")); });
+      finder.addEventListener("click", function () { setTimeout(updateCount, 0); });
+      if (search) search.addEventListener("input", function () { setTimeout(updateCount, 0); });
+      if (clearBtn) clearBtn.addEventListener("click", function () { setTimeout(updateCount, 0); });
+      // "Back to Filters" links: on phones, open the bar before the browser jumps to it.
+      document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href="#sl-finder"]') : null;
+        if (a && mq.matches) setOpen(true);
+      }, true);
+      if (mq.addEventListener) mq.addEventListener("change", place);
+      else if (mq.addListener) mq.addListener(place);
+      place();
+    })();
+
     /* ---- live listings: published user submissions from live-shops.json (rewritten by /api/shops.php on publish,
        like data/contractors.json for Local Contractors). Cards already baked into the page are not added twice. ---- */
     var CATS = {
