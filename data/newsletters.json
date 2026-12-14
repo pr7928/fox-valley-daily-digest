@@ -26,6 +26,15 @@
    "active": true,
    "default_checked": true,
    "sample_url": "/newsletters/samples/monthly/"
+  },
+  {
+   "id": "sports",
+   "name": "Fox Valley Sports Weekly",
+   "schedule": "Mondays at 8 AM",
+   "description": "Last week's verified high school scores for Batavia, Geneva and St. Charles, town by town, plus the games worth the trip this week.",
+   "active": true,
+   "default_checked": true,
+   "sample_url": "/newsletters/samples/sports/"
   }
  ]
 }
