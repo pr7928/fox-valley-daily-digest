@@ -1,12 +1,12 @@
 {
   "ok": true,
-  "built_at": "2026-12-14T06:14:13-06:00",
+  "built_at": "2026-12-14T06:38:57-06:00",
   "timezone": "America/Chicago",
   "asset_v": "121",
   "index_version": "121",
   "index_url": "/data/search-index.json?v=121",
-  "entries": 2173,
-  "pages": 779,
+  "entries": 2175,
+  "pages": 780,
   "urls": [
     "/",
     "/city-hall-recap/",
@@ -380,6 +380,7 @@
     "events/historic-preservation-commission/",
     "events/holiday-breads-with-chef-cherise/",
     "events/holiday-cards-with-alcohol-ink-adults/",
+    "events/holiday-gift-card-bonus-at-spa-bleu/",
     "events/holiday-gift-wrapping-tips-and-tricks/",
     "events/holiday-hopes/",
     "events/holiday-house-tour/",
