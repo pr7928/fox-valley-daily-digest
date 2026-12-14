@@ -1,23 +1,23 @@
 {
-  "friday": "2026-12-11",
-  "range": "Dec. 11–13, 2026",
-  "generated": "2026-12-07T04:24:43.013442-06:00",
-  "cutoff": true,
+  "friday": "2026-12-18",
+  "range": "Dec. 18–20, 2026",
+  "generated": "2026-12-14T04:26:13.651712-06:00",
+  "cutoff": false,
   "sources": [
     {
       "source": "Collected (daily digest)",
-      "events": 4,
+      "events": 2,
       "error": null
     },
     {
       "source": "Hand-verified extras",
-      "events": 16,
+      "events": 17,
       "error": null
     }
   ],
   "available": {
     "Batavia": {
-      "community": 4,
+      "community": 1,
       "theater": 0,
       "school": 0
     },
@@ -36,46 +36,13 @@
     "Batavia": [
       {
         "kind": "community",
-        "when": "Sat All day",
-        "title": "Book Bedazzling for Adults",
-        "venue": "Batavia Public Library, Offsite",
-        "url": "https://www.bataviapl.org/event/book-bedazzling-adults-12271",
-        "source": "Batavia Public Library",
-        "dates": [
-          "2026-12-12"
-        ]
-      },
-      {
-        "kind": "community",
-        "when": "Sat All day",
-        "title": "Breakfast with Santa",
-        "venue": "",
-        "url": "https://bataviaparks.org/",
-        "source": "Batavia Park District",
-        "dates": [
-          "2026-12-12"
-        ]
-      },
-      {
-        "kind": "community",
-        "when": "Sat All day",
-        "title": "Drop-In Craft",
-        "venue": "Batavia Public Library, ATS Space",
-        "url": "https://www.bataviapl.org/event/drop-craft-12996",
-        "source": "Batavia Public Library",
-        "dates": [
-          "2026-12-12"
-        ]
-      },
-      {
-        "kind": "community",
         "when": "Sun All day",
-        "title": "Volunteens",
-        "venue": "Batavia Public Library, MakerZone",
-        "url": "https://www.bataviapl.org/event/volunteens-11201",
+        "title": "Lego Club",
+        "venue": "Batavia Public Library, Conference Room",
+        "url": "https://www.bataviapl.org/event/lego-club-11952",
         "source": "Batavia Public Library",
         "dates": [
-          "2026-12-13"
+          "2026-12-20"
         ]
       }
     ],
@@ -89,9 +56,9 @@
         "url": "https://www.stcholidayhomecoming.com/",
         "source": "St. Charles Business Alliance",
         "dates": [
-          "2026-12-11",
-          "2026-12-12",
-          "2026-12-13"
+          "2026-12-18",
+          "2026-12-19",
+          "2026-12-20"
         ]
       }
     ]
@@ -156,17 +123,6 @@
     ],
     "Geneva": [
       {
-        "title": "Line Dancing with Desueño Dance (Adults)",
-        "url": "https://gpld.org/event/17592898",
-        "venue": "Geneva Public Library · Meeting Room",
-        "date": "2026-12-13",
-        "dates": [
-          "2026-12-13"
-        ],
-        "when": "Sun 2:00 PM",
-        "kind": "upcoming"
-      },
-      {
         "title": "Project of the Month: Gift-Making Palooza (Geared for Adults)",
         "url": "https://gpld.org/event/17753601",
         "venue": "Geneva Public Library",
@@ -209,44 +165,22 @@
         ],
         "when": "Mon 3:00 PM",
         "kind": "upcoming"
+      },
+      {
+        "title": "Early Chapter Book Club (Grades 1-2)",
+        "url": "https://gpld.org/event/17424214",
+        "venue": "Geneva Public Library · Discovery Spot",
+        "date": "2026-12-14",
+        "dates": [
+          "2026-12-14"
+        ],
+        "when": "Mon 4:00 PM",
+        "kind": "upcoming"
       }
     ],
     "St. Charles": [
       {
-        "title": "Cheer Competition",
-        "url": "https://district.d303.org/calendar",
-        "venue": "St. Charles North High School",
-        "date": "2026-12-13",
-        "dates": [
-          "2026-12-13"
-        ],
-        "when": "Sun 7:00 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "EYSO: Hanson String Quartet",
-        "url": "https://scpld.libnet.info/event/17545552",
-        "venue": "St. Charles Public Library · Carnegie Community Room",
-        "date": "2026-12-13",
-        "dates": [
-          "2026-12-13"
-        ],
-        "when": "Sun 2:00 PM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "How to Use your Android Phone",
-        "url": "https://scpld.libnet.info/event/17487256",
-        "venue": "St. Charles Public Library · Computer Lab",
-        "date": "2026-12-13",
-        "dates": [
-          "2026-12-13"
-        ],
-        "when": "Sun 2:00 PM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "WMS BBB 8th gr @ Conference Tournament (Game)",
+        "title": "WMS BBB 7th gr @ Conference Tournament (Game)",
         "url": "https://district.d303.org/calendar",
         "venue": "Wredling Middle School",
         "date": "2026-12-14",
@@ -265,6 +199,39 @@
           "2026-12-14"
         ],
         "when": "Mon 10:00 AM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Exam Cram (Grades 9-12)",
+        "url": "https://scpld.libnet.info/event/17375335",
+        "venue": "St. Charles Public Library · Huntley Community Room",
+        "date": "2026-12-14",
+        "dates": [
+          "2026-12-14"
+        ],
+        "when": "Mon 3:00 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Maker Monday: Clay Ornaments (Grades K-5)",
+        "url": "https://scpld.libnet.info/event/17432939",
+        "venue": "St. Charles Public Library · Miller Haase Community Room",
+        "date": "2026-12-14",
+        "dates": [
+          "2026-12-14"
+        ],
+        "when": "Mon 4:00 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "2-3-Year-Old Toddler Storytime (with Caregiver)",
+        "url": "https://scpld.libnet.info/event/17427899",
+        "venue": "St. Charles Public Library · Miller Haase Community Room",
+        "date": "2026-12-14",
+        "dates": [
+          "2026-12-14"
+        ],
+        "when": "Mon 6:00 PM",
         "kind": "upcoming"
       }
     ]

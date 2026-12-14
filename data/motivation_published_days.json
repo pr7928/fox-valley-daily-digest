@@ -1,6 +1,6 @@
 {
   "timezone": "America/Chicago",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "source": "Days recorded when the daily build published /motivation/, plus the verified first days from git and the live API.",
   "days": [
     {
@@ -92,6 +92,13 @@
       "id": "man-of-value",
       "text": "Try not to become a man of success, but rather try to become a man of value.",
       "author": "Albert Einstein",
+      "origin": "curated"
+    },
+    {
+      "day": "2026-12-14",
+      "id": "sweet-adversity",
+      "text": "Sweet are the uses of adversity.",
+      "author": "William Shakespeare",
       "origin": "curated"
     }
   ]
