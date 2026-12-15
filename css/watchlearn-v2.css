@@ -198,4 +198,5 @@ body.watchlearn-page .page-shell > .sidebar { grid-column: 2; grid-row: 2; min-w
 .wl-banner__reset:hover, .wl-banner__reset:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .wl-archive--filtered { margin-top: 0; }
 .wl-archive--filtered .wl-section { font-size: 1.15rem; letter-spacing: .02em; text-transform: none; color: var(--navy); margin-bottom: 0.7rem; }
-.wl-archive--filtered .wl-grid { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.9rem; }
+.wl-archive.wl-archive--filtered .wl-grid { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.9rem; }
+.wl-archive--filtered .wl-card { max-width: 15rem; }
