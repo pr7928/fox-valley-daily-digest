@@ -371,7 +371,32 @@
       if (showSearchEmpty) empty.textContent = "No earlier speeches match that search.";
     }
     if (section) section.hidden = shown === 0;
+    var head = document.getElementById("wl-archive-title");
+    if (head) head.textContent = filterCat ? "Earlier Speeches: " + filterCat : "Earlier Speeches";
     updateCountLine();
+  }
+
+  /* Paul, Dec 15, 2026: clicking a category used to filter the list far below the fold, so it looked like nothing
+     happened. Now the page jumps (instantly) to the filtered results; the heading's scroll-margin-top keeps it clear
+     of the fixed menu bar. If the category's only speech is one of the two featured players, jump to that player. */
+  function jumpToResults() {
+    var section = document.querySelector(".wl-archive");
+    var target = null;
+    if (section && !section.hidden) {
+      target = document.getElementById("wl-archive-title");
+    } else if (filterCat) {
+      for (var i = 0; i < features.length; i++) {
+        var cur = byId[features[i].getAttribute("data-wl-current")];
+        if (cur && (cur.category || "") === filterCat) { target = features[i]; break; }
+      }
+    }
+    if (!target) return;
+    try { target.scrollIntoView({ block: "start", behavior: "instant" }); }
+    catch (e) { target.scrollIntoView(true); }
+    if (target.id === "wl-archive-title") {
+      target.setAttribute("tabindex", "-1");
+      try { target.focus({ preventScroll: true }); } catch (e) {}
+    }
   }
 
   function renderArchive() {
@@ -417,6 +442,7 @@
         pills[i].setAttribute("aria-pressed", pills[i] === btn ? "true" : "false");
       }
       applyFilter();
+      jumpToResults();
       return;
     }
     var card = ev.target.closest && ev.target.closest("a.wl-card[data-wl-id]");

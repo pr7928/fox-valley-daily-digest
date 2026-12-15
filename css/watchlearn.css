@@ -184,3 +184,7 @@ body.watchlearn-page .page-shell > .sidebar { grid-column: 2; grid-row: 2; min-w
   letter-spacing: 0.03em;
   background: rgba(255, 255, 255, 0.92);
 }
+
+/* Category jumps (Dec 15, 2026): the heading must clear the fixed menu bar when a Browse by Category click scrolls here. */
+.wl-archive, .wl-section, .wl-feature { scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem); }
+#wl-archive-title:focus { outline: none; }
