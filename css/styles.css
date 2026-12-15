@@ -3378,7 +3378,7 @@ a.edition:hover {
   .nav__links li.nav__building { display: none; }
 }
 @media (min-width: 721px) and (max-width: 1110px) {
-  .nav__links li:has(> a[href$="#comments"]) { display: none; }
+  .nav__links li:has(> a[href$="#comments"]), .nav__links li:has(> a[href$="/comments/"]) { display: none; }
 }
 @media (min-width: 721px) and (max-width: 1094px) {
   .nav__links li:has(> a[href$="connect/"]),
