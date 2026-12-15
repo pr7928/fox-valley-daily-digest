@@ -118,6 +118,13 @@
    "cheapest_name": "Costco",
    "cheapest_address": "221 S Randall Rd, St. Charles",
    "avg_cheapest10": 3.443
+  },
+  "2026-12-15": {
+   "aaa_chicago": 3.691,
+   "cheapest": 3.05,
+   "cheapest_name": "Costco",
+   "cheapest_address": "221 S Randall Rd, St. Charles",
+   "avg_cheapest10": 3.407
   }
  }
 }

@@ -1,6 +1,6 @@
 {
   "timezone": "America/Chicago",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "source": "Days recorded when the daily build published /motivation/, plus the verified first days from git and the live API.",
   "days": [
     {
@@ -99,6 +99,13 @@
       "id": "sweet-adversity",
       "text": "Sweet are the uses of adversity.",
       "author": "William Shakespeare",
+      "origin": "curated"
+    },
+    {
+      "day": "2026-12-15",
+      "id": "unexamined-life",
+      "text": "The unexamined life is not worth living.",
+      "author": "Socrates",
       "origin": "curated"
     }
   ]
