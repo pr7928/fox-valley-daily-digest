@@ -371,27 +371,25 @@
       if (showSearchEmpty) empty.textContent = "No earlier speeches match that search.";
     }
     var filtering = !!filterCat;
-    var feat = document.querySelector("[data-wl-features]");
-    if (feat) feat.hidden = filtering;
     if (section) { section.hidden = shown === 0 && !filtering; section.classList.toggle("wl-archive--filtered", filtering); }
     if (filtering && empty) {
       empty.hidden = shown !== 0;
-      if (shown === 0) empty.textContent = "No speeches in this category yet. More coming soon.";
+      if (shown === 0) empty.textContent = "No other " + filterCat + " speeches yet. More coming soon.";
     }
     var head = document.getElementById("wl-archive-title");
-    if (head) head.textContent = filtering ? filterCat + " speeches" : "Earlier Speeches";
+    if (head) head.textContent = filtering ? "Earlier Speeches: " + filterCat : "Earlier Speeches";
     updateBanner(shown);
     updateCountLine();
   }
 
-  /* Paul, Dec 15, 2026 (second pass): the category buttons only trimmed the small Earlier Speeches list below the
-     two big players, so the page looked unchanged. Now choosing a category swaps the page to "Showing: <category>"
-     with a Show all button, hides the two featured players, and lists only that category's speeches. A card click
-     (or Show all) brings the players back. */
+  /* Paul, Dec 15, 2026 (third pass): the two featured players NEVER change when a category is chosen. Only the
+     Earlier Speeches list below them filters; a "Showing: <category>" bar with a Show all button sits right above
+     that list so the change is obvious, and the pressed category button stays highlighted. */
   function updateBanner(shown) {
-    var host = document.querySelector("[data-wl-features]");
+    var section = document.querySelector(".wl-archive");
     var banner = document.querySelector("[data-wl-banner]");
-    if (!banner && host && host.parentNode) {
+    if (banner && section && banner.parentNode !== section) { banner.remove(); banner = null; }
+    if (!banner && section) {
       banner = document.createElement("div");
       banner.className = "wl-banner";
       banner.setAttribute("data-wl-banner", "");
@@ -399,14 +397,14 @@
       banner.hidden = true;
       banner.innerHTML = '<p class="wl-banner__text" data-wl-banner-text></p>' +
         '<button type="button" class="wl-banner__reset" data-wl-reset>Show all speeches</button>';
-      host.parentNode.insertBefore(banner, host);
+      section.insertBefore(banner, section.firstChild);
     }
     if (!banner) return;
     banner.hidden = !filterCat;
     if (filterCat) {
-      var n = typeof shown === "number" ? shown : liveCount(filterCat);
+      var n = typeof shown === "number" ? shown : 0;
       var t = banner.querySelector("[data-wl-banner-text]");
-      if (t) t.innerHTML = 'Showing: <strong>' + escapeHtml(filterCat) + "</strong> · " + n + (n === 1 ? " speech" : " speeches");
+      if (t) t.innerHTML = 'Showing: <strong>' + escapeHtml(filterCat) + "</strong> · " + n + (n === 1 ? " earlier speech" : " earlier speeches");
     }
   }
 
@@ -424,8 +422,7 @@
      happened. Now the page jumps (instantly) to the filtered results; the heading's scroll-margin-top keeps it clear
      of the fixed menu bar. If the category's only speech is one of the two featured players, jump to that player. */
   function jumpToResults() {
-    var target = filterCat ? document.querySelector("[data-wl-banner]")
-      : (document.querySelector("[data-wl-features]") || document.querySelector(".wl-intro"));
+    var target = (filterCat && document.querySelector("[data-wl-banner]")) || document.querySelector(".wl-archive");
     if (!target) return;
     try { target.scrollIntoView({ block: "start", behavior: "instant" }); }
     catch (e) { target.scrollIntoView(true); }
@@ -433,7 +430,7 @@
 
   function renderArchive() {
     var current = playingIds();
-    var others = speeches.filter(function (s) { return filterCat || current.indexOf(s.id) < 0; })
+    var others = speeches.filter(function (s) { return current.indexOf(s.id) < 0; })
       .slice()
       .sort(function (a, b) { return (b.iso || "").localeCompare(a.iso || ""); });
     var section = document.querySelector(".wl-archive");
@@ -483,7 +480,6 @@
     if (!id || !byId[id]) return;
     ev.preventDefault();
     var wasFiltering = !!filterCat;
-    if (wasFiltering) setCategory("");
     var article = pickSlot(byId[id]);
     show(id, true, article);
     if (wasFiltering && article) {

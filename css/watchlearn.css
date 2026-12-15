@@ -191,7 +191,7 @@ body.watchlearn-page .page-shell > .sidebar { grid-column: 2; grid-row: 2; min-w
 
 /* Category filter, second pass (Dec 15, 2026): visible "Showing" bar, featured players hidden while filtering. */
 .wl-features[hidden], .wl-archive[hidden], .wl-banner[hidden] { display: none !important; }
-.wl-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin: 0 0 1rem; padding: 0.75rem 1rem; border: 1px solid var(--gold); border-left: 6px solid var(--gold); border-radius: var(--radius, 10px); background: #FFF8E6; scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem); }
+.wl-banner { margin: 0 0 0.9rem !important; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin: 0 0 1rem; padding: 0.75rem 1rem; border: 1px solid var(--gold); border-left: 6px solid var(--gold); border-radius: var(--radius, 10px); background: #FFF8E6; scroll-margin-top: calc(var(--header-h, 4.25rem) + 0.75rem); }
 .wl-banner__text { margin: 0; font-family: var(--font-ui); font-size: 1rem; color: var(--ink); }
 .wl-banner__text strong { color: var(--navy); }
 .wl-banner__reset { min-height: 2.5rem; padding: 0.35rem 1rem; border: 0; border-radius: 999px; background: var(--navy); color: var(--paper); font-family: var(--font-ui); font-size: 0.85rem; font-weight: 650; cursor: pointer; }
