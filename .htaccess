@@ -11,6 +11,7 @@ RewriteRule ^photo/?$ /photos/? [R=301,L,QSD]
 
 # Words to Live By (renamed from Watch This and Learn, 2026-12-04)
 RewriteRule ^watch-and-learn/?$ /words-to-live-by/ [R=301,L]
+RewriteRule ^words-to-live-by/one-life-no-regrets-gary-vaynerchuk/?$ /words-to-live-by/ [R=301,L]
 RewriteRule ^watch-and-learn/(.+)$ /words-to-live-by/$1 [R=301,L]
 
 # Around the Valley (renamed from Around Town, 2026-12-05)
