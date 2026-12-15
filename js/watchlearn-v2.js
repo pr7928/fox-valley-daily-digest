@@ -431,6 +431,39 @@
     catch (e) { target.scrollIntoView(true); }
   }
 
+  function renderArchive() {
+    var current = playingIds();
+    var others = speeches.filter(function (s) { return filterCat || current.indexOf(s.id) < 0; })
+      .slice()
+      .sort(function (a, b) { return (b.iso || "").localeCompare(a.iso || ""); });
+    var section = document.querySelector(".wl-archive");
+    var host = document.querySelector("[data-wl-features]") || features[0];
+    if (!others.length) {
+      if (section) {
+        var grid = section.querySelector("[data-wl-grid]");
+        if (grid) grid.innerHTML = "";
+        section.hidden = true;
+      }
+      updateCountLine();
+      return;
+    }
+    if (!section) {
+      section = document.createElement("section");
+      section.className = "wl-archive";
+      section.setAttribute("aria-labelledby", "wl-archive-title");
+      section.innerHTML = '<h2 class="wl-section" id="wl-archive-title">Earlier Speeches</h2>' +
+        '<ul class="wl-grid" data-wl-grid></ul>' +
+        '<p class="wl-filter-empty" data-wl-empty hidden>No earlier speeches in this category.</p>';
+      var rights = document.querySelector(".wl-rights");
+      if (rights) rights.parentNode.insertBefore(section, rights);
+      else if (host && host.parentNode) host.parentNode.appendChild(section);
+    }
+    section.hidden = false;
+    var gridEl = section.querySelector("[data-wl-grid]") || section.querySelector(".wl-grid");
+    gridEl.innerHTML = others.map(cardHTML).join("");
+    applyFilter();
+  }
+
   function onActivate(ev) {
     if (ev.target.closest && ev.target.closest(".wl-pill")) {
       ev.preventDefault();
