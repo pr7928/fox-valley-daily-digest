@@ -379,7 +379,29 @@
     var head = document.getElementById("wl-archive-title");
     if (head) head.textContent = filtering ? "Earlier Speeches: " + filterCat : "Earlier Speeches";
     updateBanner(shown);
+    updateShowAll();
     updateCountLine();
+  }
+
+  /* Paul, Dec 15, 2026 (fourth pass): while a category is chosen, an "All N Videos" button sits directly under the
+     filtered list (a small text link like Back to Top). N is the live number of speeches (the same total as the sidebar's All (N)); clicking it does what
+     the sidebar All does: clears the filter, shows every speech, and moves the highlight back to All. */
+  function updateShowAll() {
+    var section = document.querySelector(".wl-archive");
+    if (!section) return;
+    var box = section.querySelector("[data-wl-showall]");
+    if (!box) {
+      box = document.createElement("p");
+      box.className = "wl-showall to-top";
+      box.setAttribute("data-wl-showall", "");
+      box.hidden = true;
+      box.innerHTML = '<a href="#" class="wl-showall__link" data-wl-reset data-wl-showall-btn></a>';
+      section.appendChild(box);
+    }
+    var n = liveCount("");
+    var btn = box.querySelector("[data-wl-showall-btn]");
+    if (btn) btn.textContent = "\u2190 All " + n + (n === 1 ? " video" : " videos");
+    box.hidden = !filterCat;
   }
 
   /* Paul, Dec 15, 2026 (third pass): the two featured players NEVER change when a category is chosen. Only the
