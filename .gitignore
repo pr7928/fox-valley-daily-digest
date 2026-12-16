@@ -128,3 +128,9 @@ preview-support-*/
 
 # Private Comments page preview (the GitHub repo is public; never commit this folder)
 preview-comments-*/
+
+# Private How-To Videos preview (GB-430, Dec 15, 2026; the GitHub repo is public; never commit this folder)
+preview-howto-*/
+
+# Private homepage preview with the How-To Videos sidebar box (GB-430; never commit)
+preview-howtohome-*/
