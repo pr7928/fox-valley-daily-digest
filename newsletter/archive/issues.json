@@ -45,6 +45,20 @@
    ],
    "towns": "BGS",
    "events": 43
+  },
+  {
+   "type": "midweek",
+   "date": "2026-12-16",
+   "slug": "2026-12-16",
+   "campaign": "f2feb479-14ea-48f8-aa76-0ef7dcef238d",
+   "published": "2026-12-16T10:08:01-06:00",
+   "title": "Midweek Bites · December 16, 2026",
+   "summary": "Midweek Bites for December 16, 2026: local deals, Shout-Outs, and Photo of the Month leaders.",
+   "highlights": [
+    "Batavia: Burning Sky",
+    "Geneva: Fierce & Fluffy"
+   ],
+   "towns": "BG"
   }
  ]
 }
