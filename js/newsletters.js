@@ -172,4 +172,70 @@
   window.addEventListener("resize", fitFrames);
   if (document.readyState === "complete") fitFrames();
   else window.addEventListener("load", function () { fitFrames(); setTimeout(fitFrames, 600); });
+  /* Sample pop-up on /newsletters/ (Dec 15, 2026). "See a sample" opens the sample in a pop-up on this page,
+     so the reader never leaves and the boxes they ticked stay ticked. Without this script the link opens the sample page. */
+  function wireSamplePop() {
+    var pop = $("[data-nl-sample-popup]");
+    var links = $all("a[data-nl-sample-pop]");
+    if (!pop || !links.length) return;
+    var frame = $("[data-nl-pop-frame]", pop);
+    var title = $("#nl-pop-title", pop);
+    var full = $("[data-nl-pop-full]", pop);
+    var closeBtn = $(".nl-pop__close", pop);
+    var opener = null;
+
+    function emailSrc(href) {
+      if (!href || /email\.html(?:[?#]|$)/.test(href)) return href;
+      return href.replace(/[?#].*$/, "").replace(/\/?$/, "/") + "email.html";
+    }
+    function openPop(a) {
+      var href = a.getAttribute("href") || "";
+      var name = a.getAttribute("data-nl-sample-name") || "newsletter";
+      opener = a;
+      title.textContent = "Sample: " + name;
+      frame.setAttribute("title", "Sample " + name);
+      frame.setAttribute("src", emailSrc(href));
+      if (full) full.setAttribute("href", href);
+      pop.hidden = false;
+      document.documentElement.className += (document.documentElement.className ? " " : "") + "nl-pop-open";
+      if (closeBtn) closeBtn.focus();
+    }
+    function closePop() {
+      if (pop.hidden) return;
+      pop.hidden = true;
+      frame.setAttribute("src", "about:blank");
+      document.documentElement.className = document.documentElement.className.replace(/\s*\bnl-pop-open\b/, "");
+      if (opener && opener.focus) opener.focus({ preventScroll: true });
+    }
+    links.forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        openPop(a);
+      });
+    });
+    pop.addEventListener("click", function (e) {
+      var t = e.target;
+      while (t && t !== pop) {
+        if (t.getAttribute && t.hasAttribute("data-nl-pop-close")) { e.preventDefault(); closePop(); return; }
+        t = t.parentNode;
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (pop.hidden) return;
+      var k = e.key || "";
+      if (k === "Escape" || k === "Esc" || e.keyCode === 27) { e.preventDefault(); closePop(); return; }
+      if (k === "Tab" || e.keyCode === 9) {
+        /* Keep keyboard focus inside the pop-up while it is open. */
+        var f = [];
+        if (full) f.push(full);
+        if (closeBtn) f.push(closeBtn);
+        f.push(frame);
+        var i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireSamplePop); else wireSamplePop();
 })();
