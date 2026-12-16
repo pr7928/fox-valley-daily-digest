@@ -18,6 +18,9 @@ RewriteRule ^watch-and-learn/(.+)$ /words-to-live-by/$1 [R=301,L]
 RewriteRule ^around-town/?$ /around-the-valley/ [R=301,L]
 RewriteRule ^around-town/(.+)$ /around-the-valley/$1 [R=301,L]
 
+# School Happenings box cleanup preview retired after go-live (Dec 15, 2026, GB-426)
+RewriteRule ^preview-schools-139923a58848b605/?(.*)$ /sections/schools.html [R=301,L]
+
 # Golden Hour on the Fox (preview path retired Dec 7, 2026, pt1001u)
 RewriteRule ^preview-happyhour-699a90cd9815/?(.*)$ /golden-hour/ [R=301,L]
 
