@@ -1,6 +1,6 @@
 {
   "timezone": "America/Chicago",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "source": "Days recorded when the daily build published /motivation/, plus the verified first days from git and the live API.",
   "days": [
     {
@@ -113,6 +113,13 @@
       "id": "above-your-nerve",
       "text": "If your Nerve, deny you — go above your Nerve.",
       "author": "Emily Dickinson",
+      "origin": "curated"
+    },
+    {
+      "day": "2026-12-17",
+      "id": "why-not",
+      "text": "You see things; and you say “Why?” But I dream things that never were; and I say “Why not?”",
+      "author": "George Bernard Shaw",
       "origin": "curated"
     }
   ]

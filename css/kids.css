@@ -117,3 +117,7 @@ html.kd-filters-narrow.kd-filters-collapsed [data-kd-filters-box] { display: non
 @media (max-width: 640px) {
   .kd-find { padding: 12px 12px 14px; }
 }
+
+/* Filter feedback (Dec 16, 2026): small "← All N activities" text link, styled like Back to Top. */
+.kd-showall.to-top { text-align: left; margin: 1rem 0 0.4rem; }
+.kd-showall[hidden] { display: none; }

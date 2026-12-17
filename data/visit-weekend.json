@@ -66,39 +66,6 @@
   "upcoming": {
     "Batavia": [
       {
-        "title": "Holiday Gift Wrapping Tips & Tricks",
-        "url": "https://www.bataviapl.org/event/holiday-gift-wrapping-tips-tricks-14337",
-        "venue": "United States · Virtual Room",
-        "date": "2026-12-16",
-        "dates": [
-          "2026-12-16"
-        ],
-        "when": "Wed 3:00 PM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Boys Basketball Conference Finals",
-        "url": "https://www.bps101.net/events/",
-        "venue": "Rotolo Middle School",
-        "date": "2026-12-16",
-        "dates": [
-          "2026-12-16"
-        ],
-        "when": "Wed 4:15 PM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Craft Night: Holiday Candle Painting & Decoupage",
-        "url": "https://www.bataviapl.org/event/craft-night-holiday-candle-painting-decoupage-12428",
-        "venue": "Bethany Lutheran Church Ministry Center · Offsite",
-        "date": "2026-12-16",
-        "dates": [
-          "2026-12-16"
-        ],
-        "when": "Wed 7:00 PM",
-        "kind": "upcoming"
-      },
-      {
         "title": "Books Between Bites at Bethany",
         "url": "https://www.bataviapl.org/event/books-between-bites-8717",
         "venue": "Bethany Lutheran Church Fellowship Hall · Offsite",
@@ -119,119 +86,152 @@
         ],
         "when": "Thu 6:30 PM",
         "kind": "upcoming"
+      },
+      {
+        "title": "White Elephant Community Bingo",
+        "url": "https://www.bataviapl.org/event/white-elephant-community-bingo-12896",
+        "venue": "Sturdy Shelter · Offsite",
+        "date": "2026-12-17",
+        "dates": [
+          "2026-12-17"
+        ],
+        "when": "Thu 6:30 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Sundays on Stage: The Downhillers",
+        "url": "https://www.bataviapl.org/event/sundays-stage-downhillers-9413",
+        "venue": "Batavia Park District Shannon Hall · Offsite",
+        "date": "2026-12-20",
+        "dates": [
+          "2026-12-20"
+        ],
+        "when": "Sun 2:00 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Bingo at Bethany (Families)",
+        "url": "https://www.bataviapl.org/event/bingo-bethany-12546",
+        "venue": "Bethany Lutheran Church-Fellowship Hall · Offsite",
+        "date": "2026-12-21",
+        "dates": [
+          "2026-12-21"
+        ],
+        "when": "Mon 2:00 PM",
+        "kind": "upcoming"
       }
     ],
     "Geneva": [
       {
-        "title": "Little Listeners (Ages 1-3 w/Caregiver)",
-        "url": "https://gpld.org/event/17546252",
+        "title": "Baby Storytime (Birth to 24 Months w/Caregiver)",
+        "url": "https://gpld.org/event/17320168",
         "venue": "Geneva Public Library · Discovery Spot",
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "dates": [
-          "2026-12-16"
+          "2026-12-17"
         ],
-        "when": "Wed 9:30 AM",
+        "when": "Thu 9:30 AM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Refrigerator Art Club (All Ages)",
+        "url": "https://gpld.org/event/14857748",
+        "venue": "Geneva Public Library · Meeting Room",
+        "date": "2026-12-17",
+        "dates": [
+          "2026-12-17"
+        ],
+        "when": "Thu 10:30 AM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Level Up! - An Inclusive Video Game Night (Teens, Young Adults and their Family/Friends)",
+        "url": "https://gpld.org/event/17586733",
+        "venue": "Geneva Public Library · Combined Study Rooms 4 & 5",
+        "date": "2026-12-17",
+        "dates": [
+          "2026-12-17"
+        ],
+        "when": "Thu 5:30 PM",
         "kind": "upcoming"
       },
       {
         "title": "Candle Making Workshop (Adults)",
-        "url": "https://gpld.org/event/17737128",
+        "url": "https://gpld.org/event/17737142",
         "venue": "Geneva Public Library · Makerspace",
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "dates": [
-          "2026-12-16"
+          "2026-12-17"
         ],
-        "when": "Wed 10:30 AM",
+        "when": "Thu 6:30 PM",
         "kind": "upcoming"
       },
       {
-        "title": "Memory Cafe (Adults & Seniors)",
-        "url": "https://gpld.org/event/17593135",
-        "venue": "Geneva Public Library · Conference Room (1st Floor)",
-        "date": "2026-12-16",
-        "dates": [
-          "2026-12-16"
-        ],
-        "when": "Wed 10:30 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Preschool Tales (Geared for Ages 3-6)",
-        "url": "https://gpld.org/event/17546465",
+        "title": "Young Viking Award Book Club (Grades 4-5)",
+        "url": "https://gpld.org/event/17473316",
         "venue": "Geneva Public Library · Discovery Spot",
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "dates": [
-          "2026-12-16"
+          "2026-12-17"
         ],
-        "when": "Wed 10:30 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Let's Play Mahjong - Hong Kong Version (Adults)",
-        "url": "https://gpld.org/event/17588893",
-        "venue": "Geneva Public Library · Meeting Room",
-        "date": "2026-12-16",
-        "dates": [
-          "2026-12-16"
-        ],
-        "when": "Wed 1:30 PM",
+        "when": "Thu 6:30 PM",
         "kind": "upcoming"
       }
     ],
     "St. Charles": [
       {
-        "title": "0–2-Year-Old Baby Storytime (with Caregiver)",
-        "url": "https://scpld.libnet.info/event/17427410",
+        "title": "Little Saplings",
+        "url": "https://www.kaneforest.com/calendar/events/little-saplings",
+        "venue": "Creek Bend Nature Center",
+        "date": "2026-12-17",
+        "dates": [
+          "2026-12-17"
+        ],
+        "when": "Thu 9:30 AM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Drop-In Family Storytime (with Caregiver)",
+        "url": "https://scpld.libnet.info/event/17427592",
         "venue": "St. Charles Public Library · Miller Haase Community Room",
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "dates": [
-          "2026-12-16"
+          "2026-12-17"
         ],
-        "when": "Wed 9:30 AM",
+        "when": "Thu 10:00 AM",
         "kind": "upcoming"
       },
       {
-        "title": "2-3 Year-Old Toddler Storytime (with Caregiver)",
-        "url": "https://scpld.libnet.info/event/17427440",
-        "venue": "St. Charles Public Library · Miller Haase Community Room",
-        "date": "2026-12-16",
+        "title": "Genealogy Research at the Library",
+        "url": "https://scpld.libnet.info/event/17518711",
+        "venue": "St. Charles Public Library · Computer Lab",
+        "date": "2026-12-17",
         "dates": [
-          "2026-12-16"
+          "2026-12-17"
         ],
-        "when": "Wed 10:30 AM",
+        "when": "Thu 10:00 AM",
         "kind": "upcoming"
       },
       {
-        "title": "Needle Felted Holly Ball",
-        "url": "https://scpld.libnet.info/event/17470836",
-        "venue": "St. Charles Public Library · Carnegie Community Room",
-        "date": "2026-12-16",
+        "title": "Homeschool Hangout (Families)",
+        "url": "https://scpld.libnet.info/event/17311436",
+        "venue": "St. Charles Public Library · Helen Gale Room,Miller Haase Community Room",
+        "date": "2026-12-17",
         "dates": [
-          "2026-12-16"
+          "2026-12-17"
         ],
-        "when": "Wed 10:30 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "4–5-Year-Old Preschooler Storytime (Independent)",
-        "url": "https://scpld.libnet.info/event/17427485",
-        "venue": "St. Charles Public Library · Helen Gale Room",
-        "date": "2026-12-16",
-        "dates": [
-          "2026-12-16"
-        ],
-        "when": "Wed 1:00 PM",
+        "when": "Thu 1:00 PM",
         "kind": "upcoming"
       },
       {
         "title": "Exam Cram (Grades 9-12)",
-        "url": "https://scpld.libnet.info/event/17375337",
+        "url": "https://scpld.libnet.info/event/17375338",
         "venue": "St. Charles Public Library · Huntley Community Room",
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "dates": [
-          "2026-12-16"
+          "2026-12-17"
         ],
-        "when": "Wed 3:00 PM",
+        "when": "Thu 3:00 PM",
         "kind": "upcoming"
       }
     ]

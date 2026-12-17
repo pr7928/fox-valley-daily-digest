@@ -80,16 +80,36 @@ function qb_json(array $payload, int $code = 200, int $cache = 0): void {
 function qb_week_info(array $w, ?DateTimeImmutable $now = null): array {
     $tz = new DateTimeZone(POLL_TZ);
     $now = $now ?? qb_now();
-    $opens = new DateTimeImmutable($w['opens'] . ' 00:00:00', $tz);
-    $closes = new DateTimeImmutable($w['closes'] . ' 00:00:00', $tz);
+    $opens = qb_parse_when((string)$w['opens'], $tz);
+    $closes = qb_parse_when((string)$w['closes'], $tz);
     $status = $now < $opens ? 'upcoming' : ($now < $closes ? 'open' : 'closed');
     return [
         'n' => (int)$w['n'], 'title' => (string)($w['title'] ?? ''), 'status' => $status,
         'opens' => $opens, 'closes' => $closes,
         'label' => qb_range_label($opens, $closes->modify('-1 day')),
-        'closesLabel' => 'Sun., ' . qb_short_date($closes->modify('-1 day')) . ', 11:59 PM CT',
+        'closesLabel' => qb_closes_label($closes),
         'nextLabel' => qb_short_date($closes),
     ];
+}
+
+/** A bank time: a plain date means 12:00 AM Central; "YYYY-MM-DDTHH:MM:SS" is that Central time
+ *  (since Week 2, weeks open and close Sundays at 4:00 AM, the weekly poll changeover). */
+function qb_parse_when(string $v, DateTimeZone $tz): DateTimeImmutable {
+    $v = trim(str_replace('T', ' ', $v));
+    if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $v)) {
+        $v .= ' 00:00:00';
+    }
+    return new DateTimeImmutable($v, $tz);
+}
+
+/** "Closes ..." text. A midnight close reads as 11:59 PM the evening before (Week 1 style);
+ *  any other close time is shown as it is, e.g. "Sun., Dec. 27, 4:00 AM CT". */
+function qb_closes_label(DateTimeImmutable $closes): string {
+    if ($closes->format('H:i:s') === '00:00:00') {
+        $d = $closes->modify('-1 day');
+        return $d->format('D') . '., ' . qb_short_date($d) . ', 11:59 PM CT';
+    }
+    return $closes->format('D') . '., ' . qb_short_date($closes) . ', ' . $closes->format('g:i A') . ' CT';
 }
 
 function qb_short_date(DateTimeInterface $d): string {

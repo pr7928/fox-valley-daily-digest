@@ -291,7 +291,7 @@
       show(list, true);
     } else { show(list, false); }
     var next = state.quiz && state.quiz.week ? state.quiz.week.nextLabel : '';
-    $('qb-result-note').textContent = 'Answers and fun facts post when the week closes' + (next ? ' on ' + next : '') + ', so nobody can peek while the quiz is open. A new quiz opens each Monday.';
+    $('qb-result-note').textContent = 'Answers and fun facts post when the week closes' + (next ? ' on ' + next : '') + ', so nobody can peek while the quiz is open. A new quiz opens every Sunday at 4 AM.';
     if (state.board) renderTeams(state.board);
     loadBoard();
     if (!opts.quiet) { try { $('qb-result').focus(); } catch (e) {} }

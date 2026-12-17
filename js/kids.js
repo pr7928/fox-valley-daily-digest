@@ -365,7 +365,7 @@
       query = input ? String(input.value || "").replace(/^\s+|\s+$/g, "") : "";
       armClear();
       if (searchTimer) { clearTimeout(searchTimer); searchTimer = null; }
-      function go() { expanded = false; apply(); }
+      function go() { userActed = true; expanded = false; apply(); }
       if (immediate) go();
       else searchTimer = setTimeout(go, 250);
     }
@@ -474,6 +474,8 @@
       }
     }
     renderWeekend();
+    updateShowAll();
+    revealResults();
   }
 
   function press(attr, val) {
@@ -491,10 +493,11 @@
   function initDates() {
     var fi = $("[data-kd-from]", panel), ti = $("[data-kd-to]", panel);
     setRange("", "", "");
-    if (fi) fi.addEventListener("change", readDateFields);
-    if (ti) ti.addEventListener("change", readDateFields);
+    if (fi) fi.addEventListener("change", function () { userActed = true; readDateFields(); });
+    if (ti) ti.addEventListener("change", function () { userActed = true; readDateFields(); });
     $$("[data-kd-quick]", panel).forEach(function (b) {
       b.addEventListener("click", function () {
+        userActed = true;
         var today = centralToday(), kind = b.getAttribute("data-kd-quick"), r;
         if (kind === "weekend") r = weekendRange(today);
         else if (kind === "7days") r = sevenRange(today);
@@ -505,7 +508,7 @@
       });
     });
     var clr = $("[data-kd-date-clear]", panel);
-    if (clr) clr.addEventListener("click", function () { setRange("", "", ""); expanded = false; apply(); });
+    if (clr) clr.addEventListener("click", function () { userActed = true; setRange("", "", ""); expanded = false; apply(); });
   }
 
 
@@ -542,6 +545,99 @@
     });
   }
 
+  /* ---------- filter feedback (Paul, Dec 16, 2026: sidebar filter picks seemed to change nothing) ----------
+     The filters do filter Coming Up and Any Time, but on a wide screen "This Weekend for Kids" fills the left
+     column beside the sidebar filters and ignores them (it is the featured strip, like the two featured videos on
+     Words to Live By, and stays as it is). So after a filter is chosen, if the Coming Up heading is not on screen,
+     the page moves down to Coming Up so the filtered list is visible. While any filter is on, a small
+     "\u2190 All N activities" text link (styled like Back to Top, as on Words to Live By) sits under the Coming Up list
+     and under the Any Time list; it clears every filter and search and restores the full lists. */
+  var userActed = false;
+  function filtersActive() {
+    return town !== "all" || age !== "any" || cost !== "all" || dateFilterOn() || searchOn();
+  }
+  function headerH() {
+    var h = document.querySelector("header.site-header, .site-header, header");
+    if (h && getComputedStyle(h).position === "fixed") return h.getBoundingClientRect().height;
+    return 0;
+  }
+  function revealResults() {
+    if (!userActed) return;
+    userActed = false;
+    var sec = document.getElementById("kd-dated");
+    var title = document.getElementById("kd-dated-title") || sec;
+    if (!sec || !title) return;
+    if (!filtersActive()) return; /* back to All: leave the reader where they are */
+    var top = headerH() + 8, vh = window.innerHeight || document.documentElement.clientHeight;
+    var t = title.getBoundingClientRect();
+    /* The results start at the first Coming Up card (or its "nothing matches" note), else the Any Time list.
+       On phones and tablets the filter box sits above the list and fills the screen, so lining up the Coming Up
+       heading would still leave the results below the fold: line up the results themselves in that case. */
+    var anchor = null, k;
+    var dc = $$('[data-kd-list="dated"] .vl-card', panel);
+    for (k = 0; k < dc.length; k++) { if (!dc[k].hidden && dc[k].offsetParent !== null) { anchor = dc[k]; break; } }
+    if (!anchor) { var de = $('[data-kd-empty="dated"]', panel); if (de && !de.hidden) anchor = de; }
+    if (!anchor) {
+      var ac = $$('[data-kd-list="anytime"] .vl-card', panel);
+      for (k = 0; k < ac.length; k++) { if (!ac[k].hidden && ac[k].offsetParent !== null) { anchor = ac[k]; break; } }
+    }
+    if (!anchor) anchor = document.getElementById("kd-anytime") || sec;
+    var ar = anchor.getBoundingClientRect();
+    if (ar.top >= top - 2 && ar.top < vh - 120) return; /* results already on screen */
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var narrow = window.matchMedia && window.matchMedia("(max-width: 1023px)").matches;
+    var dest = narrow ? ar.top + y - top - 8 : t.top + y - top - 8;
+    window.scrollTo(0, Math.max(0, Math.round(dest)));
+  }
+  function totalActivities() {
+    return $$('[data-kd-list="dated"] .vl-card', panel).length + $$('[data-kd-list="anytime"] .vl-card', panel).length;
+  }
+  function resetAll(focus) {
+    town = "all"; age = "any"; cost = "all";
+    press("data-kd-town", "all"); press("data-kd-age", "any"); press("data-kd-cost", "all");
+    var input = $("[data-kd-search]", panel);
+    if (searchTimer) { clearTimeout(searchTimer); searchTimer = null; }
+    query = "";
+    if (input) input.value = "";
+    var clr = $("[data-kd-search-clear]", panel);
+    if (clr) clr.hidden = true;
+    setRange("", "", "");
+    var fi = $("[data-kd-from]", panel), ti = $("[data-kd-to]", panel);
+    if (fi) fi.value = "";
+    if (ti) ti.value = "";
+    expanded = false;
+    apply();
+    if (focus) {
+      var first = $("[data-kd-town='all']", panel);
+      if (first && first.focus) { try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); } }
+    }
+  }
+  function updateShowAll() {
+    var on = filtersActive(), n = totalActivities();
+    ["kd-dated", "kd-anytime"].forEach(function (id) {
+      var sec = document.getElementById(id);
+      if (!sec) return;
+      var box = sec.querySelector("[data-kd-showall]");
+      if (!box) {
+        box = document.createElement("p");
+        box.className = "kd-showall to-top";
+        box.setAttribute("data-kd-showall", "");
+        box.hidden = true;
+        box.innerHTML = '<a href="#kd-dated" class="kd-showall__link" data-kd-showall-link></a>';
+        var top = null, kids = sec.children;
+        for (var i = 0; i < kids.length; i++) { if (kids[i].classList.contains("to-top")) { top = kids[i]; break; } }
+        if (top) sec.insertBefore(box, top); else sec.appendChild(box);
+        box.querySelector("[data-kd-showall-link]").addEventListener("click", function (e) {
+          e.preventDefault();
+          resetAll(true);
+        });
+      }
+      var a = box.querySelector("[data-kd-showall-link]");
+      if (a) a.textContent = "\u2190 All " + n + (n === 1 ? " activity" : " activities");
+      box.hidden = !on;
+    });
+  }
+
   function init() {
     panel = document.getElementById("kids");
     placeFilters();
@@ -554,7 +650,7 @@
     if (!panel) return;
     [["town", function (v) { town = v; }], ["age", function (v) { age = v; }], ["cost", function (v) { cost = v; }]].forEach(function (pair) {
       $$("[data-kd-" + pair[0] + "]", panel).forEach(function (b) {
-        b.addEventListener("click", function () { var v = b.getAttribute("data-kd-" + pair[0]); pair[1](v); press("data-kd-" + pair[0], v); expanded = false; apply(); });
+        b.addEventListener("click", function () { userActed = true; var v = b.getAttribute("data-kd-" + pair[0]); pair[1](v); press("data-kd-" + pair[0], v); expanded = false; apply(); });
       });
     });
     var more = $("[data-kd-more]", panel);
