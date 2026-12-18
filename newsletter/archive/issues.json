@@ -59,6 +59,22 @@
     "Geneva: Fierce & Fluffy"
    ],
    "towns": "BG"
+  },
+  {
+   "type": "weekend",
+   "date": "2026-12-18",
+   "slug": "2026-12-18",
+   "campaign": "9c1f7bbf-e2a8-4efd-ae43-d96679a150cf",
+   "published": "2026-12-18T12:10:51-06:00",
+   "title": "This weekend in the Fox Valley · December 18–20, 2026",
+   "summary": "33 things to do in Batavia, Geneva, and St. Charles, December 18–20, 2026.",
+   "highlights": [
+    "Batavia: Pour & Paint: A Community Mural Night",
+    "Geneva: Super-Sized Saturday",
+    "St. Charles: Carnival Games"
+   ],
+   "towns": "BGS",
+   "events": 33
   }
  ]
 }
