@@ -1,6 +1,6 @@
 {
   "timezone": "America/Chicago",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "source": "Days recorded when the daily build published /motivation/, plus the verified first days from git and the live API.",
   "days": [
     {
@@ -120,6 +120,13 @@
       "id": "why-not",
       "text": "You see things; and you say “Why?” But I dream things that never were; and I say “Why not?”",
       "author": "George Bernard Shaw",
+      "origin": "curated"
+    },
+    {
+      "day": "2026-12-18",
+      "id": "waste-no-time",
+      "text": "Waste no more time arguing about what a good man should be. Be one.",
+      "author": "Marcus Aurelius",
       "origin": "curated"
     }
   ]

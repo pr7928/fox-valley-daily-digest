@@ -475,7 +475,9 @@
     }
     renderWeekend();
     updateShowAll();
-    revealResults();
+    /* Paul, Dec 17, 2026: choosing a filter must not move the page. The Dec 16 auto-scroll down to
+       Coming Up hid the filter box, so the reader keeps their place while picking filters. */
+    userActed = false;
   }
 
   function press(attr, val) {
@@ -638,8 +640,29 @@
     });
   }
 
+  /* Paul, Dec 17, 2026: on phones the filter box sits above the lists. When a filter button near the top edge
+     of the screen is tapped, the browser focuses it and may scroll it into view, which moves the page (and,
+     once the filtered lists shrink, can push the filter box off screen). Focus it without scrolling instead. */
+  function keepFocusInPlace() {
+    var box = document.querySelector("[data-kd-filters-box]");
+    if (!box || box.getAttribute("data-kd-keepfocus") === "1") return;
+    box.setAttribute("data-kd-keepfocus", "1");
+    function noScrollFocus(e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var c = t.closest("button, input, select, label");
+      if (!c || !box.contains(c)) return;
+      if (c.tagName === "LABEL") { var f = c.htmlFor && document.getElementById(c.htmlFor); if (f) c = f; }
+      if (!c.focus || c === document.activeElement) return;
+      try { c.focus({ preventScroll: true }); } catch (err) { /* older browsers: default focus */ }
+    }
+    if (window.PointerEvent) box.addEventListener("pointerdown", noScrollFocus, true);
+    else { box.addEventListener("mousedown", noScrollFocus, true); box.addEventListener("touchstart", noScrollFocus, true); }
+  }
+
   function init() {
     panel = document.getElementById("kids");
+    keepFocusInPlace();
     placeFilters();
     initFilterToggle();
     if (window.matchMedia) {
