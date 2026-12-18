@@ -620,7 +620,7 @@
         '<a class="btn btn--gold" href="' + esc(gcal) + '" target="_blank" rel="noopener">Add to Google Calendar</a>' +
         '<a class="btn btn--gold" href="' + esc(outlook) + '" target="_blank" rel="noopener">Add to Outlook.com</a>' +
         '<a class="btn btn--gold" href="' + esc(https) + '?dl=1" download="' + esc(c.k) + '.ics">Download .ics</a>' +
-        '<button type="button" class="btn btn--gold" data-sp-copycal="' + esc(https) + '">Copy link</button></p>' +
+        '<button type="button" class="btn btn--gold" data-sp-copycal="' + esc(https) + '">Copy Link</button></p>' +
         '<p class="sp-follow-hint">If Subscribe doesn’t open an app (common in Chrome on Windows), copy the link and paste it into Outlook, Apple Calendar, or Google Calendar under “From URL.” A downloaded file is a one-time copy; a subscription stays up to date.</p>';
     }
     selT.addEventListener('change', schools); selS.addEventListener('change', sports); selP.addEventListener('change', levels); selL.addEventListener('change', show);

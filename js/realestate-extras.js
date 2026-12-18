@@ -264,7 +264,7 @@
         var box = thanks.querySelector("[data-thanks-manage]");
         if (box) box.hidden = true;
         var c = thanks.querySelector("[data-thanks-copy]");
-        if (c) c.textContent = "Copy link";
+        if (c) c.textContent = "Copy Link";
         form.hidden = false;
       });
     }
