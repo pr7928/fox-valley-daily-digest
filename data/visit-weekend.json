@@ -1,22 +1,22 @@
 {
   "friday": "2026-12-18",
   "range": "Dec. 18–20, 2026",
-  "generated": "2026-12-18T04:23:49.392702-06:00",
-  "cutoff": false,
+  "generated": "2026-12-19T04:47:27.044002-06:00",
+  "cutoff": true,
   "sources": [
     {
       "source": "Collected (daily digest)",
-      "events": 14,
+      "events": 9,
       "error": null
     },
     {
       "source": "Hand-verified extras",
-      "events": 17,
+      "events": 20,
       "error": null
     },
     {
       "source": "Events Map calendar (data/events.json)",
-      "events": 11,
+      "events": 7,
       "error": null
     }
   ],
@@ -27,13 +27,13 @@
       "school": 0
     },
     "Geneva": {
-      "community": 5,
+      "community": 2,
       "theater": 1,
       "school": 0
     },
     "St. Charles": {
-      "community": 5,
-      "theater": 0,
+      "community": 3,
+      "theater": 1,
       "school": 0
     }
   },
@@ -63,39 +63,6 @@
       }
     ],
     "Geneva": [
-      {
-        "kind": "community",
-        "when": "Fri All day",
-        "title": "Project of the Month: Gift-Making Palooza (Geared for Adults)",
-        "venue": "Geneva Public Library District",
-        "url": "https://gpld.org/event/17753605",
-        "source": "Geneva Public Library",
-        "dates": [
-          "2026-12-18"
-        ]
-      },
-      {
-        "kind": "community",
-        "when": "Fri 9:30–10 AM",
-        "title": "Family Storytime",
-        "venue": "Geneva Public Library · Discovery Spot",
-        "url": "https://gpld.org/event/17320379",
-        "source": "Geneva Public Library",
-        "dates": [
-          "2026-12-18"
-        ]
-      },
-      {
-        "kind": "community",
-        "when": "Fri 10–11:30 AM",
-        "title": "Geneva Learners Discussion Group",
-        "venue": "Geneva Public Library · Meeting Room,Zoom",
-        "url": "https://gpld.org/event/17628618",
-        "source": "Geneva Public Library",
-        "dates": [
-          "2026-12-18"
-        ]
-      },
       {
         "kind": "community",
         "when": "Sat 10 AM–3 PM",
@@ -133,28 +100,6 @@
     "St. Charles": [
       {
         "kind": "community",
-        "when": "Fri 10–10:30 AM",
-        "title": "Barnyard Books",
-        "venue": "5N726 Crane Road • St. Charles, IL 60175 - Primrose Farm",
-        "url": "https://scpld.libnet.info/event/16808668",
-        "source": "St. Charles Public Library",
-        "dates": [
-          "2026-12-18"
-        ]
-      },
-      {
-        "kind": "community",
-        "when": "Fri 5–7 PM",
-        "title": "Carnival Games",
-        "venue": "St. Charles Public Library · Helen Gale Room",
-        "url": "https://scpld.libnet.info/event/17449291",
-        "source": "St. Charles Public Library",
-        "dates": [
-          "2026-12-18"
-        ]
-      },
-      {
-        "kind": "community",
         "when": "Sat 9:15 AM–12:15 PM",
         "title": "St. Charles Writers Group",
         "venue": "St. Charles Public Library · Huntley Community Room",
@@ -162,6 +107,18 @@
         "source": "St. Charles Public Library",
         "dates": [
           "2026-12-19"
+        ]
+      },
+      {
+        "kind": "community",
+        "when": "Sat & Sun 1–4 PM",
+        "title": "Visit Santa's Cottage (open through Dec. 20)",
+        "venue": "Downtown St. Charles",
+        "url": "https://www.stcholidayhomecoming.com/",
+        "source": "St. Charles Business Alliance",
+        "dates": [
+          "2026-12-19",
+          "2026-12-20"
         ]
       },
       {
@@ -176,22 +133,31 @@
         ]
       },
       {
-        "kind": "community",
-        "when": "Fri–Sun 1–4 PM",
-        "title": "Visit Santa's Cottage (open through Dec. 20)",
-        "venue": "Downtown St. Charles",
-        "url": "https://www.stcholidayhomecoming.com/",
-        "source": "St. Charles Business Alliance",
+        "kind": "theater",
+        "when": "Sat 7:30–9 PM",
+        "title": "Holiday Revelry with Fox Valley Opera",
+        "venue": "Baker Community Center, 101 S. Second St.",
+        "url": "https://norrisculturalarts.com/event/holiday-revelry-with-fox-valley-opera/",
+        "source": "Norris Cultural Arts Center",
         "dates": [
-          "2026-12-18",
-          "2026-12-19",
-          "2026-12-20"
+          "2026-12-19"
         ]
       }
     ]
   },
   "upcoming": {
     "Batavia": [
+      {
+        "title": "City Council",
+        "url": "https://bataviail.community.diligentoneplatform.com/Portal/MeetingInformation.aspx",
+        "venue": "",
+        "date": "2026-12-21",
+        "dates": [
+          "2026-12-21"
+        ],
+        "when": "",
+        "kind": "upcoming"
+      },
       {
         "title": "Bingo at Bethany (Families)",
         "url": "https://www.bataviapl.org/event/bingo-bethany-12546",
@@ -235,53 +201,9 @@
         ],
         "when": "Mon 10:30 AM",
         "kind": "upcoming"
-      },
-      {
-        "title": "Sweet Life After 50",
-        "url": "https://www.bataviapl.org/event/sweet-life-after-50-12214",
-        "venue": "Sturdy Shelter · Offsite",
-        "date": "2026-12-28",
-        "dates": [
-          "2026-12-28"
-        ],
-        "when": "Mon 1:30 PM",
-        "kind": "upcoming"
       }
     ],
     "Geneva": [
-      {
-        "title": "Revised Police Station Open House",
-        "url": "https://www.geneva.il.us/Calendar.aspx?EID=4263",
-        "venue": "227 S. Seventh St. Geneva, IL 60134",
-        "date": "2026-12-18",
-        "dates": [
-          "2026-12-18"
-        ],
-        "when": "",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Family Storytime (All Ages)",
-        "url": "https://gpld.org/event/17320379",
-        "venue": "Geneva Public Library · Discovery Spot",
-        "date": "2026-12-18",
-        "dates": [
-          "2026-12-18"
-        ],
-        "when": "Fri 9:30 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Geneva Learners Discussion Group (Adults)",
-        "url": "https://gpld.org/event/17628618",
-        "venue": "Geneva Public Library · Meeting Room,Zoom",
-        "date": "2026-12-18",
-        "dates": [
-          "2026-12-18"
-        ],
-        "when": "Fri 10:00 AM",
-        "kind": "upcoming"
-      },
       {
         "title": "Super-Sized Saturday (All Ages)",
         "url": "https://gpld.org/event/17473753",
@@ -303,31 +225,42 @@
         ],
         "when": "Sat 2:00 PM",
         "kind": "upcoming"
+      },
+      {
+        "title": "Foreign Film Sunday: Living - Great Britain (Adults)",
+        "url": "https://gpld.org/event/17575759",
+        "venue": "Geneva Public Library · Meeting Room",
+        "date": "2026-12-20",
+        "dates": [
+          "2026-12-20"
+        ],
+        "when": "Sun 1:00 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Project of the Month: Gift-Making Palooza (Geared for Adults)",
+        "url": "https://gpld.org/event/17753606",
+        "venue": "Geneva Public Library",
+        "date": "2026-12-21",
+        "dates": [
+          "2026-12-21"
+        ],
+        "when": "",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Meet Award-Winning Author Ron Keres: This Program Is Perfect! (All Ages)",
+        "url": "https://gpld.org/event/17058928",
+        "venue": "Geneva Public Library · Meeting Room",
+        "date": "2026-12-21",
+        "dates": [
+          "2026-12-21"
+        ],
+        "when": "Mon 10:00 AM",
+        "kind": "upcoming"
       }
     ],
     "St. Charles": [
-      {
-        "title": "Barnyard Books (Families)",
-        "url": "https://scpld.libnet.info/event/16808668",
-        "venue": "5N726 Crane Road • St. Charles, IL 60175 - Primrose Farm",
-        "date": "2026-12-18",
-        "dates": [
-          "2026-12-18"
-        ],
-        "when": "Fri 10:00 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Carnival Games (Families)",
-        "url": "https://scpld.libnet.info/event/17449291",
-        "venue": "St. Charles Public Library · Helen Gale Room",
-        "date": "2026-12-18",
-        "dates": [
-          "2026-12-18"
-        ],
-        "when": "Fri 5:00 PM",
-        "kind": "upcoming"
-      },
       {
         "title": "Baby Tummy Time Painting (Ages 0-23 months with Caregiver)",
         "url": "https://scpld.libnet.info/event/17449239",
@@ -359,6 +292,28 @@
           "2026-12-22"
         ],
         "when": "Tue 1:00 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Woodlands in Winter",
+        "url": "https://www.kaneforest.com/calendar/events/woodlands-in-winter",
+        "venue": "LeRoy Oakes Forest Preserve",
+        "date": "2026-12-22",
+        "dates": [
+          "2026-12-22"
+        ],
+        "when": "Tue 1:00 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Snowstorm in a Jar (Grades 3-5)",
+        "url": "https://scpld.libnet.info/event/17433065",
+        "venue": "St. Charles Public Library · Helen Gale Room",
+        "date": "2026-12-22",
+        "dates": [
+          "2026-12-22"
+        ],
+        "when": "Tue 3:30 PM",
         "kind": "upcoming"
       }
     ]
