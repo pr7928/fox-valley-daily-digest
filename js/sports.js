@@ -641,6 +641,29 @@
     });
   }
 
+  // Game anchors (#g-<id>): Weekly Recap "details" links and shared game links. A game can sit past the first
+  // page of its list (Show More) or be hidden by the current filters, so it may not be in the page yet. Reveal it
+  // (show every row of each list, then clear filters if still hidden) before scrolling to it. (link check Dec 19, 2026)
+  function revealGame(hash) {
+    var el = null;
+    try { el = $(hash); } catch (e) { return; }
+    if (!el) {
+      var grew = false;
+      ['upcoming', 'tournaments', 'results'].forEach(function (n) { if (shown[n] < 1e9) { shown[n] = 1e9; grew = true; } });
+      if (grew) render();
+      try { el = $(hash); } catch (e) { el = null; }
+    }
+    if (!el && BYID[hash.slice(3)]) {
+      Object.keys(state).forEach(function (k) { state[k] = ''; });
+      syncControls(); writeState(); render();
+      try { el = $(hash); } catch (e) { el = null; }
+    }
+    if (el) el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', function () {
+    if (GAMES.length && location.hash && location.hash.indexOf('#g-') === 0) revealGame(location.hash);
+  });
+
   function init() {
     page = $('[data-sp-page]'); if (!page || !DATA_URL) return;
     fetch(DATA_URL, { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d) {
@@ -655,7 +678,7 @@
       $('[data-sp-schools]').innerHTML = schoolsHtml(); $('[data-sp-heads]').innerHTML = headsHtml();
       bind(); bindForm(); render(); ticker(); sidebar(); followInit(); standingsInit();
       if (location.hash === '#today') { var tod = $('#today'); if (tod) tod.scrollIntoView(); }
-      else if (location.hash && location.hash.indexOf('#g-') === 0) { var el = $(location.hash); if (el) el.scrollIntoView(); }
+      else if (location.hash && location.hash.indexOf('#g-') === 0) { revealGame(location.hash); }
       poll(true); setInterval(poll, 30000);
       setInterval(function () { if (!document.hidden) ticker(); }, 60000);
       setInterval(function () { if (!document.hidden && GAMES.length) render(); }, 120000); // re-sort Today as games start and finish
