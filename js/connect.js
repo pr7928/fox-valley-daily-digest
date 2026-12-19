@@ -325,7 +325,7 @@
           if (published && link) {
             link.hidden = false;
             link.setAttribute("href", "/connect/#board");
-            link.textContent = "See it on the board";
+            link.textContent = "See It on the Board";
           }
           if (published) loadBoard();
           thanks.focus();

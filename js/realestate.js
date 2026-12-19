@@ -509,7 +509,7 @@
           if (published && link2) {
             link2.hidden = false;
             link2.setAttribute("href", "#board");
-            link2.textContent = "See it on the board";
+            link2.textContent = "See It on the Board";
           }
           if (published) loadBoard();
           thanks.focus();

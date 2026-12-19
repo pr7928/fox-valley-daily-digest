@@ -119,7 +119,7 @@
           if (published && r.data.map_url) {
             link.hidden = false;
             link.setAttribute("href", r.data.map_url);
-            link.textContent = "See it on the Events Map";
+            link.textContent = "See It on the Events Map";
             if (r.data.section_url) {
               if (!sectionLink) {
                 sectionLink = document.createElement("a");
@@ -130,12 +130,12 @@
               }
               sectionLink.hidden = false;
               sectionLink.setAttribute("href", r.data.section_url + "#community");
-              sectionLink.textContent = "See it on " + (r.data.section_title || "the section page");
+              sectionLink.textContent = "See It on " + (r.data.section_title || "the section page");
             }
           } else if (published && r.data.section_url) {
             link.hidden = false;
             link.setAttribute("href", r.data.section_url + "#community");
-            link.textContent = "See it on " + (r.data.section_title || "the section page");
+            link.textContent = "See It on " + (r.data.section_title || "the section page");
           }
           thanks.focus();
           thanks.scrollIntoView({ block: "start" });
