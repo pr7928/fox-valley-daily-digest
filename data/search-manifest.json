@@ -1,12 +1,12 @@
 {
   "ok": true,
-  "built_at": "2026-12-19T06:01:03-06:00",
+  "built_at": "2026-12-19T12:09:53-06:00",
   "timezone": "America/Chicago",
   "asset_v": "121",
   "index_version": "121",
   "index_url": "/data/search-index.json?v=121",
-  "entries": 2363,
-  "pages": 891,
+  "entries": 2364,
+  "pages": 892,
   "urls": [
     "/",
     "/city-hall-recap/",
@@ -662,6 +662,7 @@
     "holiday-lights/",
     "how-to/",
     "how-to/events-calendar/",
+    "how-to/my-fox-valley/",
     "how-to/newsletter-signup/",
     "how-to/site-search/",
     "how-to/weekly-polls/",
