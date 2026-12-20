@@ -1,0 +1,33 @@
+{
+  "id": "stcharles-dining-streets-2026-12-14",
+  "question": "Should downtown St. Charles close more streets for outdoor dining?",
+  "city": "St. Charles",
+  "opens": "2026-12-13T04:00:00",
+  "closes": "2026-12-20T04:00:00",
+  "total": 8,
+  "options": [
+    {
+      "id": "weekends",
+      "label": "Yes, but only on weekends",
+      "count": 5,
+      "percent": 62.5
+    },
+    {
+      "id": "no-keep",
+      "label": "No, keep it as it is",
+      "count": 2,
+      "percent": 25.0
+    },
+    {
+      "id": "yes-more",
+      "label": "Yes, more often",
+      "count": 1,
+      "percent": 12.5
+    }
+  ],
+  "winner_id": "weekends",
+  "winner_label": "Yes, but only on weekends",
+  "winner_percent": 62.5,
+  "tie": false,
+  "published_at": "2026-12-20T04:04:40"
+}

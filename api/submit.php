@@ -32,11 +32,11 @@ function submit_done(bool $ok, string $state, string $message, string $section =
     header('Content-Type: text/html; charset=utf-8');
     header('Cache-Control: no-store');
     $title = $ok ? ($state === 'published' ? 'Posted — thank you!' : 'Received — thank you!') : 'Please check your submission';
-    $links = '<a class="btn btn--gold" href="/submit/">' . ($ok ? 'Submit another' : 'Go back to the form') . '</a>';
+    $links = '<a class="btn btn--gold" href="/submit/">' . ($ok ? 'Submit Another' : 'Go back to the form') . '</a>';
     if ($ok && $state === 'published') {
         $see = '';
         if (!empty($extra['map_url'])) {
-            $see .= '<a class="btn btn--gold" href="' . submit_h((string)$extra['map_url']) . '">See it on the Events Map</a> ';
+            $see .= '<a class="btn btn--gold" href="' . submit_h((string)$extra['map_url']) . '">See It on the Events Map</a> ';
         }
         if ($page) {
             $see .= '<a class="btn btn--gold" href="' . submit_h($page[1]) . '#community">See it on ' . submit_h($page[0]) . '</a> ';

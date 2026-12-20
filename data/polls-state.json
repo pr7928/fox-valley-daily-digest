@@ -1,76 +1,64 @@
 {
   "status": "open",
-  "generated_at": "2026-12-19T04:45:31",
+  "generated_at": "2026-12-20T04:33:32",
   "poll": {
-    "id": "stcharles-dining-streets-2026-12-14",
-    "question": "Should downtown St. Charles close more streets for outdoor dining?",
-    "city": "St. Charles",
-    "opens": "2026-12-13T04:00:00",
-    "closes": "2026-12-20T04:00:00",
+    "id": "batavia-weekend-walk-2026-12-21",
+    "question": "Favorite place for a weekend walk in Batavia?",
+    "city": "Batavia",
+    "opens": "2026-12-20T04:00:00",
+    "closes": "2026-12-27T04:00:00",
     "options": [
       {
-        "id": "yes-more",
-        "label": "Yes, more often"
+        "id": "riverwalk",
+        "label": "Fox River Trail / Riverwalk"
       },
       {
-        "id": "weekends",
-        "label": "Yes, but only on weekends"
+        "id": "depot-pond",
+        "label": "Depot Pond"
       },
       {
-        "id": "no-keep",
-        "label": "No, keep it as it is"
+        "id": "downtown",
+        "label": "Downtown State Street / the windmill"
       }
     ],
     "note": "One vote per person. This is a fun community poll, not a scientific survey.",
     "status": "open"
   },
   "previous": {
-    "id": "coffee-geneva-2026-12-07",
-    "question": "Best coffee shop in Geneva?",
+    "id": "stcharles-dining-streets-2026-12-14",
+    "question": "Should downtown St. Charles close more streets for outdoor dining?",
     "results": {
-      "id": "coffee-geneva-2026-12-07",
-      "question": "Best coffee shop in Geneva?",
-      "city": "Geneva",
-      "opens": "2026-12-07T05:00:00",
-      "closes": "2026-12-13T04:00:00",
+      "id": "stcharles-dining-streets-2026-12-14",
+      "question": "Should downtown St. Charles close more streets for outdoor dining?",
+      "city": "St. Charles",
+      "opens": "2026-12-13T04:00:00",
+      "closes": "2026-12-20T04:00:00",
       "total": 8,
       "options": [
         {
-          "id": "storybook",
-          "label": "Storybook Café",
+          "id": "weekends",
+          "label": "Yes, but only on weekends",
           "count": 5,
           "percent": 62.5
         },
         {
-          "id": "coffee-drop",
-          "label": "Coffee Drop Shop",
+          "id": "no-keep",
+          "label": "No, keep it as it is",
           "count": 2,
           "percent": 25.0
         },
         {
-          "id": "gun-barrel",
-          "label": "Gun Barrel Coffee",
+          "id": "yes-more",
+          "label": "Yes, more often",
           "count": 1,
           "percent": 12.5
-        },
-        {
-          "id": "five-hoek",
-          "label": "Five & Hoek Coffee",
-          "count": 0,
-          "percent": 0.0
-        },
-        {
-          "id": "savia",
-          "label": "Savia Café",
-          "count": 0,
-          "percent": 0.0
         }
       ],
-      "winner_id": "storybook",
-      "winner_label": "Storybook Café",
+      "winner_id": "weekends",
+      "winner_label": "Yes, but only on weekends",
       "winner_percent": 62.5,
       "tie": false,
-      "published_at": "2026-12-13T11:08:24"
+      "published_at": "2026-12-20T04:04:40"
     }
   }
 }

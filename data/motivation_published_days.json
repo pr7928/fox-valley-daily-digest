@@ -1,6 +1,6 @@
 {
   "timezone": "America/Chicago",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "source": "Days recorded when the daily build published /motivation/, plus the verified first days from git and the live API.",
   "days": [
     {
@@ -134,6 +134,13 @@
       "id": "what-you-seek",
       "text": "What you seek is seeking you.",
       "author": "Rumi",
+      "origin": "curated"
+    },
+    {
+      "day": "2026-12-20",
+      "id": "way-out",
+      "text": "The best way out is always through.",
+      "author": "Robert Frost",
       "origin": "curated"
     }
   ]

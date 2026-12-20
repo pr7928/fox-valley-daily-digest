@@ -29,9 +29,9 @@ function connect_done(bool $ok, string $state, string $message, int $code = 200)
     header('Content-Type: text/html; charset=utf-8');
     header('Cache-Control: no-store');
     $title = $ok ? ($state === 'published' ? 'Posted — thank you!' : 'Received — thank you!') : 'Please check your listing';
-    $links = '<a class="btn btn--gold" href="/connect/">' . ($ok ? 'Post another' : 'Go back to the form') . '</a>';
+    $links = '<a class="btn btn--gold" href="/connect/">' . ($ok ? 'Post Another' : 'Go back to the form') . '</a>';
     if ($ok && $state === 'published') {
-        $links = '<a class="btn btn--gold" href="/connect/#board">See it on the board</a> ' . $links;
+        $links = '<a class="btn btn--gold" href="/connect/#board">See It on the Board</a> ' . $links;
     }
     if ($ok && $state === 'reported') {
         $title = 'Thanks — we’ll take a look';

@@ -1,12 +1,12 @@
 {
   "friday": "2026-12-18",
   "range": "Dec. 18–20, 2026",
-  "generated": "2026-12-19T04:59:03.369596-06:00",
+  "generated": "2026-12-20T04:35:27.591970-06:00",
   "cutoff": true,
   "sources": [
     {
       "source": "Collected (daily digest)",
-      "events": 9,
+      "events": 6,
       "error": null
     },
     {
@@ -205,28 +205,6 @@
     ],
     "Geneva": [
       {
-        "title": "Super-Sized Saturday (All Ages)",
-        "url": "https://gpld.org/event/17473753",
-        "venue": "Geneva Public Library · Discovery Corner",
-        "date": "2026-12-19",
-        "dates": [
-          "2026-12-19"
-        ],
-        "when": "Sat 10:00 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Latin & Jazz Acoustic Guitar with John Behling (Adults)",
-        "url": "https://gpld.org/event/17592920",
-        "venue": "Geneva Public Library · Meeting Room",
-        "date": "2026-12-19",
-        "dates": [
-          "2026-12-19"
-        ],
-        "when": "Sat 2:00 PM",
-        "kind": "upcoming"
-      },
-      {
         "title": "Foreign Film Sunday: Living - Great Britain (Adults)",
         "url": "https://gpld.org/event/17575759",
         "venue": "Geneva Public Library · Meeting Room",
@@ -257,6 +235,28 @@
           "2026-12-21"
         ],
         "when": "Mon 10:00 AM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Knitting & Crochet Circle (Adults)",
+        "url": "https://gpld.org/event/17737204",
+        "venue": "Geneva Public Library · Makerspace",
+        "date": "2026-12-21",
+        "dates": [
+          "2026-12-21"
+        ],
+        "when": "Mon 3:00 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Graphic Novel Book Club (Grades 2-3)",
+        "url": "https://gpld.org/event/17410268",
+        "venue": "Geneva Public Library · Discovery Spot",
+        "date": "2026-12-21",
+        "dates": [
+          "2026-12-21"
+        ],
+        "when": "Mon 4:00 PM",
         "kind": "upcoming"
       }
     ],
