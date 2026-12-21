@@ -75,6 +75,19 @@
    ],
    "towns": "BGS",
    "events": 33
+  },
+  {
+   "type": "sports",
+   "date": "2026-12-21",
+   "slug": "2026-12-21",
+   "campaign": "9669cb5e-39c1-48d4-9ce8-19708911eec8",
+   "published": "2026-12-21T08:44:11-06:00",
+   "title": "🦊 Fox Valley Sports Weekly: Batavia, Geneva and St. Charles scores, Dec 14–20",
+   "summary": "Last week's verified finals by town, plus the games worth the trip this week.͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌",
+   "highlights": [
+    "Geneva: Fox River Classic Tournament (hosted by Geneva)"
+   ],
+   "towns": "G"
   }
  ]
 }
