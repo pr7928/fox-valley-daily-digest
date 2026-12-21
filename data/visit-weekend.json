@@ -1,12 +1,12 @@
 {
-  "friday": "2026-12-18",
-  "range": "Dec. 18–20, 2026",
-  "generated": "2026-12-20T04:47:29.723492-06:00",
-  "cutoff": true,
+  "friday": "2026-12-25",
+  "range": "Dec. 25–27, 2026",
+  "generated": "2026-12-21T08:45:53.304941-06:00",
+  "cutoff": false,
   "sources": [
     {
       "source": "Collected (daily digest)",
-      "events": 6,
+      "events": 2,
       "error": null
     },
     {
@@ -22,7 +22,7 @@
   ],
   "available": {
     "Batavia": {
-      "community": 2,
+      "community": 1,
       "theater": 0,
       "school": 0
     },
@@ -32,8 +32,8 @@
       "school": 0
     },
     "St. Charles": {
-      "community": 2,
-      "theater": 1,
+      "community": 1,
+      "theater": 0,
       "school": 0
     }
   },
@@ -41,73 +41,40 @@
     "Batavia": [
       {
         "kind": "community",
-        "when": "Sun 2–3:30 PM",
-        "title": "Lego Club",
-        "venue": "Batavia Public Library · Conference Room",
-        "url": "https://www.bataviapl.org/event/lego-club-11952",
+        "when": "Sat & Sun Sat 9:30 AM–4:30 PM · Sun 12–4:30 PM",
+        "title": "Drop-In Craft: Snow Much Fun",
+        "venue": "Batavia Public Library · ATS Space",
+        "url": "https://www.bataviapl.org/event/drop-craft-12761",
         "source": "Batavia Public Library",
         "dates": [
-          "2026-12-20"
-        ]
-      },
-      {
-        "kind": "community",
-        "when": "Sun 2–3 PM",
-        "title": "Sundays on Stage: The Downhillers",
-        "venue": "Batavia Park District Shannon Hall · Offsite",
-        "url": "https://www.bataviapl.org/event/sundays-stage-downhillers-9413",
-        "source": "Batavia Public Library",
-        "dates": [
-          "2026-12-20"
+          "2026-12-26",
+          "2026-12-27"
         ]
       }
     ],
     "Geneva": [
       {
         "kind": "community",
-        "when": "Sun 1–3:30 PM",
-        "title": "Foreign Film Sunday: Living - Great Britain",
-        "venue": "Geneva Public Library · Meeting Room",
-        "url": "https://gpld.org/event/17575759",
-        "source": "Geneva Public Library",
+        "when": "Sun 10–11 AM",
+        "title": "Nurtured by Nature",
+        "venue": "Gunnar Anderson Forest Preserve",
+        "url": "https://www.kaneforest.com/calendar/events/nurtured-by-nature",
+        "source": "Forest Preserve District of Kane County",
         "dates": [
-          "2026-12-20"
+          "2026-12-27"
         ]
       }
     ],
     "St. Charles": [
       {
         "kind": "community",
-        "when": "Sat & Sun 1–4 PM",
-        "title": "Visit Santa's Cottage (open through Dec. 20)",
-        "venue": "Downtown St. Charles",
-        "url": "https://www.stcholidayhomecoming.com/",
-        "source": "St. Charles Business Alliance",
-        "dates": [
-          "2026-12-19",
-          "2026-12-20"
-        ]
-      },
-      {
-        "kind": "community",
-        "when": "Sun 12:30–4:30 PM",
-        "title": "The Maker Table - Monochrome Coloring",
-        "venue": "St. Charles Public Library · STC Creative",
-        "url": "https://scpld.libnet.info/event/17487717",
+        "when": "Sat 9:30 AM–4:30 PM",
+        "title": "Board Games",
+        "venue": "St. Charles Public Library · Helen Gale Room",
+        "url": "https://scpld.libnet.info/event/17278132",
         "source": "St. Charles Public Library",
         "dates": [
-          "2026-12-20"
-        ]
-      },
-      {
-        "kind": "theater",
-        "when": "Sat 7:30–9 PM",
-        "title": "Holiday Revelry with Fox Valley Opera",
-        "venue": "Baker Community Center, 101 S. Second St.",
-        "url": "https://norrisculturalarts.com/event/holiday-revelry-with-fox-valley-opera/",
-        "source": "Norris Cultural Arts Center",
-        "dates": [
-          "2026-12-19"
+          "2026-12-26"
         ]
       }
     ]
@@ -148,17 +115,6 @@
         "kind": "upcoming"
       },
       {
-        "title": "Drop-In Craft: Snow Much Fun",
-        "url": "https://www.bataviapl.org/event/drop-craft-12761",
-        "venue": "Batavia Public Library · ATS Space",
-        "date": "2026-12-26",
-        "dates": [
-          "2026-12-26"
-        ],
-        "when": "Sat 9:30 AM",
-        "kind": "upcoming"
-      },
-      {
         "title": "SOLD OUT: Dave DiNaso's Traveling World of Reptiles",
         "url": "https://www.bataviapl.org/event/dave-dinasos-traveling-world-reptiles-12803",
         "venue": "Eastside Community Center - Shannon Hall · Offsite",
@@ -168,20 +124,20 @@
         ],
         "when": "Mon 10:30 AM",
         "kind": "upcoming"
+      },
+      {
+        "title": "Sweet Life After 50",
+        "url": "https://www.bataviapl.org/event/sweet-life-after-50-12214",
+        "venue": "Sturdy Shelter · Offsite",
+        "date": "2026-12-28",
+        "dates": [
+          "2026-12-28"
+        ],
+        "when": "Mon 1:30 PM",
+        "kind": "upcoming"
       }
     ],
     "Geneva": [
-      {
-        "title": "Foreign Film Sunday: Living - Great Britain (Adults)",
-        "url": "https://gpld.org/event/17575759",
-        "venue": "Geneva Public Library · Meeting Room",
-        "date": "2026-12-20",
-        "dates": [
-          "2026-12-20"
-        ],
-        "when": "Sun 1:00 PM",
-        "kind": "upcoming"
-      },
       {
         "title": "Project of the Month: Gift-Making Palooza (Geared for Adults)",
         "url": "https://gpld.org/event/17753606",
@@ -224,6 +180,17 @@
           "2026-12-21"
         ],
         "when": "Mon 4:00 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "City Council",
+        "url": "https://www.geneva.il.us/Calendar.aspx?EID=3956",
+        "venue": "109 James St. Geneva, IL 60134",
+        "date": "2026-12-21",
+        "dates": [
+          "2026-12-21"
+        ],
+        "when": "Mon 7:00 PM",
         "kind": "upcoming"
       }
     ],

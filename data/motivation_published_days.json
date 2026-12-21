@@ -1,6 +1,6 @@
 {
   "timezone": "America/Chicago",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "source": "Days recorded when the daily build published /motivation/, plus the verified first days from git and the live API.",
   "days": [
     {
@@ -141,6 +141,13 @@
       "id": "way-out",
       "text": "The best way out is always through.",
       "author": "Robert Frost",
+      "origin": "curated"
+    },
+    {
+      "day": "2026-12-21",
+      "id": "little-consideration",
+      "text": "A little consideration, a little thought for others, makes all the difference.",
+      "author": "A. A. Milne",
       "origin": "curated"
     }
   ]
