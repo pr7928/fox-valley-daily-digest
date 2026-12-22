@@ -129,8 +129,31 @@ preview-support-*/
 # Private Comments page preview (the GitHub repo is public; never commit this folder)
 preview-comments-*/
 
+# Private Best of 2026 roundup preview (the GitHub repo is public; never commit this folder)
+preview-best-of-2026-*/
+
+# Private 2026 In Memoriam preview (Paul pt1636u; the GitHub repo is public; never commit this folder)
+preview-in-memoriam-*/
+
+# Private New Year 2027 story drafts (the GitHub repo is public; never commit this folder until Paul approves publishing)
+preview-new-year-2027-*/
+
+# Private 2027 Predictions preview (Paul pt1643u; the GitHub repo is public; never commit this folder)
+preview-predictions-2027-*/
+
+# Private digital business card preview (Paul pt1694u; the GitHub repo is public; never commit this folder)
+preview-card-*/
+
+# Live but unlisted digital business card (Paul pt1708u; the GitHub repo is public; never commit this folder)
+/card/
+# Private School Happenings box cleanup preview, GB-426 (the GitHub repo is public; never commit this folder)
+preview-schools-*/
+
 # Private How-To Videos preview (GB-430, Dec 15, 2026; the GitHub repo is public; never commit this folder)
 preview-howto-*/
 
 # Private homepage preview with the How-To Videos sidebar box (GB-430; never commit)
 preview-howtohome-*/
+
+# Private Shop page preview, GB-433 (the GitHub repo is public; never commit this folder)
+preview-shop-*/

@@ -62,7 +62,7 @@ for p in manifest.json sections index.html newsletter.html newsletter sitemap.xm
          submit games trivia jobs real-estate for-sale ask building connect correspondents community sponsor motivation deals visit web-design paid-services fonts vendor .htaccess files \
          about contractors legal newsletters photos welcome spotlight quiz-bowl sports passport \
          images/city images/maps images/brand images/reader images/for-sale images/where search \
-         images/watch-learn words-to-live-by around-the-valley around-town \
+         images/watch-learn words-to-live-by around-the-valley around-town history \
          news events feed.xml events.ics llms.txt \
          images/edition-cover.jpg images/edition-cover.webp images/equal-housing.svg \
          images/favicon.svg images/favicon-32.png images/favicon-48.png \
