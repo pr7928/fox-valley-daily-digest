@@ -1,0 +1,21 @@
+{
+  "series": "Fox Facts with Fletcher",
+  "anchor": "fox-facts",
+  "credit": "Fox Valley Daily Digest / Paul Allyn",
+  "note": "A new Fox Facts episode drops every Tuesday.",
+  "episodes": [
+    {
+      "episode": 1,
+      "date": "2026-12-22",
+      "town": "St. Charles",
+      "title": "Hotel Baker's Illuminated Rainbow Room Dance Floor",
+      "description": "A St. Charles landmark once had a dance floor with more than 2,000 glowing colored lights beneath glass panels that could light up in patterns, even a Christmas tree.",
+      "video": "media/fox-facts-with-fletcher-12-22-2026.mp4",
+      "poster": "media/fox-facts-with-fletcher-12-22-2026-poster.jpg",
+      "captions": "media/fox-facts-with-fletcher-12-22-2026.vtt",
+      "duration": "0:43",
+      "width": 1280,
+      "height": 720
+    }
+  ]
+}

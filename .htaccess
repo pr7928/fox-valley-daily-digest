@@ -44,6 +44,9 @@ RewriteRule ^events/dec-17-2026-little-saplings-9-30-am-10-30-am-creek-bend-natu
 RewriteRule ^events/dec-22-2026-woodlands-in-winter-1-00-pm-2-00-pm-leroy-oakes-forest(/|/index.html)?$ /events/woodlands-in-winter/ [R=301,L]
 RewriteRule ^events/dec-27-2026-nurtured-by-nature-10-00-am-11-00-am-gunnar-anderson-forest(/|/index.html)?$ /events/nurtured-by-nature/ [R=301,L]
 
+# History page private preview retired after go-live (Dec 21, 2026, Paul pt2107u)
+RewriteRule ^history-preview/?(.*)$ /history/ [R=301,L]
+
 # Temporary Hostinger subdomain → canonical domain
 RewriteCond %{HTTP_HOST} ^(www\.)?faithful-olivedrab-duck-36\.hostingersite\.com$ [NC]
 RewriteRule ^(.*)$ https://foxvalleydailydigest.com/$1 [R=301,L]

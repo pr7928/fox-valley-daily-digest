@@ -1,6 +1,6 @@
 {
   "timezone": "America/Chicago",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "source": "Days recorded when the daily build published /motivation/, plus the verified first days from git and the live API.",
   "days": [
     {
@@ -148,6 +148,13 @@
       "id": "little-consideration",
       "text": "A little consideration, a little thought for others, makes all the difference.",
       "author": "A. A. Milne",
+      "origin": "curated"
+    },
+    {
+      "day": "2026-12-22",
+      "id": "which-port",
+      "text": "If a man does not know to which port he is steering, no wind is favorable to him.",
+      "author": "Seneca",
       "origin": "curated"
     }
   ]

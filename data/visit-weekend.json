@@ -1,7 +1,7 @@
 {
   "friday": "2026-12-25",
   "range": "Dec. 25–27, 2026",
-  "generated": "2026-12-21T08:45:53.304941-06:00",
+  "generated": "2026-12-22T04:20:11.780479-06:00",
   "cutoff": false,
   "sources": [
     {
@@ -82,28 +82,6 @@
   "upcoming": {
     "Batavia": [
       {
-        "title": "City Council",
-        "url": "https://bataviail.community.diligentoneplatform.com/Portal/MeetingInformation.aspx",
-        "venue": "",
-        "date": "2026-12-21",
-        "dates": [
-          "2026-12-21"
-        ],
-        "when": "",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Bingo at Bethany (Families)",
-        "url": "https://www.bataviapl.org/event/bingo-bethany-12546",
-        "venue": "Bethany Lutheran Church-Fellowship Hall · Offsite",
-        "date": "2026-12-21",
-        "dates": [
-          "2026-12-21"
-        ],
-        "when": "Mon 2:00 PM",
-        "kind": "upcoming"
-      },
-      {
         "title": "International Snack Challenge",
         "url": "https://www.bataviapl.org/event/international-snack-challenge-11202",
         "venue": "Batavia Public Library · MakerZone",
@@ -135,88 +113,88 @@
         ],
         "when": "Mon 1:30 PM",
         "kind": "upcoming"
+      },
+      {
+        "title": "Pop Up Drop-In Youth Craft",
+        "url": "https://www.bataviapl.org/event/pop-drop-craft-14323",
+        "venue": "Batavia Public Library · ATS Space",
+        "date": "2026-12-29",
+        "dates": [
+          "2026-12-29"
+        ],
+        "when": "Tue 9:30 AM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Drop-In Craft: Frosty Fun",
+        "url": "https://www.bataviapl.org/event/drop-craft-families-13134",
+        "venue": "Batavia Public Library · ATS Space",
+        "date": "2027-01-02",
+        "dates": [
+          "2027-01-02"
+        ],
+        "when": "Sat 9:30 AM",
+        "kind": "upcoming"
       }
     ],
     "Geneva": [
       {
-        "title": "Project of the Month: Gift-Making Palooza (Geared for Adults)",
-        "url": "https://gpld.org/event/17753606",
-        "venue": "Geneva Public Library",
-        "date": "2026-12-21",
+        "title": "Refrigerator Art Club (All Ages)",
+        "url": "https://gpld.org/event/14857749",
+        "venue": "Geneva Public Library · Meeting Room",
+        "date": "2026-12-22",
         "dates": [
-          "2026-12-21"
+          "2026-12-22"
+        ],
+        "when": "Tue 10:30 AM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Block Party: Building with LEGO® (All Ages)",
+        "url": "https://gpld.org/event/17668408",
+        "venue": "Geneva Public Library · Quiet Corner",
+        "date": "2026-12-22",
+        "dates": [
+          "2026-12-22"
+        ],
+        "when": "Tue 1:00 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Tuesday Evening Fiction Book Club: How to Solve Your Own Murder by Kristen Perrin & Selection Meeting (Adults)",
+        "url": "https://gpld.org/event/17629136",
+        "venue": "Geneva Public Library",
+        "date": "2026-12-22",
+        "dates": [
+          "2026-12-22"
+        ],
+        "when": "Tue 6:30 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Puzzle Day (All Ages)",
+        "url": "https://gpld.org/event/17668441",
+        "venue": "Geneva Public Library · Quiet Corner",
+        "date": "2026-12-23",
+        "dates": [
+          "2026-12-23"
+        ],
+        "when": "Wed 1:00 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Christmas Holiday - City Offices Closed",
+        "url": "https://www.geneva.il.us/Calendar.aspx?EID=4091",
+        "venue": "Geneva, IL 60134",
+        "date": "2026-12-24",
+        "dates": [
+          "2026-12-24"
         ],
         "when": "",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Meet Award-Winning Author Ron Keres: This Program Is Perfect! (All Ages)",
-        "url": "https://gpld.org/event/17058928",
-        "venue": "Geneva Public Library · Meeting Room",
-        "date": "2026-12-21",
-        "dates": [
-          "2026-12-21"
-        ],
-        "when": "Mon 10:00 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Knitting & Crochet Circle (Adults)",
-        "url": "https://gpld.org/event/17737204",
-        "venue": "Geneva Public Library · Makerspace",
-        "date": "2026-12-21",
-        "dates": [
-          "2026-12-21"
-        ],
-        "when": "Mon 3:00 PM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Graphic Novel Book Club (Grades 2-3)",
-        "url": "https://gpld.org/event/17410268",
-        "venue": "Geneva Public Library · Discovery Spot",
-        "date": "2026-12-21",
-        "dates": [
-          "2026-12-21"
-        ],
-        "when": "Mon 4:00 PM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "City Council",
-        "url": "https://www.geneva.il.us/Calendar.aspx?EID=3956",
-        "venue": "109 James St. Geneva, IL 60134",
-        "date": "2026-12-21",
-        "dates": [
-          "2026-12-21"
-        ],
-        "when": "Mon 7:00 PM",
         "kind": "upcoming"
       }
     ],
     "St. Charles": [
-      {
-        "title": "Baby Tummy Time Painting (Ages 0-23 months with Caregiver)",
-        "url": "https://scpld.libnet.info/event/17449239",
-        "venue": "St. Charles Public Library · Miller Haase Community Room",
-        "date": "2026-12-21",
-        "dates": [
-          "2026-12-21"
-        ],
-        "when": "Mon 2:00 PM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Sense of Humor Book Club",
-        "url": "https://scpld.libnet.info/event/17419012",
-        "venue": "St. Charles Public Library · Study Room 5",
-        "date": "2026-12-21",
-        "dates": [
-          "2026-12-21"
-        ],
-        "when": "Mon 7:00 PM",
-        "kind": "upcoming"
-      },
       {
         "title": "American Mahjong",
         "url": "https://scpld.libnet.info/event/15159766",
@@ -248,6 +226,28 @@
           "2026-12-22"
         ],
         "when": "Tue 3:30 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Mystery BINGO (Grades 6-8)",
+        "url": "https://scpld.libnet.info/event/17403797",
+        "venue": "St. Charles Public Library · Miller Haase Community Room",
+        "date": "2026-12-22",
+        "dates": [
+          "2026-12-22"
+        ],
+        "when": "Tue 4:30 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Puzzle Palooza (Families)",
+        "url": "https://scpld.libnet.info/event/17449308",
+        "venue": "St. Charles Public Library · Helen Gale Room",
+        "date": "2026-12-23",
+        "dates": [
+          "2026-12-23"
+        ],
+        "when": "Wed 10:00 AM",
         "kind": "upcoming"
       }
     ]
