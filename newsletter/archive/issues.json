@@ -88,6 +88,20 @@
     "Geneva: Fox River Classic Tournament (hosted by Geneva)"
    ],
    "towns": "G"
+  },
+  {
+   "type": "midweek",
+   "date": "2026-12-23",
+   "slug": "2026-12-23",
+   "campaign": "0ab28569-d684-483c-93f9-ccb9cb1852dc",
+   "published": "2026-12-23T10:06:11-06:00",
+   "title": "Midweek Bites · December 23, 2026",
+   "summary": "Midweek Bites for December 23, 2026: local deals, Shout-Outs, and Photo of the Month leaders.",
+   "highlights": [
+    "Batavia: Burning Sky",
+    "Geneva: Fierce & Fluffy"
+   ],
+   "towns": "BG"
   }
  ]
 }
