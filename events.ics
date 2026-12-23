@@ -11,7 +11,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:3a806e0f678515c3@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20270116
 SUMMARY:Recycle Your Old Holiday Lights In Geneva
@@ -26,7 +26,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:422a1b01d057e82a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261123
 DTEND;VALUE=DATE:20270116
 SUMMARY:Holiday Lights Recycling program runs from Nov. 23 to Jan. 15
@@ -42,7 +42,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:79c818acaa54bdb6@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20270101
 SUMMARY:Batavia Hardwoods Holiday Open House And Sale
@@ -60,7 +60,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:6ccbe550c82b1a54@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20270101
 SUMMARY:Daily Specials At The Hive Tavern And Eatery
@@ -77,7 +77,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:e83a3473de4eabfa@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20270101
 SUMMARY:Happy Hour At Nuova Italia
@@ -92,7 +92,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:f5a17c5ffdf5940c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261224
 SUMMARY:Holiday Treats At Batavia Creamery
@@ -108,7 +108,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:86cc6d469b1bd0e7@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20270509
 SUMMARY:Indoor Market Continues Saturdays At Sturdy Shelter Brewing
@@ -125,7 +125,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:43ff02c427c94d71@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20270101
 SUMMARY:Kids Eat Free At The James
@@ -140,7 +140,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:4208305778c7028d@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20270101
 SUMMARY:Holiday Gift Card Bonus At Spa Bleu
@@ -158,7 +158,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:6cca541d06a9c7e1@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261224
 SUMMARY:Boys Basketball: Hinkle Holiday Tournament
@@ -174,7 +174,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:e053a2240379ffea@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261224
 SUMMARY:Girls Basketball: Fox River Classic Hosted By Batavia and Geneva
@@ -191,7 +191,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:1d7489becd017a60@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261224
 SUMMARY:Boys Basketball: Hinkle Holiday Tournament
@@ -207,7 +207,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:1189b1bcc98c062a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20270105
 SUMMARY:Christmas Break
@@ -222,7 +222,7 @@ CATEGORIES:Fox Valley
 END:VEVENT
 BEGIN:VEVENT
 UID:d9aec6b7233c6220@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261224
 SUMMARY:Girls Basketball: Fox River Classic Hosted By Batavia and Geneva
@@ -239,7 +239,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:28c52caec1a06acd@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20270105
 SUMMARY:No School
@@ -254,7 +254,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:9a381bb789713ae4@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261226
 SUMMARY:No School - Winter Break
@@ -266,7 +266,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:d1690c8bbba50cca@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261226
 SUMMARY:No School- Office Closed
@@ -282,7 +282,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:0afccd78e6ab860c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261227
 SUMMARY:Winter Break
@@ -297,7 +297,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:c77fc5bf05e94e7c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20270103
 SUMMARY:Winter Break - NO SCHOOL
@@ -312,7 +312,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:dc13a840a6057fea@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20270103
 SUMMARY:Winter Break - No School for Students
@@ -329,7 +329,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:c1508671f9df7d4b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261226
 SUMMARY:Winter Break - No Student Attendance
@@ -346,7 +346,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:cceb201de9c41581@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20270102
 SUMMARY:Winter Break- No School
@@ -361,24 +361,8 @@ URL:https://foxvalleydailydigest.com/events/winter-break-no-school/
 CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
-UID:5cd6de1ea513750f@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
-SUMMARY:Basketball Shooting Clinic - FREE
-LOCATION:Fox Valley\, IL
-DESCRIPTION:Basketball Shooting Clinic - FREE takes place in Fox Valley on 
- Tuesday\, Dec. 22\, 2026. Listed by Rosary High School calendar\; check th
- e organizer’s page for full details\, any registration and last-minute c
- hanges. Details: https://foxvalleydailydigest.com/events/basketball-shooti
- ng-clinic-free/
-URL:https://foxvalleydailydigest.com/events/basketball-shooting-clinic-free
- /
-CATEGORIES:Fox Valley
-END:VEVENT
-BEGIN:VEVENT
 UID:8b15288b599de7b0@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261224
 SUMMARY:Boys Basketball: Hinkle Holiday Tournament
@@ -394,7 +378,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:6ba6e836de27ab8c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261224
 SUMMARY:Girls Basketball: Fox River Classic Hosted By Batavia and Geneva
@@ -410,170 +394,41 @@ URL:https://foxvalleydailydigest.com/events/girls-basketball-fox-river-clas
 CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
-UID:8c698fbb8378a221@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
-SUMMARY:Middle School Basketball Shooting Clinic
-LOCATION:Fox Valley\, IL
-DESCRIPTION:Middle School Basketball Shooting Clinic takes place in Fox Val
- ley on Tuesday\, Dec. 22\, 2026. Listed by Rosary High School calendar\; c
- heck the organizer’s page for full details\, any registration and last-m
- inute changes. Details: https://foxvalleydailydigest.com/events/middle-sch
- ool-basketball-shooting-clinic/
-URL:https://foxvalleydailydigest.com/events/middle-school-basketball-shooti
- ng-clinic/
-CATEGORIES:Fox Valley
-END:VEVENT
-BEGIN:VEVENT
-UID:a0b04ab5c671494a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
-SUMMARY:Registration - Basketball Clinic
-LOCATION:Fox Valley\, IL
-DESCRIPTION:Registration - Basketball Clinic takes place in Fox Valley on T
- uesday\, Dec. 22\, 2026. Listed by Rosary High School\; check the organize
- r’s page for full details\, any registration and last-minute changes. De
- tails: https://foxvalleydailydigest.com/events/registration-basketball-cli
- nic/
-URL:https://foxvalleydailydigest.com/events/registration-basketball-clinic/
-CATEGORIES:Fox Valley
-END:VEVENT
-BEGIN:VEVENT
-UID:33e80acdebec3ffc@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
-SUMMARY:Plan Commission meeting
-LOCATION:St Charles City Council Chambers\, 2 East Main Street\, St. Charle
- s\, IL
-DESCRIPTION:Plan Commission meeting takes place at St Charles City Council 
- Chambers in St. Charles on Tuesday\, Dec. 22\, 2026. Listed by City of St.
-  Charles\; check the organizer’s page for full details\, any registratio
- n and last-minute changes. Details: https://foxvalleydailydigest.com/event
- s/plan-commission-meeting/
-URL:https://foxvalleydailydigest.com/events/plan-commission-meeting/
-CATEGORIES:St. Charles
-END:VEVENT
-BEGIN:VEVENT
-UID:c5c2a6f46e5f2528@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
-DTSTART:20261222T163000Z
-DTEND:20261222T173000Z
-SUMMARY:Refrigerator Art Club (All Ages)
-LOCATION:Geneva Public Library · Meeting Room\, 227 South 7th Street\, Gen
- eva\, IL 60134
-DESCRIPTION:10:30–11:30 a.m. Are you ready to get creative? It's time to 
- make something special to hang on your fridge! Details: https://foxvalleyd
- ailydigest.com/events/refrigerator-art-club-all-ages/
-URL:https://foxvalleydailydigest.com/events/refrigerator-art-club-all-ages/
+UID:3f6d20ff7e5f16e6@foxvalleydailydigest.com
+DTSTAMP:20261223T110000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Boys Basketball: Hinkle Holiday Tournament
+LOCATION:Geneva\, IL
+DESCRIPTION:Boys Basketball: Hinkle Holiday Tournament takes place in Genev
+ a on Wednesday\, Dec. 23\, 2026. Listed by Geneva High School athletics (S
+ NAP!)\; check the organizer’s page for full details\, any registration a
+ nd last-minute changes. Details: https://foxvalleydailydigest.com/events/b
+ oys-basketball-hinkle-holiday-tournament/
+URL:https://foxvalleydailydigest.com/events/boys-basketball-hinkle-holiday-
+ tournament/
 CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
-UID:1fe0dbb1b1e2f297@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
-DTSTART:20261222T190000Z
-DTEND:20261222T220000Z
-SUMMARY:American Mahjong
-LOCATION:St. Charles Public Library\, St. Charles
-DESCRIPTION:1–4 p.m. Join us for a weekly mahjong meetup. Details: https:
- //foxvalleydailydigest.com/events/american-mahjong/
-URL:https://foxvalleydailydigest.com/events/american-mahjong/
-CATEGORIES:St. Charles
-END:VEVENT
-BEGIN:VEVENT
-UID:48c0883cd94bb725@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
-DTSTART:20261222T190000Z
-DTEND:20261222T220000Z
-SUMMARY:Block Party: Building with LEGO® (All Ages)
-LOCATION:Geneva Public Library · Quiet Corner\, 227 South 7th Street\, Gen
- eva\, IL 60134
-DESCRIPTION:1–4 p.m. Get ready to stack\, snap\, and create at Block Part
- y: Building with LEGO® Details: https://foxvalleydailydigest.com/events/b
- lock-party-building-with-lego-all-ages/
-URL:https://foxvalleydailydigest.com/events/block-party-building-with-lego-
- all-ages/
-CATEGORIES:Geneva
-END:VEVENT
-BEGIN:VEVENT
-UID:ea31e745754fba47@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
-DTSTART:20261222T190000Z
-DTEND:20261222T200000Z
-SUMMARY:Woodlands in Winter
-LOCATION:LeRoy Oakes Forest Preserve
-DESCRIPTION:Woodlands in Winter takes place at LeRoy Oakes Forest Preserve 
- in St. Charles on Tuesday\, Dec. 22\, 2026\, 1 p.m.–2 p.m. Listed by For
- est Preserve District of Kane County\; check the organizer’s page for fu
- ll details\, any registration and last-minute changes. Details: https://fo
- xvalleydailydigest.com/events/woodlands-in-winter/
-URL:https://foxvalleydailydigest.com/events/woodlands-in-winter/
-CATEGORIES:St. Charles
-END:VEVENT
-BEGIN:VEVENT
-UID:d2be2a3d5e409354@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
-DTSTART:20261222T213000Z
-DTEND:20261222T220000Z
-SUMMARY:Snowstorm in a Jar (Grades 3-5)
-LOCATION:St. Charles Public Library · Helen Gale Room\, 1 South 6th Avenue
- \, St. Charles\, IL 60174
-DESCRIPTION:3:30–4 p.m. Come make a snowstorm in a jar! Using science\, w
- e will make our very own snowstorm inside! Details: https://foxvalleydaily
- digest.com/events/snowstorm-in-a-jar-grades-3-5/
-URL:https://foxvalleydailydigest.com/events/snowstorm-in-a-jar-grades-3-5/
-CATEGORIES:St. Charles
-END:VEVENT
-BEGIN:VEVENT
-UID:a530f726d85b572f@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
-DTSTART:20261222T220000Z
-DTEND:20261222T230000Z
-SUMMARY:International Snack Challenge
-LOCATION:Batavia Public Library · MakerZone\, 10 South Batavia Avenue\, Ba
- tavia\, IL 60510
-DESCRIPTION:4–5 p.m. Ever wanted to try snacks from another country? Take
-  your taste buds on a journey to discover new snacks. Details: https://fox
- valleydailydigest.com/events/international-snack-challenge/
-URL:https://foxvalleydailydigest.com/events/international-snack-challenge/
+UID:2e97c29b85eb9e1e@foxvalleydailydigest.com
+DTSTAMP:20261223T110000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Girls Basketball: Fox River Classic Hosted By Batavia and Geneva
+LOCATION:Main Gym\, Batavia
+DESCRIPTION:Girls Basketball: Fox River Classic Hosted By Batavia and Genev
+ a takes place at Main Gym in Batavia on Wednesday\, Dec. 23\, 2026. Listed
+  by Batavia High School athletics (SNAP!)\; check the organizer’s page f
+ or full details\, any registration and last-minute changes. Details: https
+ ://foxvalleydailydigest.com/events/girls-basketball-fox-river-classic-host
+ ed-by-batavia-and-geneva/
+URL:https://foxvalleydailydigest.com/events/girls-basketball-fox-river-clas
+ sic-hosted-by-batavia-and-geneva/
 CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
-UID:09a7fd9fbe17c2ff@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
-DTSTART:20261222T223000Z
-DTEND:20261222T233000Z
-SUMMARY:Mystery BINGO (Grades 6-8)
-LOCATION:St. Charles Public Library · Miller Haase Community Room\, 1 Sout
- h 6th Avenue\, St. Charles\, IL 60174
-DESCRIPTION:4:30–5:30 p.m. Get ready to put your detective skills to the 
- test with Mystery Bingo! Details: https://foxvalleydailydigest.com/events/
- mystery-bingo-grades-6-8/
-URL:https://foxvalleydailydigest.com/events/mystery-bingo-grades-6-8/
-CATEGORIES:St. Charles
-END:VEVENT
-BEGIN:VEVENT
-UID:0656f2dd50fef57b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
-DTSTART:20261223T003000Z
-DTEND:20261223T013000Z
-SUMMARY:Tuesday Evening Fiction Book Club: How to Solve Your Own Murder by 
- Kristen Perrin & Selection Meeting (Adults)
-LOCATION:Geneva Public Library · Conference Room (1st Floor)\, 227 South 7
- th Street\, Geneva\, IL 60134
-DESCRIPTION:6:30–7:30 p.m. Join us for an evening book discussion! We'll 
- explore a variety of genres together. Details: https://foxvalleydailydiges
- t.com/events/tuesday-evening-fiction-book-club-how-to-solve-your-own-murde
- r-by/
-URL:https://foxvalleydailydigest.com/events/tuesday-evening-fiction-book-cl
- ub-how-to-solve-your-own-murder-by/
-CATEGORIES:Geneva
-END:VEVENT
-BEGIN:VEVENT
 UID:4df38a640f41367f@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261223T160000Z
 DTEND:20261223T220000Z
 SUMMARY:Puzzle Palooza (Families)
@@ -587,7 +442,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:91c3db84ad0accea@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261223T190000Z
 DTEND:20261223T220000Z
 SUMMARY:Puzzle Day (All Ages)
@@ -602,7 +457,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:87f94cbef6423c0d@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261223T230000Z
 DTEND:20261224T024500Z
 SUMMARY:Seek and Find Challenge (Families)
@@ -617,7 +472,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:c21aceb2eb797358@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Christmas Eve Dinner At Niche
@@ -633,7 +488,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:029229ca3e9d7954@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261226
 SUMMARY:Christmas Holiday - City Offices Closed
@@ -649,8 +504,23 @@ URL:https://foxvalleydailydigest.com/events/christmas-holiday-city-offices-
 CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
+UID:e7b7fefb4abe7dfd@foxvalleydailydigest.com
+DTSTAMP:20261223T110000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261226
+SUMMARY:City Offices Closed Dec. 24 & 25 for the Christmas Holiday
+LOCATION:St. Charles\, IL
+DESCRIPTION:The City of St. Charles events calendar lists city offices as c
+ losed Dec. 24 and 25 for the Christmas holiday. Details: https://foxvalley
+ dailydigest.com/events/city-offices-closed-dec-24-and-25-for-the-christmas
+ -holiday/
+URL:https://foxvalleydailydigest.com/events/city-offices-closed-dec-24-and-
+ 25-for-the-christmas-holiday/
+CATEGORIES:St. Charles
+END:VEVENT
+BEGIN:VEVENT
 UID:e4f995701f584caa@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20270101
 SUMMARY:Boys Basketball: Jack Tosh Tournament
@@ -666,7 +536,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:5e92110139bd17f4@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261226T153000Z
 DTEND:20261226T223000Z
 SUMMARY:Board Games (Families)
@@ -680,7 +550,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:5198576fab38cf9f@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261226T153000Z
 DTEND:20261226T223000Z
 SUMMARY:Drop-In Craft: Snow Much Fun
@@ -694,7 +564,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:f61f648c4388aca9@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261227T160000Z
 DTEND:20261227T170000Z
 SUMMARY:Nurtured by Nature
@@ -709,7 +579,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:a1ccf1a106886c5d@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261227T180000Z
 DTEND:20261227T223000Z
 SUMMARY:Drop-In Craft: Snow Much Fun
@@ -723,7 +593,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:da40ce14a6017010@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261230
 SUMMARY:Boys Wrestling: Red Schmitt Invite
@@ -739,7 +609,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:5e1efb3bd724a84b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Murder Mystery Party (Grades 9-12)
@@ -754,7 +624,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:02b4946f4b5e8a2b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Murder Mystery Party @ St Charles Public Library
@@ -770,7 +640,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:2f786b762132ca3a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20270102
 SUMMARY:No School - Winter Break
@@ -782,7 +652,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:b622f085ea649514@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20270102
 SUMMARY:No School- Office Closed
@@ -798,7 +668,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:24062950bf292c11@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20270103
 SUMMARY:Winter Break (Offices Closed)
@@ -813,7 +683,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:30be261d73c3f7cf@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20270102
 SUMMARY:Winter Break - No Student Attendance
@@ -830,7 +700,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:d947af382d2a6f93@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Historic Preservation Commission - Cancelled
@@ -846,7 +716,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:1cb5d27c7c3e88c2@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261228T163000Z
 DTEND:20261228T173000Z
 SUMMARY:Dave DiNaso's Traveling World of Reptiles
@@ -864,7 +734,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:89b52d524243341f@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261228T163000Z
 DTEND:20261228T173000Z
 SUMMARY:SOLD OUT: Dave DiNaso's Traveling World of Reptiles
@@ -880,7 +750,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:c1cdba8571bfd90c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261228T190000Z
 DTEND:20261228T220000Z
 SUMMARY:Block Party: Building with LEGO® (All Ages)
@@ -895,24 +765,21 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:c7b0bb6df453380e@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261228T190000Z
 DTEND:20261228T200000Z
 SUMMARY:Painting Exploration (Families)
 LOCATION:St. Charles Public Library · Miller Haase Community Room\, 1 Sout
  h 6th Avenue\, St. Charles\, IL 60174
-DESCRIPTION:Painting Exploration (Families) takes place at St. Charles Publ
- ic Library · Miller Haase Community Room in St. Charles on Monday\, Dec. 
- 28\, 2026\, 1 p.m.–2 p.m. It is listed as free and family friendly. List
- ed by St. Charles Public Library\; check the organizer’s page for full d
- etails\, any registration and last-minute changes. Details: https://foxval
- leydailydigest.com/events/painting-exploration-families/
+DESCRIPTION:1–2 p.m. Try something new to paint with! Use fun and wacky o
+ bjects to create a unique picture! Details: https://foxvalleydailydigest.c
+ om/events/painting-exploration-families/
 URL:https://foxvalleydailydigest.com/events/painting-exploration-families/
 CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:96f5d8627797d0bb@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261228T193000Z
 DTEND:20261228T210000Z
 SUMMARY:Sweet Life After 50
@@ -927,7 +794,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:c2c6a145d1fb99f7@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261228T200000Z
 DTEND:20261228T213000Z
 SUMMARY:Murder Mystery Party (Grades 9-12)
@@ -942,7 +809,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:28ab366d52f5fc35@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261228T200000Z
 DTEND:20261228T213000Z
 SUMMARY:Murder Mystery Party @ St Charles Public Library
@@ -959,25 +826,37 @@ URL:https://foxvalleydailydigest.com/events/murder-mystery-party-st-charles
 CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
+UID:ef15d4432893f2b2@foxvalleydailydigest.com
+DTSTAMP:20261223T110000Z
+DTSTART:20261228T220000Z
+DTEND:20261228T230000Z
+SUMMARY:Special Board Meeting
+LOCATION:St. Charles Public Library\, St. Charles
+DESCRIPTION:Special Board Meeting takes place at St. Charles Public Library
+  in St. Charles on Monday\, Dec. 28\, 2026\, 4 p.m.–5 p.m. It is listed 
+ as free. Listed by St. Charles Public Library\; check the organizer’s pa
+ ge for full details\, any registration and last-minute changes. Details: h
+ ttps://foxvalleydailydigest.com/events/special-board-meeting/
+URL:https://foxvalleydailydigest.com/events/special-board-meeting/
+CATEGORIES:St. Charles
+END:VEVENT
+BEGIN:VEVENT
 UID:1f8ab9429d4a2d23@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261228T223000Z
 DTEND:20261228T233000Z
 SUMMARY:Trivia: Mysteries (Grades 4-8)
 LOCATION:St. Charles Public Library · Helen Gale Room\, 1 South 6th Avenue
  \, St. Charles\, IL 60174
-DESCRIPTION:Trivia: Mysteries (Grades 4-8) takes place at St. Charles Publi
- c Library · Helen Gale Room in St. Charles on Monday\, Dec. 28\, 2026\, 4
- :30 p.m.–5:30 p.m. It is listed as free and family friendly. Listed by S
- t. Charles Public Library\; check the organizer’s page for full details\
- , any registration and last-minute changes. Details: https://foxvalleydail
- ydigest.com/events/trivia-mysteries-grades-4-8/
+DESCRIPTION:4:30–5:30 p.m. Just in time for Winter Reading: A Season of S
+ uspense\, is a special trivia night dedicated to the mystery genre! Detail
+ s: https://foxvalleydailydigest.com/events/trivia-mysteries-grades-4-8/
 URL:https://foxvalleydailydigest.com/events/trivia-mysteries-grades-4-8/
 CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:78db14a0416b260b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Boys Swimming: St. Charles North Diving Invite
@@ -991,7 +870,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:891ac7b88dde57b0@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261229T153000Z
 DTEND:20261230T023000Z
 SUMMARY:Pop Up Drop-In Youth Craft
@@ -1005,7 +884,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:ba3550bd664e5d11@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261229T163000Z
 DTEND:20261229T173000Z
 SUMMARY:Refrigerator Art Club (All Ages)
@@ -1019,7 +898,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:3477f8dffb9f5d72@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261229T170000Z
 DTEND:20261229T180000Z
 SUMMARY:Dan Gogh's Magic and Art Show! (Families)
@@ -1037,7 +916,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:7b05c03ba4e0714d@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261229T190000Z
 DTEND:20261229T220000Z
 SUMMARY:American Mahjong
@@ -1049,7 +928,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:9acc20c7727a7bda@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261229T190000Z
 DTEND:20261229T220000Z
 SUMMARY:Puzzle Day (All Ages)
@@ -1064,7 +943,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:fb7da359425856f2@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261229T193000Z
 DTEND:20261229T203000Z
 SUMMARY:America 250 — John Adams: A Lawyer in Adversity (Adults)
@@ -1080,7 +959,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:cfc8c1c1a7cf0b62@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261229T233000Z
 DTEND:20261230T003000Z
 SUMMARY:Escape Boxes - It's a Mystery! (Grades K-5)
@@ -1099,7 +978,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:1ae1c46f33d94d39@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20270102
 SUMMARY:No School - Winter Break
@@ -1111,7 +990,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:fb260f7c3ff809ce@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261230T160000Z
 DTEND:20261230T200000Z
 SUMMARY:Pokemon Fun! (Grades K-5)
@@ -1128,7 +1007,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:00edfc00f7096aae@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261230T190000Z
 DTEND:20261230T220000Z
 SUMMARY:Block Party: Life Size Games (All Ages)
@@ -1143,7 +1022,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:f2287e0e6ef4478e@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261230T200000Z
 DTEND:20261230T213000Z
 SUMMARY:Live-Action Mystery Game: Murder in the Boondocks (Grades 6-8)
@@ -1159,7 +1038,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:24220fbcfaf7c5a0@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261230T213000Z
 DTEND:20261230T223000Z
 SUMMARY:Cozy Crafts (Families)
@@ -1176,7 +1055,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:831d6c00e4994780@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261231T000000Z
 DTEND:20261231T013000Z
 SUMMARY:STC Creative 5-Min Makes
@@ -1190,7 +1069,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:3aae2558982ce51f@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261231T010000Z
 DTEND:20261231T020000Z
 SUMMARY:Many Worlds Book Club
@@ -1207,7 +1086,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:b3e83c97f0c03f84@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261231T153000Z
 DTEND:20261231T220000Z
 SUMMARY:New Years Eve Around the World (Families)
@@ -1226,7 +1105,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:187af4dfeec0b1e2@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20261231T160000Z
 DTEND:20261231T180000Z
 SUMMARY:Noon Year's Eve (All Ages)
@@ -1239,8 +1118,22 @@ URL:https://foxvalleydailydigest.com/events/noon-years-eve-all-ages/
 CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
+UID:6517bc336e61f029@foxvalleydailydigest.com
+DTSTAMP:20261223T110000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:City Offices Closed New Years Day
+LOCATION:St. Charles\, IL
+DESCRIPTION:The City of St. Charles events calendar lists city offices as c
+ losed on New Year's Day\, Jan. 1\, 2027. Details: https://foxvalleydailydi
+ gest.com/events/city-offices-closed-new-years-day/
+URL:https://foxvalleydailydigest.com/events/city-offices-closed-new-years-d
+ ay/
+CATEGORIES:St. Charles
+END:VEVENT
+BEGIN:VEVENT
 UID:10021994a7208aef@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:New Year's Day - City Offices Closed
@@ -1256,7 +1149,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:4098f962b98b45d5@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Boys Wrestling: Joliet Central Invite
@@ -1272,7 +1165,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:57a86e900999f847@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Competitive Dance: St. Charles East Dance Invite
@@ -1286,7 +1179,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:17577fdf61836486@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Girls Basketball: Grow the Game Invite
@@ -1302,7 +1195,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:2477da812760c1e5@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Girls Wrestling: Dundee-Crown Tournament
@@ -1318,7 +1211,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:e40a75f8b11d0af5@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Trek with a Naturalist
@@ -1333,7 +1226,7 @@ CATEGORIES:Fox Valley
 END:VEVENT
 BEGIN:VEVENT
 UID:1e4540042434fb22@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Paper Snow Globe Collection-All January (All Ages)
@@ -1350,7 +1243,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:c201039e5188720a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270102T150000Z
 DTEND:20270102T200000Z
 SUMMARY:Saturday Stay and Play (All Ages)
@@ -1364,7 +1257,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:a1996d80bf291a3c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270102T153000Z
 DTEND:20270102T223000Z
 SUMMARY:Drop In Craft: Frosty Fun
@@ -1378,20 +1271,20 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:8900bc53e1140bd8@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Cheer: St. Charles Invite
 LOCATION:St Charles East High School\, St. Charles
-DESCRIPTION:Sunday\, Jan 3 · Varsity · Hosted by St. Charles East at St C
- harles East High School Details: https://foxvalleydailydigest.com/events/c
- heer-st-charles-invite/
+DESCRIPTION:Sunday\, Jan 3 at 3:00 pm · Varsity · Hosted by St. Charles E
+ ast at St Charles East High School Details: https://foxvalleydailydigest.c
+ om/events/cheer-st-charles-invite/
 URL:https://foxvalleydailydigest.com/events/cheer-st-charles-invite/
 CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:4fef5bb6d0e9615d@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Girls Cheerleading: St Charles East Invite
@@ -1407,7 +1300,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:0a370a63c4997661@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Girls Cheerleading: St Charles East Invite
@@ -1423,7 +1316,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:6d4896e75e462c10@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270105
 SUMMARY:Diamond Star Quilt Block
@@ -1440,7 +1333,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:ac411a6c887ae531@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270103T180000Z
 DTEND:20270103T223000Z
 SUMMARY:Drop In Craft: Frosty Fun
@@ -1454,7 +1347,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:d5a3ba033f72b4e9@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270103T183000Z
 DTEND:20270103T223000Z
 SUMMARY:Canva Open Lab
@@ -1468,7 +1361,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:7ecae70f7cc8f484@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270103T183000Z
 DTEND:20270103T220000Z
 SUMMARY:Sensory Exploration! (Ages 0-5 with Caregiver)
@@ -1487,7 +1380,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:52a78fb1db9e58d8@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270103T183000Z
 DTEND:20270103T223000Z
 SUMMARY:The Maker Table - Monochrome Coloring
@@ -1501,7 +1394,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:a953169a573917e8@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270103T190000Z
 DTEND:20270103T220000Z
 SUMMARY:The Grandest Game (Grades 9-12)
@@ -1518,7 +1411,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:7eb33e2129c6b549@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:No School - Teacher Work Day
@@ -1533,7 +1426,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:f4c3efd81379539b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270106
 SUMMARY:PreK Institute Day (No Students)
@@ -1548,7 +1441,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:7549c41074332caa@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270106
 SUMMARY:Teacher Work Day - NO SCHOOL
@@ -1563,7 +1456,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:8104c616c234f469@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270119
 SUMMARY:Get Started with eBooks (Adults)
@@ -1579,7 +1472,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:6e9f490f9326ef85@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270104T140000Z
 SUMMARY:Institute Day- No School
 LOCATION:Grace McWayne School\, Batavia
@@ -1593,7 +1486,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:7b2b34cbe8c36d34@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270104T140000Z
 SUMMARY:No School- Office Open
 LOCATION:Rotolo Middle School\, Batavia
@@ -1607,7 +1500,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:4a3fb84e3cb500d4@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270104T150000Z
 SUMMARY:No School for students! School Improvement Day for teachers
 LOCATION:J.B. Nelson School\, Batavia
@@ -1620,7 +1513,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:9ac9c65587a5aef5@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270104T153000Z
 DTEND:20270104T210000Z
 SUMMARY:Cup Stacking (Families)
@@ -1637,7 +1530,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:87030d66e67a67ac@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270104T153000Z
 DTEND:20270105T023000Z
 SUMMARY:Drop In Craft: Frosty Fun
@@ -1651,7 +1544,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:d5c1cb6b27925834@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270104T160000Z
 DTEND:20270104T163000Z
 SUMMARY:Drop-In Family Storytime (with Caregiver)
@@ -1666,7 +1559,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:1af5a9afb090810e@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270104T160000Z
 DTEND:20270104T173000Z
 SUMMARY:Wood Honeycomb Cutout Laser Craft
@@ -1684,7 +1577,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:875a8fa10eb70f5a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270104T163000Z
 DTEND:20270104T171500Z
 SUMMARY:Exploration Station (Ages 2-5 w/Caregiver)
@@ -1699,7 +1592,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:c350551ceceb0431@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270104T220000Z
 DTEND:20270104T224500Z
 SUMMARY:EcoAdventures at the Library (Grades 3-5)
@@ -1714,7 +1607,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:525007a6310ab7b4@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270104T220000Z
 DTEND:20270104T224500Z
 SUMMARY:K-1 Book Club
@@ -1727,7 +1620,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:816093bc8eed50cf@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270105T000000Z
 DTEND:20270105T003000Z
 SUMMARY:2-3-Year-Old Toddler Storytime (with Caregiver)
@@ -1742,7 +1635,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:d12a3a42a93f29dd@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270105T010000Z
 DTEND:20270105T013000Z
 SUMMARY:City Council
@@ -1757,7 +1650,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:d4dba0a5a6f4adab@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270105T013000Z
 DTEND:20270105T030000Z
 SUMMARY:Committee Of The Whole
@@ -1772,7 +1665,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:2549f3a0a6a7a61d@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270107
 SUMMARY:School Resumes
@@ -1787,7 +1680,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:7b213d3000c1a041@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270107
 SUMMARY:School Resumes for Students
@@ -1803,7 +1696,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:8cec919153683cd1@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Board of Fire and Police Commissioners
@@ -1819,7 +1712,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:152e313be02c6aa1@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270105T153000Z
 DTEND:20270105T161500Z
 SUMMARY:0–2-Year-Old Baby Storytime (with Caregiver)
@@ -1835,7 +1728,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:fb8e246719cc9bf5@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270105T153000Z
 DTEND:20270105T160000Z
 SUMMARY:Family Storytime (All Ages)
@@ -1848,7 +1741,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:d79532c0f8886cba@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270105T163000Z
 DTEND:20270105T170000Z
 SUMMARY:2-3-Year-Old Toddler Storytime (with Caregiver)
@@ -1863,7 +1756,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:1335f785f534b3ee@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270105T163000Z
 DTEND:20270105T173000Z
 SUMMARY:Refrigerator Art Club (All Ages)
@@ -1877,7 +1770,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:ed983c846c325cd8@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270105T190000Z
 DTEND:20270105T193000Z
 SUMMARY:4–5-Year-Old Preschooler Storytime (Independent)
@@ -1893,7 +1786,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:3f6c716d20fd4e74@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270105T190000Z
 DTEND:20270105T220000Z
 SUMMARY:American Mahjong
@@ -1905,7 +1798,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:6563696ecc48ae5f@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270105T193000Z
 DTEND:20270105T203000Z
 SUMMARY:Life Lessons from the Happiest People on Earth (Adults)
@@ -1923,7 +1816,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:5f020e034d581765@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270105T210000Z
 DTEND:20270106T010000Z
 SUMMARY:Library Lounge (Grades 6-8)
@@ -1937,7 +1830,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:1a28fbde573a1d9a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270105T210000Z
 DTEND:20270105T223000Z
 SUMMARY:Tote & Give at Sturdy Shelter
@@ -1953,7 +1846,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:4f6f9c2e09f19991@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270105T220000Z
 DTEND:20270105T224500Z
 SUMMARY:Reading to Rover (Grades K-5)
@@ -1967,7 +1860,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:d57810f8181d6644@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270106T000000Z
 DTEND:20270106T010000Z
 SUMMARY:3D Doodle Pens: A Craft Night (Grades 4-8)
@@ -1986,7 +1879,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:5e6603e4d744d3d3@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270106T003000Z
 DTEND:20270106T020000Z
 SUMMARY:Inclusion Game Night
@@ -2001,7 +1894,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:8307e15d30f804dc@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270106T010000Z
 SUMMARY:PTO Meeting
 LOCATION:Grace McWayne School\, Batavia
@@ -2015,7 +1908,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:64f5e2f65f3a98e7@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Teen Drop-In Craft: Pet Rocks (Grades 6-12)
@@ -2033,7 +1926,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:9b06ceaf11940ccb@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270106T153000Z
 DTEND:20270106T161500Z
 SUMMARY:0–2-Year-Old Baby Storytime (with Caregiver)
@@ -2049,7 +1942,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:61a0a568fd36a89b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270106T153000Z
 DTEND:20270106T160000Z
 SUMMARY:Little Listeners (Ages 1-3 w/Caregiver)
@@ -2064,7 +1957,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:4f5cc487bf5e81b9@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270106T160000Z
 DTEND:20270106T180000Z
 SUMMARY:Intro to Cross Stitching (Adults)
@@ -2082,7 +1975,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:0c2598f56dcff391@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270106T163000Z
 DTEND:20270106T170000Z
 SUMMARY:2-3-Year-Old Toddler Storytime (with Caregiver)
@@ -2097,7 +1990,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:78e31690065d89cd@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270106T163000Z
 DTEND:20270106T170000Z
 SUMMARY:Preschool Tales (Geared for Ages 3-6)
@@ -2111,7 +2004,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:c357b1e39caee0f4@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270106T190000Z
 DTEND:20270106T193000Z
 SUMMARY:4–5-Year-Old Preschooler Storytime (Independent)
@@ -2127,7 +2020,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:17b81d8f0f134729@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270106T190000Z
 DTEND:20270106T203000Z
 SUMMARY:Ukulele Strum & Sing
@@ -2144,7 +2037,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:3c21315a1b766425@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270106T193000Z
 DTEND:20270106T203000Z
 SUMMARY:Beyond the Headstone: Discovering the Hidden Stories in Cemeteries 
@@ -2163,8 +2056,22 @@ URL:https://foxvalleydailydigest.com/events/beyond-the-headstone-discoverin
 CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
+UID:cd6a6de4ac2147b7@foxvalleydailydigest.com
+DTSTAMP:20261223T110000Z
+DTSTART:20270106T193000Z
+SUMMARY:Early Release Schedule
+LOCATION:St. Charles North High School\, St. Charles
+DESCRIPTION:Early Release Schedule takes place at St. Charles North High Sc
+ hool in St. Charles on Wednesday\, Jan. 6\, 2027\, 1:30 p.m. Listed by St.
+  Charles North High School calendar\; check the organizer’s page for ful
+ l details\, any registration and last-minute changes. Details: https://fox
+ valleydailydigest.com/events/early-release-schedule/
+URL:https://foxvalleydailydigest.com/events/early-release-schedule/
+CATEGORIES:St. Charles
+END:VEVENT
+BEGIN:VEVENT
 UID:4fea7ddccb3afa5c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270106T210000Z
 DTEND:20270107T010000Z
 SUMMARY:Library Lounge (Grades 6-8)
@@ -2178,7 +2085,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:70d91ad7f17e914c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270107T000000Z
 DTEND:20270107T004500Z
 SUMMARY:0–2-Year-Old Baby Storytime (with Caregiver)
@@ -2194,7 +2101,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:9bae07c2eb8cbc54@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270107T000000Z
 DTEND:20270107T020000Z
 SUMMARY:Classic Movies at the Library
@@ -2210,8 +2117,23 @@ URL:https://foxvalleydailydigest.com/events/classic-movies-at-the-library/
 CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
+UID:2778b66cbe3792cd@foxvalleydailydigest.com
+DTSTAMP:20261223T110000Z
+DTSTART:20270107T000000Z
+DTEND:20270107T013000Z
+SUMMARY:Natural Resources Committee
+LOCATION:109 James St. Geneva\, IL 60134\, 109 James St.\, Geneva\, IL
+DESCRIPTION:Natural Resources Committee takes place at 109 James St. Geneva
+ \, IL 60134 in Geneva on Wednesday\, Jan. 6\, 2027\, 6 p.m.–7:30 p.m. Li
+ sted by City of Geneva Calendar (all)\; check the organizer’s page for f
+ ull details\, any registration and last-minute changes. Details: https://f
+ oxvalleydailydigest.com/events/natural-resources-committee/
+URL:https://foxvalleydailydigest.com/events/natural-resources-committee/
+CATEGORIES:Geneva
+END:VEVENT
+BEGIN:VEVENT
 UID:51f712c52d097ed7@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270107T003000Z
 DTEND:20270107T010000Z
 SUMMARY:Pajama Storytime (All Ages)
@@ -2223,8 +2145,19 @@ URL:https://foxvalleydailydigest.com/events/pajama-storytime-all-ages/
 CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
+UID:7021f43fda78b92c@foxvalleydailydigest.com
+DTSTAMP:20261223T110000Z
+DTSTART:20270107T010000Z
+SUMMARY:PTO Meeting (In-Person and Zoom)
+LOCATION:H.C. Storm School\, Batavia
+DESCRIPTION:Wednesday\, Jan 6 at 7:00pm at H.C. Storm School Details: https
+ ://foxvalleydailydigest.com/events/pto-meeting-in-person-and-zoom/
+URL:https://foxvalleydailydigest.com/events/pto-meeting-in-person-and-zoom/
+CATEGORIES:Batavia
+END:VEVENT
+BEGIN:VEVENT
 UID:86706e12e58c6d49@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270107T153000Z
 DTEND:20270107T155000Z
 SUMMARY:Baby Storytime (Birth to 24 Months w/Caregiver)
@@ -2240,7 +2173,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:1aa5dc413eb19650@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270107T160000Z
 DTEND:20270107T162000Z
 SUMMARY:Baby Storytime (Birth to 24 Months w/Caregiver)
@@ -2256,7 +2189,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:6556dc06beac5de2@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270107T160000Z
 DTEND:20270107T163000Z
 SUMMARY:Drop-In Family Storytime (with Caregiver)
@@ -2271,7 +2204,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:a4391f05a8335a6d@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270107T160000Z
 DTEND:20270107T173000Z
 SUMMARY:Let's Talk About Books: The Odyssey by Homer (Adults)
@@ -2289,7 +2222,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:8ae26f493c8e44dd@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270107T163000Z
 DTEND:20270107T165000Z
 SUMMARY:Baby Storytime (Birth to 24 Months w/Caregiver)
@@ -2305,7 +2238,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:4e8e290e4879290b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270107T163000Z
 DTEND:20270107T173000Z
 SUMMARY:Refrigerator Art Club (All Ages)
@@ -2319,7 +2252,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:be5b598a0be5bb87@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270107T190000Z
 DTEND:20270107T200000Z
 SUMMARY:New Year Fresh Start Through Meditation
@@ -2337,7 +2270,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:fbd713cb4965f5cb@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270107T210000Z
 DTEND:20270107T230000Z
 SUMMARY:Rewind (Grades 9-12)
@@ -2351,7 +2284,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:f173dc7f5170a067@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270107T210000Z
 DTEND:20270107T213000Z
 SUMMARY:Virtual Author Talk: Jeff Kinney
@@ -2368,7 +2301,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:fab73d159fb9823a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270107T213000Z
 DTEND:20270108T013000Z
 SUMMARY:Mystery Bookmarks (Grades K-8)
@@ -2385,7 +2318,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:5f3fb3cbff90f55d@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270107T223000Z
 DTEND:20270107T233000Z
 SUMMARY:Library Squad (Grades 6-12)
@@ -2402,7 +2335,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:0dcc335aa9dc8ee4@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270108T000000Z
 DTEND:20270108T020000Z
 SUMMARY:Intro to Cross Stitching (Geared for Adults)
@@ -2420,7 +2353,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:dfd3ddcb76d7c15c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270108T003000Z
 DTEND:20270108T023000Z
 SUMMARY:Board of Library Trustees Committee of the Whole Meeting
@@ -2438,7 +2371,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:2da851c4ead566db@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270108T003000Z
 DTEND:20270108T023000Z
 SUMMARY:Dungeons & Dragons Club (20s & 30s)
@@ -2456,7 +2389,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:faac7fa1e885b41d@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270108T010000Z
 DTEND:20270108T023000Z
 SUMMARY:Crafts con Chisme
@@ -2473,7 +2406,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:8ecb3ab1e1acf047@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270110
 SUMMARY:Boys Wrestling: Cheesehead Invitational 2027
@@ -2487,7 +2420,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:f8704c40249bbed3@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270108T153000Z
 DTEND:20270108T160000Z
 SUMMARY:Music & Movement (All Ages)
@@ -2501,7 +2434,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:63e1ec1b1a5798c9@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270108T160000Z
 DTEND:20270108T163000Z
 SUMMARY:Drop-In Family Storytime
@@ -2516,7 +2449,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:d5a6975394e186e6@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270108T160000Z
 DTEND:20270108T173000Z
 SUMMARY:Geneva Learners Discussion Group (Adults)
@@ -2532,7 +2465,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:bf69068cbaf890d5@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270108T160000Z
 DTEND:20270108T163000Z
 SUMMARY:Twin Leaf Tales (Families)
@@ -2549,7 +2482,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:77c841b4269cd53b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270108T163000Z
 DTEND:20270108T180000Z
 SUMMARY:Breakfast at Tiffany's Inspired Sleep Mask
@@ -2567,7 +2500,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:1c8d8f3875c1ff53@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270108T213000Z
 DTEND:20270108T230000Z
 SUMMARY:Block Party: Building with LEGO® (All Ages)
@@ -2582,7 +2515,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:2ec948167a622bad@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270108T220000Z
 DTEND:20270108T230000Z
 SUMMARY:First Friday: Chase the Storm with Storm Science! (All Ages)
@@ -2601,7 +2534,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:5252ef83414c0497@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270108T220000Z
 DTEND:20270108T224500Z
 SUMMARY:Zen Gardens (Grades K-8)
@@ -2618,7 +2551,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:79befe69d7be1e74@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270109T000000Z
 DTEND:20270109T003000Z
 SUMMARY:Friday Night Family Storytime (All Ages with Caregiver)
@@ -2633,7 +2566,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:c1025718b13dcda0@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:Boys Wrestling: Newbill Invite
@@ -2648,7 +2581,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:78b43b99a22069e7@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:Girls Dance: Rolling Meadows Invite
@@ -2664,7 +2597,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:a2ca11539f7a6f93@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:Girls Gymnastics: Lake Forest Invite
@@ -2680,7 +2613,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:4022421389f8c546@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270109T150000Z
 DTEND:20270109T210000Z
 SUMMARY:Friends Magazine and Children's Book Sale
@@ -2698,7 +2631,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:d686a97b3225684c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270109T151500Z
 DTEND:20270109T181500Z
 SUMMARY:St. Charles Writers Group
@@ -2711,7 +2644,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:2b7d7c9d2fb98037@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270109T160000Z
 DTEND:20270109T210000Z
 SUMMARY:Super-Sized Saturday (All Ages)
@@ -2725,7 +2658,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:16fc0f425e0e5938@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270109T190000Z
 DTEND:20270109T201500Z
 SUMMARY:A “Novel” Experience: 10 Keys to Writing and Publishing a Book 
@@ -2745,7 +2678,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:8de6d9f53648897d@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270109T190000Z
 DTEND:20270109T203000Z
 SUMMARY:Create-a-Button (Grades K-5)
@@ -2762,7 +2695,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:a3a16903feff6396@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270110T150000Z
 DTEND:20270110T150500Z
 SUMMARY:Rising Readers (Grades K-2)
@@ -2779,7 +2712,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:51eec417740b0ea9@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270110T180000Z
 DTEND:20270110T181000Z
 SUMMARY:Bookish Box (Grades 3-5)
@@ -2793,7 +2726,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:3b1124961d4c6be1@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270110T200000Z
 DTEND:20270110T210000Z
 SUMMARY:Sunday Concert: ZAZZ
@@ -2810,7 +2743,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:17ebfb88bc62e2c7@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270111T030500Z
 DTEND:20270111T031000Z
 SUMMARY:Lit Loot (Grades 6-8)
@@ -2823,7 +2756,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:8e3d4ff0a32e37c0@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270119
 SUMMARY:Project of the Month: Knitting Machine - Make a Hat (Geared for Adu
@@ -2842,7 +2775,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:3756b2bf725ded83@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270111T160000Z
 DTEND:20270111T163000Z
 SUMMARY:Drop-In Family Storytime (with Caregiver)
@@ -2857,7 +2790,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:e663e1767999891f@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270111T160000Z
 DTEND:20270111T190000Z
 SUMMARY:Genealogy Research at the Library
@@ -2873,7 +2806,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:c5c82fbc142839c8@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270111T163000Z
 DTEND:20270111T171500Z
 SUMMARY:Messy Art (All Ages)
@@ -2887,7 +2820,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:e8e5a92707d2a894@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270111T170000Z
 DTEND:20270111T180000Z
 SUMMARY:Early Intervention Playgroup (Ages 1-3 w/Caregiver)
@@ -2902,7 +2835,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:c81bc564b050900c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270111T220000Z
 DTEND:20270111T224500Z
 SUMMARY:Early Chapter Book Club (Grades 1-2)
@@ -2917,7 +2850,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:1a5024f8a204210a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270111T220000Z
 DTEND:20270111T224500Z
 SUMMARY:Maker Monday: Paper Squishies (Grades K-5)
@@ -2936,7 +2869,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:0f113f1825e29964@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270111T223000Z
 DTEND:20270111T233000Z
 SUMMARY:DIY Fugglers
@@ -2952,7 +2885,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:3f78188ca489eed4@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270111T223000Z
 DTEND:20270111T233000Z
 SUMMARY:DIY Fugglers: Grades 4-5
@@ -2969,7 +2902,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:a953b36fcc1afb6a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270112T000000Z
 DTEND:20270112T003000Z
 SUMMARY:2-3-Year-Old Toddler Storytime (with Caregiver)
@@ -2984,7 +2917,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:0b82592d94e523e9@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270112T003000Z
 DTEND:20270112T013000Z
 SUMMARY:3D Print: Resolution Habit Tracker (Geared for Adults)
@@ -3002,7 +2935,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:da5bca8a49866ba5@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270112T153000Z
 DTEND:20270112T161500Z
 SUMMARY:0–2-Year-Old Baby Storytime (with Caregiver)
@@ -3018,7 +2951,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:7b6b484b3d903a91@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270112T153000Z
 DTEND:20270112T160000Z
 SUMMARY:Family Storytime (All Ages)
@@ -3031,7 +2964,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:ce2a0efd500c7384@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270112T160000Z
 DTEND:20270112T173000Z
 SUMMARY:Second Tuesday Book Discussion
@@ -3046,7 +2979,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:d290e7ad37ff632b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270112T163000Z
 DTEND:20270112T170000Z
 SUMMARY:2-3-Year-Old Toddler Storytime (with Caregiver)
@@ -3061,7 +2994,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:b1b2a6b8de1a9294@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270112T163000Z
 DTEND:20270112T170000Z
 SUMMARY:Baby Storytime: Ages 0-23 Months
@@ -3079,7 +3012,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:a69b18d096c94808@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270112T163000Z
 DTEND:20270112T173000Z
 SUMMARY:Refrigerator Art Club (All Ages)
@@ -3093,7 +3026,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:0ef6ab60280e2cf1@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270112T190000Z
 DTEND:20270112T193000Z
 SUMMARY:4–5-Year-Old Preschooler Storytime (Independent)
@@ -3109,7 +3042,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:461915ebb09744b5@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270112T190000Z
 DTEND:20270112T220000Z
 SUMMARY:American Mahjong
@@ -3121,7 +3054,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:511f0e85f2846cc6@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270112T193000Z
 DTEND:20270112T203000Z
 SUMMARY:Bison and the Prairie of Kane County (Adults)
@@ -3139,7 +3072,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:a27b666b7912f5e2@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270112T200000Z
 DTEND:20270112T203000Z
 SUMMARY:One-to-One Resume Review
@@ -3153,7 +3086,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:eeec6e10f20582ef@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270112T200000Z
 DTEND:20270112T210000Z
 SUMMARY:Resources at Allen County Public Library
@@ -3171,7 +3104,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:a999df21c6b3410f@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270112T203000Z
 DTEND:20270112T210000Z
 SUMMARY:One-to-One Resume Review
@@ -3185,7 +3118,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:050be700af3d2531@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270112T210000Z
 DTEND:20270113T010000Z
 SUMMARY:Library Lounge (Grades 6-8)
@@ -3199,7 +3132,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:e80552c65a9886ca@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270112T210000Z
 DTEND:20270112T213000Z
 SUMMARY:One-to-One Resume Review
@@ -3213,7 +3146,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:91e525f71cdf4427@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270112T213000Z
 DTEND:20270112T230000Z
 SUMMARY:Cozy Kids Crafts (Geared for Grades K-5)
@@ -3228,7 +3161,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:cef18ce6e144551c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270113T000000Z
 DTEND:20270113T023000Z
 SUMMARY:Night Writers Workshop (Adults)
@@ -3242,7 +3175,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:703517f679db7a63@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270113T010000Z
 DTEND:20270113T023000Z
 SUMMARY:Second Tuesday Book Discussion
@@ -3257,7 +3190,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:2f909493d6140ff5@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270113T013000Z
 DTEND:20270113T023000Z
 SUMMARY:Book Discussion
@@ -3273,7 +3206,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:f8879bf3d0244d7d@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270113T153000Z
 DTEND:20270113T161500Z
 SUMMARY:0–2-Year-Old Baby Storytime (with Caregiver)
@@ -3289,7 +3222,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:bd6b908724e4bd54@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270113T153000Z
 DTEND:20270113T160000Z
 SUMMARY:Little Listeners (Ages 1-3 w/Caregiver)
@@ -3304,7 +3237,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:394f206dafff80e3@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270113T153000Z
 DTEND:20270113T160000Z
 SUMMARY:Toddler Time: Ages 2-3
@@ -3321,7 +3254,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:abe1fc4730afc930@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270113T160000Z
 DTEND:20270113T180000Z
 SUMMARY:Chat & Stitch
@@ -3334,7 +3267,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:61300b83c96463cc@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270113T163000Z
 DTEND:20270113T170000Z
 SUMMARY:2-3-Year-Old Toddler Storytime (with Caregiver)
@@ -3349,7 +3282,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:cf52da7211cd361b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270113T163000Z
 DTEND:20270113T170000Z
 SUMMARY:Preschool Storytime: Ages 4-6
@@ -3366,7 +3299,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:f44f7c99832625cf@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270113T163000Z
 DTEND:20270113T170000Z
 SUMMARY:Preschool Tales (Geared for Ages 3-6)
@@ -3380,7 +3313,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:464dacdb1d19a6cd@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270113T163000Z
 DTEND:20270113T180000Z
 SUMMARY:Sewing: How to Hem (Adults)
@@ -3397,7 +3330,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:b5f5e709b7a6559b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270113T163000Z
 DTEND:20270113T170000Z
 SUMMARY:Stories at the Nature Center (Families)
@@ -3411,7 +3344,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:cb07106ec97e1af9@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270113T190000Z
 DTEND:20270113T193000Z
 SUMMARY:4–5-Year-Old Preschooler Storytime (Independent)
@@ -3427,7 +3360,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:c277dc1cfb5026bb@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270113T190000Z
 DTEND:20270113T200000Z
 SUMMARY:Homeschool Hangout at Water Street Studios
@@ -3444,7 +3377,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:3ef31cd054763f00@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270113T190000Z
 DTEND:20270113T203000Z
 SUMMARY:Ukulele Strum & Sing
@@ -3461,7 +3394,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:f5f0458637624a5f@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270113T193000Z
 DTEND:20270113T203000Z
 SUMMARY:Fire and Clay: How Bricks Reveal the Hidden History of Chicago (Adu
@@ -3481,7 +3414,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:0eac277f89c5dff2@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270113T210000Z
 DTEND:20270114T010000Z
 SUMMARY:Library Lounge (Grades 6-8)
@@ -3495,7 +3428,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:128e5dc75b19101d@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270114T000000Z
 DTEND:20270114T004500Z
 SUMMARY:0–2-Year-Old Baby Storytime (with Caregiver)
@@ -3511,7 +3444,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:0d51503da77dfd43@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270114T000000Z
 DTEND:20270114T020000Z
 SUMMARY:Buttercream 101 — Winter Fun! (Adults)
@@ -3529,7 +3462,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:949fcd03caa8bb86@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270114T003000Z
 DTEND:20270114T013000Z
 SUMMARY:Fast Food Favorites at Home
@@ -3546,7 +3479,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:5a88fb62fdf5a1c4@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270114T003000Z
 DTEND:20270114T010000Z
 SUMMARY:Pajama Storytime (All Ages)
@@ -3559,7 +3492,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:6cad5c48e0087eae@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270114T003000Z
 DTEND:20270114T020000Z
 SUMMARY:Virtual Cook-A-Long with Chef Kristyn: Fast Food Favorites at Home 
@@ -3578,7 +3511,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:9e1aa873297bd3d3@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270114T153000Z
 DTEND:20270114T155000Z
 SUMMARY:Baby Storytime (Birth to 24 Months w/Caregiver)
@@ -3594,7 +3527,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:ad2535c118a20b58@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270114T153000Z
 DTEND:20270114T160000Z
 SUMMARY:Toddler Time: Ages 2-3
@@ -3611,7 +3544,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:bb3f61fe2a9ff02f@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270114T160000Z
 DTEND:20270114T162000Z
 SUMMARY:Baby Storytime (Birth to 24 Months w/Caregiver)
@@ -3627,7 +3560,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:c08e6709a46c858f@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270114T160000Z
 DTEND:20270114T163000Z
 SUMMARY:Drop-In Family Storytime (with Caregiver)
@@ -3642,7 +3575,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:513aa1cd8f94dfd6@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270114T163000Z
 DTEND:20270114T165000Z
 SUMMARY:Baby Storytime (Birth to 24 Months w/Caregiver)
@@ -3658,7 +3591,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:b14f400bb2d153cf@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270114T163000Z
 DTEND:20270114T171500Z
 SUMMARY:Preschool Storytime: Ages 4-6
@@ -3675,7 +3608,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:0d86d6cb05324a3c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270114T163000Z
 DTEND:20270114T173000Z
 SUMMARY:Refrigerator Art Club (All Ages)
@@ -3689,7 +3622,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:ad4edd808e630c97@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270114T190000Z
 DTEND:20270114T200000Z
 SUMMARY:Dish! Cookbook Book Discussion: Seriously\, So Good by Carissa Stan
@@ -3709,7 +3642,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:0dbdf4c9f0a63183@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270114T190000Z
 DTEND:20270114T200000Z
 SUMMARY:The American House\, Simple Shelter to Sublime Style
@@ -3728,7 +3661,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:671fe8b0ebe597dd@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270114T210000Z
 DTEND:20270114T220000Z
 SUMMARY:ACOTAR Series Trivia at Sturdy Shelter
@@ -3745,7 +3678,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:08617fdf9c9248c5@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270114T220000Z
 DTEND:20270114T224500Z
 SUMMARY:Art Club: Masks (Grades K-5)
@@ -3762,7 +3695,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:fef8726a62be78ce@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270115T000000Z
 DTEND:20270115T010000Z
 SUMMARY:Virtual Author Talk: Caro Claire Burke
@@ -3778,7 +3711,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:7051f138dc6af0b2@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270115T003000Z
 DTEND:20270115T023000Z
 SUMMARY:Video Game Night (20s & 30s)
@@ -3792,7 +3725,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:c7c6e626635a0c66@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270115T003000Z
 DTEND:20270115T011500Z
 SUMMARY:Young Viking Award Book Club (Grades 4-5)
@@ -3807,7 +3740,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:2d99620be4da6185@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270115T010000Z
 DTEND:20270115T020000Z
 SUMMARY:True Crime Book Club
@@ -3824,7 +3757,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:defd671dd2150818@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Boys Bowling: IHSA Sycamore Regional
@@ -3840,7 +3773,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:b53b00e1aff0f099@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Boys Bowling: IHSA Sycamore Regional
@@ -3854,7 +3787,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:64809c56e8215006@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270115T153000Z
 DTEND:20270115T160000Z
 SUMMARY:Family Storytime (All Ages)
@@ -3867,7 +3800,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:77e830dba933dd3b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270115T153000Z
 DTEND:20270115T163000Z
 SUMMARY:Mail a Hug Handprint Craft (Ages 0-23 Months with Caregiver)
@@ -3886,7 +3819,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:2d12092c8539cf1b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270115T160000Z
 DTEND:20270115T170000Z
 SUMMARY:Baby Social Hour
@@ -3903,7 +3836,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:17e8fae75cac6fc9@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270115T160000Z
 DTEND:20270115T170000Z
 SUMMARY:Baby Social Hour: Ages 0-23 months w/caregiver
@@ -3921,7 +3854,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:402b7148caf13552@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270115T160000Z
 DTEND:20270115T163000Z
 SUMMARY:Barnyard Books (Families)
@@ -3935,7 +3868,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:55f37d69f9577f1f@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270115T160000Z
 DTEND:20270115T173000Z
 SUMMARY:Geneva Learners Discussion Group (Adults)
@@ -3951,7 +3884,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:b94c72984138b3f5@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270115T163000Z
 DTEND:20270115T173000Z
 SUMMARY:3D Print: Resolution Habit Tracker (Adults)
@@ -3969,7 +3902,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:0f2a5cd4482630c0@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270115T200000Z
 DTEND:20270115T210000Z
 SUMMARY:Remember When . . .
@@ -3985,7 +3918,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:02b5078314ea0a5b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270115T203000Z
 DTEND:20270115T220000Z
 SUMMARY:Introduction to AI
@@ -4001,7 +3934,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:f83bea058f1bab91@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270115T220000Z
 DTEND:20270116T010000Z
 SUMMARY:LEGO Club (Grades K-5)
@@ -4018,7 +3951,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:3efedeaa29072ff2@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270115T220000Z
 DTEND:20270115T224500Z
 SUMMARY:Reading to Rover (Grades K-5)
@@ -4032,7 +3965,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:8d5f1e9b2eb9980a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Boys Basketball: MLK Shootout
@@ -4047,7 +3980,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:6b1972d224cc9152@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Boys Basketball: MLK Tournament
@@ -4062,7 +3995,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:6338310ae47a59ad@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Boys Swimming: St. Charles Invitational
@@ -4076,7 +4009,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:18d2493bbf0e4ee1@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Boys Swimming: Trevian Relays
@@ -4089,7 +4022,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:f6c1c2db3d64f8f8@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Boys Wrestling: Clint Arlis Wrestling Invite
@@ -4105,7 +4038,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:6ed97b165d8dd8e2@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Girls Basketball: Kipp Fest Invite
@@ -4121,7 +4054,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:011f69e301e93b40@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Girls Cheerleading: GNHS Invite
@@ -4136,7 +4069,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:79b14967adc2bd2e@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Girls Gymnastics: Neuqua Valley Invite
@@ -4152,7 +4085,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:801b4a71fcb6856e@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Girls Gymnastics: Varsity Invitational
@@ -4166,7 +4099,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:92f6f15663417391@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Girls Wrestling: IHSA Sycamore Regional
@@ -4182,7 +4115,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:c3938a1c3a896329@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Girls Wrestling: IHSA Sycamore Regional
@@ -4198,7 +4131,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:365ac87f12999f3e@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Girls Wrestling: IHSA Sycamore Regional
@@ -4212,7 +4145,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:2ed939d51bef96d4@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Girls Wrestling: Regionals
@@ -4227,7 +4160,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:091b68a5c7b4a3a2@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270116T060000Z
 SUMMARY:ACOTAR Craft Party
 LOCATION:Batavia Public Library · MakerZone\, 10 South Batavia Avenue\, Ba
@@ -4242,7 +4175,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:56050cd8313505e2@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270125
 SUMMARY:Geneva Restaurant Week
@@ -4259,7 +4192,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:63a3345d9dda85e0@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270116T150000Z
 DTEND:20270116T200000Z
 SUMMARY:Saturday Stay and Play (All Ages)
@@ -4273,7 +4206,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:5610f50eeb449724@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270116T153000Z
 DTEND:20270116T223000Z
 SUMMARY:Drop In Craft: I Have a Dream Suncatchers
@@ -4291,7 +4224,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:bde732fa52b1f35a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270116T153000Z
 DTEND:20270116T223000Z
 SUMMARY:Giant Coloring (Families)
@@ -4308,7 +4241,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:88852990dbfa879e@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270116T160000Z
 DTEND:20270116T200000Z
 SUMMARY:Mobile Driver Services with IL Secretary of State (Adults)
@@ -4326,7 +4259,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:093943efa6b43926@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270116T160000Z
 DTEND:20270116T173000Z
 SUMMARY:Planner and Journaling Meetup
@@ -4343,7 +4276,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:85717f70df5217f6@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270116T200000Z
 DTEND:20270116T213000Z
 SUMMARY:Breakfast at Tiffany's Inspired Sleep Mask
@@ -4361,7 +4294,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:7941eb9f3646da31@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Girls Cheerleading: Niles West Invite
@@ -4377,7 +4310,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:09eceaa85e3afc0e@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270117T180000Z
 DTEND:20270117T223000Z
 SUMMARY:Drop In Craft: I Have a Dream Suncatchers
@@ -4395,7 +4328,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:5b7bb640e1b9630f@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270117T183000Z
 DTEND:20270117T223000Z
 SUMMARY:The Maker Table - Monochrome Coloring
@@ -4409,7 +4342,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:adffc9ef91d400e5@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270117T190000Z
 DTEND:20270117T213000Z
 SUMMARY:Foreign Film Sunday: Driving Madeleine / Une belle course - France 
@@ -4429,7 +4362,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:4c9e1c916cafce1c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270117T200000Z
 DTEND:20270117T213000Z
 SUMMARY:3D Printing Club for Kids (Entering Grades 1-8)
@@ -4447,7 +4380,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:54b79a64ff2d0421@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270117T200000Z
 DTEND:20270117T213000Z
 SUMMARY:Canva Open Lab
@@ -4461,7 +4394,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:40aac50605392869@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270117T200000Z
 DTEND:20270117T220000Z
 SUMMARY:Volunteens
@@ -4475,7 +4408,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:72b4c411caf67df4@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:Boys Basketball: MLK Day of Hoops
@@ -4491,7 +4424,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:900adc584c8832ba@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:Boys Basketball: QC Custom Tees Shootout
@@ -4507,7 +4440,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:781ed96e5065e3e7@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270118T150000Z
 DTEND:20270119T023000Z
 SUMMARY:Drop In Craft: I Have a Dream Suncatchers
@@ -4525,7 +4458,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:1df2cf97e93b59f0@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270118T153000Z
 DTEND:20270118T170000Z
 SUMMARY:Winter Wonderland (All Ages)
@@ -4542,7 +4475,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:3e80ee1e2c7a8d79@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270118T160000Z
 DTEND:20270118T220000Z
 SUMMARY:Day of Service (Families)
@@ -4559,7 +4492,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:112133b403054e07@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270118T160000Z
 DTEND:20270118T163000Z
 SUMMARY:Drop-In Family Storytime (with Caregiver)
@@ -4574,7 +4507,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:07a5a3d31ea48440@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270118T170000Z
 DTEND:20270118T180000Z
 SUMMARY:Meet Dr. King (Families)
@@ -4591,7 +4524,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:5556237b8ac784f5@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270118T190000Z
 DTEND:20270118T220000Z
 SUMMARY:Inspired By Sam Gilliam (Grades 9-12)
@@ -4609,7 +4542,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:05e8acfffc7a2e40@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270118T190000Z
 DTEND:20270118T220000Z
 SUMMARY:MLK Day of Service (All Ages)
@@ -4626,7 +4559,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:7f0dbf14fe17bc14@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270118T200000Z
 DTEND:20270118T210000Z
 SUMMARY:Fandom Fun: Five Nights at Freddy's (Grades 3-5)
@@ -4644,7 +4577,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:76a9d21a27e6326b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270118T200000Z
 DTEND:20270118T210000Z
 SUMMARY:Mad Science Fire & Ice Show
@@ -4661,7 +4594,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:2c89eb29550a9cbc@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270118T200000Z
 DTEND:20270118T210000Z
 SUMMARY:Middle School Lotion and Roll-On Fragrance Workshop
@@ -4678,7 +4611,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:2d49e397195d5689@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270118T203000Z
 DTEND:20270118T220000Z
 SUMMARY:Patchapalooza (Grades 6-12)
@@ -4695,7 +4628,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:3e3d89f67b8bbdee@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270118T210000Z
 DTEND:20270118T230000Z
 SUMMARY:Knitting & Crochet Circle (Adults)
@@ -4710,7 +4643,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:faaa88b8217c83c2@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270118T220000Z
 DTEND:20270118T224500Z
 SUMMARY:Graphic Novel Book Club (Grades 2-3)
@@ -4726,7 +4659,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:1c31d55831634ac4@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270119T000000Z
 DTEND:20270119T003000Z
 SUMMARY:2-3-Year-Old Toddler Storytime (with Caregiver)
@@ -4741,7 +4674,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:c9658fd1d1649b03@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270119T000000Z
 DTEND:20270119T023000Z
 SUMMARY:Board Game Night (Adults)
@@ -4757,7 +4690,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:bdeef3866403db26@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270119T010000Z
 DTEND:20270119T020000Z
 SUMMARY:Sense of Humor Book Club
@@ -4772,7 +4705,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:fe16b69550152240@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270119T153000Z
 DTEND:20270119T161500Z
 SUMMARY:0–2-Year-Old Baby Storytime (with Caregiver)
@@ -4788,7 +4721,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:dc60e5a46bccc506@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270119T153000Z
 DTEND:20270119T160000Z
 SUMMARY:Family Storytime (All Ages)
@@ -4801,7 +4734,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:d0b62c4183c788f2@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270119T163000Z
 DTEND:20270119T170000Z
 SUMMARY:2-3-Year-Old Toddler Storytime (with Caregiver)
@@ -4816,7 +4749,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:b80ffa08f2726262@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270119T163000Z
 DTEND:20270119T170000Z
 SUMMARY:Baby Storytime: Ages 0-23 Months
@@ -4834,7 +4767,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:f36e174771e35948@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270119T163000Z
 DTEND:20270119T173000Z
 SUMMARY:Refrigerator Art Club (All Ages)
@@ -4848,7 +4781,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:9a8566ca6ce86445@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270119T190000Z
 DTEND:20270119T193000Z
 SUMMARY:4–5-Year-Old Preschooler Storytime (Independent)
@@ -4864,7 +4797,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:aca576e712b05f32@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270119T190000Z
 DTEND:20270119T220000Z
 SUMMARY:American Mahjong
@@ -4876,7 +4809,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:7fd197edd4920df7@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270119T190000Z
 DTEND:20270119T200000Z
 SUMMARY:Audrey Hepburn
@@ -4893,7 +4826,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:25b7d39f00e1581b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270119T190000Z
 DTEND:20270119T200000Z
 SUMMARY:Virtual Author Talk: Brandi Sellerz-Jackson
@@ -4910,7 +4843,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:b18ca1eac73ccb24@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270119T193000Z
 DTEND:20270119T203000Z
 SUMMARY:Colombia: A New Day (Adults)
@@ -4927,7 +4860,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:8f3f207bf378ecca@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270119T220000Z
 DTEND:20270119T223000Z
 SUMMARY:Ghost Traps (Grades 3-5)
@@ -4944,7 +4877,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:cff4320223015c90@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270120T003000Z
 DTEND:20270120T023000Z
 SUMMARY:Dungeons & Dragons for Teens (Grades 6-12)
@@ -4960,7 +4893,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:e718f5c2380a2f8d@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270120T003000Z
 DTEND:20270120T011500Z
 SUMMARY:Young Viking Award Book Club (Grades 4-5)
@@ -4975,7 +4908,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:174308c150e7d290@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270120T153000Z
 DTEND:20270120T161500Z
 SUMMARY:0–2-Year-Old Baby Storytime (with Caregiver)
@@ -4991,7 +4924,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:53baaf0caa6a639c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270120T153000Z
 DTEND:20270120T160000Z
 SUMMARY:Little Listeners (Ages 1-3 w/Caregiver)
@@ -5006,7 +4939,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:0ea901959e011a96@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270120T153000Z
 DTEND:20270120T160000Z
 SUMMARY:Toddler Time: Ages 2-3
@@ -5023,7 +4956,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:d0cd5cee152ae6fe@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270120T160000Z
 DTEND:20270120T173000Z
 SUMMARY:Winter Scene Stamped Painting Class
@@ -5041,7 +4974,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:346e2da3058e70d4@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270120T163000Z
 DTEND:20270120T170000Z
 SUMMARY:2-3-Year-Old Toddler Storytime (with Caregiver)
@@ -5056,7 +4989,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:35be0031c1451581@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270120T163000Z
 DTEND:20270120T173000Z
 SUMMARY:Memory Cafe (Adults & Seniors)
@@ -5071,7 +5004,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:ab6c818cbec173d9@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270120T163000Z
 DTEND:20270120T170000Z
 SUMMARY:Preschool Storytime: Ages 4-6
@@ -5088,7 +5021,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:9fea325d763540b7@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270120T163000Z
 DTEND:20270120T170000Z
 SUMMARY:Preschool Tales (Geared for Ages 3-6)
@@ -5102,7 +5035,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:aa2c3ec2fed19cdd@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270120T190000Z
 DTEND:20270120T193000Z
 SUMMARY:4–5-Year-Old Preschooler Storytime (Independent)
@@ -5118,7 +5051,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:f08f47466e128830@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270120T190000Z
 DTEND:20270120T203000Z
 SUMMARY:Ukulele Strum & Sing
@@ -5135,7 +5068,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:f9ba676a4766c232@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270120T193000Z
 DTEND:20270120T213000Z
 SUMMARY:Let's Play Mahjong - Hong Kong Version (Adults)
@@ -5151,7 +5084,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:74e12512ce163a3a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270120T210000Z
 DTEND:20270121T010000Z
 SUMMARY:Library Lounge (Grades 6-8)
@@ -5165,7 +5098,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:dad8a60b8a5c459b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270120T220000Z
 DTEND:20270120T223000Z
 SUMMARY:Hibernation Hangout (Grades K-2)
@@ -5182,7 +5115,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:f16c4144ecd5d9ce@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270121T000000Z
 DTEND:20270121T004500Z
 SUMMARY:0–2-Year-Old Baby Storytime (with Caregiver)
@@ -5198,7 +5131,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:367b7c014b9d1197@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270121T000000Z
 DTEND:20270121T023000Z
 SUMMARY:Board Game Night
@@ -5212,7 +5145,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:12d9bed8a6ba9a56@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270121T000000Z
 DTEND:20270121T020000Z
 SUMMARY:The History of Tea Through the Cup (Adults)
@@ -5230,7 +5163,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:52477ba24b2ef5ba@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270121T003000Z
 DTEND:20270121T010000Z
 SUMMARY:Pajama Storytime (All Ages)
@@ -5243,7 +5176,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:cab8131d316635b1@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
 SUMMARY:Girls Cheerleading: DuKane Conference Meet
@@ -5259,7 +5192,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:1d23405f81e2aca2@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270121T153000Z
 DTEND:20270121T155000Z
 SUMMARY:Baby Storytime (Birth to 24 Months w/Caregiver)
@@ -5275,7 +5208,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:ed0379d0f3013a54@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270121T153000Z
 DTEND:20270121T160000Z
 SUMMARY:Toddler Time: Ages 2-3
@@ -5292,7 +5225,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:ec3a58764e0f78e1@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270121T160000Z
 DTEND:20270121T162000Z
 SUMMARY:Baby Storytime (Birth to 24 Months w/Caregiver)
@@ -5308,7 +5241,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:5805a45d5506801e@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270121T160000Z
 DTEND:20270121T163000Z
 SUMMARY:Drop-In Family Storytime (with Caregiver)
@@ -5323,7 +5256,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:fe6deaa4d0c5f074@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270121T160000Z
 DTEND:20270121T173000Z
 SUMMARY:Introduction to AI
@@ -5340,7 +5273,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:5c0fc43982936bbc@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270121T160000Z
 DTEND:20270121T173000Z
 SUMMARY:Thursday Morning Book Club: The Ghostwriter by Julie Clark (Adults)
@@ -5359,7 +5292,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:0112e9dca2261d73@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270121T163000Z
 DTEND:20270121T165000Z
 SUMMARY:Baby Storytime (Birth to 24 Months w/Caregiver)
@@ -5375,7 +5308,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:8ffb06549d11cb73@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270121T163000Z
 DTEND:20270121T171500Z
 SUMMARY:Preschool Storytime: Ages 4-6
@@ -5392,7 +5325,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:ef6e6f6b92dc5a02@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270121T163000Z
 DTEND:20270121T173000Z
 SUMMARY:Refrigerator Art Club (All Ages)
@@ -5406,7 +5339,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:c82ebe9a7c6d9a77@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270121T180000Z
 DTEND:20270121T190000Z
 SUMMARY:Books Between Bites
@@ -5422,7 +5355,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:c47e2e3ca584ae73@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270121T190000Z
 DTEND:20270121T200000Z
 SUMMARY:Homeschool Hangout (Families)
@@ -5437,7 +5370,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:266b3d9605045b1f@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270121T190000Z
 DTEND:20270121T203000Z
 SUMMARY:Planning Ahead\, Caring Together
@@ -5454,7 +5387,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:f2c8b80bf99c41cc@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270121T190000Z
 DTEND:20270121T200000Z
 SUMMARY:Virtual Author Talk: Stephanie Krzywonos
@@ -5470,7 +5403,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:ef9b8aa7f17f777a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270121T210000Z
 DTEND:20270121T230000Z
 SUMMARY:Seed Packs (Grades 9-12)
@@ -5487,7 +5420,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:4374ca8737b6203d@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270121T213000Z
 DTEND:20270121T223000Z
 SUMMARY:Kids' Kitchen: Pop-Tart Taste-Off! (Grades 3-5)
@@ -5504,8 +5437,27 @@ URL:https://foxvalleydailydigest.com/events/kids-kitchen-pop-tart-taste-off
 CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
+UID:8895844ee2602f0f@foxvalleydailydigest.com
+DTSTAMP:20261223T110000Z
+DTSTART:20270121T220000Z
+DTEND:20270122T000000Z
+SUMMARY:Preschool Play (Preschoolers and Caregivers)
+LOCATION:St. Charles Public Library · Helen Gale Room\,Miller Haase Commun
+ ity Room\, 1 South 6th Avenue\, St. Charles\, IL 60174
+DESCRIPTION:Preschool Play (Preschoolers and Caregivers) takes place at St.
+  Charles Public Library · Helen Gale Room\,Miller Haase Community Room in
+  St. Charles on Thursday\, Jan. 21\, 2027\, 4 p.m.–6 p.m. It is listed a
+ s free and family friendly. Listed by St. Charles Public Library\; check t
+ he organizer’s page for full details\, any registration and last-minute 
+ changes. Details: https://foxvalleydailydigest.com/events/preschool-play-p
+ reschoolers-and-caregivers/
+URL:https://foxvalleydailydigest.com/events/preschool-play-preschoolers-and
+ -caregivers/
+CATEGORIES:St. Charles
+END:VEVENT
+BEGIN:VEVENT
 UID:b2e95acb13b785f9@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270121T220000Z
 DTEND:20270121T230000Z
 SUMMARY:Teen Mug Press
@@ -5521,7 +5473,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:ac69354cd8050d3f@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270122T000000Z
 DTEND:20270122T013000Z
 SUMMARY:Artists' Reception: Gathering Ground (All Ages)
@@ -5539,7 +5491,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:aa3a5c37a26e2bc7@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270122T003000Z
 DTEND:20270122T023000Z
 SUMMARY:Board of Library Trustees Meeting
@@ -5557,7 +5509,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:924ea438381642e7@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270122T010000Z
 DTEND:20270122T023000Z
 SUMMARY:Awkward Art (20s & 30s)
@@ -5574,7 +5526,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:a3fa7da222b9d63a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270122T010000Z
 DTEND:20270122T020000Z
 SUMMARY:Forever Young Adult Book Club
@@ -5588,7 +5540,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:3315322ebf23df60@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270122T010000Z
 DTEND:20270122T023000Z
 SUMMARY:Great Decisions
@@ -5605,7 +5557,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:074e8c55c4c70c6a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270122T190000Z
 DTEND:20270122T200000Z
 SUMMARY:European Gardens
@@ -5622,7 +5574,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:fdccc450a4bf4225@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270122T220000Z
 DTEND:20270122T224500Z
 SUMMARY:DIY Puzzles (Grades 3-5)
@@ -5639,7 +5591,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:1983257a44175dff@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:Boys Swimming: St. Charles East Swimming and Diving JV Invite
@@ -5653,7 +5605,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:a72de1a44e85eefc@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:Boys Swimming: St. Charles North Invite
@@ -5667,7 +5619,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:c041d439e9d91691@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:Boys Swimming: St. Charles North Swimming and Diving Invite
@@ -5681,7 +5633,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:31bbdeffee4e99fe@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:Girls Cheerleading: William Fremd Invite
@@ -5697,7 +5649,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:1ac8e8ec310bdedc@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270123T151500Z
 DTEND:20270123T181500Z
 SUMMARY:St. Charles Writers Group
@@ -5710,7 +5662,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:eaf6384b0dd7f313@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270123T160000Z
 DTEND:20270123T180000Z
 SUMMARY:Preschool Fair (Families)
@@ -5727,7 +5679,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:00e471ebf34f4ef5@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270123T160000Z
 DTEND:20270123T164500Z
 SUMMARY:Stories for Every Brain
@@ -5744,7 +5696,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:36d8c6deedafd699@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270123T160000Z
 DTEND:20270123T164500Z
 SUMMARY:Stories for Every Brain: Ages 2-6
@@ -5762,7 +5714,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:f74b171d41745bc6@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270123T200000Z
 DTEND:20270123T210000Z
 SUMMARY:The Fabulous Fox! National Water Trail: From Local Vision to Nation
@@ -5782,7 +5734,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:6647b02b34143ac4@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270124T190000Z
 DTEND:20270124T220000Z
 SUMMARY:Clues\, Codes & Curiosity: A Day of Mysteries (Families)
@@ -5801,7 +5753,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:86fc9840152a8342@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270124T200000Z
 DTEND:20270124T213000Z
 SUMMARY:LEGO Club
@@ -5816,7 +5768,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:4c4a5f3807388d76@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270124T200000Z
 DTEND:20270124T210000Z
 SUMMARY:Sunday Concert: Alba Quintet
@@ -5833,7 +5785,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:62472b990b32b868@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270124T200000Z
 DTEND:20270124T210000Z
 SUMMARY:Sundays on Stage: Lark&Laurel
@@ -5850,7 +5802,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:c8e790bfe33ac569@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270124T200000Z
 DTEND:20270124T211500Z
 SUMMARY:Tai Chi with Body & Brain (Adults)
@@ -5868,7 +5820,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:85bebe0fcd445dec@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270125T163000Z
 DTEND:20270125T173000Z
 SUMMARY:Demystifying Artificial Intelligence (Adults)
@@ -5886,7 +5838,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:8d37ab43f6eed816@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270125T163000Z
 DTEND:20270125T171500Z
 SUMMARY:Messy Art (All Ages)
@@ -5900,7 +5852,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:a274254ee9657fd7@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270125T220000Z
 DTEND:20270125T224500Z
 SUMMARY:Celebrate Chinese New Year (Grades 3-5)
@@ -5919,7 +5871,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:004848e14b63fc88@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270125T220000Z
 DTEND:20270125T224500Z
 SUMMARY:Graphic Novel Book Club (Grades 4-5)
@@ -5937,7 +5889,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:790eb2f9dedeab7c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270125T230000Z
 DTEND:20270126T000000Z
 SUMMARY:Mystery Guess Who (Grades 4-8)
@@ -5954,7 +5906,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:4146ff2511224946@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270126T160000Z
 DTEND:20270126T170000Z
 SUMMARY:A Special Storytime with our Geneva Firefighters! (All Ages)
@@ -5973,7 +5925,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:14759c95f082d890@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270126T160000Z
 DTEND:20270126T200000Z
 SUMMARY:Fun with Playdough (Families)
@@ -5990,7 +5942,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:3441cd2bfbc64438@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270126T163000Z
 DTEND:20270126T170000Z
 SUMMARY:Baby Storytime: Ages 0-23 Months
@@ -6008,7 +5960,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:9d6934b9427e4ea2@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270126T190000Z
 DTEND:20270126T220000Z
 SUMMARY:American Mahjong
@@ -6020,7 +5972,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:282975346c6cab6c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270126T193000Z
 DTEND:20270126T203000Z
 SUMMARY:The Animals of the Chinese Zodiac (Adults)
@@ -6038,7 +5990,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:4932fb3d859852ed@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270126T210000Z
 DTEND:20270127T010000Z
 SUMMARY:Library Lounge (Grades 6-8)
@@ -6052,7 +6004,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:c0426b056832f813@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270126T220000Z
 DTEND:20270126T230000Z
 SUMMARY:International Snack Challenge
@@ -6066,7 +6018,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:ec08c6a8e0d342ce@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270126T220000Z
 DTEND:20270126T224500Z
 SUMMARY:Make a Marionette (Grades 3-5)
@@ -6083,7 +6035,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:fffafc394dd04ea5@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270127T000000Z
 DTEND:20270127T010000Z
 SUMMARY:Beginner Adult Yoga Class (Adults)
@@ -6101,7 +6053,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:662833964d1da820@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270127T000000Z
 DTEND:20270127T013000Z
 SUMMARY:Write it! (Grades 9-12)
@@ -6118,7 +6070,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:4aa7be76aca9a511@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270127T003000Z
 DTEND:20270127T020000Z
 SUMMARY:Sewing: How to Hem (Geared for Adults)
@@ -6136,7 +6088,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:24346bcdfc8880ff@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270127T003000Z
 DTEND:20270127T010000Z
 SUMMARY:Stuffies and Stories
@@ -6150,7 +6102,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:4b3c70d8e244c86b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270127T003000Z
 DTEND:20270127T013000Z
 SUMMARY:Tuesday Evening Fiction Book Club: The Gatsby Gambit by Claire Ande
@@ -6170,7 +6122,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:6a661a940d61826a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270127T153000Z
 DTEND:20270127T160000Z
 SUMMARY:Little Listeners (Ages 1-3 w/Caregiver)
@@ -6185,7 +6137,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:e9c235bd68a448f7@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270127T153000Z
 DTEND:20270127T160000Z
 SUMMARY:Toddler Time: Ages 2-3
@@ -6202,7 +6154,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:41b133a3feb9f80a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270127T160000Z
 DTEND:20270127T180000Z
 SUMMARY:Domino Build (Families)
@@ -6219,7 +6171,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:2bd9f4cc19757f9f@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270127T163000Z
 DTEND:20270127T170000Z
 SUMMARY:Preschool Storytime: Ages 4-6
@@ -6236,7 +6188,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:358d0f806e2cae69@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270127T163000Z
 DTEND:20270127T170000Z
 SUMMARY:Preschool Tales (Geared for Ages 3-6)
@@ -6250,7 +6202,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:9814292eee9dcef7@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270127T190000Z
 DTEND:20270127T200000Z
 SUMMARY:My Journey with Sourdough
@@ -6267,7 +6219,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:b06b57a9638fea0f@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270127T190000Z
 DTEND:20270127T203000Z
 SUMMARY:Ukulele Strum & Sing
@@ -6284,7 +6236,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:acfff5c93020de73@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270127T210000Z
 DTEND:20270128T010000Z
 SUMMARY:Library Lounge (Grades 6-8)
@@ -6298,7 +6250,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:767260e84a2fa05a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270127T220000Z
 DTEND:20270127T233000Z
 SUMMARY:Great Decisions Discussion Group: The Cyber Gap: How to Counter Chi
@@ -6318,7 +6270,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:8e97a992eafa8d91@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270127T230000Z
 DTEND:20270128T010000Z
 SUMMARY:Indoor Snowball Fight (Grades 6-12)
@@ -6336,7 +6288,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:37171fed04bb198d@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270128T000000Z
 DTEND:20270128T013000Z
 SUMMARY:Wood Honeycomb Cutout Laser Craft
@@ -6354,7 +6306,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:4e4efb606733295c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270128T003000Z
 DTEND:20270128T010000Z
 SUMMARY:Pajama Storytime (All Ages)
@@ -6367,7 +6319,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:a3f338b926b2b3f7@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270128T010000Z
 DTEND:20270128T020000Z
 SUMMARY:Craft Night: Winter Simmer Pot Kit
@@ -6385,7 +6337,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:42afd2a70907b157@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270128T010000Z
 DTEND:20270128T020000Z
 SUMMARY:Many Worlds Book Club
@@ -6402,7 +6354,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:ab162c1ba34ea573@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270128T153000Z
 DTEND:20270128T155000Z
 SUMMARY:Baby Storytime (Birth to 24 Months w/Caregiver)
@@ -6418,7 +6370,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:458de36c7b599224@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270128T153000Z
 DTEND:20270128T160000Z
 SUMMARY:Toddler Time: Ages 2-3
@@ -6435,7 +6387,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:fa75027f20716a1d@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270128T160000Z
 DTEND:20270128T162000Z
 SUMMARY:Baby Storytime (Birth to 24 Months w/Caregiver)
@@ -6451,7 +6403,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:93151f6bcf6f0e9c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270128T160000Z
 DTEND:20270128T190000Z
 SUMMARY:Genealogy Research at the Library
@@ -6467,7 +6419,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:746c9dfef5e51f00@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270128T160000Z
 DTEND:20270128T173000Z
 SUMMARY:Thursday Morning Book Club: The Ghostwriter by Julie Clark (Adults)
@@ -6486,7 +6438,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:1ea49b388aee39d4@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270128T163000Z
 DTEND:20270128T165000Z
 SUMMARY:Baby Storytime (Birth to 24 Months w/Caregiver)
@@ -6502,7 +6454,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:1a4494ebd9a9f9fe@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270128T163000Z
 DTEND:20270128T171500Z
 SUMMARY:Preschool Storytime: Ages 4-6
@@ -6519,7 +6471,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:8745e91322b3cbc9@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270128T163000Z
 DTEND:20270128T173000Z
 SUMMARY:Refrigerator Art Club (All Ages)
@@ -6533,7 +6485,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:31173945e81a14e9@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270128T220000Z
 DTEND:20270128T224500Z
 SUMMARY:Reading to Rover (Grades K-5)
@@ -6547,7 +6499,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:858972dcbe14ad81@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270128T220000Z
 DTEND:20270128T224500Z
 SUMMARY:STEM Explorers -ELECTRICITY (Grades K-2)
@@ -6566,7 +6518,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:a911c1a992265910@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270128T233000Z
 DTEND:20270129T010000Z
 SUMMARY:Level Up! - An Inclusive Video Game Night (Teens\, Young Adults and
@@ -6583,7 +6535,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:870008e7fdbd7817@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270129T000000Z
 DTEND:20270129T030000Z
 SUMMARY:Library Board\, Committee of the Whole
@@ -6601,7 +6553,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:457085860457096a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270129T000000Z
 DTEND:20270129T010000Z
 SUMMARY:Scavenger Hunt Mystery (Grades 6-8)
@@ -6619,7 +6571,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:c7e894586ab732b4@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270129T003000Z
 DTEND:20270129T013000Z
 SUMMARY:Demystifying Artificial Intelligence (Adults)
@@ -6637,7 +6589,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:6e0c11a6e5e5c599@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270129T010000Z
 DTEND:20270129T030000Z
 SUMMARY:Library Board Meeting
@@ -6654,7 +6606,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:673297d1b955d822@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270129T010000Z
 DTEND:20270129T020000Z
 SUMMARY:Over Booked Book Club: The Deep by Rivers Solomon (20s & 30s)
@@ -6673,7 +6625,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:18b79fe3af204a01@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270129T153000Z
 DTEND:20270129T160000Z
 SUMMARY:Family Storytime (All Ages)
@@ -6686,7 +6638,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:5645366547fb35a4@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270129T160000Z
 DTEND:20270129T173000Z
 SUMMARY:Geneva Learners Discussion Group (Adults)
@@ -6702,7 +6654,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:8fe76687fcf03d85@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270129T160000Z
 DTEND:20270129T180000Z
 SUMMARY:Little Skills\, Big Confidence! (Ages 0-5 with Caregiver)
@@ -6721,7 +6673,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:1273e65df069fc17@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270129T210000Z
 DTEND:20270129T223000Z
 SUMMARY:Balloon Tennis (Grades K-2)
@@ -6738,7 +6690,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:5a10ff4da61b4265@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270129T220000Z
 DTEND:20270130T010000Z
 SUMMARY:D&D Night (Grades 9-12)
@@ -6755,7 +6707,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:27b7b2a6b97c54cb@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270129T220000Z
 DTEND:20270130T010000Z
 SUMMARY:Marble Run (Grades K-8)
@@ -6772,7 +6724,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:d83d40b1e6ad7af6@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270130T150000Z
 DTEND:20270130T200000Z
 SUMMARY:Saturday Stay and Play (All Ages)
@@ -6786,7 +6738,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:e9ab5472ba3acb8b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270130T160000Z
 DTEND:20270130T173000Z
 SUMMARY:Drop-In Crochet Club: Ages 6-14
@@ -6799,7 +6751,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:a2fa83e372d9f433@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270130T160000Z
 DTEND:20270130T180000Z
 SUMMARY:Taller de Meditación Qigong
@@ -6816,7 +6768,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:7688613d9a054b3e@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270130T200000Z
 DTEND:20270130T210000Z
 SUMMARY:Affinity Trio Concert (Adults)
@@ -6833,7 +6785,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:6aecb3cf59d54b98@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270130T200000Z
 DTEND:20270130T223000Z
 SUMMARY:Page to Stage 2027
@@ -6850,7 +6802,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:3a72017ef004cc34@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270130T200000Z
 DTEND:20270130T213000Z
 SUMMARY:Winter Scene Stamped Painting Class
@@ -6868,7 +6820,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:8bccea1903d52084@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270131T190000Z
 DTEND:20270131T210000Z
 SUMMARY:Puzzle Swap
@@ -6884,7 +6836,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:d88c7aadcfec1484@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270131T200000Z
 DTEND:20270131T223000Z
 SUMMARY:Page to Stage 2027
@@ -6901,7 +6853,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:32cb35111c40f557@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270131T200000Z
 DTEND:20270131T213000Z
 SUMMARY:Watercolor Succulents with Periwinkle Studios (Adults)
@@ -6919,7 +6871,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:9706a349c1c82e16@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270206
 SUMMARY:St. Charles Restaurant Week
@@ -6936,7 +6888,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:8a3681a6aa40b26c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270201T153000Z
 DTEND:20270201T164500Z
 SUMMARY:AARP Foundation Tax-Aide (Adults)
@@ -6954,7 +6906,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:41ca26f6f69f06cc@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270201T160000Z
 DTEND:20270201T163000Z
 SUMMARY:Drop-In Family Storytime (with Caregiver)
@@ -6969,7 +6921,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:a213c26c8a9c8708@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270201T160000Z
 DTEND:20270201T173000Z
 SUMMARY:Wood Bookmark
@@ -6985,7 +6937,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:29c382fce960c168@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270201T163000Z
 DTEND:20270201T171500Z
 SUMMARY:Exploration Station (Ages 2-5 w/Caregiver)
@@ -7000,7 +6952,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:411e23e120cd66e5@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270201T163000Z
 DTEND:20270201T180000Z
 SUMMARY:Intro to Resin Casting: Making Valentines Day Pendants (Adults)
@@ -7018,7 +6970,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:98b891d4e29992b3@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270201T164500Z
 DTEND:20270201T180000Z
 SUMMARY:AARP Foundation Tax-Aide (Adults)
@@ -7036,7 +6988,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:56c8c004f2be678e@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270201T183000Z
 DTEND:20270201T194500Z
 SUMMARY:AARP Foundation Tax-Aide (Adults)
@@ -7054,7 +7006,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:c77c001181e747dc@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270201T210000Z
 DTEND:20270201T230000Z
 SUMMARY:Beaded Fairy Lights (Grades 9-12)
@@ -7072,7 +7024,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:ad3e4db78e81440d@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270201T220000Z
 DTEND:20270201T224500Z
 SUMMARY:K-1 Book Club
@@ -7085,7 +7037,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:1a7dd786422c9e5c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270201T220000Z
 DTEND:20270201T224500Z
 SUMMARY:Make a Djembe Drum (Grades K-5)
@@ -7102,7 +7054,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:76bba8a08de9b6d5@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270202T000000Z
 DTEND:20270202T003000Z
 SUMMARY:2-3-Year-Old Toddler Storytime (with Caregiver)
@@ -7117,7 +7069,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:8638daa157b3f066@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270202T153000Z
 DTEND:20270202T161500Z
 SUMMARY:0–2-Year-Old Baby Storytime (with Caregiver)
@@ -7133,7 +7085,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:c83e904e6ecd47b5@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270202T153000Z
 DTEND:20270202T160000Z
 SUMMARY:Family Storytime (All Ages)
@@ -7146,7 +7098,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:5289172cc4eb1d5b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270202T163000Z
 DTEND:20270202T170000Z
 SUMMARY:2-3-Year-Old Toddler Storytime (with Caregiver)
@@ -7161,7 +7113,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:6c19449c61354a08@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270202T163000Z
 DTEND:20270202T170000Z
 SUMMARY:Baby Storytime: Ages 0-23 Months
@@ -7179,7 +7131,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:2b0164173001dced@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270202T163000Z
 DTEND:20270202T173000Z
 SUMMARY:Refrigerator Art Club (All Ages)
@@ -7193,7 +7145,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:037fdd9b62cf280b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270202T190000Z
 DTEND:20270202T193000Z
 SUMMARY:4–5-Year-Old Preschooler Storytime (Independent)
@@ -7209,7 +7161,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:a812d98af03cdcb7@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270202T190000Z
 DTEND:20270202T220000Z
 SUMMARY:American Mahjong
@@ -7221,7 +7173,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:328437b5c7cd5418@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270202T193000Z
 DTEND:20270202T204500Z
 SUMMARY:The History of the Lincoln Highway (Adults)
@@ -7239,7 +7191,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:748786f99e26c543@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270202T210000Z
 DTEND:20270203T010000Z
 SUMMARY:Library Lounge (Grades 6-8)
@@ -7253,7 +7205,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:1407738b67337329@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270202T213000Z
 DTEND:20270202T230000Z
 SUMMARY:Cozy Kids Crafts (Geared for Grades K-5)
@@ -7268,7 +7220,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:0ccdf3d16add4ee6@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270203T000000Z
 DTEND:20270203T010000Z
 SUMMARY:Valentine's Day: A Craft Night (Grades 4-8)
@@ -7287,7 +7239,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:2c3c3dea9d90c570@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270203T003000Z
 DTEND:20270203T020000Z
 SUMMARY:The Medicare Comparison You'll Want to See
@@ -7305,7 +7257,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:d634c02fc26904df@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270203
 DTEND;VALUE=DATE:20270204
 SUMMARY:Love Bug Garden Craft- February (All Ages)
@@ -7323,7 +7275,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:547840b5cf138c58@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270203
 DTEND;VALUE=DATE:20270204
 SUMMARY:Teen Drop-In Craft: Junk Journal Bookmarks (Grades 6-12)
@@ -7341,7 +7293,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:a1db7645822d79a1@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270203T153000Z
 DTEND:20270203T161500Z
 SUMMARY:0–2-Year-Old Baby Storytime (with Caregiver)
@@ -7357,7 +7309,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:c262346daca45417@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270203T153000Z
 DTEND:20270203T164500Z
 SUMMARY:AARP Tax Preparation Appointments
@@ -7375,7 +7327,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:8ceda76f5034fda0@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270203T153000Z
 DTEND:20270203T160000Z
 SUMMARY:Little Listeners (Ages 1-3 w/Caregiver)
@@ -7390,7 +7342,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:eac3e0bfc5deed26@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270203T153000Z
 DTEND:20270203T160000Z
 SUMMARY:Toddler Time: Ages 2-3
@@ -7407,7 +7359,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:ae96f8eb51c4b46a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270203T163000Z
 DTEND:20270203T170000Z
 SUMMARY:2-3-Year-Old Toddler Storytime (with Caregiver)
@@ -7422,7 +7374,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:979e4166099ed07d@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270203T163000Z
 DTEND:20270203T170000Z
 SUMMARY:Preschool Storytime: Ages 4-6
@@ -7439,7 +7391,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:bb73ffb3d3b5cc44@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270203T163000Z
 DTEND:20270203T170000Z
 SUMMARY:Preschool Tales (Geared for Ages 3-6)
@@ -7453,7 +7405,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:4bd648adc4545a9d@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270203T164500Z
 DTEND:20270203T180000Z
 SUMMARY:AARP Tax Preparation Appointments
@@ -7471,7 +7423,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:d8bcfc1a48401d62@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270203T183000Z
 DTEND:20270203T194500Z
 SUMMARY:AARP Tax Preparation Appointments
@@ -7489,7 +7441,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:8b6a18b8726f6442@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270203T190000Z
 DTEND:20270203T193000Z
 SUMMARY:4–5-Year-Old Preschooler Storytime (Independent)
@@ -7505,7 +7457,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:6b0f0d30e53bf0c4@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270203T190000Z
 DTEND:20270203T203000Z
 SUMMARY:Ukulele Strum & Sing
@@ -7522,7 +7474,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:7ed3db1380d9df0f@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270203T193000Z
 DTEND:20270203T210000Z
 SUMMARY:Super Bowl Snacks with Chef Susan (Adults)
@@ -7540,7 +7492,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:4f7fbe84332cb574@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270203T210000Z
 DTEND:20270204T010000Z
 SUMMARY:Library Lounge (Grades 6-8)
@@ -7554,7 +7506,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:ed63bedd3fd3f4df@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270203T223000Z
 DTEND:20270204T003000Z
 SUMMARY:Buddy Buddy Friend (Grades 6-8)
@@ -7571,7 +7523,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:baccb3f74a1a912b@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270204T000000Z
 DTEND:20270204T004500Z
 SUMMARY:0–2-Year-Old Baby Storytime (with Caregiver)
@@ -7587,7 +7539,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:2f094025cf5c2aa8@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270204T000000Z
 DTEND:20270204T020000Z
 SUMMARY:Classic Movies at the Library
@@ -7604,7 +7556,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:53faf535ab146561@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270204T003000Z
 DTEND:20270204T010000Z
 SUMMARY:Pajama Storytime (All Ages)
@@ -7617,7 +7569,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:e6bd91a92ef6fbe7@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270204
 DTEND;VALUE=DATE:20270205
 SUMMARY:Boys Track and Field: Pole Vault Invite
@@ -7633,7 +7585,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:c8f16bfc9fbaab3f@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270204
 DTEND;VALUE=DATE:20270205
 SUMMARY:Girls Track and Field: Pole Vault Invite
@@ -7649,7 +7601,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:40ad514ca326e6fe@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270204T153000Z
 DTEND:20270204T155000Z
 SUMMARY:Baby Storytime (Birth to 24 Months w/Caregiver)
@@ -7665,7 +7617,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:2b1adfd48d9ba1ae@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270204T153000Z
 DTEND:20270204T160000Z
 SUMMARY:Toddler Time: Ages 2-3
@@ -7682,7 +7634,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:6f04bff0a3004943@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270204T160000Z
 DTEND:20270204T162000Z
 SUMMARY:Baby Storytime (Birth to 24 Months w/Caregiver)
@@ -7698,7 +7650,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:533f99ec88709825@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270204T160000Z
 DTEND:20270204T163000Z
 SUMMARY:Drop-In Family Storytime (with Caregiver)
@@ -7713,7 +7665,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:7c95a911de4a0d64@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270204T160000Z
 DTEND:20270204T220000Z
 SUMMARY:KEVA Plank Building Challenge (Families)
@@ -7731,7 +7683,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:d93fb7b5d2cc03b0@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270204T160000Z
 DTEND:20270204T173000Z
 SUMMARY:Let's Talk About Books: Greek Lessons by Han Kang (Adults)
@@ -7750,7 +7702,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:1c5780bc64175b9a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270204T163000Z
 DTEND:20270204T165000Z
 SUMMARY:Baby Storytime (Birth to 24 Months w/Caregiver)
@@ -7766,7 +7718,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:d6020aac6abb68a5@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270204T163000Z
 DTEND:20270204T171500Z
 SUMMARY:Preschool Storytime: Ages 4-6
@@ -7783,7 +7735,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:d19413014511fb5c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270204T163000Z
 DTEND:20270204T173000Z
 SUMMARY:Refrigerator Art Club (All Ages)
@@ -7797,7 +7749,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:147463795f872233@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270204T210000Z
 DTEND:20270205T020000Z
 SUMMARY:Love Bug Workshop (Grades K-5)
@@ -7814,7 +7766,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:563384fb4dcf218f@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270204T210000Z
 DTEND:20270204T230000Z
 SUMMARY:Vision Board Lanterns (Grades 9-12)
@@ -7832,7 +7784,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:92f771e1ee9d4fce@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270204T223000Z
 DTEND:20270204T233000Z
 SUMMARY:Library Squad (Grades 6-12)
@@ -7849,7 +7801,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:b421c6ae7f733edd@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270205T003000Z
 DTEND:20270205T023000Z
 SUMMARY:Board of Library Trustees Committee of the Whole Meeting
@@ -7867,7 +7819,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:a03f687b9aeb0929@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270205T003000Z
 DTEND:20270205T023000Z
 SUMMARY:Dungeons & Dragons Club (20s & 30s)
@@ -7885,7 +7837,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:304b9b1f8f938d78@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270205T003000Z
 DTEND:20270205T020000Z
 SUMMARY:Intro to Resin Casting: Making Valentines Day Pendants (Adults)
@@ -7903,7 +7855,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:f84a29e5a8717ef3@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270205T010000Z
 DTEND:20270205T020000Z
 SUMMARY:Seed Starting
@@ -7919,7 +7871,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:bd520105be02ee02@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270205T010000Z
 DTEND:20270205T021500Z
 SUMMARY:Tales and Ales
@@ -7934,7 +7886,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:24d4352b8be30e0e@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:Girls Bowling: IHSA Elgin Larkin Regional
@@ -7947,8 +7899,39 @@ URL:https://foxvalleydailydigest.com/events/girls-bowling-ihsa-elgin-larkin
 CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
+UID:48cafa4355420eb6@foxvalleydailydigest.com
+DTSTAMP:20261223T110000Z
+DTSTART:20270205T153000Z
+DTEND:20270205T164500Z
+SUMMARY:AARP Tax Preparation Appointments
+LOCATION:St. Charles Public Library\, 1 South 6th Avenue\, St. Charles\, IL
+  60174
+DESCRIPTION:AARP Tax Preparation Appointments takes place at St. Charles Pu
+ blic Library in St. Charles on Friday\, Feb. 5\, 2027\, 9:30 a.m.–10:45 
+ a.m. It is listed as free. Listed by St. Charles Public Library\; check th
+ e organizer’s page for full details\, any registration and last-minute c
+ hanges. Details: https://foxvalleydailydigest.com/events/aarp-tax-preparat
+ ion-appointments/
+URL:https://foxvalleydailydigest.com/events/aarp-tax-preparation-appointmen
+ ts/
+CATEGORIES:St. Charles
+END:VEVENT
+BEGIN:VEVENT
+UID:4600d91c1f69155d@foxvalleydailydigest.com
+DTSTAMP:20261223T110000Z
+DTSTART:20270205T153000Z
+DTEND:20270205T160000Z
+SUMMARY:Family Storytime (All Ages)
+LOCATION:Geneva Public Library District\, Geneva
+DESCRIPTION:9:30–10 a.m. Share the joy of stories\, songs\, and family fu
+ n! Details: https://foxvalleydailydigest.com/events/family-storytime-all-a
+ ges/
+URL:https://foxvalleydailydigest.com/events/family-storytime-all-ages/
+CATEGORIES:Geneva
+END:VEVENT
+BEGIN:VEVENT
 UID:a597ca2d1b836852@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART:20270205T160000Z
 DTEND:20270205T163000Z
 SUMMARY:Drop-In Family Storytime
@@ -7962,8 +7945,180 @@ URL:https://foxvalleydailydigest.com/events/drop-in-family-storytime/
 CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
+UID:e7269753600666bb@foxvalleydailydigest.com
+DTSTAMP:20261223T110000Z
+DTSTART:20270205T160000Z
+DTEND:20270205T173000Z
+SUMMARY:Geneva Learners Discussion Group (Adults)
+LOCATION:Geneva Public Library · Meeting Room\,Zoom\, 227 South 7th Street
+ \, Geneva\, IL 60134
+DESCRIPTION:10–11:30 a.m. Join the Geneva Learners group to discuss a pre
+ determined topic—the topics range from local to international\, and ever
+ ything in between. Details: https://foxvalleydailydigest.com/events/geneva
+ -learners-discussion-group-adults/
+URL:https://foxvalleydailydigest.com/events/geneva-learners-discussion-grou
+ p-adults/
+CATEGORIES:Geneva
+END:VEVENT
+BEGIN:VEVENT
+UID:d62e97721beb2a0f@foxvalleydailydigest.com
+DTSTAMP:20261223T110000Z
+DTSTART:20270205T160000Z
+DTEND:20270205T180000Z
+SUMMARY:Happy Hearts (Ages 0-5 with Caregiver)
+LOCATION:St. Charles Public Library · Helen Gale Room\, 1 South 6th Avenue
+ \, St. Charles\, IL 60174
+DESCRIPTION:Happy Hearts (Ages 0-5 with Caregiver) takes place at St. Charl
+ es Public Library · Helen Gale Room in St. Charles on Friday\, Feb. 5\, 2
+ 027\, 10 a.m.–noon. It is listed as free and family friendly. Listed by 
+ St. Charles Public Library\; check the organizer’s page for full details
+ \, any registration and last-minute changes. Details: https://foxvalleydai
+ lydigest.com/events/happy-hearts-ages-0-5-with-caregiver/
+URL:https://foxvalleydailydigest.com/events/happy-hearts-ages-0-5-with-care
+ giver/
+CATEGORIES:St. Charles
+END:VEVENT
+BEGIN:VEVENT
+UID:b29fa769dadeb5a8@foxvalleydailydigest.com
+DTSTAMP:20261223T110000Z
+DTSTART:20270205T160000Z
+DTEND:20270205T163000Z
+SUMMARY:Twin Leaf Tales (Families)
+LOCATION:3795 Campton Hills Dr.\, St. Charles - Hickory Knolls Discovery Ce
+ nter\, 3795 Campton Hills Dr.\, St. Charles\, IL
+DESCRIPTION:Twin Leaf Tales (Families) takes place at 3795 Campton Hills Dr
+ .\, St. Charles - Hickory Knolls Discovery Center in St. Charles on Friday
+ \, Feb. 5\, 2027\, 10 a.m.–10:30 a.m. It is listed as free and family fr
+ iendly. Listed by St. Charles Public Library\; check the organizer’s pag
+ e for full details\, any registration and last-minute changes. Details: ht
+ tps://foxvalleydailydigest.com/events/twin-leaf-tales-families/
+URL:https://foxvalleydailydigest.com/events/twin-leaf-tales-families/
+CATEGORIES:St. Charles
+END:VEVENT
+BEGIN:VEVENT
+UID:e885abbe8cb6da6d@foxvalleydailydigest.com
+DTSTAMP:20261223T110000Z
+DTSTART:20270205T164500Z
+DTEND:20270205T180000Z
+SUMMARY:AARP Tax Preparation Appointments
+LOCATION:St. Charles Public Library\, 1 South 6th Avenue\, St. Charles\, IL
+  60174
+DESCRIPTION:AARP Tax Preparation Appointments takes place at St. Charles Pu
+ blic Library in St. Charles on Friday\, Feb. 5\, 2027\, 10:45 a.m.–noon.
+  It is listed as free. Listed by St. Charles Public Library\; check the or
+ ganizer’s page for full details\, any registration and last-minute chang
+ es. Details: https://foxvalleydailydigest.com/events/aarp-tax-preparation-
+ appointments/
+URL:https://foxvalleydailydigest.com/events/aarp-tax-preparation-appointmen
+ ts/
+CATEGORIES:St. Charles
+END:VEVENT
+BEGIN:VEVENT
+UID:a1d76523f4b0f970@foxvalleydailydigest.com
+DTSTAMP:20261223T110000Z
+DTSTART:20270205T183000Z
+DTEND:20270205T194500Z
+SUMMARY:AARP Tax Preparation Appointments
+LOCATION:St. Charles Public Library\, 1 South 6th Avenue\, St. Charles\, IL
+  60174
+DESCRIPTION:AARP Tax Preparation Appointments takes place at St. Charles Pu
+ blic Library in St. Charles on Friday\, Feb. 5\, 2027\, 12:30 p.m.–1:45 
+ p.m. It is listed as free. Listed by St. Charles Public Library\; check th
+ e organizer’s page for full details\, any registration and last-minute c
+ hanges. Details: https://foxvalleydailydigest.com/events/aarp-tax-preparat
+ ion-appointments/
+URL:https://foxvalleydailydigest.com/events/aarp-tax-preparation-appointmen
+ ts/
+CATEGORIES:St. Charles
+END:VEVENT
+BEGIN:VEVENT
+UID:db25f46b200741bd@foxvalleydailydigest.com
+DTSTAMP:20261223T110000Z
+DTSTART:20270205T190000Z
+DTEND:20270205T200000Z
+SUMMARY:Celebrating Lunar New Year with Chinese Food
+LOCATION:St. Charles Public Library · Huntley Community Room\, 1 South 6th
+  Avenue\, St. Charles\, IL 60174
+DESCRIPTION:Celebrating Lunar New Year with Chinese Food takes place at St.
+  Charles Public Library · Huntley Community Room in St. Charles on Friday
+ \, Feb. 5\, 2027\, 1 p.m.–2 p.m. It is listed as free. Listed by St. Cha
+ rles Public Library\; check the organizer’s page for full details\, any 
+ registration and last-minute changes. Details: https://foxvalleydailydiges
+ t.com/events/celebrating-lunar-new-year-with-chinese-food/
+URL:https://foxvalleydailydigest.com/events/celebrating-lunar-new-year-with
+ -chinese-food/
+CATEGORIES:St. Charles
+END:VEVENT
+BEGIN:VEVENT
+UID:ac4f8ec19218cded@foxvalleydailydigest.com
+DTSTAMP:20261223T110000Z
+DTSTART:20270205T213000Z
+DTEND:20270205T230000Z
+SUMMARY:Block Party: Building with LEGO® (All Ages)
+LOCATION:Geneva Public Library · Quiet Corner\, 227 South 7th Street\, Gen
+ eva\, IL 60134
+DESCRIPTION:1–4 p.m. Get ready to stack\, snap\, and create at Block Part
+ y: Building with LEGO® Details: https://foxvalleydailydigest.com/events/b
+ lock-party-building-with-lego-all-ages/
+URL:https://foxvalleydailydigest.com/events/block-party-building-with-lego-
+ all-ages/
+CATEGORIES:Geneva
+END:VEVENT
+BEGIN:VEVENT
+UID:e2173d469cc33acf@foxvalleydailydigest.com
+DTSTAMP:20261223T110000Z
+DTSTART:20270205T220000Z
+DTEND:20270205T230000Z
+SUMMARY:First Chapter Friday (Grades 9-12)
+LOCATION:St. Charles Public Library · The Loft\, 1 South 6th Avenue\, St. 
+ Charles\, IL 60174
+DESCRIPTION:First Chapter Friday (Grades 9-12) takes place at St. Charles P
+ ublic Library · The Loft in St. Charles on Friday\, Feb. 5\, 2027\, 4 p.m
+ .–5 p.m. It is listed as free. Listed by St. Charles Public Library\; ch
+ eck the organizer’s page for full details\, any registration and last-mi
+ nute changes. Details: https://foxvalleydailydigest.com/events/first-chapt
+ er-friday-grades-9-12/
+URL:https://foxvalleydailydigest.com/events/first-chapter-friday-grades-9-1
+ 2/
+CATEGORIES:St. Charles
+END:VEVENT
+BEGIN:VEVENT
+UID:41f0c0bb6190634b@foxvalleydailydigest.com
+DTSTAMP:20261223T110000Z
+DTSTART:20270205T220000Z
+DTEND:20270205T230000Z
+SUMMARY:First Friday: Dinosaur Discoveries with T-Rexplorers (All Ages)
+LOCATION:Geneva Public Library · Meeting Room\, 227 South 7th Street\, Gen
+ eva\, IL 60134
+DESCRIPTION:First Friday: Dinosaur Discoveries with T-Rexplorers (All Ages)
+  takes place at Geneva Public Library · Meeting Room in Geneva on Friday\
+ , Feb. 5\, 2027\, 4 p.m.–5 p.m. It is listed as free and family friendly
+ . Listed by Geneva Public Library\; check the organizer’s page for full 
+ details\, any registration and last-minute changes. Details: https://foxva
+ lleydailydigest.com/events/first-friday-dinosaur-discoveries-with-t-rexplo
+ rers-all-ages/
+URL:https://foxvalleydailydigest.com/events/first-friday-dinosaur-discoveri
+ es-with-t-rexplorers-all-ages/
+CATEGORIES:Geneva
+END:VEVENT
+BEGIN:VEVENT
+UID:4dd2798f97547ee6@foxvalleydailydigest.com
+DTSTAMP:20261223T110000Z
+DTSTART:20270206T000000Z
+DTEND:20270206T003000Z
+SUMMARY:Friday Night Family Storytime (All Ages with Caregiver)
+LOCATION:St. Charles Public Library · Miller Haase Community Room\, 1 Sout
+ h 6th Avenue\, St. Charles\, IL 60174
+DESCRIPTION:6–6:30 p.m. Kickstart your family weekend with stories\, musi
+ c\, and movement! Details: https://foxvalleydailydigest.com/events/friday-
+ night-family-storytime-all-ages-with-caregiver/
+URL:https://foxvalleydailydigest.com/events/friday-night-family-storytime-a
+ ll-ages-with-caregiver/
+CATEGORIES:St. Charles
+END:VEVENT
+BEGIN:VEVENT
 UID:74ccb08040b4008d@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:Boys Wrestling: IHSA Joliet Catholic Academy Individual Regional
@@ -7980,7 +8135,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:f66595b000f3b9ed@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:Boys Wrestling: IHSA Joliet Catholic Academy Individual Regional
@@ -7997,7 +8152,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:5921843ea9d2676a@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:Boys Wrestling: IHSA St. Charles East Individual Regional
@@ -8011,7 +8166,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:6b804190e5f561c1@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 SUMMARY:Boys Track and Field: Batavia Invite
@@ -8027,7 +8182,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:376dd6e5be05dc11@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 SUMMARY:Girls Track and Field: Batavia Invite
@@ -8043,7 +8198,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:04f0a7be8df06f73@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
 SUMMARY:Boys Swimming: IHSA Skokie Niles North Sectional
@@ -8057,7 +8212,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:3749ab4f9c8f055e@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
 SUMMARY:Boys Track and Field: Auburn - Rockford Invite
@@ -8073,7 +8228,7 @@ CATEGORIES:Geneva
 END:VEVENT
 BEGIN:VEVENT
 UID:b604901f18d5ff6e@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 SUMMARY:Boys Track & Field: Huntley Indoor Invite
@@ -8087,7 +8242,7 @@ CATEGORIES:St. Charles
 END:VEVENT
 BEGIN:VEVENT
 UID:d4d6c982ae79ba1d@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Boys Track and Field: Coach Di Invite
@@ -8103,7 +8258,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:f823d9c3ce7b53ea@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
 SUMMARY:Girls Track and Field: Pete Heimsath Invite
@@ -8119,7 +8274,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:e9c4e0d75504d990@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270308
 DTEND;VALUE=DATE:20270309
 SUMMARY:Boys Track and Field: Mustange Relays
@@ -8135,7 +8290,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:45d3e05b7056bb54@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270308
 DTEND;VALUE=DATE:20270309
 SUMMARY:Girls Track and Field: Mustang Relays
@@ -8151,7 +8306,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:0c4b1d1b08db625d@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270312
 DTEND;VALUE=DATE:20270313
 SUMMARY:Girls Track and Field: Distance Madness
@@ -8167,7 +8322,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:63bc13cf9d4f9821@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
 SUMMARY:Boys Track and Field: Batavia Speed Meet
@@ -8183,7 +8338,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:39349388bbcac42c@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:Girls Track and Field: DuKane Conference Indoor Meet
@@ -8199,7 +8354,7 @@ CATEGORIES:Batavia
 END:VEVENT
 BEGIN:VEVENT
 UID:7338fe078532e418@foxvalleydailydigest.com
-DTSTAMP:20261222T110000Z
+DTSTAMP:20261223T110000Z
 DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270321
 SUMMARY:Boys Volleyball: Oswego Invite

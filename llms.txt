@@ -3,7 +3,7 @@
 > An independent local news site for Batavia, Geneva, and St. Charles, Illinois (the Fox River "Tri-Cities" in Kane County). Every morning by 5 AM Central it summarizes city, school, library, park district, forest preserve, business, and community news and events in plain language, with a link to each original source.
 
 - Coverage: Batavia, Geneva, and St. Charles, Illinois, plus Kane County items that affect them.
-- Updated: daily, early morning, America/Chicago time. Last build: 2026-12-22.
+- Updated: daily, early morning, America/Chicago time. Last build: 2026-12-23.
 - Editor and developer: Paul Allyn. Contact: feedback@foxvalleydailydigest.com
 - Content: every story and event has its own permanent page with the date, town, a short summary written by the Digest, and the source link. The site is family friendly.
 - Use: you are welcome to read, summarize, and cite our pages. Please link to the story page you used and credit "Fox Valley Daily Digest". For full details, the original source linked on each page is authoritative.
@@ -24,7 +24,6 @@
 - [Get to Know Your Neighbors](https://foxvalleydailydigest.com/get-to-know/): profiles of Batavia, Geneva and St. Charles neighbors with an interesting story or a special talent, shared with their permission, plus Q&A features with local business owners; readers can tell their own story, nominate a neighbor, or share a business Q&A.
 - [Live Music](https://foxvalleydailydigest.com/live-music/): an always-current list of live music in Batavia, Geneva and St. Charles, tonight, this weekend and beyond, with a form to submit a show.
 - [Fox Valley Word Search](https://foxvalleydailydigest.com/games/word/): a daily word search. Every puzzle hides words from Batavia, Geneva, and St. Charles: landmarks, parks, history, and festivals.
-- [Obituaries](https://foxvalleydailydigest.com/obituaries/): recent obituaries for Batavia, Geneva and St. Charles residents (name, age, town, date of passing, visitation and service times) with links to each funeral home's full obituary
 - [Visiting the Fox Valley](https://foxvalleydailydigest.com/visit/)
 - [Around the Valley](https://foxvalleydailydigest.com/around-the-valley/): 10–15 minute ambient video tours of Batavia, Geneva, and St. Charles — the river, parks, birds, and downtown streets, often without narration.
 - [Weekend newsletter](https://foxvalleydailydigest.com/newsletter.html)
@@ -33,7 +32,6 @@
 
 ## Daily sections
 - [Impacts to Daily Life](https://foxvalleydailydigest.com/sections/impacts.html): Road construction, closed roads, school alerts, gas prices, weather, airport delays, travel advisories, and bike path updates.
-- [Fox Valley School Sports](https://foxvalleydailydigest.com/sports/): schedules, meets, tournaments, results and live fan scores for every team at Batavia, Geneva and St. Charles public schools.
 - [School Happenings](https://foxvalleydailydigest.com/sections/schools.html): News and events from Tri-City schools — sports, band, theater, cheer, dance, clubs, field trips, academic awards, and nearby schools that serve local families.
 - [City Business](https://foxvalleydailydigest.com/sections/city-business.html): City council and board meetings, newly approved businesses and housing, and other official projects now starting or on the way in Batavia, Geneva, and St. Charles.
 - [City Events](https://foxvalleydailydigest.com/sections/city-events.html): Community parties, festivals, and parades, plus events hosted by the cities, local businesses, and the military, police, and fire departments in all three towns.
@@ -52,16 +50,16 @@
 - [Sitemap](https://foxvalleydailydigest.com/sitemap.xml)
 
 ## Latest stories
-- [Youth Services Is Open Upstairs!](https://foxvalleydailydigest.com/news/2026/12/05/youth-services-is-open-upstairs/): Batavia, Tuesday, Dec. 22, 2026
-- [Serve Your Community as a Batavia Public Library Trustee](https://foxvalleydailydigest.com/news/2026/12/05/serve-your-community-as-a-batavia-public-library-trustee/): Batavia, Tuesday, Dec. 22, 2026
-- [GHS Athletic Hall of Fame Announces Class of 2027 Inductees](https://foxvalleydailydigest.com/news/2026/12/18/ghs-athletic-hall-of-fame-announces-class-of-2027-inductees/): Geneva, Tuesday, Dec. 22, 2026
-- [Committee Of The Whole](https://foxvalleydailydigest.com/news/2026/12/21/committee-of-the-whole/): Geneva, Tuesday, Dec. 22, 2026
-- [Cody Rader returns to form, Geneva rolls over Johnsburg at Hinkle Holiday Classic](https://foxvalleydailydigest.com/news/2026/12/22/cody-rader-returns-to-form-geneva-rolls-over-johnsburg-at-hinkle/): Geneva, Tuesday, Dec. 22, 2026
-- [Closed: Staff In-Service](https://foxvalleydailydigest.com/news/2026/12/18/closed-staff-in-service/): Geneva, Tuesday, Dec. 22, 2026
-- [Closed: New Year’s Day](https://foxvalleydailydigest.com/news/2026/12/05/closed-new-years-day-a1e315/): St. Charles, Tuesday, Dec. 22, 2026
-- [Closed: New Year's Eve (close at 1 p.m.)](https://foxvalleydailydigest.com/news/2026/12/05/closed-new-years-eve-close-at-1-p-m/): Geneva, Tuesday, Dec. 22, 2026
-- [Closed: New Year's Day](https://foxvalleydailydigest.com/news/2026/12/05/closed-new-years-day/): Geneva, Tuesday, Dec. 22, 2026
-- [Closed: Christmas Eve](https://foxvalleydailydigest.com/news/2026/12/05/closed-christmas-eve/): Geneva, Tuesday, Dec. 22, 2026
+- [Youth Services Is Open Upstairs!](https://foxvalleydailydigest.com/news/2026/12/05/youth-services-is-open-upstairs/): Batavia, Wednesday, Dec. 23, 2026
+- [Youth Commission meeting (Jan. 5)](https://foxvalleydailydigest.com/news/2026/12/23/youth-commission-meeting-jan-5/): St. Charles, Wednesday, Dec. 23, 2026
+- [Serve Your Community as a Batavia Public Library Trustee](https://foxvalleydailydigest.com/news/2026/12/05/serve-your-community-as-a-batavia-public-library-trustee/): Batavia, Wednesday, Dec. 23, 2026
+- [Plan Commission meeting (Jan. 5)](https://foxvalleydailydigest.com/news/2026/12/23/plan-commission-meeting-jan-5/): St. Charles, Wednesday, Dec. 23, 2026
+- [Natural Resources Committee](https://foxvalleydailydigest.com/news/2026/12/23/natural-resources-committee/): Geneva, Wednesday, Dec. 23, 2026
+- [Historic Preservation Commission meeting (Jan. 6)](https://foxvalleydailydigest.com/news/2026/12/23/historic-preservation-commission-meeting-jan-6/): St. Charles, Wednesday, Dec. 23, 2026
+- [GHS Athletic Hall of Fame Announces Class of 2027 Inductees](https://foxvalleydailydigest.com/news/2026/12/18/ghs-athletic-hall-of-fame-announces-class-of-2027-inductees/): Geneva, Wednesday, Dec. 23, 2026
+- [David Udoiwod turns defense into offense, steers Geneva past Cary-Grove at Hinkle Holiday Classic](https://foxvalleydailydigest.com/news/2026/12/23/david-udoiwod-turns-defense-into-offense-steers-geneva-past-cary-grove/): Geneva, Wednesday, Dec. 23, 2026
+- [Committee of the Whole meeting (Jan. 4)](https://foxvalleydailydigest.com/news/2026/12/23/committee-of-the-whole-meeting-jan-4/): St. Charles, Wednesday, Dec. 23, 2026
+- [Committee Of The Whole](https://foxvalleydailydigest.com/news/2026/12/21/committee-of-the-whole/): Geneva, Wednesday, Dec. 23, 2026
 
 ## Coming up
 - [Recycle Your Old Holiday Lights In Geneva](https://foxvalleydailydigest.com/events/recycle-your-old-holiday-lights-in-geneva/): Geneva, Monday, Nov. 16, 2026 – Friday, Jan. 15, 2027
