@@ -426,6 +426,242 @@ function ctr_screen(PDO $pdo, array $p): array {
     return array_values(array_unique($why));
 }
 
+/* ---------------- capitalization / grammar formatting (display only; never used for screening) ---------------- */
+
+const CTR_FMT_ACR = [
+    'llc' => 'LLC', 'lp' => 'LP', 'llp' => 'LLP', 'pllc' => 'PLLC', 'pc' => 'PC', 'pa' => 'PA',
+    'hvac' => 'HVAC', 'ac' => 'AC', 'usa' => 'USA', 'us' => 'US', 'il' => 'IL',
+    'ii' => 'II', 'iii' => 'III', 'iv' => 'IV', 'dba' => 'DBA', 'dj' => 'DJ', 'rv' => 'RV', 'it' => 'IT',
+    'seo' => 'SEO', 'led' => 'LED', 'tv' => 'TV', 'bbq' => 'BBQ',
+];
+const CTR_FMT_DOTTED = ['inc' => 'Inc.', 'incorporated' => 'Inc.', 'co' => 'Co.', 'corp' => 'Corp.', 'ltd' => 'Ltd.'];
+const CTR_FMT_APOS = "'\x{2019}";
+
+function ctr_fmt_letters(string $w): string {
+    return preg_replace('/[^\p{L}]/u', '', $w) ?? '';
+}
+
+function ctr_fmt_cap_first(string $p): string {
+    $lower = mb_strtolower($p);
+    if (preg_match('/^([^\p{L}]*)(\p{L})(.*)$/us', $lower, $m)) {
+        return $m[1] . mb_strtoupper($m[2]) . $m[3];
+    }
+    return $p;
+}
+
+/** Capitalize one piece of a word (between - / & separators). */
+function ctr_fmt_piece(string $p): string {
+    if ($p === '') {
+        return $p;
+    }
+    $low = mb_strtolower($p);
+    $core = rtrim($low, '.');
+    if (isset(CTR_FMT_ACR[$core])) {
+        return CTR_FMT_ACR[$core] . (str_ends_with($low, '.') && $core !== $low ? '.' : '');
+    }
+    if (isset(CTR_FMT_DOTTED[$core]) && (str_ends_with($low, '.') || $core === 'inc' || $core === 'incorporated')) {
+        return CTR_FMT_DOTTED[$core];
+    }
+    $L = ctr_fmt_letters($p);
+    if ($L === '') {
+        return $p;
+    }
+    if (preg_match('/[' . CTR_FMT_APOS . ']/u', $p)) {
+        return ctr_fmt_apostrophe($p);
+    }
+    $Lu = mb_strtoupper($L);
+    $Ll = mb_strtolower($L);
+    if (($L === $Ll || $L === $Lu) && mb_strlen($L) >= 4 && mb_substr($Ll, 0, 2) === 'mc' && mb_substr($Ll, 2) !== 's') {
+        return 'Mc' . mb_strtoupper(mb_substr($L, 2, 1)) . mb_strtolower(mb_substr($L, 3)) . (str_ends_with($p, '.') ? '.' : '');
+    }
+    // intentional mixed case (McDonald, iPhone, eBay, ProLine, iFix) -> keep as typed
+    $rest = mb_substr($L, 1);
+    if ($rest !== mb_strtolower($rest) && $L !== $Lu) {
+        return $p;
+    }
+    if ($L === $Lu && mb_strlen($L) <= 3) {
+        return $p; // short unknown acronym
+    }
+    if ($L === $Ll || $L === $Lu || mb_substr($L, 0, 1) === mb_strtolower(mb_substr($L, 0, 1))) {
+        return ctr_fmt_cap_first($p);
+    }
+    return $p;
+}
+
+function ctr_fmt_apostrophe(string $p): string {
+    $parts = preg_split('/([' . CTR_FMT_APOS . '])/u', $p, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [$p];
+    $out = [];
+    $n = count($parts);
+    foreach ($parts as $i => $seg) {
+        if ($seg === "'" || $seg === "\u{2019}") {
+            $out[] = $seg;
+            continue;
+        }
+        if ($i > 0 && mb_strlen(ctr_fmt_letters($seg)) === 1 && mb_strlen(ctr_fmt_letters($parts[$i - 2])) > 1) {
+            $out[] = mb_strtolower($seg); // rock 'n' roll style
+            continue;
+        }
+        $piece = ctr_fmt_piece($seg);
+        if ($i > 0 && mb_strlen(ctr_fmt_letters($seg)) > 1 && ctr_fmt_letters($parts[$i - 2]) !== '') {
+            // O'Brien style: letter right after the apostrophe is capitalized
+            if (preg_match('/^([^\p{L}]*)(\p{L})(.*)$/us', $piece, $m)) {
+                $piece = $m[1] . mb_strtoupper($m[2]) . $m[3];
+            }
+        }
+        $out[] = $piece;
+    }
+    $res = implode('', $out);
+    return preg_replace('/([' . CTR_FMT_APOS . '])S$/u', '$1s', $res) ?? $res; // possessive
+}
+
+/** Business name: trim/collapse spaces, fix spacing around punctuation, capitalize each word (acronyms kept). */
+function ctr_format_business_name(string $name): string {
+    $s = trim(preg_replace('/\s+/u', ' ', $name) ?? $name);
+    $s = preg_replace('/\s+([,.;:!?])/u', '$1', $s) ?? $s;
+    $s = preg_replace('/,(?=[^\s\d])/u', ', ', $s) ?? $s;
+    if (preg_match('/\s&|&\s/', $s)) {
+        $s = preg_replace('/\s*&\s*/', ' & ', $s) ?? $s;
+    }
+    $s = trim(preg_replace('/\s+/u', ' ', $s) ?? $s);
+    if ($s === '') {
+        return $s;
+    }
+    $words = explode(' ', $s);
+    $res = [];
+    $last = count($words) - 1;
+    foreach ($words as $wi => $w) {
+        $wl = mb_strtolower($w);
+        if ($wi > 0 && preg_match('/^[' . CTR_FMT_APOS . ']?\p{L}[' . CTR_FMT_APOS . ']$/u', $w) && mb_strtolower(trim($w, "'\u{2019}")) !== 'i') {
+            $res[] = mb_strtolower($w);
+            continue;
+        }
+        if ($w === 'THE') {
+            $res[] = 'The';
+            continue;
+        }
+        if ($wl === 'co' && $wi === $last && $wi > 0) {
+            $res[] = 'Co.';
+            continue;
+        }
+        if (in_array($wl, ['inc.', 'co.', 'corp.', 'ltd.'], true) || $wl === 'inc' || $wl === 'incorporated') {
+            $res[] = CTR_FMT_DOTTED[rtrim($wl, '.')];
+            continue;
+        }
+        if ($wl === 'a/c') {
+            $res[] = 'A/C';
+            continue;
+        }
+        $L = ctr_fmt_letters($w);
+        $Lu = mb_strtoupper($L);
+        $rest = mb_substr($L, 1);
+        $mixed = $L !== '' && $rest !== mb_strtolower($rest) && $L !== $Lu;
+        $pieces = preg_split('/([\-\/&])/u', $w, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [$w];
+        $out = [];
+        foreach ($pieces as $pc) {
+            if ($pc === '-' || $pc === '/' || $pc === '&') {
+                $out[] = $pc;
+            } elseif ($mixed && !isset(CTR_FMT_ACR[rtrim(mb_strtolower($pc), '.')])) {
+                $out[] = $pc;
+            } else {
+                $out[] = ctr_fmt_piece($pc);
+            }
+        }
+        $res[] = implode('', $out);
+    }
+    return implode(' ', $res);
+}
+
+const CTR_FMT_NO_CAP_AFTER = ['vs', 'e.g', 'i.e', 'etc', 'a.m', 'p.m'];
+const CTR_FMT_ABBR = ['st', 'mr', 'mrs', 'ms', 'dr', 'inc', 'co', 'corp', 'ltd', 'vs', 'jr', 'sr', 'no', 'ave', 'rd', 'etc', 'mt', 'ft'];
+
+function ctr_fmt_word_before(string $s, int $dot): string {
+    $j = $dot;
+    while ($j > 0) {
+        $ch = mb_substr($s, $j - 1, 1);
+        if (preg_match('/^\p{L}$/u', $ch) || $ch === '.') {
+            $j--;
+        } else {
+            break;
+        }
+    }
+    return mb_strtolower(mb_substr($s, $j, $dot - $j));
+}
+
+/** Description: spacing, sentence capitalization, pronoun I, trailing period for prose (lists left alone). */
+function ctr_format_description(string $text): string {
+    $s = trim(preg_replace('/\s+/u', ' ', $text) ?? $text);
+    if ($s === '') {
+        return $s;
+    }
+    $s = preg_replace('/\s+([,.;:!?])/u', '$1', $s) ?? $s;
+    $s = preg_replace('/([,;:!?])(?=\p{L})/u', '$1 ', $s) ?? $s;
+    $tld = '(?:com|net|org|biz|info|us|io|co)';
+    $s = preg_replace_callback('/(?<![\d.])\.(?=\p{Lu})/u', function (array $m) use ($s, $tld): string {
+        $i = mb_strlen(substr($s, 0, $m[0][1]));
+        $w = ctr_fmt_word_before($s, $i);
+        $rest = mb_substr($s, $i + 1);
+        if (str_contains($w, '.') || $w === 'www' || preg_match('/^[\p{L}\p{N}-]+\.' . $tld . '\b/iu', $rest)) {
+            return '.';
+        }
+        return '. ';
+    }, $s, -1, $cnt, PREG_OFFSET_CAPTURE) ?? $s;
+    $s = preg_replace_callback('/(?<![\d.])\.(?=\p{Ll})/u', function (array $m) use ($s, $tld): string {
+        $i = mb_strlen(substr($s, 0, $m[0][1]));
+        $w = ctr_fmt_word_before($s, $i);
+        $rest = mb_substr($s, $i + 1);
+        if (str_contains($w, '.') || preg_match('/^[\p{L}\p{N}-]+\.' . $tld . '\b/iu', $rest) || preg_match('/^(?:com|net|org|biz|info|io)\b/iu', $rest)) {
+            return '.';
+        }
+        if (mb_strlen($w) >= 4 && !in_array($w, CTR_FMT_ABBR, true)) {
+            return '. ';
+        }
+        return '.';
+    }, $s, -1, $cnt, PREG_OFFSET_CAPTURE) ?? $s;
+    // pronoun I
+    $s = preg_replace('/(?<![\w\'\x{2019}@.])i(?![\w@])/u', 'I', $s) ?? $s;
+    $s = preg_replace_callback('/(?<![\w\'\x{2019}@.])i([' . CTR_FMT_APOS . '](?:m|ve|ll|d))(?!\w)/u', fn(array $m): string => 'I' . $m[1], $s) ?? $s;
+    // sentence starts
+    $chars = preg_split('//u', $s, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+    $n = count($chars);
+    $k = 0;
+    while ($k < $n && !preg_match('/^\p{L}$/u', $chars[$k])) {
+        if (preg_match('/^\p{N}$/u', $chars[$k])) {
+            $k = $n;
+            break;
+        }
+        $k++;
+    }
+    if ($k < $n) {
+        $chars[$k] = mb_strtoupper($chars[$k]);
+    }
+    for ($i = 0; $i < $n - 1; $i++) {
+        if (in_array($chars[$i], ['.', '!', '?'], true) && $i + 1 < $n && $chars[$i + 1] === ' ') {
+            $j = $i + 1;
+            while ($j < $n && $chars[$j] === ' ') {
+                $j++;
+            }
+            if ($j < $n && preg_match('/^\p{Ll}$/u', $chars[$j])) {
+                if ($chars[$i] === '.' && in_array(ctr_fmt_word_before($s, $i), CTR_FMT_NO_CAP_AFTER, true)) {
+                    continue;
+                }
+                $chars[$j] = mb_strtoupper($chars[$j]);
+            }
+        }
+    }
+    $s = implode('', $chars);
+    // trailing period for prose; comma-separated lists are left alone
+    if ($s !== '' && !in_array(mb_substr($s, -1), ['.', '!', '?', ':', ',', ';'], true) && preg_match('/[\p{L}\p{N})]$/u', $s)) {
+        $endsSentence = (bool)preg_match('/[.!?]["\x{201D}\')\]]?\s/u', $s);
+        $commas = substr_count($s, ',');
+        $isList = $commas >= 2 && !$endsSentence;
+        $words = count(preg_split('/\s+/u', $s) ?: []);
+        if (!$isList && ($words >= 4 || $endsSentence)) {
+            $s .= '.';
+        }
+    }
+    return $s;
+}
+
 /* ---------------- public rows + feed ---------------- */
 
 function ctr_trade_list(string $csv): array {
@@ -455,10 +691,10 @@ function ctr_public_row(array $r): array {
     $google = (string)($r['google_url'] ?? '');
     return [
         'id' => (int)$r['id'],
-        'name' => nb_strip_contacts((string)$r['business_name']),
+        'name' => ctr_format_business_name(nb_strip_contacts((string)$r['business_name'])),
         'city' => (string)$r['city'],
         'trades' => ctr_trade_list((string)$r['trades']),
-        'description' => nb_strip_contacts((string)$r['description']),
+        'description' => ctr_format_description(nb_strip_contacts((string)$r['description'])),
         'year' => (int)$r['year_established'],
         'licensed' => (int)$r['licensed'] === 1,
         'phone' => $show ? (string)($r['phone'] ?? '') : '',

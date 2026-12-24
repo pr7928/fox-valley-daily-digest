@@ -181,6 +181,13 @@
    "cheapest_name": "Costco",
    "cheapest_address": "221 S Randall Rd, St. Charles",
    "avg_cheapest10": 3.484
+  },
+  "2026-12-24": {
+   "aaa_chicago": 3.648,
+   "cheapest": 3.28,
+   "cheapest_name": "Casey's",
+   "cheapest_address": "2074 Main St, Batavia",
+   "avg_cheapest10": 3.436
   }
  }
 }

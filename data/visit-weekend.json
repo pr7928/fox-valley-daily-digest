@@ -1,7 +1,7 @@
 {
   "friday": "2026-12-25",
   "range": "Dec. 25–27, 2026",
-  "generated": "2026-12-23T04:24:07.547611-06:00",
+  "generated": "2026-12-24T04:22:15.784233-06:00",
   "cutoff": false,
   "sources": [
     {
@@ -139,17 +139,6 @@
     ],
     "Geneva": [
       {
-        "title": "Puzzle Day (All Ages)",
-        "url": "https://gpld.org/event/17668441",
-        "venue": "Geneva Public Library · Quiet Corner",
-        "date": "2026-12-23",
-        "dates": [
-          "2026-12-23"
-        ],
-        "when": "Wed 1:00 PM",
-        "kind": "upcoming"
-      },
-      {
         "title": "Christmas Holiday - City Offices Closed",
         "url": "https://www.geneva.il.us/Calendar.aspx?EID=4091",
         "venue": "Geneva, IL 60134",
@@ -183,6 +172,17 @@
         "kind": "upcoming"
       },
       {
+        "title": "Puzzle Day (All Ages)",
+        "url": "https://gpld.org/event/17668442",
+        "venue": "Geneva Public Library · Quiet Corner",
+        "date": "2026-12-29",
+        "dates": [
+          "2026-12-29"
+        ],
+        "when": "Tue 1:00 PM",
+        "kind": "upcoming"
+      },
+      {
         "title": "America 250 — John Adams: A Lawyer in Adversity (Adults)",
         "url": "https://gpld.org/event/17430377",
         "venue": "Geneva Public Library · Meeting Room",
@@ -195,28 +195,6 @@
       }
     ],
     "St. Charles": [
-      {
-        "title": "Puzzle Palooza (Families)",
-        "url": "https://scpld.libnet.info/event/17449308",
-        "venue": "St. Charles Public Library · Helen Gale Room",
-        "date": "2026-12-23",
-        "dates": [
-          "2026-12-23"
-        ],
-        "when": "Wed 10:00 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Seek and Find Challenge (Families)",
-        "url": "https://scpld.libnet.info/event/17295494",
-        "venue": "St. Charles Public Library · Youth Services",
-        "date": "2026-12-23",
-        "dates": [
-          "2026-12-23"
-        ],
-        "when": "Wed 5:00 PM",
-        "kind": "upcoming"
-      },
       {
         "title": "Board Games (Families)",
         "url": "https://scpld.libnet.info/event/17278132",
@@ -248,6 +226,28 @@
           "2026-12-28"
         ],
         "when": "Mon 2:00 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Murder Mystery Party @ St Charles Public Library",
+        "url": "https://www.bataviapl.org/event/murder-mystery-party-st-charles-public-library-11203",
+        "venue": "St. Charles Public Library · Offsite",
+        "date": "2026-12-28",
+        "dates": [
+          "2026-12-28"
+        ],
+        "when": "Mon 2:00 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Special Board Meeting",
+        "url": "https://scpld.libnet.info/event/18217883",
+        "venue": "St. Charles Public Library · Bisbee Conference Room",
+        "date": "2026-12-28",
+        "dates": [
+          "2026-12-28"
+        ],
+        "when": "Mon 4:00 PM",
         "kind": "upcoming"
       }
     ]

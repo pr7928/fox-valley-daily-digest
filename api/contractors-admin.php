@@ -2,7 +2,7 @@
 /**
  * Token-protected moderation hook for Local Contractors listings.
  * Used by fox-valley-digest/contractors.py (CLI and daily build). Sends no email.
- * Actions: export, published, set_status, refresh, purge_test.
+ * Actions: export, published, set_status, set_name, refresh, purge_test.
  */
 declare(strict_types=1);
 require __DIR__ . '/contractors-lib.php';
@@ -83,6 +83,25 @@ if ($action === 'set_status') {
     }
     $live = ctr_write_json($pdo);
     poll_json(['ok' => $found, 'id' => $id, 'status' => $status, 'live' => $live, 'error' => $found ? null : 'not found']);
+}
+
+if ($action === 'set_name') {
+    $id = (int)($body['id'] ?? 0);
+    $rawName = submit_clean((string)($body['business_name'] ?? $body['name'] ?? ''), 120);
+    if ($id <= 0 || $rawName === '') {
+        poll_json(['ok' => false, 'error' => 'id and business_name required'], 400);
+    }
+    $fmtName = ctr_format_business_name($rawName);
+    $nameKey = submit_title_key($fmtName);
+    $chk = $pdo->prepare('SELECT COUNT(*) FROM contractor_posts WHERE id = ?');
+    $chk->execute([$id]);
+    if (!(bool)$chk->fetchColumn()) {
+        poll_json(['ok' => false, 'id' => $id, 'error' => 'not found'], 404);
+    }
+    $stmt = $pdo->prepare('UPDATE contractor_posts SET business_name = ?, name_key = ? WHERE id = ?');
+    $stmt->execute([$fmtName, $nameKey, $id]);
+    $live = ctr_write_json($pdo);
+    poll_json(['ok' => true, 'id' => $id, 'business_name' => $fmtName, 'name_key' => $nameKey, 'live' => $live]);
 }
 
 if ($action === 'bbb_pending') {

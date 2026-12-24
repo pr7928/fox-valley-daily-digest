@@ -172,7 +172,32 @@ try {
     if ((int)$dup->fetchColumn() > 0) {
         ctr_done(true, 'held', $heldMsg);
     }
+    // Screen the text exactly as submitted (all existing screening rules unchanged)...
     $reasons = ctr_screen($pdo, $post);
+    // ...then also screen the formatted text, so formatting can never let anything slip past the screen.
+    $fmtName = $name;
+    $fmtDesc = $desc;
+    try {
+        $fmtName = ctr_format_business_name($name);
+        $fmtDesc = ctr_format_description($desc);
+        if ($fmtName === '' || mb_strlen($fmtName) > 100) {
+            $fmtName = $name;
+        }
+        if (mb_strlen($fmtDesc) > CTR_DESC_MAX + 1 || mb_strlen($fmtDesc) < CTR_DESC_MIN) {
+            $fmtDesc = $desc;
+        }
+        if ($fmtName !== $name || $fmtDesc !== $desc) {
+            $fmtPost = $post;
+            $fmtPost['business_name'] = $fmtName;
+            $fmtPost['description'] = $fmtDesc;
+            $reasons = array_values(array_unique(array_merge($reasons, ctr_screen($pdo, $fmtPost))));
+        }
+    } catch (Throwable $e) {
+        error_log('contractors formatting skipped: ' . get_class($e));
+        $fmtName = $name;
+        $fmtDesc = $desc;
+        $reasons[] = 'screening error';
+    }
     $status = $reasons ? 'held' : 'published';
     if ($badLinks) {
         $reasons[] = 'submitted ' . implode(' | ', $badLinks);
@@ -180,7 +205,7 @@ try {
     $isTest = nb_is_test($name) ? 1 : 0;
     $stmt = $pdo->prepare('INSERT INTO contractor_posts (business_name, name_key, contact_name, city, trades, description, year_established, licensed, phone, website, show_contact, email, yelp_url, google_url, bbb_submitted_url, ip_hash, status, hold_reason, is_test) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
     $stmt->execute([
-        $name, $post['name_key'], $ownerPublic, $city, implode(',', $trades), $desc, $year, $licensed,
+        $fmtName, $post['name_key'], $ownerPublic, $city, implode(',', $trades), $fmtDesc, $year, $licensed,
         $phone !== '' ? $phone : null, $site !== '' ? $site : null, $show, $email,
         $yelp !== '' ? $yelp : null, $google !== '' ? $google : null, $bbbSubmitted !== '' ? $bbbSubmitted : null,
         $ipHash, $status, $reasons ? mb_substr(implode(', ', $reasons), 0, 250) : null, $isTest,

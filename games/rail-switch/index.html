@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rail Switch · Games · Fox Valley Daily Digest</title>
+  <meta name="description" content="Lay tracks and flip brass switches across the Fox River Valley so numbered train cars couple to the depot in exact order. A daily spatial logic puzzle for Batavia, Geneva, and St. Charles.">
+  <link rel="canonical" href="https://foxvalleydailydigest.com/games/rail-switch/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rail Switch · Fox Valley Daily Digest">
+  <meta property="og:description" content="Lay tracks and flip brass switches across the Fox River Valley so numbered train cars couple to the depot in exact order.">
+  <meta property="og:url" content="https://foxvalleydailydigest.com/games/rail-switch/">
+  <meta property="og:image" content="https://foxvalleydailydigest.com/images/games/rail-switch-banner.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B3D5C'/%3E%3Cpath d='M5 21h22M5 11h10c4 0 5 10 12 10' fill='none' stroke='%23C9A227' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="rail-switch.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
+  </script>
+  <link rel="alternate" type="application/rss+xml" title="Fox Valley Daily Digest news" href="https://foxvalleydailydigest.com/feed.xml"><link rel="alternate" type="text/calendar" title="Fox Valley Daily Digest events" href="https://foxvalleydailydigest.com/events.ics">
+  <script type="application/ld+json" data-fv="org">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://foxvalleydailydigest.com/#organization","name":"Fox Valley Daily Digest","url":"https://foxvalleydailydigest.com/","logo":{"@type":"ImageObject","url":"https://foxvalleydailydigest.com/images/icon-512.png","width":512,"height":512},"email":"feedback@foxvalleydailydigest.com","areaServed":[{"@type":"City","name":"Batavia, Illinois"},{"@type":"City","name":"Geneva, Illinois"},{"@type":"City","name":"St. Charles, Illinois"}],"description":"An independent daily briefing for Batavia, Geneva, and St. Charles, Illinois."},{"@type":"WebSite","@id":"https://foxvalleydailydigest.com/#website","url":"https://foxvalleydailydigest.com/","name":"Fox Valley Daily Digest","publisher":{"@id":"https://foxvalleydailydigest.com/#organization"},"inLanguage":"en-US","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://foxvalleydailydigest.com/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to game board</a>
+
+  <header class="rs-header">
+    <div class="rs-header__inner">
+      <div class="rs-brand">
+        <a class="rs-brand__back" href="../" aria-label="Back to Fox Valley Daily Digest Games">
+          <svg class="rs-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+          <span>Games</span>
+        </a>
+        <span class="rs-brand__sep" aria-hidden="true"></span>
+        <div class="rs-brand__titles">
+          <span class="rs-brand__kicker">Fox Valley Daily Digest</span>
+          <h1 class="rs-brand__name">Rail Switch</h1>
+        </div>
+      </div>
+
+      <div class="rs-header__actions">
+        <button type="button" class="rs-pill-btn rs-pill-btn--daily" id="btn-daily-header">
+          <svg class="rs-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <path d="M16 3v4M8 3v4M3 10h18"/>
+          </svg>
+          <span id="daily-header-label"><span class="rs-daily-label--full">Daily Route</span><span class="rs-daily-label--short" aria-hidden="true">Daily</span></span>
+        </button>
+
+        <button type="button" class="rs-icon-btn" id="btn-sound" aria-label="Toggle sound effects" aria-pressed="false" title="Sound effects (muted)">
+          <svg class="rs-ico rs-ico--sound-off" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+            <path d="M22 9l-6 6M16 9l6 6"/>
+          </svg>
+          <svg class="rs-ico rs-ico--sound-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path d="M18.5 5.5a9 9 0 0 1 0 13"/>
+          </svg>
+        </button>
+
+        <button type="button" class="rs-icon-btn" id="btn-help" aria-label="How to play" title="How to play">
+          <svg class="rs-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M9.5 9.5a2.5 2.5 0 0 1 4.8.8c0 1.6-2.3 2-2.3 3.4"/>
+            <path d="M12 17.2h.01"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="rs-main">
+    <div class="rs-workspace">
+      <!-- LEFT / PRIMARY PLAYFIELD -->
+      <section class="rs-stage" aria-label="Rail Switch puzzle board">
+        <div class="rs-level-bar">
+          <div class="rs-level-bar__meta">
+            <span class="rs-tier-tag" id="level-tier-tag">Riverfront</span>
+            <h2 class="rs-level-bar__title" id="level-title">01 · Batavia Siding</h2>
+            <span class="rs-daily-badge" id="daily-active-badge" hidden>Daily Route</span>
+          </div>
+          <div class="rs-level-bar__stats">
+            <div class="rs-budget-pill" id="budget-pill" aria-live="polite">
+              <svg class="rs-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16M4 17h16M7 5v14M12 5v14M17 5v14"/>
+              </svg>
+              <span>Tracks: <strong id="tracks-used">0</strong> / <span id="tracks-budget">6</span></span>
+            </div>
+            <div class="rs-progress-pill" id="overall-progress-pill">
+              <span id="solved-count">0</span>/16 Solved
+            </div>
+          </div>
+        </div>
+
+        <p class="rs-level-subtitle" id="level-subtitle">Connect both cars to the depot so Car 1 arrives ahead of Car 2.</p>
+
+        <!-- FOX RIVER MEADOW DIORAMA BOARD -->
+        <div class="rs-diorama" id="diorama">
+          <picture class="rs-diorama__bg">
+            <source srcset="../../images/games/rail-switch-backdrop.webp" type="image/webp">
+            <img src="../../images/games/rail-switch-backdrop.jpg" alt="Sunlit Fox River Valley meadow and limestone bridge backdrop" width="1280" height="720">
+          </picture>
+          <div class="rs-board-frame">
+            <svg id="rail-svg" class="rs-svg" role="application" aria-label="Rail Switch interactive track grid"></svg>
+          </div>
+        </div>
+
+        <!-- ACTION CONTROLS -->
+        <div class="rs-controls">
+          <div class="rs-controls__primary">
+            <button type="button" class="rs-btn rs-btn--run" id="btn-run">
+              <svg class="rs-ico rs-ico--play" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="6,4 20,12 6,20"/>
+              </svg>
+              <svg class="rs-ico rs-ico--stop" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="6" y="6" width="12" height="12" rx="1.5"/>
+              </svg>
+              <span id="btn-run-label">Run Train</span>
+            </button>
+
+            <button type="button" class="rs-btn rs-btn--secondary" id="btn-step" title="Advance simulation by one beat">
+              <svg class="rs-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="5,5 15,12 5,19"/>
+                <line x1="18" y1="5" x2="18" y2="19"/>
+              </svg>
+              <span>Step</span>
+            </button>
+          </div>
+
+          <div class="rs-controls__edit">
+            <button type="button" class="rs-btn rs-btn--ghost" id="btn-undo" title="Undo (Ctrl+Z)" disabled>
+              <svg class="rs-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 14L4 9l5-5"/>
+                <path d="M20 20v-6a5 5 0 0 0-5-5H4"/>
+              </svg>
+              <span>Undo</span>
+            </button>
+            <button type="button" class="rs-btn rs-btn--ghost" id="btn-redo" title="Redo (Ctrl+Y)" disabled>
+              <svg class="rs-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 14l5-5-5-5"/>
+                <path d="M4 20v-6a5 5 0 0 1 5-5h11"/>
+              </svg>
+              <span>Redo</span>
+            </button>
+            <button type="button" class="rs-btn rs-btn--ghost" id="btn-clear" title="Clear editable tracks">
+              <svg class="rs-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18"/>
+                <path d="M8 6V4h8v2"/>
+                <path d="M6 6l1 14h10l1-14"/>
+              </svg>
+              <span>Clear</span>
+            </button>
+            <button type="button" class="rs-btn rs-btn--hint" id="btn-hint" title="Reveal one track piece or switch direction">
+              <svg class="rs-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 18h6"/>
+                <path d="M10 21h4"/>
+                <path d="M12 3a6 6 0 0 0-3.5 10.9c.7.5 1 1.2 1 2.1h5c0-.9.3-1.6 1-2.1A6 6 0 0 0 12 3z"/>
+              </svg>
+              <span>Hint</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- FEEDBACK / STATUS STRIP -->
+        <div class="rs-status" id="status-banner" role="status" aria-live="polite" data-tone="neutral">
+          <span class="rs-status__dot" aria-hidden="true"></span>
+          <p class="rs-status__text" id="status-text">Drag across cells to lay curves and straights, click a track to rotate, or right-click to erase.</p>
+        </div>
+      </section>
+
+      <!-- RIGHT RAIL: TOOLS, LEGEND & ROUTE SELECTOR -->
+      <aside class="rs-sidebar" aria-label="Tools and route directory">
+        <!-- TOOL TRAY -->
+        <div class="rs-card">
+          <div class="rs-card__head">
+            <h3 class="rs-card__title">Track Tools</h3>
+            <span class="rs-card__sub" id="remaining-label">6 left</span>
+          </div>
+
+          <div class="rs-tool-row" role="radiogroup" aria-label="Active placement tool">
+            <button type="button" class="rs-tool-btn is-active" data-tool="auto" aria-checked="true" role="radio">
+              <svg class="rs-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 17c4 0 5-10 16-10"/>
+                <path d="M4 13h3M17 7h3"/>
+                <circle cx="12" cy="12" r="2"/>
+              </svg>
+              <span>Lay Track</span>
+            </button>
+            <button type="button" class="rs-tool-btn" data-tool="erase" aria-checked="false" role="radio">
+              <svg class="rs-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 4l5 5-9.5 9.5a2 2 0 0 1-1.4.6H6l-3-3 13-12.1z"/>
+                <path d="M12 19h9"/>
+              </svg>
+              <span>Erase</span>
+            </button>
+          </div>
+
+          <div class="rs-piece-palette" aria-label="Direct track piece selector">
+            <button type="button" class="rs-piece-btn" data-piece="WE" title="Straight East-West">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><line x1="2" y1="18" x2="34" y2="18"/></svg>
+            </button>
+            <button type="button" class="rs-piece-btn" data-piece="NS" title="Straight North-South">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><line x1="18" y1="2" x2="18" y2="34"/></svg>
+            </button>
+            <button type="button" class="rs-piece-btn" data-piece="NE" title="Curve North-East">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2 Q18 18 34 18"/></svg>
+            </button>
+            <button type="button" class="rs-piece-btn" data-piece="ES" title="Curve East-South">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M34 18 Q18 18 18 34"/></svg>
+            </button>
+            <button type="button" class="rs-piece-btn" data-piece="SW" title="Curve South-West">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 34 Q18 18 2 18"/></svg>
+            </button>
+            <button type="button" class="rs-piece-btn" data-piece="WN" title="Curve West-North">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 18 Q18 18 18 2"/></svg>
+            </button>
+          </div>
+
+          <p class="rs-tool-tip">Click-drag across cells to auto-connect rails, or click any placed track to rotate.</p>
+        </div>
+
+        <!-- ROUTE DIRECTORY -->
+        <div class="rs-card rs-card--routes">
+          <div class="rs-card__head">
+            <h3 class="rs-card__title">Route Directory</h3>
+            <span class="rs-card__sub" id="daily-date-label">Central</span>
+          </div>
+
+          <div class="rs-tier-tabs" role="tablist" aria-label="Difficulty tiers">
+            <button type="button" class="rs-tier-tab is-active" data-tier="riverfront" role="tab" aria-selected="true">Riverfront</button>
+            <button type="button" class="rs-tier-tab" data-tier="switchyard" role="tab" aria-selected="false">Switchyard</button>
+            <button type="button" class="rs-tier-tab" data-tier="express" role="tab" aria-selected="false">Express</button>
+          </div>
+
+          <div class="rs-level-list" id="level-list" role="list"></div>
+        </div>
+
+        <!-- COMPACT FIELD GUIDE -->
+        <div class="rs-card rs-card--legend">
+          <h3 class="rs-card__title">Yard Key</h3>
+          <ul class="rs-legend">
+            <li>
+              <span class="rs-legend__swatch rs-legend__swatch--car1">1</span>
+              <span>Cars couple in order: <strong>1 &rarr; 2 &rarr; 3</strong></span>
+            </li>
+            <li>
+              <span class="rs-legend__swatch rs-legend__swatch--switch">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M10 10l5-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+              </span>
+              <span><strong>Brass Switch</strong>: click to toggle lit branch</span>
+            </li>
+            <li>
+              <span class="rs-legend__swatch rs-legend__swatch--auto">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10a5 5 0 0 1 8.5-3.5M15 10a5 5 0 0 1-8.5 3.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+              </span>
+              <span><strong>Auto-Flip</strong>: alternates after each car</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- WIN MODAL -->
+  <div class="rs-modal-backdrop" id="win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="win-modal-title">
+    <div class="rs-modal">
+      <div class="rs-modal__art">
+        <picture>
+          <source srcset="../../images/games/rail-switch-banner.webp" type="image/webp">
+          <img src="../../images/games/rail-switch-banner.jpg" alt="Fox Valley stone bridge and depot" width="640" height="360">
+        </picture>
+        <span class="rs-modal__badge" id="win-tier-badge">Route Cleared</span>
+      </div>
+      <div class="rs-modal__body">
+        <h2 class="rs-modal__title" id="win-modal-title">Batavia Siding Cleared</h2>
+        <p class="rs-modal__copy" id="win-modal-copy">All cars coupled cleanly at the Fox Valley Depot.</p>
+
+        <div class="rs-win-stats">
+          <div class="rs-win-stat">
+            <span class="rs-win-stat__label">Tracks Used</span>
+            <strong class="rs-win-stat__val" id="win-tracks-val">6 / 6</strong>
+          </div>
+          <div class="rs-win-stat">
+            <span class="rs-win-stat__label">Consist Order</span>
+            <strong class="rs-win-stat__val" id="win-order-val">1 &rarr; 2</strong>
+          </div>
+          <div class="rs-win-stat">
+            <span class="rs-win-stat__label">Transit Beats</span>
+            <strong class="rs-win-stat__val" id="win-ticks-val">7</strong>
+          </div>
+        </div>
+
+        <div class="rs-modal__actions">
+          <button type="button" class="rs-btn rs-btn--secondary" id="btn-copy-score">
+            <svg class="rs-ico" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span id="copy-score-label">Copy Score Card</span>
+          </button>
+          <button type="button" class="rs-btn rs-btn--run" id="btn-next-level">
+            <span>Next Route</span>
+            <svg class="rs-ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </div>
+        <button type="button" class="rs-modal__close-link" id="btn-close-win">Inspect board</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HELP MODAL -->
+  <div class="rs-modal-backdrop" id="help-modal" hidden role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div class="rs-modal rs-modal--help">
+      <div class="rs-modal__body">
+        <div class="rs-help-head">
+          <h2 class="rs-modal__title" id="help-modal-title">How to Play Rail Switch</h2>
+          <button type="button" class="rs-icon-btn rs-icon-btn--dark" id="btn-close-help" aria-label="Close instructions">
+            <svg class="rs-ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+          </button>
+        </div>
+        <ol class="rs-help-list">
+          <li><strong>Connect every car to the Depot:</strong> Click-drag across meadow cells to lay smooth straight and curved tracks, or click an empty cell to auto-connect.</li>
+          <li><strong>Respect the consist order:</strong> Car 1 must arrive at the Locomotive Depot first, followed by Car 2 (and Car 3 on Express routes). No collisions or dead ends.</li>
+          <li><strong>Use Brass Switches:</strong> Click any toggleable Brass Switch to choose its starting branch. Switches marked with a circular brass ring are <strong>Auto-Flip</strong> and alternate branches after each car passes.</li>
+          <li><strong>Stay within budget:</strong> Each route provides an architectural track budget. Use <strong>Hint</strong> to preview one correct track or switch setting without spoiling the full solution.</li>
+        </ol>
+        <div class="rs-modal__actions">
+          <button type="button" class="rs-btn rs-btn--run" id="btn-start-playing">Back to Yard</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="rs-footer">
+    <p>Fox Valley Daily Digest · Batavia, Geneva &amp; St. Charles, Illinois · <a href="../">All Games</a></p>
+  <p class="footer__note"><a href="../../building/">What’s Being Built?</a>
+            · <a href="../../spotlight/">Business Spotlight</a>
+            · <a href="../../web-design/">Website Design</a>
+            · <a href="../../paid-services/">Paid Services</a>
+            · <a href="../../games/">Games</a></p>
+    
+      <div class="footer__social footer__social--youtube" data-fv-social="youtube" role="group" aria-label="Social platforms">
+        <p class="footer__social-label">Find us on</p>
+        <ul class="footer__social-list"><li><a class="footer__social-icon footer__social-icon--link" href="https://www.facebook.com/profile.php?id=61596927820477" target="_blank" rel="noopener" aria-label="Fox Valley Daily Digest on Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span class="footer__social-name">Facebook</span></a></li><li><a class="footer__social-icon footer__social-icon--link" href="https://www.instagram.com/foxvalleydailydigest/" target="_blank" rel="noopener" aria-label="Fox Valley Daily Digest on Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span class="footer__social-name">Instagram</span></a></li><li><a class="footer__social-icon footer__social-icon--link" href="https://x.com/FVDailyDigest" target="_blank" rel="noopener" aria-label="Fox Valley Daily Digest on X"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg><span class="footer__social-name">X</span></a></li><li><a class="footer__social-icon footer__social-icon--link" href="https://www.youtube.com/@foxvalleydailydigest" target="_blank" rel="noopener" aria-label="Fox Valley Daily Digest on YouTube"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span class="footer__social-name">YouTube</span></a></li><li><a class="footer__social-icon footer__social-icon--link" href="https://nextdoor.com/page/fox-valley-daily-digest-geneva-il" target="_blank" rel="noopener" aria-label="Fox Valley Daily Digest on Nextdoor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.4 1.5 11.2V12.6h2.2V21.6h6.4v-6.2h3.8v6.2h6.4V12.6h2.2V11.2L12 2.4z"/></svg><span class="footer__social-name">Nextdoor</span></a></li></ul>
+      </div>
+    </footer>
+
+  <script src="levels.js"></script>
+  <script src="rail-switch.js"></script>
+</body>
+</html>

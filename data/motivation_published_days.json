@@ -1,6 +1,6 @@
 {
   "timezone": "America/Chicago",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "source": "Days recorded when the daily build published /motivation/, plus the verified first days from git and the live API.",
   "days": [
     {
@@ -162,6 +162,13 @@
       "id": "stop-playing",
       "text": "We don’t stop playing because we grow old; we grow old because we stop playing.",
       "author": "George Bernard Shaw",
+      "origin": "curated"
+    },
+    {
+      "day": "2026-12-24",
+      "id": "know-better",
+      "text": "Do the best you can until you know better. Then when you know better, do better.",
+      "author": "Maya Angelou",
       "origin": "curated"
     }
   ]

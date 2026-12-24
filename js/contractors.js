@@ -85,12 +85,15 @@
     if (yelp) reviews += '<a class="ctr-btn ctr-btn--yelp" href="' + esc(yelp) + '" target="_blank" rel="noopener noreferrer nofollow ugc">See Reviews on Yelp</a>';
     if (google) reviews += '<a class="ctr-btn ctr-btn--google" href="' + esc(google) + '" target="_blank" rel="noopener noreferrer nofollow ugc">See Reviews on Google</a>';
     var bbb = "";
-    if (item.bbb && BBB_RATINGS.indexOf(item.bbb.rating) !== -1 && isBbb(item.bbb.url)) {
+    var bbbAttr = "";
+    if (item.bbb && BBB_RATINGS.indexOf(item.bbb.rating) !== -1 && item.bbb.rating !== "NR" && isBbb(item.bbb.url)) {
       bbb = '<p class="ctr-card__bbb"><a class="ctr-bbb" href="' + esc(item.bbb.url) + '" target="_blank" rel="noopener noreferrer nofollow ugc">BBB Rated ' + esc(item.bbb.rating) + "</a></p>";
+      // data-bbb mirrors the rendered badge, but "NR" (not rated) counts as no rating for the BBB filter.
+      if (item.bbb.rating !== "NR") bbbAttr = item.bbb.rating;
     }
     var id = esc(item.id);
     return (
-      '<article class="cn-card ctr-card" data-id="' + id + '" data-city="' + esc(item.city || "") + '" data-trades="' + esc(trades.join(" ")) + '">' +
+      '<article class="cn-card ctr-card" data-id="' + id + '" data-city="' + esc(item.city || "") + '" data-trades="' + esc(trades.join(" ")) + '" data-bbb="' + esc(bbbAttr) + '">' +
       (chips ? '<p class="cn-card__chips">' + chips.trim() + "</p>" : "") +
       '<h3 class="cn-card__title">' + esc(item.name || "") + "</h3>" +
       (since ? '<p class="ctr-card__since">' + esc(since) + "</p>" : "") +
@@ -106,7 +109,21 @@
     );
   }
 
-  var cur = { city: "all", trade: "all" };
+  var cur = { city: "all", trade: "all", bbb: "all" };
+  var BBB_FILTERS = { "all": "All ratings", "a-plus": "A+ rated only", "a-range": "A range (A+, A, A-)", "any": "Any BBB rating" };
+  var BBB_RATED = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "D-", "F"];
+  function validBbb(v) {
+    v = String(v || "").toLowerCase();
+    return Object.prototype.hasOwnProperty.call(BBB_FILTERS, v) ? v : "all";
+  }
+  function bbbMatches(filter, rating) {
+    rating = String(rating || "");
+    var rated = rating !== "" && rating !== "NR" && BBB_RATED.indexOf(rating) !== -1;
+    if (filter === "a-plus") return rated && rating === "A+";
+    if (filter === "a-range") return rated && (rating === "A+" || rating === "A" || rating === "A-");
+    if (filter === "any") return rated;
+    return true;
+  }
 
   var TRADE_ALIASES = {"roofing":"roofing-siding","landscaping-snow":"landscaping-snow-removal","painting":"painting-drywall","hvac":"heating-air-conditioning"};
   function aliasTrade(t) {
@@ -132,8 +149,9 @@
       var okCity = s.city === "all" || cards[i].getAttribute("data-city") === s.city;
       var tr = " " + (cards[i].getAttribute("data-trades") || "") + " ";
       var okTrade = s.trade === "all" || tr.indexOf(" " + s.trade + " ") !== -1;
+      var okBbb = bbbMatches(s.bbb, cards[i].getAttribute("data-bbb"));
       if (okTrade) inCat++;
-      var ok = okCity && okTrade;
+      var ok = okCity && okTrade && okBbb;
       cards[i].hidden = !ok;
       if (ok) shown++;
     }
@@ -142,7 +160,7 @@
     var count = document.getElementById("ctr-count");
     var sideCount = document.getElementById("ctr-cat-count");
     var sideEmpty = document.getElementById("ctr-cat-empty");
-    var active = s.city !== "all" || s.trade !== "all";
+    var active = s.city !== "all" || s.trade !== "all" || s.bbb !== "all";
     var catEmpty = s.trade !== "all" && inCat === 0;
     if (sideCount) {
       var showCount = active && !catEmpty;
@@ -150,14 +168,16 @@
       if (showCount) {
         var where = s.trade !== "all" ? TRADES[s.trade] : "";
         if (s.city !== "all") where += (where ? " in " : "") + CITIES[s.city];
-        sideCount.textContent = shown + (shown === 1 ? " contractor in " : " contractors in ") + where;
+        var bbbWhere = s.bbb === "a-plus" ? "BBB A+ rated" : (s.bbb === "a-range" ? "BBB A range" : (s.bbb === "any" ? "BBB rated" : ""));
+        if (where) sideCount.textContent = shown + (shown === 1 ? " contractor in " : " contractors in ") + where + (bbbWhere ? " (" + bbbWhere + ")" : "");
+        else sideCount.textContent = shown + (shown === 1 ? " contractor" : " contractors") + (bbbWhere ? ", " + bbbWhere : "");
       }
     }
     if (sideEmpty) sideEmpty.hidden = !catEmpty;
     if (emptyFilter) {
       emptyFilter.textContent = catEmpty
         ? "No contractors in this category yet. Add your business below!"
-        : "No contractors match those filters yet. Try All Towns or All Trades, or add your business.";
+        : "No contractors match those filters yet. Try All Towns, All Trades, or All ratings, or add your business.";
     }
     if (none) none.hidden = cards.length > 0;
     if (emptyFilter) emptyFilter.hidden = !(cards.length && shown === 0) && !(catEmpty && cards.length);
@@ -168,7 +188,7 @@
   }
 
   // One filter state, two sets of controls: the main-column Town buttons and Trade dropdown, and the sidebar
-  // "Filter Contractors" box. ?town=geneva&cat=plumbing deep links; Clear Filters resets both.
+  // "Filter Contractors" box. ?town=geneva&cat=plumbing&bbb=a-plus deep links; Clear Filters resets all three.
   function syncControls() {
     var s = cur, i, on;
     var towns = document.querySelectorAll(".ctr-town-btn");
@@ -177,15 +197,21 @@
     }
     var sel = document.getElementById("ctr-trade-filter");
     if (sel) sel.value = s.trade;
-    var links = document.querySelectorAll(".ctr-town-list a, .ctr-cat-list a");
+    var bsel = document.getElementById("ctr-bbb-filter");
+    if (bsel) bsel.value = s.bbb;
+    var links = document.querySelectorAll(".ctr-town-list a, .ctr-cat-list a, .ctr-bbb-list a, a[data-bbb]");
+    var seen = [];
     for (i = 0; i < links.length; i++) {
-      var isTown = links[i].hasAttribute("data-town");
-      on = isTown ? (links[i].getAttribute("data-town") || "all") === s.city : (links[i].getAttribute("data-cat") || "all") === s.trade;
+      if (seen.indexOf(links[i]) !== -1) continue;
+      seen.push(links[i]);
+      if (links[i].hasAttribute("data-bbb")) on = validBbb(links[i].getAttribute("data-bbb")) === s.bbb;
+      else if (links[i].hasAttribute("data-town")) on = (links[i].getAttribute("data-town") || "all") === s.city;
+      else on = (links[i].getAttribute("data-cat") || "all") === s.trade;
       if (on) links[i].setAttribute("aria-current", "true");
       else links[i].removeAttribute("aria-current");
     }
     var clear = document.getElementById("ctr-clear");
-    if (clear) clear.hidden = s.city === "all" && s.trade === "all";
+    if (clear) clear.hidden = s.city === "all" && s.trade === "all" && s.bbb === "all";
   }
 
   function writeUrl(mode) {
@@ -195,15 +221,18 @@
       else url.searchParams.set("town", cur.city);
       if (cur.trade === "all") url.searchParams.delete("cat");
       else url.searchParams.set("cat", cur.trade);
+      if (cur.bbb === "all") url.searchParams.delete("bbb");
+      else url.searchParams.set("bbb", cur.bbb);
       var next = url.pathname + (url.search || "") + url.hash;
-      if (mode === "push") history.pushState({ town: cur.city, cat: cur.trade }, "", next);
-      else history.replaceState({ town: cur.city, cat: cur.trade }, "", next);
+      if (mode === "push") history.pushState({ town: cur.city, cat: cur.trade, bbb: cur.bbb }, "", next);
+      else history.replaceState({ town: cur.city, cat: cur.trade, bbb: cur.bbb }, "", next);
     } catch (e) {}
   }
 
-  function setFilters(city, trade, mode) {
+  function setFilters(city, trade, mode, bbb) {
     cur.city = validCity(city);
     cur.trade = validCat(trade);
+    cur.bbb = validBbb(bbb === undefined ? cur.bbb : bbb);
     syncControls();
     if (mode) writeUrl(mode);
     applyFilter();
@@ -212,7 +241,10 @@
   function readUrl() {
     var t = /[?&]town=([a-z-]+)/.exec(window.location.search);
     var c = /[?&]cat=([a-z-]+)/.exec(window.location.search);
-    setFilters(t ? t[1] : "all", c ? c[1] : "all", "");
+    var b = /[?&]bbb=([^&#]*)/.exec(window.location.search);
+    var bv = "all";
+    try { bv = b ? decodeURIComponent(b[1]) : "all"; } catch (e) { bv = "all"; }
+    setFilters(t ? t[1] : "all", c ? c[1] : "all", "", bv);
   }
 
   function renderBoard(items) {
@@ -272,21 +304,27 @@
     var towns = document.querySelectorAll(".ctr-town-btn");
     for (var f = 0; f < towns.length; f++) {
       towns[f].addEventListener("click", function () {
-        setFilters(this.getAttribute("data-city") || "all", cur.trade, "push");
+        setFilters(this.getAttribute("data-city") || "all", cur.trade, "push", cur.bbb);
       });
     }
     var sel = document.getElementById("ctr-trade-filter");
-    if (sel) sel.addEventListener("change", function () { setFilters(cur.city, sel.value, "replace"); });
-    var sideLinks = document.querySelectorAll(".ctr-town-list a, .ctr-cat-list a");
+    if (sel) sel.addEventListener("change", function () { setFilters(cur.city, sel.value, "replace", cur.bbb); });
+    var bsel = document.getElementById("ctr-bbb-filter");
+    if (bsel) bsel.addEventListener("change", function () { setFilters(cur.city, cur.trade, "replace", bsel.value); });
+    var sideLinks = document.querySelectorAll(".ctr-town-list a, .ctr-cat-list a, .ctr-bbb-list a, a[data-bbb]");
+    var bound = [];
     for (var cl = 0; cl < sideLinks.length; cl++) {
+      if (bound.indexOf(sideLinks[cl]) !== -1) continue;
+      bound.push(sideLinks[cl]);
       sideLinks[cl].addEventListener("click", function (event) {
         event.preventDefault();
-        if (this.hasAttribute("data-town")) setFilters(this.getAttribute("data-town") || "all", cur.trade, "push");
-        else setFilters(cur.city, this.getAttribute("data-cat") || "all", "push");
+        if (this.hasAttribute("data-bbb")) setFilters(cur.city, cur.trade, "push", this.getAttribute("data-bbb") || "all");
+        else if (this.hasAttribute("data-town")) setFilters(this.getAttribute("data-town") || "all", cur.trade, "push", cur.bbb);
+        else setFilters(cur.city, this.getAttribute("data-cat") || "all", "push", cur.bbb);
       });
     }
     var clear = document.getElementById("ctr-clear");
-    if (clear) clear.addEventListener("click", function () { setFilters("all", "all", "push"); });
+    if (clear) clear.addEventListener("click", function () { setFilters("all", "all", "push", "all"); });
     window.addEventListener("popstate", readUrl);
     readUrl();
     applyFilter();

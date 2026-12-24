@@ -111,6 +111,7 @@ body.contractors-page .page-shell:not(.page-shell--section) > .sidebar {
   background-repeat: no-repeat;
 }
 .ctr-filter select:focus { outline: none; border-color: var(--navy); box-shadow: var(--focus); }
+.ctr-bbb-note { flex: 1 1 100%; margin: 0.45rem 0 0; color: var(--muted); font-size: 0.85rem; line-height: 1.4; }
 .ctr-count { margin: 0.2rem 0 0; font-size: 0.88rem; font-weight: 600; color: var(--muted); }
 .ctr-count[hidden], .ctr-empty[hidden], .ctr-empty-filter[hidden] { display: none; }
 .ctr-empty, .ctr-empty-filter { margin: 0.6rem 0 0; color: var(--muted); font-size: 1.05rem; max-width: 40rem; }
@@ -195,6 +196,7 @@ body.contractors-page .page-shell:not(.page-shell--section) > .sidebar {
   .ctr-trades__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ctr-filter select { min-width: 0; width: 100%; }
   .ctr-filter--trade { flex: 1 1 100%; }
+  .ctr-filter--bbb { flex: 1 1 100%; }
 }
 @media (max-width: 360px) {
   .ctr-btn { width: 100%; }

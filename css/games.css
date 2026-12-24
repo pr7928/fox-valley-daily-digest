@@ -239,3 +239,20 @@
   .qbhub-shield__face { width: 2.55rem; height: 2.95rem; font-size: 0.62rem; }
   .qbhub-art { padding: 1.15rem 0.55rem 0.85rem; }
 }
+
+/* Dec 23, 2026: /games/ card pills moved out of the artwork into the white card body, beside the uppercase kicker. */
+.gh-card__head {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px 8px;
+  flex-wrap: wrap; min-width: 0;
+}
+.gh-card__head .gh-card__meta { min-width: 0; margin: 0; }
+.gh-card__head > .gh-card__badge,
+.gh-card__head > .qbhub-live {
+  position: static; left: auto; top: auto; flex: none; margin-left: auto;
+  white-space: nowrap; max-width: 100%;
+}
+.gh-card__head > .gh-card__badge { padding: 0.22rem 0.6rem; font-size: 0.72rem; }
+.gh-card__head > .qbhub-live { background: rgba(7, 40, 60, 0.86); padding: 0.22rem 0.6rem 0.22rem 0.5rem; }
+/* Keep the long "New Word Search Every Morning" kicker beside its pill on desktop/laptop and phones. */
+.gh-card__head .gh-card__meta { letter-spacing: 0.04em; }
+@media (max-width: 760px) { .gh-card__head .gh-card__meta { letter-spacing: 0.01em; } }

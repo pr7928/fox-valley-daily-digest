@@ -34,7 +34,7 @@ const DEALS_GUARD_ANY = [
     ],
     'unsafe' => [
         'cocaine', 'methamphetamine', 'marijuana', 'cannabis', 'dispensary',
-        'viagra', 'cialis', 'sportsbook',
+        'viagra', 'sportsbook',
     ],
     'political' => [
         'democrat', 'republican', 'reelect', 'impeach', 'prolife', 'prochoice', 'abortion',
@@ -63,7 +63,7 @@ const DEALS_GUARD_WORD = [
         'kkk', 'kys', 'paki',
     ],
     'unsafe' => [
-        'meth', 'crystal meth', 'heroin', 'kill yourself', 'crypto invest', 'seo backlink', 'guest post', 'casino', 'kill yourself',
+        'meth', 'crystal meth', 'heroin', 'kill yourself', 'crypto invest', 'seo backlink', 'guest post', 'casino', 'cialis',
     ],
     'political' => [
         'gop', 'trump', 'make america great', 'gun control', 'gun rights', 'second amendment', 'open borders', 'build the wall', 'border wall', 'illegal alien', 'illegal aliens', 'left wing', 'right wing', 'alt right', 'super pac', 'kamala harris', 'black lives matter', 'blue lives matter', 'all lives matter', 'rapist', 'antifa', 'rnc', 'dnc', 'election', 'elections', 'elect', 'electoral', 'ballot', 'ballots', 'referendum',

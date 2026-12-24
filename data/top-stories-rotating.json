@@ -1,0 +1,171 @@
+{
+  "_comment": "Homepage Today's Top Stories — Bottom-2 Rotating Feature Cards config. Edit slides in bottomLeft (Card 3: Local News) or bottomRight (Card 4: Community Guides & Features). Keep 5 live, standalone foxvalleydailydigest.com URLs per slot (no private previews, no past-dated events, no duplicates of the top 2 pinned cards). After editing, rebuild or upload this JSON file (and update ?v= cache-buster if needed).",
+  "version": "2026-12-23",
+  "intervalMs": 9000,
+  "staggerMs": 4500,
+  "fadeMs": 420,
+  "slots": {
+    "bottomLeft": {
+      "label": "Local News",
+      "staggerMs": 0,
+      "slides": [
+        {
+          "city": "Batavia",
+          "cityColor": "#0B6E6B",
+          "accent": "#8A3A28",
+          "section": "Trending News",
+          "title": "Batavia’s Ryan Whitwell caps championship season with national football honors",
+          "href": "news/2026/12/23/batavias-ryan-whitwell-caps-championship-season-with-national-football/",
+          "dateIso": "2026-12-23",
+          "dateLabel": "Dec. 23",
+          "ctaLabel": "Full story",
+          "image": "images/city/batavia-riverwalk-960.webp",
+          "imageAlt": "Fox Riverwalk in downtown Batavia, Illinois",
+          "creditLabel": "File photo: Joseph Gage / Wikimedia Commons, CC BY-SA 2.0",
+          "creditHref": "https://commons.wikimedia.org/wiki/File:A6303859-104_(49892890668).jpg"
+        },
+        {
+          "city": "Geneva",
+          "cityColor": "#8B3044",
+          "accent": "#6E215C",
+          "section": "City Business",
+          "title": "Geneva City Council says no to county’s 32-square-foot digital sign request",
+          "href": "news/2026/12/22/geneva-city-council-says-no-to-countys-32-square-foot-digital-sign/",
+          "dateIso": "2026-12-22",
+          "dateLabel": "Dec. 22",
+          "ctaLabel": "Full story",
+          "image": "images/city/geneva-fabyan-windmill-960.webp",
+          "imageAlt": "Fabyan Windmill along the Fox River in Geneva, Illinois",
+          "creditLabel": "File photo: Jauerback / Wikimedia Commons, CC BY-SA 4.0",
+          "creditHref": "https://commons.wikimedia.org/wiki/File:Fabyan_Windmill-h.jpg"
+        },
+        {
+          "city": "St. Charles",
+          "cityColor": "#1B4F91",
+          "accent": "#8A3A28",
+          "section": "Trending News",
+          "title": "Once-Bustling Mall Nears 10 Years Since Closure: What’s Next In 2027?",
+          "href": "news/2026/12/22/once-bustling-mall-nears-10-years-since-closure-whats-next-in-2027/",
+          "dateIso": "2026-12-22",
+          "dateLabel": "Dec. 22",
+          "ctaLabel": "Full story",
+          "image": "images/city/stcharles-hotel-baker-960.webp",
+          "imageAlt": "Historic Hotel Baker in downtown St. Charles, Illinois",
+          "creditLabel": "File photo: G LeTourneau / Wikimedia Commons, CC BY-SA 3.0",
+          "creditHref": "https://commons.wikimedia.org/wiki/File:Hotel_Baker_(St._Charles,_IL)_02.JPG"
+        },
+        {
+          "city": "St. Charles",
+          "cityColor": "#1B4F91",
+          "accent": "#8A3A28",
+          "section": "Trending News",
+          "title": "Dutch Bros Coffee Could Be Coming To St. Charles",
+          "href": "news/2026/12/22/dutch-bros-coffee-could-be-coming-to-st-charles/",
+          "dateIso": "2026-12-22",
+          "dateLabel": "Dec. 22",
+          "ctaLabel": "Full story",
+          "image": "images/city/stcharles-arcada-christmas-960.webp",
+          "imageAlt": "Arcada Theatre lit up at night in downtown St. Charles, Illinois",
+          "creditLabel": "File photo: David Wilson / Wikimedia Commons, CC BY 2.0",
+          "creditHref": "https://commons.wikimedia.org/wiki/File:Arcada_Theater_at_night_on_Christmas_day_2021_-_St._Charles,_Illinois.jpg"
+        },
+        {
+          "city": "Batavia",
+          "cityColor": "#0B6E6B",
+          "accent": "#8A3A28",
+          "section": "Trending News",
+          "title": "Fermilab beam fuels a race to detect neutrinos beneath Lake Superior",
+          "href": "news/2026/12/20/fermilab-beam-fuels-a-race-to-detect-neutrinos-beneath-lake-superior/",
+          "dateIso": "2026-12-20",
+          "dateLabel": "Dec. 20",
+          "ctaLabel": "Full story",
+          "image": "images/city/batavia-cbq-depot-960.webp",
+          "imageAlt": "Historic Batavia Depot Museum in Batavia, Illinois",
+          "creditLabel": "File photo: Teemu008 / Wikimedia Commons, CC BY-SA 2.0",
+          "creditHref": "https://commons.wikimedia.org/wiki/File:Chicago,_Burlington,_and_Quincy_Railroad_Depot_(5978110281).jpg"
+        }
+      ]
+    },
+    "bottomRight": {
+      "label": "Community & Guides",
+      "staggerMs": 4500,
+      "slides": [
+        {
+          "city": "Geneva",
+          "cityColor": "#8B3044",
+          "accent": "#6E215C",
+          "section": "City Business",
+          "title": "Geneva Named a Bronze-Level Bicycle Friendly Community",
+          "href": "news/2026/12/21/geneva-named-a-bronze-level-bicycle-friendly-community/",
+          "dateIso": "2026-12-21",
+          "dateLabel": "Dec. 21",
+          "ctaLabel": "Full story",
+          "image": "images/city/geneva-state-street-960.webp",
+          "imageAlt": "West State Street in downtown Geneva, Illinois",
+          "creditLabel": "File photo: Teemu008 / Wikimedia Commons, CC BY-SA 2.0",
+          "creditHref": "https://commons.wikimedia.org/wiki/File:202-206_West_State_Street_(10617635994).jpg"
+        },
+        {
+          "city": "Fox Valley",
+          "cityColor": "#0B3D5C",
+          "accent": "#E8762D",
+          "section": "History Guide",
+          "title": "Fox Valley History: How Batavia, Geneva & St. Charles Grew Along the River",
+          "href": "history/",
+          "dateIso": "",
+          "dateLabel": "Evergreen Guide",
+          "ctaLabel": "Explore guide",
+          "image": "history/media/fox-facts-with-fletcher-12-22-2026-poster.jpg",
+          "imageAlt": "Fox Facts with Fletcher — Fox Valley History Guide",
+          "creditLabel": "",
+          "creditHref": ""
+        },
+        {
+          "city": "Fox Valley",
+          "cityColor": "#0B3D5C",
+          "accent": "#E8762D",
+          "section": "Music & Culture",
+          "title": "Fletcher’s Jukebox: Original Hometown Songs for the Fox Valley",
+          "href": "jukebox/",
+          "dateIso": "",
+          "dateLabel": "Listen Now",
+          "ctaLabel": "Open Jukebox",
+          "image": "jukebox/media/a4-christmas-at-the-river-cover.jpg",
+          "imageAlt": "Fletcher's Jukebox album cover — Christmas at the River",
+          "creditLabel": "",
+          "creditHref": ""
+        },
+        {
+          "city": "Fox Valley",
+          "cityColor": "#0B3D5C",
+          "accent": "#6E215C",
+          "section": "Development Tracker",
+          "title": "What’s Being Built? Construction & Project Tracker Across the Tri-Cities",
+          "href": "building/",
+          "dateIso": "",
+          "dateLabel": "Updated Daily",
+          "ctaLabel": "View tracker",
+          "image": "images/city/batavia-windmill-960.webp",
+          "imageAlt": "Batavia windmill along the Fox River",
+          "creditLabel": "File photo: Joseph Gage / Wikimedia Commons, CC BY-SA 2.0",
+          "creditHref": "https://commons.wikimedia.org/wiki/File:A6300255-111_(49729719767).jpg"
+        },
+        {
+          "city": "Fox Valley",
+          "cityColor": "#0B3D5C",
+          "accent": "#1B4F91",
+          "section": "Local Guide",
+          "title": "Downtown Parking Guide: Batavia, Geneva & St. Charles",
+          "href": "parking/",
+          "dateIso": "",
+          "dateLabel": "Evergreen Guide",
+          "ctaLabel": "View guide",
+          "image": "images/city/stcharles-arcada-960.webp",
+          "imageAlt": "Arcada Theatre building in downtown St. Charles, Illinois",
+          "creditLabel": "File photo: G LeTourneau / Wikimedia Commons, CC BY-SA 3.0",
+          "creditHref": "https://commons.wikimedia.org/wiki/File:Arcada_Theater_Building_(St._Charles,_IL)_01.JPG"
+        }
+      ]
+    }
+  }
+}
