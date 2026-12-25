@@ -1,6 +1,6 @@
 {
   "timezone": "America/Chicago",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "source": "Days recorded when the daily build published /motivation/, plus the verified first days from git and the live API.",
   "days": [
     {
@@ -169,6 +169,13 @@
       "id": "know-better",
       "text": "Do the best you can until you know better. Then when you know better, do better.",
       "author": "Maya Angelou",
+      "origin": "curated"
+    },
+    {
+      "day": "2026-12-25",
+      "id": "changing-myself",
+      "text": "Yesterday I was clever, so I wanted to change the world. Today I am wise, so I am changing myself.",
+      "author": "Rumi",
       "origin": "curated"
     }
   ]

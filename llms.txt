@@ -3,7 +3,7 @@
 > An independent local news site for Batavia, Geneva, and St. Charles, Illinois (the Fox River "Tri-Cities" in Kane County). Every morning by 5 AM Central it summarizes city, school, library, park district, forest preserve, business, and community news and events in plain language, with a link to each original source.
 
 - Coverage: Batavia, Geneva, and St. Charles, Illinois, plus Kane County items that affect them.
-- Updated: daily, early morning, America/Chicago time. Last build: 2026-12-24.
+- Updated: daily, early morning, America/Chicago time. Last build: 2026-12-25.
 - Editor and developer: Paul Allyn. Contact: feedback@foxvalleydailydigest.com
 - Content: every story and event has its own permanent page with the date, town, a short summary written by the Digest, and the source link. The site is family friendly.
 - Use: you are welcome to read, summarize, and cite our pages. Please link to the story page you used and credit "Fox Valley Daily Digest". For full details, the original source linked on each page is authoritative.
@@ -50,16 +50,16 @@
 - [Sitemap](https://foxvalleydailydigest.com/sitemap.xml)
 
 ## Latest stories
-- [Youth Services Is Open Upstairs!](https://foxvalleydailydigest.com/news/2026/12/05/youth-services-is-open-upstairs/): Batavia, Thursday, Dec. 24, 2026
-- [Youth Commission meeting (Jan. 5)](https://foxvalleydailydigest.com/news/2026/12/23/youth-commission-meeting-jan-5/): St. Charles, Thursday, Dec. 24, 2026
-- [Serve Your Community as a Batavia Public Library Trustee](https://foxvalleydailydigest.com/news/2026/12/05/serve-your-community-as-a-batavia-public-library-trustee/): Batavia, Thursday, Dec. 24, 2026
-- [Ryan Morgan scores season-best 28, Crystal Lake South tops Geneva for 1st Hinkle Holiday Classic title](https://foxvalleydailydigest.com/news/2026/12/24/ryan-morgan-scores-season-best-28-crystal-lake-south-tops-geneva-for/): Geneva, Thursday, Dec. 24, 2026
-- [Plan Commission meeting (Jan. 5)](https://foxvalleydailydigest.com/news/2026/12/23/plan-commission-meeting-jan-5/): St. Charles, Thursday, Dec. 24, 2026
-- [Natural Resources Committee](https://foxvalleydailydigest.com/news/2026/12/23/natural-resources-committee/): Geneva, Thursday, Dec. 24, 2026
-- [Historic Preservation Commission meeting (Jan. 6)](https://foxvalleydailydigest.com/news/2026/12/23/historic-preservation-commission-meeting-jan-6/): St. Charles, Thursday, Dec. 24, 2026
-- [GHS Athletic Hall of Fame Announces Class of 2027 Inductees](https://foxvalleydailydigest.com/news/2026/12/18/ghs-athletic-hall-of-fame-announces-class-of-2027-inductees/): Geneva, Thursday, Dec. 24, 2026
-- [Committee of the Whole meeting (Jan. 4)](https://foxvalleydailydigest.com/news/2026/12/23/committee-of-the-whole-meeting-jan-4/): St. Charles, Thursday, Dec. 24, 2026
-- [Committee Of The Whole](https://foxvalleydailydigest.com/news/2026/12/21/committee-of-the-whole/): Geneva, Thursday, Dec. 24, 2026
+- [Youth Services Is Open Upstairs!](https://foxvalleydailydigest.com/news/2026/12/05/youth-services-is-open-upstairs/): Batavia, Friday, Dec. 25, 2026
+- [Youth Commission meeting (Jan. 5)](https://foxvalleydailydigest.com/news/2026/12/23/youth-commission-meeting-jan-5/): St. Charles, Friday, Dec. 25, 2026
+- [Serve Your Community as a Batavia Public Library Trustee](https://foxvalleydailydigest.com/news/2026/12/05/serve-your-community-as-a-batavia-public-library-trustee/): Batavia, Friday, Dec. 25, 2026
+- [Plan Commission meeting (Jan. 5)](https://foxvalleydailydigest.com/news/2026/12/23/plan-commission-meeting-jan-5/): St. Charles, Friday, Dec. 25, 2026
+- [Natural Resources Committee](https://foxvalleydailydigest.com/news/2026/12/23/natural-resources-committee/): Geneva, Friday, Dec. 25, 2026
+- [Historic Preservation Commission meeting (Jan. 6)](https://foxvalleydailydigest.com/news/2026/12/23/historic-preservation-commission-meeting-jan-6/): St. Charles, Friday, Dec. 25, 2026
+- [GHS Athletic Hall of Fame Announces Class of 2027 Inductees](https://foxvalleydailydigest.com/news/2026/12/18/ghs-athletic-hall-of-fame-announces-class-of-2027-inductees/): Geneva, Friday, Dec. 25, 2026
+- [Committee of the Whole meeting (Jan. 4)](https://foxvalleydailydigest.com/news/2026/12/23/committee-of-the-whole-meeting-jan-4/): St. Charles, Friday, Dec. 25, 2026
+- [Committee Of The Whole](https://foxvalleydailydigest.com/news/2026/12/21/committee-of-the-whole/): Geneva, Friday, Dec. 25, 2026
+- [Closed: Staff In-Service](https://foxvalleydailydigest.com/news/2026/12/18/closed-staff-in-service/): Geneva, Friday, Dec. 25, 2026
 
 ## Coming up
 - [Recycle Your Old Holiday Lights In Geneva](https://foxvalleydailydigest.com/events/recycle-your-old-holiday-lights-in-geneva/): Geneva, Monday, Nov. 16, 2026 – Friday, Jan. 15, 2027

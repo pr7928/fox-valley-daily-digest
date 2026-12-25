@@ -188,6 +188,13 @@
    "cheapest_name": "Casey's",
    "cheapest_address": "2074 Main St, Batavia",
    "avg_cheapest10": 3.436
+  },
+  "2026-12-25": {
+   "aaa_chicago": 3.636,
+   "cheapest": 3.25,
+   "cheapest_name": "Costco",
+   "cheapest_address": "221 S Randall Rd, St. Charles",
+   "avg_cheapest10": 3.386
   }
  }
 }

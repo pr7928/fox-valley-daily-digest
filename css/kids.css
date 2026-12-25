@@ -121,3 +121,19 @@ html.kd-filters-narrow.kd-filters-collapsed [data-kd-filters-box] { display: non
 /* Filter feedback (Dec 16, 2026): small "← All N activities" text link, styled like Back to Top. */
 .kd-showall.to-top { text-align: left; margin: 1rem 0 0.4rem; }
 .kd-showall[hidden] { display: none; }
+
+/* Top spacing (Paul, Dec 24, 2026): the gap between the top of the page and the
+   section directly below was too wide. Fletcher's Fun Zone card sat inside a
+   padded white .visit-block frame, and the block carried an extra 26px bottom
+   margin on top of the main-column gap and the next block's top margin.
+   Scoped to /kids/ only; the hero, shell and other pages are unchanged. */
+.kids-page .kd-main > #kd-funzone.kd-funzone {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  margin-bottom: 0 !important; /* overrides the inline margin-bottom:26px */
+}
+.kids-page .kd-main > #kd-funzone.kd-funzone + #kd-weekend {
+  margin-top: 0;
+}

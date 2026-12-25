@@ -1,7 +1,7 @@
 {
   "friday": "2026-12-25",
   "range": "Dec. 25–27, 2026",
-  "generated": "2026-12-24T04:22:15.784233-06:00",
+  "generated": "2026-12-25T04:17:55.980386-06:00",
   "cutoff": false,
   "sources": [
     {
@@ -139,17 +139,6 @@
     ],
     "Geneva": [
       {
-        "title": "Christmas Holiday - City Offices Closed",
-        "url": "https://www.geneva.il.us/Calendar.aspx?EID=4091",
-        "venue": "Geneva, IL 60134",
-        "date": "2026-12-24",
-        "dates": [
-          "2026-12-24"
-        ],
-        "when": "",
-        "kind": "upcoming"
-      },
-      {
         "title": "Block Party: Building with LEGO® (All Ages)",
         "url": "https://gpld.org/event/17668409",
         "venue": "Geneva Public Library · Quiet Corner",
@@ -191,6 +180,17 @@
           "2026-12-29"
         ],
         "when": "Tue 1:30 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Block Party: Life Size Games (All Ages)",
+        "url": "https://gpld.org/event/17555341",
+        "venue": "Geneva Public Library · Quiet Corner",
+        "date": "2026-12-30",
+        "dates": [
+          "2026-12-30"
+        ],
+        "when": "Wed 1:00 PM",
         "kind": "upcoming"
       }
     ],
