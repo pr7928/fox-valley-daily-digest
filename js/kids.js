@@ -100,14 +100,19 @@
     if (a && b && a > b) { var tmp = a; a = b; b = tmp; }
     return { from: a, to: b };
   }
+  /* Near the end of a month, "This Month" covers the same days as "Next 7 Days" (e.g. Dec. 25-31).
+     Remember which quick button the reader pressed so that button stays highlighted (link check Dec 25, 2026). */
+  var quickPick = "";
   function matchingQuick() {
     if (!from || !to) return "";
     var today = centralToday();
     var w = weekendRange(today), s = sevenRange(today), m = monthRange(today);
-    if (from === w.from && to === w.to) return "weekend";
-    if (from === s.from && to === s.to) return "7days";
-    if (from === m.from && to === m.to) return "month";
-    return "";
+    var hits = [];
+    if (from === w.from && to === w.to) hits.push("weekend");
+    if (from === s.from && to === s.to) hits.push("7days");
+    if (from === m.from && to === m.to) hits.push("month");
+    if (quickPick && hits.indexOf(quickPick) !== -1) return quickPick;
+    return hits.length ? hits[0] : "";
   }
   function setRange(a, b, quick) {
     var today = centralToday(), max = farMax();
@@ -484,6 +489,7 @@
     $$("[" + attr + "]", panel).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute(attr) === val ? "true" : "false"); });
   }
   function readDateFields() {
+    quickPick = "";
     var fi = $("[data-kd-from]", panel), ti = $("[data-kd-to]", panel);
     var a = clampDay(fi && fi.value), b = clampDay(ti && ti.value);
     if (a && !b) b = a;
@@ -501,6 +507,7 @@
       b.addEventListener("click", function () {
         userActed = true;
         var today = centralToday(), kind = b.getAttribute("data-kd-quick"), r;
+        quickPick = kind;
         if (kind === "weekend") r = weekendRange(today);
         else if (kind === "7days") r = sevenRange(today);
         else r = monthRange(today);
@@ -510,7 +517,7 @@
       });
     });
     var clr = $("[data-kd-date-clear]", panel);
-    if (clr) clr.addEventListener("click", function () { userActed = true; setRange("", "", ""); expanded = false; apply(); });
+    if (clr) clr.addEventListener("click", function () { userActed = true; quickPick = ""; setRange("", "", ""); expanded = false; apply(); });
   }
 
 
