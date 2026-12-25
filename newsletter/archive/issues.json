@@ -102,6 +102,21 @@
     "Geneva: Fierce & Fluffy"
    ],
    "towns": "BG"
+  },
+  {
+   "type": "weekend",
+   "date": "2026-12-25",
+   "slug": "2026-12-25",
+   "campaign": "f09c3e1c-a598-483d-a45b-2744230f3b7c",
+   "published": "2026-12-25T12:13:15-06:00",
+   "title": "This weekend in the Fox Valley · December 25–27, 2026",
+   "summary": "13 things to do in Batavia, Geneva, and St. Charles, December 25–27, 2026.",
+   "highlights": [
+    "Batavia: I Heard the Bowls on Christmas Night",
+    "St. Charles: Board Games"
+   ],
+   "towns": "BGS",
+   "events": 13
   }
  ]
 }
