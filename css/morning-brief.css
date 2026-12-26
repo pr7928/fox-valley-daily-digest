@@ -85,14 +85,48 @@
   .mbh__label { flex-wrap: nowrap; }
   .mbh--live { padding: .6rem .7rem; }
 }
-/* Friday 60-Second Weekend Preview (GB-506) + paired homepage row */
-.ab-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem; margin-top: .75rem; margin-bottom: .85rem; align-items: stretch; }
-.ab-pair .mbh { height: 100%; }
-.ab-pair .mbh--soon { padding: .5rem .8rem; }
-.ab-pair .mbh--live { grid-template-columns: 1fr auto; }
-.ab-pair .mbh--live .mbh__label, .ab-pair .mbh--live .mbh__player, .ab-pair .mbh--live .mbh__title { grid-column: 1 / -1; }
-.ab-pair .mbh--live .mbh__more { grid-column: 1 / -1; justify-self: end; }
-@media (max-width: 760px) { .ab-pair { grid-template-columns: minmax(0, 1fr); gap: .5rem; margin-bottom: .8rem; } }
+/* Friday 60-Second Weekend Preview (GB-506) + slim shared homepage audio bar (GB-510, Dec 25, 2026) */
+.ab-pair { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.1rem; box-sizing: border-box; min-height: 50px; margin-top: .75rem; margin-bottom: .85rem; padding: .3rem .8rem .3rem .7rem; background: var(--paper, #FFFCF7); border: 1px solid var(--card-border, #E2DDD4); border-left: 4px solid var(--gold, #C9A227); border-radius: 12px; transition: padding-bottom .18s ease; }
+.ab-pair .mbh { box-sizing: border-box; height: auto; }
+.ab-pair .ab-pill { display: inline-flex; align-items: center; gap: .45rem; min-width: 0; padding: 0; background: transparent; border: 0; border-radius: 999px; }
+.ab-pair .mbh--live { display: inline-flex; grid-template-columns: none; }
+.ab-pair .mbh--soon { padding: .15rem .2rem; border-left: 0; }
+.ab-pair .mbh--soon:hover { border-color: transparent; }
+.ab-pair .mbh--soon .mbh__icon { width: 30px; height: 30px; border-radius: 50%; align-items: center; justify-content: center; background: var(--gold-soft, #F3E7C7); }
+.ab-pair .mbh--soon .mbh__icon svg { width: 17px; height: 17px; }
+.ab-pair .mbh__player { display: inline-flex; align-items: center; gap: .45rem; flex-wrap: nowrap; padding: 0; background: transparent; color: var(--ink, #1C1C1C); border-radius: 0; }
+.ab-pair .mb-play { width: 34px; height: 34px; }
+.ab-pair .mb-play svg { width: 18px; height: 18px; }
+.ab-pair .mb-play:focus-visible { outline: 3px solid var(--navy, #0B3D5C); outline-offset: 2px; }
+.ab-pair .ab-pill__label { font-family: var(--font-ui, sans-serif); font-size: .92rem; font-weight: 700; color: var(--navy, #0B3D5C); white-space: nowrap; line-height: 1.2; }
+.ab-pair .ab-pill__sep { color: var(--muted, #4E5359); font-weight: 400; }
+.ab-pair .ab-pill__dur, .ab-pair .ab-pill__when { font-weight: 600; color: var(--muted, #4E5359); font-variant-numeric: tabular-nums; }
+.ab-pair a.ab-pill { color: inherit; text-decoration: none; }
+.ab-pair a.ab-pill:hover .ab-pill__name { text-decoration: underline; }
+.ab-pair .mbh__go { font-size: .9rem; }
+.ab-pair .ab-pill__tr { font-size: .78rem; font-weight: 700; color: var(--river, #1A6B7A); text-decoration: none; white-space: nowrap; padding: .1rem .15rem; }
+.ab-pair .ab-pill__tr:hover { text-decoration: underline; }
+/* NOTE: .wp-home must stay position:static so the engaged seek strip anchors to .ab-pair (position:relative), not the pill. */
+.ab-pair .wp-home { margin-left: .1rem; }
+@media (min-width: 761px) { .ab-pair .wp-home { border-left: 1px solid var(--card-border, #E2DDD4); padding-left: 1rem; margin-left: 0; } }
+/* seek/time strip: hidden at rest, revealed as a slim row under the pills once Play is pressed */
+.ab-pair .mb-track { display: none; }
+.ab-pair .mb-player.is-engaged .mb-track { position: absolute; left: .8rem; right: .8rem; bottom: .35rem; display: flex; flex-direction: row; align-items: center; gap: .7rem; }
+.ab-pair:has(.mb-player.is-engaged) { padding-bottom: 2rem; }
+.ab-pair .mb-player.is-engaged .mb-seek { flex: 1 1 auto; min-width: 0; height: 6px; margin: 0; background: linear-gradient(to right, var(--gold, #C9A227) 0 var(--mb-pct, 0%), rgba(11, 61, 92, .16) var(--mb-pct, 0%) 100%); }
+.ab-pair .mb-player.is-engaged .mb-seek:focus-visible { outline: 3px solid var(--navy, #0B3D5C); outline-offset: 2px; }
+.ab-pair .mb-player.is-engaged .mb-seek::-webkit-slider-thumb { width: 14px; height: 14px; }
+.ab-pair .mb-player.is-engaged .mb-seek::-moz-range-thumb { width: 12px; height: 12px; }
+.ab-pair .mb-player.is-engaged .mb-time { flex: 0 0 auto; font-size: .76rem; color: var(--muted, #4E5359); white-space: nowrap; }
+.ab-pair .mb-player.is-error .ab-pill__dur::after { content: " · unavailable"; font-weight: 400; }
+@media (max-width: 760px) {
+  .ab-pair { flex-direction: column; align-items: stretch; gap: .15rem; margin-bottom: .8rem; padding: .3rem .7rem .3rem .6rem; }
+  .ab-pair .ab-pill { width: 100%; }
+  .ab-pair .ab-pill__tr { margin-left: auto; }
+  .ab-pair .mbh--soon .mbh__go { margin-left: auto; }
+  .ab-pair .mbh--live + .wp-home { border-top: 1px solid var(--card-border, #E2DDD4); border-radius: 0; padding-top: .25rem; }
+  .ab-pair .mb-player.is-engaged .mb-track { left: .7rem; right: .7rem; }
+}
 .mb-cross { margin: 1.1rem 0 0; font-size: .95rem; color: var(--muted, #4E5359); }
 .mb-cross a { font-weight: 700; color: var(--river, #1A6B7A); }
 .wp-weather { margin-top: 1rem; padding: .8rem 1rem; background: var(--cream, #F7F3EB); border: 1px solid var(--card-border, #E2DDD4); border-radius: 12px; }

@@ -6,14 +6,23 @@
     <atom:link href="https://foxvalleydailydigest.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Local news for Batavia, Geneva, and St. Charles, Illinois, summarized every morning with a link to each source.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 25 Dec 2026 05:00:00 -0600</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 05:00:00 -0600</lastBuildDate>
     <ttl>180</ttl>
     <image><url>https://foxvalleydailydigest.com/images/icon-512.png</url><title>Fox Valley Daily Digest</title><link>https://foxvalleydailydigest.com/</link></image>
+    <item>
+      <title>Single-family home sells in St. Charles for $835,000</title>
+      <link>https://foxvalleydailydigest.com/news/2026/12/26/single-family-home-sells-in-st-charles-for-835-000/</link>
+      <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/26/single-family-home-sells-in-st-charles-for-835-000/</guid>
+      <pubDate>Sat, 26 Dec 2026 05:00:00 -0600</pubDate>
+      <category>St. Charles</category>
+      <category>Trending News</category>
+      <description>Shaw Local, by United Robots, reported Dec. 25, 2026, that a single-family residence at 7N494 Foxglove Court in St. Charles has a new owner since Dec. 11. The 2,840-square-foot house, built in 1998, sold for $835,000, or $294 per square foot. It is a two-story house with four bedrooms and two bathrooms, a fireplace, and an attached three-car garage, on a 1.1-acre lot with a pool. (Source: Shaw Local)</description>
+    </item>
     <item>
       <title>Youth Commission meeting (Jan. 5)</title>
       <link>https://foxvalleydailydigest.com/news/2026/12/23/youth-commission-meeting-jan-5/</link>
       <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/23/youth-commission-meeting-jan-5/</guid>
-      <pubDate>Fri, 25 Dec 2026 05:00:00 -0600</pubDate>
+      <pubDate>Sat, 26 Dec 2026 05:00:00 -0600</pubDate>
       <category>St. Charles</category>
       <category>City Business</category>
       <description>The city events calendar lists a Youth Commission meeting on Jan. 5, 2027, at the St. Charles Police Department, 1515 West Main Street. The Youth Commission directs services and awards funding to support the welfare of the city's youth. (Source: City of St. Charles)</description>
@@ -22,7 +31,7 @@
       <title>Plan Commission meeting (Jan. 5)</title>
       <link>https://foxvalleydailydigest.com/news/2026/12/23/plan-commission-meeting-jan-5/</link>
       <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/23/plan-commission-meeting-jan-5/</guid>
-      <pubDate>Fri, 25 Dec 2026 05:00:00 -0600</pubDate>
+      <pubDate>Sat, 26 Dec 2026 05:00:00 -0600</pubDate>
       <category>St. Charles</category>
       <category>City Business</category>
       <description>The city events calendar lists a Plan Commission meeting on Jan. 5, 2027, at the City Council Chambers, 2 East Main Street. The Plan Commission reviews and holds public hearings for rezoning, special use and new developments, and its meetings are open to the public. (Source: City of St. Charles)</description>
@@ -31,7 +40,7 @@
       <title>Natural Resources Committee</title>
       <link>https://foxvalleydailydigest.com/news/2026/12/23/natural-resources-committee/</link>
       <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/23/natural-resources-committee/</guid>
-      <pubDate>Fri, 25 Dec 2026 05:00:00 -0600</pubDate>
+      <pubDate>Sat, 26 Dec 2026 05:00:00 -0600</pubDate>
       <category>Geneva</category>
       <category>City Business</category>
       <description>Event date: January 6, 2027 Event Time: 06:00 PM - 07:30 PM Location: 109 James St. Geneva, IL 60134 06:00 PM - 07:30 PM at 109 James St. Geneva, IL 60134. (Source: City of Geneva Calendar (all))</description>
@@ -40,7 +49,7 @@
       <title>Historic Preservation Commission meeting (Jan. 6)</title>
       <link>https://foxvalleydailydigest.com/news/2026/12/23/historic-preservation-commission-meeting-jan-6/</link>
       <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/23/historic-preservation-commission-meeting-jan-6/</guid>
-      <pubDate>Fri, 25 Dec 2026 05:00:00 -0600</pubDate>
+      <pubDate>Sat, 26 Dec 2026 05:00:00 -0600</pubDate>
       <category>St. Charles</category>
       <category>City Business</category>
       <description>The city events calendar lists a Historic Preservation Commission meeting on Jan. 6, 2027, at the City Council Chambers, 2 East Main Street. The commission reviews facade improvements and building permits for exterior work within the historic district and consults on projects for historic buildings. (Source: City of St. Charles)</description>
@@ -49,7 +58,7 @@
       <title>Committee of the Whole meeting (Jan. 4)</title>
       <link>https://foxvalleydailydigest.com/news/2026/12/23/committee-of-the-whole-meeting-jan-4/</link>
       <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/23/committee-of-the-whole-meeting-jan-4/</guid>
-      <pubDate>Fri, 25 Dec 2026 05:00:00 -0600</pubDate>
+      <pubDate>Sat, 26 Dec 2026 05:00:00 -0600</pubDate>
       <category>St. Charles</category>
       <category>City Business</category>
       <description>The city events calendar lists a Committee of the Whole meeting on Jan. 4, 2027, at the council chamber, 2 E. Main St. The committee, made up of all City Council members, addresses topics including the municipal code, licensing, finances, public safety, zoning, land use and development. (Source: City of St. Charles)</description>
@@ -58,7 +67,7 @@
       <title>City Council meeting (Jan. 4)</title>
       <link>https://foxvalleydailydigest.com/news/2026/12/23/city-council-meeting-jan-4/</link>
       <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/23/city-council-meeting-jan-4/</guid>
-      <pubDate>Fri, 25 Dec 2026 05:00:00 -0600</pubDate>
+      <pubDate>Sat, 26 Dec 2026 05:00:00 -0600</pubDate>
       <category>St. Charles</category>
       <category>City Business</category>
       <description>The city events calendar lists a City Council meeting on Jan. 4, 2027, at the City Council Chambers, 2 East Main Street. The council establishes policy, passes ordinances and adopts the budget. (Source: City of St. Charles)</description>
@@ -67,7 +76,7 @@
       <title>Committee Of The Whole</title>
       <link>https://foxvalleydailydigest.com/news/2026/12/21/committee-of-the-whole/</link>
       <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/21/committee-of-the-whole/</guid>
-      <pubDate>Fri, 25 Dec 2026 05:00:00 -0600</pubDate>
+      <pubDate>Sat, 26 Dec 2026 05:00:00 -0600</pubDate>
       <category>Geneva</category>
       <category>City Business</category>
       <description>Event date: January 4, 2027 Event Time: 07:30 PM - 09:00 PM Location: 109 James St. Geneva, IL 60134 07:30 PM - 09:00 PM at 109 James St. Geneva, IL 60134. (Source: City of Geneva Calendar (all))</description>
@@ -76,7 +85,7 @@
       <title>City Council</title>
       <link>https://foxvalleydailydigest.com/news/2026/12/21/city-council/</link>
       <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/21/city-council/</guid>
-      <pubDate>Fri, 25 Dec 2026 05:00:00 -0600</pubDate>
+      <pubDate>Sat, 26 Dec 2026 05:00:00 -0600</pubDate>
       <category>Geneva</category>
       <category>City Business</category>
       <description>Event date: January 4, 2027 Event Time: 07:00 PM - 07:30 PM Location: 109 James St. Geneva, IL 60134 07:00 PM - 07:30 PM at 109 James St. Geneva, IL 60134. (Source: City of Geneva Calendar (all))</description>
@@ -85,7 +94,7 @@
       <title>GHS Athletic Hall of Fame Announces Class of 2027 Inductees</title>
       <link>https://foxvalleydailydigest.com/news/2026/12/18/ghs-athletic-hall-of-fame-announces-class-of-2027-inductees/</link>
       <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/18/ghs-athletic-hall-of-fame-announces-class-of-2027-inductees/</guid>
-      <pubDate>Fri, 25 Dec 2026 05:00:00 -0600</pubDate>
+      <pubDate>Sat, 26 Dec 2026 05:00:00 -0600</pubDate>
       <category>Geneva</category>
       <category>School Happenings</category>
       <description>The Geneva Community High School Athletic Department and Hall of Fame Selection Committee have officially announced the Hall of Fame Class of 2027. This year’s induction class features three iconic figures whose sustained excellence, record-setting performances and sportsmanship helped define Viking athletics: legendary softball and basketball coach Greg Dierks, record-breaking softball standout Katie Keller (Class of 2018), and historic soccer sensation Kyle Knotek (Class of 2006). The inductees will be formally recognized during a halftime ceremony at the Geneva varsity boys’ basketball game on Saturday, Feb. 6. (Source: Geneva Community Unit School District 304 news)</description>
@@ -94,7 +103,7 @@
       <title>Closed: Staff In-Service</title>
       <link>https://foxvalleydailydigest.com/news/2026/12/18/closed-staff-in-service/</link>
       <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/18/closed-staff-in-service/</guid>
-      <pubDate>Fri, 25 Dec 2026 05:00:00 -0600</pubDate>
+      <pubDate>Sat, 26 Dec 2026 05:00:00 -0600</pubDate>
       <category>Geneva</category>
       <category>Library Happenings</category>
       <description>The Geneva Public Library is closed on Jan. 22, 2027. (Source: Geneva Public Library)</description>
@@ -103,7 +112,7 @@
       <title>Youth Services Is Open Upstairs!</title>
       <link>https://foxvalleydailydigest.com/news/2026/12/05/youth-services-is-open-upstairs/</link>
       <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/05/youth-services-is-open-upstairs/</guid>
-      <pubDate>Fri, 25 Dec 2026 05:00:00 -0600</pubDate>
+      <pubDate>Sat, 26 Dec 2026 05:00:00 -0600</pubDate>
       <category>Batavia</category>
       <category>Library Happenings</category>
       <description>Our Lower Level is temporarily closed for renovation, but Youth Services is still open for business on the Main Floor. (Source: Batavia Public Library)</description>
@@ -112,7 +121,7 @@
       <title>Serve Your Community as a Batavia Public Library Trustee</title>
       <link>https://foxvalleydailydigest.com/news/2026/12/05/serve-your-community-as-a-batavia-public-library-trustee/</link>
       <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/05/serve-your-community-as-a-batavia-public-library-trustee/</guid>
-      <pubDate>Fri, 25 Dec 2026 05:00:00 -0600</pubDate>
+      <pubDate>Sat, 26 Dec 2026 05:00:00 -0600</pubDate>
       <category>Batavia</category>
       <category>Library Happenings</category>
       <description>Do you care about the future of the Batavia Public Library? Are you passionate about lifelong learning, literacy, and providing outstanding public services? (Source: Batavia Public Library)</description>
@@ -121,7 +130,7 @@
       <title>Closed: New Year’s Day</title>
       <link>https://foxvalleydailydigest.com/news/2026/12/05/closed-new-years-day-a1e315/</link>
       <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/05/closed-new-years-day-a1e315/</guid>
-      <pubDate>Fri, 25 Dec 2026 05:00:00 -0600</pubDate>
+      <pubDate>Sat, 26 Dec 2026 05:00:00 -0600</pubDate>
       <category>St. Charles</category>
       <category>Library Happenings</category>
       <description>St. Charles Public Library is closed on Jan. 1, 2027 (New Year’s Day). (Source: St. Charles Public Library)</description>
@@ -130,7 +139,7 @@
       <title>Closed: New Year's Eve (close at 1 p.m.)</title>
       <link>https://foxvalleydailydigest.com/news/2026/12/05/closed-new-years-eve-close-at-1-p-m/</link>
       <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/05/closed-new-years-eve-close-at-1-p-m/</guid>
-      <pubDate>Fri, 25 Dec 2026 05:00:00 -0600</pubDate>
+      <pubDate>Sat, 26 Dec 2026 05:00:00 -0600</pubDate>
       <category>Geneva</category>
       <category>Library Happenings</category>
       <description>The Geneva Public Library closes at 1 p.m. on Dec. 31, 2026. (Source: Geneva Public Library)</description>
@@ -139,10 +148,46 @@
       <title>Closed: New Year's Day</title>
       <link>https://foxvalleydailydigest.com/news/2026/12/05/closed-new-years-day/</link>
       <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/05/closed-new-years-day/</guid>
-      <pubDate>Fri, 25 Dec 2026 05:00:00 -0600</pubDate>
+      <pubDate>Sat, 26 Dec 2026 05:00:00 -0600</pubDate>
       <category>Geneva</category>
       <category>Library Happenings</category>
       <description>The Geneva Public Library is closed on Jan. 1, 2027. (Source: Geneva Public Library)</description>
+    </item>
+    <item>
+      <title>Celebrate the Season</title>
+      <link>https://foxvalleydailydigest.com/news/2026/12/05/celebrate-the-season/</link>
+      <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/05/celebrate-the-season/</guid>
+      <pubDate>Sat, 26 Dec 2026 05:00:00 -0600</pubDate>
+      <category>Geneva</category>
+      <category>Library Happenings</category>
+      <description>Get into the holiday spirit with upcoming events at the Geneva Public Library. (Source: Geneva Public Library)</description>
+    </item>
+    <item>
+      <title>A Community Message about ICE</title>
+      <link>https://foxvalleydailydigest.com/news/2026/12/05/a-community-message-about-ice/</link>
+      <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/05/a-community-message-about-ice/</guid>
+      <pubDate>Sat, 26 Dec 2026 05:00:00 -0600</pubDate>
+      <category>Batavia</category>
+      <category>Library Happenings</category>
+      <description>Library Privacy, Procedures, and Law Enforcement. (Source: Batavia Public Library)</description>
+    </item>
+    <item>
+      <title>Two Geneva actors featured in new gangster movie</title>
+      <link>https://foxvalleydailydigest.com/news/2026/12/25/two-geneva-actors-featured-in-new-gangster-movie/</link>
+      <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/25/two-geneva-actors-featured-in-new-gangster-movie/</guid>
+      <pubDate>Fri, 25 Dec 2026 05:00:00 -0600</pubDate>
+      <category>Geneva</category>
+      <category>Trending News</category>
+      <description>Shaw Local reported Dec. 25, 2026, that Geneva residents Frank Calabrese and Jerome Marzullo are featured in the streaming movie "Before Dallas," about how the Chicago mob orchestrated the assassination of President John Kennedy. Calabrese, who is also an attorney, stars as Sam Giancana, and Marzullo plays Paul "The Waiter" Ricca. The 101-minute movie is available on Amazon Prime Video and free on Tubi. (Source: Shaw Local)</description>
+    </item>
+    <item>
+      <title>Batavia Pauses Permits for Large Private Energy Generation and Battery Storage Projects</title>
+      <link>https://foxvalleydailydigest.com/news/2026/12/25/batavia-pauses-permits-for-large-private-energy-generation-and-battery/</link>
+      <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/25/batavia-pauses-permits-for-large-private-energy-generation-and-battery/</guid>
+      <pubDate>Fri, 25 Dec 2026 05:00:00 -0600</pubDate>
+      <category>Batavia</category>
+      <category>City Business</category>
+      <description>The City Council approved a 180-day moratorium so staff can write zoning rules for battery storage systems and similar facilities; smaller backup batteries for homes and businesses are not affected. (Source: Fox Valley Daily Digest)</description>
     </item>
     <item>
       <title>Closed: Christmas Day</title>
@@ -152,24 +197,6 @@
       <category>Geneva</category>
       <category>Library Happenings</category>
       <description>The Geneva Public Library is closed on Dec. 25, 2026. (Source: Geneva Public Library)</description>
-    </item>
-    <item>
-      <title>Celebrate the Season</title>
-      <link>https://foxvalleydailydigest.com/news/2026/12/05/celebrate-the-season/</link>
-      <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/05/celebrate-the-season/</guid>
-      <pubDate>Fri, 25 Dec 2026 05:00:00 -0600</pubDate>
-      <category>Geneva</category>
-      <category>Library Happenings</category>
-      <description>Get into the holiday spirit with upcoming events at the Geneva Public Library. (Source: Geneva Public Library)</description>
-    </item>
-    <item>
-      <title>A Community Message about ICE</title>
-      <link>https://foxvalleydailydigest.com/news/2026/12/05/a-community-message-about-ice/</link>
-      <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/05/a-community-message-about-ice/</guid>
-      <pubDate>Fri, 25 Dec 2026 05:00:00 -0600</pubDate>
-      <category>Batavia</category>
-      <category>Library Happenings</category>
-      <description>Library Privacy, Procedures, and Law Enforcement. (Source: Batavia Public Library)</description>
     </item>
     <item>
       <title>Batavia enacts 180-day moratorium on permits for private energy generation and storage facilities</title>
@@ -197,6 +224,24 @@
       <category>Geneva</category>
       <category>Library Happenings</category>
       <description>The Geneva Public Library is closed on Dec. 24, 2026. (Source: Geneva Public Library)</description>
+    </item>
+    <item>
+      <title>Single-family home built in 1928 sells in Geneva for $1.4 million</title>
+      <link>https://foxvalleydailydigest.com/news/2026/12/23/single-family-home-built-in-1928-sells-in-geneva-for-1-4-million-8e528a/</link>
+      <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/23/single-family-home-built-in-1928-sells-in-geneva-for-1-4-million-8e528a/</guid>
+      <pubDate>Wed, 23 Dec 2026 05:00:00 -0600</pubDate>
+      <category>Geneva</category>
+      <category>Trending News</category>
+      <description>Shaw Local reports that a single-family residence at 40 South Lincoln Avenue in Geneva has a new owner since Dec. 10. The 2,585-square-foot home, built in 1928, sold for $1.4 million, or $542 per square foot; the single-story house has three bedrooms and three bathrooms on a 10,343-square-foot lot. (Source: Shaw Local / Kane County Chronicle)</description>
+    </item>
+    <item>
+      <title>David Udoiwod turns defense into offense, steers Geneva past Cary-Grove at Hinkle Holiday Classic</title>
+      <link>https://foxvalleydailydigest.com/news/2026/12/23/david-udoiwod-turns-defense-into-offense-steers-geneva-past-cary-grove-520b27/</link>
+      <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/23/david-udoiwod-turns-defense-into-offense-steers-geneva-past-cary-grove-520b27/</guid>
+      <pubDate>Wed, 23 Dec 2026 05:00:00 -0600</pubDate>
+      <category>Geneva</category>
+      <category>Trending News</category>
+      <description>Shaw Local reports that senior guard David Udoiwod's on-ball defense created fits for Cary-Grove in the semifinals of the 25th Annual Hinkle Holiday Classic; he made seven layups, finished with a game-high 21 points and led the Vikings to a 79-46 win. Geneva (11-1) cruised for its third consecutive blowout win, with 11 players scoring. (Source: Shaw Local (Northwest Herald))</description>
     </item>
     <item>
       <title>St. Charles Business Alliance shares New Year's Eve specials and events</title>
@@ -314,6 +359,15 @@
       <category>Batavia</category>
       <category>Trending News</category>
       <description>Patch AM's Dec. 23 newsletter points to a Victory Sports Network report that Batavia's Ryan Whitwell earned the network's NAIA offensive player of the year award after helping Indiana Wesleyan win its first NAIA football championship. The senior running back rushed for 2,176 yards and 32 touchdowns this season, including three scores in the title game, and also earned first-team All-America honors. (Source: Patch AM (Batavia))</description>
+    </item>
+    <item>
+      <title>Cody Rader returns to form, Geneva rolls over Johnsburg at Hinkle Holiday Classic</title>
+      <link>https://foxvalleydailydigest.com/news/2026/12/22/cody-rader-returns-to-form-geneva-rolls-over-johnsburg-at-hinkle-774332/</link>
+      <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/22/cody-rader-returns-to-form-geneva-rolls-over-johnsburg-at-hinkle-774332/</guid>
+      <pubDate>Tue, 22 Dec 2026 05:00:00 -0600</pubDate>
+      <category>Geneva</category>
+      <category>Trending News</category>
+      <description>Shaw Local reports sophomore guard Cody Rader, back from a broken hand that sidelined him for most of the season, hit four 3-pointers and led all scorers with 16 points as Geneva beat Johnsburg 85-46 on Monday, Dec. 21, at the Hinkle Holiday Classic at Jacobs High School in Algonquin. Geneva (10-1) advanced to face Cary-Grove in the semifinals at 7:30 p.m. Tuesday. (Source: Shaw Local / Kane County Chronicle)</description>
     </item>
     <item>
       <title>Once-Bustling Mall Nears 10 Years Since Closure: What's Next In 2027?</title>
@@ -494,60 +548,6 @@
       <category>Batavia</category>
       <category>Trending News</category>
       <description>Patch AM's Dec. 20 newsletter points to a Discover Magazine report that a neutrino beam from Fermilab in Batavia is giving researchers a short window to test underwater detectors in Lake Superior before the beam's scheduled February 2027 shutdown. The team works at night to spot faint flashes from particle interactions, though even moonlight has complicated the search. (Source: Patch AM (Batavia))</description>
-    </item>
-    <item>
-      <title>Sophomore Sidnee Justice’s hot shooting helps Batavia run away from Geneva</title>
-      <link>https://foxvalleydailydigest.com/news/2026/12/19/sophomore-sidnee-justices-hot-shooting-helps-batavia-run-away-from-6bd828/</link>
-      <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/19/sophomore-sidnee-justices-hot-shooting-helps-batavia-run-away-from-6bd828/</guid>
-      <pubDate>Sat, 19 Dec 2026 05:00:00 -0600</pubDate>
-      <category>Batavia</category>
-      <category>Trending News</category>
-      <description>Shaw Local reports sophomore Sidnee Justice knocked down four 3-pointers and scored 18 points, and backcourt mate Audrey Schwab scored 12, as Batavia beat visiting Geneva 41-24 in the DuKane Conference girls basketball rivalry game Friday night. The win improved Batavia to 7-3 and knocked Geneva (8-4) out of first place in the conference. (Source: Kane County Chronicle (Shaw Local))</description>
-    </item>
-    <item>
-      <title>Jonny On The Spot: Sophomore guard Jonny Udoiwod, brother David lead Geneva past rival Batavia</title>
-      <link>https://foxvalleydailydigest.com/news/2026/12/19/jonny-on-the-spot-sophomore-guard-jonny-udoiwod-brother-david-lead-6922a2/</link>
-      <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/19/jonny-on-the-spot-sophomore-guard-jonny-udoiwod-brother-david-lead-6922a2/</guid>
-      <pubDate>Sat, 19 Dec 2026 05:00:00 -0600</pubDate>
-      <category>Geneva</category>
-      <category>Trending News</category>
-      <description>Shaw Local reports brothers David and Jonny Udoiwod led Geneva to a 58-53 boys basketball win over rival Batavia on Friday night, Dec. 18. David scored a game-high 23 points, and sophomore Jonny scored 17, including 11 after halftime with two steals he turned into layups. Geneva improved to 8-1 (3-1). (Source: Kane County Chronicle (Shaw Local))</description>
-    </item>
-    <item>
-      <title>Sophomore Sidnee Justice’s hot shooting helps Batavia run away from Geneva</title>
-      <link>https://foxvalleydailydigest.com/news/2026/12/19/sophomore-sidnee-justices-hot-shooting-helps-batavia-run-away-from/</link>
-      <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/19/sophomore-sidnee-justices-hot-shooting-helps-batavia-run-away-from/</guid>
-      <pubDate>Sat, 19 Dec 2026 05:00:00 -0600</pubDate>
-      <category>Fox Valley</category>
-      <category>Trending News</category>
-      <description>Shaw Local reports sophomore Sidnee Justice knocked down four 3-pointers and scored 18 points, and backcourt mate Audrey Schwab scored 12, as Batavia beat visiting Geneva 41-24 in the DuKane Conference girls basketball rivalry game Friday night. The win improved Batavia to 7-3 and knocked Geneva (8-4) out of first place in the conference. (Source: Kane County Chronicle (Shaw Local))</description>
-    </item>
-    <item>
-      <title>Jonny On The Spot: Sophomore guard Jonny Udoiwod, brother David lead Geneva past rival Batavia</title>
-      <link>https://foxvalleydailydigest.com/news/2026/12/19/jonny-on-the-spot-sophomore-guard-jonny-udoiwod-brother-david-lead/</link>
-      <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/19/jonny-on-the-spot-sophomore-guard-jonny-udoiwod-brother-david-lead/</guid>
-      <pubDate>Sat, 19 Dec 2026 05:00:00 -0600</pubDate>
-      <category>Fox Valley</category>
-      <category>Trending News</category>
-      <description>Shaw Local reports brothers David and Jonny Udoiwod led Geneva to a 58-53 boys basketball win over rival Batavia on Friday night, Dec. 18. David scored a game-high 23 points, and sophomore Jonny scored 17, including 11 after halftime with two steals he turned into layups. Geneva improved to 8-1 (3-1). (Source: Kane County Chronicle (Shaw Local))</description>
-    </item>
-    <item>
-      <title>Geneva-Based Northern Illinois Food Bank Receives $6 Million Through Feeding America Gift</title>
-      <link>https://foxvalleydailydigest.com/news/2026/12/19/geneva-based-northern-illinois-food-bank-receives-6-million-through/</link>
-      <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/19/geneva-based-northern-illinois-food-bank-receives-6-million-through/</guid>
-      <pubDate>Sat, 19 Dec 2026 05:00:00 -0600</pubDate>
-      <category>Geneva</category>
-      <category>City Business</category>
-      <description>The unrestricted allocation comes from philanthropist MacKenzie Scott's $1 billion donation to Feeding America and will support 900 partner programs across 13 counties. (Source: Fox Valley Daily Digest)</description>
-    </item>
-    <item>
-      <title>Geneva District 304 to End Elementary YouTube Access and Keep K-5 Devices at School</title>
-      <link>https://foxvalleydailydigest.com/news/2026/12/19/geneva-district-304-to-end-elementary-youtube-access-and-keep-k-5/</link>
-      <guid isPermaLink="true">https://foxvalleydailydigest.com/news/2026/12/19/geneva-district-304-to-end-elementary-youtube-access-and-keep-k-5/</guid>
-      <pubDate>Sat, 19 Dec 2026 05:00:00 -0600</pubDate>
-      <category>Geneva</category>
-      <category>City Business</category>
-      <description>YouTube will be removed for kindergarten through fifth-grade students after the new year, and school-issued laptops will stay in buildings starting in 2027-28. (Source: Fox Valley Daily Digest)</description>
     </item>
   </channel>
 </rss>

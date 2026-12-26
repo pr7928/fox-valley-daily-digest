@@ -49,7 +49,7 @@
     function paint() {
       var d = audio.duration;
       if (isFinite(d) && d > 0) {
-        if (dur) dur.textContent = fmt(d);
+        Array.prototype.forEach.call(box.querySelectorAll('[data-mb-dur]'), function (el) { el.textContent = fmt(d); });
         var pct = Math.min(100, (audio.currentTime / d) * 100);
         if (seek) { seek.value = String(Math.round(pct * 10)); seek.style.setProperty('--mb-pct', pct + '%'); seek.setAttribute('aria-valuetext', fmt(audio.currentTime) + ' of ' + fmt(d)); }
       }
@@ -59,6 +59,16 @@
       var playing = !audio.paused && !audio.ended;
       box.classList.toggle('is-playing', playing);
       btn.setAttribute('aria-label', playing ? 'Pause the Morning Brief' : playLabel);
+    }
+    // GB-510: slim homepage audio bar. Mark a player "engaged" from its first Play until it ends,
+    // so the seek/time strip stays visible while playing or paused mid-episode and collapses when finished.
+    function engage() {
+      var pair = box.closest ? box.closest('.ab-pair') : null;
+      if (!pair) return;
+      Array.prototype.forEach.call(pair.querySelectorAll('[data-mb-player].is-engaged'), function (o) {
+        if (o !== box) o.classList.remove('is-engaged');
+      });
+      box.classList.add('is-engaged');
     }
 
     btn.addEventListener('click', function () {
@@ -72,13 +82,13 @@
       }
     });
     audio.addEventListener('play', function () {
-      state(); say('Playing');
+      state(); engage(); say('Playing');
       var key = p.series + '|' + p.placement + '|' + p.date;
       if (!counted[key]) { counted[key] = true; ga(p.series + '_play', p); beacon(p, 'play'); }
     });
     audio.addEventListener('pause', function () { state(); });
     audio.addEventListener('ended', function () {
-      state(); say('Finished');
+      state(); box.classList.remove('is-engaged'); say('Finished');
       ga(p.series + '_complete', p); beacon(p, 'complete');
       if (seek) { seek.value = '0'; seek.style.setProperty('--mb-pct', '0%'); }
     });

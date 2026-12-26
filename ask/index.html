@@ -288,6 +288,53 @@
 }
 .ask-page .atd-q::before { content: "‘"; }
 .ask-page .atd-q::after { content: "’"; }
+/* GB-509 (Dec. 25, 2026): "Ask the Digest — Instant Local Search" panel above the question form. */
+.ask-instant {
+  margin: 0 0 1.25rem;
+  padding: 1.1rem 1.2rem 1.15rem;
+  background: var(--paper, #FFFCF7);
+  border: 1px solid #e4dccb;
+  border-top: 4px solid var(--gold, #C9A227);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(7, 40, 60, 0.08);
+}
+.ask-instant__title { margin: 0 0 0.35rem; color: var(--navy, #0B3D5C); font-size: 1.25rem; line-height: 1.25; }
+.ask-instant__lead { margin: 0 0 0.8rem; color: #3b3b3b; }
+.ask-instant__row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.ask-instant__input {
+  flex: 1 1 14rem; min-width: 0; padding: 0.65rem 0.8rem; font: inherit; font-size: 1rem;
+  color: var(--ink, #1C1C1C); background: #fff; border: 2px solid var(--navy, #0B3D5C); border-radius: 8px;
+}
+.ask-instant__input:focus-visible { outline: 3px solid var(--gold, #C9A227); outline-offset: 1px; }
+.ask-instant__btn {
+  flex: 0 0 auto; padding: 0.65rem 1.2rem; font: inherit; font-weight: 700;
+  color: var(--navy-deep, #07283C); background: var(--gold, #C9A227);
+  border: 2px solid var(--gold-deep, #A8841A); border-radius: 8px; cursor: pointer;
+}
+.ask-instant__btn:hover { background: var(--gold-hover, #D4AD32); }
+.ask-instant__status { margin: 0.75rem 0 0; font-weight: 600; color: var(--navy, #0B3D5C); }
+.ask-instant__status:empty { display: none; }
+.ask-instant__results { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.ask-instant__hit { padding: 0.7rem 0; border-top: 1px solid #ece4d3; }
+.ask-instant__hit-title { font-weight: 700; color: var(--navy, #0B3D5C); text-decoration: underline; text-underline-offset: 2px; }
+.ask-instant__meta { display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; align-items: center; margin: 0.3rem 0 0; font-size: 0.88rem; color: #4a4a4a; }
+.ask-instant__badge {
+  display: inline-block; padding: 0.08rem 0.5rem; border-radius: 999px;
+  background: var(--navy, #0B3D5C); color: #fff; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.02em;
+}
+.ask-instant__town { font-weight: 600; color: var(--gold-text, #7A5C0E); }
+.ask-instant__snippet { margin: 0.3rem 0 0; color: #2c2c2c; }
+.ask-instant__snippet mark { background: #f4e3b0; }
+.ask-instant__more { margin: 0.6rem 0 0; }
+.ask-instant__empty {
+  margin: 0.6rem 0 0; padding: 0.7rem 0.85rem; background: var(--cream, #F7F3EB);
+  border-left: 4px solid var(--gold, #C9A227); border-radius: 6px;
+}
+.ask-instant__empty[hidden], .ask-instant__more[hidden] { display: none; }
+@media (max-width: 520px) {
+  .ask-instant { padding: 0.95rem 0.9rem 1rem; }
+  .ask-instant__btn { width: 100%; }
+}
 </style>
   <link rel="stylesheet" href="../css/nav.css?v=d210a847c9"><link rel="stylesheet" href="../css/nav-groups.css?v=7398e174a6"><link rel="stylesheet" href="../css/social.css?v=644460ea4c"><link rel="stylesheet" href="../css/push.css?v=121"><script src="../js/nav-groups.js?v=89888257a4" defer></script><script src="../js/push.js?v=121" defer></script><script src="../js/legal-consent.js?v=121" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
@@ -340,6 +387,184 @@
           <h1 class="today-title" style="margin-bottom:0.7rem">Ask the Digest</h1>
           </div>
           <div class="ask-page-body">
+          <!-- ask-instant-search:start -->
+<section class="ask-instant" id="ask-instant" aria-labelledby="ask-instant-title" role="search">
+  <h2 class="ask-instant__title" id="ask-instant-title">Ask the Digest — Instant Local Search</h2>
+  <p class="ask-instant__lead">Search stories, events, history, how-to videos, and local listings already published on the Digest.</p>
+  <div class="ask-instant__row">
+    <label for="ask-instant-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Search the Digest</label>
+    <input class="ask-instant__input" id="ask-instant-q" type="search" maxlength="80" autocomplete="off" placeholder="Try “Batavia library” or “history”" enterkeyhint="search">
+    <button class="ask-instant__btn" id="ask-instant-btn" type="button">Search</button>
+  </div>
+  <p class="ask-instant__status" id="ask-instant-status" role="status" aria-live="polite"></p>
+  <ol class="ask-instant__results" id="ask-instant-results"></ol>
+  <p class="ask-instant__more" id="ask-instant-more" hidden></p>
+  <p class="ask-instant__empty" id="ask-instant-empty" hidden>Nothing published on the Digest matched that search. Try a town name or a shorter phrase, or <a href="#ask-form">ask your question below</a> and we will look it up.</p>
+</section>
+<script id="ask-instant-js">
+(function () {
+  var root = document.getElementById("ask-instant");
+  if (!root) return;
+  var input = document.getElementById("ask-instant-q");
+  var btn = document.getElementById("ask-instant-btn");
+  var status = document.getElementById("ask-instant-status");
+  var list = document.getElementById("ask-instant-results");
+  var empty = document.getElementById("ask-instant-empty");
+  var more = document.getElementById("ask-instant-more");
+  var STOP = { a: 1, an: 1, the: 1, of: 1, in: 1, on: 1, to: 1, for: 1, and: 1, or: 1, at: 1 };
+  var KIND = { story: "Story", event: "Event", page: "Page", listing: "Listing", newsletter: "Newsletter" };
+  var LIMIT = 10;
+  var rowsPromise = null;
+  var seq = 0;
+
+  function norm(s) {
+    return String(s || "").toLowerCase()
+      .replace(/[\u2018\u2019\u201A\u2032]/g, "'").replace(/[\u201C\u201D\u201E\u2033]/g, '"')
+      .replace(/[\u2013\u2014\u2212]/g, "-").normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/'/g, "").replace(/[^\w\s-]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function words(s) { return norm(s).split(/[\s-]+/).filter(Boolean); }
+  function termMatches(term, wordList, hay) {
+    if (term.length <= 3) {
+      for (var i = 0; i < wordList.length; i++) {
+        if (wordList[i] === term || wordList[i].indexOf(term) === 0) return true;
+      }
+      return false;
+    }
+    if (hay.indexOf(term) >= 0) return true;
+    for (var k = 0; k < wordList.length; k++) { if (wordList[k].indexOf(term) === 0) return true; }
+    return false;
+  }
+  function scoreRows(rows, qRaw) {
+    var q = norm(qRaw);
+    var terms = q.split(/\s+/).filter(function (t) { return t && !STOP[t]; });
+    if (!terms.length) terms = q.split(/\s+/).filter(Boolean);
+    if (!terms.length) return [];
+    return rows.map(function (r) {
+      var title = r.t || r.title || "";
+      var summary = r.s || r.summary || "";
+      var body = r.b || r.body || "";
+      var titleN = norm(title);
+      var hay = [title, summary, r.c || r.city, r.x || r.section, r.d || r.date, body].map(norm).join(" ");
+      if (!hay) return null;
+      var titleWords = words(title), hayWords = words(hay), score = 0;
+      var phrase = hay.indexOf(q) >= 0;
+      for (var i = 0; i < terms.length; i++) {
+        var term = terms[i];
+        if (!termMatches(term, hayWords, hay)) return null;
+        if (titleN === q) score += 16;
+        else if (titleN.indexOf(q) >= 0) score += 10;
+        else if (termMatches(term, titleWords, titleN)) {
+          score += 5;
+          for (var w = 0; w < titleWords.length; w++) { if (titleWords[w].indexOf(term) === 0) { score += 3; break; } }
+        } else score += 1;
+      }
+      if (phrase) score += 6;
+      if (r.kind === "page") score -= 1;
+      return { r: r, s: score, title: title, summary: summary, body: body, terms: terms };
+    }).filter(Boolean).sort(function (a, b) { return b.s - a.s; });
+  }
+  function highlight(text, terms) {
+    var parts = terms.slice().sort(function (a, b) { return b.length - a.length; }).map(function (t) {
+      return t.replace(/[.*+?^$()|[\]\\]/g, "\\$&");
+    });
+    if (!parts.length) return esc(text);
+    return esc(text).replace(new RegExp("(" + parts.join("|") + ")", "gi"), "<mark>$1</mark>");
+  }
+  function snippet(hit) {
+    var text = hit.summary || "";
+    if (!text && hit.body) text = hit.body.slice(0, 220) + (hit.body.length > 220 ? "\u2026" : "");
+    if (text.length > 240) text = text.slice(0, 240).replace(/\s+\S*$/, "") + "\u2026";
+    return text;
+  }
+  function hrefOf(u) {
+    u = String(u || "");
+    if (!u) return "#";
+    if (/^(https?:)?\/\//.test(u) || u.charAt(0) === "/" || u.charAt(0) === "#") return u;
+    return "../" + u;
+  }
+  function badge(r) {
+    var k = KIND[r.kind] || (r.kind ? String(r.kind).charAt(0).toUpperCase() + String(r.kind).slice(1) : "");
+    var x = r.x || r.section || "";
+    if (k && x && norm(k) !== norm(x)) return k + " \u00b7 " + x;
+    return x || k;
+  }
+  function loadRows() {
+    if (rowsPromise) return rowsPromise;
+    function get(url) {
+      return fetch(url, { cache: "no-store", credentials: "same-origin" }).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      });
+    }
+    rowsPromise = get("/data/search-manifest.json").then(function (m) {
+      return (m && m.index_url) || "/data/search-index.json";
+    }, function () { return "/data/search-index.json"; }).then(function (url) {
+      return get(url).catch(function () { return get("/data/search-index.json"); });
+    }).then(function (data) {
+      if (Array.isArray(data)) return data;
+      if (data && Array.isArray(data.items)) return data.items;
+      return [];
+    });
+    rowsPromise.catch(function () { rowsPromise = null; });
+    return rowsPromise;
+  }
+  function clear() {
+    list.innerHTML = "";
+    more.hidden = true;
+    empty.hidden = true;
+  }
+  function run() {
+    var qRaw = (input.value || "").trim().slice(0, 80);
+    var mine = ++seq;
+    clear();
+    if (!qRaw) { status.textContent = ""; return; }
+    status.textContent = "Searching\u2026";
+    loadRows().then(function (rows) {
+      if (mine !== seq) return;
+      var hits = scoreRows(rows, qRaw);
+      if (!hits.length) {
+        status.textContent = "No Digest results for \u201c" + qRaw + "\u201d.";
+        empty.hidden = false;
+        return;
+      }
+      status.textContent = hits.length + (hits.length === 1 ? " result" : " results") + " for \u201c" + qRaw + "\u201d" +
+        (hits.length > LIMIT ? " (showing the top " + LIMIT + ")" : "");
+      list.innerHTML = hits.slice(0, LIMIT).map(function (h) {
+        var r = h.r, b = badge(r), town = r.c || r.city || "", date = r.d || r.date || "", snip = snippet(h);
+        var meta = (b ? '<span class="ask-instant__badge">' + esc(b) + "</span>" : "") +
+          (town ? '<span class="ask-instant__town">' + esc(town) + "</span>" : "") +
+          (date ? '<span class="ask-instant__date">' + esc(date) + "</span>" : "");
+        return '<li class="ask-instant__hit"><a class="ask-instant__hit-title" href="' + esc(hrefOf(r.u || r.url)) + '">' +
+          highlight(h.title || "Untitled", h.terms) + "</a>" +
+          (meta ? '<p class="ask-instant__meta">' + meta + "</p>" : "") +
+          (snip ? '<p class="ask-instant__snippet">' + highlight(snip, h.terms) + "</p>" : "") + "</li>";
+      }).join("");
+      if (hits.length > LIMIT) {
+        more.hidden = false;
+        more.innerHTML = '<a href="../search/?q=' + encodeURIComponent(qRaw) + '">See all ' + hits.length + " results on Search the Digest</a>";
+      }
+    }).catch(function () {
+      if (mine !== seq) return;
+      status.textContent = "Instant search is unavailable right now.";
+      empty.hidden = false;
+    });
+  }
+  btn.addEventListener("click", run);
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); run(); } });
+  var timer = null;
+  input.addEventListener("input", function () {
+    clearTimeout(timer);
+    timer = setTimeout(run, 250);
+  });
+})();
+</script>
+<!-- ask-instant-search:end -->
           <aside class="side-card side-card--ask ask-card--page" id="ask-form" aria-labelledby="ask-title">
 <div class="ask-card__head">
 <h2 id="ask-title">Have a Hyper-Local Question?</h2>
@@ -385,6 +610,8 @@
 <p class="ask-card__links"><a href="#answers">See answered questions</a><a href="../submit/">Submit an event or tip</a></p>
 </div>
 </aside>
+          
+          
 <div id="answers">
           <div id="ask-live" class="ask-live" hidden></div>
 <section class="ask-qa" aria-labelledby="ask-qa-title">
