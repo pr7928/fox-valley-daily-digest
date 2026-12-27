@@ -46,6 +46,9 @@
 
   function renderSlideIntoCard(card, slide, idx) {
     card.setAttribute("data-ts-index", String(idx));
+    var slideHold = Number(slide.holdMs);
+    if (slideHold > 0) card.setAttribute("data-hold-ms", String(slideHold));
+    else card.removeAttribute("data-hold-ms");
     card.style.setProperty("--city", slide.cityColor || "#0B3D5C");
     card.style.setProperty("--accent", slide.accent || "#E8762D");
 
@@ -149,12 +152,32 @@
       }
     }
 
+    // Optional per-slide hold (Dec 26, 2026): a slide may set "holdMs" in
+    // data/top-stories-rotating.json. While that slide is showing, the card waits holdMs
+    // before auto-advancing (e.g. the Town History infographics slide holds 30 s).
+    // Slides without holdMs keep the normal interval / first-advance stagger.
+    function activeHoldMs() {
+      var s = slides[idx] || {};
+      var h = Number(s.holdMs);
+      return h > 0 ? h : 0;
+    }
+
+    function syncHoldAttr() {
+      var h = activeHoldMs();
+      if (h > 0) card.setAttribute("data-hold-ms", String(h));
+      else card.removeAttribute("data-hold-ms");
+    }
+
     function scheduleNext(customDelay) {
       clearAdvanceTimer();
       syncPausedAttr();
+      syncHoldAttr();
       if (isPaused()) return;
+      var hold = activeHoldMs();
       var delay =
-        typeof customDelay === "number"
+        hold > 0
+          ? hold
+          : typeof customDelay === "number"
           ? customDelay
           : !hasAdvancedOnce && staggerMs > 0
           ? staggerMs
@@ -167,7 +190,7 @@
           return;
         }
         goTo((idx + 1) % slides.length, false);
-        scheduleNext(intervalMs);
+        scheduleNext();
       }, delay);
     }
 

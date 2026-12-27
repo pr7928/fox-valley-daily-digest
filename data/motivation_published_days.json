@@ -1,6 +1,6 @@
 {
   "timezone": "America/Chicago",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "source": "Days recorded when the daily build published /motivation/, plus the verified first days from git and the live API.",
   "days": [
     {
@@ -183,6 +183,13 @@
       "id": "think-you-can",
       "text": "Whether you think you can, or you think you can’t — you’re right.",
       "author": "Henry Ford",
+      "origin": "curated"
+    },
+    {
+      "day": "2026-12-27",
+      "id": "hold-head-high",
+      "text": "Never bend your head. Always hold it high. Look the world straight in the eye.",
+      "author": "Helen Keller",
       "origin": "curated"
     }
   ]

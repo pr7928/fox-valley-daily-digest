@@ -1,12 +1,12 @@
 {
   "friday": "2026-12-25",
   "range": "Dec. 25–27, 2026",
-  "generated": "2026-12-26T04:23:31.022208-06:00",
+  "generated": "2026-12-27T04:24:28.070418-06:00",
   "cutoff": true,
   "sources": [
     {
       "source": "Collected (daily digest)",
-      "events": 2,
+      "events": 1,
       "error": null
     },
     {
@@ -196,17 +196,6 @@
     ],
     "St. Charles": [
       {
-        "title": "Board Games (Families)",
-        "url": "https://scpld.libnet.info/event/17278132",
-        "venue": "St. Charles Public Library · Helen Gale Room",
-        "date": "2026-12-26",
-        "dates": [
-          "2026-12-26"
-        ],
-        "when": "Sat 9:30 AM",
-        "kind": "upcoming"
-      },
-      {
         "title": "Painting Exploration (Families)",
         "url": "https://scpld.libnet.info/event/17433329",
         "venue": "St. Charles Public Library · Miller Haase Community Room",
@@ -248,6 +237,17 @@
           "2026-12-28"
         ],
         "when": "Mon 4:00 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Trivia: Mysteries (Grades 4-8)",
+        "url": "https://scpld.libnet.info/event/17221610",
+        "venue": "St. Charles Public Library · Helen Gale Room",
+        "date": "2026-12-28",
+        "dates": [
+          "2026-12-28"
+        ],
+        "when": "Mon 4:30 PM",
         "kind": "upcoming"
       }
     ]

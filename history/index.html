@@ -130,10 +130,77 @@
   .hx-cards { grid-template-columns: minmax(0, 1fr); }
   .hx-hero { padding: 2rem 0 1.8rem; }
 }
+/* day1-infographics-css:start */
+.hx-info { padding-top: 2.2rem; }
+.hx-info__note { display: inline-flex; align-items: center; gap: .45rem; font-family: var(--font-ui); font-size: .9rem; font-weight: 600; color: #3a2a05; background: linear-gradient(180deg, #ffe08a, #C9A227); border-radius: 999px; padding: .3rem .9rem; margin: .2rem 0 1.1rem; }
+.hx-info__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+.hx-info__town { --town: var(--navy, #0B3D5C); background: var(--paper, #FFFCF7); border: 1px solid var(--card-border, #E2DDD4); border-top: 5px solid var(--town); border-radius: var(--radius, 14px); padding: 1.2rem 1.3rem 1.3rem; scroll-margin-top: calc(var(--header-h, 4.25rem) + .75rem); }
+.hx-info__town--batavia { --town: var(--batavia, #0B6E6B); }
+.hx-info__town--geneva { --town: var(--geneva, #8B3044); }
+.hx-info__town--stcharles { --town: var(--stcharles, #1B4F91); }
+.hx-info__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; margin: 0 0 .35rem; }
+.hx-info__name { font-family: var(--font-display); font-size: clamp(1.35rem, 2.6vw, 1.75rem); margin: 0; color: var(--town); }
+.hx-info__nick { font-family: var(--font-ui); font-size: .92rem; font-style: italic; color: #5b564c; }
+.hx-info__blurb { margin: 0 0 1rem; line-height: 1.55; max-width: 52rem; }
+.hx-info__pair { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.1rem; align-items: start; }
+.hx-info__fig { margin: 0; }
+.hx-info__open { display: block; width: 100%; padding: 0; border: 1px solid var(--card-border, #E2DDD4); border-radius: 10px; overflow: hidden; background: #fff; cursor: zoom-in; position: relative; }
+.hx-info__open img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.hx-info__open:focus-visible { outline: 3px solid #C9A227; outline-offset: 2px; }
+.hx-info__cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .8rem; margin: .45rem 0 0; font-family: var(--font-ui); font-size: .88rem; color: #4a463e; }
+.hx-info__cap a { color: var(--navy, #0B3D5C); font-weight: 600; }
+.hx-info__label { font-weight: 700; color: var(--ink, #1C1C1C); }
+.hx-info__fig--info .hx-info__cap::after { content: ""; flex: 0 0 100%; height: 0; order: 1; }
+.hx-info__fb { flex: 0 0 auto; order: 2; box-sizing: border-box; display: inline-flex; align-items: center; gap: .35rem; width: max-content; max-width: 100%; margin-top: .2rem; margin-right: auto; padding: .28rem .75rem; border: 1px solid rgba(201,162,39,.75); border-radius: 999px; background: #FFF8E6; color: var(--navy, #0B3D5C) !important; font-weight: 700; line-height: 1.3; text-decoration: none; white-space: nowrap; }
+.hx-info__fb:hover, .hx-info__fb:focus-visible { background: #ffefc2; border-color: #C9A227; }
+.hx-info__fb:focus-visible { outline: 3px solid #C9A227; outline-offset: 2px; }
+.hx-info__hint { margin: 1rem 0 0; font-family: var(--font-ui); font-size: .9rem; color: #4a463e; }
+.hx-lb { border: 0; padding: 0; width: 100vw; max-width: 100vw; height: 100vh; height: 100dvh; max-height: 100dvh; background: rgba(5,20,30,.94); color: #FFFCF7; }
+.hx-lb::backdrop { background: rgba(5,20,30,.94); }
+.hx-lb__bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; padding: .55rem .8rem; background: #07283C; border-bottom: 3px solid #C9A227; font-family: var(--font-ui); }
+.hx-lb__title { margin: 0; font-weight: 700; font-size: 1rem; flex: 1 1 auto; }
+.hx-lb__btn { font-family: var(--font-ui); font-size: .9rem; font-weight: 700; min-height: 40px; padding: .3rem .9rem; border-radius: 999px; border: 1px solid rgba(224,196,90,.8); background: transparent; color: #ffe9a8; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+.hx-lb__btn[aria-pressed="true"] { background: rgba(224,196,90,.22); color: #fff; }
+.hx-lb__btn:focus-visible { outline: 3px solid #C9A227; outline-offset: 2px; }
+.hx-lb__stage { overflow: auto; -webkit-overflow-scrolling: touch; height: calc(100vh - 58px); height: calc(100dvh - 58px); padding: .6rem; box-sizing: border-box; }
+.hx-lb__img { display: block; margin: 0 auto; max-width: 100%; max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); width: auto; height: auto; }
+.hx-lb--read .hx-lb__stage { text-align: left; }
+.hx-lb--read .hx-lb__img { max-width: none; max-height: none; width: 1800px; margin: 0; }
+.hx-lb__tip { margin: 0; padding: .3rem .8rem; font-family: var(--font-ui); font-size: .82rem; color: #f3e7c7; background: #07283C; }
+@media (max-width: 860px) { .hx-info__pair { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .hx-info__town { padding: 1rem .85rem 1.05rem; } .hx-lb--read .hx-lb__img { width: 1500px; } }
+/* day1-infographics-css:end */
+/* history-feedback-css:start */
+.hx-fb { padding-top: 2.2rem; }
+.hx-fb__card { max-width: 44rem; margin: 0 auto; background: #FFFCF7; border: 1px solid #e6dcc6; border-top: 4px solid var(--gold, #C9A227); border-radius: var(--radius, 14px); padding: 1.4rem 1.5rem 1.5rem; box-shadow: 0 6px 18px rgba(11,61,92,.07); }
+.hx-fb__title { font-family: var(--font-display); font-size: clamp(1.35rem, 2.6vw, 1.7rem); color: var(--navy, #0B3D5C); margin: 0 0 .35rem; line-height: 1.15; }
+.hx-fb__intro { margin: 0 0 1rem; color: var(--muted, #4E5359); line-height: 1.5; }
+.hx-fb__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .9rem; }
+.hx-fb .field { margin-bottom: .9rem; }
+.hx-fb .field select { width: 100%; border: 1px solid var(--card-border, #d9d2c5); background: #fff; border-radius: 10px; padding: .7rem .85rem; color: var(--ink, #1C1C1C); font: inherit; }
+.hx-fb .field select:focus-visible { outline: none; border-color: var(--river, #1A6B7A); box-shadow: 0 0 0 3px rgba(26,107,122,.2); }
+.hx-fb .field textarea { min-height: 6.5rem; }
+.hx-fb .field.is-invalid select { border-color: #9E2A2B; box-shadow: 0 0 0 3px rgba(158,42,43,.12); }
+.hx-fb .opt { font-weight: 400; color: var(--muted, #4E5359); }
+.hx-fb .field-error { margin: .1rem 0 0; font-size: .85rem; color: #9E2A2B; }
+.hx-fb__hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
+.hx-fb__check { display: flex; align-items: flex-start; gap: .6rem; margin: .2rem 0 1rem; font-size: .95rem; line-height: 1.4; cursor: pointer; }
+.hx-fb__check input { width: 1.15rem; height: 1.15rem; margin: .15rem 0 0; flex: 0 0 auto; accent-color: var(--navy, #0B3D5C); }
+.hx-fb__foot { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; }
+.hx-fb__private { margin: 0; font-size: .84rem; color: var(--muted, #4E5359); }
+.hx-fb__status { margin: .8rem 0 0; font-size: .92rem; }
+.hx-fb__status.is-error { color: #9E2A2B; font-weight: 600; }
+.hx-fb__thanks { margin: 0; padding: .9rem 1rem; border-radius: 10px; background: #eef6ee; border: 1px solid #b9d8b9; color: #1f4d24; line-height: 1.5; }
+.hx-fb__thanks:focus { outline: 2px solid var(--gold, #C9A227); outline-offset: 2px; }
+@media (max-width: 560px) {
+  .hx-fb__card { padding: 1.15rem 1rem 1.2rem; }
+  .hx-fb__row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+/* history-feedback-css:end */
 </style>
   <link rel="alternate" type="application/rss+xml" title="Fox Valley Daily Digest news" href="https://foxvalleydailydigest.com/feed.xml"><link rel="alternate" type="text/calendar" title="Fox Valley Daily Digest events" href="https://foxvalleydailydigest.com/events.ics">
   <script type="application/ld+json" data-fv="org">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://foxvalleydailydigest.com/#organization","name":"Fox Valley Daily Digest","url":"https://foxvalleydailydigest.com/","logo":{"@type":"ImageObject","url":"https://foxvalleydailydigest.com/images/icon-512.png","width":512,"height":512},"email":"feedback@foxvalleydailydigest.com","areaServed":[{"@type":"City","name":"Batavia, Illinois"},{"@type":"City","name":"Geneva, Illinois"},{"@type":"City","name":"St. Charles, Illinois"}],"description":"An independent daily briefing for Batavia, Geneva, and St. Charles, Illinois."},{"@type":"WebSite","@id":"https://foxvalleydailydigest.com/#website","url":"https://foxvalleydailydigest.com/","name":"Fox Valley Daily Digest","publisher":{"@id":"https://foxvalleydailydigest.com/#organization"},"inLanguage":"en-US","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://foxvalleydailydigest.com/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
-  <link rel="stylesheet" href="../css/nav.css?v=d210a847c9"><link rel="stylesheet" href="../css/nav-groups.css?v=7398e174a6"><link rel="stylesheet" href="../css/social.css?v=644460ea4c"><link rel="stylesheet" href="../css/push.css?v=121"><script src="../js/nav-groups.js?v=89888257a4" defer></script><script src="../js/push.js?v=121" defer></script><script src="../js/legal-consent.js?v=121" defer></script>
+  <link rel="stylesheet" href="../css/nav.css?v=3268096788"><link rel="stylesheet" href="../css/nav-groups.css?v=7398e174a6"><link rel="stylesheet" href="../css/social.css?v=644460ea4c"><link rel="stylesheet" href="../css/push.css?v=121"><script src="../js/nav-groups.js?v=89888257a4" defer></script><script src="../js/push.js?v=121" defer></script><script src="../js/legal-consent.js?v=121" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -169,8 +236,9 @@
           <li class="nav__deals nav__top"><a href="../deals/">Local Deals</a></li>
           <li class="nav__games nav__top"><a href="../games/">Games</a></li>
           <li class="nav__photos nav__top"><a href="../photos/">Photo Gallery</a></li>
-          <li class="nav__more"><button class="nav__more-btn" type="button" aria-expanded="false" aria-controls="nav-more-menu" aria-haspopup="true">More<svg class="nav__caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav__menu--groups" id="nav-more-menu"><div class="nav__group" data-nav-group="todo"><p class="nav__group-title"><button class="nav__group-btn" type="button" id="nav-group-todo-btn" aria-expanded="false" aria-controls="nav-group-todo">Things to Do<svg class="nav__group-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p><ul class="nav__group-list" id="nav-group-todo"><li class="nav__events nav__item"><a href="../events/">Events Map</a></li><li class="nav__livemusic nav__item"><a href="../live-music/">Live Music</a></li><li class="nav__jukebox nav__item"><a href="../jukebox/">Fletcher's Jukebox</a></li><li class="nav__funzone nav__item"><a href="../fun-zone/">Fletcher's Fun Zone</a></li><li class="nav__history nav__item"><a href="../history/">Fox Valley History</a></li><li class="nav__holidaylights nav__item"><a href="../holiday-lights/">Holiday Lights</a></li><li class="nav__holidaycelebrations nav__item"><a href="../holiday-celebrations/">Holiday Celebrations</a></li><li class="nav__kids nav__item"><a href="../kids/">Free &amp; Fun for Kids</a></li><li class="nav__schoolsports nav__item"><a href="../sports/">School Sports</a></li><li class="nav__visit nav__item"><a href="../visit/">Visiting the Fox Valley</a></li><li class="nav__scratch nav__item"><a href="../scratch-and-explore/">Scratch &amp; Explore</a></li><li class="nav__shoplocal nav__item"><a href="../shop-local/">Shop Local</a></li></ul></div><div class="nav__group" data-nav-group="community"><p class="nav__group-title"><button class="nav__group-btn" type="button" id="nav-group-community-btn" aria-expanded="false" aria-controls="nav-group-community">Community<svg class="nav__group-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p><ul class="nav__group-list" id="nav-group-community"><li class="nav__community nav__item"><a href="../community/">Community</a></li><li class="nav__gettoknow nav__item"><a href="../get-to-know/">Get to Know Your Neighbors</a></li><li class="nav__newintown nav__item"><a href="../new-in-town/">New Businesses</a></li><li class="nav__obituaries nav__item"><a href="../obituaries/">Obituaries</a></li><li class="nav__correspondents nav__item"><a href="../correspondents/">Correspondents</a></li><li class="nav__connect nav__item"><a href="../connect/">Let’s Connect</a></li><li class="nav__ask nav__item"><a href="../ask/">Ask Question</a></li><li class="nav__comments nav__item"><a href="/comments/">Comments</a></li><li class="nav__poll nav__item"><a href="../polls/">Weekly Poll</a></li><li class="nav__publicsafety nav__item"><a href="../public-safety/">Public Safety</a></li><li class="nav__musicteachers nav__item"><a href="../music-teachers/">Local Music Teachers</a></li></ul></div><div class="nav__group" data-nav-group="info"><p class="nav__group-title"><button class="nav__group-btn" type="button" id="nav-group-info-btn" aria-expanded="false" aria-controls="nav-group-info">Local Info<svg class="nav__group-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p><ul class="nav__group-list" id="nav-group-info"><li class="nav__elections nav__item"><a href="../elections/">Local Election Guide</a></li><li class="nav__cityhallrecap nav__item"><a href="../city-hall-recap/">Weekly City Hall Recap</a></li><li class="nav__parking nav__item"><a href="../parking/">Downtown Parking Guide</a></li><li class="nav__building nav__item"><a href="../building/">What’s Being Built</a></li><li class="nav__seniorresources nav__item"><a href="../senior-resources/">Senior &amp; Family Resources</a></li><li class="nav__jobs nav__item"><a href="../jobs/">Local Jobs</a></li><li class="nav__realestate nav__item"><a href="../real-estate/">Local Real Estate</a></li><li class="nav__forsale nav__item"><a href="../for-sale/">Local Items for Sale</a></li><li class="nav__deals nav__item"><a href="../deals/">Local Deals</a></li><li class="nav__contractors nav__item"><a href="../contractors/">Local Contractors</a></li></ul></div><div class="nav__group" data-nav-group="fun"><p class="nav__group-title"><button class="nav__group-btn" type="button" id="nav-group-fun-btn" aria-expanded="false" aria-controls="nav-group-fun">Food &amp; Fun<svg class="nav__group-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p><ul class="nav__group-list" id="nav-group-fun"><li class="nav__restaurants nav__item"><a href="../restaurants/">Restaurant Directory</a></li><li class="nav__goldenhour nav__item"><a href="../golden-hour/">Golden Hour on the Fox</a></li><li class="nav__games nav__item"><a href="../games/">Games</a></li><li class="nav__quizbowl nav__item"><a href="../quiz-bowl/">Quiz Bowl</a></li><li class="nav__photos nav__item"><a href="../photos/">Photo Gallery</a></li><li class="nav__watchlearn nav__item"><a href="../words-to-live-by/">Words to Live By</a></li><li class="nav__aroundvalley nav__item"><a href="../around-the-valley/">Around the Valley</a></li><li class="nav__motivation nav__item"><a href="../motivation/">Quote of the Day</a></li></ul></div><div class="nav__group" data-nav-group="services"><p class="nav__group-title"><button class="nav__group-btn" type="button" id="nav-group-services-btn" aria-expanded="false" aria-controls="nav-group-services">Services &amp; About<svg class="nav__group-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p><ul class="nav__group-list" id="nav-group-services"><li class="nav__about nav__item"><a href="../about/">About</a></li><li class="nav__welcome nav__item"><a href="../welcome/">New Here? Start Here</a></li><li class="nav__newsletters nav__item"><a href="../newsletters/">Newsletters</a></li><li class="nav__spotlight nav__item"><a href="../spotlight/">Business Spotlight</a></li><li class="nav__nearby nav__item"><a href="../nearby-towns/">Nearby Towns</a></li><li class="nav__paidservices nav__item"><a href="../paid-services/">Paid Services</a></li><li class="nav__legal nav__item"><a href="../legal/">Legal</a></li><li class="nav__howto nav__item" data-ht-menu><a href="../how-to/">How-To Videos</a></li></ul></div></div></li>
+          <li class="nav__more"><button class="nav__more-btn" type="button" aria-expanded="false" aria-controls="nav-more-menu" aria-haspopup="true">More<svg class="nav__caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav__menu--groups" id="nav-more-menu"><div class="nav__group" data-nav-group="todo"><p class="nav__group-title"><button class="nav__group-btn" type="button" id="nav-group-todo-btn" aria-expanded="false" aria-controls="nav-group-todo">Things to Do<svg class="nav__group-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p><ul class="nav__group-list" id="nav-group-todo"><li class="nav__events nav__item"><a href="../events/">Events Map</a></li><li class="nav__livemusic nav__item"><a href="../live-music/">Live Music</a></li><li class="nav__jukebox nav__item"><a href="../jukebox/">Fletcher's Jukebox</a></li><li class="nav__funzone nav__item"><a href="../fun-zone/">Fletcher's Fun Zone</a></li><li class="nav__history nav__item"><a href="../history/">Fox Valley History</a></li><li class="nav__holidaylights nav__item"><a href="../holiday-lights/">Holiday Lights</a></li><li class="nav__holidaycelebrations nav__item"><a href="../holiday-celebrations/">Holiday Celebrations</a></li><li class="nav__kids nav__item"><a href="../kids/">Free &amp; Fun for Kids</a></li><li class="nav__schoolsports nav__item"><a href="../sports/">School Sports</a></li><li class="nav__visit nav__item"><a href="../visit/">Visiting the Fox Valley</a></li><li class="nav__scratch nav__item"><a href="../scratch-and-explore/">Scratch &amp; Explore</a></li><li class="nav__shoplocal nav__item"><a href="../shop-local/">Shop Local</a></li></ul></div><div class="nav__group" data-nav-group="community"><p class="nav__group-title"><button class="nav__group-btn" type="button" id="nav-group-community-btn" aria-expanded="false" aria-controls="nav-group-community">Community<svg class="nav__group-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p><ul class="nav__group-list" id="nav-group-community"><li class="nav__community nav__item"><a href="../community/">Community</a></li><li class="nav__gettoknow nav__item"><a href="../get-to-know/">Get to Know Your Neighbors</a></li><li class="nav__newintown nav__item"><a href="../new-in-town/">New Businesses</a></li><li class="nav__obituaries nav__item"><a href="../obituaries/">Obituaries</a></li><li class="nav__correspondents nav__item"><a href="../correspondents/">Correspondents</a></li><li class="nav__connect nav__item"><a href="../connect/">Let’s Connect</a></li><li class="nav__ask nav__item"><a href="../ask/">Ask Question</a></li><li class="nav__comments nav__item"><a href="/comments/">Comments</a></li><li class="nav__poll nav__item"><a href="../polls/">Weekly Poll</a></li><li class="nav__publicsafety nav__item"><a href="../public-safety/">Public Safety</a></li><li class="nav__musicteachers nav__item"><a href="../music-teachers/">Local Music Teachers</a></li></ul></div><div class="nav__group" data-nav-group="info"><p class="nav__group-title"><button class="nav__group-btn" type="button" id="nav-group-info-btn" aria-expanded="false" aria-controls="nav-group-info">Local Info<svg class="nav__group-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p><ul class="nav__group-list" id="nav-group-info"><li class="nav__elections nav__item"><a href="../elections/">Local Election Guide</a></li><li class="nav__cityhallrecap nav__item"><a href="../city-hall-recap/">Weekly City Hall Recap</a></li><li class="nav__parking nav__item"><a href="../parking/">Downtown Parking Guide</a></li><li class="nav__building nav__item"><a href="../building/">What’s Being Built</a></li><li class="nav__seniorresources nav__item"><a href="../senior-resources/">Senior &amp; Family Resources</a></li><li class="nav__jobs nav__item"><a href="../jobs/">Local Jobs</a></li><li class="nav__schools nav__item"><a href="../schools/">Schools</a></li><li class="nav__realestate nav__item"><a href="../real-estate/">Local Real Estate</a></li><li class="nav__forsale nav__item"><a href="../for-sale/">Local Items for Sale</a></li><li class="nav__deals nav__item"><a href="../deals/">Local Deals</a></li><li class="nav__contractors nav__item"><a href="../contractors/">Local Contractors</a></li></ul></div><div class="nav__group" data-nav-group="fun"><p class="nav__group-title"><button class="nav__group-btn" type="button" id="nav-group-fun-btn" aria-expanded="false" aria-controls="nav-group-fun">Food &amp; Fun<svg class="nav__group-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p><ul class="nav__group-list" id="nav-group-fun"><li class="nav__restaurants nav__item"><a href="../restaurants/">Restaurant Directory</a></li><li class="nav__goldenhour nav__item"><a href="../golden-hour/">Golden Hour on the Fox</a></li><li class="nav__games nav__item"><a href="../games/">Games</a></li><li class="nav__quizbowl nav__item"><a href="../quiz-bowl/">Quiz Bowl</a></li><li class="nav__photos nav__item"><a href="../photos/">Photo Gallery</a></li><li class="nav__watchlearn nav__item"><a href="../words-to-live-by/">Words to Live By</a></li><li class="nav__aroundvalley nav__item"><a href="../around-the-valley/">Around the Valley</a></li><li class="nav__motivation nav__item"><a href="../motivation/">Quote of the Day</a></li></ul></div><div class="nav__group" data-nav-group="services"><p class="nav__group-title"><button class="nav__group-btn" type="button" id="nav-group-services-btn" aria-expanded="false" aria-controls="nav-group-services">Services &amp; About<svg class="nav__group-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p><ul class="nav__group-list" id="nav-group-services"><li class="nav__about nav__item"><a href="../about/">About</a></li><li class="nav__welcome nav__item"><a href="../welcome/">New Here? Start Here</a></li><li class="nav__newsletters nav__item"><a href="../newsletters/">Newsletters</a></li><li class="nav__spotlight nav__item"><a href="../spotlight/">Business Spotlight</a></li><li class="nav__nearby nav__item"><a href="../nearby-towns/">Nearby Towns</a></li><li class="nav__paidservices nav__item"><a href="../paid-services/">Paid Services</a></li><li class="nav__legal nav__item"><a href="../legal/">Legal</a></li><li class="nav__howto nav__item" data-ht-menu><a href="../how-to/">How-To Videos</a></li></ul></div></div></li>
           </ul>
+          <a class="nav__cta nav__support" href="../support/"><span class="nav__cta-long">Support the Digest</span><span class="nav__cta-short" aria-hidden="true">Support</span></a>
         </nav>
       </div>
     </div>
@@ -182,6 +250,7 @@
         <h1 class="hx-title" id="hx-title">Fox Valley History</h1>
         <p class="hx-sub">Local history from the three towns along the Fox River, plus Fox Facts with Fletcher, a short weekly video about the people, places and surprises that shaped our valley.</p>
         <ul class="hx-jump">
+          <!-- day1-infographics:jump --><li><a href="#town-infographics">Town Infographics</a></li>
           <li><a href="#fox-facts">Fox Facts with Fletcher</a></li>
           <li><a href="#town-batavia">Batavia</a></li>
           <li><a href="#town-geneva">Geneva</a></li>
@@ -190,6 +259,69 @@
         </ul>
       </div>
     </section>
+
+<!-- day1-infographics:start -->
+    <section class="hx-sec hx-info" id="town-infographics" data-history-launch="day1" aria-labelledby="infographics-heading">
+      <div class="hx-wrap">
+        <div class="hx-sec__head">
+          <div>
+            <p class="hx-eyebrow">New · Illustrated town histories</p>
+            <h2 class="hx-h2" id="infographics-heading">One-Page Town History Infographics</h2>
+            <p class="hx-lead">Take an illustrated look back at Batavia, Geneva and St. Charles. The full illustrated history of each town arrives in 3 days, on Tuesday, Dec. 29, only on Fox Valley Daily Digest.</p>
+          </div>
+        </div>
+        <p class="hx-info__note"><span aria-hidden="true">&#128269;</span> Select any image to enlarge it, or use "View full size" to open it on its own.</p>
+        <div class="hx-info__grid">
+          <article class="hx-info__town hx-info__town--batavia" id="infographic-batavia" aria-labelledby="infographic-batavia-name"><div class="hx-info__head"><h3 class="hx-info__name" id="infographic-batavia-name">Batavia</h3><span class="hx-info__nick">The Windmill City</span></div><p class="hx-info__blurb">From a pioneer cabin on the Fox River to the Windmill City, Batavia&#x27;s story is full of surprises.</p><div class="hx-info__pair"><figure class="hx-info__fig hx-info__fig--info"><button type="button" class="hx-info__open" data-full="media/infographics/Batavia-1-infographic.png" data-alt="Illustrated one-page history of Batavia, Illinois, From Big Woods to Windmill City, covering early settlement and founding (1833 to 1840s), the industrial rise and the Windmill City (1850s to 1900s), and the modern era from the 1960s to today, with a civic incorporation and population table." data-title="Batavia: one-page history infographic" aria-label="Enlarge: Batavia: one-page history infographic"><img src="media/infographics/Batavia-1-infographic.webp" width="1600" height="900" alt="Illustrated one-page history of Batavia, Illinois, From Big Woods to Windmill City, covering early settlement and founding (1833 to 1840s), the industrial rise and the Windmill City (1850s to 1900s), and the modern era from the 1960s to today, with a civic incorporation and population table." loading="lazy" decoding="async"></button><figcaption class="hx-info__cap"><span class="hx-info__label">One-page infographic</span><a href="media/infographics/Batavia-1-infographic.png" target="_blank" rel="noopener">View full size</a><a class="hx-info__fb" href="#history-feedback" data-fb-town="Batavia">Tell us what you think</a></figcaption></figure><figure class="hx-info__fig hx-info__fig--teaser"><button type="button" class="hx-info__open" data-full="media/infographics/Batavia-2-teaser.png" data-alt="Teaser slide for Batavia: Coming in 3 days. Want the full story? Our in-depth, multi-page history of Batavia arrives in 3 days, only on Fox Valley Daily Digest." data-title="Batavia: coming in 3 days teaser" aria-label="Enlarge: Batavia: coming in 3 days teaser"><img src="media/infographics/Batavia-2-teaser.webp" width="1600" height="900" alt="Teaser slide for Batavia: Coming in 3 days. Want the full story? Our in-depth, multi-page history of Batavia arrives in 3 days, only on Fox Valley Daily Digest." loading="lazy" decoding="async"></button><figcaption class="hx-info__cap"><span class="hx-info__label">Coming in 3 days</span><a href="media/infographics/Batavia-2-teaser.png" target="_blank" rel="noopener">View full size</a></figcaption></figure></div></article><article class="hx-info__town hx-info__town--geneva" id="infographic-geneva" aria-labelledby="infographic-geneva-name"><div class="hx-info__head"><h3 class="hx-info__name" id="infographic-geneva-name">Geneva</h3><span class="hx-info__nick">The County Seat on the Fox</span></div><p class="hx-info__blurb">Geneva began as &quot;Big Spring,&quot; a settler&#x27;s claim beside the Fox River, and grew into Kane County&#x27;s historic county seat.</p><div class="hx-info__pair"><figure class="hx-info__fig hx-info__fig--info"><button type="button" class="hx-info__open" data-full="media/infographics/Geneva-1-infographic.png" data-alt="Illustrated one-page history of Geneva, Illinois, From Big Spring to Modern Seat, in four eras from 1830s Potawatomi roots and pioneer settlement to historic preservation and modern Geneva, with a table of key growth drivers and milestones." data-title="Geneva: one-page history infographic" aria-label="Enlarge: Geneva: one-page history infographic"><img src="media/infographics/Geneva-1-infographic.webp" width="1600" height="900" alt="Illustrated one-page history of Geneva, Illinois, From Big Spring to Modern Seat, in four eras from 1830s Potawatomi roots and pioneer settlement to historic preservation and modern Geneva, with a table of key growth drivers and milestones." loading="lazy" decoding="async"></button><figcaption class="hx-info__cap"><span class="hx-info__label">One-page infographic</span><a href="media/infographics/Geneva-1-infographic.png" target="_blank" rel="noopener">View full size</a><a class="hx-info__fb" href="#history-feedback" data-fb-town="Geneva">Tell us what you think</a></figcaption></figure><figure class="hx-info__fig hx-info__fig--teaser"><button type="button" class="hx-info__open" data-full="media/infographics/Geneva-2-teaser.png" data-alt="Teaser slide for Geneva: Coming in 3 days. Want the full story? Our in-depth, multi-page history of Geneva arrives in 3 days, only on Fox Valley Daily Digest." data-title="Geneva: coming in 3 days teaser" aria-label="Enlarge: Geneva: coming in 3 days teaser"><img src="media/infographics/Geneva-2-teaser.webp" width="1600" height="900" alt="Teaser slide for Geneva: Coming in 3 days. Want the full story? Our in-depth, multi-page history of Geneva arrives in 3 days, only on Fox Valley Daily Digest." loading="lazy" decoding="async"></button><figcaption class="hx-info__cap"><span class="hx-info__label">Coming in 3 days</span><a href="media/infographics/Geneva-2-teaser.png" target="_blank" rel="noopener">View full size</a></figcaption></figure></div></article><article class="hx-info__town hx-info__town--stcharles" id="infographic-stcharles" aria-labelledby="infographic-stcharles-name"><div class="hx-info__head"><h3 class="hx-info__name" id="infographic-stcharles-name">St. Charles</h3><span class="hx-info__nick">The Pride of the Fox</span></div><p class="hx-info__blurb">St. Charles started as a pioneer settlement called Charleston and grew into the &quot;Pride of the Fox.&quot;</p><div class="hx-info__pair"><figure class="hx-info__fig hx-info__fig--info"><button type="button" class="hx-info__open" data-full="media/infographics/St-Charles-1-infographic.png" data-alt="Illustrated one-page history of St. Charles, Illinois, The Evolution of St. Charles, From Pioneer Settlement to Pride of the Fox, following the Fox River through four eras from 1833 to the present." data-title="St. Charles: one-page history infographic" aria-label="Enlarge: St. Charles: one-page history infographic"><img src="media/infographics/St-Charles-1-infographic.webp" width="1600" height="900" alt="Illustrated one-page history of St. Charles, Illinois, The Evolution of St. Charles, From Pioneer Settlement to Pride of the Fox, following the Fox River through four eras from 1833 to the present." loading="lazy" decoding="async"></button><figcaption class="hx-info__cap"><span class="hx-info__label">One-page infographic</span><a href="media/infographics/St-Charles-1-infographic.png" target="_blank" rel="noopener">View full size</a><a class="hx-info__fb" href="#history-feedback" data-fb-town="St. Charles">Tell us what you think</a></figcaption></figure><figure class="hx-info__fig hx-info__fig--teaser"><button type="button" class="hx-info__open" data-full="media/infographics/St-Charles-2-teaser.png" data-alt="Teaser slide for St. Charles: Coming in 3 days. Want the full story? Our in-depth, multi-page history of St. Charles arrives in 3 days, only on Fox Valley Daily Digest." data-title="St. Charles: coming in 3 days teaser" aria-label="Enlarge: St. Charles: coming in 3 days teaser"><img src="media/infographics/St-Charles-2-teaser.webp" width="1600" height="900" alt="Teaser slide for St. Charles: Coming in 3 days. Want the full story? Our in-depth, multi-page history of St. Charles arrives in 3 days, only on Fox Valley Daily Digest." loading="lazy" decoding="async"></button><figcaption class="hx-info__cap"><span class="hx-info__label">Coming in 3 days</span><a href="media/infographics/St-Charles-2-teaser.png" target="_blank" rel="noopener">View full size</a></figcaption></figure></div></article>
+        </div>
+      </div>
+    </section>
+    <dialog class="hx-lb" id="hx-lb" aria-labelledby="hx-lb-title">
+      <div class="hx-lb__bar">
+        <p class="hx-lb__title" id="hx-lb-title"></p>
+        <button type="button" class="hx-lb__btn" id="hx-lb-read" aria-pressed="false">Enlarge to read</button>
+        <a class="hx-lb__btn" id="hx-lb-full" href="media/infographics/" target="_blank" rel="noopener">Open full size</a>
+        <button type="button" class="hx-lb__btn" id="hx-lb-close">Close</button>
+      </div>
+      <div class="hx-lb__stage"><img class="hx-lb__img" id="hx-lb-img" alt=""></div>
+    </dialog>
+    <script>
+/* day1-infographics:start */
+(function () {
+  var dlg = document.getElementById("hx-lb");
+  if (!dlg || typeof dlg.showModal !== "function") return;
+  var img = document.getElementById("hx-lb-img");
+  var title = document.getElementById("hx-lb-title");
+  var full = document.getElementById("hx-lb-full");
+  var readBtn = document.getElementById("hx-lb-read");
+  var closeBtn = document.getElementById("hx-lb-close");
+  var opener = null;
+  function setRead(on) {
+    dlg.classList.toggle("hx-lb--read", on);
+    readBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    readBtn.textContent = on ? "Fit to screen" : "Enlarge to read";
+  }
+  document.querySelectorAll(".hx-info__open").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      opener = btn;
+      img.src = btn.getAttribute("data-full");
+      img.alt = btn.getAttribute("data-alt") || "";
+      title.textContent = btn.getAttribute("data-title") || "";
+      full.href = btn.getAttribute("data-full");
+      setRead(window.matchMedia("(max-width: 860px)").matches);
+      dlg.showModal();
+      dlg.querySelector(".hx-lb__stage").scrollTo(0, 0);
+      closeBtn.focus();
+    });
+  });
+  readBtn.addEventListener("click", function () { setRead(!dlg.classList.contains("hx-lb--read")); });
+  closeBtn.addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("click", function (ev) { if (ev.target === dlg || ev.target.classList.contains("hx-lb__stage")) dlg.close(); });
+  dlg.addEventListener("close", function () { img.removeAttribute("src"); if (opener) opener.focus(); });
+})();
+/* day1-infographics:end */
+</script>
+    <!-- day1-infographics:end -->
 
     <section class="hx-sec" id="fox-facts" aria-labelledby="ff-heading">
       <div class="hx-wrap">
@@ -256,6 +388,130 @@
         </div>
       </div>
     </section>
+
+<!-- history-feedback:start -->
+    <section class="hx-sec hx-fb" id="history-feedback" aria-labelledby="hx-fb-title">
+      <div class="hx-wrap">
+        <div class="hx-fb__card">
+          <p class="hx-eyebrow">Reader feedback</p>
+          <h2 class="hx-fb__title" id="hx-fb-title">Tell us what you think</h2>
+          <p class="hx-fb__intro">Enjoyed our Batavia, Geneva and St. Charles history guides? Share your thoughts, local stories or feedback with us privately.</p>
+          <p class="hx-fb__thanks" id="hx-fb-thanks" role="status" tabindex="-1" hidden></p>
+          <form class="hx-fb__form" id="hx-fb-form" action="/api/history-feedback.php" method="post" novalidate>
+            <div class="hx-fb__hp" aria-hidden="true">
+              <label for="hx-fb-website">Leave this field blank</label>
+              <input type="text" id="hx-fb-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="started" value="">
+            <div class="hx-fb__row">
+              <div class="field">
+                <label for="hx-fb-first">First name <span class="opt">(optional)</span></label>
+                <input id="hx-fb-first" name="first_name" type="text" maxlength="60" autocomplete="given-name">
+              </div>
+              <div class="field">
+                <label for="hx-fb-town">Town <span class="opt">(optional)</span></label>
+                <select id="hx-fb-town" name="town"><option value="" selected>Choose a town</option><option value="batavia">Batavia</option><option value="geneva">Geneva</option><option value="st-charles">St. Charles</option><option value="other">Other</option></select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="hx-fb-message">Your feedback <span class="req" aria-hidden="true">*</span><span class="visually-hidden"> (required)</span></label>
+              <textarea id="hx-fb-message" name="message" required maxlength="3000" rows="5" placeholder="Your thoughts, a favorite local story, or something we should know" aria-describedby="hx-fb-message-error"></textarea>
+              <p class="field-error" id="hx-fb-message-error" hidden></p>
+            </div>
+            <label class="hx-fb__check" for="hx-fb-quote">
+              <input type="checkbox" id="hx-fb-quote" name="quote_ok" value="1">
+              <span>Okay to quote my first name and town on Fox Valley Daily Digest</span>
+            </label>
+            <div class="hx-fb__foot">
+              <button class="btn btn--gold hx-fb__send" type="submit">Send Feedback</button>
+              <p class="hx-fb__private">Private: your note goes only to the Digest and is never posted on this page.</p>
+            </div>
+            <p class="hx-fb__status" id="hx-fb-status" role="alert" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+    <script>
+(function () {
+  "use strict";
+  var form = document.getElementById("hx-fb-form");
+  var TOWN_VALUES = { "batavia": "batavia", "geneva": "geneva", "st. charles": "st-charles", "st charles": "st-charles" };
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var t = e.target;
+    if (t && t.nodeType !== 1) t = t.parentNode;
+    var a = t && t.closest ? t.closest("a[data-fb-town]") : null;
+    if (!a) return;
+    var box = document.getElementById("history-feedback");
+    if (!box) return;
+    e.preventDefault();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (history.pushState) history.pushState(null, "", "#history-feedback");
+    try { box.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+    catch (x) { box.scrollIntoView(); }
+    var f = document.getElementById("hx-fb-form");
+    if (!f || f.hidden) return;
+    var sel = f.elements["town"];
+    var key = TOWN_VALUES[(a.getAttribute("data-fb-town") || "").replace(/^\s+|\s+$/g, "").toLowerCase()];
+    if (sel && key) sel.value = key;
+    var ta = f.elements["message"];
+    if (ta) { try { ta.focus({ preventScroll: true }); } catch (x) { ta.focus(); } }
+  });
+  if (!form || !window.fetch || !window.FormData) return;
+  var msg = form.elements["message"], town = form.elements["town"];
+  var statusEl = document.getElementById("hx-fb-status");
+  var thanks = document.getElementById("hx-fb-thanks");
+  var btn = form.querySelector(".hx-fb__send");
+  var started = form.elements["started"];
+  function stamp() { started.value = String(new Date().getTime()); }
+  stamp();
+  function trim(v) { return (v || "").replace(/^\s+|\s+$/g, ""); }
+  function fieldOf(el) { while (el && !(el.classList && el.classList.contains("field"))) el = el.parentNode; return el; }
+  function setErr(el, text) {
+    var f = fieldOf(el), p = f && f.querySelector(".field-error");
+    if (!f) return;
+    if (text) { f.classList.add("is-invalid"); el.setAttribute("aria-invalid", "true"); if (p) { p.textContent = text; p.hidden = false; } }
+    else { f.classList.remove("is-invalid"); el.removeAttribute("aria-invalid"); if (p) { p.textContent = ""; p.hidden = true; } }
+  }
+  function checkMsg() {
+    var v = trim(msg.value);
+    if (!v) return "Please write your feedback before sending.";
+    if (v.length < 3) return "Please write a little more so we can understand your feedback.";
+    if (v.length > 3000) return "Please shorten your feedback to 3,000 characters or fewer.";
+    return "";
+  }
+  msg.addEventListener("input", function () { if (fieldOf(msg).classList.contains("is-invalid")) setErr(msg, ""); });
+  function setStatus(text) { statusEl.textContent = text || ""; statusEl.className = "hx-fb__status" + (text ? " is-error" : ""); }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    setStatus("");
+    var err = checkMsg();
+    setErr(msg, err);
+    if (err) { setStatus("Please fix the highlighted field and try again."); try { msg.focus(); } catch (x) {} return; }
+    var fd = new FormData(form);
+    btn.disabled = true;
+    var label = btn.textContent; btn.textContent = "Sending\u2026";
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+    var fail = "Sorry, that could not be sent just now. Your words are still here, so please try again shortly.";
+    fetch(form.getAttribute("action"), { method: "POST", body: fd, headers: { Accept: "application/json" }, signal: ctrl ? ctrl.signal : undefined, credentials: "same-origin" })
+      .then(function (res) { return res.json().then(function (d) { return { ok: res.ok, d: d }; }, function () { return { ok: false, d: {} }; }); })
+      .then(function (o) {
+        if (o.ok && o.d && o.d.ok) {
+          form.hidden = true;
+          thanks.textContent = o.d.message || "Thank you! Your feedback was sent privately to Fox Valley Daily Digest.";
+          thanks.hidden = false;
+          try { thanks.focus(); } catch (x) {}
+          return;
+        }
+        setStatus((o.d && o.d.message) || fail);
+      })
+      .catch(function () { setStatus(fail); })
+      .then(function () { if (timer) clearTimeout(timer); btn.disabled = false; btn.textContent = label; });
+  });
+})();
+</script>
+    <!-- history-feedback:end -->
   </main>
 
 <footer class="site-footer">
@@ -277,7 +533,7 @@
       </div>
 <div class="footer__social footer__social--youtube" data-fv-social="youtube" role="group" aria-label="Social platforms">
         <p class="footer__social-label">Find us on</p>
-        <ul class="footer__social-list"><li><a class="footer__social-icon footer__social-icon--link" href="https://www.facebook.com/profile.php?id=61596927820477" target="_blank" rel="noopener" aria-label="Fox Valley Daily Digest on Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span class="footer__social-name">Facebook</span></a></li><li><a class="footer__social-icon footer__social-icon--link" href="https://www.instagram.com/foxvalleydailydigest/" target="_blank" rel="noopener" aria-label="Fox Valley Daily Digest on Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span class="footer__social-name">Instagram</span></a></li><li><a class="footer__social-icon footer__social-icon--link" href="https://x.com/FVDailyDigest" target="_blank" rel="noopener" aria-label="Fox Valley Daily Digest on X"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg><span class="footer__social-name">X</span></a></li><li><a class="footer__social-icon footer__social-icon--link" href="https://www.youtube.com/@foxvalleydailydigest" target="_blank" rel="noopener" aria-label="Fox Valley Daily Digest on YouTube"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span class="footer__social-name">YouTube</span></a></li><li><a class="footer__social-icon footer__social-icon--link" href="https://nextdoor.com/page/fox-valley-daily-digest-geneva-il" target="_blank" rel="noopener" aria-label="Fox Valley Daily Digest on Nextdoor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.4 1.5 11.2V12.6h2.2V21.6h6.4v-6.2h3.8v6.2h6.4V12.6h2.2V11.2L12 2.4z"/></svg><span class="footer__social-name">Nextdoor</span></a></li></ul>
+        <ul class="footer__social-list"><li><a class="footer__social-icon footer__social-icon--link" href="https://www.facebook.com/profile.php?id=61596927820477" target="_blank" rel="noopener" aria-label="Fox Valley Daily Digest on Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span class="footer__social-name">Facebook</span></a></li><li><a class="footer__social-icon footer__social-icon--link" href="https://www.instagram.com/foxvalleydailydigest/" target="_blank" rel="noopener" aria-label="Fox Valley Daily Digest on Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span class="footer__social-name">Instagram</span></a></li><li><a class="footer__social-icon footer__social-icon--link" href="https://x.com/FVDailyDigest" target="_blank" rel="noopener" aria-label="Fox Valley Daily Digest on X"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg><span class="footer__social-name">X</span></a></li><li><a class="footer__social-icon footer__social-icon--link" href="https://www.youtube.com/@foxvalleydailydigest" target="_blank" rel="noopener" aria-label="Fox Valley Daily Digest on YouTube"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span class="footer__social-name">YouTube</span></a></li></ul>
       </div>
       <div class="footer__legal">
         <p>© 2026 Fox Valley Daily Digest · America/Chicago · <a href="../legal/">Legal</a></p>

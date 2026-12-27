@@ -91,6 +91,22 @@
       "staggerMs": 4500,
       "slides": [
         {
+          "city": "Fox Valley",
+          "cityColor": "#0B3D5C",
+          "accent": "#E8762D",
+          "section": "Town History",
+          "title": "New One-Page History Infographics: Batavia, Geneva & St. Charles",
+          "href": "history/#town-infographics",
+          "dateIso": "2026-12-26",
+          "dateLabel": "Dec. 26",
+          "ctaLabel": "See the infographics",
+          "image": "images/staff/town-history-infographics-card-960.webp",
+          "imageAlt": "Illustrated one-page town history infographics for Batavia, Geneva and St. Charles",
+          "creditLabel": "",
+          "creditHref": "",
+          "holdMs": 30000
+        },
+        {
           "city": "Geneva",
           "cityColor": "#8B3044",
           "accent": "#6E215C",

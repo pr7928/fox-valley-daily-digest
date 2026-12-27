@@ -1,6 +1,6 @@
 {
   "status": "open",
-  "generated_at": "2026-12-27T04:01:08",
+  "generated_at": "2026-12-27T04:22:20",
   "poll": {
     "id": "fox-river-trail-stretch-2026-12-28",
     "question": "Which stretch of the Fox River Trail do you walk most?",
@@ -25,40 +25,40 @@
     "status": "open"
   },
   "previous": {
-    "id": "stcharles-dining-streets-2026-12-14",
-    "question": "Should downtown St. Charles close more streets for outdoor dining?",
+    "id": "batavia-weekend-walk-2026-12-21",
+    "question": "Favorite place for a weekend walk in Batavia?",
     "results": {
-      "id": "stcharles-dining-streets-2026-12-14",
-      "question": "Should downtown St. Charles close more streets for outdoor dining?",
-      "city": "St. Charles",
-      "opens": "2026-12-13T04:00:00",
-      "closes": "2026-12-20T04:00:00",
-      "total": 8,
+      "id": "batavia-weekend-walk-2026-12-21",
+      "question": "Favorite place for a weekend walk in Batavia?",
+      "city": "Batavia",
+      "opens": "2026-12-20T04:00:00",
+      "closes": "2026-12-27T04:00:00",
+      "total": 7,
       "options": [
         {
-          "id": "weekends",
-          "label": "Yes, but only on weekends",
-          "count": 5,
-          "percent": 62.5
+          "id": "riverwalk",
+          "label": "Fox River Trail / Riverwalk",
+          "count": 4,
+          "percent": 57.142857142857146
         },
         {
-          "id": "no-keep",
-          "label": "No, keep it as it is",
+          "id": "downtown",
+          "label": "Downtown State Street / the windmill",
           "count": 2,
-          "percent": 25.0
+          "percent": 28.571428571428573
         },
         {
-          "id": "yes-more",
-          "label": "Yes, more often",
+          "id": "depot-pond",
+          "label": "Depot Pond",
           "count": 1,
-          "percent": 12.5
+          "percent": 14.285714285714286
         }
       ],
-      "winner_id": "weekends",
-      "winner_label": "Yes, but only on weekends",
-      "winner_percent": 62.5,
+      "winner_id": "riverwalk",
+      "winner_label": "Fox River Trail / Riverwalk",
+      "winner_percent": 57.142857142857146,
       "tie": false,
-      "published_at": "2026-12-20T04:04:40"
+      "published_at": "2026-12-27T04:01:08"
     }
   }
 }

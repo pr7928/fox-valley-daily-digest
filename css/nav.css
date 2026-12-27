@@ -909,3 +909,32 @@ main + .wk-signup { border-top: 0; }
 /* sidebar-rhythm-nav: keep newsletter/listings flush in the shared sidebar gap (Dec. 1, 2026). */
 .sidebar-search-block > .side-card--newsletter { margin: 0; width: 100%; max-width: none; box-sizing: border-box; }
 .sidebar-stack > .side-card--listings.listings-card--fv { width: 100%; max-width: none; margin: 0; box-sizing: border-box; }
+
+/* ---- "Support the Digest" header button (Paul, Dec. 14, 2026; launched Dec. 26, 2026) ----
+   The gold button sits after More and adds about 150px to the row, so the fold-away top links
+   (Weekly Poll, Ask Question, Community, then Photo Gallery and Games) move into More at wider
+   windows than before, and the wide search field gives back a little width, so the row stays on
+   one line and the Search button stays inside the header at every width. */
+.nav > .nav__support { flex: none; }
+.nav > .nav__support[aria-current="page"] { box-shadow: inset 0 0 0 2px var(--navy, #0B3D5C); }
+@media (min-width: 1280px) and (max-width: 1499px) {
+  .site-header__end:has(.nav__support) .nav-search__panel { width: 14rem; max-width: 14rem; }
+}
+@media (min-width: 900px) and (max-width: 1479px) {
+  .nav:has(> .nav__support) .nav__links--grouped > li.nav__top.nav__poll { display: none; }
+}
+@media (min-width: 900px) and (max-width: 1379px) {
+  .nav:has(> .nav__support) .nav__links--grouped > li.nav__top.nav__ask { display: none; }
+}
+@media (min-width: 900px) and (max-width: 1259px) {
+  .nav:has(> .nav__support) .nav__links--grouped > li.nav__top.nav__community { display: none; }
+}
+@media (min-width: 900px) and (max-width: 1179px) {
+  .nav:has(> .nav__support) .nav__links--grouped > li.nav__top.nav__photos { display: none; }
+}
+@media (min-width: 900px) and (max-width: 1079px) {
+  .nav:has(> .nav__support) .nav__links--grouped > li.nav__top.nav__games { display: none; }
+}
+@media (min-width: 900px) and (max-width: 999px) {
+  .nav:has(> .nav__support) .nav__links--grouped > li.nav__top.nav__deals { display: none; }
+}
