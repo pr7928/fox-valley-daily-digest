@@ -371,7 +371,7 @@
         }
         // API says this poll is open: reveal a baked teaser form if the page is still stale.
         for (var r = 0; r < ctrl.roots.length; r++) {
-          if (ctrl.roots[r].getAttribute("data-poll-state") !== "open") flipRootToOpen(ctrl.roots[r]);
+          if (ctrl.roots[r].getAttribute("data-poll-state") !== "open" && ctrl.roots[r].getAttribute("data-poll-state") !== "voted") flipRootToOpen(ctrl.roots[r]);
         }
         if (poll.results) {
           ctrl.data = poll.results;
@@ -426,7 +426,7 @@
         b.insertBefore(yours, b.querySelector("[data-opt-pct]"));
       }
     }
-    var prompt = card.querySelector(".poll-card__prompt");
+    var prompt = card.querySelector(".poll-card__prompt") || card.querySelector(".poll-week__sub");
     var note = el("p", "poll-voted");
     note.setAttribute("role", "status");
     note.appendChild(document.createTextNode("Thanks for voting! You chose "));

@@ -1,24 +1,24 @@
 {
   "status": "open",
-  "generated_at": "2026-12-26T04:21:35",
+  "generated_at": "2026-12-27T04:01:08",
   "poll": {
-    "id": "batavia-weekend-walk-2026-12-21",
-    "question": "Favorite place for a weekend walk in Batavia?",
-    "city": "Batavia",
-    "opens": "2026-12-20T04:00:00",
-    "closes": "2026-12-27T04:00:00",
+    "id": "fox-river-trail-stretch-2026-12-28",
+    "question": "Which stretch of the Fox River Trail do you walk most?",
+    "city": "Tri-Cities",
+    "opens": "2026-12-27T04:00:00",
+    "closes": "2027-01-03T04:00:00",
     "options": [
       {
-        "id": "riverwalk",
-        "label": "Fox River Trail / Riverwalk"
+        "id": "batavia",
+        "label": "Batavia"
       },
       {
-        "id": "depot-pond",
-        "label": "Depot Pond"
+        "id": "geneva",
+        "label": "Geneva"
       },
       {
-        "id": "downtown",
-        "label": "Downtown State Street / the windmill"
+        "id": "stcharles",
+        "label": "St. Charles"
       }
     ],
     "note": "One vote per person. This is a fun community poll, not a scientific survey.",
