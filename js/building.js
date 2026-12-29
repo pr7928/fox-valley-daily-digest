@@ -57,7 +57,8 @@
     frag.appendChild(document.createTextNode("Source: "));
     (p.sources || []).forEach(function (s, i) {
       if (i) frag.appendChild(document.createTextNode(" · "));
-      frag.appendChild(el("a", { href: s.url, target: "_blank", rel: "noopener noreferrer", text: s.name }));
+      if (s.dead || !s.url) frag.appendChild(document.createTextNode(s.name));
+      else frag.appendChild(el("a", { href: s.url, target: "_blank", rel: "noopener noreferrer", text: s.name }));
     });
     return frag;
   }

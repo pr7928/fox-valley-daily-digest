@@ -1,6 +1,6 @@
 {
   "timezone": "America/Chicago",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "source": "Days recorded when the daily build published /motivation/, plus the verified first days from git and the live API.",
   "days": [
     {
@@ -190,6 +190,20 @@
       "id": "hold-head-high",
       "text": "Never bend your head. Always hold it high. Look the world straight in the eye.",
       "author": "Helen Keller",
+      "origin": "curated"
+    },
+    {
+      "day": "2026-12-28",
+      "id": "little-strokes",
+      "text": "Little strokes fell great oaks.",
+      "author": "Benjamin Franklin",
+      "origin": "curated"
+    },
+    {
+      "day": "2026-12-29",
+      "id": "possible-determination",
+      "text": "The difference between the impossible and the possible lies in a person’s determination.",
+      "author": "Tommy Lasorda",
       "origin": "curated"
     }
   ]

@@ -1,116 +1,119 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://foxvalleydailydigest.com/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/search/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/polls/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/ask/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/photo/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/photos/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/submit/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/connect/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/correspondents/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/motivation/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/sponsor/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/jobs/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/contractors/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/real-estate/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/for-sale/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/deals/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/deals/submit/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/visit/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/about/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/legal/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/building/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/games/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/games/where/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/games/dinner/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/games/word/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/games/logic-grid/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/games/rail-switch/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/games/falling-factors/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/trivia/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/quiz-bowl/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/newsletter.html</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/newsletters/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/web-design/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/paid-services/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/spotlight/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/spotlight/brown-butter-baked-goods/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/spotlight/the-goat-batavia/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/spotlight/harveys-tales/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/seize-the-day-robin-williams/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/what-is-your-life-s-blueprint-martin-luther-king-jr/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/the-most-astounding-fact-neil-degrasse-tyson/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/do-schools-kill-creativity-sir-ken-robinson/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/vanessa-van-edwards-body-language-and-connection/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/jeff-bezos-on-passion-risk-and-doing-hard-things/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/tragedy-into-triumph-inky-johnson-on-when-god-says-no/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/choose-love-over-fear-jim-carrey-s-commencement-speech/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/gen-kelsang-nyema-inner-peace/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/what-i-learned-from-going-blind-in-space-chris-hadfield/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/how-to-stay-calm-when-you-know-you-ll-be-stressed-daniel-lev/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/how-bad-do-you-want-it-eric-thomas/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/grit-angela-duckworth/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/elon-musk-s-advice-to-students/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/the-mindset-of-a-winner-kobe-bryant-on-craft-and-sacrifice/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/someone-to-chase-matthew-mcconaughey-s-oscar-speech/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/put-god-first-denzel-washington/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/good-jocko-willink/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/what-makes-a-good-life-robert-waldinger/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/inside-the-mind-of-a-master-procrastinator-tim-urban/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/do-what-you-can-t-casey-neistat/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/stay-hungry-stay-foolish-steve-jobs-at-stanford/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/fall-forward-denzel-washington-on-failure-and-faith/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/dont-quit-tom-brady/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/around-the-valley/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/new-in-town/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/real-estate/sales/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/live-music/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/jukebox/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/fun-zone/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/history/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/schools/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/support/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/senior-resources/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/obituaries/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/obituaries/archive/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/holiday-celebrations/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/kids/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/elections/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/get-to-know/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/restaurants/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/shop-local/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/public-safety/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/golden-hour/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/sports/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/nearby-towns/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/city-hall-recap/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/city-hall-recap/archive/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/city-hall-recap/2026-12-06/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/city-hall-recap/2026-12-12/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/city-hall-recap/2026-12-19/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/my-adventures/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/year-in-review-2026/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/year-in-review-2026/batavia/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/year-in-review-2026/geneva/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/year-in-review-2026/st-charles/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/sections/impacts.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/sections/schools.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/sections/city-business.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/sections/city-events.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/sections/trending-news.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/sections/local-business.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/sections/parks.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/sections/library.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/sections/forest-preserve.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/sections/attractions.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/sections/kane-county.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/sections/new-illinois-laws.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/news/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/list/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/polls/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/ask/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/photo/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/photos/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/submit/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/connect/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/correspondents/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/motivation/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/sponsor/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/jobs/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/contractors/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/real-estate/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/for-sale/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/deals/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/deals/submit/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/visit/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/about/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/legal/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/building/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/games/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/games/where/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/games/dinner/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/games/word/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/games/logic-grid/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/games/rail-switch/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/games/falling-factors/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/trivia/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/quiz-bowl/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/newsletter.html</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/newsletters/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/web-design/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/paid-services/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/spotlight/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/spotlight/brown-butter-baked-goods/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/spotlight/the-goat-batavia/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/spotlight/harveys-tales/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/satya-nadella-on-habits-hiring-and-believing-in-yourself/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/get-over-yourself-kobe-bryant-on-competing-and-reality/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/seize-the-day-robin-williams/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/what-is-your-life-s-blueprint-martin-luther-king-jr/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/the-most-astounding-fact-neil-degrasse-tyson/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/do-schools-kill-creativity-sir-ken-robinson/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/vanessa-van-edwards-body-language-and-connection/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/jeff-bezos-on-passion-risk-and-doing-hard-things/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/tragedy-into-triumph-inky-johnson-on-when-god-says-no/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/choose-love-over-fear-jim-carrey-s-commencement-speech/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/gen-kelsang-nyema-inner-peace/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/what-i-learned-from-going-blind-in-space-chris-hadfield/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/how-to-stay-calm-when-you-know-you-ll-be-stressed-daniel-lev/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/how-bad-do-you-want-it-eric-thomas/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/grit-angela-duckworth/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/elon-musk-s-advice-to-students/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/the-mindset-of-a-winner-kobe-bryant-on-craft-and-sacrifice/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/someone-to-chase-matthew-mcconaughey-s-oscar-speech/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/put-god-first-denzel-washington/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/good-jocko-willink/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/what-makes-a-good-life-robert-waldinger/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/inside-the-mind-of-a-master-procrastinator-tim-urban/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/do-what-you-can-t-casey-neistat/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/stay-hungry-stay-foolish-steve-jobs-at-stanford/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/fall-forward-denzel-washington-on-failure-and-faith/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/dont-quit-tom-brady/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/around-the-valley/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/new-in-town/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/real-estate/sales/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/live-music/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/jukebox/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/fun-zone/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/history/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/schools/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/support/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/adoptable-pets/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/senior-resources/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/obituaries/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/obituaries/archive/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/holiday-celebrations/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/kids/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/elections/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/get-to-know/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/restaurants/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/shop-local/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/public-safety/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/golden-hour/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/sports/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/nearby-towns/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/city-hall-recap/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/city-hall-recap/archive/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/city-hall-recap/2026-12-06/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/city-hall-recap/2026-12-12/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/city-hall-recap/2026-12-19/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/city-hall-recap/2026-12-26/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/my-adventures/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/year-in-review-2026/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/year-in-review-2026/batavia/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/year-in-review-2026/geneva/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/year-in-review-2026/st-charles/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/sections/impacts.html</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/sections/schools.html</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/sections/city-business.html</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/sections/city-events.html</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/sections/trending-news.html</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/sections/local-business.html</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/sections/parks.html</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/sections/library.html</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/sections/forest-preserve.html</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/sections/attractions.html</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/sections/kane-county.html</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/sections/new-illinois-laws.html</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/list/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/11/23/kane-county-sign-variation-and-322-hamilton-street-pud-public-hearings/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/11/24/notice-of-lottery-to-determine-candidate-ballot-order-for-the-april-6/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/11/25/geneva-fire-department-to-flow-test-fire-hydrants-dec-1-makeup-date/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -128,26 +131,26 @@
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/04/geneva-police-introduce-tommy-the-comfort-dog-on-staying-in-the-loop/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/04/st-charles-holds-about-20-public-meetings-a-month-december-calendar/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/04/st-charles-mayor-clint-hull-among-glancer-magazine-fascinating-faces-of/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/a-community-message-about-ice/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/celebrate-the-season/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/a-community-message-about-ice/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/celebrate-the-season/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/city-council-and-committee-of-the-whole-dec-7/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/city-council/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/city-council/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/closed-christmas-day/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/closed-christmas-eve/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/closed-for-christmas/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/closed-for-new-years/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/closed-new-years-day-a1e315/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/closed-new-years-day/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/closed-new-years-eve-close-at-1-p-m/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/closed-for-new-years/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/closed-new-years-day-a1e315/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/closed-new-years-day/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/closed-new-years-eve-close-at-1-p-m/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/geneva-boys-basketball-undefeated-beats-st-charles-north-in-dukane/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/geneva-firefighters-foreign-fire-fund-board/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/historic-preservation-commission/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/patch-am-flooding-displaces-residents-at-heritage-woods-of-batavia/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/planning-and-zoning-commission/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/revised-police-station-open-house/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/serve-your-community-as-a-batavia-public-library-trustee/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/serve-your-community-as-a-batavia-public-library-trustee/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/strategic-plan-advisory-committee/</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/youth-services-is-open-upstairs/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/05/youth-services-is-open-upstairs/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/06/board-of-fire-and-police-commission-meeting-dec-14/</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/06/foreign-fire-insurance-tax-board-meeting-dec-10/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/06/geneva-public-works-responds-to-randall-square-power-outage-dec-6/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -226,12 +229,12 @@
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/18/batavia-creamery-marks-20-years-batavias-jp-chaney-earns-national/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/18/candidates-sought-for-vacant-city-council-seat/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/18/citing-religious-beliefs-batavia-father-sues-d101-alleging-gender/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/news/2026/12/18/closed-staff-in-service/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/18/closed-staff-in-service/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/18/d303-enews-december-18-2026/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/18/east-state-street-reconstruction-dec-18-update/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/18/geneva-announces-holiday-hours-garbage-and-christmas-tree-pickup-1aa322/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/18/geneva-announces-holiday-hours-garbage-and-christmas-tree-pickup/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/news/2026/12/18/ghs-athletic-hall-of-fame-announces-class-of-2027-inductees/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/18/ghs-athletic-hall-of-fame-announces-class-of-2027-inductees/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/18/grizzly-enews-12-18-26/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/18/hydrant-flow-testing-december-22-2026/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/18/important-info-for-january-5th/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -250,9 +253,9 @@
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/19/sophomore-sidnee-justices-hot-shooting-helps-batavia-run-away-from/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/20/fermilab-beam-fuels-a-race-to-detect-neutrinos-beneath-lake-superior/</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/21/batavias-holiday-schedule/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/news/2026/12/21/city-council/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/21/city-council/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/21/city-of-geneva-seeking-2nd-ward-alderperson-candidates/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/news/2026/12/21/committee-of-the-whole/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/21/committee-of-the-whole/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/21/geneva-named-a-bronze-level-bicycle-friendly-community/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/21/genevas-storybook-cafe-marks-first-anniversary-with-ribbon-cutting/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/21/residential-home-sells-in-st-charles-for-650-000-e78ef1/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -271,8 +274,8 @@
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/batavia-bar-cited-in-connection-with-firefighters-drowning-death/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/batavia-to-allow-overnight-street-parking-over-christmas-holiday/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/batavias-ryan-whitwell-caps-championship-season-with-national-football/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/city-council-meeting-jan-4/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/committee-of-the-whole-meeting-jan-4/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/city-council-meeting-jan-4/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/committee-of-the-whole-meeting-jan-4/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/david-udoiwod-turns-defense-into-offense-steers-geneva-past-cary-grove-520b27/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/david-udoiwod-turns-defense-into-offense-steers-geneva-past-cary-grove/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/developers-scale-back-plans-for-447-housing-units-near-meijer-in-st/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -280,15 +283,15 @@
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/geneva-city-council-denies-kane-countys-request-for-digital-sign-on/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/geneva-city-employees-donate-holiday-gifts-and-essentials-for-families/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/geneva-council-approves-cooking-school-and-guest-units-plan-for-322/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/historic-preservation-commission-meeting-jan-6/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/natural-resources-committee/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/historic-preservation-commission-meeting-jan-6/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/natural-resources-committee/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/no-injuries-reported-after-industrial-tank-fire/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/plan-commission-meeting-jan-5/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/plan-commission-meeting-jan-5/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/semi-vs-car-crash-at-route-25-fabyan-parkway-causes-power-outage-in/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/single-family-home-built-in-1928-sells-in-geneva-for-1-4-million-8e528a/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/single-family-home-built-in-1928-sells-in-geneva-for-1-4-million/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/st-charles-business-alliance-shares-new-years-eve-specials-and-events/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/youth-commission-meeting-jan-5/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/23/youth-commission-meeting-jan-5/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/24/batavia-enacts-180-day-moratorium-on-permits-for-private-energy/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/24/ryan-morgan-scores-season-best-28-crystal-lake-south-tops-geneva-for-c4d39e/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/24/ryan-morgan-scores-season-best-28-crystal-lake-south-tops-geneva-for/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -297,15 +300,22 @@
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/26/batavia-boys-basketball-falls-to-metamora-at-jack-tosh-holiday-classic/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/26/single-family-home-sells-in-st-charles-for-750-000/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/26/single-family-home-sells-in-st-charles-for-835-000/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/02-year-old-baby-storytime-with-caregiver/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/2-3-year-old-toddler-storytime-with-caregiver/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/27/batavia-adopts-revised-e-bike-and-e-scooter-rules-to-match-new-state-law/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/27/how-much-were-the-top-10-most-expensive-home-sales-in-kane-county-dec/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/28/free-curbside-pickup-available-for-geneva-christmas-trees/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/28/menopause-ai-e-bikes-digital-coupons-among-new-illinois-laws-taking/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/28/single-family-home-in-batavia-goes-for-420-000/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/29/board-of-fire-and-police-commissioners-meeting-jan-11/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/29/board-of-fire-and-police-commissioners/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/02-year-old-baby-storytime-with-caregiver/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/2-3-year-old-toddler-storytime-with-caregiver/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/2026-santas-cottage-dec-19-20/</loc><lastmod>2026-12-16</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/2026-santas-cottage/</loc><lastmod>2026-12-06</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/3d-doodle-pens-a-craft-night-grades-4-8/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/3d-print-resolution-habit-tracker-adults/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/3d-print-resolution-habit-tracker-geared-for-adults/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/3d-printing-club-for-kids-entering-grades-1-8/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/45-year-old-preschooler-storytime-independent/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/45-year-old-preschooler-storytime-independent/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/5th-grade-band-and-orchestra-winter-concert-bfac/</loc><lastmod>2026-12-11</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/5th-grade-band-orch-winter-concert-east-side-enter-at-6-15pm-cast-and/</loc><lastmod>2026-12-09</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/5th-grade-band-orch-winter-concert/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
@@ -328,7 +338,7 @@
   <url><loc>https://foxvalleydailydigest.com/events/a-very-berry-christmas-at-the-berry-house-shops/</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/a-visit-with-mr-lincoln-families/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/aarp-foundation-tax-aide-adults/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/aarp-tax-preparation-appointments/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/aarp-tax-preparation-appointments/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/acotar-craft-party/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/acotar-series-trivia-at-sturdy-shelter/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/adoration/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
@@ -341,6 +351,7 @@
   <url><loc>https://foxvalleydailydigest.com/events/america-250-john-adams-a-lawyer-in-adversity-adults/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/american-mahjong/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/art-club-masks-grades-k-5/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/art-club-persian-mandalas-wooden-printing-grades-k-5/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/artisan-gift-sale-at-fine-line-creative-arts-center/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/artist-reception/</loc><lastmod>2026-12-09</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/artists-reception-gathering-ground-all-ages/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -348,9 +359,9 @@
   <url><loc>https://foxvalleydailydigest.com/events/audrey-hepburn/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/awkward-art-20s-and-30s/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/baby-social-hour-ages-0-23-months-w-caregiver/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/baby-social-hour/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/baby-storytime-ages-0-23-months/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/baby-storytime-birth-to-24-months-w-caregiver/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/baby-social-hour/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/baby-storytime-ages-0-23-months/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/baby-storytime-birth-to-24-months-w-caregiver/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/baby-tummy-time-painting-ages-0-23-months-with-caregiver/</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/balloon-tennis-grades-k-2/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/band-concert/</loc><lastmod>2026-12-06</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
@@ -374,19 +385,20 @@
   <url><loc>https://foxvalleydailydigest.com/events/board-games-families/</loc><lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/board-meeting/</loc><lastmod>2026-12-09</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/board-of-fire-and-police-commission-meeting/</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/board-of-fire-and-police-commissioners-8807a3/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/board-of-fire-and-police-commissioners/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/board-of-library-trustees-committee-of-the-whole-meeting/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/board-of-library-trustees-meeting/</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boardwalk-shops-open-through-dec-20/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/book-bedazzling-for-adults/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/book-discussion/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/book-discussion/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/book-fair-shopping-day/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/bookish-box-grades-3-5/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/bookish-box-grades-3-5/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/books-between-bites-at-bethany/</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/books-between-bites/</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-basketball-conference-finals/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-basketball-hinkle-holiday-tournament/</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/boys-basketball-jack-tosh-tournament/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/boys-basketball-jack-tosh-tournament/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-basketball-mlk-day-of-hoops/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-basketball-mlk-shootout/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-basketball-mlk-tournament/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -409,6 +421,7 @@
   <url><loc>https://foxvalleydailydigest.com/events/boys-track-and-field-batavia-invite/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-track-and-field-batavia-speed-meet/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-track-and-field-bulldog-relays/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/boys-track-and-field-central-invite/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-track-and-field-coach-di-invite/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-track-and-field-huntley-indoor-invite/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-track-and-field-mustange-relays/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -429,7 +442,7 @@
   <url><loc>https://foxvalleydailydigest.com/events/boys-wrestling-newbill-invite/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-wrestling-niles-west-invite/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-wrestling-reaper-wrestling-classic/</loc><lastmod>2026-12-12</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/boys-wrestling-red-schmitt-invite/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/boys-wrestling-red-schmitt-invite/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-wrestling-rockford-east-invite/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-wrestling-st-charles-east-wrestling-mega-dual/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-wrestling-ted-derousse-invitational/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
@@ -482,7 +495,7 @@
   <url><loc>https://foxvalleydailydigest.com/events/connect-the-dots-ages-0-5-with-caregiver/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/constellation-concert/</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/corazon-de-hojalata-con-yolanda-prado/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/cozy-crafts-families/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/cozy-crafts-families/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/cozy-kids-crafts-geared-for-grades-k-5/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/craft-night-holiday-candle-painting-and-decoupage/</loc><lastmod>2026-12-10</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/craft-night-winter-simmer-pot-kit/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -493,8 +506,9 @@
   <url><loc>https://foxvalleydailydigest.com/events/cup-stacking-families/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/d-and-d-night-grades-9-12/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/daily-specials-at-the-hive-tavern-and-eatery/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/daily-specials-this-week-at-batavias-original/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/dan-goghs-magic-and-art-show-families/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/dave-dinasos-traveling-world-of-reptiles/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/dave-dinasos-traveling-world-of-reptiles/</loc><lastmod>2026-12-16</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/day-of-service-families/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/dec-05-2026-trek-with-a-naturalist-9-00-am-11-00-am-prairie-green/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/dec-06-2026-bird-watching-walks-10-00-am-11-00-am-aurora-west-forest/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
@@ -503,18 +517,19 @@
   <url><loc>https://foxvalleydailydigest.com/events/depot-museum-exhibit-opening-holiday-cheer/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/desk-pets-grades-k-8/</loc><lastmod>2026-12-06</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/diamond-star-quilt-block/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/dish-cookbook-book-discussion-good-lookin-cookin-by-dolly-parton-adults/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/dish-cookbook-book-discussion-holiday-cookies-by-good-housekeeping/</loc><lastmod>2026-12-09</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/dish-cookbook-book-discussion-seriously-so-good-by-carissa-stanton/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/diy-fugglers-grades-4-5/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/diy-fugglers-grades-4-5/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/diy-fugglers/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/diy-puzzles-grades-3-5/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/domino-build-families/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/drop-in-craft-frosty-fun/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/drop-in-craft-i-have-a-dream-suncatchers/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/drop-in-craft-snow-much-fun/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/drop-in-craft-snow-much-fun/</loc><lastmod>2026-12-27</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/drop-in-craft/</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/drop-in-crochet-club-ages-6-14/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/drop-in-family-storytime-with-caregiver/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/drop-in-family-storytime-with-caregiver/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/drop-in-family-storytime/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/dungeons-and-dragons-club-20s-and-30s/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/dungeons-and-dragons-for-teens-grades-6-12/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -527,6 +542,7 @@
   <url><loc>https://foxvalleydailydigest.com/events/entrance-exam/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/escape-boxes-its-a-mystery-grades-k-5/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/european-gardens/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/evening-american-mahjong/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/exam-cram-batavia-high-school-lrc/</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/exam-cram-grades-9-12/</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/exam-cram-hot-chocolate-cart-geared-for-grades-9-12/</loc><lastmod>2026-12-16</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
@@ -559,12 +575,13 @@
   <url><loc>https://foxvalleydailydigest.com/events/friends-magazine-and-childrens-book-sale/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/friends-open-house/</loc><lastmod>2026-12-11</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/fun-with-playdough-families/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/fwcaa-native-american-art-and-music/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/genealogy-research-at-the-library/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/geneva-district-304-tax-levy-hearing/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/geneva-firefighters-foreign-fire-fund-board/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/geneva-holiday-house-tour/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/geneva-learners-discussion-group-adults/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/geneva-restaurant-week/</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/geneva-restaurant-week/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/genevas-christmas-walk-and-holiday-house-tour-to-return-dec-4-and-5/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/get-started-with-ebooks-adults/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/ghost-traps-grades-3-5/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -601,8 +618,9 @@
   <url><loc>https://foxvalleydailydigest.com/events/girls-gymnastics-new-trier-township-h-s-invite/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/girls-gymnastics-oswego-invite/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/girls-gymnastics-varsity-invitational/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/girls-track-and-field-batavia-invite/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/girls-track-and-field-batavia-invite/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/girls-track-and-field-bulldog-relays/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/girls-track-and-field-central-invite/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/girls-track-and-field-distance-madness/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/girls-track-and-field-dukane-conference-indoor-meet/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/girls-track-and-field-mustang-relays/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -628,7 +646,7 @@
   <url><loc>https://foxvalleydailydigest.com/events/happy-hearts-ages-0-5-with-caregiver/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/happy-hour-at-nuova-italia/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/hibernation-hangout-grades-k-2/</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/historic-preservation-commission-cancelled/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/historic-preservation-commission-cancelled/</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/historic-preservation-commission-d77706/</loc><lastmod>2026-12-11</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/historic-preservation-commission/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/holiday-breads-with-chef-cherise/</loc><lastmod>2026-12-09</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
@@ -650,6 +668,7 @@
   <url><loc>https://foxvalleydailydigest.com/events/housing-commission-meeting/</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/how-to-use-your-android-phone/</loc><lastmod>2026-12-11</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/hygge-kitchen-cozy-scandinavian-comfort/</loc><lastmod>2026-12-09</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/icloud-basics/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/immersive-content-group-meeting/</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/inclusion-game-night/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/inclusive-game-night-adults/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -665,12 +684,13 @@
   <url><loc>https://foxvalleydailydigest.com/events/intro-to-resin-casting-making-valentines-day-pendants-adults/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/intro-to-soldering-make-a-holiday-ornament-adults/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/introduction-to-ai/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/january-tuesday-hot-dog-special-at-frankys-red-hots/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/jbn-pto-meeting/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/k-1-book-club/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/kane-county-sign-variation-and-322-hamilton-street-pud-public-hearings/</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/keva-plank-building-challenge-families/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/kids-eat-free-at-the-james/</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/kids-kitchen-grades-3-5/</loc><lastmod>2026-12-10</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/kids-kitchen-grades-3-5/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/kids-kitchen-pop-tart-taste-off-grades-3-5/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/knitting-and-crochet-circle-adults/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/last-chance-book-fair-shopping/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
@@ -684,14 +704,14 @@
   <url><loc>https://foxvalleydailydigest.com/events/level-up-an-inclusive-video-game-night-teens-young-adults-and-their/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/library-board-committee-of-the-whole/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/library-board-meeting-855b79/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/library-board-meeting/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/library-lounge-grades-6-8/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/library-board-meeting/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/library-lounge-grades-6-8/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/library-squad-grades-6-12/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/life-lessons-from-the-happiest-people-on-earth-adults/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/line-dancing-with-desueno-dance-adults/</loc><lastmod>2026-12-11</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/liquor-control-commission-meeting/</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/lit-loot-grades-6-8/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/little-listeners-ages-1-3-w-caregiver/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/lit-loot-grades-6-8/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/little-listeners-ages-1-3-w-caregiver/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/little-saplings/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/little-skills-big-confidence-ages-0-5-with-caregiver/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/live-action-mystery-game-murder-in-the-boondocks-grades-6-8/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -705,7 +725,7 @@
   <url><loc>https://foxvalleydailydigest.com/events/maker-monday-clay-ornaments-grades-k-5/</loc><lastmod>2026-12-11</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/maker-monday-paper-squishies-grades-k-5/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/maker-monday-valentines-day-slime-grade-k-5/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/many-worlds-book-club/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/many-worlds-book-club/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/marble-run-grades-k-8/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/mary-ann-johnson-ornament-pop-up-shop-at-the-little-traveler/</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/mass-schedule/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
@@ -721,10 +741,10 @@
   <url><loc>https://foxvalleydailydigest.com/events/middle-school-mug-press/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/mlk-day-of-service-all-ages/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/mobile-driver-services-with-il-secretary-of-state-adults/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/murder-mystery-party-grades-9-12-795087/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/murder-mystery-party-grades-9-12/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/murder-mystery-party-st-charles-public-library-5b927d/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/murder-mystery-party-st-charles-public-library/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/murder-mystery-party-grades-9-12-795087/</loc><lastmod>2026-12-20</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/murder-mystery-party-grades-9-12/</loc><lastmod>2026-12-20</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/murder-mystery-party-st-charles-public-library-5b927d/</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/murder-mystery-party-st-charles-public-library/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/music-and-movement-all-ages/</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/my-journey-with-sourdough/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/mystery-bingo-grades-6-8/</loc><lastmod>2026-12-18</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
@@ -736,26 +756,27 @@
   <url><loc>https://foxvalleydailydigest.com/events/new-year-fresh-start-through-meditation/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/new-years-day-city-offices-closed/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/new-years-eve-around-the-world-families/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/new-years-eve-pairing-dinner-at-stockholms/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/night-writers-workshop-adults/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/no-school-for-students-school-improvement-day-for-teachers/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/no-school-office-closed/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/no-school-office-closed/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/no-school-office-open/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/no-school-teacher-work-day/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/no-school-winter-break/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/no-school-winter-break/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/no-school/</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/noche-de-loteria/</loc><lastmod>2026-12-10</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/noon-years-eve-all-ages/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/nurtured-by-nature/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/nurtured-by-nature/</loc><lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/one-to-one-resume-review/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/orchestra-concert/</loc><lastmod>2026-12-06</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/our-lady-of-guadalupe-service/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/over-booked-book-club-the-deep-by-rivers-solomon-20s-and-30s/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/over-booked-book-club-the-jolliest-bunch-unhinged-holiday-stories-by/</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/page-to-stage-2027/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/painting-exploration-families/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/pajama-storytime-all-ages/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/paper-quilled-valentines-card/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/paper-snow-globe-collection-all-january-all-ages/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/painting-exploration-families/</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/pajama-storytime-all-ages/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/paper-quilled-valentines-card/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/paper-snow-globe-collection-all-january-all-ages/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/parents-night-out/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/patchapalooza-grades-6-12/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/pjs-and-stories-book-fair/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
@@ -763,14 +784,14 @@
   <url><loc>https://foxvalleydailydigest.com/events/planner-and-journaling-meetup/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/planning-ahead-caring-together/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/planning-and-zoning-commission/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/pokemon-fun-grades-k-5/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/pokemon-fun-grades-k-5/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/polar-palooza/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/pop-up-drop-in-youth-craft/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/prek-institute-day-no-students/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/preschool-fair-families/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/preschool-play-preschoolers-and-caregivers/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/preschool-storytime-ages-4-6/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/preschool-tales-geared-for-ages-3-6/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/preschool-storytime-ages-4-6/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/preschool-tales-geared-for-ages-3-6/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/princess-superhero-breakfast/</loc><lastmod>2026-12-06</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/project-of-the-month-custom-picture-pillow/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/project-of-the-month-gift-making-palooza-geared-for-adults/</loc><lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
@@ -787,11 +808,11 @@
   <url><loc>https://foxvalleydailydigest.com/events/refrigerator-art-club-all-ages/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/registration-basketball-clinic/</loc><lastmod>2026-12-12</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/remember-when/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/resources-at-allen-county-public-library/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/resources-at-allen-county-public-library/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/review-day/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/revised-police-station-open-house/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/rewind-grades-9-12/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/rising-readers-grades-k-2/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/rewind-grades-9-12/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/rising-readers-grades-k-2/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/rms-pto-meeting/</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/roll-out-of-bed-and-into-winter-break-spirit-day/</loc><lastmod>2026-12-06</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/rosca-de-reyes-three-kings-bread-with-chef-violeta-adults/</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
@@ -799,7 +820,7 @@
   <url><loc>https://foxvalleydailydigest.com/events/scac-holiday-pop-up-shop/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/scavenger-hunt-mystery-grades-6-8/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/scholarship-qualifying-entrance-exam/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/school-board-meeting/</loc><lastmod>2026-12-06</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/school-board-meeting/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/school-resumes-for-students/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/school-resumes/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/second-fridays-live-music-at-kiss-the-sky/</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
@@ -815,18 +836,18 @@
   <url><loc>https://foxvalleydailydigest.com/events/sewing-how-to-hem-geared-for-adults/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/shop-small-shop-late-in-downtown-geneva/</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/snowstorm-in-a-jar-grades-3-5/</loc><lastmod>2026-12-18</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/sold-out-dave-dinasos-traveling-world-of-reptiles/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/special-board-meeting/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/sold-out-dave-dinasos-traveling-world-of-reptiles/</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/special-board-meeting/</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/st-charles-4th-street-market-opens-dec-5/</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/st-charles-4th-street-market/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/st-charles-plan-commission-meeting-dec-8/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/st-charles-plan-commission-meeting/</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/st-charles-restaurant-week/</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/st-charles-writers-group/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/stc-creative-5-min-makes/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/stc-creative-5-min-makes/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/stem-explorers-electricity-grades-k-2/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/stem-explorers-salt-and-pepper-grades-k-2/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/stories-at-the-nature-center-families/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/stories-at-the-nature-center-families/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/stories-for-every-brain-ages-2-6/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/stories-for-every-brain/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/strategic-plan-advisory-committee/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
@@ -839,7 +860,7 @@
   <url><loc>https://foxvalleydailydigest.com/events/sundays-with-santa-at-the-boardwalk-shops/</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/super-bowl-snacks-with-chef-susan-adults/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/super-sized-saturday-all-ages/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/sweet-life-after-50/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/sweet-life-after-50/</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/tai-chi-with-body-and-brain-adults/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/tales-and-ales/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/taller-de-meditacion-qigong/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -862,20 +883,20 @@
   <url><loc>https://foxvalleydailydigest.com/events/this-weeks-specials-at-batavias-original/</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/thursday-morning-book-club-the-ghostwriter-by-julie-clark-adults/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/tif-joint-review-board/</loc><lastmod>2026-12-10</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/toddler-time-ages-2-3/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/toddler-time-ages-2-3/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/tote-and-give-at-sturdy-shelter/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/trek-with-a-naturalist/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/tri-city-ambulance-board-of-directors-meeting/</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/trivia-mysteries-grades-4-8/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/true-crime-book-club/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/trivia-mysteries-grades-4-8/</loc><lastmod>2026-12-23</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/true-crime-book-club/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/tuesday-evening-fiction-book-club-how-to-solve-your-own-murder-by/</loc><lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/tuesday-evening-fiction-book-club-the-gatsby-gambit-by-claire-anderson/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/twin-leaf-tales-families/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/ukulele-strum-and-sing/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/ukulele-strum-and-sing/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/unvarnished-housing-discrimination-in-northern-and-western-u-s-adults/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/upcoming-st-charles-boards-and-commissions/</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/valentines-day-a-craft-night-grades-4-8/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/video-game-night-20s-and-30s/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/video-game-night-20s-and-30s/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/virtual-author-talk-ana-hebra-flaster/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/virtual-author-talk-brandi-sellerz-jackson/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/virtual-author-talk-caro-claire-burke/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -895,10 +916,11 @@
   <url><loc>https://foxvalleydailydigest.com/events/winter-break-no-school-ed262e/</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/winter-break-no-school-for-students/</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/winter-break-no-school/</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/winter-break-no-student-attendance/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/winter-break-no-student-attendance/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/winter-break-offices-closed/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/winter-break/</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/winter-concert-bfac/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/winter-fun-families/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/winter-scene-stamped-painting-class/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/winter-wonderland-all-ages/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/wish-upon-a-bike-giveaway-at-sammys-bikes/</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
@@ -917,14 +939,86 @@
   <url><loc>https://foxvalleydailydigest.com/events/wood-bookmark/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/wood-honeycomb-cutout-laser-craft/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/woodlands-in-winter/</loc><lastmod>2026-12-10</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/woven-friendship-bracelets-geared-for-adults/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/write-it-grades-9-12/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/yarn-art-social-circle/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/young-viking-award-book-club-grades-4-5/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/zen-gardens-grades-k-8/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/holiday-lights/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/parking/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/comments/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/how-to/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/morning-brief/</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/weekend-preview/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/holiday-lights/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/parking/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/2027-planner/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/how-to/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/morning-brief/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/weekend-preview/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/new-year-2027/new-years-eve-family.html</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/alerts/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/comments/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/community/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/games/higher-lower/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/how-to/events-calendar/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/how-to/games-scratch-explore/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/how-to/golden-hour-restaurants/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/how-to/hyper-local-question/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/how-to/local-contractors/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/how-to/my-fox-valley/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/how-to/newsletter-signup/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/how-to/site-search/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/how-to/submit-form/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/how-to/weekly-polls/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/music-teachers/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/newsletter/archive/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/photo/archive/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/real-estate/for-sale-by-owner/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/arcada-theatre-look/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/batavia-celebration-of-lights/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/batavia-depot-museum/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/batavia-farmers-market/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/batavia-kayak-paddle/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/batavia-library-quest/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/batavia-riverwalk-loop/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/clark-island-explorer/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/cougars-game/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/depot-pond-skating/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/dick-young-nelson-lake/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/discover-historic-batavia/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/fabyan-japanese-garden/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/fabyan-river-walk/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/fabyan-sledding/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/fabyan-villa-tour/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/fabyan-windmill-sunday/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/fox-river-bluff-walk/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/fox-river-trail-trek/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/fox-water-trail-paddle/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/geneva-boat-launch/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/geneva-french-market/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/geneva-history-museum/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/geneva-library-quest/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/great-western-trail/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/hickory-knolls-nature/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/island-park-river/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/leroy-oakes-trails/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/otter-cove-splash/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/paddlewheel-riverboat/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/peace-bridge-sunrise/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/peck-farm-trails/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/pottawatomie-park-day/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/primrose-farm-visit/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/river-view-mini-golf/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/st-charles-farmers-market/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/st-charles-fox-trail/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/st-charles-historic-walk/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/st-charles-history-museum/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/st-charles-library-quest/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/swedish-days/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/third-street-stroll/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/three-libraries/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/three-museums/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/water-street-studios/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/west-main-bark-park/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/wheeler-park-golf/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/windmill-city-festival/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/windmill-city-hunt/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/scratch-and-explore/a/windmill-duo/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/welcome/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/words-to-live-by/vanessa-van-edwards-how-to-talk-to-anyone/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 </urlset>

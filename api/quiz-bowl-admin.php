@@ -6,6 +6,7 @@
  *   remove  {id, reason}      hide one entry from every leaderboard (status removed, row kept)
  *   restore {id}              put it back
  *   remove_name {nickname}    hide every entry with that exact nickname
+ *   purge_removed             hard-delete rows WHERE status = 'removed' AND week = 1
  */
 declare(strict_types=1);
 require_once __DIR__ . '/quiz-bowl-lib.php';
@@ -54,5 +55,10 @@ if ($action === 'remove_name') {
     $st = $pdo->prepare("UPDATE quiz_bowl_scores SET status = 'removed', note = ? WHERE nickname = ?");
     $st->execute([mb_substr(trim((string)($body['reason'] ?? 'moderation')), 0, 120), $nick]);
     qb_json(['ok' => true, 'updated' => $st->rowCount()]);
+}
+if ($action === 'purge_removed') {
+    $st = $pdo->prepare("DELETE FROM quiz_bowl_scores WHERE status = 'removed' AND week = 1");
+    $st->execute();
+    qb_json(['ok' => true, 'deleted' => $st->rowCount()]);
 }
 qb_json(['ok' => false, 'error' => 'Unknown action'], 400);

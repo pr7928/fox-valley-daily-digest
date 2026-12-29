@@ -1,0 +1,121 @@
+/* Adoptable Pet of the Week. Builds on css/styles.css, neighbors.css, volunteer.css (nb-*, field, legal-agree) and visit.css.
+   Jumps are instant (Paul: no smooth scroll). */
+html:has(body.ap-page) { scroll-behavior: auto !important; }
+body.ap-page { scroll-behavior: auto !important; }
+.ap-page .visit-hero { padding-top: calc(var(--header-h, 4.25rem) + 1.6rem); padding-bottom: 1.1rem; }
+.ap-page:has(.ap-preview-banner) .visit-hero { padding-top: 1.6rem; }
+.ap-page .ap-block { scroll-margin-top: calc(var(--header-h, 4.25rem) + 2.75rem); }
+
+.ap-preview-banner { position: sticky; top: var(--header-h, 4.25rem); z-index: 30; margin: var(--header-h, 4.25rem) 0 0; padding: 0.4rem 1rem;
+  background: #e8b84a; color: #0B3D5C; font-size: 0.82rem; font-weight: 700; text-align: center; box-shadow: 0 1px 0 rgba(11, 61, 92, 0.15); }
+
+/* four equal buttons */
+.ap-jump { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin: 0.9rem 0 0; padding: 0; list-style: none; }
+.ap-jump .btn { width: 100%; min-height: 3rem; text-align: center; justify-content: center; }
+@media (max-width: 860px) { .ap-jump { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .ap-jump { grid-template-columns: minmax(0, 1fr); } }
+
+.ap-main { min-width: 0; }
+.ap-block { margin: 0 0 1.15rem; padding: 0.85rem 0.95rem 0.7rem; background: #fff; border: 1px solid #d7e0e8; border-radius: 10px; }
+.ap-block__title { margin: 0 0 0.45rem; font-size: 1.28rem; color: var(--navy, #0B3D5C); }
+.ap-block > p { margin: 0 0 0.7rem; }
+.ap-block .to-top { margin: 0.7rem 0 0; }
+.ap-lead { color: var(--muted, #4b5d6b); max-width: 44rem; line-height: 1.5; }
+.ap-note { margin: 0 0 0.7rem; padding: 0.55rem 0.8rem; border-radius: 10px; background: #E3ECF1; color: var(--navy, #0B3D5C); line-height: 1.45; font-size: 0.92rem; }
+.ap-fineprint { margin: 0.5rem 0 0; color: #5b6b78; font-size: 0.86rem; line-height: 1.45; }
+
+/* featured cards */
+.ap-week { display: grid; gap: 0.9rem; margin: 0 0 0.4rem; }
+.ap-card { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 0; background: #fbf9f4; border: 1px solid #e3dccd; border-radius: 12px; overflow: hidden; }
+.ap-card__media { padding: 0.8rem 0 0.8rem 0.8rem; min-width: 0; }
+.ap-card__shot { position: relative; display: block; border-radius: 10px; overflow: hidden; min-width: 0; }
+.ap-card__photo { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #e3ecf1; }
+/* Same top-left placeholder badge as Photo of the Month winners (.glp-win__ph / .glp-note--placeholder). */
+.ap-ph {
+  position: absolute;
+  z-index: 1;
+  top: 0.55rem;
+  left: 0.55rem;
+  display: inline-block;
+  max-width: calc(100% - 1.1rem);
+  padding: 0.25rem 0.55rem;
+  border-radius: 8px;
+  background: #F3E7C7;
+  color: #7A5C0E;
+  font: 700 0.68rem/1.3 var(--font-ui, system-ui, sans-serif);
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.ap-arch__shot { position: relative; display: block; width: 4.6rem; height: 4.6rem; border-radius: 8px; overflow: hidden; }
+.ap-ph--thumb {
+  top: 0.15rem;
+  left: 0.15rem;
+  max-width: calc(100% - 0.3rem);
+  padding: 0.08rem 0.3rem;
+  border-radius: 999px;
+  font-size: 0.52rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.ap-thumbs { display: flex; gap: 0.35rem; margin: 0.4rem 0 0; }
+.ap-thumb { padding: 0; border: 2px solid transparent; border-radius: 8px; background: none; cursor: pointer; line-height: 0; }
+.ap-thumb[aria-pressed="true"] { border-color: var(--navy, #0B3D5C); }
+.ap-thumb img { display: block; width: 3.1rem; height: 3.1rem; object-fit: cover; border-radius: 6px; }
+.ap-card__body { min-width: 0; padding: 0.8rem 1rem 0.9rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.ap-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0; }
+.ap-chip { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 999px; background: #0B3D5C; color: #fff; font-size: 0.74rem; font-weight: 700; }
+.ap-chip--week { background: #fff3d6; color: #6b4300; border: 1px solid #e8b84a; }
+.ap-chip--adopted { background: #1f7a3d; color: #fff; }
+.ap-chip--sample { background: #FFF1D6; color: #5a3d00; border: 1px dashed #C58A00; }
+.ap-card__name { margin: 0; font: 700 1.5rem/1.2 var(--font-display, inherit); color: var(--navy, #0B3D5C); overflow-wrap: anywhere; }
+.ap-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.15rem 0.9rem; margin: 0; }
+.ap-facts div { min-width: 0; }
+.ap-facts dt { display: inline; font-weight: 700; color: #4b5d6b; font-size: 0.88rem; }
+.ap-facts dt::after { content: ": "; }
+.ap-facts dd { display: inline; margin: 0; overflow-wrap: anywhere; }
+.ap-good { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0; }
+.ap-good span { padding: 0.05rem 0.55rem; border-radius: 999px; border: 1px solid #c9d6df; background: #fff; font-size: 0.8rem; font-weight: 600; color: #34495a; }
+.ap-good .is-yes { border-color: #8cc6a0; background: #eaf7ee; color: #14572b; }
+.ap-good .is-no { border-color: #e2b3a8; background: #fdf0ec; color: #8a2f1c; }
+.ap-bio { margin: 0; line-height: 1.55; overflow-wrap: anywhere; }
+.ap-org, .ap-fee { margin: 0; font-size: 0.92rem; color: #34495a; }
+.ap-cta { margin: 0.25rem 0 0; }
+.ap-cta .btn { min-height: 3rem; }
+.ap-cta .btn[aria-disabled="true"] { opacity: 0.6; pointer-events: none; }
+.ap-empty { margin: 0; padding: 0.7rem 0.8rem; background: #fff8e8; border: 1px dashed #c47a1a; border-radius: 8px; }
+@media (max-width: 640px) {
+  .ap-card { grid-template-columns: minmax(0, 1fr); }
+  .ap-card__media { padding: 0.8rem 0.8rem 0; }
+  .ap-card__photo { aspect-ratio: 4 / 3; }
+  .ap-facts { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* recently featured */
+.ap-archive { list-style: none; margin: 0 0 0.4rem; padding: 0; display: grid; gap: 0.6rem; }
+.ap-arch { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0.75rem; padding: 0.55rem 0.7rem; background: #fbf9f4; border: 1px solid #e3dccd; border-radius: 10px; align-items: center; }
+.ap-arch img { display: block; width: 4.6rem; height: 4.6rem; object-fit: cover; background: #e3ecf1; }
+.ap-arch__name { margin: 0; font: 700 1.05rem/1.25 var(--font-display, inherit); color: var(--navy, #0B3D5C); overflow-wrap: anywhere; }
+.ap-arch__meta { margin: 0.1rem 0 0; font-size: 0.88rem; color: #4b5d6b; overflow-wrap: anywhere; }
+.ap-arch__link { font-size: 0.88rem; font-weight: 700; }
+
+/* shelters */
+.ap-sh-group { margin: 0.9rem 0 0.3rem; font-size: 1.05rem; color: var(--navy, #0B3D5C); }
+.ap-sh-group:first-of-type { margin-top: 0.4rem; }
+.ap-shelters { list-style: none; margin: 0 0 0.4rem; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+.ap-sh { padding: 0.65rem 0.8rem; background: #fbf9f4; border: 1px solid #e3dccd; border-radius: 10px; min-width: 0; }
+.ap-sh__name { margin: 0 0 0.15rem; font: 700 1.02rem/1.25 var(--font-display, inherit); color: var(--navy, #0B3D5C); overflow-wrap: anywhere; }
+.ap-sh__meta { margin: 0 0 0.3rem; font-size: 0.86rem; color: #4b5d6b; overflow-wrap: anywhere; }
+.ap-sh__links { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; margin: 0; font-size: 0.9rem; font-weight: 700; }
+.ap-sh__links a { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .ap-shelters { grid-template-columns: minmax(0, 1fr); } }
+
+/* form */
+.ap-form .field textarea { min-height: 6rem; }
+.ap-form .nb-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ap-form fieldset { margin: 0 0 0.8rem; padding: 0.7rem 0.9rem 0.8rem; border: 1px solid #d7e0e8; border-radius: 10px; min-width: 0; display: grid; gap: 0.7rem; }
+.ap-form legend { padding: 0 0.4rem; font: 700 0.95rem/1.3 var(--font-ui, inherit); color: var(--navy, #0B3D5C); }
+.ap-form input[type="checkbox"] { width: 1.2rem; height: 1.2rem; min-height: 0; padding: 0; flex: none; margin: 0.15rem 0 0; }
+.ap-form .legal-agree { margin: 0; }
+.ap-form .legal-agree__label { min-height: 0; padding: 0.15rem 0; align-items: flex-start; }
+.ap-form[hidden], .ap-thanks[hidden] { display: none; }

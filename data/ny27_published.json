@@ -1,0 +1,17 @@
+{
+  "note": "Published New Year 2027 stories (Paul approved the series Dec. 28, 2026, t2285u). Each goes live on its scheduled date at /new-year-2027/<slug>.html. ny27_live.py re-lists these after rebuilds. Days not listed here stay private in /preview-new-year-2027-df826077a976/.",
+  "stories": [
+    {
+      "slug": "new-years-eve-family",
+      "day": 1,
+      "date": "2026-12-28",
+      "title": "Ring in 2027 early: family-friendly New Year's Eve countdowns in Geneva and St. Charles",
+      "dek": "Who says you have to stay up until midnight? Geneva and St. Charles options let kids count down, drop balloons and celebrate during the day on Thursday, Dec. 31.",
+      "town": "Fox Valley",
+      "section": "New Year 2027",
+      "hero": "ny27-h03.webp",
+      "hero_alt": "Illustration of colorful fireworks over a river and a small-town brick downtown at night, with families in party hats watching from the riverbank.",
+      "homepage": true
+    }
+  ]
+}
