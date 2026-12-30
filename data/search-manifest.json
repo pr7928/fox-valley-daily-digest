@@ -1,12 +1,12 @@
 {
   "ok": true,
-  "built_at": "2026-12-30T04:43:53-06:00",
+  "built_at": "2026-12-30T05:33:35-06:00",
   "timezone": "America/Chicago",
   "asset_v": "121",
   "index_version": "121",
   "index_url": "/data/search-index.json?v=121",
-  "entries": 2607,
-  "pages": 1084,
+  "entries": 2608,
+  "pages": 1085,
   "urls": [
     "/",
     "/city-hall-recap/",
@@ -1091,6 +1091,7 @@
     "year-in-review-2026/",
     "year-in-review-2026/batavia/",
     "year-in-review-2026/geneva/",
-    "year-in-review-2026/st-charles/"
+    "year-in-review-2026/st-charles/",
+    "how-to/morning-brief-weekend-preview/"
   ]
 }
