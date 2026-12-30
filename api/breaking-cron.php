@@ -20,6 +20,8 @@ if (php_sapi_name() !== 'cli') {
     header('Cache-Control: no-store');
 }
 date_default_timezone_set('America/Chicago');
+// Stability (Dec 29, 2026): hard cap so this cron can never hold a PHP worker for minutes.
+@set_time_limit(25);
 const BRK_MAX = 2;
 const BRK_UA = 'FoxValleyDailyDigest/1.0 (feedback@foxvalleydailydigest.com)';
 const BRK_LINK = 'https://forecast.weather.gov/showsigwx.php?warnzone=ILZ012&warncounty=ILC089';
@@ -36,7 +38,7 @@ $POINTS = array('Batavia' => '41.8500,-88.3126', 'Geneva' => '41.8875,-88.3054',
 
 function brk_http($url) {
     $ch = curl_init($url);
-    curl_setopt_array($ch, array(CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 15, CURLOPT_CONNECTTIMEOUT => 8,
+    curl_setopt_array($ch, array(CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8, CURLOPT_CONNECTTIMEOUT => 5,
         CURLOPT_FOLLOWLOCATION => true, CURLOPT_USERAGENT => BRK_UA, CURLOPT_HTTPHEADER => array('Accept: application/geo+json')));
     $body = curl_exec($ch);
     $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
@@ -52,7 +54,10 @@ function brk_short($s, $n) {
 $base = dirname(__DIR__);
 $path = $base . '/data/breaking.json';
 $fp = @fopen($base . '/data/.breaking.lock', 'c');
-if ($fp) { flock($fp, LOCK_EX); }
+if ($fp && !flock($fp, LOCK_EX | LOCK_NB)) {
+    echo "breaking-cron: previous run still active, skipped\n";
+    exit(0);
+}
 $doc = array('version' => 1, 'updated' => date('c'), 'items' => array());
 $raw = @file_get_contents($path);
 if ($raw !== false) {

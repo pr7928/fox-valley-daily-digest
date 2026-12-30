@@ -20,7 +20,7 @@ if ($token === '' || !hash_equals($token, $given)) {
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     poll_json(['ok' => false, 'error' => 'POST required'], 405);
 }
-@set_time_limit(600);
+@set_time_limit(60);  // stability Dec 29, 2026 (was 600)
 
 $raw = file_get_contents('php://input') ?: '';
 $body = null;

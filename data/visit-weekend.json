@@ -1,12 +1,12 @@
 {
   "friday": "2027-01-01",
   "range": "Jan. 1–3, 2027",
-  "generated": "2026-12-29T04:29:02.235063-06:00",
+  "generated": "2026-12-30T04:22:37.592499-06:00",
   "cutoff": false,
   "sources": [
     {
       "source": "Collected (daily digest)",
-      "events": 4,
+      "events": 7,
       "error": null
     },
     {
@@ -103,7 +103,7 @@
         "kind": "community",
         "when": "Sun All day",
         "title": "Diamond Star Quilt Block",
-        "venue": "St. Charles Public Library · Technology Help Desk",
+        "venue": "St. Charles Public Library",
         "url": "https://scpld.libnet.info/event/17470703",
         "source": "St. Charles Public Library",
         "dates": [
@@ -159,17 +159,6 @@
   "upcoming": {
     "Batavia": [
       {
-        "title": "Pop Up Drop-In Youth Craft",
-        "url": "https://www.bataviapl.org/event/pop-drop-craft-14323",
-        "venue": "Batavia Public Library · ATS Space",
-        "date": "2026-12-29",
-        "dates": [
-          "2026-12-29"
-        ],
-        "when": "Tue 9:30 AM",
-        "kind": "upcoming"
-      },
-      {
         "title": "Board of Fire and Police Commissioners",
         "url": "https://bataviail.community.diligentoneplatform.com/Portal/MeetingInformation.aspx",
         "venue": "",
@@ -212,42 +201,20 @@
         ],
         "when": "",
         "kind": "upcoming"
+      },
+      {
+        "title": "Virtual Author Talk: Jeff Kinney",
+        "url": "https://www.bataviapl.org/event/virtual-author-talk-jeff-kinney-13383",
+        "venue": "United States · Virtual Room",
+        "date": "2027-01-07",
+        "dates": [
+          "2027-01-07"
+        ],
+        "when": "Thu 3:00 PM",
+        "kind": "upcoming"
       }
     ],
     "Geneva": [
-      {
-        "title": "Refrigerator Art Club (All Ages)",
-        "url": "https://gpld.org/event/14857750",
-        "venue": "Geneva Public Library · Meeting Room",
-        "date": "2026-12-29",
-        "dates": [
-          "2026-12-29"
-        ],
-        "when": "Tue 10:30 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Puzzle Day (All Ages)",
-        "url": "https://gpld.org/event/17668442",
-        "venue": "Geneva Public Library · Quiet Corner",
-        "date": "2026-12-29",
-        "dates": [
-          "2026-12-29"
-        ],
-        "when": "Tue 1:00 PM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "America 250 — John Adams: A Lawyer in Adversity (Adults)",
-        "url": "https://gpld.org/event/17430377",
-        "venue": "Geneva Public Library · Meeting Room",
-        "date": "2026-12-29",
-        "dates": [
-          "2026-12-29"
-        ],
-        "when": "Tue 1:30 PM",
-        "kind": "upcoming"
-      },
       {
         "title": "Block Party: Life Size Games (All Ages)",
         "url": "https://gpld.org/event/17555341",
@@ -269,42 +236,42 @@
         ],
         "when": "Wed 2:00 PM",
         "kind": "upcoming"
+      },
+      {
+        "title": "Noon Year's Eve (All Ages)",
+        "url": "https://gpld.org/event/17320280",
+        "venue": "Geneva Public Library · Discovery Corner,Discovery Spot,Quiet Corner",
+        "date": "2026-12-31",
+        "dates": [
+          "2026-12-31"
+        ],
+        "when": "Thu 10:00 AM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Paper Snow Globe Collection-All January (All Ages)",
+        "url": "https://gpld.org/event/17420598",
+        "venue": "Geneva Public Library",
+        "date": "2027-01-02",
+        "dates": [
+          "2027-01-02"
+        ],
+        "when": "",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Saturday Stay and Play (All Ages)",
+        "url": "https://gpld.org/event/17479448",
+        "venue": "Geneva Public Library · Discovery Corner",
+        "date": "2027-01-02",
+        "dates": [
+          "2027-01-02"
+        ],
+        "when": "Sat 9:00 AM",
+        "kind": "upcoming"
       }
     ],
     "St. Charles": [
-      {
-        "title": "Dan Gogh's Magic and Art Show! (Families)",
-        "url": "https://scpld.libnet.info/event/17321068",
-        "venue": "St. Charles Public Library · Huntley Community Room",
-        "date": "2026-12-29",
-        "dates": [
-          "2026-12-29"
-        ],
-        "when": "Tue 11:00 AM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "American Mahjong",
-        "url": "https://scpld.libnet.info/event/15159767",
-        "venue": "St. Charles Public Library · Carnegie Community Room",
-        "date": "2026-12-29",
-        "dates": [
-          "2026-12-29"
-        ],
-        "when": "Tue 1:00 PM",
-        "kind": "upcoming"
-      },
-      {
-        "title": "Escape Boxes - It's a Mystery! (Grades K-5)",
-        "url": "https://scpld.libnet.info/event/17284745",
-        "venue": "St. Charles Public Library · Miller Haase Community Room",
-        "date": "2026-12-29",
-        "dates": [
-          "2026-12-29"
-        ],
-        "when": "Tue 5:30 PM",
-        "kind": "upcoming"
-      },
       {
         "title": "Pokemon Fun! (Grades K-5)",
         "url": "https://scpld.libnet.info/event/17433548",
@@ -325,6 +292,39 @@
           "2026-12-30"
         ],
         "when": "Wed 3:30 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "STC Creative 5-Min Makes",
+        "url": "https://scpld.libnet.info/event/17437447",
+        "venue": "St. Charles Public Library · STC Creative",
+        "date": "2026-12-30",
+        "dates": [
+          "2026-12-30"
+        ],
+        "when": "Wed 6:00 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "Many Worlds Book Club",
+        "url": "https://scpld.libnet.info/event/17418547",
+        "venue": "St. Charles Public Library · Bisbee Conference Room",
+        "date": "2026-12-30",
+        "dates": [
+          "2026-12-30"
+        ],
+        "when": "Wed 7:00 PM",
+        "kind": "upcoming"
+      },
+      {
+        "title": "New Years Eve Around the World (Families)",
+        "url": "https://scpld.libnet.info/event/17348419",
+        "venue": "St. Charles Public Library · Helen Gale Room,Miller Haase Community Room,Youth Services",
+        "date": "2026-12-31",
+        "dates": [
+          "2026-12-31"
+        ],
+        "when": "Thu 9:30 AM",
         "kind": "upcoming"
       }
     ]

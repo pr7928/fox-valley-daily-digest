@@ -379,12 +379,16 @@ function push_log_row(PDO $pdo, array $it, string $status, bool $life, string $n
  * before sending, so an item is never pushed twice, even across crashes, refreshes, or expiry.
  */
 function push_dispatch(?string $jsonPath = null, bool $dry = false, ?array $inline = null, ?int $nowOverride = null): string {
-    @set_time_limit(300);
-    @ignore_user_abort(true);
+    // Stability (Dec 29, 2026): was 300 s + ignore_user_abort(true), which let cron runs keep a PHP
+    // worker busy long after the cron's curl gave up. Keep pushes bounded.
+    @set_time_limit(25);
     $jsonPath ??= dirname(__DIR__) . '/data/breaking.json';
     $lock = @fopen(dirname(__DIR__) . '/data/.push.lock', 'c');
     if ($lock) {
-        flock($lock, LOCK_EX);
+        if (!flock($lock, LOCK_EX | LOCK_NB)) {
+            fclose($lock);
+            return 'push: another dispatch is running';
+        }
     }
     $notes = [];
     try {

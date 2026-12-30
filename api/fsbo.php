@@ -15,7 +15,7 @@ declare(strict_types=1);
 @include_once __DIR__ . '/ntfy-lib.php';
 require __DIR__ . '/fsbo-lib.php';
 
-@set_time_limit(300);
+@set_time_limit(60);  // stability Dec 29, 2026 (was 300)
 $method = $_SERVER['REQUEST_METHOD'] ?? '';
 $action = (string)($_GET['action'] ?? $_POST['action'] ?? '');
 

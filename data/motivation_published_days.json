@@ -1,6 +1,6 @@
 {
   "timezone": "America/Chicago",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "source": "Days recorded when the daily build published /motivation/, plus the verified first days from git and the live API.",
   "days": [
     {
@@ -204,6 +204,13 @@
       "id": "possible-determination",
       "text": "The difference between the impossible and the possible lies in a person’s determination.",
       "author": "Tommy Lasorda",
+      "origin": "curated"
+    },
+    {
+      "day": "2026-12-30",
+      "id": "imagination-suffer",
+      "text": "We suffer more often in imagination than in reality.",
+      "author": "Seneca",
       "origin": "curated"
     }
   ]

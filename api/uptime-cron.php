@@ -78,6 +78,17 @@ if (!$isCli) {
     $dryRun = in_array('--dry-run', $argv ?? [], true);
 }
 
+// Stability (Dec 29, 2026): hard wall-clock cap and no overlapping runs, so a slow run can never
+// tie up the shared PHP worker pool. A second run that finds the lock held exits right away.
+@set_time_limit(25);
+$UPTIME_DEADLINE = microtime(true) + 20.0;
+$uptimeLock = @fopen(GUARD_DIR . '/run.lock', 'c');
+if ($uptimeLock && !flock($uptimeLock, LOCK_EX | LOCK_NB)) {
+    if (!$isCli) { http_response_code(200); }
+    echo json_encode(['ok' => true, 'skipped' => 'previous run still active']) . "\n";
+    exit(0);
+}
+
 $docroot = dirname(__DIR__);
 
 // Core URL definitions
@@ -182,18 +193,18 @@ $checks = [
     ],
 ];
 
-function probe_url(array $spec): array {
+function probe_handle(array $spec)
+{
     $nonce = time() . mt_rand(100, 999);
     $sep = (strpos($spec['path'], '?') !== false) ? '&' : '?';
     $url = BASE_URL . $spec['path'] . $sep . '_=uptime' . $nonce;
-
     $ch = curl_init($url);
     curl_setopt_array($ch, [
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_FOLLOWLOCATION => true,
         CURLOPT_MAXREDIRS => 5,
-        CURLOPT_CONNECTTIMEOUT => 6,
-        CURLOPT_TIMEOUT => 10,
+        CURLOPT_CONNECTTIMEOUT => 5,
+        CURLOPT_TIMEOUT => 8,
         CURLOPT_USERAGENT => USER_AGENT,
         CURLOPT_HTTPHEADER => [
             'Accept-Encoding: identity',
@@ -201,13 +212,53 @@ function probe_url(array $spec): array {
             'Pragma: no-cache',
         ],
     ]);
-    $body = curl_exec($ch);
-    $errno = curl_errno($ch);
-    $err = curl_error($ch);
-    $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
+    return $ch;
+}
 
-    if ($body === false || $errno !== 0) {
+/** Probe every spec in parallel (curl_multi) with a hard overall budget, so 12 slow URLs cost ~8 s, not 12 x 10 s. */
+function probe_many(array $specs, float $budget = 9.0): array {
+    global $UPTIME_DEADLINE;
+    $end = min(microtime(true) + $budget, $UPTIME_DEADLINE ?? INF);
+    $mh = curl_multi_init();
+    $handles = [];
+    foreach ($specs as $i => $spec) {
+        $ch = probe_handle($spec);
+        curl_multi_add_handle($mh, $ch);
+        $handles[$i] = $ch;
+    }
+    $running = 0;
+    do {
+        $st = curl_multi_exec($mh, $running);
+        if ($running > 0) {
+            curl_multi_select($mh, 0.5);
+        }
+    } while ($running > 0 && $st === CURLM_OK && microtime(true) < $end);
+    $out = [];
+    foreach ($specs as $i => $spec) {
+        $ch = $handles[$i];
+        $body = curl_multi_getcontent($ch);
+        $errno = curl_errno($ch);
+        $err = curl_error($ch);
+        $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        if ($running > 0 && $code === 0 && $errno === 0) {
+            $errno = CURLE_OPERATION_TIMEOUTED;
+            $err = 'probe budget exceeded';
+        }
+        curl_multi_remove_handle($mh, $ch);
+        curl_close($ch);
+        $out[$spec['path']] = evaluate_probe($spec, $body, $errno, $err, $code);
+    }
+    curl_multi_close($mh);
+    return $out;
+}
+
+function probe_url(array $spec): array {
+    $r = probe_many([$spec]);
+    return $r[$spec['path']];
+}
+
+function evaluate_probe(array $spec, $body, int $errno, string $err, int $code): array {
+    if ($body === false || $body === null || $errno !== 0) {
         return [
             'ok' => false,
             'http' => $code,
@@ -327,10 +378,7 @@ function restore_from_last_good(string $docroot, string $rel, int $minBytes, ?st
 }
 
 // 1. Run initial probes
-$results = [];
-foreach ($checks as $spec) {
-    $results[$spec['path']] = probe_url($spec);
-}
+$results = probe_many($checks);
 
 // 2. Maintain last-good backups OR self-heal index.html, js/ts-rotator.js and contractors/index.html
 $healTargets = [

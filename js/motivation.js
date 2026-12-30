@@ -332,7 +332,10 @@
     }
   }
 
-  var currentDay = boot.day || todayISO();
+  // GB-578 (Dec. 29, 2026): a plain /motivation/ visit always opens on today's quote.
+  // The baked boot.day can lag when a stale copy of the page is live, which kept
+  // showing an earlier day's quote. Archive links still use ?day=.
+  var currentDay = todayISO();
 
   function loadDay(day, push) {
     var requested = day;
@@ -545,7 +548,7 @@
   window.addEventListener("pageshow", stayAtTop);
 
   var qs = /[?&]day=(\d{4}-\d{2}-\d{2})/.exec(location.search);
-  if (qs && qs[1] !== currentDay) currentDay = clampDay(qs[1]);
+  if (qs) currentDay = clampDay(qs[1]);
   bindForm();
   bindReports(document);
   bindNav();

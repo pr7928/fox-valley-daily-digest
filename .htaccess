@@ -1,6 +1,11 @@
 # Host-based canonical redirects. Do not send the custom domain into a loop.
 RewriteEngine On
 
+# 2027 Fox Valley Planner preview retired after public launch (Dec 29, 2026)
+RewriteRule ^preview-2027-calendars-aeab38a4(?:/(?:index[.]html)?)?$ /2027-planner/ [R=301,L]
+RewriteRule ^preview-2027-calendars-aeab38a4/(hub[.]css|hub[.]js|schedule-2027[.]json|festivals-2027[.]json|concerts-2027[.]json|markets-2027[.]json|construction-2027[.]json|races-2027[.]json|museums-2027[.]json|parks-2027[.]json)$ /2027-planner/$1 [R=301,L]
+
+
 # Retired Picture of the Week URLs → Photo Gallery (Photo of the Month)
 RewriteRule ^picture-of-the-week/?$ /photos/ [R=301,L]
 RewriteRule ^photo/week/?$ /photos/ [R=301,L]

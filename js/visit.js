@@ -618,3 +618,117 @@ function answerFormHTML(qid) {
     setTimeout(revealHash, 2000);
   });
 })();
+
+/* GB-578 (Dec. 29, 2026): keep "This Weekend for Visitors" (#this-weekend) on the
+   current or upcoming weekend even when the baked HTML is stale. Reads the same
+   data/visit-weekend.json the sidebar This Weekend card uses, drops events whose
+   days are all past, and never shows a weekend that has already ended. */
+(function () {
+  "use strict";
+  var section = document.getElementById("this-weekend");
+  if (!section || typeof fetch !== "function") return;
+  var CITIES = ["Batavia", "Geneva", "St. Charles"];
+  var KIND = { community: "Around Town", theater: "Theater & Shows" };
+  var MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+
+  function chicagoToday() {
+    return new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
+  }
+  function addDays(iso, n) {
+    var p = iso.split("-").map(Number);
+    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + n));
+    return d.toISOString().slice(0, 10);
+  }
+  function weekday(iso) { // Mon=0 .. Sun=6
+    var p = iso.split("-").map(Number);
+    return (new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay() + 6) % 7;
+  }
+  function upcomingFriday(today) {
+    var wd = weekday(today);
+    return wd <= 4 ? addDays(today, 4 - wd) : addDays(today, -(wd - 4));
+  }
+  function prettyRange(friday) {
+    var sun = addDays(friday, 2);
+    var f = friday.split("-").map(Number), s = sun.split("-").map(Number);
+    if (f[1] === s[1]) return MONTHS[f[1] - 1] + " " + f[2] + "\u2013" + s[2] + ", " + s[0];
+    return MONTHS[f[1] - 1] + " " + f[2] + " \u2013 " + MONTHS[s[1] - 1] + " " + s[2] + ", " + s[0];
+  }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function bakedRange() {
+    var lead = section.querySelector(".visit-block__lead");
+    return lead ? lead.textContent.replace(/\s+in Batavia, Geneva, and St\. Charles\.\s*$/, "").trim() : "";
+  }
+  function stillOn(ev, today) {
+    var dates = (ev && ev.dates) || [];
+    if (!dates.length) return true;
+    for (var i = 0; i < dates.length; i++) if (dates[i] >= today) return true;
+    return false;
+  }
+  function card(ev) {
+    var title = ev.title || "Event";
+    var url = String(ev.url || "").trim();
+    var name = /^https?:/.test(url)
+      ? '<a href="' + esc(url) + '" rel="noopener noreferrer" target="_blank">' + esc(title) + "</a>"
+      : esc(title);
+    var kind = KIND[ev.kind || ""] || "";
+    return '<article class="visit-event">' +
+      '<p class="visit-event__when">' + esc(ev.when || "") + (kind ? " \u00b7 " + esc(kind) : "") + "</p>" +
+      '<p class="visit-event__title">' + name + "</p>" +
+      (ev.venue ? '<p class="visit-event__venue">' + esc(ev.venue) + "</p>" : "") +
+      "</article>";
+  }
+  function render(data, today, friday) {
+    var cols = [], total = 0;
+    CITIES.forEach(function (city) {
+      var rows = ((data.events || {})[city] || []).filter(function (e) {
+        return e && e.kind !== "school" && stillOn(e, today);
+      });
+      var shows = rows.filter(function (e) { return e.kind === "theater"; }).slice(0, 2);
+      var around = rows.filter(function (e) { return e.kind !== "theater"; });
+      rows = around.slice(0, 6 - shows.length).concat(shows);
+      total += rows.length;
+      var body = rows.map(card).join("") ||
+        '<p class="visit-empty">No public events listed yet for this weekend in ' + esc(city) + ".</p>";
+      cols.push('<div class="visit-wk"><h3>' + esc(city) + "</h3>" + body + "</div>");
+    });
+    var lead = section.querySelector(".visit-block__lead");
+    if (lead) lead.textContent = prettyRange(friday) + " in Batavia, Geneva, and St. Charles.";
+    var grid = section.querySelector(".visit-weekend");
+    if (grid) grid.innerHTML = cols.join("");
+    var empty = section.querySelector("[data-wk-empty]");
+    if (!total && !empty && grid) {
+      empty = document.createElement("p");
+      empty.className = "visit-empty";
+      empty.setAttribute("data-wk-empty", "");
+      empty.innerHTML = 'We do not have public events for this weekend yet. Check back, or browse <a href="https://foxvalleydailydigest.com/sections/city-events.html" rel="noopener noreferrer" target="_blank">City Events</a>.';
+      grid.parentNode.insertBefore(empty, grid);
+    } else if (total && empty) {
+      empty.remove();
+    }
+  }
+  function hideStale(today, friday) {
+    // Data unavailable: at least never leave a weekend that has already ended on screen.
+    var baked = bakedRange();
+    if (baked && baked !== prettyRange(friday)) {
+      var lead = section.querySelector(".visit-block__lead");
+      if (lead) lead.textContent = prettyRange(friday) + " in Batavia, Geneva, and St. Charles.";
+      var grid = section.querySelector(".visit-weekend");
+      if (grid) grid.innerHTML = CITIES.map(function (c) {
+        return '<div class="visit-wk"><h3>' + esc(c) + '</h3><p class="visit-empty">No public events listed yet for this weekend in ' + esc(c) + ".</p></div>";
+      }).join("");
+    }
+  }
+  var today = chicagoToday();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) return;
+  var friday = upcomingFriday(today);
+  fetch("/data/visit-weekend.json", { cache: "no-store", credentials: "same-origin" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (d && d.events && d.friday === friday) render(d, today, friday);
+      else hideStale(today, friday);
+    })
+    .catch(function () { hideStale(today, friday); });
+})();

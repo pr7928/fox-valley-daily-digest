@@ -12,6 +12,18 @@
       "hero": "ny27-h03.webp",
       "hero_alt": "Illustration of colorful fireworks over a river and a small-town brick downtown at night, with families in party hats watching from the riverbank.",
       "homepage": true
+    },
+    {
+      "slug": "trees-and-lights",
+      "day": 2,
+      "date": "2026-12-29",
+      "title": "After the holidays: what to do with Christmas trees and holiday lights in Batavia, Geneva and St. Charles",
+      "dek": "A town-by-town guide to curbside tree pickup and holiday light recycling as the season wraps up.",
+      "town": "Fox Valley",
+      "section": "New Year 2027",
+      "hero": "ny27-h02.webp",
+      "hero_alt": "Illustration of bare Christmas trees stacked at a snowy curb in front of a brick house, with a box of tangled holiday lights set out for recycling.",
+      "homepage": true
     }
   ]
 }
