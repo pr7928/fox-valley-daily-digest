@@ -79,6 +79,8 @@
     var ready = false;
     var done = false;
     var poll = null, t25 = null, t12 = null, tRec = null;
+    var clipStart = parseInt(iframe.getAttribute("data-wl-seek") || "0", 10);
+    var clipSeeked = false;
 
     function stop() {
       done = true;
@@ -115,7 +117,8 @@
       report("error", iframe, code, swapped ? "after_domain_retry" : "");
       var src = iframe.getAttribute("src") || "";
       if (!swapped && code !== 100 && /youtube-nocookie\.com/.test(src)) {
-        swapped = true;                 // second chance on the standard YouTube domain
+        swapped = true;
+        clipSeeked = false;                 // second chance on the standard YouTube domain
         ready = false;
         iframe.addEventListener("load", arm, { once: true });
         iframe.setAttribute("src", src.replace("www.youtube-nocookie.com", "www.youtube.com"));
@@ -129,6 +132,18 @@
       var d = ev.data;
       if (typeof d === "string") { try { d = JSON.parse(d); } catch (e) { return; } }
       if (!d || !d.event) return;
+      if (clipStart > 0) {
+        var clipState = d.event === "onStateChange" ? d.info :
+          ((d.event === "infoDelivery" || d.event === "initialDelivery") && d.info ? d.info.playerState : null);
+        if (clipState === 0) {
+          clipSeeked = false;         // a replay starts again at the beginning of the clip
+        } else if (clipState === 1 && !clipSeeked) {
+          clipSeeked = true;
+          try {
+            iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: "seekTo", args: [clipStart, true], id: id, channel: "widget" }), "*");
+          } catch (e) {}
+        }
+      }
       if (d.event === "onError") {
         var c = parseInt(d.info, 10);
         if (FAIL_CODES[c] || c > 0) fail(c);
@@ -164,7 +179,8 @@
     var pid = "wl-player-" + (s.id || "current");
     if (s.embed) {
       var src = s.embed + (autoplay ? (s.embed.indexOf("?") >= 0 ? "&" : "?") + "autoplay=1" : "");
-      return '<iframe id="' + escapeAttr(pid) + '" src="' + escapeAttr(src) + '" title="' + title +
+      return '<iframe id="' + escapeAttr(pid) + '" src="' + escapeAttr(src) + '"' +
+        (s.seek ? ' data-wl-seek="' + escapeAttr(String(s.seek)) + '"' : '') + ' title="' + title +
         '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" ' +
         'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
     }
