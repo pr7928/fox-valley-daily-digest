@@ -117,6 +117,35 @@
    ],
    "towns": "BGS",
    "events": 13
+  },
+  {
+   "type": "midweek",
+   "date": "2026-12-30",
+   "slug": "2026-12-30",
+   "campaign": "606d4456-ce83-4e61-a78b-175ec876b614",
+   "published": "2026-12-30T10:46:12-06:00",
+   "title": "Midweek Bites · December 30, 2026",
+   "summary": "Midweek Bites for December 30, 2026: local deals, Shout-Outs, and Photo of the Month leaders.",
+   "highlights": [
+    "Batavia: Burning Sky",
+    "Geneva: Fierce & Fluffy"
+   ],
+   "towns": "BG"
+  },
+  {
+   "type": "best-of",
+   "date": "2026-12-31",
+   "slug": "2026-12",
+   "campaign": "b0c2d6cb-41f6-431e-ae7f-0fc75cfff38e",
+   "published": "2026-12-31T17:10:02-06:00",
+   "title": "Best of the Fox Valley: December 2026",
+   "summary": "Photo of the Month, the pages readers loved most, and this month’s Local Business Spotlights.",
+   "highlights": [
+    "Burning Sky",
+    "Fierce & Fluffy",
+    "Words to Live By"
+   ],
+   "towns": "BGS"
   }
  ]
 }
