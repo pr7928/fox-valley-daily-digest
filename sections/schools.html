@@ -125,6 +125,71 @@
     <nav class="city-tabs" aria-label="Jump to a city"><div class="wrap city-tabs__inner"><a class="city-tabs__link" style="--city:#0B6E6B" href="#batavia">Batavia</a><a class="city-tabs__link" style="--city:#8B3044" href="#geneva">Geneva</a><a class="city-tabs__link" style="--city:#1B4F91" href="#st-charles">St. Charles</a></div></nav>
     <div class="wrap page-shell page-shell--section">
       <div class="main-col sp-body">
+<!-- FV:PULSE -->
+<style>.pulse{margin:0 0 1.75rem;border:1px solid var(--card-border,#e3ddd2);border-radius:14px;background:#fff;overflow:hidden;container-type:inline-size}
+.pulse__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem 1rem;padding:.85rem 1rem .7rem;background:#8A3E16;color:#fff}
+.pulse__title{margin:0;font-family:var(--font-display,Georgia,serif);font-size:1.3rem;line-height:1.2;color:#fff}
+.pulse__asof{margin:0;font-size:.82rem;opacity:.92}
+.pulse__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;padding:.9rem}
+.pulse-card{display:flex;flex-direction:column;min-width:0;border:1px solid #e6e0d6;border-top:4px solid var(--dc,#555);border-radius:10px;padding:.7rem .8rem .75rem;background:#fcfbf8}
+.pulse-card__name{margin:0;font-family:var(--font-ui,inherit);font-size:.95rem;font-weight:700;line-height:1.25;color:#1c1c1c}
+.pulse-card__name span{display:block;font-weight:600;font-size:.76rem;color:#6b6459;letter-spacing:.02em;text-transform:uppercase}
+.pulse-status{display:flex;align-items:center;gap:.45rem;margin:.55rem 0 .15rem;font-weight:700;font-size:.98rem;line-height:1.25}
+.pulse-dot{flex:0 0 auto;width:.7rem;height:.7rem;border-radius:50%;background:#2e7d32}
+.pulse-status--closed .pulse-dot,.pulse-status--elearning .pulse-dot{background:#c62828}
+.pulse-status--early .pulse-dot,.pulse-status--late .pulse-dot{background:#e08a00}
+.pulse-status--noschool .pulse-dot,.pulse-status--institute .pulse-dot,.pulse-status--weekend .pulse-dot{background:#5c6b7a}
+.pulse-status--unknown .pulse-dot,.pulse-status--check .pulse-dot{background:#9e9e9e}
+.pulse-status__note{margin:0 0 .5rem;font-size:.8rem;color:#5d574e;line-height:1.35;overflow-wrap:anywhere}
+.pulse-status__note a,.pulse-card a,.pulse-scores a,.pulse__foot a{color:#8A3E16}
+.pulse-up{margin:.25rem 0 0;padding:.5rem 0 0;border-top:1px dashed #ddd5c8;flex:1 1 auto}
+.pulse-up__h{margin:0 0 .3rem;font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6b6459}
+.pulse-up ul{list-style:none;margin:0;padding:0}
+.pulse-up li{display:flex;gap:.5rem;font-size:.83rem;line-height:1.35;padding:.15rem 0}
+.pulse-up__d{flex:0 0 5.4rem;font-weight:700;color:#333}
+.pulse-up__t{min-width:0;overflow-wrap:anywhere}
+.pulse-up__none{margin:0;font-size:.83rem;color:#5d574e;line-height:1.35}
+.pulse-tag{display:inline-block;margin-left:.2rem;padding:0 .35rem;border-radius:4px;font-size:.68rem;font-weight:700;line-height:1.5;vertical-align:1px;background:#ece7de;color:#4a4339;white-space:nowrap}
+.pulse-tag--elearning{background:#fde2e1;color:#8e1c1c}.pulse-tag--early{background:#fff0d6;color:#7a4b00}.pulse-tag--institute{background:#e3ebf3;color:#25415e}
+.pulse-card__src{margin:.55rem 0 0;font-size:.74rem;color:#6b6459}
+.pulse-scores{margin:0 .9rem .9rem;border:1px solid #e6e0d6;border-radius:10px;background:#fcfbf8;padding:.7rem .8rem}
+.pulse-scores__h{margin:0 0 .45rem;font-size:.95rem;font-weight:700;color:#1c1c1c}
+.pulse-scores__h span{font-weight:600;font-size:.8rem;color:#6b6459}
+.pulse-scores__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.pulse-team{min-width:0}
+.pulse-team__n{margin:0 0 .2rem;font-size:.8rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#4a4339}
+.pulse-team ul{list-style:none;margin:0;padding:0}
+.pulse-team li{font-size:.83rem;line-height:1.35;padding:.12rem 0;overflow-wrap:anywhere}
+.pulse-wl{display:inline-block;min-width:1.25rem;text-align:center;margin-right:.3rem;border-radius:4px;font-size:.72rem;font-weight:800;line-height:1.45;color:#fff;background:#6b6459}
+.pulse-wl--W{background:#2e7d32}.pulse-wl--L{background:#b23b3b}
+.pulse-team__none{margin:0;font-size:.83rem;color:#5d574e;line-height:1.35}
+.pulse-team__recent-list{list-style:none;margin:.25rem 0 0;padding:.25rem 0 0;border-top:1px dashed #ddd5c8}.pulse-team__recent-list li{font-size:.8rem;color:#3f3a34}
+.pulse__foot{margin:0;padding:.6rem 1rem .75rem;border-top:1px solid #eee7dc;font-size:.75rem;color:#6b6459;line-height:1.45}
+@container (max-width:700px){.pulse__grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1100px){.pulse-scores__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.pulse__grid{grid-template-columns:minmax(0,1fr)}.pulse-up__d{flex-basis:5.8rem}}
+@media (max-width:420px){.pulse-scores__grid{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="pulse" id="district-pulse" data-date="2026-12-31" aria-labelledby="pulse-title"><div class="pulse__head"><h2 class="pulse__title" id="pulse-title">School District Pulse</h2><p class="pulse__asof" data-pulse-asof>Thu, Dec 31 · as of 5:25 a.m. CT</p></div><div class="pulse__grid"><article class="pulse-card" style="--dc:#0B6E6B" data-district="d101" aria-labelledby="pulse-d101"><h3 class="pulse-card__name" id="pulse-d101"><span>Batavia · D101</span>Batavia Public Schools</h3><p class="pulse-status pulse-status--noschool" data-pulse-status="d101"><span class="pulse-dot" aria-hidden="true"></span><span class="pulse-status__label">No school</span></p><p class="pulse-status__note">From the district calendar: Winter Break - No Student Attendance</p><div class="pulse-up"><p class="pulse-up__h">Next 14 days</p><ul><li><span class="pulse-up__d">Fri, Jan 1</span><span class="pulse-up__t"><span class="pulse-tag pulse-tag--noschool">No school</span> Winter Break - No Student Attendance</span></li><li><span class="pulse-up__d">Mon, Jan 4</span><span class="pulse-up__t"><span class="pulse-tag pulse-tag--institute">Institute</span> Teachers and Staff Only - No Student Attendance</span></li></ul></div><p class="pulse-card__src"><a href="https://www.bps101.net/school-closings/" target="_blank" rel="noopener">Closings</a> · <a href="https://www.bps101.net/events/" target="_blank" rel="noopener">Calendar</a></p></article><article class="pulse-card" style="--dc:#1B4F91" data-district="d303" aria-labelledby="pulse-d303"><h3 class="pulse-card__name" id="pulse-d303"><span>St. Charles · CUSD 303</span>St. Charles CUSD 303</h3><p class="pulse-status pulse-status--noschool" data-pulse-status="d303"><span class="pulse-dot" aria-hidden="true"></span><span class="pulse-status__label">No school</span></p><p class="pulse-status__note">From the district calendar: Winter Break (Offices Closed)</p><div class="pulse-up"><p class="pulse-up__h">Next 14 days</p><ul><li><span class="pulse-up__d">Fri, Jan 1</span><span class="pulse-up__t"><span class="pulse-tag pulse-tag--noschool">No school</span> Winter Break (Offices Closed)</span></li><li><span class="pulse-up__d">Mon, Jan 4</span><span class="pulse-up__t"><span class="pulse-tag pulse-tag--institute">Institute</span> K-12 Teacher Work Day (No Students)</span></li></ul><p class="pulse-up__none pulse-up__saved">From a saved copy of the calendar; this morning’s refresh failed.</p></div><p class="pulse-card__src"><a href="https://district.d303.org/school-closings" target="_blank" rel="noopener">Closings</a> · <a href="https://district.d303.org/calendar" target="_blank" rel="noopener">Calendar</a></p></article><article class="pulse-card" style="--dc:#8B3044" data-district="d304" aria-labelledby="pulse-d304"><h3 class="pulse-card__name" id="pulse-d304"><span>Geneva · CUSD 304</span>Geneva CUSD 304</h3><p class="pulse-status pulse-status--noschool" data-pulse-status="d304"><span class="pulse-dot" aria-hidden="true"></span><span class="pulse-status__label">No school</span></p><p class="pulse-status__note">From the district calendar: Winter Break - No School</p><div class="pulse-up"><p class="pulse-up__h">Next 14 days</p><ul><li><span class="pulse-up__d">Fri, Jan 1</span><span class="pulse-up__t"><span class="pulse-tag pulse-tag--noschool">No school</span> Winter Break - No School</span></li></ul></div><p class="pulse-card__src"><a href="https://www.geneva304.org/schoolclosingsandlatestarts.aspx" target="_blank" rel="noopener">Closings</a> · <a href="https://www.geneva304.org/Calendars.aspx" target="_blank" rel="noopener">Calendar</a></p></article></div><div class="pulse-scores"><p class="pulse-scores__h">Last night’s varsity scores <span>Wednesday, December 30</span></p><div class="pulse-scores__grid"><div class="pulse-team"><p class="pulse-team__n">Batavia</p><p class="pulse-team__none">No varsity games Wednesday.</p></div><div class="pulse-team"><p class="pulse-team__n">Geneva</p><p class="pulse-team__none">No varsity games Wednesday.</p></div><div class="pulse-team"><p class="pulse-team__n">St. Charles East</p><p class="pulse-team__none">No varsity games Wednesday.</p></div><div class="pulse-team"><p class="pulse-team__n">St. Charles North</p><p class="pulse-team__none">No varsity games Wednesday.</p></div></div></div><p class="pulse__foot">Closings from each district’s official alert (5:25 a.m. CT); days off from the official district calendars; varsity scores in boys basketball, girls basketball, boys wrestling as reported to <a href="https://www.maxpreps.com/il/" target="_blank" rel="noopener">MaxPreps</a> (the IHSA Score Zone source). EmergencyClosings.com could not be reached this morning, so closings come from the districts directly. Closing calls usually come by 6 a.m.; this panel re-checks every 15 minutes.</p></section>
+<script>(function(){
+  var root=document.getElementById('district-pulse'); if(!root||!window.fetch) return;
+  function ctToday(){try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());var o={};p.forEach(function(x){o[x.type]=x.value});return o.year+'-'+o.month+'-'+o.day;}catch(e){return null;}}
+  var today=ctToday(); var built=root.getAttribute('data-date');
+  function stale(){root.querySelectorAll('[data-pulse-status]').forEach(function(el){el.className='pulse-status pulse-status--unknown';el.querySelector('.pulse-status__label').textContent='Today\u2019s status not checked yet';var n=el.nextElementSibling;if(n&&n.classList.contains('pulse-status__note')){n.textContent='Check the district\u2019s closings page linked below.';}});}
+  fetch('../data/school_status.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(!j||!j.districts||j.date!==today){ if(today&&built!==today) stale(); return; }
+    Object.keys(j.districts).forEach(function(id){
+      var d=j.districts[id]; var el=root.querySelector('[data-pulse-status="'+id+'"]'); if(!el) return;
+      el.className='pulse-status pulse-status--'+d.kind; el.querySelector('.pulse-status__label').textContent=d.label;
+      var n=el.nextElementSibling;
+      if(n&&n.classList.contains('pulse-status__note')){
+        if(d.note_html){n.innerHTML=d.note_html;}
+        else if(d.note_text){n.textContent=d.note_text;}
+      }
+    });
+    var a=root.querySelector('[data-pulse-asof]'); if(a&&j.as_of) a.textContent='Closings checked '+j.as_of;
+  }).catch(function(){ if(today&&built!==today) stale(); });
+})();</script>
+<!-- /FV:PULSE -->
 
 
 
