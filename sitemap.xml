@@ -72,6 +72,7 @@
   <url><loc>https://foxvalleydailydigest.com/jukebox/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/fun-zone/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://foxvalleydailydigest.com/history/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/history/batavia-windmills/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/schools/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://foxvalleydailydigest.com/support/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://foxvalleydailydigest.com/2027-planner/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -115,6 +116,7 @@
   <url><loc>https://foxvalleydailydigest.com/sections/new-illinois-laws.html</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/list/</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/31/geneva-seeks-public-input-on-electric-utility-plans-at-january-meeting/</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/11/23/kane-county-sign-variation-and-322-hamilton-street-pud-public-hearings/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/11/24/notice-of-lottery-to-determine-candidate-ballot-order-for-the-april-6/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/11/25/geneva-fire-department-to-flow-test-fire-hydrants-dec-1-makeup-date/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -323,6 +325,7 @@
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/30/708-mental-health-board-meetings/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/30/bike-and-pedestrian-committee/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/news/2026/12/30/st-charles-anti-war-rally-draws-residents-and-vietnam-veterans/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/news/2026/12/31/kirk-road-bridge-replacement-stage-1-lane-closures/</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/02-year-old-baby-storytime-with-caregiver/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/2-3-year-old-toddler-storytime-with-caregiver/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/2026-santas-cottage-dec-19-20/</loc><lastmod>2026-12-16</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
@@ -423,8 +426,6 @@
   <url><loc>https://foxvalleydailydigest.com/events/boys-basketball-quarter-finals/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-basketball-semi-finals/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-bowling-guilford-viking-invite/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/boys-bowling-ihsa-sycamore-regional-ed2ef7/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/boys-bowling-ihsa-sycamore-regional/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-bowling-viking-invite/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-swimming-boys-swimming-invitational/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-swimming-ihsa-skokie-niles-north-sectional/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -451,9 +452,6 @@
   <url><loc>https://foxvalleydailydigest.com/events/boys-wrestling-falcon-invite/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-wrestling-geneva-invite/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-wrestling-harlem-boys-wrestling-varsity-tournament/</loc><lastmod>2026-12-20</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/boys-wrestling-ihsa-joliet-catholic-academy-individual-regional-98637d/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/boys-wrestling-ihsa-joliet-catholic-academy-individual-regional/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/boys-wrestling-ihsa-st-charles-east-individual-regional/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-wrestling-joliet-central-invite/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-wrestling-larry-gassen-dual-team-torunament/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/boys-wrestling-newbill-invite/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -613,7 +611,6 @@
   <url><loc>https://foxvalleydailydigest.com/events/girls-basketball-grow-the-game-invite/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/girls-basketball-kipp-fest-invite/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/girls-bowling-fremd-bowling-valhalla-invite/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/girls-bowling-ihsa-elgin-larkin-regional/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/girls-cheerleading-dukane-conference-meet/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/girls-cheerleading-gnhs-invite/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/girls-cheerleading-joliet-west-invite/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
@@ -646,11 +643,7 @@
   <url><loc>https://foxvalleydailydigest.com/events/girls-track-and-field-pole-vault-invite/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/girls-wrestling-christi-gross-jv-invitational/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/girls-wrestling-dundee-crown-tournament/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/girls-wrestling-ihsa-sycamore-regional-375c17/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/girls-wrestling-ihsa-sycamore-regional-701069/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/girls-wrestling-ihsa-sycamore-regional/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/girls-wrestling-larkin-royal-rumble/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://foxvalleydailydigest.com/events/girls-wrestling-regionals/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/girls-wrestling-the-munch-tournament/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/giving-tuesday/</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://foxvalleydailydigest.com/events/gplds-best-books-of-2026-adults/</loc><lastmod>2026-12-12</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
@@ -976,11 +969,13 @@
   <url><loc>https://foxvalleydailydigest.com/alerts/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/community/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/games/higher-lower/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/how-to/digest-shop/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/how-to/events-calendar/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/how-to/games-scratch-explore/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/how-to/golden-hour-restaurants/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/how-to/hyper-local-question/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/how-to/local-contractors/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/how-to/morning-brief-weekend-preview/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/how-to/my-fox-valley/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/how-to/newsletter-signup/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/how-to/site-search/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -1043,4 +1038,35 @@
   <url><loc>https://foxvalleydailydigest.com/shop/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/welcome/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://foxvalleydailydigest.com/words-to-live-by/jonny-kim-s-speech-on-integrity-and-humility/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/new-year-2027/new-illinois-laws-2027.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/senior-resources/transportation/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/senior-resources/meals-and-daily-help/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/senior-resources/money-and-tax-help/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/senior-resources/scams-and-fraud/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/senior-resources/home-safety/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/senior-resources/veterans-benefits/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/senior-resources/staying-social/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/senior-resources/downsizing-and-moving/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/senior-resources/grief-support/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/senior-resources/long-distance-caregivers/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/winter-safety-aging-parents/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/senior-scams-fox-valley/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/boys-bowling-ihsa-streamwood-regional/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/boys-bowling-ihsa-streamwood-regional-ed2ef7/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/girls-wrestling-ihsa-sycamore-regional/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/girls-wrestling-ihsa-sycamore-regional-701069/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/girls-wrestling-ihsa-sycamore-regional-375c17/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/girls-bowling-ihsa-elgin-larkin-regional/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/boys-wrestling-ihsa-joliet-catholic-academy-individual-regional/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/boys-wrestling-ihsa-joliet-catholic-academy-individual-regional-98637d/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/boys-wrestling-ihsa-st-charles-east-individual-regional/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/boys-bowling-ihsa-oswego-east-sectional/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/girls-wrestling-ihsa-dekalb-sectional/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/girls-bowling-ihsa-belvidere-sectional/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/boys-wrestling-ihsa-sycamore-individual-sectional/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/events/boys-wrestling-ihsa-hoffman-estates-conant-individual-sectional/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/st-charles-winter/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/senior-resources/glossary/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/senior-resources/senior-discounts/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://foxvalleydailydigest.com/guides/kane-county-property-tax-appeal/</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>

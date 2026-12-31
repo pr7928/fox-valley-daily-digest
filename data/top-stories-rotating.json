@@ -10,6 +10,21 @@
       "staggerMs": 0,
       "slides": [
         {
+          "city": "Geneva",
+          "cityColor": "#8B3044",
+          "accent": "#6E215C",
+          "image": "images/city/geneva-fabyan-windmill-960.webp",
+          "imageAlt": "Fabyan Windmill along the Fox River in Geneva, Illinois",
+          "creditLabel": "File photo: Jauerback / Wikimedia Commons, CC BY-SA 4.0",
+          "creditHref": "https://commons.wikimedia.org/wiki/File:Fabyan_Windmill-h.jpg",
+          "section": "City Business",
+          "title": "Geneva Seeks Public Input on Electric Utility Plans at January Meeting",
+          "href": "news/2026/12/31/geneva-seeks-public-input-on-electric-utility-plans-at-january-meeting/",
+          "dateIso": "2026-12-31",
+          "dateLabel": "Dec. 31",
+          "ctaLabel": "Full story"
+        },
+        {
           "city": "Batavia",
           "cityColor": "#0B6E6B",
           "accent": "#8A3A28",
@@ -68,21 +83,6 @@
           "imageAlt": "Fabyan Windmill along the Fox River in Geneva, Illinois",
           "creditLabel": "File photo: Jauerback / Wikimedia Commons, CC BY-SA 4.0",
           "creditHref": "https://commons.wikimedia.org/wiki/File:Fabyan_Windmill-h.jpg"
-        },
-        {
-          "city": "St. Charles",
-          "cityColor": "#1B4F91",
-          "accent": "#8A3A28",
-          "section": "Trending News",
-          "title": "Once-Bustling Mall Nears 10 Years Since Closure: What’s Next In 2027?",
-          "href": "news/2026/12/22/once-bustling-mall-nears-10-years-since-closure-whats-next-in-2027/",
-          "dateIso": "2026-12-22",
-          "dateLabel": "Dec. 22",
-          "ctaLabel": "Full story",
-          "image": "images/city/stcharles-hotel-baker-960.webp",
-          "imageAlt": "Historic Hotel Baker in downtown St. Charles, Illinois",
-          "creditLabel": "File photo: G LeTourneau / Wikimedia Commons, CC BY-SA 3.0",
-          "creditHref": "https://commons.wikimedia.org/wiki/File:Hotel_Baker_(St._Charles,_IL)_02.JPG"
         }
       ]
     },
@@ -95,13 +95,13 @@
           "cityColor": "#0B3D5C",
           "accent": "#E8762D",
           "section": "New Year 2027",
-          "title": "After the holidays: what to do with Christmas trees and holiday lights in Batavia, Geneva and St. Charles",
-          "href": "new-year-2027/trees-and-lights.html",
-          "dateIso": "2026-12-29",
-          "dateLabel": "Dec. 29",
+          "title": "New Illinois laws take effect Jan. 1, 2027: what Fox Valley residents should know",
+          "href": "new-year-2027/new-illinois-laws-2027.html",
+          "dateIso": "2026-12-30",
+          "dateLabel": "Dec. 30",
           "ctaLabel": "Full story",
-          "image": "new-year-2027/img/ny27-h02.webp",
-          "imageAlt": "Illustration of bare Christmas trees stacked at a snowy curb in front of a brick house, with a box of tangled holiday lights set out for recycling.",
+          "image": "new-year-2027/img/ny27-h01.webp",
+          "imageAlt": "Illustration of a parent and child in bright helmets walking their electric bicycles along a snowy riverside path at golden hour.",
           "creditLabel": "",
           "creditHref": ""
         },
