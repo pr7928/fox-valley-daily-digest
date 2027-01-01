@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" id="top" tabindex="-1" style="scroll-behavior:auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fermilab: The Science Lab in Our Backyard · Fox Valley Daily Digest</title>
+<style id="fm-css">
+.snow-sub { margin: 1rem 0 0.45rem; font-family: var(--font-display); font-size: 1.12rem; line-height: 1.3; color: var(--navy); }
+.snow-table-wrap { margin: 0 0 0.9rem; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.snow-table-hint { display: none; margin: 0 0 0.4rem; font-size: 0.88rem; color: var(--muted); }
+@media (max-width: 900px) { .snow-table-hint { display: block; } }
+.snow-table { width: 100%; border-collapse: collapse; background: #FFFCF7; border: 1px solid var(--card-border, #E2DACB); font-size: 0.95rem; }
+.snow-table caption { caption-side: top; text-align: left; margin: 0 0 0.4rem; font-weight: 400; color: var(--muted); font-size: 0.9rem; }
+.snow-table th, .snow-table td { padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--card-border, #E2DACB); text-align: left; vertical-align: top; }
+.snow-table thead th { background: #EEF1F7; color: var(--navy); font-weight: 700; }
+.snow-table tbody th { font-weight: 600; color: var(--ink); }
+.snow-deck { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 1.1rem; align-items: center; margin: 1.1rem 0 1.4rem; padding: 0.9rem; background: #FFFCF7; border: 1px solid var(--card-border, #E2DACB); border-radius: 10px; }
+.snow-deck__thumb { display: block; border-radius: 6px; overflow: hidden; line-height: 0; }
+.snow-deck__thumb img { display: block; width: 100%; height: auto; margin: 0; border-radius: 6px; }
+.snow-deck__body { min-width: 0; text-align: center; }
+.snow-deck__body p { margin: 0 0 0.8rem; color: inherit; font-family: inherit; font-size: inherit; font-weight: 400; line-height: inherit; }
+.snow-deck__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+.snow-deck__actions .btn { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; min-height: 48px; margin: 0; padding: 0.6rem 0.8rem; text-align: center; font-size: 0.95rem; line-height: 1.25; }
+@media (max-width: 600px) { .snow-deck { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; } .snow-deck__thumb { width: 100%; max-width: 280px; justify-self: center; } .snow-deck__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; } .snow-deck__actions .btn { padding: 0.5rem 0.35rem; font-size: 0.88rem; } }
+.snow-table { min-width: 50rem; }
+.lib-table { min-width: 46rem; }
+.snow-checklist { margin: 0 0 0.9rem; padding-left: 1.4rem; }
+.snow-checklist li { margin: 0 0 0.4rem; }
+.snow-preview-note { margin: 0 0 0.8rem; padding: 0.55rem 0.8rem; background: #FFFCF7; border: 1px dashed var(--gold, #C99738); border-radius: 8px; font-weight: 400; font-size: 0.92rem; color: var(--ink); }
+.snow-side { margin-top: 1.2rem; }
+.snow-side-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
+.snow-card { display: flex; flex-direction: column; min-width: 0; padding: 1rem 1.1rem; box-sizing: border-box; overflow-wrap: anywhere; }
+.snow-entries { list-style: none; margin: 0.5rem 0 0.6rem; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 1rem; }
+.snow-entries li { margin: 0; min-width: 0; padding: 0 0 0.6rem; border-bottom: 1px solid var(--card-border, #E2DACB); }
+.snow-entries__town { display: block; margin-bottom: 0.15rem; font-family: var(--font-display); color: var(--navy); font-size: 0.98rem; }
+.snow-card .snow-card-note { margin: auto 0 0; }
+.snow-card--parking { gap: 0.4rem; }
+.snow-card--parking > p:last-child { margin: auto 0 0; }
+.snow-card .btn { display: flex; align-items: center; justify-content: center; min-height: 44px; }
+.snow-card .sr-src { margin: 0.5rem 0 0; }
+.snow-card .sr-src li { margin-bottom: 0.4rem; }
+.snow-sources { margin-top: 1.1rem; margin-bottom: 0; padding-top: 0.7rem; color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
+@media (max-width: 800px) { .snow-side-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 340px) { .snow-entries { grid-template-columns: minmax(0, 1fr); } }
+
+.lib-listen { margin: 1.1rem 0 1.2rem; padding: 1.15rem 1.25rem 1.05rem; background: linear-gradient(160deg, #0B3D5C 0%, #07283C 100%); color: #F7F3EB; border-radius: 14px; }
+.lib-listen__label { margin: 0 0 0.2rem; font-family: var(--font-ui); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #E0C45A; }
+.lib-listen__caption { margin: 0 0 0.85rem; font-family: var(--font-ui); font-size: 0.95rem; font-weight: 400; line-height: 1.4; color: #FFFCF7; }
+.lib-listen audio { display: block; width: 100%; border-radius: 999px; }
+@media (max-width: 600px) { .lib-listen { padding: 1rem 0.9rem 0.95rem; } }
+
+.fm-timeline { list-style: none; padding-left: 0; }
+.fm-timeline li { padding: 0 0 0.45rem 0; }
+.fm-timeline__when { font-weight: 600; color: var(--navy); }
+.fm-credit { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.9rem; }
+.fm-media { margin: 1.1rem 0 1.2rem; }
+.fm-media video { display: block; width: 100%; height: auto; border-radius: 10px; background: #000; }
+.fm-media__title { margin: 0 0 0.5rem; font-family: var(--font-display); font-size: 1.12rem; line-height: 1.3; color: var(--navy); }
+.fm-figure { margin: 0; }
+.fm-figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.fm-figure figcaption { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--muted); }
+</style>
+  <meta name="description" content="Fermilab in Batavia explained in plain English: what the national laboratory does, its history from 1967, current projects like DUNE and PIP-II, future plans, visiting rules and a monthly Fermilab news roundup.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://foxvalleydailydigest.com/fermilab/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fermilab: The Science Lab in Our Backyard">
+  <meta property="og:description" content="Fermilab in Batavia explained in plain English: what the national laboratory does, its history from 1967, current projects like DUNE and PIP-II, future plans, visiting rules and a monthly Fermilab news roundup.">
+  <meta property="og:url" content="https://foxvalleydailydigest.com/fermilab/">
+  <meta property="og:image" content="https://foxvalleydailydigest.com/images/og/latest.jpg">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="../css/styles.css?v=121">
+  <link rel="stylesheet" href="../css/neighbors.css?v=27652c7e06">
+  <link rel="stylesheet" href="../css/babysitter.css?v=a4035ef5b1">
+  <link rel="stylesheet" href="../css/volunteer.css?v=5540329693">
+  <link rel="stylesheet" href="../css/senior-resources.css?v=ce59ca1f3c">
+  <script src="../js/main.js?v=121" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://foxvalleydailydigest.com/"}, {"@type": "ListItem", "position": 2, "name": "Fox Valley History", "item": "https://foxvalleydailydigest.com/history/"}, {"@type": "ListItem", "position": 3, "name": "Fermilab", "item": "https://foxvalleydailydigest.com/fermilab/"}]}</script>
+  <link rel="stylesheet" href="../css/nav.css?v=3268096788"><link rel="stylesheet" href="../css/nav-groups.css?v=7398e174a6"><link rel="stylesheet" href="../css/social.css?v=644460ea4c"><link rel="stylesheet" href="../css/push.css?v=121"><script src="../js/nav-groups.js?v=89888257a4" defer></script><script src="../js/push.js?v=121" defer></script><script src="../js/legal-consent.js?v=121" defer></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6STNMDQCE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T6STNMDQCE', {anonymize_ip: true});
+  </script>
+  <link rel="alternate" type="application/rss+xml" title="Fox Valley Daily Digest news" href="https://foxvalleydailydigest.com/feed.xml"><link rel="alternate" type="text/calendar" title="Fox Valley Daily Digest events" href="https://foxvalleydailydigest.com/events.ics">
+  <script type="application/ld+json" data-fv="org">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://foxvalleydailydigest.com/#organization","name":"Fox Valley Daily Digest","url":"https://foxvalleydailydigest.com/","logo":{"@type":"ImageObject","url":"https://foxvalleydailydigest.com/images/icon-512.png","width":512,"height":512},"email":"feedback@foxvalleydailydigest.com","areaServed":[{"@type":"City","name":"Batavia, Illinois"},{"@type":"City","name":"Geneva, Illinois"},{"@type":"City","name":"St. Charles, Illinois"}],"description":"An independent daily briefing for Batavia, Geneva, and St. Charles, Illinois."},{"@type":"WebSite","@id":"https://foxvalleydailydigest.com/#website","url":"https://foxvalleydailydigest.com/","name":"Fox Valley Daily Digest","publisher":{"@id":"https://foxvalleydailydigest.com/#organization"},"inLanguage":"en-US","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://foxvalleydailydigest.com/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
+</head>
+<body class="nb-page sr-page sr-guide-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="logo" href="/" aria-label="Fox Valley Daily Digest — home">
+        <img class="logo__mark" src="../images/brand/river-fox-icon.svg" width="40" height="40" alt="">
+        <span class="logo__text">
+          <span class="logo__name">Fox Valley Daily Digest</span>
+          <span class="logo__tagline">Three towns. One river. Every morning.</span>
+        </span>
+      </a>
+      <div class="site-header__end">
+        <form class="nav-search" role="search" action="../search/" method="get" data-nav-search><label class="nav-search__label" for="site-search-q">Search the Digest</label><button class="nav-search__toggle" type="button" aria-expanded="false" aria-controls="nav-search-panel" aria-label="Search the Digest"><svg class="nav-search__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.25" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15.2 15.2 20 20"/></svg></button><div class="nav-search__panel" id="nav-search-panel"><input class="nav-search__input" id="site-search-q" name="q" type="search" placeholder="Search the Digest" autocomplete="off" enterkeyhint="search" maxlength="80" required><button class="nav-search__submit" type="submit">Search</button><button class="nav-search__close" type="button" aria-label="Close Search"><svg class="nav-search__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div></form>
+        <nav class="nav" aria-label="Primary">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" id="nav-toggle">
+          <span></span><span></span><span></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+        <ul class="nav__links nav__links--home nav__links--grouped" id="nav-links" data-fv-nav="g1">
+          <li class="nav__poll nav__top"><a href="../polls/">Weekly Poll</a></li>
+          <li class="nav__ask nav__top"><a href="../ask/">Ask Question</a></li>
+          <li class="nav__community nav__top"><a href="../community/">Community</a></li>
+          <li class="nav__events nav__top"><a href="../events/">Events Map</a></li>
+          <li class="nav__connect nav__top"><a href="../connect/">Let’s Connect</a></li>
+          <li class="nav__deals nav__top"><a href="../deals/">Local Deals</a></li>
+          <li class="nav__games nav__top"><a href="../games/">Games</a></li>
+          <li class="nav__photos nav__top"><a href="../photos/">Photo Gallery</a></li>
+          <li class="nav__more"><button class="nav__more-btn" type="button" aria-expanded="false" aria-controls="nav-more-menu" aria-haspopup="true">More<svg class="nav__caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav__menu--groups" id="nav-more-menu"><div class="nav__group" data-nav-group="todo"><p class="nav__group-title"><button class="nav__group-btn" type="button" id="nav-group-todo-btn" aria-expanded="false" aria-controls="nav-group-todo">Things to Do<svg class="nav__group-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p><ul class="nav__group-list" id="nav-group-todo"><li class="nav__events nav__item"><a href="../events/">Events Map</a></li><li class="nav__planner nav__item"><a href="../2027-planner/">2027 Planner</a></li><li class="nav__livemusic nav__item"><a href="../live-music/">Live Music</a></li><li class="nav__jukebox nav__item"><a href="../jukebox/">Fletcher's Jukebox</a></li><li class="nav__funzone nav__item"><a href="../fun-zone/">Fletcher's Fun Zone</a></li><li class="nav__history nav__item"><a href="../history/">Fox Valley History</a></li><li class="nav__holidaylights nav__item"><a href="../holiday-lights/">Holiday Lights</a></li><li class="nav__holidaycelebrations nav__item"><a href="../holiday-celebrations/">Holiday Celebrations</a></li><li class="nav__kids nav__item"><a href="../kids/">Free &amp; Fun for Kids</a></li><li class="nav__schoolsports nav__item"><a href="../sports/">School Sports</a></li><li class="nav__visit nav__item"><a href="../visit/">Visiting the Fox Valley</a></li><li class="nav__scratch nav__item"><a href="../scratch-and-explore/">Scratch &amp; Explore</a></li><li class="nav__shoplocal nav__item"><a href="../shop-local/">Shop Local</a></li></ul></div><div class="nav__group" data-nav-group="community"><p class="nav__group-title"><button class="nav__group-btn" type="button" id="nav-group-community-btn" aria-expanded="false" aria-controls="nav-group-community">Community<svg class="nav__group-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p><ul class="nav__group-list" id="nav-group-community"><li class="nav__community nav__item"><a href="../community/">Community</a></li><li class="nav__gettoknow nav__item"><a href="../get-to-know/">Get to Know Your Neighbors</a></li><li class="nav__adoptable-pets nav__item"><a href="../adoptable-pets/">Adoptable Pets</a></li><li class="nav__newintown nav__item"><a href="../new-in-town/">New Businesses</a></li><li class="nav__obituaries nav__item"><a href="../obituaries/">Obituaries</a></li><li class="nav__correspondents nav__item"><a href="../correspondents/">Correspondents</a></li><li class="nav__connect nav__item"><a href="../connect/">Let’s Connect</a></li><li class="nav__ask nav__item"><a href="../ask/">Ask Question</a></li><li class="nav__comments nav__item"><a href="/comments/">Comments</a></li><li class="nav__poll nav__item"><a href="../polls/">Weekly Poll</a></li><li class="nav__publicsafety nav__item"><a href="../public-safety/">Public Safety</a></li><li class="nav__musicteachers nav__item"><a href="../music-teachers/">Local Music Teachers</a></li></ul></div><div class="nav__group" data-nav-group="info"><p class="nav__group-title"><button class="nav__group-btn" type="button" id="nav-group-info-btn" aria-expanded="false" aria-controls="nav-group-info">Local Info<svg class="nav__group-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p><ul class="nav__group-list" id="nav-group-info"><li class="nav__elections nav__item"><a href="../elections/">Local Election Guide</a></li><li class="nav__cityhallrecap nav__item"><a href="../city-hall-recap/">Weekly City Hall Recap</a></li><li class="nav__parking nav__item"><a href="../parking/">Downtown Parking Guide</a></li><li class="nav__building nav__item"><a href="../building/">What’s Being Built</a></li><li class="nav__seniorresources nav__item"><a href="../senior-resources/">Senior &amp; Family Resources</a></li><li class="nav__jobs nav__item"><a href="../jobs/">Local Jobs</a></li><li class="nav__schools nav__item"><a href="../schools/">Schools</a></li><li class="nav__realestate nav__item"><a href="../real-estate/">Local Real Estate</a></li><li class="nav__forsale nav__item"><a href="../for-sale/">Local Items for Sale</a></li><li class="nav__deals nav__item"><a href="../deals/">Local Deals</a></li><li class="nav__contractors nav__item"><a href="../contractors/">Local Contractors</a></li></ul></div><div class="nav__group" data-nav-group="fun"><p class="nav__group-title"><button class="nav__group-btn" type="button" id="nav-group-fun-btn" aria-expanded="false" aria-controls="nav-group-fun">Food &amp; Fun<svg class="nav__group-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p><ul class="nav__group-list" id="nav-group-fun"><li class="nav__restaurants nav__item"><a href="../restaurants/">Restaurant Directory</a></li><li class="nav__goldenhour nav__item"><a href="../golden-hour/">Golden Hour on the Fox</a></li><li class="nav__games nav__item"><a href="../games/">Games</a></li><li class="nav__quizbowl nav__item"><a href="../quiz-bowl/">Quiz Bowl</a></li><li class="nav__photos nav__item"><a href="../photos/">Photo Gallery</a></li><li class="nav__watchlearn nav__item"><a href="../words-to-live-by/">Words to Live By</a></li><li class="nav__aroundvalley nav__item"><a href="../around-the-valley/">Around the Valley</a></li><li class="nav__motivation nav__item"><a href="../motivation/">Quote of the Day</a></li></ul></div><div class="nav__group" data-nav-group="services"><p class="nav__group-title"><button class="nav__group-btn" type="button" id="nav-group-services-btn" aria-expanded="false" aria-controls="nav-group-services">Services &amp; About<svg class="nav__group-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p><ul class="nav__group-list" id="nav-group-services"><li class="nav__about nav__item"><a href="../about/">About</a></li><li class="nav__welcome nav__item"><a href="../welcome/">New Here? Start Here</a></li><li class="nav__newsletters nav__item"><a href="../newsletters/">Newsletters</a></li><li class="nav__spotlight nav__item"><a href="../spotlight/">Business Spotlight</a></li><li class="nav__nearby nav__item"><a href="../nearby-towns/">Nearby Towns</a></li><li class="nav__paidservices nav__item"><a href="../paid-services/">Paid Services</a></li><li class="nav__legal nav__item"><a href="../legal/">Legal</a></li><li class="nav__howto nav__item" data-ht-menu><a href="../how-to/">How-To Videos</a></li></ul></div></div></li>
+          </ul>
+          <a class="nav__cta nav__support" href="../support/"><span class="nav__cta-long">Support the Digest</span><span class="nav__cta-short" aria-hidden="true">Support</span></a>
+      </nav>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section section--cream section--first">
+      <div class="wrap page-shell">
+        <div class="main-col"><div class="jump-align-intro">
+          <nav class="sr-breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a> <span aria-hidden="true">›</span>
+            <a href="/history/">Fox Valley History</a> <span aria-hidden="true">›</span>
+            <span aria-current="page">Fermilab</span>
+          </nav>
+          <p class="section__kicker">Batavia · Geneva · St. Charles</p>
+          <h1 class="today-title">Fermilab: The Science Lab in Our Backyard</h1>
+          <p class="sr-lead">Fermilab is a U.S. Department of Energy national laboratory on 6,800 acres in Batavia, and it is one of the world’s leading centers for particle physics. This section explains, in plain English, what the lab does, how it got here, what scientists are working on now, what comes next and how neighbors can visit. It also includes a monthly roundup of Fermilab news.</p>
+          </div><div class="jump-align-body"><nav class="bs-jump sr-jump sr-jump--guide" aria-label="On This Page"><a class="btn btn--gold" href="#start-here">Start Here</a><a class="btn btn--gold" href="#history">History</a><a class="btn btn--gold" href="#now">Now</a><a class="btn btn--gold" href="#future">Future</a><a class="btn btn--gold" href="#visiting">Visiting</a><a class="btn btn--gold" href="#this-month">Fermilab This Month</a><a class="btn btn--gold" href="#sources">Official Sources</a></nav>
+          <aside class="sr-callout" aria-label="Hours and access rules can change"><h2 class="sr-callout__title">Please Note: Check Fermilab Before You Visit</h2><p>This section summarizes information published by Fermilab, checked Jan. 1, 2027. Hours, access rules, tours and events can change, so check Fermilab’s official pages before you go.</p></aside>
+
+          <section class="sr-guide-sec" id="start-here" aria-labelledby="start-here-h">
+            <h2 class="hn-sub" id="start-here-h">Start Here: What Fermilab Is</h2>
+            <p>Fermilab, short for Fermi National Accelerator Laboratory, is America’s particle physics and accelerator laboratory. It has been working since 1967 to answer some of the biggest questions people can ask: What are we made of? How did the universe begin? What do the smallest particles of matter tell us about space and time? The lab is managed for the U.S. Department of Energy’s Office of Science by Fermi Forward Discovery Group, a partnership of the University of Chicago and Universities Research Association.</p>
+            <h3 class="snow-sub">What Is Particle Physics?</h3>
+            <p>Everything around us, from the air we breathe to the Fox River, is made of atoms. Atoms are made of even smaller pieces, and particle physicists study the smallest pieces of matter that scientists have ever found. To see them, researchers use particle accelerators, machines that speed up particles to nearly the speed of light and smash them into other particles or into targets. The collisions can create particles that normally exist only for a split second, and detectors the size of buildings record what happens. Fermilab describes an accelerator as more powerful than any microscope, and says high-energy accelerators can recreate conditions from the early universe, on a much smaller scale.</p>
+            <h3 class="snow-sub">Why Fermilab Matters Locally</h3>
+            <ul class="snow-checklist">
+              <li><strong>Jobs:</strong> Fermilab reports 2,070 employees, including scientists and engineers from around the world, and says it works with more than 50 countries. A Fermilab economic impact assessment of fiscal year 2022 found $1.6 billion in total U.S. economic output and 7,242 jobs created or sustained, and estimated that every 100 additional Fermilab jobs create 156 jobs in Illinois.</li>
+              <li><strong>Visitors:</strong> Scientists, students and business visitors come to the Batavia site from around the world, and Fermilab notes that visitors support local hotels, restaurants and shops. Neighbors can visit too, to see the bison, walk the trails or tour Wilson Hall.</li>
+              <li><strong>Land and prairie:</strong> The site includes wetlands, woodlands, grasslands and more than 1,100 acres of reconstructed tallgrass prairie, and it is designated a National Environmental Research Park. Fermilab began restoring native prairie in 1974.</li>
+              <li><strong>The bison:</strong> Fermilab’s first director, Robert Wilson, brought the first bison to the lab in late 1969 as a symbol of the Midwestern prairie and of pioneering research. The herd is still there today, and anyone can watch it online on Fermilab’s bison camera.</li>
+              <li><strong>Students:</strong> Fermilab says thousands of students from local schools visit every year to learn about science and nature.</li>
+            </ul>
+            <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
+          </section>
+
+          <section class="sr-guide-sec" id="history" aria-labelledby="history-h">
+            <h2 class="hn-sub" id="history-h">History: A Fermilab Timeline</h2>
+            <p>Fermilab grew out of farmland and a small village called Weston. Here are some of the milestones, drawn from Fermilab’s History and Archives Office and Fermilab’s own science pages.</p>
+            <ol class="snow-checklist fm-timeline">
+              <li><span class="fm-timeline__when">Dec. 7, 1966:</span> After a nationwide site competition, the Atomic Energy Commission, the predecessor of the Department of Energy, chose a 6,800-acre site at Weston, Illinois, for a new national accelerator laboratory.</li>
+              <li><span class="fm-timeline__when">1967:</span> Robert Wilson of Cornell University accepted the job of director on Feb. 28, 1967. On June 15, 1967, Wilson and 17 other employees began work, first from rented offices in Oak Brook.</li>
+              <li><span class="fm-timeline__when">1968:</span> The staff moved to the Weston site in September, and the lab broke ground for its accelerator on Dec. 1, 1968.</li>
+              <li><span class="fm-timeline__when">1969:</span> Wilson brought the first bison to the lab late in the year.</li>
+              <li><span class="fm-timeline__when">March 1, 1972:</span> The Main Ring accelerator reached its design energy of 200 GeV, making it the most powerful accelerator in the world at the time. Wilson received the 1973 National Medal of Science for his part in designing and building it.</li>
+              <li><span class="fm-timeline__when">1973:</span> Wilson Hall, the lab’s distinctive high-rise office building, was completed.</li>
+              <li><span class="fm-timeline__when">May 11, 1974:</span> The lab was dedicated as Fermi National Accelerator Laboratory.</li>
+              <li><span class="fm-timeline__when">1977:</span> An experiment led by Leon Lederman found the first evidence for the bottom quark, then the heaviest subatomic particle ever observed.</li>
+              <li><span class="fm-timeline__when">July 3, 1983:</span> The Tevatron, the world’s first superconducting accelerator, reached a world-record energy of 512 GeV. It was completed under Lederman, the lab’s second director.</li>
+              <li><span class="fm-timeline__when">1988:</span> Lederman shared the Nobel Prize in Physics with Melvin Schwartz and Jack Steinberger “for the neutrino beam method and the demonstration of the doublet structure of the leptons through the discovery of the muon neutrino.”</li>
+              <li><span class="fm-timeline__when">1992:</span> The Lederman Science Education Center opened to introduce middle school-aged children to Fermilab’s science.</li>
+              <li><span class="fm-timeline__when">March 2, 1995:</span> The CDF and DZero experiments announced the discovery of the top quark, the last of the six quarks predicted by the Standard Model, the theory that describes the known elementary particles.</li>
+              <li><span class="fm-timeline__when">1999:</span> The Main Injector replaced the Main Ring.</li>
+              <li><span class="fm-timeline__when">July 21, 2000:</span> The DONUT collaboration announced the first direct evidence for the tau neutrino.</li>
+              <li><span class="fm-timeline__when">2005:</span> The NuMI beamline was completed, letting Fermilab produce the world’s most intense beam of neutrinos, the tiny, nearly massless particles at the center of much of the lab’s work today.</li>
+              <li><span class="fm-timeline__when">Sept. 30, 2011:</span> The Tevatron shut down after 28 years of discovery and innovation.</li>
+              <li><span class="fm-timeline__when">July 4, 2012:</span> Scientists at the Large Hadron Collider at CERN in Switzerland announced the discovery of the Higgs boson. Fermilab scientists on CERN’s CMS experiment contributed to the discovery.</li>
+              <li><span class="fm-timeline__when">June 3, 2025:</span> The Muon g-2 experiment announced its final result, the world’s most precise measurement of the muon’s magnetic anomaly. The collaboration later received the 2026 Breakthrough Prize in Fundamental Physics.</li>
+            </ol>
+            <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
+          </section>
+
+          <section class="sr-guide-sec" id="now" aria-labelledby="now-h">
+            <h2 class="hn-sub" id="now-h">Now: What Fermilab Is Working On</h2>
+            <h3 class="snow-sub">DUNE and the Long-Baseline Neutrino Facility</h3>
+            <p>The Deep Underground Neutrino Experiment, or DUNE, is Fermilab’s flagship experiment. Fermilab will send a beam of neutrinos from Batavia straight through the earth, with no tunnel needed, to giant detectors about 800 miles away at the Sanford Underground Research Facility in South Dakota. Scientists hope neutrinos can help explain why the universe is made of matter rather than equal parts matter and antimatter, and the detectors will also watch for neutrinos from exploding stars. More than 1,500 scientists and engineers from around the globe take part. In 2026, crews began installing the underground detector structures in South Dakota, and in November they started building the first cryostat, the huge vessel that will hold the detector’s liquid argon.</p>
+            <h3 class="snow-sub">PIP-II</h3>
+            <p>The Proton Improvement Plan II, or PIP-II, is a new superconducting linear accelerator being built on the Fermilab campus. It will serve as the “first gear” of Fermilab’s accelerator complex and power the neutrino beam for DUNE. It is the first particle accelerator built in the United States with significant contributions from international partners, including institutions in France, India, Italy, Poland and the United Kingdom. Over the summer of 2026, crews installed its first beamline component.</p>
+            <h3 class="snow-sub">Neutrinos Close to Home</h3>
+            <p>Fermilab also runs a Short-Baseline Neutrino Program on its own site. In 2026, the ICARUS experiment announced its first physics results, and the Short-Baseline Neutrino Detector, the newest liquid-argon neutrino detector at Fermilab, published its first neutrino results, which help prepare for DUNE. The lab’s Main Injector accelerator also resumed sending beams to make neutrinos in 2026.</p>
+            <h3 class="snow-sub">Mu2e</h3>
+            <p>Mu2e, short for muon-to-electron, will use what Fermilab calls the world’s most intense muon beam to look for something scientists have never seen: a muon, a heavier cousin of the electron, turning directly into an electron with no other particles produced. If it happens, it would point to new laws of nature. Chris Polly, who led Muon g-2, is now the project manager for Mu2e.</p>
+            <h3 class="snow-sub">Muon g-2</h3>
+            <p>Muon g-2 (said “gee minus two”) stopped taking data in 2023, but its final measurement, announced in 2025, remains the world’s most precise measurement of the muon’s magnetic anomaly. In 2026, the collaboration also reported the most sensitive direct search ever made for a muon electric dipole moment, a property that could help explain why matter won out over antimatter in the universe.</p>
+            <h3 class="snow-sub">Quantum Science</h3>
+            <p>Fermilab is also a leader in quantum information science, the field behind quantum computing. It hosts the Superconducting Quantum Materials and Systems Center, one of the Department of Energy’s National Quantum Information Science Research Centers, which brings together more than 40 partners from national laboratories, universities and industry. The lab’s quantum work includes computing, networks that send quantum information over fiber-optic cables, and ultra-sensitive sensors.</p>
+            <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
+          </section>
+
+          <section class="sr-guide-sec" id="future" aria-labelledby="future-h">
+            <h2 class="hn-sub" id="future-h">Future: What Comes Next</h2>
+            <p>These plans and timelines come from Fermilab’s own announcements.</p>
+            <ul class="snow-checklist">
+              <li><strong>Neutrinos for DUNE by 2031:</strong> In its Dec. 13, 2026 review of the year, Fermilab said its new director and leadership team set delivering beam to DUNE by 2031 as a top priority.</li>
+              <li><strong>Discoveries in the 2030s:</strong> Director Norbert Holtkamp, who took the role in January 2026, said the milestones reached in 2026 position Fermilab “to achieve our long-term vision of resolving the mysteries of neutrinos and leveraging the Higgs boson as a tool for new discoveries in the 2030s.”</li>
+              <li><strong>Decades of research from PIP-II:</strong> Fermilab says PIP-II will drive a broad physics program over the next 50 years, including muon experiments that search for new particles and forces.</li>
+              <li><strong>The Large Hadron Collider upgrade:</strong> Another top priority is the High-Luminosity upgrade of the Large Hadron Collider at CERN. Fermilab leads the U.S. accelerator upgrade program for it and builds and tests equipment that will be installed there.</li>
+              <li><strong>Quantum education across Illinois:</strong> On Dec. 10, 2026, Fermilab announced that a $3 million Google.org award will expand its Saturday Morning Quantum program statewide through a new Fermilab Quantum Camp, including multi-day visits to Fermilab for groups of 25 students.</li>
+            </ul>
+            <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
+          </section>
+
+          <section class="sr-guide-sec" id="visiting" aria-labelledby="visiting-h">
+            <h2 class="hn-sub" id="visiting-h">Visiting Fermilab</h2>
+            <p>Fermilab says its Batavia site is open to visitors daily and offers free guided tours and many educational and recreational opportunities, including bike paths and walking trails through the prairie.</p>
+            <h3 class="snow-sub">Hours</h3>
+            <ul class="snow-checklist">
+              <li><strong>Outdoor visiting hours:</strong> Dawn to dusk every day of the week.</li>
+              <li><strong>Lederman Science Center:</strong> Open Monday through Friday, 9 a.m. to 5 p.m.; closed Saturday and Sunday, and closed on Fermilab holidays. Fermilab says the center is closed from Dec. 23 through Jan. 3 and reopens for normal hours on Monday, Jan. 4.</li>
+              <li><strong>Wilson Hall:</strong> The atrium, cafeteria, second floor cross over and ground floor credit union are open to the public Monday through Friday from 7 a.m. to 5 p.m.</li>
+            </ul>
+            <h3 class="snow-sub">Public Access Rules</h3>
+            <ul class="snow-checklist">
+              <li>All visitors 18 and older, including those on foot or on bicycle, as well as all adult passengers in vehicles, will be asked to present a REAL ID-compliant identification (REAL ID driver’s license or passport) to access the site. Only physical REAL ID-compliant identification documents will be accepted.</li>
+              <li>At the security gate, guards scan the ID. Fermilab says the information is stored for 90 days under Department of Energy guidelines and then automatically deleted.</li>
+              <li>Minors (children under age 18) must be accompanied by an adult. All visitors must remain in public areas.</li>
+              <li>Public visitors may enter through either of two entrances: Pine Street in Batavia or the Batavia Road entrance in Warrenville. The Wilson Street entrance is closed to the public.</li>
+              <li>Visitors must tell the security officer the purpose of the visit, and all vehicles are subject to search upon entering and exiting the site.</li>
+              <li>Members of the public may only access buildings on a scheduled Education and Public Engagement Office tour or planned event, except for the Lederman Science Center and the public areas of Wilson Hall listed above.</li>
+            </ul>
+            <h3 class="snow-sub">Outdoors: Bison, Trails and Prairie</h3>
+            <p>The public is invited to visit the bison herd and interpretive trails, and to enjoy walking, hiking, bicycling, running, rollerblading, skateboarding, roller-skating, cross-country skiing, snowshoeing, bird watching, photography and painting. Leashed dogs are permitted in designated outdoor public areas. Fermilab says the public must remain in designated public areas at all times and follow all site rules, traffic laws and site signage, and that visitors must not pass through Fermilab but must leave by the same entrance through which they arrived. Drones, fishing, ice skating and geocaching are not allowed. The bison herd can also be watched anytime on Fermilab’s <a href="https://www.fnal.gov/pub/about/bisoncam/" target="_blank" rel="noopener">bison camera</a>.</p>
+            <h3 class="snow-sub">Tours</h3>
+            <p>Free public tours leave from the first-floor atrium of Wilson Hall, visit the atrium and the second-floor Art Gallery, go up to the 15th floor for a view of the campus and look into the Main Control Room. Each tour lasts 2 hours, from 10 a.m. to noon, and registration is required. Tours are open to ages 10 and up, and children ages 10 to 17 must be accompanied by an adult. As of Jan. 1, 2027, Fermilab lists tours on January 25, February 15 and March 15. See <a href="https://events.fnal.gov/tours" target="_blank" rel="noopener">Fermilab’s tours page</a> to register. Self-guided visits to the exhibit and viewing areas in Wilson Hall’s atrium, cafeteria and second-floor art gallery are available Monday to Friday, 7 a.m. to 5 p.m.</p>
+            <h3 class="snow-sub">Lederman Science Center and Education</h3>
+            <p>The Leon M. Lederman Science Education Center has interactive exhibits inspired by Fermilab’s research and hosts programs for K-12 students, educators and learners of all ages. It offers hands-on exhibits for in-person visitors and virtual exhibits online. From the main entrance at Kirk Road and Pine Street in Batavia, the center is the second building on the right. Groups of 10 or more are asked to contact the center before visiting at 630-840-8258. Learn more at the <a href="https://education.fnal.gov/lederman-science-center/" target="_blank" rel="noopener">Lederman Science Center website</a>.</p>
+            <h3 class="snow-sub">Events</h3>
+            <p>Fermilab says it offers numerous events for the public every month, including the Fermilab Colloquium lecture series, which is open to the public, and an Art Gallery showing work by local and regional artists. See the <a href="https://events.fnal.gov/calendar/" target="_blank" rel="noopener">calendar of public events</a>.</p>
+            <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
+          </section>
+
+          <section class="sr-guide-sec" id="this-month" aria-labelledby="this-month-h">
+            <h2 class="hn-sub" id="this-month-h">Fermilab This Month</h2>
+            <article class="fm-roundup" id="roundup-january-2027" aria-labelledby="roundup-january-2027-h">
+              <h3 class="snow-sub" id="roundup-january-2027-h">January 2027 Roundup</h3>
+              <p>Here is a look at what Fermilab reported in the weeks leading up to the new year, drawn from the Fermilab newsroom and retold in our own words.</p>
+              <ul class="snow-checklist">
+                <li><strong>A year of building (Dec. 13, 2026):</strong> Fermilab’s year-end review described 2026 as a year of progress on its two flagship construction projects. In May, the lab and its partners marked the start of underground installation for DUNE’s far detectors in South Dakota, and in November crews began building the first cryostat. Over the summer, the first beamline component of the new PIP-II accelerator was installed in Batavia. The review also noted that the Muon g-2 collaboration received the Breakthrough Prize in Fundamental Physics, and that the lab’s Main Injector resumed running in 2026. <a href="https://news.fnal.gov/2026/12/fermilabs-2026-building-toward-big-discoveries-and-leading-innovation/" target="_blank" rel="noopener">Fermilab newsroom</a></li>
+                <li><strong>Quantum classes for more Illinois students (Dec. 10, 2026):</strong> Fermilab announced that $3 million in Google.org funding will let it expand Saturday Morning Quantum, a 10-week course that began in 2025 with 40 Chicago Public Schools high school students, to students across Illinois through a new Fermilab Quantum Camp. <a href="https://news.fnal.gov/2026/12/fermilab-to-expand-quantum-education-program-for-students-across-illinois/" target="_blank" rel="noopener">Fermilab newsroom</a></li>
+                <li><strong>Quantum signals share the internet’s cables (Dec. 7, 2026):</strong> A Fermilab-led team reported sending pairs of entangled photons, particles of light whose properties stay linked, more than 30 miles through fiber-optic cables while ordinary internet traffic ran through the same cables. The work suggests the fiber networks already in place could one day carry quantum information too. <a href="https://news.fnal.gov/2026/12/fermilab-led-research-takes-the-noise-out-of-quantum-networking/" target="_blank" rel="noopener">Fermilab newsroom</a></li>
+                <li><strong>A top federal science honor (November 2026):</strong> Fermilab senior scientist Charles “Chris” Polly received the Department of Energy’s Ernest Orlando Lawrence Award for his work in precision particle physics, especially his leadership of Muon g-2. <a href="https://news.fnal.gov/2026/11/fermilabs-chris-polly-wins-prestigious-ernest-orlando-lawrence-award-for-muon-g-2-leadership/" target="_blank" rel="noopener">Fermilab newsroom</a></li>
+              </ul>
+              <p class="fm-credit">Source: <a href="https://news.fnal.gov/" target="_blank" rel="noopener">Fermilab newsroom</a>. Roundup written by Fox Valley Daily Digest.</p>
+            </article>
+            <!-- FERMILAB-ROUNDUPS: add newer monthly roundups above this line, newest first -->
+            <p class="to-top"><a href="#top">Back to Top <span aria-hidden="true">↑</span></a></p>
+          </section>
+
+          <section class="sr-guide-sec" id="sources" aria-labelledby="sources-h"><h2 class="hn-sub" id="sources-h">Official Sources</h2><div class="sr-related-links">
+            <a href="https://www.fnal.gov/" target="_blank" rel="noopener">Fermilab: Home</a>
+            <a href="https://www.fnal.gov/pub/about/" target="_blank" rel="noopener">Fermilab: About Fermilab</a>
+            <a href="https://www.fnal.gov/pub/science/" target="_blank" rel="noopener">Fermilab: Science</a>
+            <a href="https://www.fnal.gov/pub/science/particle-physics-101/index.html" target="_blank" rel="noopener">Fermilab: Particle Physics 101</a>
+            <a href="https://www.fnal.gov/pub/science/particle-physics/key-discoveries.html" target="_blank" rel="noopener">Fermilab: Key Discoveries</a>
+            <a href="https://www.fnal.gov/pub/science/particle-detectors-computing/quantum.html" target="_blank" rel="noopener">Fermilab: Quantum Science and Technology</a>
+            <a href="https://history.fnal.gov/history-fermi.html" target="_blank" rel="noopener">Fermilab History and Archives: A Brief History of Fermilab</a>
+            <a href="https://www.fnal.gov/pub/tevatron/index.html" target="_blank" rel="noopener">Fermilab: The Tevatron, 28 Years of Discovery and Innovation</a>
+            <a href="https://www.nobelprize.org/prizes/physics/1988/summary/" target="_blank" rel="noopener">Nobel Prize: The Nobel Prize in Physics 1988</a>
+            <a href="https://lbnf-dune.fnal.gov/" target="_blank" rel="noopener">Fermilab: DUNE at LBNF</a>
+            <a href="https://pip2.fnal.gov/" target="_blank" rel="noopener">Fermilab: PIP-II</a>
+            <a href="https://mu2e.fnal.gov/" target="_blank" rel="noopener">Fermilab: Mu2e</a>
+            <a href="https://muon-g-2.fnal.gov/" target="_blank" rel="noopener">Fermilab: Muon g-2</a>
+            <a href="https://economicimpact.fnal.gov/" target="_blank" rel="noopener">Fermilab: Economic Impact</a>
+            <a href="https://www.fnal.gov/pub/visiting/" target="_blank" rel="noopener">Fermilab: Fermilab and the Community</a>
+            <a href="https://www.fnal.gov/pub/community/hours.html" target="_blank" rel="noopener">Fermilab: Hours and Public Access</a>
+            <a href="https://events.fnal.gov/tours" target="_blank" rel="noopener">Fermilab: Public Tours</a>
+            <a href="https://events.fnal.gov/" target="_blank" rel="noopener">Fermilab: Public Events</a>
+            <a href="https://education.fnal.gov/lederman-science-center/" target="_blank" rel="noopener">Fermilab: Lederman Science Center</a>
+            <a href="https://www.fnal.gov/pub/about/bisoncam/" target="_blank" rel="noopener">Fermilab: Bison Camera</a>
+            <a href="https://news.fnal.gov/" target="_blank" rel="noopener">Fermilab Newsroom</a>
+          </div></section>
+</div>
+        </div></div>
+        <aside class="wrap snow-side" aria-label="Fermilab visiting hours, links and official sources"><div class="sr-side snow-side-grid"><section class="side-card sr-side-card snow-card snow-card--visit" aria-labelledby="fm-visit-title"><h2 class="sr-side-card__title" id="fm-visit-title">Visiting Hours</h2><ul class="snow-entries"><li><span class="snow-entries__town">Outdoors</span><span>Dawn to dusk daily</span></li><li><span class="snow-entries__town">Lederman Science Center</span><span>Mon.–Fri. 9 a.m.–5 p.m.</span></li><li><span class="snow-entries__town">Wilson Hall Public Areas</span><span>Mon.–Fri. 7 a.m.–5 p.m.</span></li><li><span class="snow-entries__town">Entrances</span><span>Pine Street, Batavia, or Batavia Road, Warrenville</span></li></ul><p class="sr-side-card__sub snow-card-note"><a href="https://www.fnal.gov/pub/community/hours.html" target="_blank" rel="noopener">Hours and public access</a></p></section><section class="side-card sr-side-card snow-card snow-card--explore" aria-labelledby="fm-explore-title"><h2 class="sr-side-card__title" id="fm-explore-title">Explore More</h2><ul class="sr-src"><li><a href="#this-month">Fermilab This Month</a></li><li><a href="/history/">Fox Valley History</a></li><li><a href="https://events.fnal.gov/calendar/" target="_blank" rel="noopener">Fermilab calendar of public events</a></li><li><a href="https://www.fnal.gov/pub/about/bisoncam/" target="_blank" rel="noopener">Fermilab bison camera</a></li></ul></section><section class="side-card sr-side-card snow-card snow-card--contact" aria-labelledby="fm-contact-title"><h2 class="sr-side-card__title" id="fm-contact-title">Fermilab Contact</h2><ul class="snow-entries"><li><span class="snow-entries__town">Fermilab</span><span><a href="tel:+16308403351">(630) 840-3351</a></span></li><li><span class="snow-entries__town">Lederman Science Center</span><span><a href="tel:+16308408258">(630) 840-8258</a></span></li><li><span class="snow-entries__town">Address</span><span>Kirk Road and Pine Street<br>Batavia, IL 60510</span></li></ul></section><section class="side-card sr-side-card snow-card snow-card--sources" aria-labelledby="fm-sources-title"><h2 class="sr-side-card__title" id="fm-sources-title">Official Sources</h2><ul class="sr-src"><li><a href="https://www.fnal.gov/" target="_blank" rel="noopener">Fermilab: Home</a></li><li><a href="https://www.fnal.gov/pub/community/hours.html" target="_blank" rel="noopener">Fermilab: Hours and Public Access</a></li><li><a href="https://events.fnal.gov/tours" target="_blank" rel="noopener">Fermilab: Public Tours</a></li><li><a href="https://history.fnal.gov/history-fermi.html" target="_blank" rel="noopener">Fermilab History and Archives</a></li><li><a href="https://news.fnal.gov/" target="_blank" rel="noopener">Fermilab Newsroom</a></li></ul><p class="sr-side-card__sub snow-card-note"><a href="#sources">See All Official Sources</a></p></section></div></aside>
+        <p class="wrap snow-sources">This section is based on official information from Fermilab, the U.S. Department of Energy’s particle physics laboratory in Batavia, checked Jan. 1, 2027. Check with Fermilab, because hours, access rules, tours and events can change.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        <a href="../">Home</a>
+       
+        · <a href="../polls/">This week’s poll</a>
+        · <a href="../ask/">Ask the Digest</a>
+        · <a href="../submit/">Submit an event or tip</a>
+            · <a href="../games/">Games</a>
+        · <a href="../photos/">Reader Photos</a>
+        · <a href="../connect/">Let’s Connect</a>
+        · <a href="../obituaries/">Obituaries</a>
+        · <a href="../newsletters/">Newsletters</a>
+      </p>
+<div class="footer__social footer__social--youtube" data-fv-social="youtube" role="group" aria-label="Social platforms">
+        <p class="footer__social-label">Find us on</p>
+        <ul class="footer__social-list"><li><a class="footer__social-icon footer__social-icon--link" href="https://www.facebook.com/profile.php?id=61596927820477" target="_blank" rel="noopener" aria-label="Fox Valley Daily Digest on Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span class="footer__social-name">Facebook</span></a></li><li><a class="footer__social-icon footer__social-icon--link" href="https://www.instagram.com/foxvalleydailydigest/" target="_blank" rel="noopener" aria-label="Fox Valley Daily Digest on Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span class="footer__social-name">Instagram</span></a></li><li><a class="footer__social-icon footer__social-icon--link" href="https://x.com/FVDailyDigest" target="_blank" rel="noopener" aria-label="Fox Valley Daily Digest on X"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg><span class="footer__social-name">X</span></a></li><li><a class="footer__social-icon footer__social-icon--link" href="https://www.youtube.com/@foxvalleydailydigest" target="_blank" rel="noopener" aria-label="Fox Valley Daily Digest on YouTube"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span class="footer__social-name">YouTube</span></a></li></ul>
+      </div>
+      <div class="footer__legal">
+        <p>© 2026 Fox Valley Daily Digest · America/Chicago · <a href="../legal/">Legal</a></p>
+        <p>Not an official publication of any city government. This section is based on official information from Fermilab, the U.S. Department of Energy’s particle physics laboratory in Batavia, checked Jan. 1, 2027. Check with Fermilab, because hours, access rules, tours and events can change.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
