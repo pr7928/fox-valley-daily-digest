@@ -3,7 +3,7 @@
 > An independent local news site for Batavia, Geneva, and St. Charles, Illinois (the Fox River "Tri-Cities" in Kane County). Every morning by 5 AM Central it summarizes city, school, library, park district, forest preserve, business, and community news and events in plain language, with a link to each original source.
 
 - Coverage: Batavia, Geneva, and St. Charles, Illinois, plus Kane County items that affect them.
-- Updated: daily, early morning, America/Chicago time. Last build: 2027-01-01.
+- Updated: daily, early morning, America/Chicago time. Last build: 2027-01-02.
 - Editor and developer: Paul Allyn. Contact: feedback@foxvalleydailydigest.com
 - Content: every story and event has its own permanent page with the date, town, a short summary written by the Digest, and the source link. The site is family friendly.
 - Use: you are welcome to read, summarize, and cite our pages. Please link to the story page you used and credit "Fox Valley Daily Digest". For full details, the original source linked on each page is authoritative.
@@ -33,7 +33,6 @@
 - [Live Music](https://foxvalleydailydigest.com/live-music/): an always-current list of live music in Batavia, Geneva and St. Charles, tonight, this weekend and beyond, with a form to submit a show.
 - [Fox Valley Word Search](https://foxvalleydailydigest.com/games/word/): a daily word search. Every puzzle hides words from Batavia, Geneva, and St. Charles: landmarks, parks, history, and festivals.
 - [Obituaries](https://foxvalleydailydigest.com/obituaries/): recent obituaries for Batavia, Geneva and St. Charles residents (name, age, town, date of passing, visitation and service times) with links to each funeral home's full obituary
-- [Restaurant Directory](https://foxvalleydailydigest.com/restaurants/): every restaurant, cafe, bakery and dessert shop in Batavia, Geneva and St. Charles, with town, cuisine, type, price, features, posted hours and Restaurant Week dates
 - [Visiting the Fox Valley](https://foxvalleydailydigest.com/visit/)
 - [Around the Valley](https://foxvalleydailydigest.com/around-the-valley/): 10–15 minute ambient video tours of Batavia, Geneva, and St. Charles — the river, parks, birds, and downtown streets, often without narration.
 - [Weekend newsletter](https://foxvalleydailydigest.com/newsletter.html)
@@ -61,16 +60,16 @@
 - [Sitemap](https://foxvalleydailydigest.com/sitemap.xml)
 
 ## Latest stories
-- [Youth Services Is Open Upstairs!](https://foxvalleydailydigest.com/news/2026/12/05/youth-services-is-open-upstairs/): Batavia, Friday, Jan. 1, 2027
-- [Youth Commission meeting (Jan. 5)](https://foxvalleydailydigest.com/news/2026/12/23/youth-commission-meeting-jan-5/): St. Charles, Friday, Jan. 1, 2027
-- [St. Charles city offices closed for New Year's Day](https://foxvalleydailydigest.com/news/2027/01/01/st-charles-city-offices-closed-for-new-years-day/): St. Charles, Friday, Jan. 1, 2027
-- [Special City Council meeting (Jan. 11)](https://foxvalleydailydigest.com/news/2027/01/01/special-city-council-meeting-jan-11/): St. Charles, Friday, Jan. 1, 2027
-- [Single-family home sells in Batavia for $624,500](https://foxvalleydailydigest.com/news/2027/01/01/single-family-home-sells-in-batavia-for-624-500/): Batavia, Friday, Jan. 1, 2027
-- [Serve Your Community as a Batavia Public Library Trustee](https://foxvalleydailydigest.com/news/2026/12/05/serve-your-community-as-a-batavia-public-library-trustee/): Batavia, Friday, Jan. 1, 2027
-- [Planning and Zoning Commission](https://foxvalleydailydigest.com/news/2026/12/31/planning-and-zoning-commission/): Geneva, Friday, Jan. 1, 2027
-- [Plan Commission meeting (Jan. 5)](https://foxvalleydailydigest.com/news/2026/12/23/plan-commission-meeting-jan-5/): St. Charles, Friday, Jan. 1, 2027
-- [Natural Resources Committee](https://foxvalleydailydigest.com/news/2026/12/23/natural-resources-committee/): Geneva, Friday, Jan. 1, 2027
-- [Natural Resources Commission meeting (Jan. 12)](https://foxvalleydailydigest.com/news/2027/01/01/natural-resources-commission-meeting-jan-12/): St. Charles, Friday, Jan. 1, 2027
+- [Youth Services Is Open Upstairs!](https://foxvalleydailydigest.com/news/2026/12/05/youth-services-is-open-upstairs/): Batavia, Saturday, Jan. 2, 2027
+- [Youth Commission meeting (Jan. 5)](https://foxvalleydailydigest.com/news/2026/12/23/youth-commission-meeting-jan-5/): St. Charles, Saturday, Jan. 2, 2027
+- [Special City Council meeting (Jan. 11)](https://foxvalleydailydigest.com/news/2027/01/01/special-city-council-meeting-jan-11/): St. Charles, Saturday, Jan. 2, 2027
+- [Serve Your Community as a Batavia Public Library Trustee](https://foxvalleydailydigest.com/news/2026/12/05/serve-your-community-as-a-batavia-public-library-trustee/): Batavia, Saturday, Jan. 2, 2027
+- [Planning and Zoning Commission](https://foxvalleydailydigest.com/news/2026/12/31/planning-and-zoning-commission/): Geneva, Saturday, Jan. 2, 2027
+- [Plan Commission meeting (Jan. 5)](https://foxvalleydailydigest.com/news/2026/12/23/plan-commission-meeting-jan-5/): St. Charles, Saturday, Jan. 2, 2027
+- [Natural Resources Committee](https://foxvalleydailydigest.com/news/2026/12/23/natural-resources-committee/): Geneva, Saturday, Jan. 2, 2027
+- [Natural Resources Commission meeting (Jan. 12)](https://foxvalleydailydigest.com/news/2027/01/01/natural-resources-commission-meeting-jan-12/): St. Charles, Saturday, Jan. 2, 2027
+- [International Cultural Exchange Committee](https://foxvalleydailydigest.com/news/2026/12/31/international-cultural-exchange-committee/): Geneva, Saturday, Jan. 2, 2027
+- [Housing Commission meeting (Jan. 14)](https://foxvalleydailydigest.com/news/2027/01/01/housing-commission-meeting-jan-14/): St. Charles, Saturday, Jan. 2, 2027
 
 ## Coming up
 - [Recycle Your Old Holiday Lights In Geneva](https://foxvalleydailydigest.com/events/recycle-your-old-holiday-lights-in-geneva/): Geneva, Monday, Nov. 16, 2026 – Friday, Jan. 15, 2027
@@ -80,9 +79,9 @@
 - [No School](https://foxvalleydailydigest.com/events/no-school/): Batavia, Monday, Dec. 21, 2026 – Monday, Jan. 4, 2027
 - [Winter Break - NO SCHOOL](https://foxvalleydailydigest.com/events/winter-break-no-school-ed262e/): St. Charles, Monday, Dec. 21, 2026 – Saturday, Jan. 2, 2027
 - [Winter Break - No School for Students](https://foxvalleydailydigest.com/events/winter-break-no-school-for-students/): St. Charles, Monday, Dec. 21, 2026 – Saturday, Jan. 2, 2027
-- [Winter Break- No School](https://foxvalleydailydigest.com/events/winter-break-no-school/): Batavia, Monday, Dec. 21, 2026 – Friday, Jan. 1, 2027
-- [Daily Specials This Week At Batavia's Original](https://foxvalleydailydigest.com/events/daily-specials-this-week-at-batavias-original/): Batavia, Monday, Dec. 28, 2026 – Friday, Jan. 1, 2027
-- [No School - Winter Break](https://foxvalleydailydigest.com/events/no-school-winter-break/): Batavia, Monday, Dec. 28, 2026 – Friday, Jan. 1, 2027
+- [Winter Break (Offices Closed)](https://foxvalleydailydigest.com/events/winter-break-offices-closed/): St. Charles, Monday, Dec. 28, 2026 – Saturday, Jan. 2, 2027
+- [Boys Wrestling: Joliet Central Invite](https://foxvalleydailydigest.com/events/boys-wrestling-joliet-central-invite/): Geneva, Saturday, Jan. 2, 2027
+- [Competitive Dance: St. Charles East Dance Invite](https://foxvalleydailydigest.com/events/competitive-dance-st-charles-east-dance-invite/): St. Charles, Saturday, Jan. 2, 2027
 
 ## Optional
 - [Legal statements](https://foxvalleydailydigest.com/legal/)
